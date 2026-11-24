@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>週の労働時間と給与を計算します | Calculatorly</title>
+<meta name="description" content="月曜日から金曜日までの出勤時刻と退勤時刻を合計し、無給の休憩を引いて、週の給与を計算します。" />
+<link rel="canonical" href="https://calculatorly.online/ja/guides/time-card-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/time-card-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/time-card-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/time-card-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/time-card-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/time-card-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/time-card-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/time-card-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/time-card-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/time-card-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/time-card-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/time-card-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/time-card-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/time-card-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/time-card-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/time-card-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/time-card-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/time-card-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/time-card-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/time-card-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/time-card-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/time-card-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/time-card-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/time-card-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/time-card-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/time-card-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/time-card-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/time-card-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/time-card-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/time-card-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/time-card-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/time-card-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/time-card-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"ガイド","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"週の労働時間と給与を計算します","item":"https://calculatorly.online/guides/time-card-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"質問","name":"残業はどのように計算されますか？","acceptedAnswer":{"@type":"答え","text":"週40時間を超えた時間は残業として表示されます。たとえば、08:00から18:00まで休憩60分なら、1日9.00時間、5日間で45.00時間なので、5.00時間が残業です。表示される給与は、合計時間に時給を掛けたものです。残業の時給が高い場合は、残業代を別に計算してください。"}},{"@type":"質問","name":"日ごとに異なる時間働く場合はどうなりますか。","acceptedAnswer":{"@type":"答え","text":"問題ありません。各日には独自の出勤時刻と退勤時刻の欄があるので、各日の実際の時刻を入力してください。働かなかった日は、出勤時刻と退勤時刻を同じ時刻（たとえば両方とも00:00）にしておくことができ、その日は0.00時間として数えます。"}},{"@type":"質問","name":"休憩は毎日差し引かれますか？","acceptedAnswer":{"@type":"答え","text":"はい。入力した無給の休憩は、時間のある各日から差し引かれます。休憩が有給の場合は、休憩に0と入力すると、何も差し引かれません。休憩は1日0〜480分でなければなりません。"}}]}</script>
+</head>
+<body class="hub-date-time">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">計算機<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">すべての計算機を、計算過程も含めて。</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/time-card-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/time-card-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/time-card-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/time-card-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/time-card-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/time-card-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/time-card-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/time-card-guide/" hreflang="fi">Suomi</a> · <a href="./" hreflang="ja" aria-current="true">日本語</a> · <a href="../../../es/guides/time-card-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/time-card-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/time-card-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/time-card-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/time-card-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/time-card-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/time-card-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/time-card-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/time-card-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/time-card-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/time-card-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/time-card-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/time-card-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/time-card-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/time-card-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/time-card-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/time-card-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/time-card-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/time-card-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/time-card-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/time-card-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/time-card-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/time-card-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="パンくずリスト">
+      <ol>
+        <li><a href="/ja/">ホーム</a></li>
+        <li><a href="/ja/guides/">ガイド</a></li>
+        <li aria-current="page">週の労働時間と給与を計算します</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">ハブ：日付と時刻</span>
+
+    <h1>週の労働時間と給与を計算します</h1>
+    <p class="lede">タイムカードは、1週間の出勤時刻と退勤時刻を2つの数字に変えます。働いた時間と給与です。手で計算すると、5回の引き算、毎日の休憩の差し引き、最後の掛け算が必要で、どこか1か所でも間違えると週全体が狂います。タイムカード計算機は各日を別々に計算してから、合計します。各日には月曜日から金曜日までの出勤時刻と退勤時刻の欄があり、時と分で書きます。たとえば09:00と17:00です。次に無給の休憩を分で、時給を入力します。計算ボタンはありません。答えは入力すると表示され、結果の下の表に各日、残業時間、合計の給与が表示されます。</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>簡単な答え</h2>
+      <p>タイムカードは、各日の出勤時刻と退勤時刻から時間を合計し、無給の休憩を引いて、合計に時給を掛けます。たとえば、09:00から17:00まで休憩30分なら、1日7.50時間、5日間で37.50時間で、時給$25.00なら給与は$937.50です。</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>1日の時間の出し方</h2>
+      <p>各日について、出勤時刻を退勤時刻から引き、無給の休憩を差し引きます。09:00に出勤し17:00に退勤すると8.00時間で、30分（0.50時間）の休憩を引くと、その日は7.50時間です。入力した無給の休憩は、時間のある各日から差し引かれ、休憩は1日0分から480分の間でなければなりません。休憩が有給の場合は、休憩に0と入力してください。何も差し引かれません。働かなかった日は、出勤時刻と退勤時刻を同じにしておくことができます。たとえば両方とも00:00にすると、その日は0.00時間として数えられます。</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>週と給与の合計</h2>
+      <p>日数は合計され、合計時間に自分で入力した時給を掛けます。5日間で1日7.50時間の場合、合計37.50時間で、時給$25.00の場合、給与は37.50 × $25.00で$937.50です。時給はどこからも取りません。入力した時給です。表示される給与は、税引き前の総支給額です。合計時間に時給を掛けたもので、税金や他の金額は差し引かれていません。税金や他の金額が差し引かれた後、手取りは低くなります。</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>40時間を超えた残業</h2>
+      <p>週40時間を超えた時間は残業として表示されるので、表で目立ちます。たとえば、08:00から18:00まで休憩60分なら、1日9.00時間、5日間で45.00時間なので、5.00時間が残業です。表示される給与は、合計時間に時給を掛けたものです。残業の時給が高い場合は、残業代を別に計算してください。この計算機は、退勤時刻が出勤時刻より遅い同じ日の日中のシフトを対象とします。シフトが深夜をまたぐ場合、退勤時刻は出勤時刻より早くなり、計算機はでたらめな数字の代わりに、その日を明記した分かりやすいメッセージを表示します。</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>計算例：09:00〜17:00、30分の休憩、時給$25.00</h2>
+      <ol class="steps">
+        <li>1日から始めます。09:00に出勤し、17:00に退勤し、30分の無給休憩があります。</li>
+        <li>その日の時間を求めます。17:00 − 09:00 = 8.00時間、休憩0.50時間を引くと7.50時間です。</li>
+        <li>5日間すべて同じようにします。7.50 × 5 = 合計37.50時間です。</li>
+        <li>給与を求めます。37.50 × $25.00 = $937.50です。週は40時間未満なので、残業は0.00時間です。</li>
+        <li class="ans">答え：合計37.50時間、給与$937.50です。ツールで09:00から17:00、休憩30、時給25と入力すると、結果の行に37.50時間と表示されます。</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>よくある質問</h2>
+      <details>
+        <summary>残業はどのように計算されますか？</summary>
+        <p>週40時間を超えた時間は残業として表示されます。たとえば、08:00から18:00まで休憩60分なら、1日9.00時間、5日間で45.00時間なので、5.00時間が残業です。表示される給与は、合計時間に時給を掛けたものです。残業の時給が高い場合は、残業代を別に計算してください。</p>
+      </details>
+      <details>
+        <summary>日ごとに異なる時間働く場合はどうなりますか。</summary>
+        <p>問題ありません。各日には独自の出勤時刻と退勤時刻の欄があるので、各日の実際の時刻を入力してください。働かなかった日は、出勤時刻と退勤時刻を同じ時刻（たとえば両方とも00:00）にしておくことができ、その日は0.00時間として数えます。</p>
+      </details>
+      <details>
+        <summary>休憩は毎日差し引かれますか？</summary>
+        <p>はい。入力した無給の休憩は、時間のある各日から差し引かれます。休憩が有給の場合は、休憩に0と入力すると、何も差し引かれません。休憩は1日0〜480分でなければなりません。</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>計算機を使う</h2>
+      <p class="small">自分の数字で計算してください。無料、登録不要：</p>
+      <ul class="related">
+        <li><a href="/ja/date-time/time-card-calculator/">タイムカード計算機<span class="d">出勤時刻と退勤時刻から出す時間と給与。休憩付き。</span><span class="u mono">calculatorly.online/date-time/time-card-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/ja/guides/">← すべてのガイド</a> · <a href="/ja/date-time/">その他の日付と時刻の計算機</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="フッター">
+      <a href="../../about/">このサイトについて</a>
+      <a href="../../contact/">お問い合わせ</a>
+      <a href="../../privacy/">プライバシー</a>
+      <a href="../../terms/">利用規約</a>
+      <a href="../../disclaimer/">免責事項</a>
+    </nav>
+    <span>Calculatorly — 無料計算機、登録不要。ドメインcalculatorly.onlineは購入済み。ホスティングは別です。</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

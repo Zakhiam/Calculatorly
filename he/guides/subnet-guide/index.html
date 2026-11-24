@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="אור" />
+<title>יסודות רשת המשנה: רשת, שידור ומארחים | Calculatorly</title>
+<meta name="description" content="חשבו את כתובות הרשת והשידור ואת המארחים השמישים לכתובת IPv4 ואורך קידומת." />
+<link rel="canonical" href="https://calculatorly.online/he/guides/subnet-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/subnet-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/subnet-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/subnet-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/subnet-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/subnet-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/subnet-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/subnet-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/subnet-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/subnet-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/subnet-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/subnet-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/subnet-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/subnet-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/subnet-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"רשימת פירורי לחם","itemListElement":[{"@type":"פריט רשימה","position":1,"name":"בית","item":"https://calculatorly.online/"},{"@type":"פריט רשימה","position":2,"name":"מדריכים","item":"https://calculatorly.online/guides/"},{"@type":"פריט רשימה","position":3,"name":"יסודות רשת המשנה: רשת, שידור ומארחים","item":"https://calculatorly.online/guides/subnet-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"עמוד שאלות נפוצות","mainEntity":[{"@type":"שאלה","name":"למה יש 254 מארחים שמישים ב-/24, לא 256?","acceptedAnswer":{"@type":"תשובה","text":"כי שתי כתובות מונחות בצד: כתובת הרשת עצמה (192.168.1.0) וכתובת השידור (192.168.1.255). את 254 הכתובות ביניהם, מ-192.168.1.1 עד 192.168.1.254, ניתן לתת למכשירים."}},{"@type":"שאלה","name":"מה אומר אורך הקידומת?","acceptedAnswer":{"@type":"תשובה","text":"זהו מספר הביטים בחלק הרשת של הכתובת. A /24 שומר את 24 הסיביות הראשונות כרשת ומשאיר 8 סיביות למארחים, שהם 256 כתובות. A /16 משאיר 16 סיביות למארחים, או 65,536 כתובות."}},{"@type":"שאלה","name":"האם זה עובד עבור IPv6?","acceptedAnswer":{"@type":"תשובה","text":"לא. דף זה מכסה IPv4 בלבד, בצורה מנוקדת כגון 192.168.1.10. כתובות IPv6 משתמשות בצורה שונה ואינן מתקבלות כאן."}}]}</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">מחשבון<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">כל מחשבון, עובד במלואו.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/subnet-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/subnet-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/subnet-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/subnet-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/subnet-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/subnet-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/subnet-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/subnet-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/subnet-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/subnet-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/subnet-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/subnet-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/subnet-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/subnet-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/subnet-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/subnet-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/subnet-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/subnet-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/subnet-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/subnet-guide/" hreflang="ar">العربية</a> · <a href="./" hreflang="he" aria-current="true">עברית</a> · <a href="../../../ru/guides/subnet-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/subnet-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/subnet-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/subnet-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/subnet-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/subnet-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/subnet-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/subnet-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/subnet-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/subnet-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/subnet-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="פירורי לחם">
+      <ol>
+        <li><a href="/he/">בית</a></li>
+        <li><a href="/he/guides/">מדריכים</a></li>
+        <li aria-current="page">יסודות רשת המשנה: רשת, שידור ומארחים</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">מרכז: כל יום</span>
+
+    <h1>יסודות רשת המשנה: רשת, שידור ומארחים</h1>
+    <p class="lede">כל מכשיר ברשת זקוק לכתובת, ורשת משנה היא דרך לקבץ את הכתובות הללו. אורך הקידומת אומר כמה מהכתובת שם לרשת וכמה נשאר למכשירים בה. תעשה את הפיצול שגוי, ומכשיר מגיע לרשת הלא נכונה או עם כתובת שאינה שייכת לאף מכשיר כלל. מחשבון רשת המשנה קובע את כתובת הרשת, כתובת השידור וטווח המארח השמיש מכתובת IPv4 ואורך קידומת, כגון 24 עבור רשת /24 הקלד כתובת IPv4 בצורה מנוקדת ואת אורך הקידומת, והתשובה תופיע תוך כדי הקלדה, עם מסיכת רשת המשנה, כתובת השידור והמארחים הניתנים לשימוש בטבלה למטה.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>תשובה מהירה</h2>
+      <p>רשת משנה מפצלת כתובת IPv4 לחלק רשת וחלק מארח, תוך שימוש באורך הקידומת. הכתובת 192.168.1.10 עם קידומת /24 יושבת ברשת 192.168.1.0, עם שידור 192.168.1.255 ו-254 מארחים שימושיים. הקלד כתובת וקידומת בכלי כדי לחשב את רשת המשנה שלך.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>מהי רשת משנה, ואיך מוצאים את הכתובות</h2>
+      <p>רשת משנה מפצלת כתובת IPv4 לחלק רשת וחלק מארח, תוך שימוש באורך הקידומת. למסיכת רשת המשנה יש 1 סיביות עבור אורך הקידומת ו-0 סיביות אחריה, כך שמסיכת /24 היא 255.255.255.0. כתובת הרשת היא הכתובת ומסיכת רשת המשנה, תוך שמירה רק על הביטים שבהם לשניהם יש 1. כתובת השידור היא הרשת OR ה-NOT של מסכת רשת המשנה. עבור 192.168.1.10 עם קידומת /24 הרשת היא 192.168.1.10 ו- 255.255.255.0, שזה 192.168.1.0, והשידור הוא 192.168.1.0 או 0.0.0.255, 192.168.1.255.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>מארחים שמישים: למה 254, לא 256</h2>
+      <p>המארחים השמישים הם הכתובות שבין כתובת הרשת לכתובת השידור. שתי כתובות מוקצות: כתובת הרשת עצמה, 192.168.1.0, וכתובת השידור, 192.168.1.255. 254 הכתובות ביניהן, מ-192.168.1.1 עד 192.168.1.254, יכולות להינתן למכשירים. המארח השמיש הראשון הוא כתובת הרשת ועוד 1, והאחרון הוא כתובת השידור פחות 1, והטבלה מתחת לתוצאה שלכם מציגה את שניהם. אורך הקידומת הוא מספר הסיביות בחלק הרשת של הכתובת. /24 שומר את 24 הסיביות הראשונות כרשת ומשאיר 8 סיביות למארחים, שהן 256 כתובות, ואילו /16 משאיר 16 סיביות למארחים, או 65,536 כתובות.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>מגבלות: IPv4 בלבד, וכתובות חוקיות בלבד</h2>
+      <p>דף זה מכסה IPv4 בלבד, בצורה מנוקדת כמו 192.168.1.10. כתובות IPv6 משתמשות בצורה אחרת ולא מתקבלות כאן. כל אחד מארבעת החלקים של הכתובת חייב להיות מספר שלם מ-0 עד 255, והקידומת חייבת להיות מ-0 עד 32. אם אתם מקלידים כתובת שאינה תקפה, לדוגמה 999.1.1.1, הדף מציג הודעה במקום תוצאה. החישוב מתבצע בדפדפן שלכם במכשיר שלכם, והכתובת שאתם מקלידים לא נשלחת לשום מקום.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>דוגמה מפורטת: 192.168.1.10/24</h2>
+      <ol class="steps">
+        <li>מסכת רשת משנה עבור /24: 255.255.255.0.</li>
+        <li>רשת: 192.168.1.10 ו-255.255.255.0 הוא 192.168.1.0.</li>
+        <li>שידור: 192.168.1.0 או 0.0.0.255 הוא 192.168.1.255.</li>
+        <li>מארחים שמישים: 256 פחות 2 הם 254, מ-192.168.1.1 עד 192.168.1.254.</li>
+        <li class="ans">תשובה: 192.168.1.0/24. נסה זאת בכלי: הקלד 192.168.1.10 ו-24, ושורת התוצאה מראה 192.168.1.0/24.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>שאלות נפוצות</h2>
+      <details>
+        <summary>למה יש 254 מארחים שמישים ב-/24, לא 256?</summary>
+        <p>כי שתי כתובות מונחות בצד: כתובת הרשת עצמה (192.168.1.0) וכתובת השידור (192.168.1.255). את 254 הכתובות ביניהם, מ-192.168.1.1 עד 192.168.1.254, ניתן לתת למכשירים.</p>
+      </details>
+      <details>
+        <summary>מה אומר אורך הקידומת?</summary>
+        <p>זהו מספר הביטים בחלק הרשת של הכתובת. A /24 שומר את 24 הסיביות הראשונות כרשת ומשאיר 8 סיביות למארחים, שהם 256 כתובות. A /16 משאיר 16 סיביות למארחים, או 65,536 כתובות.</p>
+      </details>
+      <details>
+        <summary>האם זה עובד עבור IPv6?</summary>
+        <p>לא. דף זה מכסה IPv4 בלבד, בצורה מנוקדת כגון 192.168.1.10. כתובות IPv6 משתמשות בצורה שונה ואינן מתקבלות כאן.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>השתמשו במחשבון</h2>
+      <p class="small">חשבו זאת עם המספרים שלכם — בחינם, ללא הרשמה:</p>
+      <ul class="related">
+        <li><a href="/he/everyday/subnet-calculator/">מחשבון רשת משנה<span class="d">כתובת רשת, כתובת שידור ומארחים שמיש עבור רשת משנה IPv4</span><span class="u mono">calculatorly.online/everyday/subnet-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/he/guides/">← כל המדריכים</a> · <a href="/he/everyday/">עוד מחשבונים יומיומיים</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="כותרת תחתונה">
+      <a href="../../about/">אודות</a>
+      <a href="../../contact/">מגע</a>
+      <a href="../../privacy/">פרטיות</a>
+      <a href="../../terms/">תנאים</a>
+      <a href="../../disclaimer/">כתב ויתור</a>
+    </nav>
+    <span>Calculatorly - מחשבונים בחינם, ללא הרשמה. הדומיין calculatorly.online נקנה; האירוח הוא נפרד.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

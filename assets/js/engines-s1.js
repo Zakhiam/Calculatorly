@@ -67,7 +67,7 @@ ENGINES["auto-loan"] = {
           valid: true, resultText: fmtNum(r.value, 2),
           sentenceText: "Your monthly payment is " + fmtNum(r.value, 2) + " for borrowing " + fmtNum(r.borrowed, 2) +
             " (a car priced at " + fmtNum(r.price, 2) + " less a deposit of " + fmtNum(r.deposit, 2) + ") over " +
-            fmtNum(r.years, 0) + " years at " + fmtNum(r.rate, 2) + "% a year, in your own currency."
+            fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " at " + fmtNum(r.rate, 2) + "% a year, in your own currency."
         });
         renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
         ctx.legendA.textContent = "Total interest: " + fmtNum(r.interest, 2);
@@ -203,8 +203,8 @@ ENGINES["compound-interest"] = {
         setResult({
           resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
           valid: true, resultText: fmtNum(r.value, 2),
-          sentenceText: fmtNum(r.principal, 2) + " grows to " + fmtNum(r.value, 2) + " in " + fmtNum(r.years, 0) +
-            " years at " + fmtNum(r.rate, 2) + "% a year, compounded " + (r.n === 1 ? "once a year" : r.n + " times a year") + ", in your own currency."
+          sentenceText: fmtNum(r.principal, 2) + " grows to " + fmtNum(r.value, 2) + " in " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            " at " + fmtNum(r.rate, 2) + "% a year, compounded " + (r.n === 1 ? "once a year" : r.n + " times a year") + ", in your own currency."
         });
         renderBar(ctx.bar, r.value > 0 ? r.interest / r.value * 100 : 0);
         ctx.legendA.textContent = "Interest earned: " + fmtNum(r.interest, 2);
@@ -516,7 +516,7 @@ ENGINES["loan"] = {
           resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
           valid: true, resultText: fmtNum(r.value, 2),
           sentenceText: "Your monthly payment is " + fmtNum(r.value, 2) + " for a loan of " + fmtNum(r.loan, 2) +
-            " over " + fmtNum(r.years, 0) + " years at " + fmtNum(r.rate, 2) + "% a year, in your own currency."
+            " over " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " at " + fmtNum(r.rate, 2) + "% a year, in your own currency."
         });
         renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
         ctx.legendA.textContent = "Total interest: " + fmtNum(r.interest, 2);
@@ -557,7 +557,7 @@ ENGINES["mortgage"] = {
           resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
           valid: true, resultText: fmtMoney(cur, r.value),
           sentenceText: "Your monthly payment is " + fmtMoney(cur, r.value) + " for a loan of " + fmtMoney(cur, r.loan) +
-            " over " + fmtNum(r.years, 0) + " years at " + fmtNum(r.rate, 2) + "% a year."
+            " over " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " at " + fmtNum(r.rate, 2) + "% a year."
         });
         renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
         ctx.legendA.textContent = "Total interest: " + fmtMoney(cur, r.interest);
@@ -648,8 +648,8 @@ ENGINES["retirement"] = {
         setResult({
           resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
           valid: true, resultText: fmtNum(r.value, 2),
-          sentenceText: "Your savings could be worth " + fmtNum(r.value, 2) + " in " + fmtNum(r.years, 0) +
-            " years if they grow at " + fmtNum(r.rate, 2) + "% a year and you save " + fmtNum(r.monthly, 2) +
+          sentenceText: "Your savings could be worth " + fmtNum(r.value, 2) + " in " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            " if they grow at " + fmtNum(r.rate, 2) + "% a year and you save " + fmtNum(r.monthly, 2) +
             " a month, in your own currency. The growth rate is your own assumption, not a promise."
         });
         renderBar(ctx.bar, r.value > 0 ? r.growth / r.value * 100 : 0);
@@ -741,7 +741,7 @@ ENGINES["savings-goal"] = {
           resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
           valid: true, resultText: fmtNum(r.value, 2),
           sentenceText: "Save " + fmtNum(r.value, 2) + " a month for " + fmtNum(r.months, 0) + " months to reach " +
-            fmtNum(r.target, 2) + " in " + fmtNum(r.years, 0) + " years at " + fmtNum(r.rate, 2) + "% a year, in your own currency."
+            fmtNum(r.target, 2) + " in " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " at " + fmtNum(r.rate, 2) + "% a year, in your own currency."
         });
         renderBar(ctx.bar, r.target > 0 ? r.paid / r.target * 100 : 0);
         ctx.legendA.textContent = "You pay in: " + fmtNum(r.paid, 2);
@@ -803,7 +803,7 @@ ENGINES["simple-interest"] = {
           resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
           valid: true, resultText: fmtNum(r.value, 2),
           sentenceText: "The total is " + fmtNum(r.value, 2) + ": " + fmtNum(r.principal, 2) + " plus " + fmtNum(r.interest, 2) +
-            " of simple interest at " + fmtNum(r.rate, 2) + "% a year for " + fmtNum(r.years, 0) + " years, in your own currency."
+            " of simple interest at " + fmtNum(r.rate, 2) + "% a year for " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + ", in your own currency."
         });
         renderBar(ctx.bar, r.value > 0 ? r.interest / r.value * 100 : 0);
         ctx.legendA.textContent = "Interest earned: " + fmtNum(r.interest, 2);

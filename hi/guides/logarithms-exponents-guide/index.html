@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="हल्का" />
+<title>लॉगरिदम और घातांक सरलता से समझाए गए | Calculatorly</title>
+<meta name="description" content="जानें कि पूरे, ऋणात्मक और दशमलव घातांकों से घात कैसे निकालें, और किसी भी आधार में लॉग, और देखें कि दोनों एक-दूसरे को कैसे उलटते हैं।" />
+<link rel="canonical" href="https://calculatorly.online/hi/guides/logarithms-exponents-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"होम","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"मार्गदर्शिकाएँ","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"लॉगरिदम और घातांक सरलता से समझाए गए","item":"https://calculatorly.online/guides/logarithms-exponents-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"सवाल","name":"ऋणात्मक घातांक का क्या मतलब है?","acceptedAnswer":{"@type":"उत्तर","text":"इसका मतलब घात से एक भाग है। उदाहरण के लिए, 2 की घात घटा 2 बराबर 1 भाग 2 वर्ग है, जो 1 भाग 4 है, जिससे 0.2500 मिलता है। ऋणात्मक घातांक कभी उत्तर को ऋणात्मक नहीं बनाता: यह उसे छोटा भिन्न बनाता है।"}},{"@type":"सवाल","name":"दशमलव घातांक का क्या मतलब है?","acceptedAnswer":{"@type":"उत्तर","text":"इसका मतलब मूल है। 0.5 की घातांक वर्गमूल है: 9 की घात 0.5 बराबर 3.0000 है, क्योंकि 3 गुणा 3 बराबर 9 है। 0.3333 की घातांक घनमूल के करीब है। कोई भी दशमलव घातांक लिखें और कैलकुलेटर उसे निकालता है।"}},{"@type":"सवाल","name":"लघुगणक आधार 1 क्यों नहीं हो सकता?","acceptedAnswer":{"@type":"उत्तर","text":"क्योंकि 1 की किसी भी घात हमेशा 1 होती है, इसलिए यह कभी कोई अन्य संख्या नहीं दे सकता: सवाल 1 की किस घात से 100 मिलता है, इसका कोई उत्तर नहीं है। आधार शून्य से ऊपर भी होना चाहिए। कैलकुलेटर 1 या शून्य से नीचे के आधार के लिए एक स्पष्ट संदेश दिखाता है।"}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">कैलकुलेटर<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">हर कैलकुलेटर, पूरी तरह निकाला गया।</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/logarithms-exponents-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/logarithms-exponents-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/logarithms-exponents-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/logarithms-exponents-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/logarithms-exponents-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/logarithms-exponents-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/logarithms-exponents-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/logarithms-exponents-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/logarithms-exponents-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/logarithms-exponents-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/logarithms-exponents-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/logarithms-exponents-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/logarithms-exponents-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/logarithms-exponents-guide/" hreflang="pl">Polski</a> · <a href="./" hreflang="hi" aria-current="true">हिन्दी</a> · <a href="../../../ur/guides/logarithms-exponents-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/logarithms-exponents-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/logarithms-exponents-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/logarithms-exponents-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/logarithms-exponents-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/logarithms-exponents-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/logarithms-exponents-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/logarithms-exponents-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/logarithms-exponents-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/logarithms-exponents-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/logarithms-exponents-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/logarithms-exponents-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/logarithms-exponents-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/logarithms-exponents-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/logarithms-exponents-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/logarithms-exponents-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/logarithms-exponents-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="ब्रेडक्रंब">
+      <ol>
+        <li><a href="/hi/">होम</a></li>
+        <li><a href="/hi/guides/">मार्गदर्शिकाएँ</a></li>
+        <li aria-current="page">लॉगरिदम और घातांक सरलता से समझाए गए</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">हब: गणित</span>
+
+    <h1>लॉगरिदम और घातांक सरलता से समझाए गए</h1>
+    <p class="lede">घात और लॉग गणित के विपरीत छोर जैसे लगते हैं, लेकिन वे दो तरफ से देखा गया एक ही विचार हैं। घात आधार और घातांक से शुरू होती है और परिणाम पूछती है। लॉग आधार और परिणाम से शुरू होता है और घातांक पूछता है। इसीलिए वे एक मार्गदर्शिका में हैं: एक बार आप एक पढ़ सकें, तो दूसरा अपने आप समझ आ जाता है। घातांक टूल आधार और घातांक लेता है और घात देता है, आधा-ऊपर 4 दशमलव स्थानों तक पूर्णांकित। लॉग टूल संख्या और आधार लेता है और लॉगरिदम देता है, आधा-ऊपर 10 दशमलव स्थानों तक पूर्णांकित।</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>त्वरित उत्तर</h2>
+      <p>घात का मतलब है आधार को उतनी बार खुद से गुणा करना जितनी बार घातांक कहता है: 2 की घात 10 बराबर 1,024.0000 है। लघुगणक वह घात है जिस तक आधार को उठाना होता है ताकि संख्या मिले: 100 का आधार 10 वाला लॉग 2.0000000000 है, क्योंकि 10 की घात 2 बराबर 100 है।</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>घातें: पूरी, ऋणात्मक और दशमलव घातांक</h2>
+      <p>पूर्ण-संख्या घातांक बार-बार गुणा है: 2 की घात 10 का मतलब है 2 को खुद से 10 बार गुणा करना, जो 1,024 है। ऋणात्मक घातांक का मतलब है एक भाग उस घात: 2 की घात ऋण 2 बराबर 1 भाग 4 है, जो 0.2500 है। ऋणात्मक घातांक कभी उत्तर को ऋणात्मक नहीं बनाता; यह उसे एक छोटा भिन्न बनाता है। किसी भी आधार के लिए, शून्य को छोड़कर, किसी भी संख्या की घात 0 बराबर 1 होती है: 5 की घात 0 बराबर 1.0000 है और 100 की घात 0 बराबर 1.0000 है। शून्य की घात 0 परिभाषित नहीं है, इसलिए कैलकुलेटर इसके लिए एक स्पष्ट संदेश दिखाता है।</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>लॉगरिदम: वह घात जो संख्या देती है</h2>
+      <p>लघुगणक इस सवाल का जवाब देता है: आधार को किस घात तक उठाना होगा ताकि यह संख्या मिले? 100 का आधार 10 वाला लॉग 2 है, क्योंकि 10 का वर्ग 100 है। 8 का आधार 2 वाला लॉग 3 है, क्योंकि 2 का घन 8 है। 25 का आधार 5 वाला लॉग 2 है। आम प्रकारों के बीच सिर्फ़ आधार बदलता है: आधार 10 वाला लॉग सामान्य लॉग है, जो डेसीबल जैसी मापों के लिए इस्तेमाल होता है; प्राकृतिक लॉग आधार e, लगभग 2.718281828, इस्तेमाल करता है, और वृद्धि और क्षय में इस्तेमाल होता है; आधार 2 वाला लॉग कंप्यूटिंग में इस्तेमाल होता है, क्योंकि कंप्यूटर बाइनरी में काम करते हैं। टूल में प्राकृतिक लॉग पाने के लिए आधार के रूप में 2.718281828 लिखें: 10 का प्राकृतिक लॉग 2.3025850934 है। टूल किसी भी आधार को आधार बदलने के नियम से निकालता है: x का आधार b वाला लॉग बराबर है x के प्राकृतिक लॉग भाग b के प्राकृतिक लॉग।</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>जब कोई असली उत्तर नहीं होता</h2>
+      <p>घात और लॉग दोनों में किनारे हैं जहाँ कोई वास्तविक उत्तर मौजूद नहीं है। ऋणात्मक आधार पूरे-संख्या घातांक के साथ काम करता है, जैसे घटा 2 घन, जो घटा 8.0000 है, लेकिन दशमलव घातांक के साथ इसका कोई वास्तविक उत्तर नहीं है: घटा 4 की घात 0.5 घटा 4 का वर्गमूल होगा, इसलिए कैलकुलेटर साफ़ संदेश दिखाता है। लॉग के लिए, संख्या शून्य से ऊपर होनी चाहिए, क्योंकि धनात्मक आधार की कोई घात शून्य या ऋणात्मक संख्या नहीं दे सकती। आधार भी शून्य से ऊपर होना चाहिए और 1 के बराबर नहीं, क्योंकि 1 की किसी भी घात पर उठाया गया हमेशा 1 है, इसलिए यह कभी कोई अन्य संख्या नहीं दे सकता।</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>काम किए गए उदाहरण: 2 की घात 10, और 100 का आधार 10 वाला लॉग</h2>
+      <ol class="steps">
+        <li>घातें: 2 के आधार और 10 के घातांक से शुरू करें।</li>
+        <li>आधार को खुद से 10 बार गुणा करें। इससे 1,024 मिलता है।</li>
+        <li>उत्तर: 2 की घात 10 बराबर 1,024.0000 है। घातांक टूल में 2 और 10 लिखकर आज़माएँ, और परिणाम पंक्ति में 1,024.0000 दिखता है।</li>
+        <li>लॉग: संख्या 100 और आधार 10 से शुरू करें, और पूछें कि 10 को किस घात पर उठाएँ तो 100 मिलेगा?</li>
+        <li class="ans">10 की घात 2 बराबर 100 है। उत्तर: 100 का आधार 10 वाला लॉग 2.0000000000 है। लॉग टूल में 100 और 10 लिखकर देखें।</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>अक्सर पूछे जाने वाले प्रश्न</h2>
+      <details>
+        <summary>ऋणात्मक घातांक का क्या मतलब है?</summary>
+        <p>इसका मतलब घात से एक भाग है। उदाहरण के लिए, 2 की घात घटा 2 बराबर 1 भाग 2 वर्ग है, जो 1 भाग 4 है, जिससे 0.2500 मिलता है। ऋणात्मक घातांक कभी उत्तर को ऋणात्मक नहीं बनाता: यह उसे छोटा भिन्न बनाता है।</p>
+      </details>
+      <details>
+        <summary>दशमलव घातांक का क्या मतलब है?</summary>
+        <p>इसका मतलब मूल है। 0.5 की घातांक वर्गमूल है: 9 की घात 0.5 बराबर 3.0000 है, क्योंकि 3 गुणा 3 बराबर 9 है। 0.3333 की घातांक घनमूल के करीब है। कोई भी दशमलव घातांक लिखें और कैलकुलेटर उसे निकालता है।</p>
+      </details>
+      <details>
+        <summary>लघुगणक आधार 1 क्यों नहीं हो सकता?</summary>
+        <p>क्योंकि 1 की किसी भी घात हमेशा 1 होती है, इसलिए यह कभी कोई अन्य संख्या नहीं दे सकता: सवाल 1 की किस घात से 100 मिलता है, इसका कोई उत्तर नहीं है। आधार शून्य से ऊपर भी होना चाहिए। कैलकुलेटर 1 या शून्य से नीचे के आधार के लिए एक स्पष्ट संदेश दिखाता है।</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>कैलकुलेटर इस्तेमाल करें</h2>
+      <p class="small">अपनी संख्याओं से निकालें — मुफ्त, बिना साइन-अप:</p>
+      <ul class="related">
+        <li><a href="/hi/math/log-calculator/">लॉग कैलकुलेटर<span class="d">किसी संख्या का लॉग आधार 10, आधार e या आपकी चुनी हुई किसी भी आधार में।</span><span class="u mono">calculatorly.online/math/log-calculator/</span></a></li>
+        <li><a href="/hi/math/exponent-calculator/">घातांक कैलकुलेटर<span class="d">पूरी और दशमलव घातांकों वाली घातें, कदम-दर-कदम।</span><span class="u mono">calculatorly.online/math/exponent-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/hi/guides/">← सभी मार्गदर्शिकाएँ</a> · <a href="/hi/math/">और गणित कैलकुलेटर</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="फ़ुटर">
+      <a href="../../about/">बारे में</a>
+      <a href="../../contact/">संपर्क</a>
+      <a href="../../privacy/">गोपनीयता</a>
+      <a href="../../terms/">शर्तें</a>
+      <a href="../../disclaimer/">अस्वीकरण</a>
+    </nav>
+    <span>Calculatorly — मुफ़्त कैलकुलेटर, बिना साइन-अप। डोमेन calculatorly.online खरीदा गया है; होस्टिंग अलग है।</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

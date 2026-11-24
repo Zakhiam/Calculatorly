@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="vaalea" />
+<title>Luottamusvälit ja otoskoko | Calculatorly</title>
+<meta name="description" content="Opi, miten luottamusväli rakennetaan otoksesta ja kuinka monta ihmistä kyselyyn tarvitaan valitulla luottamuksella ja virhemarginaalilla." />
+<link rel="canonical" href="https://calculatorly.online/fi/guides/confidence-interval-sample-size-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Etusivu","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Oppaat","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Luottamusvälit ja otoskoko selitettynä","item":"https://calculatorly.online/guides/confidence-interval-sample-size-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Kysymys","name":"Mitä 95%:n luottamusväli tarkoittaa?","acceptedAnswer":{"@type":"Vastaus","text":"Se tarkoittaa, että jos sama otanta toistettaisiin monta kertaa, noin 95 100:sta sillä tavalla lasketusta välistä pitäisi sisällään todellisen keskiarvon. Se ei tarkoita, että on 95%:n todennäköisyys, että tämä yksi väli pitää sen sisällään: todellinen keskiarvo on kiinteä, ja väli on arvio."}},{"@type":"Kysymys","name":"Miksi suurempi otos antaa kapeamman välin?","acceptedAnswer":{"@type":"Vastaus","text":"Koska keskivirhe on keskihajonta jaettuna otoskoon neliöjuurella. Suurempi otos jakaa suuremmalla luvulla, joten keskivirhe ja virhemarginaali kutistuvat, ja väli kapenee."}},{"@type":"Kysymys","name":"Miksi otoskoon kaava olettaa, että puolet ihmisistä vastaa kummallakin tavalla?","acceptedAnswer":{"@type":"Vastaus","text":"Koska 50–50-jakauma on vaikein mitattava tapaus, joten se tarvitsee suurimman otoksen."}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Laskuri<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Jokainen laskuri, laskettuna kokonaan.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/confidence-interval-sample-size-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/confidence-interval-sample-size-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/confidence-interval-sample-size-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/confidence-interval-sample-size-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/confidence-interval-sample-size-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/confidence-interval-sample-size-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/confidence-interval-sample-size-guide/" hreflang="sv">Svenska</a> · <a href="./" hreflang="fi" aria-current="true">Suomi</a> · <a href="../../../ja/guides/confidence-interval-sample-size-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/confidence-interval-sample-size-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/confidence-interval-sample-size-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/confidence-interval-sample-size-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/confidence-interval-sample-size-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/confidence-interval-sample-size-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/confidence-interval-sample-size-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/confidence-interval-sample-size-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/confidence-interval-sample-size-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/confidence-interval-sample-size-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/confidence-interval-sample-size-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/confidence-interval-sample-size-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/confidence-interval-sample-size-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/confidence-interval-sample-size-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/confidence-interval-sample-size-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/confidence-interval-sample-size-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/confidence-interval-sample-size-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/confidence-interval-sample-size-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/confidence-interval-sample-size-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/confidence-interval-sample-size-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/confidence-interval-sample-size-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/confidence-interval-sample-size-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/confidence-interval-sample-size-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/confidence-interval-sample-size-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Murupolku">
+      <ol>
+        <li><a href="/fi/">Etusivu</a></li>
+        <li><a href="/fi/guides/">Oppaat</a></li>
+        <li aria-current="page">Luottamusvälit ja otoskoko selitettynä</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Keskus: Matematiikka</span>
+
+    <h1>Luottamusvälit ja otoskoko selitettynä</h1>
+    <p class="lede">Otoksen keskiarvo on vain arvio todellisesta keskiarvosta, joten yksittäinen luku yksinään piilottaa sen, kuinka varma voit olla. Luottamusväli näyttää vaihteluvälin, jolla todellinen keskiarvo todennäköisesti on, ja otoskokotyökalu laskee, kuinka monta ihmistä sinun on kyseltävä ennen kuin aloitat, jotta vaihteluväli on lopulta niin kapea kuin tarvitset. Molemmat työkalut käyttävät samoja kolmea z-arvoa: 1.645 90%:n luottamukselle, 1.96 95%:lle ja 2.576 99%:lle. Välin työkalu pyöristää puolikkaasta ylöspäin 4 desimaaliin, kun taas otoskokotyökalu pyöristää aina ylöspäin kokonaiseen ihmiseen, koska et voi kysellä osaa ihmisestä.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Nopea vastaus</h2>
+      <p>Luottamusväli on otoksen keskiarvo plus tai miinus virhemarginaali, jossa marginaali on luottamustason z-arvo kertaa keskivirhe. Esimerkiksi keskiarvo 50, keskihajonta 5 ja otos 25 antavat 95%:n välin 48.0400–51.9600.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Miten luottamusväli rakennetaan</h2>
+      <p>Etsi ensin keskivirhe jakamalla keskihajonta otoskoon neliöjuurella. Keskivirhe mittaa, kuinka paljon otoskeskiarvo heiluisi, jos otanta toistettaisiin. Kerro sitten keskivirhe luottamustason z-arvolla saadaksesi virhemarginaalin. Lisää ja vähennä lopuksi tuo marginaali keskiarvosta saadaksesi ala- ja ylärajat. Korkeampi luottamustaso antaa laajemman välin, koska z-arvo kasvaa: 99% väli samasta otoksesta on 47.4240–52.5760.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Miten otoskoko lasketaan</h2>
+      <p>Otoskoon työkalu alkaa luottamustasosta ja virhemarginaalista, käyttäen varovaisinta tapausta, jossa puolet ihmisistä vastaa kumpaankin suuntaan, koska 50-50-jako on vaikein tapaus mitata ja tarvitsee suurimman otoksen. Se laskee ensin koon äärettömälle väestölle Cochranin kaavalla: z-arvo neliö kertaa 0.25, jaettuna virhemarginaalin neliöllä. 95%:n luottamuksella ja 5%:n marginaalilla se antaa 384.16. Sitten se pienentää kyseisen luvun äärellisen väestön korjauksella, joka huomioi todellisen väestön koon. 1,000:n väestölle korjattu koko on 277.74, mikä pyöristyy ylöspäin 278 henkilöön.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Miten kaksi työkalua sopivat yhteen</h2>
+      <p>Kaksi työkalua ovat saman kompromissin kaksi puolta. Suurempi otos antaa kapeamman välin, koska keskivirhe on keskihajonta jaettuna otoskoon neliöjuurella: suurempi otos jakaa suuremmalla luvulla, joten keskivirhe ja marginaali pienenevät. Korkeampi luottamustaso antaa leveämmän välin ja tarvitsee suuremman otoksen: 99% tarvitsee enemmän ihmisiä kuin 95% samalla marginaalilla. Välityökalu tarvitsee vähintään 2:n otoskoon, ja otoskokotyökalu tarvitsee vähintään 10:n väestön ja 1–50%:n virhemarginaalin. Molemmat työkalut olettavat, että aineisto noudattaa suunnilleen kellonmuotoista, normaalia kuviota, joten pienelle otokselle aineistosta, joka on kaukana kyseisestä muodosta, väli on vain karkea opas.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Työstetyt esimerkit: 95%:n väli, ja kysely 1,000 henkilölle</h2>
+      <ol class="steps">
+        <li>Luottamusväli: aloita otoskeskiarvolla 50, keskihajonnalla 5, otoskoolla 25 ja 95% luottamuksella.</li>
+        <li>Etsi keskivirhe: 5 jaettuna 25:n neliöjuurella on 5 jaettuna 5:llä, eli 1.0000.</li>
+        <li>Etsi virhemarginaali: 1.96 kertaa 1.0000 on 1.9600, käyttäen 95% luottamuksen z-arvoa.</li>
+        <li>Lisää ja vähennä marginaali keskiarvosta: 50 miinus 1.9600 on 48.0400, ja 50 plus 1.9600 on 51.9600. Siis 95%:n luottamusväli on 48.0400–51.9600.</li>
+        <li>Otoskoko: aloita väestöstä 1,000, 95% luottamus z-arvolla 1.96, ja virhemarginaali 5%.</li>
+        <li class="ans">Laske koko loputtomalle väestölle: 384.16. Ota väestö huomioon saadaksesi 277.74, ja pyöristä ylöspäin kokonaiseksi henkilöksi saadaksesi 278. Kysy siis 278 henkilöltä.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Usein kysytyt kysymykset</h2>
+      <details>
+        <summary>Mitä 95%:n luottamusväli tarkoittaa?</summary>
+        <p>Se tarkoittaa, että jos sama otanta toistettaisiin monta kertaa, noin 95 100:sta sillä tavalla lasketusta välistä pitäisi sisällään todellisen keskiarvon. Se ei tarkoita, että on 95%:n todennäköisyys, että tämä yksi väli pitää sen sisällään: todellinen keskiarvo on kiinteä, ja väli on arvio.</p>
+      </details>
+      <details>
+        <summary>Miksi suurempi otos antaa kapeamman välin?</summary>
+        <p>Koska keskivirhe on keskihajonta jaettuna otoskoon neliöjuurella. Suurempi otos jakaa suuremmalla luvulla, joten keskivirhe ja virhemarginaali kutistuvat, ja väli kapenee.</p>
+      </details>
+      <details>
+        <summary>Miksi otoskoon kaava olettaa, että puolet ihmisistä vastaa kummallakin tavalla?</summary>
+        <p>Koska 50–50-jakauma on vaikein mitattava tapaus, joten se tarvitsee suurimman otoksen.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Käytä laskuria</h2>
+      <p class="small">Laske se omilla luvuillasi — ilmainen, ei rekisteröitymistä:</p>
+      <ul class="related">
+        <li><a href="/fi/math/confidence-interval-calculator/">Luottamusvälilaskuri<span class="d">Väli, joka pitää todellisen keskiarvon, valitulla luottamustasolla.</span><span class="u mono">calculatorly.online/math/confidence-interval-calculator/</span></a></li>
+        <li><a href="/fi/math/sample-size-calculator/">Otoskoon laskuri<span class="d">Ihmiset kyselyyn valitulla luottamuksella ja virhemarginaalilla.</span><span class="u mono">calculatorly.online/math/sample-size-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/fi/guides/">← Kaikki oppaat</a> · <a href="/fi/math/">Lisää Matematiikka-laskureita</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Alatunniste">
+      <a href="../../about/">Tietoa</a>
+      <a href="../../contact/">Yhteystiedot</a>
+      <a href="../../privacy/">Tietosuoja</a>
+      <a href="../../terms/">Ehdot</a>
+      <a href="../../disclaimer/">Vastuuvapauslauseke</a>
+    </nav>
+    <span>Calculatorly — ilmaiset laskurit, ei rekisteröitymistä. Verkkotunnus calculatorly.online on ostettu; hosting on erillinen.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

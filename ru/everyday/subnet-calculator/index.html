@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Калькулятор подсети | Calculatorly</title>
+<meta name="description" content="Посчитайте сетевой, широковещательный и диапазон хостов подсети — формула, пример расчёта и разбивка. Бесплатно, без регистрации, ответы по мере ввода." />
+<link rel="canonical" href="https://calculatorly.online/ru/everyday/subnet-calculator/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Калькулятор подсети","url":"https://calculatorly.online/everyday/subnet-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Любой (веб-браузер)","browserRequirements":"Требуется JavaScript","offers":{"@type":"Предложение","price":"0","priceCurrency":"USD"},"provider":{"@type":"Организация","name":"Calculatorly","url":"https://calculatorly.online/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Повседневные","item":"https://calculatorly.online/everyday/"},{"@type":"ListItem","position":3,"name":"Калькулятор подсети","item":"https://calculatorly.online/everyday/subnet-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Вопрос","name":"Почему в /24 есть 254 доступных хоста, а не 256?","acceptedAnswer":{"@type":"Ответ","text":"Потому что два адреса отложены: сам сетевой адрес (192.168.1.0) и широковещательный адрес (192.168.1.255). 254 адреса между ними, от 192.168.1.1 до 192.168.1.254, можно выдавать устройствам."}},{"@type":"Вопрос","name":"Что означает длина префикса?","acceptedAnswer":{"@type":"Ответ","text":"Это число бит в сетевой части адреса. /24 сохраняет первые 24 бита как сеть и оставляет 8 бит для хостов, то есть 256 адресов. /16 оставляет 16 бит для хостов, или 65,536 адресов."}},{"@type":"Вопрос","name":"Каковы первый и последний доступные адреса?","acceptedAnswer":{"@type":"Ответ","text":"Первый — это сетевой адрес плюс 1, а последний — это широковещательный адрес минус 1. В /24, начинающейся с 192.168.1.0, это 192.168.1.1 и 192.168.1.254. Таблица под вашим результатом показывает оба."}},{"@type":"Вопрос","name":"Работает ли это для IPv6?","acceptedAnswer":{"@type":"Ответ","text":"Нет. Эта страница охватывает только IPv4, в точечной форме, например 192.168.1.10. IPv6-адреса используют другую форму и здесь не принимаются."}},{"@type":"Вопрос","name":"Что, если я введу недействительный адрес?","acceptedAnswer":{"@type":"Ответ","text":"Страница показывает сообщение вместо результата. Каждая из четырёх частей должна быть целым числом от 0 до 255, а префикс — от 0 до 32."}},{"@type":"Вопрос","name":"Этот калькулятор бесплатен, и нужно ли мне регистрироваться?","acceptedAnswer":{"@type":"Ответ","text":"Да, это бесплатно, и регистрация не нужна. Ничего не загружается: расчёт выполняется в вашем браузере на вашем собственном устройстве, а адрес, который вы вводите, никуда не отправляется."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Как пользоваться Калькулятором подсети","step":[{"@type":"HowToStep","position":1,"text":"Введите IPv4-адрес в точечной форме и длину префикса, например 24 для сети /24. Кнопки «Рассчитать» нет — ответ появляется по мере ввода."},{"@type":"HowToStep","position":2,"text":"Прочитайте строку результата для сетевого адреса."},{"@type":"HowToStep","position":3,"text":"Посмотрите полосу и таблицу под результатом: маску подсети, широковещательный адрес и usable-хосты."}]}</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Калькулятор<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Каждый калькулятор — с полным расчётом.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../everyday/subnet-calculator/" hreflang="en">English</a> · <a href="../../../fr/everyday/subnet-calculator/" hreflang="fr">Français</a> · <a href="../../../de/everyday/subnet-calculator/" hreflang="de">Deutsch</a> · <a href="../../../no/everyday/subnet-calculator/" hreflang="no">Norsk</a> · <a href="../../../da/everyday/subnet-calculator/" hreflang="da">Dansk</a> · <a href="../../../nl/everyday/subnet-calculator/" hreflang="nl">Nederlands</a> · <a href="../../../sv/everyday/subnet-calculator/" hreflang="sv">Svenska</a> · <a href="../../../fi/everyday/subnet-calculator/" hreflang="fi">Suomi</a> · <a href="../../../ja/everyday/subnet-calculator/" hreflang="ja">日本語</a> · <a href="../../../es/everyday/subnet-calculator/" hreflang="es">Español</a> · <a href="../../../it/everyday/subnet-calculator/" hreflang="it">Italiano</a> · <a href="../../../ko/everyday/subnet-calculator/" hreflang="ko">한국어</a> · <a href="../../../pt/everyday/subnet-calculator/" hreflang="pt">Português</a> · <a href="../../../pl/everyday/subnet-calculator/" hreflang="pl">Polski</a> · <a href="../../../hi/everyday/subnet-calculator/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/everyday/subnet-calculator/" hreflang="ur">اردو</a> · <a href="../../../id/everyday/subnet-calculator/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/everyday/subnet-calculator/" hreflang="fil">Filipino</a> · <a href="../../../vi/everyday/subnet-calculator/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/everyday/subnet-calculator/" hreflang="ar">العربية</a> · <a href="../../../he/everyday/subnet-calculator/" hreflang="he">עברית</a> · <a href="./" hreflang="ru" aria-current="true">Русский</a> · <a href="../../../tr/everyday/subnet-calculator/" hreflang="tr">Türkçe</a> · <a href="../../../cs/everyday/subnet-calculator/" hreflang="cs">Čeština</a> · <a href="../../../hu/everyday/subnet-calculator/" hreflang="hu">Magyar</a> · <a href="../../../ro/everyday/subnet-calculator/" hreflang="ro">Română</a> · <a href="../../../el/everyday/subnet-calculator/" hreflang="el">Ελληνικά</a> · <a href="../../../th/everyday/subnet-calculator/" hreflang="th">ไทย</a> · <a href="../../../ms/everyday/subnet-calculator/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/everyday/subnet-calculator/" hreflang="bn">বাংলা</a> · <a href="../../../ta/everyday/subnet-calculator/" hreflang="ta">தமிழ்</a> · <a href="../../../te/everyday/subnet-calculator/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Хлебные крошки">
+      <ol>
+        <li><a href="/ru/">Главная</a></li>
+        <li><a href="/ru/everyday/">Повседневные</a></li>
+        <li aria-current="page">Калькулятор подсети</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Раздел: Повседневные</span>
+    
+    <h1>Калькулятор подсети</h1>
+
+    <section class="tool" aria-label="Инструмент «Калькулятор подсети»">
+      <p class="tool-q">Каковы сетевой адрес и широковещательный адрес подсети?</p>
+      <div class="fields">
+      <div class="field">
+        <label for="in-ip">IPv4-адрес</label>
+        <input id="in-ip" type="text" value="192.168.1.10" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="in-prefix">Длина префикса (например, 24 для /24)</label>
+        <input id="in-prefix" type="number" inputmode="decimal" step="any" value="24" autocomplete="off" />
+      </div>
+      </div>
+
+      <div class="result-wrap" aria-live="polite">
+        <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
+        <div class="result-label">Результат</div>
+        <div class="result" id="result">192.168.1.0/24</div>
+        <div class="result-sentence" id="sentence">Сеть 192.168.1.0, широковещание 192.168.1.255, 254 доступных хоста.</div>
+        <p class="msg" id="msg" hidden></p>
+      </div>
+      <ol class="howto">
+        <li><strong>Введите IPv4-адрес в точечной форме и длину префикса, например 24 для сети /24. Кнопки «Рассчитать» нет — ответ появляется по мере ввода.</strong></li>
+        <li><strong>Прочитайте строку результата для сетевого адреса.</strong></li>
+        <li><strong>Посмотрите полосу и таблицу под результатом: маску подсети, широковещательный адрес и usable-хосты.</strong></li>
+      </ol>
+      <p class="limit-note"><strong>Лимит:</strong> Только IPv4-адреса, в точечной форме (например, 192.168.1.0/24). <strong>Округление:</strong> каждый результат использует одно названное значение по умолчанию — целые числа, без знаков после запятой — в ответе, полосе и таблице. Штамп «Проверено» появляется на поле результата только пока показывается действительный результат.</p>
+    </section>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">2</span>Краткий ответ</h2>
+      <p id="quick-answer">Подсеть делит IPv4-адрес на сетевую часть и часть хоста по длине префикса. Адрес 192.168.1.10 с префиксом /24 находится в сети 192.168.1.0, широковещательный адрес — 192.168.1.255, а usable-хостов — 254. Введите адрес и префикс выше, чтобы посчитать свою подсеть.</p>
+    </section>
+
+    <section class="part" aria-labelledby="formulaH">
+      <h2 id="formulaH"><span class="no">3</span>Формула</h2>
+      <p>Маска подсети имеет биты 1 для длины префикса и биты 0 после неё. Маска /24 — это 255.255.255.0. Доступные хосты — это адреса между сетевым и широковещательным адресами.</p>
+      <div class="formula-box">
+        <strong>Сетевой адрес — словами: возьмите адрес и маску подсети, сделанную из префикса, и сохраните только те биты, где у обоих стоит 1.</strong>
+        <span class="sym">сеть = адрес И маска подсети; широковещание = сеть ИЛИ (НЕ маска подсети)</span>
+      </div>
+      <p class="small">Источник формулы: побитовая арифметика IPv4 по введённым вами адресу и префиксу. Эта страница охватывает только IPv4 в точечной форме, например 192.168.1.10.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">4</span>Пример расчёта: 192.168.1.10/24</h2>
+      <ol class="steps">
+        <li>Маска подсети для /24: 255.255.255.0.</li>
+        <li>Сеть: 192.168.1.10 AND 255.255.255.0 = 192.168.1.0.</li>
+        <li>Широковещательный адрес: 192.168.1.0 OR 0.0.0.255 = 192.168.1.255. Usable-хосты: 256 − 2 = 254.</li>
+        <li class="ans">Ответ: 192.168.1.0/24.</li>
+      </ol>
+      <p class="small">Попробуйте в инструменте выше: введите 192.168.1.10 и 24, и в строке результата появится 192.168.1.0/24.</p>
+    </section>
+
+    <section class="part" aria-labelledby="chartH">
+      <h2 id="chartH"><span class="no">5</span>Ваш результат, нарисованный</h2>
+      <p>Эта полоса и таблица нарисованы из введённых вами чисел выше. Измените число, и они изменятся вместе с ним.</p>
+      <div class="bar" role="img" id="bar" aria-label="Полоса показывает длину префикса из 32 бит">
+        <div class="seg-a" style="width:75%"></div>
+        <div class="seg-b"></div>
+      </div>
+      <div class="bar-legend">
+        <span><span class="swatch a"></span><span id="legend-a">Сеть: 192.168.1.0</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Широковещательный адрес: 192.168.1.255</span></span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
+          <tbody id="break-body">
+            <tr><td>Адрес указан</td><td class="num">192.168.1.10</td></tr>
+            <tr><td>Маска подсети</td><td class="num">255.255.255.0</td></tr>
+            <tr><td>Сетевой адрес (ваш результат)</td><td class="num">192.168.1.0/24</td></tr>
+            <tr><td>Широковещательный адрес</td><td class="num">192.168.1.255</td></tr>
+            <tr><td>Первый доступный хост</td><td class="num">192.168.1.1</td></tr>
+            <tr><td>Последний доступный хост</td><td class="num">192.168.1.254</td></tr>
+            <tr><td>Доступные хосты</td><td class="num">254</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Вопросы о подсети</h2>
+      <details>
+        <summary>Почему в /24 есть 254 доступных хоста, а не 256?</summary>
+        <p>Потому что два адреса отложены: сам сетевой адрес (192.168.1.0) и широковещательный адрес (192.168.1.255). 254 адреса между ними, от 192.168.1.1 до 192.168.1.254, можно выдавать устройствам.</p>
+      </details>
+      <details>
+        <summary>Что означает длина префикса?</summary>
+        <p>Это число бит в сетевой части адреса. /24 сохраняет первые 24 бита как сеть и оставляет 8 бит для хостов, то есть 256 адресов. /16 оставляет 16 бит для хостов, или 65,536 адресов.</p>
+      </details>
+      <details>
+        <summary>Каковы первый и последний доступные адреса?</summary>
+        <p>Первый — это сетевой адрес плюс 1, а последний — это широковещательный адрес минус 1. В /24, начинающейся с 192.168.1.0, это 192.168.1.1 и 192.168.1.254. Таблица под вашим результатом показывает оба.</p>
+      </details>
+      <details>
+        <summary>Работает ли это для IPv6?</summary>
+        <p>Нет. Эта страница охватывает только IPv4, в точечной форме, например 192.168.1.10. IPv6-адреса используют другую форму и здесь не принимаются.</p>
+      </details>
+      <details>
+        <summary>Что, если я введу недействительный адрес?</summary>
+        <p>Страница показывает сообщение вместо результата. Каждая из четырёх частей должна быть целым числом от 0 до 255, а префикс — от 0 до 32.</p>
+      </details>
+      <details>
+        <summary>Этот калькулятор бесплатен, и нужно ли мне регистрироваться?</summary>
+        <p>Да, это бесплатно, и регистрация не нужна. Ничего не загружается: расчёт выполняется в вашем браузере на вашем собственном устройстве, а адрес, который вы вводите, никуда не отправляется.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="relatedH">
+      <h2 id="relatedH"><span class="no">7</span>Связанные инструменты</h2>
+      <p class="small">Больше инструментов, которые идут с этим: у каждого своя страница, одна задача на страницу:</p>
+      <ul class="related">
+        <li><a href="../../guides/subnet-guide/">Узнайте, как: основы подсети: сеть, широковещание и хосты<span class="d">Посчитайте сетевой и широковещательный адреса и доступные хосты для IPv4-адреса и длины префикса.</span><span class="u mono">calculatorly.online/guides/subnet-guide/</span></a></li>
+        <li><a href="/ru/everyday/password-strength-calculator/">Калькулятор надёжности пароля<span class="d">Надёжность и время взлома пароля, проверяемые только в вашем браузере.</span><span class="u mono">calculatorly.online/everyday/password-strength-calculator/</span></a></li>
+      </ul>
+    </section>
+
+    <section class="part" aria-labelledby="testsH">
+      <h2 id="testsH">Тестовые случаи с известными ответами — выполняются вживую на этой странице</h2>
+      <p>Каждый тест ниже считается тем же кодом, что и калькулятор выше, в момент загрузки этой страницы, и помечается «Пройден» или «Не пройден» по известному ответу. Если в строке когда-нибудь появится «Не пройден», страница не закончена.</p>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">Проверка</th><th scope="col">Ожидаемый ответ</th><th scope="col">Калькулятор выдал</th><th scope="col">Результат</th></tr></thead>
+          <tbody id="test-body">
+            <tr><td class="num" data-label="#">1</td><td data-label="Проверка">192.168.1.10/24</td><td class="num" data-label="Ожидаемый ответ">192.168.1.0/24</td><td class="num" data-got data-label="Калькулятор выдал">—</td><td data-label="Результат"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">2</td><td data-label="Проверка">10.0.0.5/8</td><td class="num" data-label="Ожидаемый ответ">10.0.0.0/8</td><td class="num" data-got data-label="Калькулятор выдал">—</td><td data-label="Результат"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">3</td><td data-label="Проверка">192.168.1.5/30</td><td class="num" data-label="Ожидаемый ответ">192.168.1.4/30</td><td class="num" data-got data-label="Калькулятор выдал">—</td><td data-label="Результат"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">4</td><td data-label="Проверка">Пустой ввод: адрес не заполнен</td><td class="num" data-label="Ожидаемый ответ">Сообщение-подсказка, без результата, без NaN</td><td class="num" data-got data-label="Калькулятор выдал">—</td><td data-label="Результат"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">5</td><td data-label="Проверка">Недействительный адрес: 999.1.1.1</td><td class="num" data-label="Ожидаемый ответ">Это не действительный IPv4-адрес.</td><td class="num" data-got data-label="Калькулятор выдал">—</td><td data-label="Результат"><span class="chip run" data-chip>RUNNING</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px" id="test-summary">Тесты выполняются…</p>
+    </section>
+
+    <section class="part" aria-labelledby="verdictH">
+      <h2 id="verdictH">Запись сборки — вердикт для этого инструмента</h2>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">Инструмент</th><th scope="col">Вердикт</th><th scope="col">Ввод → Вывод</th><th scope="col">Библиотека / метод</th><th scope="col">Показанный на странице лимит или примечание</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="num" data-label="#">1</td>
+              <td data-label="Инструмент">Калькулятор подсети</td>
+              <td data-label="Вердикт"><strong>Проверено в браузере</strong></td>
+              <td data-label="Ввод → Вывод">IPv4-адрес + длина префикса → сеть, широковещательный адрес и диапазон доступных хостов</td>
+              <td data-label="Библиотека / метод">Без библиотеки. Простая побитовая арифметика JavaScript в браузере</td>
+              <td data-label="Показанный на странице лимит или примечание">Только IPv4-адреса, в точечной форме (например, 192.168.1.0/24).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Повседневное», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
+    </section>
+    <script type="application/json" id="tool-config">{"tool": "subnet", "chart": "bar-table", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "Пустой ввод: адрес не заполнен", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Недействительный адрес: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "invalid", "expect_text": "Это не действительный IPv4-адрес."}], "fields": ["ip", "prefix"]}</script>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Нижний колонтитул">
+      <a href="../../about/">О нас</a>
+      <a href="../../contact/">Контакты</a>
+      <a href="../../privacy/">Конфиденциальность</a>
+      <a href="../../terms/">Условия</a>
+      <a href="../../disclaimer/">Отказ от ответственности</a>
+    </nav>
+    <span>Calculatorly — бесплатные калькуляторы, без регистрации. Домен calculatorly.online куплен; хостинг — отдельно.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+<script src="../../assets/js/calculatorly.js"></script>
+<script src="../../assets/js/engines-s3.js"></script>
+</body>
+</html>

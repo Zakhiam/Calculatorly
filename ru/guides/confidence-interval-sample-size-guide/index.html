@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Доверительные интервалы и размер выборки | Calculatorly</title>
+<meta name="description" content="Узнайте, как доверительный интервал строится по выборке и сколько людей нужно опросить при выбранных доверии и погрешности." />
+<link rel="canonical" href="https://calculatorly.online/ru/guides/confidence-interval-sample-size-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Руководства","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Доверительные интервалы и размер выборки — объяснение","item":"https://calculatorly.online/guides/confidence-interval-sample-size-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Вопрос","name":"Что означает 95%-й доверительный интервал?","acceptedAnswer":{"@type":"Ответ","text":"Это означает, что если бы та же выборка повторялась много раз, примерно 95 из 100 интервалов, посчитанных таким образом, содержали бы истинное среднее. Это не означает, что есть 95% вероятности, что именно этот интервал его содержит: истинное среднее фиксировано, а интервал — это оценка."}},{"@type":"Вопрос","name":"Почему большая выборка даёт более узкий интервал?","acceptedAnswer":{"@type":"Ответ","text":"Потому что стандартная ошибка — это стандартное отклонение, делённое на квадратный корень из размера выборки. Большая выборка делится на большее число, поэтому стандартная ошибка и погрешность уменьшаются, а интервал сужается."}},{"@type":"Вопрос","name":"Почему формула размера выборки предполагает, что половина людей отвечает так, а половина — иначе?","acceptedAnswer":{"@type":"Ответ","text":"Потому что разделение 50 на 50 — самый трудный случай для измерения, поэтому для него нужна самая большая выборка."}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Калькулятор<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Каждый калькулятор — с полным расчётом.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/confidence-interval-sample-size-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/confidence-interval-sample-size-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/confidence-interval-sample-size-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/confidence-interval-sample-size-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/confidence-interval-sample-size-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/confidence-interval-sample-size-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/confidence-interval-sample-size-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/confidence-interval-sample-size-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/confidence-interval-sample-size-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/confidence-interval-sample-size-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/confidence-interval-sample-size-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/confidence-interval-sample-size-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/confidence-interval-sample-size-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/confidence-interval-sample-size-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/confidence-interval-sample-size-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/confidence-interval-sample-size-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/confidence-interval-sample-size-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/confidence-interval-sample-size-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/confidence-interval-sample-size-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/confidence-interval-sample-size-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/confidence-interval-sample-size-guide/" hreflang="he">עברית</a> · <a href="./" hreflang="ru" aria-current="true">Русский</a> · <a href="../../../tr/guides/confidence-interval-sample-size-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/confidence-interval-sample-size-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/confidence-interval-sample-size-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/confidence-interval-sample-size-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/confidence-interval-sample-size-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/confidence-interval-sample-size-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/confidence-interval-sample-size-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/confidence-interval-sample-size-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/confidence-interval-sample-size-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/confidence-interval-sample-size-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Хлебные крошки">
+      <ol>
+        <li><a href="/ru/">Главная</a></li>
+        <li><a href="/ru/guides/">Руководства</a></li>
+        <li aria-current="page">Доверительные интервалы и размер выборки — объяснение</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Раздел: Математика</span>
+
+    <h1>Доверительные интервалы и размер выборки — объяснение</h1>
+    <p class="lede">Среднее по выборке — лишь оценка истинного среднего, поэтому одно число само по себе скрывает, насколько вы можете быть уверены. Доверительный интервал показывает диапазон, в котором, вероятно, находится истинное среднее, а инструмент размера выборки считает, сколько людей нужно опросить до начала, чтобы диапазон оказался настолько узким, насколько нужно. Оба инструмента используют одни и те же три z-значения: 1.645 для доверия 90%, 1.96 для 95% и 2.576 для 99%. Инструмент интервала округляет до 4 знаков после запятой (половина округляется вверх), а инструмент размера выборки всегда округляет вверх до целого человека, потому что опросить часть человека нельзя.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Краткий ответ</h2>
+      <p>Доверительный интервал — это среднее по выборке плюс-минус погрешность, где погрешность — это z-значение для уровня доверия, умноженное на стандартную ошибку. Например, при среднем 50, стандартном отклонении 5 и выборке 25 интервал при 95% доверия составит от 48.0400 до 51.9600.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Как строится доверительный интервал</h2>
+      <p>Сначала разделите стандартное отклонение на квадратный корень из размера выборки, чтобы получить стандартную ошибку. Стандартная ошибка показывает, насколько среднее выборки колебалось бы, если бы выборка повторялась. Затем умножьте стандартную ошибку на z-значение для уровня доверия, чтобы получить погрешность. Наконец, прибавьте и вычтите эту погрешность из среднего, чтобы получить нижний и верхний пределы. Более высокий уровень доверия даёт более широкий интервал, потому что z-значение растёт: интервал 99% для той же выборки — от 47.4240 до 52.5760.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Как считается размер выборки</h2>
+      <p>Инструмент размера выборки начинает с уровня достоверности и погрешности, используя самый осторожный случай, когда половина людей отвечает так, а половина — иначе, потому что разделение 50 на 50 — это самый трудный случай для измерения и требует самой большой выборки. Сначала он считает размер для бесконечной совокупности по формуле Кокрана: z-значение в квадрате, умноженное на 0.25 и делённое на квадрат погрешности. При достоверности 95% и погрешности 5% это даёт 384.16. Затем он уменьшает эту цифру с помощью поправки на конечную совокупность, которая учитывает размер реальной совокупности. Для совокупности 1,000 исправленный размер равен 277.74, что округляется вверх до 278 человек.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Как два инструмента сочетаются</h2>
+      <p>Два инструмента — это две стороны одного и того же компромисса. Большая выборка даёт более узкий интервал, потому что стандартная ошибка — это стандартное отклонение, делённое на квадратный корень из размера выборки: большая выборка делит на большее число, поэтому стандартная ошибка и погрешность уменьшаются. Более высокий уровень достоверности даёт более широкий интервал и требует большей выборки: 99% требует больше людей, чем 95%, при той же погрешности. Инструменту интервалов нужен размер выборки как минимум 2, а инструменту размера выборки нужна совокупность как минимум 10 и погрешность от 1% до 50%. Оба инструмента предполагают, что данные следуют примерно колоколообразной, нормальной форме, поэтому для малой выборки из данных, далёких от этой формы, интервал — лишь приблизительный ориентир.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Примеры расчёта: 95%-й интервал и опрос 1,000 человек</h2>
+      <ol class="steps">
+        <li>Доверительный интервал: начните со среднего по выборке 50, стандартного отклонения 5, размера выборки 25 и доверия 95%.</li>
+        <li>Найдите стандартную ошибку: 5, делённое на квадратный корень из 25, — это 5, делённое на 5, то есть 1.0000.</li>
+        <li>Найдите погрешность: 1.96 умножить на 1.0000 — это 1.9600, используя z-значение для 95% доверия.</li>
+        <li>Прибавьте и вычтите погрешность из среднего: 50 минус 1.9600 — это 48.0400, а 50 плюс 1.9600 — 51.9600. Значит, 95% доверительный интервал — от 48.0400 до 51.9600.</li>
+        <li>Размер выборки: начните с совокупности 1,000, достоверности 95% при z-значении 1.96 и погрешности 5%.</li>
+        <li class="ans">Посчитайте размер для бесконечной совокупности: 384.16. Учтите совокупность, чтобы получить 277.74, и округлите вверх до целого человека, чтобы получить 278. Итак, опросите 278 человек.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Часто задаваемые вопросы</h2>
+      <details>
+        <summary>Что означает 95%-й доверительный интервал?</summary>
+        <p>Это означает, что если бы та же выборка повторялась много раз, примерно 95 из 100 интервалов, посчитанных таким образом, содержали бы истинное среднее. Это не означает, что есть 95% вероятности, что именно этот интервал его содержит: истинное среднее фиксировано, а интервал — это оценка.</p>
+      </details>
+      <details>
+        <summary>Почему большая выборка даёт более узкий интервал?</summary>
+        <p>Потому что стандартная ошибка — это стандартное отклонение, делённое на квадратный корень из размера выборки. Большая выборка делится на большее число, поэтому стандартная ошибка и погрешность уменьшаются, а интервал сужается.</p>
+      </details>
+      <details>
+        <summary>Почему формула размера выборки предполагает, что половина людей отвечает так, а половина — иначе?</summary>
+        <p>Потому что разделение 50 на 50 — самый трудный случай для измерения, поэтому для него нужна самая большая выборка.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Используйте калькулятор</h2>
+      <p class="small">Посчитайте со своими числами — бесплатно, без регистрации:</p>
+      <ul class="related">
+        <li><a href="/ru/math/confidence-interval-calculator/">Калькулятор доверительного интервала<span class="d">Диапазон, в котором находится истинное среднее, при выбранном уровне достоверности.</span><span class="u mono">calculatorly.online/math/confidence-interval-calculator/</span></a></li>
+        <li><a href="/ru/math/sample-size-calculator/">Калькулятор размера выборки<span class="d">Сколько людей опросить при выбранной достоверности и погрешности.</span><span class="u mono">calculatorly.online/math/sample-size-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/ru/guides/">← Все руководства</a> · <a href="/ru/math/">Больше математических калькуляторов</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Нижний колонтитул">
+      <a href="../../about/">О нас</a>
+      <a href="../../contact/">Контакты</a>
+      <a href="../../privacy/">Конфиденциальность</a>
+      <a href="../../terms/">Условия</a>
+      <a href="../../disclaimer/">Отказ от ответственности</a>
+    </nav>
+    <span>Calculatorly — бесплатные калькуляторы, без регистрации. Домен calculatorly.online куплен; хостинг — отдельно.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

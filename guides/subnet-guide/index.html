@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Subnet Basics: Network, Broadcast and Hosts | Calculatorly</title>
+<meta name="description" content="Work out the network and broadcast addresses and the usable hosts for an IPv4 address and prefix length." />
+<link rel="canonical" href="https://calculatorly.online/guides/subnet-guide/" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Subnet basics: network, broadcast and hosts","item":"https://calculatorly.online/guides/subnet-guide/"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why are there 254 usable hosts in a /24, not 256?","acceptedAnswer":{"@type":"Answer","text":"Because two addresses are set aside: the network address itself (192.168.1.0) and the broadcast address (192.168.1.255). The 254 addresses between them, from 192.168.1.1 to 192.168.1.254, can be given to devices."}},{"@type":"Question","name":"What does the prefix length mean?","acceptedAnswer":{"@type":"Answer","text":"It is the number of bits in the network part of the address. A /24 keeps the first 24 bits as the network and leaves 8 bits for hosts, which is 256 addresses. A /16 leaves 16 bits for hosts, or 65,536 addresses."}},{"@type":"Question","name":"Does this work for IPv6?","acceptedAnswer":{"@type":"Answer","text":"No. This page covers IPv4 only, in dotted form such as 192.168.1.10. IPv6 addresses use a different form and are not accepted here."}}]}
+</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Calculator<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Every calculator, worked out in full.</div>
+  </header>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://calculatorly.online/">Home</a></li>
+        <li><a href="https://calculatorly.online/guides/">Guides</a></li>
+        <li aria-current="page">Subnet basics: network, broadcast and hosts</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Hub: Everyday</span>
+
+    <h1>Subnet basics: network, broadcast and hosts</h1>
+    <p class="lede">Every device on a network needs an address, and a subnet is a way of grouping those addresses. The prefix length says how much of the address names the network and how much is left for the devices on it. Get the split wrong, and a device ends up on the wrong network or with an address that belongs to no device at all.
+
+The Subnet Calculator works out the network address, the broadcast address and the usable host range from an IPv4 address and a prefix length, such as 24 for a /24 network. Type an IPv4 address in dotted form and the prefix length, and the answer appears as you type, with the subnet mask, the broadcast address and the usable hosts in the table underneath.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Quick answer</h2>
+      <p>A subnet splits an IPv4 address into a network part and a host part, using the prefix length. The address 192.168.1.10 with a /24 prefix sits on the network 192.168.1.0, with broadcast 192.168.1.255 and 254 usable hosts. Type an address and a prefix in the tool to work out your subnet.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>What a subnet is, and how the addresses are found</h2>
+      <p>A subnet splits an IPv4 address into a network part and a host part, using the prefix length. The subnet mask has 1 bits for the prefix length and 0 bits after it, so a /24 mask is 255.255.255.0. The network address is the address AND the subnet mask, keeping only the bits where both have a 1. The broadcast address is the network OR the NOT of the subnet mask. For 192.168.1.10 with a /24 prefix, the network is 192.168.1.10 AND 255.255.255.0, which is 192.168.1.0, and the broadcast is 192.168.1.0 OR 0.0.0.255, which is 192.168.1.255.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Usable hosts: why 254, not 256</h2>
+      <p>The usable hosts are the addresses between the network and the broadcast address. Two addresses are set aside: the network address itself, 192.168.1.0, and the broadcast address, 192.168.1.255. The 254 addresses between them, from 192.168.1.1 to 192.168.1.254, can be given to devices. The first usable host is the network address plus 1, and the last is the broadcast address minus 1, and the table under your result shows both. The prefix length is the number of bits in the network part of the address. A /24 keeps the first 24 bits as the network and leaves 8 bits for hosts, which is 256 addresses, while a /16 leaves 16 bits for hosts, or 65,536 addresses.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Limits: IPv4 only, and valid addresses only</h2>
+      <p>This page covers IPv4 only, in dotted form such as 192.168.1.10. IPv6 addresses use a different form and are not accepted here. Each of the four parts of the address must be a whole number from 0 to 255, and the prefix must be from 0 to 32. If you type an address that is not valid, for example 999.1.1.1, the page shows a message instead of a result. The calculation runs in your browser on your own device, and the address you type is not sent anywhere.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Worked example: 192.168.1.10/24</h2>
+      <ol class="steps">
+        <li>Subnet mask for /24: 255.255.255.0.</li>
+        <li>Network: 192.168.1.10 AND 255.255.255.0 is 192.168.1.0.</li>
+        <li>Broadcast: 192.168.1.0 OR 0.0.0.255 is 192.168.1.255.</li>
+        <li>Usable hosts: 256 minus 2 is 254, from 192.168.1.1 to 192.168.1.254.</li>
+        <li class="ans">Answer: 192.168.1.0/24. Try it in the tool: type 192.168.1.10 and 24, and the result line shows 192.168.1.0/24.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Frequently asked questions</h2>
+      <details>
+        <summary>Why are there 254 usable hosts in a /24, not 256?</summary>
+        <p>Because two addresses are set aside: the network address itself (192.168.1.0) and the broadcast address (192.168.1.255). The 254 addresses between them, from 192.168.1.1 to 192.168.1.254, can be given to devices.</p>
+      </details>
+      <details>
+        <summary>What does the prefix length mean?</summary>
+        <p>It is the number of bits in the network part of the address. A /24 keeps the first 24 bits as the network and leaves 8 bits for hosts, which is 256 addresses. A /16 leaves 16 bits for hosts, or 65,536 addresses.</p>
+      </details>
+      <details>
+        <summary>Does this work for IPv6?</summary>
+        <p>No. This page covers IPv4 only, in dotted form such as 192.168.1.10. IPv6 addresses use a different form and are not accepted here.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Use the calculator</h2>
+      <p class="small">Work it out with your own numbers &mdash; free, no sign-up:</p>
+      <ul class="related">
+        <li><a href="https://calculatorly.online/everyday/subnet-calculator/">Subnet Calculator<span class="d">Network address, broadcast address and usable hosts for an IPv4 subnet.</span><span class="u mono">calculatorly.online/everyday/subnet-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="https://calculatorly.online/guides/">&larr; All guides</a> &middot; <a href="https://calculatorly.online/everyday/">More Everyday calculators</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Footer">
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../terms/">Terms</a>
+      <a href="../../disclaimer/">Disclaimer</a>
+    </nav>
+    <span>Calculatorly — free calculators, no sign-up. The domain calculatorly.online is bought; hosting is separate.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

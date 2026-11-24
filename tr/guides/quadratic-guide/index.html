@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="açık" />
+<title>İkinci Dereceden Denklemler: Kökler ve Formül | Calculatorly</title>
+<meta name="description" content="ax kare artı bx artı c eşittir sıfır denkleminin köklerini kuadratik formülle bulun ve ne tür kökler bekleyeceğinizi görmek için diskriminantı okuyun." />
+<link rel="canonical" href="https://calculatorly.online/tr/guides/quadratic-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/quadratic-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana Sayfa","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Rehberler","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"İkinci Dereceden Denklemler: Kökler ve Formül","item":"https://calculatorly.online/guides/quadratic-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Soru","name":"İkinci dereceden bir denklemin kökü nedir?","acceptedAnswer":{"@type":"Cevap","text":"Kök, denklemi doğru yapan bir x değeridir: eğrinin x eksenini kestiği değer."}},{"@type":"Soru","name":"Gerçek kök olmadığında bu ne anlama gelir?","acceptedAnswer":{"@type":"Cevap","text":"Diskriminantın negatif olduğu anlamına gelir; bu yüzden karekökü gerçek bir sayı değildir ve eğri x eksenini hiç kesmez. Örneğin, x kare artı 1 eşittir sıfır denkleminin diskriminantı eksi 4'tür; bu yüzden hesaplayıcı gerçek kök olmadığını açıkça söyler."}},{"@type":"Soru","name":"Tekrarlanan kök nedir?","acceptedAnswer":{"@type":"Cevap","text":"Diskriminant tam olarak sıfır olduğunda olur: formülün artı ve eksi kısımları aynı değeri verir; bu yüzden iki kez sayılan tek bir kök vardır. Örneğin, x kare artı 2x artı 1 eşittir sıfır denkleminin tekrarlanan kökü x eşittir eksi 1.0000'dir."}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Hesaplayıcı<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Her hesaplayıcı, tam olarak hesaplanmış.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/quadratic-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/quadratic-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/quadratic-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/quadratic-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/quadratic-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/quadratic-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/quadratic-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/quadratic-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/quadratic-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/quadratic-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/quadratic-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/quadratic-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/quadratic-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/quadratic-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/quadratic-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/quadratic-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/quadratic-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/quadratic-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/quadratic-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/quadratic-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/quadratic-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/quadratic-guide/" hreflang="ru">Русский</a> · <a href="./" hreflang="tr" aria-current="true">Türkçe</a> · <a href="../../../cs/guides/quadratic-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/quadratic-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/quadratic-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/quadratic-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/quadratic-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/quadratic-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/quadratic-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/quadratic-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/quadratic-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Ekmek kırıntısı">
+      <ol>
+        <li><a href="/tr/">Ana Sayfa</a></li>
+        <li><a href="/tr/guides/">Rehberler</a></li>
+        <li aria-current="page">İkinci Dereceden Denklemler: Kökler ve Formül</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Merkez: Matematik</span>
+
+    <h1>İkinci Dereceden Denklemler: Kökler ve Formül</h1>
+    <p class="lede">İkinci dereceden bir denklem, x'in en yüksek kuvvetinin 2 olduğu denklemdir ve kökleri, denklemi doğru yapan x değerleridir. Grafikte, eğrinin x eksenini kestiği noktalardır. Tahminle bulmak yavaştır; bu yüzden ikinci dereceden formül, a sıfır olmadığı sürece a, b ve c'nin her değeri için işe yarayan doğrudan bir yol verir. Formülün anahtarı, karekök işaretinin altında yer alan b kare eksi 4ac olan diskriminanttır. Toplamı bitirmeden önce ne tür bir cevap olduğuna karar verir: pozitif iki farklı gerçek kök, sıfır bir tekrarlı kök ve negatif hiç gerçek kök olmadığı anlamına gelir. Sonuçlar yarı yukarı yuvarlanarak 4 ondalık basamağa yuvarlanır ve cevap yazdıkça görünür.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Hızlı cevap</h2>
+      <p>ax kare artı bx artı c eşittir sıfırın kökleri ikinci dereceden formülden gelir: x, eksi b artı ya da eksi b kare eksi 4ac'nin karekökü, hepsi 2a'ya bölünmüş halidir. Örneğin, x kare eksi 5x artı 6 eşittir sıfırın kökleri x eşittir 3.0000 ve x eşittir 2.0000'dir.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Diskriminant cevabı belirler</h2>
+      <p>Önce b kare eksi 4ac'yi hesaplayın. Pozitifse kare kökü gerçek bir sayıdır ve formüldeki artı-eksi iki farklı kök verir. Tam olarak sıfırsa artı ve eksi bölümleri aynı değeri verir; bu yüzden iki kez sayılan bir kök vardır. Negatifse kare kökü gerçek bir sayı değildir ve eğri x eksenini asla kesmez. x kare artı 1 eşittir sıfır için diskriminant eksi 4'tür; bu yüzden hesaplayıcı uydurma bir sayı vermek yerine gerçek kök olmadığını açıkça söyler.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>İkinci dereceden formülü kullanma</h2>
+      <p>Eksi b'yi alın, diskriminantın karekökünü ekleyin ya da çıkarın ve hepsini a'nın iki katına bölün. x kare eksi 5x artı 6 eşittir sıfır için a 1, b eksi 5 ve c 6'dır. Diskriminant 25 eksi 24, yani 1'dir ve karekökü 1'dir. Formül x eşittir 5 artı 1 bölü 2, yani 3 ve x eşittir 5 eksi 1 bölü 2, yani 2 verir. a sıfırsa denklem hiç ikinci dereceden değildir; doğrusal bir denklemdir ve hesaplayıcı sıfıra bölmek yerine a için sıfır olmayan bir değer isteyen açık bir mesaj gösterir.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Kökleri elle kontrol etme</h2>
+      <p>Her kökü denkleme geri koyun: sonuç sıfır olmalıdır. x kare eksi 5x artı 6 eşittir sıfırda x eşittir 3 için kontrol 9 eksi 15 artı 6, yani 0 olur. x eşittir 2 için kontrol 4 eksi 10 artı 6, yani yine 0 olur. İkisi de doğrulanır; bu yüzden iki kök de doğrudur. Bu kontrol, bir kök şaşırtıcı göründüğünde yapmaya değer, çünkü yanlış bir işareti ya da yanlış yazılmış bir sayıyı hemen yakalar. 1,000,000,000,000'e kadar sayılar kabul edilir ve boş bir kutu sonuç yerine açık bir mesaj gösterir.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Çalışılmış örnek: x kare eksi 5x artı 6 eşittir sıfır</h2>
+      <ol class="steps">
+        <li>Denklemle başlayın: a 1, b eksi 5, c 6'dır.</li>
+        <li>Diskriminantı bulun: b kare eksi 4ac, 25 eksi 24'tür; bu 1'dir.</li>
+        <li>Diskriminantın karekökünü alın: 1'in karekökü 1'dir.</li>
+        <li>Formülü uygulayın: x, 5 artı veya eksi 1'in 2'ye bölümüne eşittir; yani x, 6 bölü 2'ye eşittir; bu 3'tür ve x, 4 bölü 2'ye eşittir; bu 2'dir.</li>
+        <li class="ans">Cevap: kökler x eşittir 3.0000 ve x eşittir 2.0000'dir. Yukarıdaki araçta 1, eksi 5 ve 6 yazarak deneyin; sonuç satırı x = 3.0000, x = 2.0000 gösterir.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Sık sorulan sorular</h2>
+      <details>
+        <summary>İkinci dereceden bir denklemin kökü nedir?</summary>
+        <p>Kök, denklemi doğru yapan bir x değeridir: eğrinin x eksenini kestiği değer.</p>
+      </details>
+      <details>
+        <summary>Gerçek kök olmadığında bu ne anlama gelir?</summary>
+        <p>Diskriminantın negatif olduğu anlamına gelir; bu yüzden karekökü gerçek bir sayı değildir ve eğri x eksenini hiç kesmez. Örneğin, x kare artı 1 eşittir sıfır denkleminin diskriminantı eksi 4'tür; bu yüzden hesaplayıcı gerçek kök olmadığını açıkça söyler.</p>
+      </details>
+      <details>
+        <summary>Tekrarlanan kök nedir?</summary>
+        <p>Diskriminant tam olarak sıfır olduğunda olur: formülün artı ve eksi kısımları aynı değeri verir; bu yüzden iki kez sayılan tek bir kök vardır. Örneğin, x kare artı 2x artı 1 eşittir sıfır denkleminin tekrarlanan kökü x eşittir eksi 1.0000'dir.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Hesaplayıcıyı kullanın</h2>
+      <p class="small">Kendi sayılarınızla hesaplayın — ücretsiz, kayıt yok:</p>
+      <ul class="related">
+        <li><a href="/tr/math/quadratic-calculator/">İkinci Dereceden Denklem Hesaplayıcı<span class="d">ax kare artı bx artı c'nin gerçek kökleri, adım adım.</span><span class="u mono">calculatorly.online/math/quadratic-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/tr/guides/">← Tüm rehberler</a> · <a href="/tr/math/">Daha fazla Matematik hesaplayıcısı</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Altbilgi">
+      <a href="../../about/">Hakkında</a>
+      <a href="../../contact/">İletişim</a>
+      <a href="../../privacy/">Gizlilik</a>
+      <a href="../../terms/">Şartlar</a>
+      <a href="../../disclaimer/">Sorumluluk reddi</a>
+    </nav>
+    <span>Calculatorly — ücretsiz hesaplayıcılar, kayıt yok. calculatorly.online alan adı satın alındı; barındırma ayrıdır.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

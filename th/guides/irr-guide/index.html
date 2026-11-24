@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="เบา" />
+<title>คู่มือ IRR: อธิบายอัตราผลตอบแทนภายใน | Calculatorly</title>
+<meta name="description" content="เรียนรู้ว่าอัตราผลตอบแทนภายในหมายถึงอะไร หาอย่างไร และเมื่อใดที่ไม่มีคำตอบ" />
+<link rel="canonical" href="https://calculatorly.online/th/guides/irr-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/irr-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/irr-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/irr-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/irr-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/irr-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/irr-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/irr-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/irr-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/irr-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/irr-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/irr-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/irr-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/irr-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/irr-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/irr-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/irr-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/irr-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/irr-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/irr-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/irr-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/irr-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/irr-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/irr-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/irr-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/irr-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/irr-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/irr-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/irr-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/irr-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/irr-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/irr-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/irr-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"หน้าแรก","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"คู่มือ","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"อัตราผลตอบแทนภายในของการลงทุนคืออะไร?","item":"https://calculatorly.online/guides/irr-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"คำถาม","name":"อัตราผลตอบแทนภายในหมายถึงอะไรเป็นคำพูดง่าย ๆ?","acceptedAnswer":{"@type":"คำตอบ","text":"มันคือผลตอบแทนรายปีที่การลงทุนได้รับ เมื่อคำนึงถึงจังหวะเวลาของเงินแล้ว เงินที่ได้รับเร็วมีค่ามากกว่าเงินที่ได้รับช้า เพราะสามารถใช้ได้เร็วกว่า IRR คืออัตรารายปีเดียวที่ทำให้กระแสทั้งหมดสมดุล"}},{"@type":"คำถาม","name":"ทำไมกระแสเงินสดแรกจึงเป็นจำนวนติดลบ?","acceptedAnswer":{"@type":"คำตอบ","text":"เพราะมันคือเงินที่ออกไป จำนวนเงินที่คุณลงทุน กระแสเงินสดที่มาทีหลังคือเงินที่เข้ามา จึงเป็นบวก เครื่องคำนวณต้องการเครื่องหมายลบนั้นเพื่อแยกเงินลงทุนออกจากผลตอบแทน ถ้ากระแสเงินสดแรกไม่ติดลบ จะแสดงข้อความที่ชัดเจน"}},{"@type":"คำถาม","name":"IRR ต่างจาก ROI อย่างไร?","acceptedAnswer":{"@type":"คำตอบ","text":"ROI ดูเพียงกำไรทั้งหมดเทียบกับจำนวนเงินที่ลงทุน และไม่สนใจว่าเงินจะมาถึงเมื่อไร IRR คำนึงถึงจังหวะเวลา: เงินที่ได้กลับมาเร็วมีค่ามากกว่าเงินที่ได้กลับมาช้า เครื่องคำนวณ ROI ในไซต์นี้คำนวณผลรวมกำไรทั้งหมดแบบง่าย"}}]}</script>
+</head>
+<body class="hub-money">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">เครื่องคำนวณ<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">เครื่องคำนวณทุกตัว คำนวณให้ครบถ้วน</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/irr-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/irr-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/irr-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/irr-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/irr-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/irr-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/irr-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/irr-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/irr-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/irr-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/irr-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/irr-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/irr-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/irr-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/irr-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/irr-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/irr-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/irr-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/irr-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/irr-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/irr-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/irr-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/irr-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/irr-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/irr-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/irr-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/irr-guide/" hreflang="el">Ελληνικά</a> · <a href="./" hreflang="th" aria-current="true">ไทย</a> · <a href="../../../ms/guides/irr-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/irr-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/irr-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/irr-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="เส้นทางนำทาง">
+      <ol>
+        <li><a href="/th/">หน้าแรก</a></li>
+        <li><a href="/th/guides/">คู่มือ</a></li>
+        <li aria-current="page">อัตราผลตอบแทนภายในของการลงทุนคืออะไร?</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">ศูนย์รวม: การเงิน</span>
+
+    <h1>อัตราผลตอบแทนภายในของการลงทุนคืออะไร?</h1>
+    <p class="lede">IRR คือผลตอบแทนต่อปีที่การลงทุนทำได้ เมื่อคำนึงถึงจังหวะเวลาของเงิน เงินที่ได้รับเร็วมีค่ามากกว่าเงินที่ได้รับช้า เพราะนำไปใช้ได้เร็วกว่า IRR คืออัตราต่อปีเดียวที่ทำให้กระแสเงินทั้งหมดสมดุลกัน ไม่มีสูตรตรง ๆ สำหรับมัน ดังนั้นเครื่องคำนวณจึงหาค่าโดยการแคบอัตราลงทีละขั้น กรอกกระแสเงินสดตามลำดับ ปีละหนึ่งค่า คั่นด้วยเครื่องหมายจุลภาค กระแสแรกคือเงินที่ลงทุน ดังนั้นให้กรอกเป็นจำนวนติดลบ ตัวอย่างเช่น -1000, 300, 400, 500 ต้องมีกระแสเงินสดอย่างน้อย 2 ค่า และแต่ละค่าได้สูงสุด 1,000,000,000,000 ผลลัพธ์ถูกปัดเศษปัดขึ้นครึ่งหนึ่งเป็นทศนิยม 4 ตำแหน่ง</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>คำตอบด่วน</h2>
+      <p>อัตราผลตอบแทนภายในคืออัตราต่อปีที่ทำให้มูลค่าปัจจุบันของกระแสเงินสดทั้งหมดรวมกันเป็นศูนย์ ตัวอย่างเช่น การลงทุน 1,000.00 และได้รับ 300.00, 400.00 และ 500.00 ในสามปี ให้ผลตอบแทน 8.8963% ต่อปี กรอกกระแสเงินสดของคุณเองลงในเครื่องคำนวณ โดยใส่เงินลงทุนเป็นจำนวนติดลบ</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>สูตรเป็นคำพูดง่าย ๆ</h2>
+      <p>IRR คืออัตราต่อปี r ที่ทำให้ผลรวมของกระแสเงินสดแต่ละตัวหารด้วยหนึ่งบวก r ยกกำลังตามปีของมันเท่ากับศูนย์ ในรูปสัญลักษณ์ 0 = CF0 + CF1 / (1 + r) + CF2 / (1 + r) ยกกำลังสอง + CF3 / (1 + r) ยกกำลังสาม และต่อไปเรื่อย ๆ เครื่องคำนวณแก้สมการโดยการแบ่งครึ่ง แคบอัตราลงจนกว่ามูลค่าปัจจุบันสุทธิจะเป็นศูนย์ ไม่มีการนำอัตรามาจากที่อื่น: ใช้เพียงกระแสเงินสดที่คุณกรอกเท่านั้น</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>ตัวอย่างที่คำนวณไว้ถูกจำกัดอย่างไร</h2>
+      <p>เริ่มด้วยกระแสเงินสด: ปีที่ 0: -1,000.00 (ลงทุน) ปีที่ 1: 300.00 ปีที่ 2: 400.00 ปีที่ 3: 500.00 ทดสอบอัตรา 8.00%: 300.00 / 1.08 + 400.00 / 1.08 กำลังสอง + 500.00 / 1.08 กำลังสาม = 277.78 + 342.94 + 396.92 = 1,017.64 ซึ่งสูงกว่า 1,000.00 ดังนั้นอัตราที่แท้จริงสูงกว่า ทดสอบอัตรา 9.00%: 300.00 / 1.09 + 400.00 / 1.09 กำลังสอง + 500.00 / 1.09 กำลังสาม = 275.23 + 336.68 + 386.09 = 998.00 ซึ่งต่ำกว่า 1,000.00 ดังนั้นอัตราที่แท้จริงอยู่ระหว่าง 8.00% และ 9.00% การแคบช่วงทีละขั้นให้ 8.8963% ซึ่งกระแสที่คิดลดรวมกันได้พอดี 1,000.00</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>เมื่อไม่มี IRR และ IRR แตกต่างจาก ROI อย่างไร</h2>
+      <p>ถ้ากระแสเงินสดไม่เคยเปลี่ยนจากติดลบเป็นบวก จะไม่มีอัตราผลตอบแทนภายใน และเครื่องคำนวณจะบอกอย่างตรงไปตรงมาแทนการให้ตัวเลขที่แต่งขึ้น ตัวอย่างเช่น ถ้าทุกกระแสเป็นบวก จะไม่มีการลงทุนที่จะทำผลตอบแทน; ถ้าทุกกระแสเป็นลบ เงินจะไม่มีวันกลับมา ถ้ากระแสแรกไม่ติดลบ เครื่องคำนวณจะแสดงข้อความที่ชัดเจน เพราะต้องการเครื่องหมายลบนั้นเพื่อแยกการลงทุนออกจากผลตอบแทน การลงทุนอาจมี IRR มากกว่าหนึ่งค่าถ้ากระแสเงินสดเปลี่ยนเครื่องหมายมากกว่าหนึ่งครั้ง ตัวอย่างเช่น เงินออกมา เข้ามา แล้วออกไปอีก ในกรณีนั้นอาจมีมากกว่าหนึ่งอัตราที่ทำให้กระแสสมดุล และเครื่องคำนวณนี้ให้ค่าแรกที่หาได้ ROI ดูเพียงกำไรทั้งหมดเทียบกับจำนวนเงินที่ลงทุน และไม่สนใจว่าเงินจะมาถึงเมื่อไร IRR คำนึงถึงจังหวะเวลา: เงินที่ได้กลับมาเร็วมีค่ามากกว่าเงินที่ได้กลับมาช้า</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>ตัวอย่างที่คำนวณไว้: -1000, 300, 400, 500</h2>
+      <ol class="steps">
+        <li>เริ่มด้วยกระแสเงินสด: ปีที่ 0: -1,000.00 (ลงทุน) ปีที่ 1: 300.00 ปีที่ 2: 400.00 ปีที่ 3: 500.00</li>
+        <li>ทดสอบ 8.00%: ผลตอบแทนที่คิดลดรวมกันได้ 1,017.64 สูงกว่า 1,000.00 ดังนั้นอัตราที่แท้จริงสูงกว่า</li>
+        <li>ทดสอบ 9.00%: ผลตอบแทนที่คิดลดรวมกันได้ 998.00 ต่ำกว่า 1,000.00 ดังนั้นอัตราที่แท้จริงอยู่ระหว่าง 8.00% และ 9.00%</li>
+        <li class="ans">คำตอบ: การแคบช่วงทีละขั้นให้อัตราผลตอบแทนภายใน 8.8963% ต่อปี พิมพ์ -1000, 300, 400, 500 ในเครื่องคำนวณ IRR แล้วบรรทัดผลลัพธ์จะแสดง 8.8963%</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>คำถามที่พบบ่อย</h2>
+      <details>
+        <summary>อัตราผลตอบแทนภายในหมายถึงอะไรเป็นคำพูดง่าย ๆ?</summary>
+        <p>มันคือผลตอบแทนรายปีที่การลงทุนได้รับ เมื่อคำนึงถึงจังหวะเวลาของเงินแล้ว เงินที่ได้รับเร็วมีค่ามากกว่าเงินที่ได้รับช้า เพราะสามารถใช้ได้เร็วกว่า IRR คืออัตรารายปีเดียวที่ทำให้กระแสทั้งหมดสมดุล</p>
+      </details>
+      <details>
+        <summary>ทำไมกระแสเงินสดแรกจึงเป็นจำนวนติดลบ?</summary>
+        <p>เพราะมันคือเงินที่ออกไป จำนวนเงินที่คุณลงทุน กระแสเงินสดที่มาทีหลังคือเงินที่เข้ามา จึงเป็นบวก เครื่องคำนวณต้องการเครื่องหมายลบนั้นเพื่อแยกเงินลงทุนออกจากผลตอบแทน ถ้ากระแสเงินสดแรกไม่ติดลบ จะแสดงข้อความที่ชัดเจน</p>
+      </details>
+      <details>
+        <summary>IRR ต่างจาก ROI อย่างไร?</summary>
+        <p>ROI ดูเพียงกำไรทั้งหมดเทียบกับจำนวนเงินที่ลงทุน และไม่สนใจว่าเงินจะมาถึงเมื่อไร IRR คำนึงถึงจังหวะเวลา: เงินที่ได้กลับมาเร็วมีค่ามากกว่าเงินที่ได้กลับมาช้า เครื่องคำนวณ ROI ในไซต์นี้คำนวณผลรวมกำไรทั้งหมดแบบง่าย</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>ใช้เครื่องคำนวณ</h2>
+      <p class="small">คำนวณด้วยตัวเลขของคุณเอง — ฟรี ไม่ต้องสมัครสมาชิก:</p>
+      <ul class="related">
+        <li><a href="/th/money/irr-calculator/">เครื่องคำนวณ IRR<span class="d">อัตราผลตอบแทนรายปีของการลงทุนจากกระแสเงินสดของมัน</span><span class="u mono">calculatorly.online/money/irr-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/th/guides/">← คู่มือทั้งหมด</a> · <a href="/th/money/">เครื่องคำนวณการเงินอื่น ๆ</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="ส่วนท้าย">
+      <a href="../../about/">เกี่ยวกับ</a>
+      <a href="../../contact/">ติดต่อ</a>
+      <a href="../../privacy/">ความเป็นส่วนตัว</a>
+      <a href="../../terms/">เงื่อนไข</a>
+      <a href="../../disclaimer/">ข้อจำกัดความรับผิด</a>
+    </nav>
+    <span>Calculatorly — เครื่องคำนวณฟรี ไม่ต้องสมัครสมาชิก โดเมน calculatorly.online ซื้อแล้ว; โฮสติงแยกต่างหาก</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

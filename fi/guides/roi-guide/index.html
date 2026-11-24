@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="vaalea" />
+<title>ROI-opas: sijoitetun pääoman tuotto selitettynä | Calculatorly</title>
+<meta name="description" content="Opi, miten sijoitetun pääoman tuotto lasketaan, mitä negatiivinen tulos tarkoittaa, ja miten se eroaa IRR:stä." />
+<link rel="canonical" href="https://calculatorly.online/fi/guides/roi-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/roi-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/roi-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/roi-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/roi-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/roi-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/roi-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/roi-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/roi-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/roi-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/roi-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/roi-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/roi-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/roi-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/roi-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/roi-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/roi-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/roi-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/roi-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/roi-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/roi-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/roi-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/roi-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/roi-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/roi-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/roi-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/roi-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/roi-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/roi-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/roi-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/roi-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/roi-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/roi-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Etusivu","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Oppaat","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Mikä on tämän sijoituksen tuotto?","item":"https://calculatorly.online/guides/roi-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Kysymys","name":"Miten lasken ROI:n käsin?","acceptedAnswer":{"@type":"Vastaus","text":"Vähennä sijoitettu summa saadusta summasta saadaksesi voiton, jaa voitto sijoitetulla summalla, ja kerro sitten 100:lla. Esimerkiksi 1,250.00, joka saadaan 1,000.00 sijoituksesta, on 250.00 voitto, ja 250.00 / 1,000.00 x 100 = 25.00%."}},{"@type":"Kysymys","name":"Mitä negatiivinen ROI tarkoittaa?","acceptedAnswer":{"@type":"Vastaus","text":"Se tarkoittaa, että sijoitus menetti rahaa. Esimerkiksi 2,000.00 sijoittaminen ja 1,800.00 saaminen on 200.00 tappio, ja -200.00 / 2,000.00 x 100 = -10.00%. Negatiivinen tulos on todellinen vastaus, ei virhe."}},{"@type":"Kysymys","name":"Miten ROI eroaa IRR:stä?","acceptedAnswer":{"@type":"Vastaus","text":"ROI katsoo vain kokonaisvoittoa sijoitettua summaa vastaan, eikä huomioi, milloin raha saapuu. IRR ottaa ajoituksen huomioon: aikaisin takaisin saatu raha on arvokkaampaa kuin myöhään takaisin saatu raha. Tämän sivuston IRR-laskuri tekee ajoitusta huomioivan laskun."}}]}</script>
+</head>
+<body class="hub-money">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Laskuri<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Jokainen laskuri, laskettuna kokonaan.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/roi-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/roi-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/roi-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/roi-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/roi-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/roi-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/roi-guide/" hreflang="sv">Svenska</a> · <a href="./" hreflang="fi" aria-current="true">Suomi</a> · <a href="../../../ja/guides/roi-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/roi-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/roi-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/roi-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/roi-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/roi-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/roi-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/roi-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/roi-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/roi-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/roi-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/roi-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/roi-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/roi-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/roi-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/roi-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/roi-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/roi-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/roi-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/roi-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/roi-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/roi-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/roi-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/roi-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Murupolku">
+      <ol>
+        <li><a href="/fi/">Etusivu</a></li>
+        <li><a href="/fi/guides/">Oppaat</a></li>
+        <li aria-current="page">Mikä on tämän sijoituksen tuotto?</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Keskus: Raha</span>
+
+    <h1>Mikä on tämän sijoituksen tuotto?</h1>
+    <p class="lede">ROI mittaa voittoa sijoitettua rahaa vastaan, prosentteina. Positiivinen tulos on voitto; negatiivinen tulos on tappio. Se on yksinkertainen kokonaisvoittolasku: se katsoo vain kokonaisvoittoa sijoitettua summaa vastaan, eikä huomioi, milloin raha saapuu. Mitään korkoa tai hintaa ei oteta mistään muualta: vain kaksi kirjoittamaasi summaa käytetään. Tulokset pyöristetään puolikkaasta ylöspäin 2 desimaaliin, ja luvut enintään 1,000,000,000,000 hyväksytään.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Nopea vastaus</h2>
+      <p>Sijoitetun pääoman tuotto on voitto jaettuna sijoitetulla summalla, kerrottuna 100:lla. Esimerkiksi 1,000.00 sijoittaminen ja 1,250.00 saaminen on 250.00 voitto, ja 250.00 / 1,000.00 x 100 = 25.00%. Kirjoita sijoitettu summa ja saatu summa ROI-laskuriin.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Kaava selkein sanoin</h2>
+      <p>Vähennä sijoitettu summa saadusta summasta, jaa voitto sijoitetulla summalla, ja kerro sitten 100:lla. Symboleina ROI = ((saatu summa - sijoitettu summa) / sijoitettu summa) x 100. 1,000.00 sijoitettuna ja 1,250.00 saatuna voitto on 1,250.00 - 1,000.00 = 250.00. Jaa voitto sijoitetulla summalla: 250.00 / 1,000.00 = 0.25. Kerro 100:lla: 0.25 x 100 = 25.00, ja tulos on positiivinen, joten se on voitto.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Negatiivinen ROI, ja ROI yli 100%</h2>
+      <p>Negatiivinen ROI tarkoittaa, että sijoitus menetti rahaa. Esimerkiksi 2,000.00:n sijoittaminen ja 1,800.00:n saaminen takaisin on 200.00:n tappio, ja -200.00 / 2,000.00 x 100 = -10.00%. Negatiivinen tulos on oikea vastaus, ei virhe. ROI voi olla yli 100%: jos saatu määrä on yli kaksinkertainen sijoitettuun määrään, voitto on suurempi kuin itse sijoitus. Esimerkiksi 500.00:n sijoittaminen ja 1,500.00:n saaminen on 1,000.00:n voitto, mikä on 200.00% ROI.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Mitä ROI ei voi kertoa sinulle, ja nollasijoituksen tapaus</h2>
+      <p>ROI ei huomioi ajoitusta. Sijoitus, joka palauttaa rahasi yhdessä vuodessa, ja sijoitus, joka palauttaa sen kymmenessä vuodessa, voivat saada saman ROI:n, vaikka ensimmäinen on paljon parempi. Ajoitusta varten käytä IRR-laskuria, joka ottaa huomioon, milloin raha saapuu: aikaisin takaisin saatu raha on arvokkaampaa kuin myöhään takaisin saatu raha. Jos sijoitettu summa on nolla, tuottoa ei voida laskea, koska kaava jakaa sijoitetulla summalla ja nollalla jakamisella ei ole vastausta. Laskuri näyttää selkeän viestin keksityn luvun sijaan.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Työstetty esimerkki: sijoita 1,000.00, vastaanota 1,250.00</h2>
+      <ol class="steps">
+        <li>Aloita kahdesta summasta: sijoitettu 1,000.00, saatu 1,250.00.</li>
+        <li>Etsi voitto: 1,250.00 - 1,000.00 = 250.00.</li>
+        <li>Jaa voitto sijoitetulla määrällä: 250.00 / 1,000.00 = 0.25. Kerro 100:lla: 0.25 x 100 = 25.00.</li>
+        <li class="ans">Vastaus: sijoitetun pääoman tuotto on 25.00%. Kirjoita 1000 ja 1250 ROI-laskuriin, niin tulosrivi näyttää 25.00%.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Usein kysytyt kysymykset</h2>
+      <details>
+        <summary>Miten lasken ROI:n käsin?</summary>
+        <p>Vähennä sijoitettu summa saadusta summasta saadaksesi voiton, jaa voitto sijoitetulla summalla, ja kerro sitten 100:lla. Esimerkiksi 1,250.00, joka saadaan 1,000.00 sijoituksesta, on 250.00 voitto, ja 250.00 / 1,000.00 x 100 = 25.00%.</p>
+      </details>
+      <details>
+        <summary>Mitä negatiivinen ROI tarkoittaa?</summary>
+        <p>Se tarkoittaa, että sijoitus menetti rahaa. Esimerkiksi 2,000.00 sijoittaminen ja 1,800.00 saaminen on 200.00 tappio, ja -200.00 / 2,000.00 x 100 = -10.00%. Negatiivinen tulos on todellinen vastaus, ei virhe.</p>
+      </details>
+      <details>
+        <summary>Miten ROI eroaa IRR:stä?</summary>
+        <p>ROI katsoo vain kokonaisvoittoa sijoitettua summaa vastaan, eikä huomioi, milloin raha saapuu. IRR ottaa ajoituksen huomioon: aikaisin takaisin saatu raha on arvokkaampaa kuin myöhään takaisin saatu raha. Tämän sivuston IRR-laskuri tekee ajoitusta huomioivan laskun.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Käytä laskuria</h2>
+      <p class="small">Laske se omilla luvuillasi — ilmainen, ei rekisteröitymistä:</p>
+      <ul class="related">
+        <li><a href="/fi/money/roi-calculator/">ROI-laskuri<span class="d">Voitto prosentteina sijoitetusta määrästä.</span><span class="u mono">calculatorly.online/money/roi-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/fi/guides/">← Kaikki oppaat</a> · <a href="/fi/money/">Lisää Raha-laskureita</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Alatunniste">
+      <a href="../../about/">Tietoa</a>
+      <a href="../../contact/">Yhteystiedot</a>
+      <a href="../../privacy/">Tietosuoja</a>
+      <a href="../../terms/">Ehdot</a>
+      <a href="../../disclaimer/">Vastuuvapauslauseke</a>
+    </nav>
+    <span>Calculatorly — ilmaiset laskurit, ei rekisteröitymistä. Verkkotunnus calculatorly.online on ostettu; hosting on erillinen.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

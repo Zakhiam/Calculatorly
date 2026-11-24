@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="فاتح" />
+<title>حاسبة الشبكة الفرعية | Calculatorly</title>
+<meta name="description" content="احسب عناوين الشبكة والبث ونطاق المضيف لشبكة فرعية — صيغة ومثال محلول وتفصيل. مجانية، دون تسجيل، وإجابات أثناء الكتابة." />
+<link rel="canonical" href="https://calculatorly.online/ar/everyday/subnet-calculator/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"حاسبة الشبكة الفرعية","url":"https://calculatorly.online/everyday/subnet-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"أي (متصفح ويب)","browserRequirements":"يتطلب JavaScript","offers":{"@type":"عرض","price":"0","priceCurrency":"USD"},"provider":{"@type":"المنظمة","name":"Calculatorly","url":"https://calculatorly.online/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الصفحة الرئيسية","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"يومية","item":"https://calculatorly.online/everyday/"},{"@type":"ListItem","position":3,"name":"حاسبة الشبكة الفرعية","item":"https://calculatorly.online/everyday/subnet-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"سؤال","name":"لماذا يوجد 254 مضيفًا قابلًا للاستخدام في /24، وليس 256؟","acceptedAnswer":{"@type":"الإجابة","text":"لأن عنوانين محجوزان: عنوان الشبكة نفسه (192.168.1.0) وعنوان البث (192.168.1.255). ويمكن منح العناوين الـ 254 بينهما، من 192.168.1.1 إلى 192.168.1.254، للأجهزة."}},{"@type":"سؤال","name":"ماذا يعني طول البادئة؟","acceptedAnswer":{"@type":"الإجابة","text":"إنه عدد البتات في جزء الشبكة من العنوان. فـ /24 تحتفظ بأول 24 بتًا كشبكة وتترك 8 بتات للمضيفين، أي 256 عنوانًا. و/16 تترك 16 بتًا للمضيفين، أو 65,536 عنوانًا."}},{"@type":"سؤال","name":"ما أول وآخر عنوان قابل للاستخدام؟","acceptedAnswer":{"@type":"الإجابة","text":"الأول هو عنوان الشبكة زائد 1، والأخير هو عنوان البث ناقص 1. وفي /24 تبدأ بـ 192.168.1.0، هما 192.168.1.1 و192.168.1.254. ويعرض الجدول تحت نتيجتك كليهما."}},{"@type":"سؤال","name":"هل يعمل هذا مع IPv6؟","acceptedAnswer":{"@type":"الإجابة","text":"لا. فهذه الصفحة تغطي IPv4 فقط، بصيغة منقطة مثل 192.168.1.10. وتستخدم عناوين IPv6 صيغة مختلفة ولا تُقبل هنا."}},{"@type":"سؤال","name":"ماذا لو كتبت عنوانًا غير صالح؟","acceptedAnswer":{"@type":"الإجابة","text":"تعرض الصفحة رسالة بدلًا من نتيجة. ويجب أن يكون كل جزء من الأجزاء الأربعة عددًا صحيحًا من 0 إلى 255، والبادئة من 0 إلى 32."}},{"@type":"سؤال","name":"هل هذه الحاسبة مجانية، وهل أحتاج إلى التسجيل؟","acceptedAnswer":{"@type":"الإجابة","text":"نعم، إنها مجانية، ولا حاجة للتسجيل. ولا يُرفع شيء: فالحساب يعمل في متصفحك على جهازك، والعنوان الذي تكتبه لا يُرسل إلى أي مكان."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"كيفية استخدام حاسبة الشبكة الفرعية","step":[{"@type":"HowToStep","position":1,"text":"اكتب عنوان IPv4 بصيغة منقطة وطول البادئة، مثل 24 لشبكة /24. ولا يوجد زر حساب — فالإجابة تظهر أثناء الكتابة."},{"@type":"HowToStep","position":2,"text":"اقرأ سطر النتيجة لعنوان الشبكة."},{"@type":"HowToStep","position":3,"text":"تحقق من الشريط والجدول تحت النتيجة لمعرفة قناع الشبكة الفرعية وعنوان البث والمضيفين القابلين للاستخدام."}]}</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">حاسبة<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">كل حاسبة، محسوبة بالكامل.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../everyday/subnet-calculator/" hreflang="en">English</a> · <a href="../../../fr/everyday/subnet-calculator/" hreflang="fr">Français</a> · <a href="../../../de/everyday/subnet-calculator/" hreflang="de">Deutsch</a> · <a href="../../../no/everyday/subnet-calculator/" hreflang="no">Norsk</a> · <a href="../../../da/everyday/subnet-calculator/" hreflang="da">Dansk</a> · <a href="../../../nl/everyday/subnet-calculator/" hreflang="nl">Nederlands</a> · <a href="../../../sv/everyday/subnet-calculator/" hreflang="sv">Svenska</a> · <a href="../../../fi/everyday/subnet-calculator/" hreflang="fi">Suomi</a> · <a href="../../../ja/everyday/subnet-calculator/" hreflang="ja">日本語</a> · <a href="../../../es/everyday/subnet-calculator/" hreflang="es">Español</a> · <a href="../../../it/everyday/subnet-calculator/" hreflang="it">Italiano</a> · <a href="../../../ko/everyday/subnet-calculator/" hreflang="ko">한국어</a> · <a href="../../../pt/everyday/subnet-calculator/" hreflang="pt">Português</a> · <a href="../../../pl/everyday/subnet-calculator/" hreflang="pl">Polski</a> · <a href="../../../hi/everyday/subnet-calculator/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/everyday/subnet-calculator/" hreflang="ur">اردو</a> · <a href="../../../id/everyday/subnet-calculator/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/everyday/subnet-calculator/" hreflang="fil">Filipino</a> · <a href="../../../vi/everyday/subnet-calculator/" hreflang="vi">Tiếng Việt</a> · <a href="./" hreflang="ar" aria-current="true">العربية</a> · <a href="../../../he/everyday/subnet-calculator/" hreflang="he">עברית</a> · <a href="../../../ru/everyday/subnet-calculator/" hreflang="ru">Русский</a> · <a href="../../../tr/everyday/subnet-calculator/" hreflang="tr">Türkçe</a> · <a href="../../../cs/everyday/subnet-calculator/" hreflang="cs">Čeština</a> · <a href="../../../hu/everyday/subnet-calculator/" hreflang="hu">Magyar</a> · <a href="../../../ro/everyday/subnet-calculator/" hreflang="ro">Română</a> · <a href="../../../el/everyday/subnet-calculator/" hreflang="el">Ελληνικά</a> · <a href="../../../th/everyday/subnet-calculator/" hreflang="th">ไทย</a> · <a href="../../../ms/everyday/subnet-calculator/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/everyday/subnet-calculator/" hreflang="bn">বাংলা</a> · <a href="../../../ta/everyday/subnet-calculator/" hreflang="ta">தமிழ்</a> · <a href="../../../te/everyday/subnet-calculator/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/ar/">الصفحة الرئيسية</a></li>
+        <li><a href="/ar/everyday/">يومية</a></li>
+        <li aria-current="page">حاسبة الشبكة الفرعية</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">المركز: يومية</span>
+    
+    <h1>حاسبة الشبكة الفرعية</h1>
+
+    <section class="tool" aria-label="أداة حاسبة الشبكة الفرعية">
+      <p class="tool-q">ما عنوان الشبكة وعنوان البث لشبكة فرعية؟</p>
+      <div class="fields">
+      <div class="field">
+        <label for="in-ip">عنوان IPv4</label>
+        <input id="in-ip" type="text" value="192.168.1.10" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="in-prefix">طول البادئة (على سبيل المثال 24 لـ /24)</label>
+        <input id="in-prefix" type="number" inputmode="decimal" step="any" value="24" autocomplete="off" />
+      </div>
+      </div>
+
+      <div class="result-wrap" aria-live="polite">
+        <div class="stamp" id="stamp" aria-hidden="true" hidden>تم التحقق ✓</div>
+        <div class="result-label">النتيجة</div>
+        <div class="result" id="result">192.168.1.0/24</div>
+        <div class="result-sentence" id="sentence">الشبكة 192.168.1.0، البث 192.168.1.255، 254 مضيفًا قابلًا للاستخدام.</div>
+        <p class="msg" id="msg" hidden></p>
+      </div>
+      <ol class="howto">
+        <li><strong>اكتب عنوان IPv4 بصيغة منقطة وطول البادئة، مثل 24 لشبكة /24. ولا يوجد زر حساب — فالإجابة تظهر أثناء الكتابة.</strong></li>
+        <li><strong>اقرأ سطر النتيجة لعنوان الشبكة.</strong></li>
+        <li><strong>تحقق من الشريط والجدول تحت النتيجة لمعرفة قناع الشبكة الفرعية وعنوان البث والمضيفين القابلين للاستخدام.</strong></li>
+      </ol>
+      <p class="limit-note"><strong>الحد:</strong> عناوين IPv4 فقط، بصيغة منقطة (مثل 192.168.1.0/24). <strong>التقريب:</strong> كل نتيجة تستخدم إعدادًا افتراضيًا واحدًا مسمى — أعداد صحيحة، بلا منازل عشرية — في الإجابة والشريط والجدول. ويظهر ختم «تم التحقق» على صندوق النتيجة فقط بينما تظهر نتيجة صالحة.</p>
+    </section>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">2</span>إجابة سريعة</h2>
+      <p id="quick-answer">الشبكة الفرعية تقسّم عنوان IPv4 إلى جزء شبكة وجزء مضيف، باستخدام طول البادئة. العنوان 192.168.1.10 مع بادئة /24 يقع على الشبكة 192.168.1.0، مع بث 192.168.1.255 و254 مضيفًا قابلًا للاستخدام. اكتب عنوانًا وبادئة أعلاه لحساب شبكتك الفرعية.</p>
+    </section>
+
+    <section class="part" aria-labelledby="formulaH">
+      <h2 id="formulaH"><span class="no">3</span>الصيغة</h2>
+      <p>قناع الشبكة الفرعية له بتات 1 لطول البادئة وبتات 0 بعدها. وقناع /24 هو 255.255.255.0. والمضيفون القابلون للاستخدام هم العناوين بين عنوان الشبكة وعنوان البث.</p>
+      <div class="formula-box">
+        <strong>عنوان الشبكة — بالكلمات: خذ العنوان وقناع الشبكة الفرعية المصنوع من البادئة، واحتفظ فقط بالبتات حيث يوجد 1 في كليهما.</strong>
+        <span class="sym">الشبكة = العنوان AND قناع الشبكة الفرعية؛ البث = الشبكة OR (NOT قناع الشبكة الفرعية)</span>
+      </div>
+      <p class="small">مصدر الصيغة: حساب IPv4 بالبتات على العنوان والبادئة اللذين تكتبهما. وتغطي هذه الصفحة IPv4 فقط، بصيغة منقطة مثل 192.168.1.10.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">4</span>مثال محلول: 192.168.1.10/24</h2>
+      <ol class="steps">
+        <li>قناع الشبكة الفرعية لـ /24: 255.255.255.0.</li>
+        <li>الشبكة: 192.168.1.10 AND 255.255.255.0 = 192.168.1.0.</li>
+        <li>البث: 192.168.1.0 OR 0.0.0.255 = 192.168.1.255. المضيفون القابلون للاستخدام: 256 − 2 = 254.</li>
+        <li class="ans">الإجابة: 192.168.1.0/24.</li>
+      </ol>
+      <p class="small">جرّبها في الأداة أعلاه: اكتب 192.168.1.10 و24، وسيعرض سطر النتيجة 192.168.1.0/24.</p>
+    </section>
+
+    <section class="part" aria-labelledby="chartH">
+      <h2 id="chartH"><span class="no">5</span>نتيجتك، مرسومة</h2>
+      <p>هذا الشريط والجدول مرسومان من الأرقام التي كتبتها أعلاه. وغيّر رقمًا وسيتغيران معه.</p>
+      <div class="bar" role="img" id="bar" aria-label="شريط يعرض طول البادئة من أصل 32 بت">
+        <div class="seg-a" style="width:75%"></div>
+        <div class="seg-b"></div>
+      </div>
+      <div class="bar-legend">
+        <span><span class="swatch a"></span><span id="legend-a">الشبكة: 192.168.1.0</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">البث: 192.168.1.255</span></span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">جزء من مجموعك</th><th scope="col" class="num">القيمة</th></tr></thead>
+          <tbody id="break-body">
+            <tr><td>العنوان المعطى</td><td class="num">192.168.1.10</td></tr>
+            <tr><td>قناع الشبكة الفرعية</td><td class="num">255.255.255.0</td></tr>
+            <tr><td>عنوان الشبكة (نتيجتك)</td><td class="num">192.168.1.0/24</td></tr>
+            <tr><td>عنوان البث</td><td class="num">192.168.1.255</td></tr>
+            <tr><td>أول مضيف قابل للاستخدام</td><td class="num">192.168.1.1</td></tr>
+            <tr><td>آخر مضيف قابل للاستخدام</td><td class="num">192.168.1.254</td></tr>
+            <tr><td>مضيفون قابلون للاستخدام</td><td class="num">254</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>أسئلة عن الشبكة الفرعية</h2>
+      <details>
+        <summary>لماذا يوجد 254 مضيفًا قابلًا للاستخدام في /24، وليس 256؟</summary>
+        <p>لأن عنوانين محجوزان: عنوان الشبكة نفسه (192.168.1.0) وعنوان البث (192.168.1.255). ويمكن منح العناوين الـ 254 بينهما، من 192.168.1.1 إلى 192.168.1.254، للأجهزة.</p>
+      </details>
+      <details>
+        <summary>ماذا يعني طول البادئة؟</summary>
+        <p>إنه عدد البتات في جزء الشبكة من العنوان. فـ /24 تحتفظ بأول 24 بتًا كشبكة وتترك 8 بتات للمضيفين، أي 256 عنوانًا. و/16 تترك 16 بتًا للمضيفين، أو 65,536 عنوانًا.</p>
+      </details>
+      <details>
+        <summary>ما أول وآخر عنوان قابل للاستخدام؟</summary>
+        <p>الأول هو عنوان الشبكة زائد 1، والأخير هو عنوان البث ناقص 1. وفي /24 تبدأ بـ 192.168.1.0، هما 192.168.1.1 و192.168.1.254. ويعرض الجدول تحت نتيجتك كليهما.</p>
+      </details>
+      <details>
+        <summary>هل يعمل هذا مع IPv6؟</summary>
+        <p>لا. فهذه الصفحة تغطي IPv4 فقط، بصيغة منقطة مثل 192.168.1.10. وتستخدم عناوين IPv6 صيغة مختلفة ولا تُقبل هنا.</p>
+      </details>
+      <details>
+        <summary>ماذا لو كتبت عنوانًا غير صالح؟</summary>
+        <p>تعرض الصفحة رسالة بدلًا من نتيجة. ويجب أن يكون كل جزء من الأجزاء الأربعة عددًا صحيحًا من 0 إلى 255، والبادئة من 0 إلى 32.</p>
+      </details>
+      <details>
+        <summary>هل هذه الحاسبة مجانية، وهل أحتاج إلى التسجيل؟</summary>
+        <p>نعم، إنها مجانية، ولا حاجة للتسجيل. ولا يُرفع شيء: فالحساب يعمل في متصفحك على جهازك، والعنوان الذي تكتبه لا يُرسل إلى أي مكان.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="relatedH">
+      <h2 id="relatedH"><span class="no">7</span>أدوات ذات صلة</h2>
+      <p class="small">أدوات أخرى تتناسب مع هذه — لكل منها صفحتها الخاصة، ومهمة واحدة لكل صفحة:</p>
+      <ul class="related">
+        <li><a href="../../guides/subnet-guide/">تعلم كيف: أساسيات الشبكة الفرعية: الشبكة والبث والمضيفون<span class="d">احسب عناوين الشبكة والبث والمضيفين القابلين للاستخدام لعنوان IPv4 وطول بادئة.</span><span class="u mono">calculatorly.online/guides/subnet-guide/</span></a></li>
+        <li><a href="/ar/everyday/password-strength-calculator/">حاسبة قوة كلمة المرور<span class="d">قوة ووقت كسر كلمة مرور، تُفحص في متصفحك فقط.</span><span class="u mono">calculatorly.online/everyday/password-strength-calculator/</span></a></li>
+      </ul>
+    </section>
+
+    <section class="part" aria-labelledby="testsH">
+      <h2 id="testsH">حالات اختبار بإجابات معروفة — تُشغَّل مباشرة في هذه الصفحة</h2>
+      <p>يُحسب كل اختبار أدناه بالكود نفسه المستخدم في الحاسبة أعلاه، لحظة تحميل هذه الصفحة، ويُعلَّم «ناجح» أو «فاشل» مقابل إجابته المعروفة. وإذا أظهر أي صف «فاشل» يومًا، فالصفحة غير مكتملة.</p>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">اختبار</th><th scope="col">الإجابة المتوقعة</th><th scope="col">أعطت الحاسبة</th><th scope="col">النتيجة</th></tr></thead>
+          <tbody id="test-body">
+            <tr><td class="num" data-label="#">1</td><td data-label="اختبار">192.168.1.10/24</td><td class="num" data-label="الإجابة المتوقعة">192.168.1.0/24</td><td class="num" data-got data-label="أعطت الحاسبة">—</td><td data-label="النتيجة"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">2</td><td data-label="اختبار">10.0.0.5/8</td><td class="num" data-label="الإجابة المتوقعة">10.0.0.0/8</td><td class="num" data-got data-label="أعطت الحاسبة">—</td><td data-label="النتيجة"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">3</td><td data-label="اختبار">192.168.1.5/30</td><td class="num" data-label="الإجابة المتوقعة">192.168.1.4/30</td><td class="num" data-got data-label="أعطت الحاسبة">—</td><td data-label="النتيجة"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">4</td><td data-label="اختبار">مدخلات فارغة: العنوان تُرك فارغًا</td><td class="num" data-label="الإجابة المتوقعة">رسالة موجه، لا نتيجة، لا NaN</td><td class="num" data-got data-label="أعطت الحاسبة">—</td><td data-label="النتيجة"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">5</td><td data-label="اختبار">ليس عنوانًا صالحًا: 999.1.1.1</td><td class="num" data-label="الإجابة المتوقعة">هذا ليس عنوان IPv4 صالحًا.</td><td class="num" data-got data-label="أعطت الحاسبة">—</td><td data-label="النتيجة"><span class="chip run" data-chip>RUNNING</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px" id="test-summary">الاختبارات جارية…</p>
+    </section>
+
+    <section class="part" aria-labelledby="verdictH">
+      <h2 id="verdictH">سجل البناء — الحكم على هذه الأداة</h2>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">أداة</th><th scope="col">الحكم</th><th scope="col">المدخلات ← المخرجات</th><th scope="col">المكتبة / الطريقة</th><th scope="col">الحد أو الملاحظة المعروضة على الصفحة</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="num" data-label="#">1</td>
+              <td data-label="أداة">حاسبة الشبكة الفرعية</td>
+              <td data-label="الحكم"><strong>حقيقي في المتصفح</strong></td>
+              <td data-label="المدخلات ← المخرجات">عنوان IPv4 + طول بادئة ← الشبكة والبث ونطاق المضيفين القابلين للاستخدام</td>
+              <td data-label="المكتبة / الطريقة">لا مكتبة. حساب بتات جافاسكربت عادي في المتصفح</td>
+              <td data-label="الحد أو الملاحظة المعروضة على الصفحة">عناوين IPv4 فقط، بصيغة منقطة (مثل 192.168.1.0/24).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px"><strong>خطة هذه الأداة:</strong> صفحة واحدة فقط، في مركز الحياة اليومية، مبنية من القالب المشترك دون مكتبات ودون خادم. وعناصر الأمان التي تحتاج إلى خادم (تسجيل الدخول وقاعدة البيانات وقواعد كلمات المرور) غير قابلة للتطبيق — فهذه صفحة ثابتة بلا تسجيل دخول وبلا بيانات مخزنة.</p>
+    </section>
+    <script type="application/json" id="tool-config">{"tool": "subnet", "chart": "bar-table", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "مدخلات فارغة: العنوان تُرك فارغًا", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "empty", "expect_text": "رسالة موجه، لا نتيجة، لا NaN"}, {"label": "ليس عنوانًا صالحًا: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "invalid", "expect_text": "هذا ليس عنوان IPv4 صالحًا."}], "fields": ["ip", "prefix"]}</script>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="تذييل">
+      <a href="../../about/">حول</a>
+      <a href="../../contact/">اتصل بنا</a>
+      <a href="../../privacy/">الخصوصية</a>
+      <a href="../../terms/">الشروط</a>
+      <a href="../../disclaimer/">إخلاء مسؤولية</a>
+    </nav>
+    <span>Calculatorly — حاسبات مجانية، بدون تسجيل. النطاق calculatorly.online مشترى؛ والاستضافة منفصلة.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+<script src="../../assets/js/calculatorly.js"></script>
+<script src="../../assets/js/engines-s3.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="เบา" />
+<title>ช่วงความเชื่อมั่นและขนาดกลุ่มตัวอย่าง | Calculatorly</title>
+<meta name="description" content="เรียนรู้ว่าช่วงความเชื่อมั่นสร้างขึ้นอย่างไรจากกลุ่มตัวอย่าง และต้องสำรวจกี่คนสำหรับระดับความเชื่อมั่นและค่าคลาดเคลื่อนที่เลือก" />
+<link rel="canonical" href="https://calculatorly.online/th/guides/confidence-interval-sample-size-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"หน้าแรก","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"คู่มือ","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"อธิบายช่วงความเชื่อมั่นและขนาดกลุ่มตัวอย่าง","item":"https://calculatorly.online/guides/confidence-interval-sample-size-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"คำถาม","name":"ช่วงความเชื่อมั่น 95% หมายถึงอะไร?","acceptedAnswer":{"@type":"คำตอบ","text":"มันหมายความว่าถ้าการสุ่มตัวอย่างเดียวกันถูกทำซ้ำหลายครั้ง ช่วงประมาณ 95 จาก 100 ช่วงที่คำนวณด้วยวิธีนั้นจะเก็บค่าเฉลี่ยที่แท้จริงไว้ มันไม่ได้หมายความว่ามีโอกาส 95% ที่ช่วงนี้ช่วงเดียวจะเก็บมันไว้: ค่าเฉลี่ยที่แท้จริงคงที่ และช่วงคือค่าประมาณ"}},{"@type":"คำถาม","name":"ทำไมตัวอย่างที่ใหญ่กว่าจึงให้ช่วงที่แคบกว่า?","acceptedAnswer":{"@type":"คำตอบ","text":"เพราะค่าคลาดเคลื่อนมาตรฐานคือส่วนเบี่ยงเบนมาตรฐานหารด้วยรากที่สองของขนาดกลุ่มตัวอย่าง กลุ่มตัวอย่างที่ใหญ่ขึ้นหารด้วยตัวเลขที่ใหญ่ขึ้น ค่าคลาดเคลื่อนมาตรฐานและค่าคลาดเคลื่อนจึงลดลง และช่วงแคบลง"}},{"@type":"คำถาม","name":"ทำไมสูตรขนาดตัวอย่างจึงถือว่าผู้ตอบครึ่งหนึ่งตอบแบบหนึ่งและอีกครึ่งตอบอีกแบบ?","acceptedAnswer":{"@type":"คำตอบ","text":"เพราะการแบ่ง 50-50 เป็นกรณีที่วัดยากที่สุด จึงต้องการกลุ่มตัวอย่างที่ใหญ่ที่สุด"}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">เครื่องคำนวณ<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">เครื่องคำนวณทุกตัว คำนวณให้ครบถ้วน</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/confidence-interval-sample-size-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/confidence-interval-sample-size-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/confidence-interval-sample-size-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/confidence-interval-sample-size-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/confidence-interval-sample-size-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/confidence-interval-sample-size-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/confidence-interval-sample-size-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/confidence-interval-sample-size-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/confidence-interval-sample-size-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/confidence-interval-sample-size-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/confidence-interval-sample-size-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/confidence-interval-sample-size-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/confidence-interval-sample-size-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/confidence-interval-sample-size-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/confidence-interval-sample-size-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/confidence-interval-sample-size-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/confidence-interval-sample-size-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/confidence-interval-sample-size-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/confidence-interval-sample-size-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/confidence-interval-sample-size-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/confidence-interval-sample-size-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/confidence-interval-sample-size-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/confidence-interval-sample-size-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/confidence-interval-sample-size-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/confidence-interval-sample-size-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/confidence-interval-sample-size-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/confidence-interval-sample-size-guide/" hreflang="el">Ελληνικά</a> · <a href="./" hreflang="th" aria-current="true">ไทย</a> · <a href="../../../ms/guides/confidence-interval-sample-size-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/confidence-interval-sample-size-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/confidence-interval-sample-size-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/confidence-interval-sample-size-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="เส้นทางนำทาง">
+      <ol>
+        <li><a href="/th/">หน้าแรก</a></li>
+        <li><a href="/th/guides/">คู่มือ</a></li>
+        <li aria-current="page">อธิบายช่วงความเชื่อมั่นและขนาดกลุ่มตัวอย่าง</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">ศูนย์รวม: คณิตศาสตร์</span>
+
+    <h1>อธิบายช่วงความเชื่อมั่นและขนาดกลุ่มตัวอย่าง</h1>
+    <p class="lede">ค่าเฉลี่ยของกลุ่มตัวอย่างเป็นเพียงค่าประมาณของค่าเฉลี่ยจริง ดังนั้นตัวเลขเดียวเพียงอย่างเดียวจึงซ่อนว่าคุณมั่นใจได้แค่ไหน ช่วงความเชื่อมั่นแสดงช่วงที่ค่าเฉลี่ยจริงน่าจะอยู่ และเครื่องมือขนาดกลุ่มตัวอย่างคำนวณว่าคุณต้องสำรวจกี่คนก่อนเริ่ม เพื่อให้ช่วงแคบเท่าที่คุณต้องการ เครื่องมือทั้งสองใช้ค่า z สามค่าเดียวกัน: 1.645 สำหรับความเชื่อมั่น 90%, 1.96 สำหรับ 95% และ 2.576 สำหรับ 99% เครื่องมือช่วงปัดเศษแบบครึ่งขึ้นเป็นทศนิยม 4 ตำแหน่ง ส่วนเครื่องมือขนาดกลุ่มตัวอย่างปัดขึ้นเป็นจำนวนคนเต็มเสมอ เพราะคุณสำรวจคนเพียงบางส่วนไม่ได้</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>คำตอบด่วน</h2>
+      <p>ช่วงความเชื่อมั่นคือค่าเฉลี่ยของกลุ่มตัวอย่างบวกลบด้วยค่าคลาดเคลื่อน โดยค่าคลาดเคลื่อนคือค่า z ของระดับความเชื่อมั่นคูณด้วยค่าคลาดเคลื่อนมาตรฐาน ตัวอย่างเช่น ค่าเฉลี่ย 50 ส่วนเบี่ยงเบนมาตรฐาน 5 และกลุ่มตัวอย่าง 25 ให้ช่วง 95% ที่ 48.0400 ถึง 51.9600</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>ช่วงความเชื่อมั่นสร้างขึ้นอย่างไร</h2>
+      <p>ก่อนอื่นหารส่วนเบี่ยงเบนมาตรฐานด้วยรากที่สองของขนาดกลุ่มตัวอย่างเพื่อให้ได้ค่าคลาดเคลื่อนมาตรฐาน ค่าคลาดเคลื่อนมาตรฐานวัดว่าค่าเฉลี่ยของกลุ่มตัวอย่างจะแกว่งแค่ไหนถ้าการสุ่มตัวอย่างทำซ้ำ จากนั้นคูณค่าคลาดเคลื่อนมาตรฐานด้วยค่า z ของระดับความเชื่อมั่นเพื่อให้ได้ค่าคลาดเคลื่อน สุดท้าย บวกและลบค่าคลาดเคลื่อนนั้นจากค่าเฉลี่ยเพื่อให้ได้ขีดจำกัดล่างและขีดจำกัดบน ระดับความเชื่อมั่นที่สูงขึ้นให้ช่วงที่กว้างขึ้น เพราะค่า z เพิ่มขึ้น: ช่วง 99% จากกลุ่มตัวอย่างเดียวกันคือ 47.4240 ถึง 52.5760</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>ขนาดกลุ่มตัวอย่างคำนวณอย่างไร</h2>
+      <p>เครื่องมือขนาดตัวอย่างเริ่มจากระดับความเชื่อมั่นและค่าคลาดเคลื่อนที่ยอมรับได้ โดยใช้กรณีที่ระมัดระวังที่สุดที่ผู้ตอบครึ่งหนึ่งตอบแบบหนึ่งและอีกครึ่งตอบอีกแบบ เพราะการแบ่ง 50-50 เป็นกรณีที่วัดยากที่สุดและต้องการตัวอย่างมากที่สุด ขั้นแรกคำนวณขนาดสำหรับประชากรไม่จำกัดด้วยสูตรของ Cochran: ค่า z ยกกำลังสอง คูณ 0.25 หารด้วยค่าคลาดเคลื่อนยกกำลังสอง สำหรับความเชื่อมั่น 95% และค่าคลาดเคลื่อน 5% จะได้ 384.16 จากนั้นลดตัวเลขนั้นด้วยค่าปรับประชากรจำกัด ซึ่งคำนึงถึงขนาดของประชากรจริง สำหรับประชากร 1,000 คน ขนาดที่ปรับแล้วคือ 277.74 ซึ่งปัดขึ้นเป็น 278 คน</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>เครื่องมือทั้งสองทำงานร่วมกันอย่างไร</h2>
+      <p>เครื่องมือสองตัวเป็นสองด้านของการแลกเปลี่ยนเดียวกัน ตัวอย่างที่ใหญ่กว่าให้ช่วงที่แคบกว่า เพราะค่าคลาดเคลื่อนมาตรฐานคือส่วนเบี่ยงเบนมาตรฐานหารด้วยรากที่สองของขนาดตัวอย่าง: ตัวอย่างที่ใหญ่กว่าหารด้วยตัวเลขที่ใหญ่กว่า ดังนั้นค่าคลาดเคลื่อนมาตรฐานและค่าคลาดเคลื่อนจึงหดตัว ระดับความเชื่อมั่นที่สูงกว่าให้ช่วงที่กว้างกว่าและต้องการตัวอย่างที่ใหญ่กว่า: 99% ต้องการคนมากกว่า 95% สำหรับค่าคลาดเคลื่อนเดียวกัน เครื่องมือช่วงความเชื่อมั่นต้องการขนาดตัวอย่างอย่างน้อย 2 และเครื่องมือขนาดตัวอย่างต้องการประชากรอย่างน้อย 10 และค่าคลาดเคลื่อนระหว่าง 1% ถึง 50% เครื่องมือทั้งสองถือว่าข้อมูลเป็นไปตามรูปแบบระฆังคว่ำโดยประมาณ ดังนั้นสำหรับตัวอย่างเล็กจากข้อมูลที่ห่างจากรูปแบบนั้นมาก ช่วงจึงเป็นเพียงแนวทางคร่าว ๆ</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>ตัวอย่างที่คำนวณไว้: ช่วง 95% และแบบสำรวจ 1,000 คน</h2>
+      <ol class="steps">
+        <li>ช่วงความเชื่อมั่น: เริ่มต้นด้วยค่าเฉลี่ยของกลุ่มตัวอย่าง 50 ส่วนเบี่ยงเบนมาตรฐาน 5 ขนาดกลุ่มตัวอย่าง 25 และความเชื่อมั่น 95%</li>
+        <li>หาค่าคลาดเคลื่อนมาตรฐาน: 5 หารด้วยรากที่สองของ 25 คือ 5 หารด้วย 5 ซึ่งได้ 1.0000</li>
+        <li>หาค่าคลาดเคลื่อน: 1.96 คูณ 1.0000 ได้ 1.9600 โดยใช้ค่า z สำหรับความเชื่อมั่น 95%</li>
+        <li>บวกและลบค่าคลาดเคลื่อนจากค่าเฉลี่ย: 50 ลบ 1.9600 ได้ 48.0400 และ 50 บวก 1.9600 ได้ 51.9600 ดังนั้นช่วงความเชื่อมั่น 95% คือ 48.0400 ถึง 51.9600</li>
+        <li>ขนาดกลุ่มตัวอย่าง: เริ่มด้วยประชากร 1,000 ระดับความเชื่อมั่น 95% ด้วยค่า z ที่ 1.96 และค่าคลาดเคลื่อน 5%</li>
+        <li class="ans">คำนวณขนาดสำหรับประชากรไม่จำกัด: 384.16 คำนึงถึงประชากรเพื่อได้ 277.74 แล้วปัดขึ้นเป็นคนเต็มเพื่อได้ 278 ดังนั้นให้สำรวจ 278 คน</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>คำถามที่พบบ่อย</h2>
+      <details>
+        <summary>ช่วงความเชื่อมั่น 95% หมายถึงอะไร?</summary>
+        <p>มันหมายความว่าถ้าการสุ่มตัวอย่างเดียวกันถูกทำซ้ำหลายครั้ง ช่วงประมาณ 95 จาก 100 ช่วงที่คำนวณด้วยวิธีนั้นจะเก็บค่าเฉลี่ยที่แท้จริงไว้ มันไม่ได้หมายความว่ามีโอกาส 95% ที่ช่วงนี้ช่วงเดียวจะเก็บมันไว้: ค่าเฉลี่ยที่แท้จริงคงที่ และช่วงคือค่าประมาณ</p>
+      </details>
+      <details>
+        <summary>ทำไมตัวอย่างที่ใหญ่กว่าจึงให้ช่วงที่แคบกว่า?</summary>
+        <p>เพราะค่าคลาดเคลื่อนมาตรฐานคือส่วนเบี่ยงเบนมาตรฐานหารด้วยรากที่สองของขนาดกลุ่มตัวอย่าง กลุ่มตัวอย่างที่ใหญ่ขึ้นหารด้วยตัวเลขที่ใหญ่ขึ้น ค่าคลาดเคลื่อนมาตรฐานและค่าคลาดเคลื่อนจึงลดลง และช่วงแคบลง</p>
+      </details>
+      <details>
+        <summary>ทำไมสูตรขนาดตัวอย่างจึงถือว่าผู้ตอบครึ่งหนึ่งตอบแบบหนึ่งและอีกครึ่งตอบอีกแบบ?</summary>
+        <p>เพราะการแบ่ง 50-50 เป็นกรณีที่วัดยากที่สุด จึงต้องการกลุ่มตัวอย่างที่ใหญ่ที่สุด</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>ใช้เครื่องคำนวณ</h2>
+      <p class="small">คำนวณด้วยตัวเลขของคุณเอง — ฟรี ไม่ต้องสมัครสมาชิก:</p>
+      <ul class="related">
+        <li><a href="/th/math/confidence-interval-calculator/">เครื่องคำนวณช่วงความเชื่อมั่น<span class="d">ช่วงที่เก็บค่าเฉลี่ยที่แท้จริงไว้ ที่ระดับความเชื่อมั่นที่เลือก</span><span class="u mono">calculatorly.online/math/confidence-interval-calculator/</span></a></li>
+        <li><a href="/th/math/sample-size-calculator/">เครื่องคำนวณขนาดกลุ่มตัวอย่าง<span class="d">จำนวนคนที่จะสำรวจสำหรับระดับความเชื่อมั่นและค่าคลาดเคลื่อนที่เลือก</span><span class="u mono">calculatorly.online/math/sample-size-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/th/guides/">← คู่มือทั้งหมด</a> · <a href="/th/math/">เครื่องคำนวณคณิตศาสตร์อื่น ๆ</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="ส่วนท้าย">
+      <a href="../../about/">เกี่ยวกับ</a>
+      <a href="../../contact/">ติดต่อ</a>
+      <a href="../../privacy/">ความเป็นส่วนตัว</a>
+      <a href="../../terms/">เงื่อนไข</a>
+      <a href="../../disclaimer/">ข้อจำกัดความรับผิด</a>
+    </nav>
+    <span>Calculatorly — เครื่องคำนวณฟรี ไม่ต้องสมัครสมาชิก โดเมน calculatorly.online ซื้อแล้ว; โฮสติงแยกต่างหาก</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

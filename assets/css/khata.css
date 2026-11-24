@@ -59,6 +59,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   .sheet{margin:0 auto;padding:20px 16px 32px 44px}
   .sheet::before{left:26px}
   body{background:var(--paper)}
+  .field select,.country-switch select{font-size:15px;padding:10px 8px}
+  .keypad button{font-size:14px}
 }
 
 /* ---------- masthead ---------- */
@@ -118,6 +120,7 @@ p{margin:0 0 12px}
 .keypad button{
   font-family:"IBM Plex Mono",monospace;font-size:16px;font-weight:700;min-height:46px;
   background:var(--field);color:var(--ink);border:2px solid var(--ink);border-radius:2px;cursor:pointer;
+  min-width:0;overflow:hidden;
 }
 .keypad button:active{background:var(--paper-deep)}
 /* result box — the stamp is pressed onto its top-right corner, in the box's
@@ -189,6 +192,9 @@ th,td{border:1px solid rgba(35,40,29,.45);padding:8px 10px;text-align:left;verti
 th{background:var(--paper-deep);font-weight:800}
 td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
 .table-scroll{overflow-x:auto}
+/* Known-answer test tables: the Expected answer cell may wrap, so a long
+   expected value (Budget 50/30/20) never pushes the Result column off-screen. */
+table.stackable td[data-label="Expected answer"]{white-space:normal}
 @media (max-width:560px){ td.num,th.num{white-space:normal} }
 
 /* ---------- FAQ ---------- */

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="leve" />
+<title>Intervalos de Confiança e Tamanho da Amostra | Calculatorly</title>
+<meta name="description" content="Aprenda como um intervalo de confiança é construído a partir de uma amostra, e quantas pessoas inquirir para uma confiança e margem de erro escolhidas." />
+<link rel="canonical" href="https://calculatorly.online/pt/guides/confidence-interval-sample-size-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Intervalos de Confiança e Tamanho da Amostra Explicados","item":"https://calculatorly.online/guides/confidence-interval-sample-size-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Pergunta","name":"O que significa um intervalo de confiança de 95%?","acceptedAnswer":{"@type":"Resposta","text":"Significa que, se a mesma amostragem fosse repetida muitas vezes, cerca de 95 em cada 100 dos intervalos calculados dessa forma conteriam a verdadeira média. Não significa que há 95% de probabilidade de que este intervalo a contenha: a verdadeira média é fixa, e o intervalo é a estimativa."}},{"@type":"Pergunta","name":"Por que uma amostra maior dá um intervalo mais estreito?","acceptedAnswer":{"@type":"Resposta","text":"Porque o erro-padrão é o desvio-padrão dividido pela raiz quadrada do tamanho da amostra. Uma amostra maior divide por um número maior, por isso o erro-padrão e a margem de erro diminuem e o intervalo estreita."}},{"@type":"Pergunta","name":"Por que a fórmula do tamanho da amostra assume que metade das pessoas responde de cada forma?","acceptedAnswer":{"@type":"Resposta","text":"Porque uma divisão de 50-50 é o caso mais difícil de medir, por isso precisa da maior amostra."}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Calculadora<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Cada calculadora, calculada por completo.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/confidence-interval-sample-size-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/confidence-interval-sample-size-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/confidence-interval-sample-size-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/confidence-interval-sample-size-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/confidence-interval-sample-size-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/confidence-interval-sample-size-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/confidence-interval-sample-size-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/confidence-interval-sample-size-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/confidence-interval-sample-size-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/confidence-interval-sample-size-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/confidence-interval-sample-size-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/confidence-interval-sample-size-guide/" hreflang="ko">한국어</a> · <a href="./" hreflang="pt" aria-current="true">Português</a> · <a href="../../../pl/guides/confidence-interval-sample-size-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/confidence-interval-sample-size-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/confidence-interval-sample-size-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/confidence-interval-sample-size-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/confidence-interval-sample-size-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/confidence-interval-sample-size-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/confidence-interval-sample-size-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/confidence-interval-sample-size-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/confidence-interval-sample-size-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/confidence-interval-sample-size-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/confidence-interval-sample-size-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/confidence-interval-sample-size-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/confidence-interval-sample-size-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/confidence-interval-sample-size-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/confidence-interval-sample-size-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/confidence-interval-sample-size-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/confidence-interval-sample-size-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/confidence-interval-sample-size-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/confidence-interval-sample-size-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/pt/">Início</a></li>
+        <li><a href="/pt/guides/">Guias</a></li>
+        <li aria-current="page">Intervalos de Confiança e Tamanho da Amostra Explicados</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Centro: Matemática</span>
+
+    <h1>Intervalos de Confiança e Tamanho da Amostra Explicados</h1>
+    <p class="lede">Uma média da amostra é apenas uma estimativa da média verdadeira, por isso um único número por si só esconde o grau de certeza que pode ter. O intervalo de confiança mostra o intervalo em que a média verdadeira provavelmente se encontra, e a ferramenta de tamanho da amostra calcula quantas pessoas precisa de inquirir antes de começar, para que o intervalo fique tão estreito quanto precisa. Ambas as ferramentas usam os mesmos três valores z: 1.645 para 90% de confiança, 1.96 para 95% e 2.576 para 99%. A ferramenta de intervalo arredonda, com metades para cima, para 4 casas decimais, enquanto a ferramenta de tamanho da amostra arredonda sempre para cima para uma pessoa inteira, porque não pode inquirir parte de uma pessoa.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Resposta rápida</h2>
+      <p>Um intervalo de confiança é a média da amostra mais ou menos uma margem de erro, em que a margem é o valor z do nível de confiança vezes o erro-padrão. Por exemplo, uma média de 50 com um desvio-padrão de 5 e uma amostra de 25 dá um intervalo de 95% de 48.0400 a 51.9600.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Como se constrói um intervalo de confiança</h2>
+      <p>Primeiro divida o desvio-padrão pela raiz quadrada do tamanho da amostra para obter o erro-padrão. O erro-padrão mede quanto a média da amostra variaria se a amostragem fosse repetida. Depois multiplique o erro-padrão pelo valor z do nível de confiança para obter a margem de erro. Por fim, some e subtraia essa margem à média para obter os limites inferior e superior. Um nível de confiança mais alto dá um intervalo mais largo, porque o valor z cresce: um intervalo de 99% da mesma amostra é 47.4240 a 52.5760.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Como se calcula um tamanho de amostra</h2>
+      <p>A ferramenta de tamanho da amostra começa no nível de confiança e na margem de erro, usando o caso mais prudente em que metade das pessoas responde de cada forma, porque uma divisão de 50-50 é o caso mais difícil de medir e precisa da maior amostra. Primeiro calcula o tamanho para uma população infinita com a fórmula de Cochran: o valor z ao quadrado vezes 0.25, dividido pela margem de erro ao quadrado. Para confiança de 95% e uma margem de 5%, isso dá 384.16. Depois reduz esse valor com a correção de população finita, que tem em conta o tamanho da população real. Para uma população de 1,000, o tamanho corrigido é 277.74, que arredonda para cima para 278 pessoas.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Como as duas ferramentas se encaixam</h2>
+      <p>As duas ferramentas são dois lados da mesma troca. Uma amostra maior dá um intervalo mais estreito, porque o erro-padrão é o desvio-padrão dividido pela raiz quadrada do tamanho da amostra: uma amostra maior divide por um número maior, por isso o erro-padrão e a margem encolhem. Um nível de confiança mais alto dá um intervalo mais largo e precisa de uma amostra maior: 99% precisa de mais pessoas do que 95% para a mesma margem. A ferramenta de intervalo precisa de um tamanho de amostra de pelo menos 2, e a ferramenta de tamanho da amostra precisa de uma população de pelo menos 10 e uma margem de erro entre 1% e 50%. Ambas as ferramentas pressupõem que os dados seguem um padrão aproximadamente em forma de sino, normal, por isso para uma amostra pequena de dados muito afastados dessa forma o intervalo é apenas um guia aproximado.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Exemplos resolvidos: um intervalo de 95%, e um inquérito de 1,000 pessoas</h2>
+      <ol class="steps">
+        <li>Intervalo de confiança: comece com uma média da amostra de 50, um desvio-padrão de 5, um tamanho de amostra de 25 e 95% de confiança.</li>
+        <li>Encontre o erro-padrão: 5 dividido pela raiz quadrada de 25 é 5 dividido por 5, que é 1.0000.</li>
+        <li>Encontre a margem de erro: 1.96 vezes 1.0000 é 1.9600, usando o valor z para 95% de confiança.</li>
+        <li>Some e subtraia a margem à média: 50 menos 1.9600 é 48.0400, e 50 mais 1.9600 é 51.9600. Por isso, o intervalo de confiança de 95% é de 48.0400 a 51.9600.</li>
+        <li>Tamanho da amostra: comece com uma população de 1,000, confiança de 95% com um valor z de 1.96 e uma margem de erro de 5%.</li>
+        <li class="ans">Calcule o tamanho para uma população infinita: 384.16. Considere a população para obter 277.74, e arredonde para cima para uma pessoa inteira para obter 278. Por isso, inquira 278 pessoas.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Perguntas frequentes</h2>
+      <details>
+        <summary>O que significa um intervalo de confiança de 95%?</summary>
+        <p>Significa que, se a mesma amostragem fosse repetida muitas vezes, cerca de 95 em cada 100 dos intervalos calculados dessa forma conteriam a verdadeira média. Não significa que há 95% de probabilidade de que este intervalo a contenha: a verdadeira média é fixa, e o intervalo é a estimativa.</p>
+      </details>
+      <details>
+        <summary>Por que uma amostra maior dá um intervalo mais estreito?</summary>
+        <p>Porque o erro-padrão é o desvio-padrão dividido pela raiz quadrada do tamanho da amostra. Uma amostra maior divide por um número maior, por isso o erro-padrão e a margem de erro diminuem e o intervalo estreita.</p>
+      </details>
+      <details>
+        <summary>Por que a fórmula do tamanho da amostra assume que metade das pessoas responde de cada forma?</summary>
+        <p>Porque uma divisão de 50-50 é o caso mais difícil de medir, por isso precisa da maior amostra.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Use a calculadora</h2>
+      <p class="small">Calcule com os seus próprios números — grátis, sem registo:</p>
+      <ul class="related">
+        <li><a href="/pt/math/confidence-interval-calculator/">Calculadora de Intervalo de Confiança<span class="d">Intervalo que contém a verdadeira média, com um nível de confiança escolhido.</span><span class="u mono">calculatorly.online/math/confidence-interval-calculator/</span></a></li>
+        <li><a href="/pt/math/sample-size-calculator/">Calculadora de Tamanho da Amostra<span class="d">Pessoas a inquirir para uma confiança e margem de erro escolhidas.</span><span class="u mono">calculatorly.online/math/sample-size-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/pt/guides/">← Todos os guias</a> · <a href="/pt/math/">Mais calculadoras de Matemática</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Rodapé">
+      <a href="../../about/">Sobre</a>
+      <a href="../../contact/">Contacto</a>
+      <a href="../../privacy/">Privacidade</a>
+      <a href="../../terms/">Termos</a>
+      <a href="../../disclaimer/">Aviso legal</a>
+    </nav>
+    <span>Calculatorly — calculadoras gratuitas, sem registo. O domínio calculatorly.online está comprado; o alojamento é separado.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

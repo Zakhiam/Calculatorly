@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>2つの日付の間の日数と営業日 | Calculatorly</title>
+<meta name="description" content="2つの日付の間の日数を数え、月曜日から金曜日の営業日を計算し、稼働日では祝日を差し引きます。" />
+<link rel="canonical" href="https://calculatorly.online/ja/guides/date-business-working-days-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/date-business-working-days-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"ガイド","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"2つの日付の間の日数、営業日、稼働日","item":"https://calculatorly.online/guides/date-business-working-days-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"質問","name":"数え方には開始日と終了日が含まれていますか？","acceptedAnswer":{"@type":"答え","text":"ツールによります。日付計算機は、最初の日から2番目の日までの日数を数えるので、11月11日から12月11日は31日ではなく30日です。営業日計算機と稼働日計算機は、両端の日が平日の場合、両方を数えるので、月曜日から金曜日は5営業日です。"}},{"@type":"質問","name":"週末の祝日は数えるべきですか？","acceptedAnswer":{"@type":"答え","text":"いいえ。土曜日や日曜日の祝日は、すでに週末の日として差し引かれています。稼働日計算機では、範囲内の月曜日から金曜日にあたる祝日だけを数えてください。"}},{"@type":"質問","name":"開始日が終了日より後になることはありますか？","acceptedAnswer":{"@type":"答え","text":"いいえ。開始日が終了日より後の場合、ページは結果の代わりにメッセージを表示します。日付を入れ替えて、もう一度試してください。"}}]}</script>
+</head>
+<body class="hub-date-time">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">計算機<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">すべての計算機を、計算過程も含めて。</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/date-business-working-days-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/date-business-working-days-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/date-business-working-days-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/date-business-working-days-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/date-business-working-days-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/date-business-working-days-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/date-business-working-days-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/date-business-working-days-guide/" hreflang="fi">Suomi</a> · <a href="./" hreflang="ja" aria-current="true">日本語</a> · <a href="../../../es/guides/date-business-working-days-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/date-business-working-days-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/date-business-working-days-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/date-business-working-days-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/date-business-working-days-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/date-business-working-days-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/date-business-working-days-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/date-business-working-days-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/date-business-working-days-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/date-business-working-days-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/date-business-working-days-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/date-business-working-days-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/date-business-working-days-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/date-business-working-days-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/date-business-working-days-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/date-business-working-days-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/date-business-working-days-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/date-business-working-days-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/date-business-working-days-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/date-business-working-days-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/date-business-working-days-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/date-business-working-days-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/date-business-working-days-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="パンくずリスト">
+      <ol>
+        <li><a href="/ja/">ホーム</a></li>
+        <li><a href="/ja/guides/">ガイド</a></li>
+        <li aria-current="page">2つの日付の間の日数、営業日、稼働日</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">ハブ：日付と時刻</span>
+
+    <h1>2つの日付の間の日数、営業日、稼働日</h1>
+    <p class="lede">日数を数えるのは簡単そうですが、答えは数えるものによって変わります。2つの日付の間の日数を素直に数えるのと、週末を除いた稼働週だけを数えるのは別です。さらに、真の稼働日数では祝日も差し引きます。祝日は国や年によって日付が違います。これら3つの計算機は日付と時刻のハブに並んでいて、それぞれ1つの仕事をします。3つとも1900年から2100年までの日付に対応し、ブラウザで動き、何も送信されず、計算ボタンを押さなくても入力すると答えが表示されます。</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>簡単な答え</h2>
+      <p>3つのつながったツールが、3つの日付の仕事をまかないます。日付計算機は、2つの日付の間の日数を数え、ある日付の前後の日付を計算します。営業日計算機は、月曜日から金曜日を数え、両端の日を含めます。稼働日計算機は同じことを行い、さらに入力した祝日を差し引きます。</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>2つの日付の間の日数</h2>
+      <p>日付計算機は、実際のカレンダーで、うるう日を含め、最初の日から2番目の日までの日数を数え、また日付の前後の日数を計算します。たとえば、2026年11月11日から2026年12月11日までは30日で、2026年11月11日の30日後は2026年12月11日、30日前は2026年10月12日です。数え方には両端の日が含まれないので、11月11日から12月11日は30日で、31日ではありません。両端の日を両方数えたい場合は、答えに1を加えてください。うるう年の2月は29日あるので、2024年2月28日から2024年3月1日までは2日ですが、うるう年でない場合は1日です。最大36,500日（約100年）まで加えることができます。それより大きい数字は、1900年から2100年の範囲を超えてしまうからです。</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>営業日：月曜日から金曜日</h2>
+      <p>営業日は月曜日から金曜日で、両端の日付は数えます。2026年11月2日（月曜日）から2026年11月6日（金曜日）までは5営業日です。合計の日数が5日で、週末の日がないからです。月曜日から金曜日までの範囲は4営業日ではなく5営業日です。開始日と終了日が平日の場合、両方とも数えるからです。週末だけの範囲には営業日がありません。2026年11月7日（土曜日）から11月8日（日曜日）までは0営業日で、これは正しい答えであってエラーではありません。祝日はここでは差し引かないので、平日の祝日もこのページでは営業日として数えます。</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>稼働日：祝日を差し引いたもの</h2>
+      <p>稼働日計算機は、営業日の数から始めて、入力した祝日を差し引きます。2026年11月2日月曜日から2026年11月6日金曜日までは5営業日で、祝日1日を差し引くと4稼働日です。範囲内の平日にあたる祝日だけを数えてください。土曜日や日曜日の祝日は、すでに週末の日として差し引かれているからです。祝日のリストは組み込まれていません。祝日は国や年によって異なるので、自分で数字を入力します。祝日が営業日より多い場合、ページは結果の代わりにメッセージを表示します。数え方が0を下回ることはできないからです。</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>計算例：2026年11月2日から2026年11月6日まで、祝日1日</h2>
+      <ol class="steps">
+        <li>日付から始めます。開始2026年11月2日、終了2026年11月6日、範囲内の祝日1日。</li>
+        <li>合計の日数を数えます。両端の日付を含めて5日、月曜日から金曜日です。</li>
+        <li>週末の日を差し引きます。0日なので、営業日は5日です。</li>
+        <li>祝日を差し引きます。5 − 1 = 4稼働日です。</li>
+        <li class="ans">答え：稼働日4日です。稼働日計算ツールで2026年11月2日、2026年11月6日、祝日1日と入力すると、結果の行に稼働日4日と表示されます。</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>よくある質問</h2>
+      <details>
+        <summary>数え方には開始日と終了日が含まれていますか？</summary>
+        <p>ツールによります。日付計算機は、最初の日から2番目の日までの日数を数えるので、11月11日から12月11日は31日ではなく30日です。営業日計算機と稼働日計算機は、両端の日が平日の場合、両方を数えるので、月曜日から金曜日は5営業日です。</p>
+      </details>
+      <details>
+        <summary>週末の祝日は数えるべきですか？</summary>
+        <p>いいえ。土曜日や日曜日の祝日は、すでに週末の日として差し引かれています。稼働日計算機では、範囲内の月曜日から金曜日にあたる祝日だけを数えてください。</p>
+      </details>
+      <details>
+        <summary>開始日が終了日より後になることはありますか？</summary>
+        <p>いいえ。開始日が終了日より後の場合、ページは結果の代わりにメッセージを表示します。日付を入れ替えて、もう一度試してください。</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>計算機を使う</h2>
+      <p class="small">自分の数字で計算してください。無料、登録不要：</p>
+      <ul class="related">
+        <li><a href="/ja/date-time/date-calculator/">日付計算機<span class="d">日付に日数を加えたり引いたりして、新しい日付を確認できます。</span><span class="u mono">calculatorly.online/date-time/date-calculator/</span></a></li>
+        <li><a href="/ja/date-time/business-days-calculator/">営業日計算機<span class="d">2つの日付の間の稼働日。週末を飛ばします。</span><span class="u mono">calculatorly.online/date-time/business-days-calculator/</span></a></li>
+        <li><a href="/ja/date-time/working-days-between-calculator/">稼働日計算機<span class="d">2つの日付の間の稼働日。祝日リスト付き。</span><span class="u mono">calculatorly.online/date-time/working-days-between-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/ja/guides/">← すべてのガイド</a> · <a href="/ja/date-time/">その他の日付と時刻の計算機</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="フッター">
+      <a href="../../about/">このサイトについて</a>
+      <a href="../../contact/">お問い合わせ</a>
+      <a href="../../privacy/">プライバシー</a>
+      <a href="../../terms/">利用規約</a>
+      <a href="../../disclaimer/">免責事項</a>
+    </nav>
+    <span>Calculatorly — 無料計算機、登録不要。ドメインcalculatorly.onlineは購入済み。ホスティングは別です。</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

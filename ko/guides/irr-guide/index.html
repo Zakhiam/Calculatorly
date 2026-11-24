@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="너비=장치 너비, 초기 크기=1, 뷰포트-맞춤=커버" />
+<meta name="color-scheme" content="빛" />
+<title>IRR 가이드: 내부 수익률 설명 | Calculatorly</title>
+<meta name="description" content="내부수익률이 무엇을 의미하는지, 어떻게 발견되는지, 답이 없는 경우를 알아보세요." />
+<link rel="canonical" href="https://calculatorly.online/ko/guides/irr-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/irr-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/irr-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/irr-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/irr-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/irr-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/irr-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/irr-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/irr-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/irr-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/irr-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/irr-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/irr-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/irr-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/irr-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/irr-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/irr-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/irr-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/irr-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/irr-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/irr-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/irr-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/irr-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/irr-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/irr-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/irr-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/irr-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/irr-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/irr-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/irr-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/irr-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/irr-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/irr-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"탐색경로 목록","itemListElement":[{"@type":"목록항목","position":1,"name":"홈","item":"https://calculatorly.online/"},{"@type":"목록항목","position":2,"name":"가이드","item":"https://calculatorly.online/guides/"},{"@type":"목록항목","position":3,"name":"투자의 내부 수익률은 무엇입니까?","item":"https://calculatorly.online/guides/irr-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQ페이지","mainEntity":[{"@type":"질문","name":"내부수익률은 쉽게 말하면 무엇을 의미하나요?","acceptedAnswer":{"@type":"답변","text":"돈의 타이밍을 고려하면 투자가 얻는 연간 수익입니다. 늦게 받은 돈보다 일찍 받은 돈이 더 빨리 사용될 수 있기 때문이다. IRR은 모든 흐름의 균형을 맞추는 단일 연간 요율입니다."}},{"@type":"질문","name":"첫 번째 현금 흐름이 음수인 이유는 무엇입니까?","acceptedAnswer":{"@type":"답변","text":"돈이 나가는 것이기 때문에, 투자한 금액. 나중의 흐름은 돈이 들어오는 것이므로 긍정적입니다. 계산기에는 수익과 투자를 구분하기 위해 마이너스 기호가 필요합니다. 첫 번째 흐름이 부정적이지 않으면 명확한 메시지가 표시됩니다."}},{"@type":"질문","name":"IRR은 ROI와 어떻게 다릅니까?","acceptedAnswer":{"@type":"답변","text":"ROI는 투자한 금액에 대한 총 이익만을 보고 돈이 들어오는 시기는 무시합니다. IRR은 타이밍을 고려합니다. 일찍 환불하는 것이 늦게 환불하는 것보다 더 가치가 있습니다. 이 사이트의 ROI 계산기는 간단한 총 이익 합계를 계산합니다."}}]}</script>
+</head>
+<body class="hub-money">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">계산기<span class="ly">리</span></a></div>
+    <div class="domain mono">계산기로 온라인으로</div>
+    <div class="mast-note">모든 계산기는 완전히 계산되었습니다.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/irr-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/irr-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/irr-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/irr-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/irr-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/irr-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/irr-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/irr-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/irr-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/irr-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/irr-guide/" hreflang="it">Italiano</a> · <a href="./" hreflang="ko" aria-current="true">한국어</a> · <a href="../../../pt/guides/irr-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/irr-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/irr-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/irr-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/irr-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/irr-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/irr-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/irr-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/irr-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/irr-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/irr-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/irr-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/irr-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/irr-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/irr-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/irr-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/irr-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/irr-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/irr-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/irr-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="탐색경로">
+      <ol>
+        <li><a href="/ko/">홈</a></li>
+        <li><a href="/ko/guides/">가이드</a></li>
+        <li aria-current="page">투자의 내부 수익률은 무엇입니까?</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">허브: 돈</span>
+
+    <h1>투자의 내부 수익률은 무엇입니까?</h1>
+    <p class="lede">IRR은 투자 시점을 고려한 투자로 얻은 연간 수익입니다. 늦게 받은 돈보다 일찍 받은 돈이 더 빨리 사용될 수 있기 때문이다. IRR은 모든 흐름의 균형을 맞추는 단일 연간 요율입니다. 이에 대한 간단한 공식이 없으므로 계산기는 환율을 단계별로 좁혀서 이를 찾습니다. 현금 흐름을 1년에 하나씩 쉼표로 구분하여 순서대로 입력하세요. 첫 번째 흐름은 투자한 돈이므로 음수로 입력하세요(예: -1000, 300, 400, 500). 최소 2개의 현금 흐름이 필요하며, 각 흐름은 최대 1,000,000,000,000까지 가능합니다. 결과는 소수점 이하 4자리까지 반올림됩니다.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>빠른 답변</h2>
+      <p>내부수익률은 모든 현금흐름의 현재가치를 더해 0이 되는 연간 수익률이다. 예를 들어 1,000.00을 투자하고 3년에 걸쳐 300.00, 400.00, 500.00을 받으면 연 8.8963%의 수익을 얻습니다. 투자 금액을 음수로 입력하여 현금 흐름을 계산기에 입력하세요.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>일반 단어로 표현된 공식</h2>
+      <p>IRR은 각 현금 흐름의 합을 1 더하기 r로 나눈 해당 연도의 제곱을 0으로 만드는 연간 비율 r입니다. 기호에서는 0 = CF0 + CF1 / (1 + r) + CF2 / (1 + r) 제곱 + CF3 / (1 + r) 세제곱 등입니다. 계산기는 순 현재 가치가 0이 될 때까지 이율을 좁혀 이등분하여 문제를 해결합니다. 다른 곳에서는 이율이 적용되지 않습니다. 입력한 현금 흐름만 사용됩니다.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>작업된 예제의 범위를 좁히는 방법</h2>
+      <p>현금 흐름부터 시작하세요: 0년차: -1,000.00(투자), 1년차: 300.00, 2년차: 400.00, 3년차: 500.00. 8.00%의 비율을 테스트합니다. 300.00 / 1.08 + 400.00 / 1.08 제곱 + 500.00 / 1.08 세제곱 = 277.78 + 342.94 + 396.92 = 1,017.64, 이는 1,000.00보다 높으므로 실제 비율은 더 높습니다. 9.00%의 비율을 테스트합니다. 300.00 / 1.09 + 400.00 / 1.09 제곱 + 500.00 / 1.09 세제곱 = 275.23 + 336.68 + 386.09 = 998.00, 이는 1,000.00 미만이므로 실제 비율은 8.00%에서 8.00% 사이입니다. 9.00%. 단계적으로 범위를 좁히면 8.8963%가 되며, 여기서 할인된 흐름의 합은 정확히 1,000.00이 됩니다.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>IRR이 없는 경우 및 IRR이 ROI와 어떻게 다른지</h2>
+      <p>현금 흐름이 음수에서 양수로 절대 변하지 않는다면 내부 수익률은 존재하지 않으며 계산기는 가상의 숫자를 제공하는 대신 그렇게 간단하게 말합니다. 예를 들어, 모든 흐름이 긍정적인 경우 수익을 얻을 수 있는 투자가 없습니다. 모든 흐름이 마이너스이면 돈은 결코 돌아오지 않습니다. 첫 번째 흐름이 음수가 아닌 경우 계산기는 수익과 투자를 구분하기 위해 마이너스 기호가 필요하기 때문에 명확한 메시지를 표시합니다. 현금 흐름의 부호가 두 번 이상 변경되는 경우(예: 돈이 나갔다 들어오고 다시 나가는 경우) 투자에는 두 개 이상의 IRR이 있을 수 있습니다. 이 경우 둘 이상의 요율이 흐름의 균형을 맞출 수 있으며 이 계산기는 찾은 첫 번째 요율을 제공합니다. ROI는 투자한 금액에 대한 총 이익만을 보고 돈이 들어오는 시기는 무시합니다. IRR은 타이밍을 고려합니다. 일찍 환불하는 것이 늦게 환불하는 것보다 더 가치가 있습니다.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>작업 예: -1000, 300, 400, 500</h2>
+      <ol class="steps">
+        <li>현금 흐름부터 시작하세요: 0년차: -1,000.00(투자), 1년차: 300.00, 2년차: 400.00, 3년차: 500.00.</li>
+        <li>8.00% 테스트: 할인된 수익률의 합은 1,017.64로 1,000.00을 초과하므로 실제 수익률은 더 높습니다.</li>
+        <li>9.00% 테스트: 할인된 수익률의 합은 1,000.00 미만인 998.00이므로 실제 수익률은 8.00%에서 9.00% 사이입니다.</li>
+        <li class="ans">답: 단계적으로 범위를 좁히면 연간 8.8963%의 내부 수익률을 얻을 수 있습니다. IRR 계산기에 -1000, 300, 400, 500을 입력하면 결과 라인에 8.8963%가 표시됩니다.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>자주 묻는 질문</h2>
+      <details>
+        <summary>내부수익률은 쉽게 말하면 무엇을 의미하나요?</summary>
+        <p>돈의 타이밍을 고려하면 투자가 얻는 연간 수익입니다. 늦게 받은 돈보다 일찍 받은 돈이 더 빨리 사용될 수 있기 때문이다. IRR은 모든 흐름의 균형을 맞추는 단일 연간 요율입니다.</p>
+      </details>
+      <details>
+        <summary>첫 번째 현금 흐름이 음수인 이유는 무엇입니까?</summary>
+        <p>돈이 나가는 것이기 때문에, 투자한 금액. 나중의 흐름은 돈이 들어오는 것이므로 긍정적입니다. 계산기에는 수익과 투자를 구분하기 위해 마이너스 기호가 필요합니다. 첫 번째 흐름이 부정적이지 않으면 명확한 메시지가 표시됩니다.</p>
+      </details>
+      <details>
+        <summary>IRR은 ROI와 어떻게 다릅니까?</summary>
+        <p>ROI는 투자한 금액에 대한 총 이익만을 보고 돈이 들어오는 시기는 무시합니다. IRR은 타이밍을 고려합니다. 일찍 환불하는 것이 늦게 환불하는 것보다 더 가치가 있습니다. 이 사이트의 ROI 계산기는 간단한 총 이익 합계를 계산합니다.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>계산기를 사용하세요</h2>
+      <p class="small">나만의 전화번호로 문제를 해결하세요. 무료이며 가입이 필요하지 않습니다.</p>
+      <ul class="related">
+        <li><a href="/ko/money/irr-calculator/">IRR 계산기<span class="d">현금 흐름에 따른 투자의 연간 수익률입니다.</span><span class="u mono">calculatorly.online/money/irr-계산기/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/ko/guides/">← 모든 가이드</a> · <a href="/ko/money/">더 많은 돈 계산기</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="바닥글">
+      <a href="../../about/">소개</a>
+      <a href="../../contact/">연락처</a>
+      <a href="../../privacy/">개인정보 보호</a>
+      <a href="../../terms/">용어</a>
+      <a href="../../disclaimer/">면책조항</a>
+    </nav>
+    <span>Calculatorly — 가입이 필요 없는 무료 계산기입니다. calculatorly.online 도메인을 구입했습니다. 호스팅은 별도입니다.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

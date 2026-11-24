@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>IRR Útmutató: A Belső Megtérülési Ráta Magyarázata | Calculatorly</title>
+<meta name="description" content="Tanulja meg, mit jelent a belső megtérülési ráta, hogyan találják meg, és mikor nincs válasza." />
+<link rel="canonical" href="https://calculatorly.online/hu/guides/irr-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/irr-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/irr-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/irr-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/irr-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/irr-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/irr-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/irr-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/irr-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/irr-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/irr-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/irr-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/irr-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/irr-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/irr-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/irr-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/irr-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/irr-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/irr-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/irr-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/irr-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/irr-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/irr-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/irr-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/irr-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/irr-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/irr-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/irr-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/irr-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/irr-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/irr-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/irr-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/irr-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kezdőlap","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Útmutatók","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Mennyi egy befektetés belső megtérülési rátája?","item":"https://calculatorly.online/guides/irr-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Kérdés","name":"Mit jelent a belső megtérülési ráta egyszerű szavakkal?","acceptedAnswer":{"@type":"Válasz","text":"Ez az éves hozam, amelyet egy befektetés keres, ha a pénz időzítését is figyelembe vesszük. A korán kapott pénz többet számít, mint a későn kapott pénz, mert hamarabb fel lehet használni. Az IRR az az egyetlen éves kamatláb, amely minden áramlást kiegyenlít."}},{"@type":"Kérdés","name":"Miért negatív szám az első pénzáramlás?","acceptedAnswer":{"@type":"Válasz","text":"Mert az kimenő pénz, a befektetett összeg. A későbbi áramlások bejövő pénzek, ezért pozitívak. A kalkulátornak szüksége van arra a mínuszjelre, hogy megkülönböztesse a befektetést a hozamoktól. Ha az első áramlás nem negatív, egyértelmű üzenetet mutat."}},{"@type":"Kérdés","name":"Hogyan különbözik az IRR a ROI-tól?","acceptedAnswer":{"@type":"Válasz","text":"A ROI csak a teljes nyereséget nézi a befektetett összeghez képest, és figyelmen kívül hagyja, mikor érkezik a pénz. Az IRR figyelembe veszi az időzítést: a korán visszajött pénz többet ér, mint a későn visszajött pénz. Az oldal ROI Kalkulátora végzi el az egyszerű teljes nyereség számítást."}}]}</script>
+</head>
+<body class="hub-money">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Kalkulátor<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Minden kalkulátor, teljesen kidolgozva.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/irr-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/irr-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/irr-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/irr-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/irr-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/irr-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/irr-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/irr-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/irr-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/irr-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/irr-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/irr-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/irr-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/irr-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/irr-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/irr-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/irr-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/irr-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/irr-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/irr-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/irr-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/irr-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/irr-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/irr-guide/" hreflang="cs">Čeština</a> · <a href="./" hreflang="hu" aria-current="true">Magyar</a> · <a href="../../../ro/guides/irr-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/irr-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/irr-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/irr-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/irr-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/irr-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/irr-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Morzsamenü">
+      <ol>
+        <li><a href="/hu/">Kezdőlap</a></li>
+        <li><a href="/hu/guides/">Útmutatók</a></li>
+        <li aria-current="page">Mennyi egy befektetés belső megtérülési rátája?</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Központ: Pénz</span>
+
+    <h1>Mennyi egy befektetés belső megtérülési rátája?</h1>
+    <p class="lede">Az IRR egy befektetés éves hozama, ha a pénz időzítését is figyelembe veszik. A korán kapott pénz többet számít, mint a későn kapott pénz, mert hamarabb használható. Az IRR az az egyetlen éves kamatláb, amelynél az összes áramlás kiegyenlítődik. Nincs rá egyszerű képlet, így a kalkulátor lépésről lépésre szűkítve találja meg a kamatlábat. Írja be a pénzáramlásokat sorrendben, évenként egyet, vesszővel elválasztva. Az első áramlás a befektetett pénz, ezért írja be negatív számként, például -1000, 300, 400, 500. Legalább 2 pénzáramlásra van szükség, és minden áramlás legfeljebb 1,000,000,000,000 lehet. Az eredményt fél-fölfelé kerekítik 4 tizedesjegyre.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Gyors válasz</h2>
+      <p>A belső megtérülési ráta az az éves kamatláb, amelynél az összes pénzáramlás jelenértéke nullára adódik össze. Például 1,000.00 befektetése és 300.00, 400.00 és 500.00 kapása három év alatt évi 8.8963%-ot hoz. Írja be a saját pénzáramlásait a kalkulátorba, a befektetést negatív számként.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>A képlet egyszerű szavakkal</h2>
+      <p>Az IRR az az éves r kamatláb, amelynél az egyes pénzáramlások osztva eggyel plusz r-rel a saját évének hatványára összeadva nullát ad. Képlettel: 0 = CF0 + CF1 / (1 + r) + CF2 / (1 + r)² + CF3 / (1 + r)³, és így tovább. A kalkulátor felezéssel oldja meg, szűkítve a kamatlábat, amíg a nettó jelenérték nulla nem lesz. Sehol nem vesznek kamatlábat: csak a beírt pénzáramlásokat használják.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Hogyan szűkítik le a kidolgozott példát</h2>
+      <p>Kezdje a pénzáramlásokkal: 0. év: -1,000.00 (befektetve), 1. év: 300.00, 2. év: 400.00, 3. év: 500.00. Teszteljen egy 8.00%-os kamatlábat: 300.00 / 1.08 + 400.00 / 1.08 négyzet + 500.00 / 1.08 köb = 277.78 + 342.94 + 396.92 = 1,017.64, ami 1,000.00 fölött van, így a valódi kamatláb magasabb. Teszteljen egy 9.00%-os kamatlábat: 300.00 / 1.09 + 400.00 / 1.09 négyzet + 500.00 / 1.09 köb = 275.23 + 336.68 + 386.09 = 998.00, ami 1,000.00 alatt van, így a valódi kamatláb 8.00% és 9.00% között van. A tartomány lépésről lépésre történő szűkítése 8.8963%-ot ad, ahol a diszkontált áramlások pontosan 1,000.00-ra adódnak össze.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Amikor nincs IRR, és hogyan különbözik az IRR a ROI-tól</h2>
+      <p>Ha a pénzáramlások sosem váltanak negatívról pozitívra, nem létezik belső megtérülési ráta, és a kalkulátor ezt egyenesen mondja ki, egy kitalált szám helyett. Például ha minden áramlás pozitív, nincs befektetés, amelyre hozamot lehetne keresni; ha minden áramlás negatív, a pénz sosem jön vissza. Ha az első áramlás nem negatív, a kalkulátor egyértelmű üzenetet mutat, mert szüksége van arra a mínusz jelre, hogy megkülönböztesse a befektetést a hozamoktól. Egy befektetésnek egynél több IRR-je is lehet, ha a pénzáramlások egynél többször váltanak előjelet, például a pénz kimegy, bejön, majd újra kimegy. Ebben az esetben egynél több kamatláb is kiegyenlítheti az áramlásokat, és ez a kalkulátor az elsőt adja meg, amelyet talál. A ROI csak a teljes nyereséget nézi a befektetett összeghez képest, és figyelmen kívül hagyja, mikor érkezik a pénz. Az IRR figyelembe veszi az időzítést: a korán visszajött pénz többet ér, mint a későn visszajött pénz.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Kidolgozott példa: -1000, 300, 400, 500</h2>
+      <ol class="steps">
+        <li>Kezdje a pénzáramlásokkal: 0. év: -1,000.00 (befektetve), 1. év: 300.00, 2. év: 400.00, 3. év: 500.00.</li>
+        <li>8.00% tesztelése: a diszkontált hozamok 1,017.64-re adódnak össze, 1,000.00 fölött, így a valódi kamatláb magasabb.</li>
+        <li>9.00% tesztelése: a diszkontált hozamok 998.00-ra adódnak össze, 1,000.00 alatt, így a valódi kamatláb 8.00% és 9.00% között van.</li>
+        <li class="ans">Válasz: a tartomány lépésről lépésre szűkítése évi 8.8963% belső megtérülési rátát ad. Írja be a -1000-et, a 300-at, a 400-at, az 500-at az IRR Kalkulátorba, és az eredménysor 8.8963%-ot mutat.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Gyakran ismételt kérdések</h2>
+      <details>
+        <summary>Mit jelent a belső megtérülési ráta egyszerű szavakkal?</summary>
+        <p>Ez az éves hozam, amelyet egy befektetés keres, ha a pénz időzítését is figyelembe vesszük. A korán kapott pénz többet számít, mint a későn kapott pénz, mert hamarabb fel lehet használni. Az IRR az az egyetlen éves kamatláb, amely minden áramlást kiegyenlít.</p>
+      </details>
+      <details>
+        <summary>Miért negatív szám az első pénzáramlás?</summary>
+        <p>Mert az kimenő pénz, a befektetett összeg. A későbbi áramlások bejövő pénzek, ezért pozitívak. A kalkulátornak szüksége van arra a mínuszjelre, hogy megkülönböztesse a befektetést a hozamoktól. Ha az első áramlás nem negatív, egyértelmű üzenetet mutat.</p>
+      </details>
+      <details>
+        <summary>Hogyan különbözik az IRR a ROI-tól?</summary>
+        <p>A ROI csak a teljes nyereséget nézi a befektetett összeghez képest, és figyelmen kívül hagyja, mikor érkezik a pénz. Az IRR figyelembe veszi az időzítést: a korán visszajött pénz többet ér, mint a későn visszajött pénz. Az oldal ROI Kalkulátora végzi el az egyszerű teljes nyereség számítást.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Használja a kalkulátort</h2>
+      <p class="small">Számolja ki a saját számaival — ingyenes, regisztráció nélkül:</p>
+      <ul class="related">
+        <li><a href="/hu/money/irr-calculator/">IRR Kalkulátor<span class="d">Egy befektetés éves hozama a pénzáramlásaiból.</span><span class="u mono">calculatorly.online/money/irr-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/hu/guides/">← Minden útmutató</a> · <a href="/hu/money/">További Pénz kalkulátorok</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Lábléc">
+      <a href="../../about/">Névjegy</a>
+      <a href="../../contact/">Kapcsolat</a>
+      <a href="../../privacy/">Adatvédelem</a>
+      <a href="../../terms/">Feltételek</a>
+      <a href="../../disclaimer/">Felelősségkizárás</a>
+    </nav>
+    <span>Calculatorly — ingyenes kalkulátorok, regisztráció nélkül. A calculatorly.online domain megvásárolva; a tárhely külön van.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

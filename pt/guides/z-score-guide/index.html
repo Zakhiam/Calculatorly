@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="leve" />
+<title>Valor Z Explicado: Distância à Média | Calculatorly</title>
+<meta name="description" content="Aprenda como um valor z mede um valor em desvios-padrão a partir da média, para que pontuações de conjuntos diferentes possam ser comparadas." />
+<link rel="canonical" href="https://calculatorly.online/pt/guides/z-score-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/z-score-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/z-score-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/z-score-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/z-score-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/z-score-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/z-score-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/z-score-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/z-score-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/z-score-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/z-score-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/z-score-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/z-score-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/z-score-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/z-score-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/z-score-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/z-score-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/z-score-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/z-score-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/z-score-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/z-score-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/z-score-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/z-score-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/z-score-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/z-score-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Valor Z Explicado: Distância à Média","item":"https://calculatorly.online/guides/z-score-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Pergunta","name":"O que significa um valor z de 1?","acceptedAnswer":{"@type":"Resposta","text":"Significa que o valor está exatamente um desvio-padrão acima da média. Um valor z de 0 significa que o valor é igual à média, um valor z de menos 1 significa que está um desvio-padrão abaixo da média, e um valor z de 2 significa que está dois desvios-padrão acima dela."}},{"@type":"Pergunta","name":"O que significa um valor z negativo?","acceptedAnswer":{"@type":"Resposta","text":"Significa que o valor está abaixo da média. Por exemplo, um valor de 70 com uma média de 75 e um desvio-padrão de 10 tem um valor z de menos 0.5000. Um valor z negativo é uma resposta real, não um erro: mostra simplesmente que o valor está do lado baixo."}},{"@type":"Pergunta","name":"Para que serve um valor z?","acceptedAnswer":{"@type":"Resposta","text":"É usado para comparar valores de diferentes conjuntos de dados e para descobrir quão invulgar é um valor. Uma pontuação de teste de 85 numa turma com uma média de 75 e um desvio-padrão de 10 tem um valor z de 1.0000, que pode ser comparado com uma pontuação de um teste diferente com uma média e dispersão diferentes."}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Calculadora<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Cada calculadora, calculada por completo.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/z-score-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/z-score-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/z-score-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/z-score-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/z-score-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/z-score-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/z-score-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/z-score-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/z-score-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/z-score-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/z-score-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/z-score-guide/" hreflang="ko">한국어</a> · <a href="./" hreflang="pt" aria-current="true">Português</a> · <a href="../../../pl/guides/z-score-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/z-score-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/z-score-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/z-score-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/z-score-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/z-score-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/z-score-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/z-score-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/z-score-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/z-score-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/z-score-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/z-score-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/z-score-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/z-score-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/z-score-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/z-score-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/z-score-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/z-score-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/z-score-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/pt/">Início</a></li>
+        <li><a href="/pt/guides/">Guias</a></li>
+        <li aria-current="page">Valor Z Explicado: Distância à Média</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Centro: Matemática</span>
+
+    <h1>Valor Z Explicado: Distância à Média</h1>
+    <p class="lede">As pontuações brutas são difíceis de comparar quando vêm de conjuntos diferentes. Uma pontuação de 85 pode ser excelente numa turma e vulgar noutra, dependendo da média da turma e de quão dispersas estão as pontuações. Um valor z resolve isso transformando cada valor numa distância medida em desvios-padrão, para que valores de diferentes conjuntos de dados possam ser colocados na mesma escala. A ferramenta precisa de três números: o valor, a média e o desvio-padrão. Não há botão para carregar; a resposta aparece à medida que escreve, arredondada, com metades para cima, para 4 casas decimais. São aceites números até 1,000,000,000,000, e um desvio-padrão de zero mostra uma mensagem clara, porque a fórmula divide pelo desvio-padrão e dividir por zero não tem resposta.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Resposta rápida</h2>
+      <p>Um valor z é o valor menos a média, dividido pelo desvio-padrão. Por exemplo, um valor de 85 com uma média de 75 e um desvio-padrão de 10 tem um valor z de 1.0000, o que significa que está exatamente um desvio-padrão acima da média.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>A fórmula em palavras simples</h2>
+      <p>Subtraia a média do valor para descobrir a que distância o valor está do centro e depois divida essa diferença pelo desvio-padrão para medir a distância em unidades de desvio-padrão. A fórmula é z igual ao valor menos a média, dividido pelo desvio-padrão. Para o exemplo, 85 menos 75 é 10, e 10 dividido por 10 é 1, por isso o valor z é 1.0000. O sinal indica a direção: um valor z positivo está acima da média e um valor z negativo está abaixo dela. O tamanho indica a distância: um valor z de 2 está duas vezes mais longe da média do que um valor z de 1, nas mesmas unidades.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Ler um valor z</h2>
+      <p>Um valor z de 1 significa que o valor está exatamente um desvio-padrão acima da média. Um valor z de 0 significa que o valor é igual à média. Um valor z de menos 1 significa que está um desvio-padrão abaixo da média, e um valor z de 2 significa que está dois desvios-padrão acima dela. O exemplo trabalhado abaixo usa uma nota de teste, mas a mesma leitura aplica-se a qualquer medida: uma altura, um peso ou um valor de vendas podem todos ser transformados em valores z quando se conhece a média e o desvio-padrão do seu conjunto. É isso que torna o valor z útil para detetar valores invulgares: um valor z de 4, como um valor de 100 com uma média de 80 e um desvio-padrão de 5, está longe do centro e merece uma segunda vista.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Limites e arredondamento</h2>
+      <p>O desvio-padrão não pode ser zero. Um desvio-padrão de zero significaria que todos os valores do conjunto de dados são iguais, por isso não há dispersão para medir, e a calculadora mostra uma mensagem clara em vez de um número inventado. Os resultados são arredondados, com metades para cima, para 4 casas decimais, por isso um valor z de 0.33333 e por aí fora arredonda para 0.3333. A mesma regra é usada na resposta e na tabela por baixo do resultado, por isso os valores concordam sempre. O cálculo corre no seu navegador, nada é carregado, e a ferramenta é gratuita sem necessidade de registo.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Exemplo resolvido: valor 85, média 75, desvio-padrão 10</h2>
+      <ol class="steps">
+        <li>Comece com os valores: valor 85, média 75, desvio-padrão 10.</li>
+        <li>Encontre a diferença em relação à média: 85 menos 75 é 10.</li>
+        <li>Divida a diferença pelo desvio-padrão: 10 dividido por 10 é 1.</li>
+        <li class="ans">Resposta: o valor z é 1.0000, por isso o valor está um desvio-padrão acima da média. Experimente na ferramenta acima, introduzindo 85, 75 e 10, e a linha do resultado mostra 1.0000.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Perguntas frequentes</h2>
+      <details>
+        <summary>O que significa um valor z de 1?</summary>
+        <p>Significa que o valor está exatamente um desvio-padrão acima da média. Um valor z de 0 significa que o valor é igual à média, um valor z de menos 1 significa que está um desvio-padrão abaixo da média, e um valor z de 2 significa que está dois desvios-padrão acima dela.</p>
+      </details>
+      <details>
+        <summary>O que significa um valor z negativo?</summary>
+        <p>Significa que o valor está abaixo da média. Por exemplo, um valor de 70 com uma média de 75 e um desvio-padrão de 10 tem um valor z de menos 0.5000. Um valor z negativo é uma resposta real, não um erro: mostra simplesmente que o valor está do lado baixo.</p>
+      </details>
+      <details>
+        <summary>Para que serve um valor z?</summary>
+        <p>É usado para comparar valores de diferentes conjuntos de dados e para descobrir quão invulgar é um valor. Uma pontuação de teste de 85 numa turma com uma média de 75 e um desvio-padrão de 10 tem um valor z de 1.0000, que pode ser comparado com uma pontuação de um teste diferente com uma média e dispersão diferentes.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Use a calculadora</h2>
+      <p class="small">Calcule com os seus próprios números — grátis, sem registo:</p>
+      <ul class="related">
+        <li><a href="/pt/math/z-score-calculator/">Calculadora de Valor Z<span class="d">Quantos desvios-padrão um valor está da média.</span><span class="u mono">calculatorly.online/math/z-score-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/pt/guides/">← Todos os guias</a> · <a href="/pt/math/">Mais calculadoras de Matemática</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Rodapé">
+      <a href="../../about/">Sobre</a>
+      <a href="../../contact/">Contacto</a>
+      <a href="../../privacy/">Privacidade</a>
+      <a href="../../terms/">Termos</a>
+      <a href="../../disclaimer/">Aviso legal</a>
+    </nav>
+    <span>Calculatorly — calculadoras gratuitas, sem registo. O domínio calculatorly.online está comprado; o alojamento é separado.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

@@ -16,7 +16,7 @@ ENGINES["amortization"] = {
         setResult({
           resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
           valid: true, resultText: money(r.payment),
-          sentenceText: "Your monthly payment is " + money(r.payment) + ". Over " + r.years + " years you pay " + money(total) + " in total, of which " + money(r.totalInterest) + " is interest."
+          sentenceText: "Your monthly payment is " + money(r.payment) + ". Over " + r.years + " " + pluralWord(r.years, "year", "years") + " you pay " + money(total) + " in total, of which " + money(r.totalInterest) + " is interest."
         });
         renderBar(ctx.bar, total > 0 ? r.amount / total * 100 : 0);
         ctx.legendA.textContent = "Loan amount: " + money(r.amount);
@@ -43,7 +43,8 @@ ENGINES["body-fat"] = {
           { id: "height", label: "Height", min: 100, max: 250 },
           { id: "waist", label: "Waist", min: 40, max: 200 },
           { id: "neck", label: "Neck", min: 10, max: 100 },
-          { id: "hip", label: "Hip", min: 0, max: 200 }]);
+          { id: "hip", label: "Hip", min: 0, max: 200 },
+          { id: "weight", label: "Weight", min: 30, max: 300 }]);
         if (!r.ok) return r;
         if (r.values.waist <= r.values.neck) return { state: "invalid", message: "Waist must be larger than the neck for this formula \u2014 check your measurements." };
         var v, cat;
@@ -55,7 +56,8 @@ ENGINES["body-fat"] = {
           cat = v < 14 ? "Essential fat" : v < 21 ? "Athletes" : v < 25 ? "Fitness" : v < 32 ? "Average" : "Obese";
         }
         if (sex === "female" && r.values.waist + r.values.hip - r.values.neck <= 0) return { state: "invalid", message: "Waist plus hip must be larger than the neck for this formula \u2014 check your measurements." };
-        return { state: "ok", sex: sex, height: r.values.height, waist: r.values.waist, neck: r.values.neck, hip: r.values.hip, value: v, category: cat };
+        var fatMass = r.values.weight * v / 100;
+        return { state: "ok", sex: sex, height: r.values.height, waist: r.values.waist, neck: r.values.neck, hip: r.values.hip, weight: r.values.weight, value: v, category: cat, fatMass: fatMass, leanMass: r.values.weight - fatMass };
       },
       format: function (r) { return fmtNum(r.value, 1) + "%"; },
       render: function (ctx, r) {
@@ -71,6 +73,9 @@ ENGINES["body-fat"] = {
         renderTable(ctx.breakBody, [
           ["Body fat percent (your result)", fmtNum(r.value, 1) + "%"],
           ["Category", r.category],
+          ["Weight", fmtNum(r.weight, 2) + " kg"],
+          ["Fat mass", fmtNum(r.fatMass, 1) + " kg"],
+          ["Lean mass", fmtNum(r.leanMass, 1) + " kg"],
           ["Waist minus neck", fmtNum(r.waist - r.neck, 2) + " cm"],
           ["Height", fmtNum(r.height, 2) + " cm"]
         ]);

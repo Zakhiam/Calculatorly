@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Zスコアの説明：平均からの距離 | Calculatorly</title>
+<meta name="description" content="zスコアが、平均からの標準偏差で値をどのように測るか、また異なる集団の点数を比べられるようにする方法を学ぶ。" />
+<link rel="canonical" href="https://calculatorly.online/ja/guides/z-score-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/z-score-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/z-score-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/z-score-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/z-score-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/z-score-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/z-score-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/z-score-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/z-score-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/z-score-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/z-score-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/z-score-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/z-score-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/z-score-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/z-score-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/z-score-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/z-score-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/z-score-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/z-score-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/z-score-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/z-score-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/z-score-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/z-score-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/z-score-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/z-score-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"ガイド","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Zスコアの説明：平均からの距離","item":"https://calculatorly.online/guides/z-score-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"質問","name":"zスコア1は何を意味しますか。","acceptedAnswer":{"@type":"答え","text":"値が平均よりちょうど1標準偏差上にあることを意味します。zスコアが0の場合、値は平均と等しく、zスコアが-1の場合、値は平均より1標準偏差下にあり、zスコアが2の場合、値は平均より2標準偏差上にあります。"}},{"@type":"質問","name":"負のzスコアは何を意味しますか。","acceptedAnswer":{"@type":"答え","text":"値が平均より低いことを意味します。たとえば、平均75、標準偏差10で値が70の場合、zスコアは-0.5000です。負のzスコアはエラーではなく、実際の答えです。値が低い側にあることを示すだけです。"}},{"@type":"質問","name":"zスコアは何に使われますか。","acceptedAnswer":{"@type":"答え","text":"異なるデータセットの値を比べたり、ある値がどれだけ珍しいかを見つけたりするために使います。平均75、標準偏差10のクラスでテストの点数が85の場合、zスコアは1.0000で、平均やばらつきが異なる別のテストの点数と比べることができます。"}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">計算機<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">すべての計算機を、計算過程も含めて。</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/z-score-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/z-score-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/z-score-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/z-score-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/z-score-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/z-score-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/z-score-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/z-score-guide/" hreflang="fi">Suomi</a> · <a href="./" hreflang="ja" aria-current="true">日本語</a> · <a href="../../../es/guides/z-score-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/z-score-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/z-score-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/z-score-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/z-score-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/z-score-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/z-score-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/z-score-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/z-score-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/z-score-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/z-score-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/z-score-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/z-score-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/z-score-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/z-score-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/z-score-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/z-score-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/z-score-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/z-score-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/z-score-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/z-score-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/z-score-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/z-score-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="パンくずリスト">
+      <ol>
+        <li><a href="/ja/">ホーム</a></li>
+        <li><a href="/ja/guides/">ガイド</a></li>
+        <li aria-current="page">Zスコアの説明：平均からの距離</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">ハブ：数学</span>
+
+    <h1>Zスコアの説明：平均からの距離</h1>
+    <p class="lede">生の点数は、異なる集団から来ると比べにくいです。85点は、あるクラスでは優秀で、別のクラスでは普通かもしれません。クラスの平均と点数のばらつきによります。zスコアは、各値を標準偏差で測った距離に変えることでそれを解決し、異なるデータセットの値を同じ尺度で比べられるようにします。ツールは3つの数字を必要とします。値、平均、標準偏差です。ボタンを押す必要はありません。答えは入力するとすぐに表示され、小数第4位で四捨五入します。1,000,000,000,000までの数値を受け付け、標準偏差が0の場合、分かりやすいメッセージが表示されます。計算式は標準偏差で割るので、0で割ることは答えがないからです。</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>簡単な答え</h2>
+      <p>zスコアとは、値から平均を引いて標準偏差で割ったものです。たとえば、平均75、標準偏差10のとき、85の値のzスコアは1.0000で、平均よりちょうど1標準偏差上にあるという意味です。</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>平易な言葉での計算式</h2>
+      <p>値から平均を引いて、値が中心からどれだけ離れているかを見つけ、その差を標準偏差で割って、標準偏差の単位で距離を測ります。計算式は、z = (値 − 平均) ÷ 標準偏差です。例では、85 − 75 = 10で、10 ÷ 10 = 1なので、zスコアは1.0000です。符号は方向を示します。プラスのzスコアは平均より上、マイナスのzスコアは平均より下です。大きさは距離を示します。zスコア2は、同じ単位でzスコア1の2倍だけ平均から離れています。</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>zスコアの読み方</h2>
+      <p>zスコアが1とは、値が平均よりちょうど1標準偏差上にあるという意味です。zスコアが0とは、値が平均と等しいという意味です。zスコアが-1とは、平均より1標準偏差下にあるという意味で、zスコアが2とは、平均より2標準偏差上にあるという意味です。下の例ではテストの点数を使っていますが、同じ読み方はどんな測定値にも当てはまります。身長、体重、売上高も、平均と標準偏差が分かればすべてzスコアに変えられます。だからこそzスコアは、異常な値を見つけるのに役立ちます。平均80、標準偏差5のとき、100の値のzスコアは4で、中心から大きく離れているので、もう一度確認する価値があります。</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>上限と丸め</h2>
+      <p>標準偏差は0にはなりません。標準偏差が0の場合、データセットのすべての値が同じで、測るべきばらつきがないので、計算機はでたらめな数字の代わりに分かりやすいメッセージを表示します。結果は小数第4位で四捨五入するので、zスコア0.33333などは0.3333に丸めます。同じルールが、答えと結果の下の表の両方で使われるので、数字は常に一致します。計算はブラウザで行われ、何もアップロードされず、ツールは無料で登録不要です。</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>計算例：値85、平均75、標準偏差10</h2>
+      <ol class="steps">
+        <li>数字から始めます。値85、平均75、標準偏差10。</li>
+        <li>平均との差を求めます。85 − 75 = 10です。</li>
+        <li>差を標準偏差で割ります。10 ÷ 10 = 1です。</li>
+        <li class="ans">答え：zスコアは1.0000なので、値は平均より1標準偏差上にあります。上のツールで85、75、10と入力すると、結果の行に1.0000と表示されます。</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>よくある質問</h2>
+      <details>
+        <summary>zスコア1は何を意味しますか。</summary>
+        <p>値が平均よりちょうど1標準偏差上にあることを意味します。zスコアが0の場合、値は平均と等しく、zスコアが-1の場合、値は平均より1標準偏差下にあり、zスコアが2の場合、値は平均より2標準偏差上にあります。</p>
+      </details>
+      <details>
+        <summary>負のzスコアは何を意味しますか。</summary>
+        <p>値が平均より低いことを意味します。たとえば、平均75、標準偏差10で値が70の場合、zスコアは-0.5000です。負のzスコアはエラーではなく、実際の答えです。値が低い側にあることを示すだけです。</p>
+      </details>
+      <details>
+        <summary>zスコアは何に使われますか。</summary>
+        <p>異なるデータセットの値を比べたり、ある値がどれだけ珍しいかを見つけたりするために使います。平均75、標準偏差10のクラスでテストの点数が85の場合、zスコアは1.0000で、平均やばらつきが異なる別のテストの点数と比べることができます。</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>計算機を使う</h2>
+      <p class="small">自分の数字で計算してください。無料、登録不要：</p>
+      <ul class="related">
+        <li><a href="/ja/math/z-score-calculator/">Zスコア計算機<span class="d">値が平均から何標準偏差離れているか。</span><span class="u mono">calculatorly.online/math/z-score-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/ja/guides/">← すべてのガイド</a> · <a href="/ja/math/">その他の数学の計算機</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="フッター">
+      <a href="../../about/">このサイトについて</a>
+      <a href="../../contact/">お問い合わせ</a>
+      <a href="../../privacy/">プライバシー</a>
+      <a href="../../terms/">利用規約</a>
+      <a href="../../disclaimer/">免責事項</a>
+    </nav>
+    <span>Calculatorly — 無料計算機、登録不要。ドメインcalculatorly.onlineは購入済み。ホスティングは別です。</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

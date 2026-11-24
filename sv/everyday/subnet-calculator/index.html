@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Subnätkalkylator | Calculatorly</title>
+<meta name="description" content="Räkna ut nätverks-, broadcast- och värdintervallet för ett subnät – formel, genomräknat exempel och uppdelning. Gratis, ingen registrering, svar medan du skriver." />
+<link rel="canonical" href="https://calculatorly.online/sv/everyday/subnet-calculator/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Subnätkalkylator","url":"https://calculatorly.online/everyday/subnet-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Vilken som helst (webbläsare)","browserRequirements":"Kräver JavaScript","offers":{"@type":"Erbjudande","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organisation","name":"Calculatorly","url":"https://calculatorly.online/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hem","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Vardag","item":"https://calculatorly.online/everyday/"},{"@type":"ListItem","position":3,"name":"Subnätkalkylator","item":"https://calculatorly.online/everyday/subnet-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Fråga","name":"Varför finns det 254 användbara värdar i en /24, inte 256?","acceptedAnswer":{"@type":"Svar","text":"Eftersom två adresser är reserverade: själva nätverksadressen (192.168.1.0) och broadcastadressen (192.168.1.255). De 254 adresserna mellan dem, från 192.168.1.1 till 192.168.1.254, kan ges till enheter."}},{"@type":"Fråga","name":"Vad betyder prefixlängden?","acceptedAnswer":{"@type":"Svar","text":"Det är antalet bitar i nätverksdelen av adressen. Ett /24 behåller de första 24 bitarna som nätverk och lämnar 8 bitar för värdar, vilket är 256 adresser. Ett /16 lämnar 16 bitar för värdar, eller 65,536 adresser."}},{"@type":"Fråga","name":"Vad är den första och sista användbara adressen?","acceptedAnswer":{"@type":"Svar","text":"Den första är nätverksadressen plus 1, och den sista är broadcastadressen minus 1. I ett /24 som börjar vid 192.168.1.0 är de 192.168.1.1 och 192.168.1.254. Tabellen under ditt resultat visar båda."}},{"@type":"Fråga","name":"Fungerar detta för IPv6?","acceptedAnswer":{"@type":"Svar","text":"Nej. Den här sidan täcker bara IPv4, i punktform som 192.168.1.10. IPv6-adresser använder en annan form och accepteras inte här."}},{"@type":"Fråga","name":"Vad händer om jag skriver in en adress som inte är giltig?","acceptedAnswer":{"@type":"Svar","text":"Sidan visar ett meddelande i stället för ett resultat. Var och en av de fyra delarna måste vara ett heltal från 0 till 255, och prefixet måste vara från 0 till 32."}},{"@type":"Fråga","name":"Är den här kalkylatorn gratis, och måste jag registrera mig?","acceptedAnswer":{"@type":"Svar","text":"Ja, det är gratis och ingen registrering behövs. Ingenting laddas upp: beräkningen körs i din webbläsare på din egen enhet, och adressen du skriver in skickas inte någonstans."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Hur man använder subnätkalkylatorn","step":[{"@type":"HowToStep","position":1,"text":"Skriv in en IPv4-adress i punktform och prefixlängden, som 24 för ett /24-nätverk. Det finns ingen Beräkna-knapp – svaret visas medan du skriver."},{"@type":"HowToStep","position":2,"text":"Läs resultatsraden för nätverksadressen."},{"@type":"HowToStep","position":3,"text":"Kontrollera stapeln och tabellen under resultatet för subnätmasken, broadcastadressen och de användbara värdarna."}]}</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Kalkylator<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Varje kalkylator, uträknad i sin helhet.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../everyday/subnet-calculator/" hreflang="en">English</a> · <a href="../../../fr/everyday/subnet-calculator/" hreflang="fr">Français</a> · <a href="../../../de/everyday/subnet-calculator/" hreflang="de">Deutsch</a> · <a href="../../../no/everyday/subnet-calculator/" hreflang="no">Norsk</a> · <a href="../../../da/everyday/subnet-calculator/" hreflang="da">Dansk</a> · <a href="../../../nl/everyday/subnet-calculator/" hreflang="nl">Nederlands</a> · <a href="./" hreflang="sv" aria-current="true">Svenska</a> · <a href="../../../fi/everyday/subnet-calculator/" hreflang="fi">Suomi</a> · <a href="../../../ja/everyday/subnet-calculator/" hreflang="ja">日本語</a> · <a href="../../../es/everyday/subnet-calculator/" hreflang="es">Español</a> · <a href="../../../it/everyday/subnet-calculator/" hreflang="it">Italiano</a> · <a href="../../../ko/everyday/subnet-calculator/" hreflang="ko">한국어</a> · <a href="../../../pt/everyday/subnet-calculator/" hreflang="pt">Português</a> · <a href="../../../pl/everyday/subnet-calculator/" hreflang="pl">Polski</a> · <a href="../../../hi/everyday/subnet-calculator/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/everyday/subnet-calculator/" hreflang="ur">اردو</a> · <a href="../../../id/everyday/subnet-calculator/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/everyday/subnet-calculator/" hreflang="fil">Filipino</a> · <a href="../../../vi/everyday/subnet-calculator/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/everyday/subnet-calculator/" hreflang="ar">العربية</a> · <a href="../../../he/everyday/subnet-calculator/" hreflang="he">עברית</a> · <a href="../../../ru/everyday/subnet-calculator/" hreflang="ru">Русский</a> · <a href="../../../tr/everyday/subnet-calculator/" hreflang="tr">Türkçe</a> · <a href="../../../cs/everyday/subnet-calculator/" hreflang="cs">Čeština</a> · <a href="../../../hu/everyday/subnet-calculator/" hreflang="hu">Magyar</a> · <a href="../../../ro/everyday/subnet-calculator/" hreflang="ro">Română</a> · <a href="../../../el/everyday/subnet-calculator/" hreflang="el">Ελληνικά</a> · <a href="../../../th/everyday/subnet-calculator/" hreflang="th">ไทย</a> · <a href="../../../ms/everyday/subnet-calculator/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/everyday/subnet-calculator/" hreflang="bn">বাংলা</a> · <a href="../../../ta/everyday/subnet-calculator/" hreflang="ta">தமிழ்</a> · <a href="../../../te/everyday/subnet-calculator/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Brödsmula">
+      <ol>
+        <li><a href="/sv/">Hem</a></li>
+        <li><a href="/sv/everyday/">Vardag</a></li>
+        <li aria-current="page">Subnätkalkylator</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Hubb: Vardag</span>
+    
+    <h1>Subnätkalkylator</h1>
+
+    <section class="tool" aria-label="Subnätkalkylatorverktyget">
+      <p class="tool-q">Vad är nätverksadressen och broadcastadressen för ett subnät?</p>
+      <div class="fields">
+      <div class="field">
+        <label for="in-ip">IPv4-adress</label>
+        <input id="in-ip" type="text" value="192.168.1.10" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="in-prefix">Prefixlängd (till exempel 24 för /24)</label>
+        <input id="in-prefix" type="number" inputmode="decimal" step="any" value="24" autocomplete="off" />
+      </div>
+      </div>
+
+      <div class="result-wrap" aria-live="polite">
+        <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
+        <div class="result-label">Resultat</div>
+        <div class="result" id="result">192.168.1.0/24</div>
+        <div class="result-sentence" id="sentence">Nätverk 192.168.1.0, broadcast 192.168.1.255, 254 användbara värdar.</div>
+        <p class="msg" id="msg" hidden></p>
+      </div>
+      <ol class="howto">
+        <li><strong>Skriv in en IPv4-adress i punktform och prefixlängden, som 24 för ett /24-nätverk. Det finns ingen Beräkna-knapp – svaret visas medan du skriver.</strong></li>
+        <li><strong>Läs resultatsraden för nätverksadressen.</strong></li>
+        <li><strong>Kontrollera stapeln och tabellen under resultatet för subnätmasken, broadcastadressen och de användbara värdarna.</strong></li>
+      </ol>
+      <p class="limit-note"><strong>Gräns:</strong> Bara IPv4-adresser, i punktform (till exempel 192.168.1.0/24). <strong>Avrundning:</strong> varje resultat använder en namngiven standard – Hela tal, inga decimaler – i svaret, stapeln och tabellen. Stämpeln Kontrollerad visas på resultatrutan bara medan ett giltigt resultat visas.</p>
+    </section>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">2</span>Snabbt svar</h2>
+      <p id="quick-answer">Ett subnät delar upp en IPv4-adress i en nätverksdel och en värddel med hjälp av prefixlängden. Adressen 192.168.1.10 med prefixet /24 ligger på nätverket 192.168.1.0, med broadcast 192.168.1.255 och 254 användbara värdar. Skriv in en adress och ett prefix ovan för att räkna ut ditt subnät.</p>
+    </section>
+
+    <section class="part" aria-labelledby="formulaH">
+      <h2 id="formulaH"><span class="no">3</span>Formeln</h2>
+      <p>Subnätmasken har 1-bitar för prefixlängden och 0-bitar efter det. En /24-mask är 255.255.255.0. De användbara värdarna är adresserna mellan nätverks- och broadcastadressen.</p>
+      <div class="formula-box">
+        <strong>Nätverksadress – i ord: ta adressen och subnätmasken gjord från prefixet, och behåll bara bitarna där båda har en 1.</strong>
+        <span class="sym">nätverk = adress OCH subnätmask; broadcast = nätverk ELLER (INTE subnätmask)</span>
+      </div>
+      <p class="small">Formelkälla: IPv4-bitvis aritmetik på adressen och prefixet du skriver in. Den här sidan täcker bara IPv4, i punktform som 192.168.1.10.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">4</span>Genomräknat exempel: 192.168.1.10/24</h2>
+      <ol class="steps">
+        <li>Subnätmask för /24: 255.255.255.0.</li>
+        <li>Nätverk: 192.168.1.10 OCH 255.255.255.0 = 192.168.1.0.</li>
+        <li>Broadcast: 192.168.1.0 ELLER 0.0.0.255 = 192.168.1.255. Användbara värdar: 256 − 2 = 254.</li>
+        <li class="ans">Svar: 192.168.1.0/24.</li>
+      </ol>
+      <p class="small">Prova det i verktyget ovan: skriv in 192.168.1.10 och 24, så visar resultatsraden 192.168.1.0/24.</p>
+    </section>
+
+    <section class="part" aria-labelledby="chartH">
+      <h2 id="chartH"><span class="no">5</span>Ditt resultat, ritat</h2>
+      <p>Den här stapeln och tabellen ritas från talen du skrev in ovan. Ändra ett tal så ändras de med det.</p>
+      <div class="bar" role="img" id="bar" aria-label="Stapel som visar prefixlängden av 32 bitar">
+        <div class="seg-a" style="width:75%"></div>
+        <div class="seg-b"></div>
+      </div>
+      <div class="bar-legend">
+        <span><span class="swatch a"></span><span id="legend-a">Nätverk: 192.168.1.0</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Broadcast: 192.168.1.255</span></span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Del av din summa</th><th scope="col" class="num">Värde</th></tr></thead>
+          <tbody id="break-body">
+            <tr><td>Adress angiven</td><td class="num">192.168.1.10</td></tr>
+            <tr><td>Subnätmask</td><td class="num">255.255.255.0</td></tr>
+            <tr><td>Nätverksadress (ditt resultat)</td><td class="num">192.168.1.0/24</td></tr>
+            <tr><td>Broadcastadress</td><td class="num">192.168.1.255</td></tr>
+            <tr><td>Första användbara värden</td><td class="num">192.168.1.1</td></tr>
+            <tr><td>Sista användbara värden</td><td class="num">192.168.1.254</td></tr>
+            <tr><td>Användbara värdar</td><td class="num">254</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Frågor om subnät</h2>
+      <details>
+        <summary>Varför finns det 254 användbara värdar i en /24, inte 256?</summary>
+        <p>Eftersom två adresser är reserverade: själva nätverksadressen (192.168.1.0) och broadcastadressen (192.168.1.255). De 254 adresserna mellan dem, från 192.168.1.1 till 192.168.1.254, kan ges till enheter.</p>
+      </details>
+      <details>
+        <summary>Vad betyder prefixlängden?</summary>
+        <p>Det är antalet bitar i nätverksdelen av adressen. Ett /24 behåller de första 24 bitarna som nätverk och lämnar 8 bitar för värdar, vilket är 256 adresser. Ett /16 lämnar 16 bitar för värdar, eller 65,536 adresser.</p>
+      </details>
+      <details>
+        <summary>Vad är den första och sista användbara adressen?</summary>
+        <p>Den första är nätverksadressen plus 1, och den sista är broadcastadressen minus 1. I ett /24 som börjar vid 192.168.1.0 är de 192.168.1.1 och 192.168.1.254. Tabellen under ditt resultat visar båda.</p>
+      </details>
+      <details>
+        <summary>Fungerar detta för IPv6?</summary>
+        <p>Nej. Den här sidan täcker bara IPv4, i punktform som 192.168.1.10. IPv6-adresser använder en annan form och accepteras inte här.</p>
+      </details>
+      <details>
+        <summary>Vad händer om jag skriver in en adress som inte är giltig?</summary>
+        <p>Sidan visar ett meddelande i stället för ett resultat. Var och en av de fyra delarna måste vara ett heltal från 0 till 255, och prefixet måste vara från 0 till 32.</p>
+      </details>
+      <details>
+        <summary>Är den här kalkylatorn gratis, och måste jag registrera mig?</summary>
+        <p>Ja, det är gratis och ingen registrering behövs. Ingenting laddas upp: beräkningen körs i din webbläsare på din egen enhet, och adressen du skriver in skickas inte någonstans.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="relatedH">
+      <h2 id="relatedH"><span class="no">7</span>Relaterade verktyg</h2>
+      <p class="small">Fler verktyg som passar till det här – var och en med sin egen sida, ett jobb per sida:</p>
+      <ul class="related">
+        <li><a href="../../guides/subnet-guide/">Lär dig hur: Subnätgrunder: nätverk, broadcast och värdar<span class="d">Räkna ut nätverks- och broadcastadresserna och de användbara värdarna för en IPv4-adress och prefixlängd.</span><span class="u mono">calculatorly.online/guides/subnet-guide/</span></a></li>
+        <li><a href="/sv/everyday/password-strength-calculator/">Lösenordsstyrkekalkylator<span class="d">Styrka och knäcktid för ett lösenord, kontrollerat bara i din webbläsare.</span><span class="u mono">calculatorly.online/everyday/password-strength-calculator/</span></a></li>
+      </ul>
+    </section>
+
+    <section class="part" aria-labelledby="testsH">
+      <h2 id="testsH">Testfall med kända svar – körs live på den här sidan</h2>
+      <p>Varje test nedan räknas ut av samma kod som kalkylatorn ovan, i det ögonblick sidan laddas, och markeras som Godkänd eller Underkänd mot sitt kända svar. Om en rad någonsin visar Underkänd är sidan inte färdig.</p>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">Test</th><th scope="col">Förväntat svar</th><th scope="col">Kalkylatorn gav</th><th scope="col">Resultat</th></tr></thead>
+          <tbody id="test-body">
+            <tr><td class="num" data-label="#">1</td><td data-label="Test">192.168.1.10/24</td><td class="num" data-label="Förväntat svar">192.168.1.0/24</td><td class="num" data-got data-label="Kalkylatorn gav">—</td><td data-label="Resultat"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">2</td><td data-label="Test">10.0.0.5/8</td><td class="num" data-label="Förväntat svar">10.0.0.0/8</td><td class="num" data-got data-label="Kalkylatorn gav">—</td><td data-label="Resultat"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">3</td><td data-label="Test">192.168.1.5/30</td><td class="num" data-label="Förväntat svar">192.168.1.4/30</td><td class="num" data-got data-label="Kalkylatorn gav">—</td><td data-label="Resultat"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">4</td><td data-label="Test">Tom inmatning: adressen lämnas tom</td><td class="num" data-label="Förväntat svar">Promptmeddelande, inget resultat, inget NaN</td><td class="num" data-got data-label="Kalkylatorn gav">—</td><td data-label="Resultat"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">5</td><td data-label="Test">Inte en giltig adress: 999.1.1.1</td><td class="num" data-label="Förväntat svar">Det är inte en giltig IPv4-adress.</td><td class="num" data-got data-label="Kalkylatorn gav">—</td><td data-label="Resultat"><span class="chip run" data-chip>RUNNING</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px" id="test-summary">Test körs…</p>
+    </section>
+
+    <section class="part" aria-labelledby="verdictH">
+      <h2 id="verdictH">Byggpost – utslag för det här verktyget</h2>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">Verktyg</th><th scope="col">Utslag</th><th scope="col">Inmatning → Utmatning</th><th scope="col">Bibliotek / metod</th><th scope="col">Gräns eller anteckning som visas på sidan</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="num" data-label="#">1</td>
+              <td data-label="Verktyg">Subnätkalkylator</td>
+              <td data-label="Utslag"><strong>Webbläsare-verklig</strong></td>
+              <td data-label="Inmatning → Utmatning">En IPv4-adress + en prefixlängd -&gt; nätverket, broadcasten och det användbara värdintervallet</td>
+              <td data-label="Bibliotek / metod">Inget bibliotek. Vanlig JavaScript-bitvis aritmetik i webbläsaren</td>
+              <td data-label="Gräns eller anteckning som visas på sidan">Bara IPv4-adresser, i punktform (till exempel 192.168.1.0/24).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i vardagshubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
+    </section>
+    <script type="application/json" id="tool-config">{"tool": "subnet", "chart": "bar-table", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "Tom inmatning: adressen lämnas tom", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Inte en giltig adress: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "ogiltig", "expect_text": "Det är inte en giltig IPv4-adress."}], "fields": ["ip", "prefix"]}</script>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Sidfot">
+      <a href="../../about/">Om</a>
+      <a href="../../contact/">Kontakt</a>
+      <a href="../../privacy/">Integritet</a>
+      <a href="../../terms/">Villkor</a>
+      <a href="../../disclaimer/">Ansvarsfriskrivning</a>
+    </nav>
+    <span>Calculatorly – gratis kalkylatorer, ingen registrering. Domänen calculatorly.online är köpt; webbhotellet är separat.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+<script src="../../assets/js/calculatorly.js"></script>
+<script src="../../assets/js/engines-s3.js"></script>
+</body>
+</html>

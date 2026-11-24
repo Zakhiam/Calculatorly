@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="vaalea" />
+<title>Z-piste selitettynä: etäisyys keskiarvosta | Calculatorly</title>
+<meta name="description" content="Opi, miten z-pisteet mittaa arvoa keskihajontoina keskiarvosta, jotta eri joukkojen pisteitä voidaan verrata." />
+<link rel="canonical" href="https://calculatorly.online/fi/guides/z-score-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/z-score-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/z-score-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/z-score-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/z-score-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/z-score-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/z-score-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/z-score-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/z-score-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/z-score-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/z-score-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/z-score-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/z-score-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/z-score-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/z-score-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/z-score-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/z-score-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/z-score-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/z-score-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/z-score-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/z-score-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/z-score-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/z-score-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/z-score-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/z-score-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Etusivu","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Oppaat","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Z-piste selitettynä: etäisyys keskiarvosta","item":"https://calculatorly.online/guides/z-score-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Kysymys","name":"Mitä z-piste 1 tarkoittaa?","acceptedAnswer":{"@type":"Vastaus","text":"Se tarkoittaa, että arvo on täsmälleen yhden keskihajonnan verran keskiarvon yläpuolella. Z-pisteet 0 tarkoittaa, että arvo on sama kuin keskiarvo, z-pisteet miinus 1 tarkoittaa, että se on yhden keskihajonnan verran keskiarvon alapuolella, ja z-pisteet 2 tarkoittaa, että se on kahden keskihajonnan verran sen yläpuolella."}},{"@type":"Kysymys","name":"Mitä negatiivinen z-piste tarkoittaa?","acceptedAnswer":{"@type":"Vastaus","text":"Se tarkoittaa, että arvo on keskiarvon alapuolella. Esimerkiksi arvo 70, jonka keskiarvo on 75 ja keskihajonta 10, on z-pisteet miinus 0.5000. Negatiivinen z-pisteet on todellinen vastaus, ei virhe: se vain näyttää, että arvo on alhaisella puolella."}},{"@type":"Kysymys","name":"Mihin z-pistettä käytetään?","acceptedAnswer":{"@type":"Vastaus","text":"Sitä käytetään vertailemaan arvoja eri tietojoukoista ja selvittämään, kuinka epätavallinen arvo on. Testipisteet 85 luokassa, jonka keskiarvo on 75 ja keskihajonta 10, on z-pisteet 1.0000, joita voidaan verrata eri testin pisteisiin, joilla on eri keskiarvo ja hajonta."}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Laskuri<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Jokainen laskuri, laskettuna kokonaan.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/z-score-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/z-score-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/z-score-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/z-score-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/z-score-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/z-score-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/z-score-guide/" hreflang="sv">Svenska</a> · <a href="./" hreflang="fi" aria-current="true">Suomi</a> · <a href="../../../ja/guides/z-score-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/z-score-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/z-score-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/z-score-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/z-score-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/z-score-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/z-score-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/z-score-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/z-score-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/z-score-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/z-score-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/z-score-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/z-score-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/z-score-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/z-score-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/z-score-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/z-score-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/z-score-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/z-score-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/z-score-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/z-score-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/z-score-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/z-score-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/z-score-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Murupolku">
+      <ol>
+        <li><a href="/fi/">Etusivu</a></li>
+        <li><a href="/fi/guides/">Oppaat</a></li>
+        <li aria-current="page">Z-piste selitettynä: etäisyys keskiarvosta</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Keskus: Matematiikka</span>
+
+    <h1>Z-piste selitettynä: etäisyys keskiarvosta</h1>
+    <p class="lede">Raakapisteitä on vaikea verrata, kun ne tulevat eri joukoista. Pistemäärä 85 saattaa olla erinomainen yhdessä luokassa ja tavallinen toisessa, riippuen luokan keskiarvosta ja siitä, kuinka hajallaan pisteet ovat. Z-pisteet korjaavat sen muuttamalla jokaisen arvon etäisyydeksi, joka mitataan keskihajonnalla, jotta eri aineistojen arvot voidaan asettaa samalle asteikolle. Työkalu tarvitsee kolme lukua: arvon, keskiarvon ja keskihajonnan. Painiketta ei ole painettavana; vastaus näkyy kirjoittaessasi, pyöristettynä puolikkaasta ylöspäin 4 desimaaliin. Luvut enintään 1,000,000,000,000 hyväksytään, ja nollan keskihajonta näyttää selkeän viestin, koska kaava jakaa keskihajonnalla ja nollalla jakamisella ei ole vastausta.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Nopea vastaus</h2>
+      <p>Z-pisteet ovat arvo miinus keskiarvo, jaettuna keskihajonnalla. Esimerkiksi arvolla 85, keskiarvolla 75 ja keskihajonnalla 10 z-pisteet ovat 1.0000, mikä tarkoittaa, että se on täsmälleen yhden keskihajonnan verran keskiarvon yläpuolella.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Kaava selkein sanoin</h2>
+      <p>Vähennä keskiarvo arvosta löytääksesi, kuinka kaukana arvo on keskustasta, ja jaa sitten kyseinen ero keskihajonnalla mitataksesi etäisyyden keskihajontayksiköissä. Kaava on z on arvo miinus keskiarvo, jaettuna keskihajonnalla. Esimerkissä 85 miinus 75 on 10, ja 10 jaettuna 10:llä on 1, joten z-pisteet ovat 1.0000. Etumerkki kantaa suunnan: positiiviset z-pisteet ovat keskiarvon yläpuolella ja negatiiviset z-pisteet sen alapuolella. Koko kantaa etäisyyden: z-pisteet 2 on kaksi kertaa kauempana keskiarvosta kuin z-pisteet 1, samoissa yksiköissä.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Z-pisteiden lukeminen</h2>
+      <p>Z-pisteet 1 tarkoittavat, että arvo on täsmälleen yhden keskihajonnan verran keskiarvon yläpuolella. Z-pisteet 0 tarkoittavat, että arvo on yhtä suuri kuin keskiarvo. Z-pisteet miinus 1 tarkoittavat, että se on yhden keskihajonnan verran keskiarvon alapuolella, ja z-pisteet 2 tarkoittavat, että se on kahden keskihajonnan verran sen yläpuolella. Alla oleva esimerkki käyttää koepisteitä, mutta sama tulkinta pätee mihin tahansa mittaukseen: pituus, paino tai myyntiluku voidaan kaikki muuttaa z-pisteiksi, kun tiedät niiden joukon keskiarvon ja keskihajonnan. Juuri se tekee z-pisteistä hyödyllisiä epätavallisten arvojen havaitsemisessa: z-pisteet 4, kuten arvo 100 keskiarvolla 80 ja keskihajonnalla 5, on kaukana keskustasta ja ansaitsee toisen tarkastelun.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Rajat ja pyöristys</h2>
+      <p>Keskihajonta ei voi olla nolla. Nollan keskihajonta tarkoittaisi, että jokainen arvo aineistossa on sama, joten mitattavaa hajontaa ei ole, ja laskuri näyttää selkeän viestin keksityn luvun sijaan. Tulokset pyöristetään puolikkaasta ylöspäin 4 desimaaliin, joten z-pisteet 0.33333 ja niin edelleen pyöristyvät 0.3333:een. Samaa sääntöä käytetään vastauksessa ja tuloksen alla olevassa taulukossa, joten luvut täsmäävät aina. Laskenta toimii selaimessasi, mitään ei ladata, ja työkalu on ilmainen ilman rekisteröitymistä.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Työstetty esimerkki: arvo 85, keskiarvo 75, keskihajonta 10</h2>
+      <ol class="steps">
+        <li>Aloita luvuista: arvo 85, keskiarvo 75, keskihajonta 10.</li>
+        <li>Etsi ero keskiarvosta: 85 miinus 75 on 10.</li>
+        <li>Jaa ero keskihajonnalla: 10 jaettuna 10:llä on 1.</li>
+        <li class="ans">Vastaus: z-pisteet ovat 1.0000, joten arvo on yhden keskihajonnan verran keskiarvon yläpuolella. Kokeile sitä yllä olevassa työkalussa kirjoittamalla 85, 75 ja 10, niin tulosrivi näyttää 1.0000.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Usein kysytyt kysymykset</h2>
+      <details>
+        <summary>Mitä z-piste 1 tarkoittaa?</summary>
+        <p>Se tarkoittaa, että arvo on täsmälleen yhden keskihajonnan verran keskiarvon yläpuolella. Z-pisteet 0 tarkoittaa, että arvo on sama kuin keskiarvo, z-pisteet miinus 1 tarkoittaa, että se on yhden keskihajonnan verran keskiarvon alapuolella, ja z-pisteet 2 tarkoittaa, että se on kahden keskihajonnan verran sen yläpuolella.</p>
+      </details>
+      <details>
+        <summary>Mitä negatiivinen z-piste tarkoittaa?</summary>
+        <p>Se tarkoittaa, että arvo on keskiarvon alapuolella. Esimerkiksi arvo 70, jonka keskiarvo on 75 ja keskihajonta 10, on z-pisteet miinus 0.5000. Negatiivinen z-pisteet on todellinen vastaus, ei virhe: se vain näyttää, että arvo on alhaisella puolella.</p>
+      </details>
+      <details>
+        <summary>Mihin z-pistettä käytetään?</summary>
+        <p>Sitä käytetään vertailemaan arvoja eri tietojoukoista ja selvittämään, kuinka epätavallinen arvo on. Testipisteet 85 luokassa, jonka keskiarvo on 75 ja keskihajonta 10, on z-pisteet 1.0000, joita voidaan verrata eri testin pisteisiin, joilla on eri keskiarvo ja hajonta.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Käytä laskuria</h2>
+      <p class="small">Laske se omilla luvuillasi — ilmainen, ei rekisteröitymistä:</p>
+      <ul class="related">
+        <li><a href="/fi/math/z-score-calculator/">Z-pisteiden laskuri<span class="d">Kuinka monta keskihajontaa arvo on keskiarvosta.</span><span class="u mono">calculatorly.online/math/z-score-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/fi/guides/">← Kaikki oppaat</a> · <a href="/fi/math/">Lisää Matematiikka-laskureita</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Alatunniste">
+      <a href="../../about/">Tietoa</a>
+      <a href="../../contact/">Yhteystiedot</a>
+      <a href="../../privacy/">Tietosuoja</a>
+      <a href="../../terms/">Ehdot</a>
+      <a href="../../disclaimer/">Vastuuvapauslauseke</a>
+    </nav>
+    <span>Calculatorly — ilmaiset laskurit, ei rekisteröitymistä. Verkkotunnus calculatorly.online on ostettu; hosting on erillinen.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

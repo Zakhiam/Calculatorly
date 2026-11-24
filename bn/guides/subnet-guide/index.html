@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>সাবনেট বেসিক: নেটওয়ার্ক, ব্রডকাস্ট আর হোস্ট | Calculatorly</title>
+<meta name="description" content="IPv4 ঠিকানা আর প্রিফিক্স দৈর্ঘ্যের জন্য নেটওয়ার্ক আর ব্রডকাস্ট ঠিকানা আর ব্যবহারযোগ্য হোস্ট হিসাব করুন।" />
+<link rel="canonical" href="https://calculatorly.online/bn/guides/subnet-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/subnet-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/subnet-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/subnet-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/subnet-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/subnet-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/subnet-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/subnet-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/subnet-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/subnet-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/subnet-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/subnet-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/subnet-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/subnet-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/subnet-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"হোম","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"গাইড","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"সাবনেট বেসিক: নেটওয়ার্ক, ব্রডকাস্ট আর হোস্ট","item":"https://calculatorly.online/guides/subnet-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"প্রশ্ন","name":"/24-এ 256 নয়, 254 ব্যবহারযোগ্য হোস্ট কেন?","acceptedAnswer":{"@type":"উত্তর","text":"কারণ দুটি ঠিকানা আলাদা রাখা হয়: নেটওয়ার্ক ঠিকানা নিজে (192.168.1.0) আর ব্রডকাস্ট ঠিকানা (192.168.1.255)। মাঝের 254টি ঠিকানা, 192.168.1.1 থেকে 192.168.1.254 পর্যন্ত, ডিভাইসকে দেওয়া যায়।"}},{"@type":"প্রশ্ন","name":"প্রিফিক্স দৈর্ঘ্যের মানে কী?","acceptedAnswer":{"@type":"উত্তর","text":"এটা ঠিকানার নেটওয়ার্ক অংশের বিটের সংখ্যা। /24 প্রথম 24 বিট নেটওয়ার্ক হিসেবে রাখে আর হোস্টের জন্য 8 বিট ছাড়ে, যা 256 ঠিকানা। /16 হোস্টের জন্য 16 বিট ছাড়ে, বা 65,536 ঠিকানা।"}},{"@type":"প্রশ্ন","name":"এটা কি IPv6-এর জন্য কাজ করে?","acceptedAnswer":{"@type":"উত্তর","text":"না। এই পাতা শুধু IPv4 ধরে, বিন্দুযুক্ত রূপে যেমন 192.168.1.10। IPv6 ঠিকানা ভিন্ন রূপ ব্যবহার করে আর এখানে গৃহীত হয় না।"}}]}</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">ক্যালকুলেটর<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">প্রতিটি ক্যালকুলেটর, পুরোপুরি হিসাব করা।</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/subnet-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/subnet-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/subnet-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/subnet-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/subnet-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/subnet-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/subnet-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/subnet-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/subnet-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/subnet-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/subnet-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/subnet-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/subnet-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/subnet-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/subnet-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/subnet-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/subnet-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/subnet-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/subnet-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/subnet-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/subnet-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/subnet-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/subnet-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/subnet-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/subnet-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/subnet-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/subnet-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/subnet-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/subnet-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="./" hreflang="bn" aria-current="true">বাংলা</a> · <a href="../../../ta/guides/subnet-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/subnet-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="ব্রেডক্রাম্ব">
+      <ol>
+        <li><a href="/bn/">হোম</a></li>
+        <li><a href="/bn/guides/">গাইড</a></li>
+        <li aria-current="page">সাবনেট বেসিক: নেটওয়ার্ক, ব্রডকাস্ট আর হোস্ট</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">হাব: দৈনন্দিন</span>
+
+    <h1>সাবনেট বেসিক: নেটওয়ার্ক, ব্রডকাস্ট আর হোস্ট</h1>
+    <p class="lede">নেটওয়ার্কের প্রতিটি ডিভাইসের একটি ঠিকানা দরকার, আর সাবনেট হলো সেই ঠিকানাগুলোকে গোষ্ঠীতে ভাগ করার উপায়। প্রিফিক্সের দৈর্ঘ্য বলে ঠিকানার কতটুকু নেটওয়ার্কের নাম দেয় আর কতটুকু সেই নেটওয়ার্কের ডিভাইসগুলোর জন্য থাকে। ভাগ ভুল হলে ডিভাইস ভুল নেটওয়ার্কে পড়ে বা এমন ঠিকানা পায় যা কোনো ডিভাইসেরই নয়। সাবনেট ক্যালকুলেটর IPv4 ঠিকানা আর প্রিফিক্সের দৈর্ঘ্য, যেমন /24 নেটওয়ার্কের জন্য 24, থেকে নেটওয়ার্ক ঠিকানা, ব্রডকাস্ট ঠিকানা আর ব্যবহারযোগ্য হোস্টের সীমা বের করে। ডট দিয়ে IPv4 ঠিকানা আর প্রিফিক্সের দৈর্ঘ্য লিখুন, আর টাইপ করার সাথে সাথে উত্তর আসবে, নিচের টেবিলে সাবনেট মাস্ক, ব্রডকাস্ট ঠিকানা আর ব্যবহারযোগ্য হোস্ট সহ।</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>দ্রুত উত্তর</h2>
+      <p>সাবনেট প্রিফিক্সের দৈর্ঘ্য ব্যবহার করে একটি IPv4 ঠিকানাকে নেটওয়ার্ক অংশ আর হোস্ট অংশে ভাগ করে। /24 প্রিফিক্স সহ 192.168.1.10 ঠিকানাটি 192.168.1.0 নেটওয়ার্কে থাকে, ব্রডকাস্ট 192.168.1.255 আর ব্যবহারযোগ্য হোস্ট 254টি। আপনার সাবনেট বের করতে টুলে একটি ঠিকানা আর প্রিফিক্স লিখুন।</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>সাবনেট কী, আর ঠিকানাগুলো কীভাবে পাওয়া যায়</h2>
+      <p>সাবনেট প্রিফিক্সের দৈর্ঘ্য ব্যবহার করে একটি IPv4 ঠিকানাকে নেটওয়ার্ক অংশ আর হোস্ট অংশে ভাগ করে। সাবনেট মাস্কে প্রিফিক্সের দৈর্ঘ্য পর্যন্ত 1 বিট আর তারপর 0 বিট থাকে, তাই /24 মাস্ক হলো 255.255.255.0। নেটওয়ার্ক ঠিকানা হলো ঠিকানা AND সাবনেট মাস্ক, শুধু সেই বিটগুলো রাখা হয় যেখানে দুটোতেই 1 আছে। ব্রডকাস্ট ঠিকানা হলো নেটওয়ার্ক OR সাবনেট মাস্কের NOT। /24 প্রিফিক্স সহ 192.168.1.10-এর জন্য নেটওয়ার্ক হলো 192.168.1.10 AND 255.255.255.0, অর্থাৎ 192.168.1.0, আর ব্রডকাস্ট হলো 192.168.1.0 OR 0.0.0.255, অর্থাৎ 192.168.1.255।</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>ব্যবহারযোগ্য হোস্ট: কেন 254, 256 নয়</h2>
+      <p>ব্যবহারযোগ্য হোস্ট হলো নেটওয়ার্ক আর ব্রডকাস্ট ঠিকানার মধ্যের ঠিকানাগুলো। দুটি ঠিকানা আলাদা রাখা হয়: নেটওয়ার্ক ঠিকানা নিজে, 192.168.1.0, আর ব্রডকাস্ট ঠিকানা, 192.168.1.255। তাদের মধ্যের 254টি ঠিকানা, 192.168.1.1 থেকে 192.168.1.254 পর্যন্ত, ডিভাইসকে দেওয়া যায়। প্রথম ব্যবহারযোগ্য হোস্ট হলো নেটওয়ার্ক ঠিকানা প্লাস 1, আর শেষটি হলো ব্রডকাস্ট ঠিকানা বিয়োগ 1, আর আপনার ফলাফলের নিচের টেবিলে দুটোই দেখায়। প্রিফিক্স দৈর্ঘ্য হলো ঠিকানার নেটওয়ার্ক অংশের বিটের সংখ্যা। একটি /24 প্রথম 24 বিট নেটওয়ার্ক হিসেবে রাখে আর হোস্টের জন্য 8 বিট ছাড়ে, যা 256 ঠিকানা, আর একটি /16 হোস্টের জন্য 16 বিট ছাড়ে, বা 65,536 ঠিকানা।</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>সীমা: শুধু IPv4, আর শুধু বৈধ ঠিকানা</h2>
+      <p>এই পাতা শুধু IPv4 ঢাকে, 192.168.1.10-এর মতো বিন্দুযুক্ত রূপে। IPv6 ঠিকানা আলাদা রূপ ব্যবহার করে আর এখানে গৃহীত হয় না। ঠিকানার চারটি অংশের প্রতিটি 0 থেকে 255-এর মধ্যে পুরো সংখ্যা হতে হবে, আর প্রিফিক্স 0 থেকে 32-এর মধ্যে হতে হবে। বৈধ নয় এমন ঠিকানা লিখলে, উদাহরণস্বরূপ 999.1.1.1, পাতা ফলাফলের বদলে একটি বার্তা দেখায়। হিসাব আপনার নিজের ডিভাইসে আপনার ব্রাউজারে চলে, আর আপনি লেখা ঠিকানা কোথাও পাঠানো হয় না।</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>হিসাব করা উদাহরণ: 192.168.1.10/24</h2>
+      <ol class="steps">
+        <li>/24-এর সাবনেট মাস্ক: 255.255.255.0।</li>
+        <li>নেটওয়ার্ক: 192.168.1.10 AND 255.255.255.0 হলো 192.168.1.0।</li>
+        <li>ব্রডকাস্ট: 192.168.1.0 OR 0.0.0.255 হলো 192.168.1.255।</li>
+        <li>ব্যবহারযোগ্য হোস্ট: 256 বিয়োগ 2 হলো 254, 192.168.1.1 থেকে 192.168.1.254 পর্যন্ত।</li>
+        <li class="ans">উত্তর: 192.168.1.0/24। টুলে চেষ্টা করুন: 192.168.1.10 আর 24 লিখুন, ফলাফলের লাইনে 192.168.1.0/24 দেখাবে।</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>সচরাচর জিজ্ঞাসিত প্রশ্ন</h2>
+      <details>
+        <summary>/24-এ 256 নয়, 254 ব্যবহারযোগ্য হোস্ট কেন?</summary>
+        <p>কারণ দুটি ঠিকানা আলাদা রাখা হয়: নেটওয়ার্ক ঠিকানা নিজে (192.168.1.0) আর ব্রডকাস্ট ঠিকানা (192.168.1.255)। মাঝের 254টি ঠিকানা, 192.168.1.1 থেকে 192.168.1.254 পর্যন্ত, ডিভাইসকে দেওয়া যায়।</p>
+      </details>
+      <details>
+        <summary>প্রিফিক্স দৈর্ঘ্যের মানে কী?</summary>
+        <p>এটা ঠিকানার নেটওয়ার্ক অংশের বিটের সংখ্যা। /24 প্রথম 24 বিট নেটওয়ার্ক হিসেবে রাখে আর হোস্টের জন্য 8 বিট ছাড়ে, যা 256 ঠিকানা। /16 হোস্টের জন্য 16 বিট ছাড়ে, বা 65,536 ঠিকানা।</p>
+      </details>
+      <details>
+        <summary>এটা কি IPv6-এর জন্য কাজ করে?</summary>
+        <p>না। এই পাতা শুধু IPv4 ধরে, বিন্দুযুক্ত রূপে যেমন 192.168.1.10। IPv6 ঠিকানা ভিন্ন রূপ ব্যবহার করে আর এখানে গৃহীত হয় না।</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>ক্যালকুলেটর ব্যবহার করুন</h2>
+      <p class="small">নিজের সংখ্যা দিয়ে হিসাব করুন — ফ্রি, সাইন-আপ নেই:</p>
+      <ul class="related">
+        <li><a href="/bn/everyday/subnet-calculator/">সাবনেট ক্যালকুলেটর<span class="d">IPv4 সাবনেটের জন্য নেটওয়ার্ক ঠিকানা, ব্রডকাস্ট ঠিকানা আর ব্যবহারযোগ্য হোস্ট।</span><span class="u mono">calculatorly.online/everyday/subnet-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/bn/guides/">← সব গাইড</a> · <a href="/bn/everyday/">আরও দৈনন্দিন ক্যালকুলেটর</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="ফুটার">
+      <a href="../../about/">সম্পর্কে</a>
+      <a href="../../contact/">যোগাযোগ</a>
+      <a href="../../privacy/">গোপনীয়তা</a>
+      <a href="../../terms/">শর্তাবলী</a>
+      <a href="../../disclaimer/">দায়িত্ব অস্বীকার</a>
+    </nav>
+    <span>Calculatorly — বিনামূল্যের ক্যালকুলেটর, সাইন-আপ নেই। calculatorly.online ডোমেইন কেনা হয়েছে; হোস্টিং আলাদা।</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

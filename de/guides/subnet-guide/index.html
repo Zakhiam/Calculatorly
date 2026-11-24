@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Subnetz-Grundlagen: Netzwerk, Broadcast und Hosts | Calculatorly</title>
+<meta name="description" content="Berechnen Sie die Netzwerk- und Broadcast-Adressen und die nutzbaren Hosts für eine IPv4-Adresse und Präfixlänge." />
+<link rel="canonical" href="https://calculatorly.online/de/guides/subnet-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/subnet-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/subnet-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/subnet-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/subnet-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/subnet-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/subnet-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/subnet-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/subnet-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/subnet-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/subnet-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/subnet-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/subnet-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/subnet-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/subnet-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Anleitungen","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Subnetz-Grundlagen: Netzwerk, Broadcast und Hosts","item":"https://calculatorly.online/guides/subnet-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Frage","name":"Warum gibt es 254 nutzbare Hosts in einem /24, nicht 256?","acceptedAnswer":{"@type":"Antwort","text":"Denn zwei Adressen sind reserviert: die Netzwerkadresse selbst (192.168.1.0) und die Broadcast-Adresse (192.168.1.255). Die 254 Adressen dazwischen, von 192.168.1.1 bis 192.168.1.254, können Geräten zugewiesen werden."}},{"@type":"Frage","name":"Was bedeutet die Präfixlänge?","acceptedAnswer":{"@type":"Antwort","text":"Es ist die Anzahl der Bit im Netzwerkteil der Adresse. Ein /24 behält die ersten 24 Bit als Netzwerk und lässt 8 Bit für Hosts, das sind 256 Adressen. Ein /16 lässt 16 Bit für Hosts, also 65,536 Adressen."}},{"@type":"Frage","name":"Funktioniert dies für IPv6?","acceptedAnswer":{"@type":"Antwort","text":"Nein. Diese Seite behandelt nur IPv4, in Punktform wie 192.168.1.10. IPv6-Adressen verwenden eine andere Form und werden hier nicht akzeptiert."}}]}</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Rechner<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Jeder Rechner, vollständig durchgerechnet.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/subnet-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/subnet-guide/" hreflang="fr">Français</a> · <a href="./" hreflang="de" aria-current="true">Deutsch</a> · <a href="../../../no/guides/subnet-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/subnet-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/subnet-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/subnet-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/subnet-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/subnet-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/subnet-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/subnet-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/subnet-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/subnet-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/subnet-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/subnet-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/subnet-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/subnet-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/subnet-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/subnet-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/subnet-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/subnet-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/subnet-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/subnet-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/subnet-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/subnet-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/subnet-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/subnet-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/subnet-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/subnet-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/subnet-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/subnet-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/subnet-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/de/">Startseite</a></li>
+        <li><a href="/de/guides/">Anleitungen</a></li>
+        <li aria-current="page">Subnetz-Grundlagen: Netzwerk, Broadcast und Hosts</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Hub: Alltag</span>
+
+    <h1>Subnetz-Grundlagen: Netzwerk, Broadcast und Hosts</h1>
+    <p class="lede">Jedes Gerät in einem Netzwerk braucht eine Adresse, und ein Subnetz ist eine Möglichkeit, diese Adressen zu gruppieren. Die Präfixlänge sagt, wie viel von der Adresse das Netzwerk bezeichnet und wie viel für die Geräte darin übrig bleibt. Ist die Aufteilung falsch, landet ein Gerät im falschen Netzwerk oder erhält eine Adresse, die zu keinem Gerät gehört. Der Subnetz-Rechner berechnet die Netzwerkadresse, die Broadcast-Adresse und den nutzbaren Host-Bereich aus einer IPv4-Adresse und einer Präfixlänge, z. B. 24 für ein /24-Netzwerk. Geben Sie eine IPv4-Adresse in Punktform und die Präfixlänge ein, und die Antwort erscheint beim Tippen, mit der Subnetzmaske, der Broadcast-Adresse und den nutzbaren Hosts in der Tabelle darunter.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Kurze Antwort</h2>
+      <p>Ein Subnetz teilt eine IPv4-Adresse anhand der Präfixlänge in einen Netzwerkteil und einen Hostteil. Die Adresse 192.168.1.10 mit einem /24-Präfix liegt im Netzwerk 192.168.1.0, mit Broadcast 192.168.1.255 und 254 nutzbaren Hosts. Geben Sie eine Adresse und ein Präfix in das Werkzeug ein, um Ihr Subnetz zu berechnen.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Was ein Subnetz ist und wie die Adressen gefunden werden</h2>
+      <p>Ein Subnetz teilt eine IPv4-Adresse anhand der Präfixlänge in einen Netzwerkteil und einen Hostteil. Die Subnetzmaske hat 1-Bits für die Präfixlänge und danach 0-Bits, also ist eine /24-Maske 255.255.255.0. Die Netzwerkadresse ist die Adresse UND die Subnetzmaske, wobei nur die Bits behalten werden, bei denen beide eine 1 haben. Die Broadcast-Adresse ist das Netzwerk ODER das NICHT der Subnetzmaske. Für 192.168.1.10 mit einem /24-Präfix ist das Netzwerk 192.168.1.10 UND 255.255.255.0, also 192.168.1.0, und der Broadcast ist 192.168.1.0 ODER 0.0.0.255, also 192.168.1.255.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Nutzbare Hosts: Warum 254, nicht 256</h2>
+      <p>Die nutzbaren Hosts sind die Adressen zwischen der Netzwerk- und der Broadcast-Adresse. Zwei Adressen sind reserviert: die Netzwerkadresse selbst, 192.168.1.0, und die Broadcast-Adresse, 192.168.1.255. Die 254 Adressen dazwischen, von 192.168.1.1 bis 192.168.1.254, können Geräten zugewiesen werden. Der erste nutzbare Host ist die Netzwerkadresse plus 1, und der letzte ist die Broadcast-Adresse minus 1, und die Tabelle unter Ihrem Ergebnis zeigt beide. Die Präfixlänge ist die Anzahl der Bits im Netzwerkteil der Adresse. Ein /24 behält die ersten 24 Bits als Netzwerk und lässt 8 Bits für Hosts, also 256 Adressen, während ein /16 16 Bits für Hosts lässt, also 65,536 Adressen.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Grenzen: nur IPv4 und nur gültige Adressen</h2>
+      <p>Diese Seite deckt nur IPv4 ab, in punktierter Form wie 192.168.1.10. IPv6-Adressen verwenden eine andere Form und werden hier nicht akzeptiert. Jeder der vier Teile der Adresse muss eine ganze Zahl von 0 bis 255 sein, und das Präfix muss von 0 bis 32 sein. Wenn Sie eine ungültige Adresse eingeben, zum Beispiel 999.1.1.1, zeigt die Seite eine Meldung statt eines Ergebnisses. Die Berechnung läuft in Ihrem Browser auf Ihrem eigenen Gerät, und die von Ihnen eingegebene Adresse wird nirgendwohin gesendet.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Beispiel: 192.168.1.10/24</h2>
+      <ol class="steps">
+        <li>Subnetzmaske für /24: 255.255.255.0.</li>
+        <li>Netzwerk: 192.168.1.10 AND 255.255.255.0 ist 192.168.1.0.</li>
+        <li>Broadcast: 192.168.1.0 OR 0.0.0.255 ist 192.168.1.255.</li>
+        <li>Nutzbare Hosts: 256 minus 2 ist 254, von 192.168.1.1 bis 192.168.1.254.</li>
+        <li class="ans">Antwort: 192.168.1.0/24. Probieren Sie es im Rechner aus: Geben Sie 192.168.1.10 und 24 ein, und die Ergebniszeile zeigt 192.168.1.0/24.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Häufig gestellte Fragen</h2>
+      <details>
+        <summary>Warum gibt es 254 nutzbare Hosts in einem /24, nicht 256?</summary>
+        <p>Denn zwei Adressen sind reserviert: die Netzwerkadresse selbst (192.168.1.0) und die Broadcast-Adresse (192.168.1.255). Die 254 Adressen dazwischen, von 192.168.1.1 bis 192.168.1.254, können Geräten zugewiesen werden.</p>
+      </details>
+      <details>
+        <summary>Was bedeutet die Präfixlänge?</summary>
+        <p>Es ist die Anzahl der Bit im Netzwerkteil der Adresse. Ein /24 behält die ersten 24 Bit als Netzwerk und lässt 8 Bit für Hosts, das sind 256 Adressen. Ein /16 lässt 16 Bit für Hosts, also 65,536 Adressen.</p>
+      </details>
+      <details>
+        <summary>Funktioniert dies für IPv6?</summary>
+        <p>Nein. Diese Seite behandelt nur IPv4, in Punktform wie 192.168.1.10. IPv6-Adressen verwenden eine andere Form und werden hier nicht akzeptiert.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Verwenden Sie den Rechner</h2>
+      <p class="small">Rechnen Sie es mit Ihren eigenen Zahlen aus – kostenlos, keine Anmeldung:</p>
+      <ul class="related">
+        <li><a href="/de/everyday/subnet-calculator/">Subnetz-Rechner<span class="d">Netzwerkadresse, Broadcast-Adresse und nutzbare Hosts für ein IPv4-Subnetz.</span><span class="u mono">calculatorly.online/everyday/subnet-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/de/guides/">← Alle Anleitungen</a> · <a href="/de/everyday/">Weitere Alltags-Rechner</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Fußzeile">
+      <a href="../../about/">Über</a>
+      <a href="../../contact/">Kontakt</a>
+      <a href="../../privacy/">Datenschutz</a>
+      <a href="../../terms/">Bedingungen</a>
+      <a href="../../disclaimer/">Haftungsausschluss</a>
+    </nav>
+    <span>Calculatorly — kostenlose Rechner, keine Anmeldung. Die Domain calculatorly.online ist gekauft; das Hosting ist separat.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

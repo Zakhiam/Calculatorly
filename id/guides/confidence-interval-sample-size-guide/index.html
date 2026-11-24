@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Interval Kepercayaan dan Ukuran Sampel | Calculatorly</title>
+<meta name="description" content="Pelajari cara interval kepercayaan dibangun dari sampel, dan berapa banyak orang yang harus disurvei untuk kepercayaan dan margin kesalahan yang dipilih." />
+<link rel="canonical" href="https://calculatorly.online/id/guides/confidence-interval-sample-size-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Panduan","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Interval Kepercayaan dan Ukuran Sampel Dijelaskan","item":"https://calculatorly.online/guides/confidence-interval-sample-size-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Pertanyaan","name":"Apa arti interval kepercayaan 95%?","acceptedAnswer":{"@type":"Jawaban","text":"Itu berarti jika pengambilan sampel yang sama diulang berkali-kali, sekitar 95 dari 100 interval yang dihitung dengan cara itu akan memuat rata-rata sebenarnya. Itu tidak berarti ada peluang 95% bahwa interval yang satu ini memuatnya: rata-rata sebenarnya tetap, dan interval adalah perkiraannya."}},{"@type":"Pertanyaan","name":"Mengapa sampel yang lebih besar memberi interval yang lebih sempit?","acceptedAnswer":{"@type":"Jawaban","text":"Karena kesalahan standar adalah simpangan baku dibagi akar kuadrat dari ukuran sampel. Sampel yang lebih besar dibagi dengan angka yang lebih besar, jadi kesalahan standar dan margin kesalahan mengecil, dan interval menyempit."}},{"@type":"Pertanyaan","name":"Mengapa rumus ukuran sampel mengasumsikan separuh orang menjawab setiap arah?","acceptedAnswer":{"@type":"Jawaban","text":"Karena pembagian 50-50 adalah kasus tersulit untuk diukur, jadi membutuhkan sampel terbesar."}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Kalkulator<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Setiap kalkulator, dihitung secara lengkap.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/confidence-interval-sample-size-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/confidence-interval-sample-size-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/confidence-interval-sample-size-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/confidence-interval-sample-size-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/confidence-interval-sample-size-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/confidence-interval-sample-size-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/confidence-interval-sample-size-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/confidence-interval-sample-size-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/confidence-interval-sample-size-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/confidence-interval-sample-size-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/confidence-interval-sample-size-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/confidence-interval-sample-size-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/confidence-interval-sample-size-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/confidence-interval-sample-size-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/confidence-interval-sample-size-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/confidence-interval-sample-size-guide/" hreflang="ur">اردو</a> · <a href="./" hreflang="id" aria-current="true">Bahasa Indonesia</a> · <a href="../../../fil/guides/confidence-interval-sample-size-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/confidence-interval-sample-size-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/confidence-interval-sample-size-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/confidence-interval-sample-size-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/confidence-interval-sample-size-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/confidence-interval-sample-size-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/confidence-interval-sample-size-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/confidence-interval-sample-size-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/confidence-interval-sample-size-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/confidence-interval-sample-size-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/confidence-interval-sample-size-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/confidence-interval-sample-size-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/confidence-interval-sample-size-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/confidence-interval-sample-size-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/confidence-interval-sample-size-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/id/">Beranda</a></li>
+        <li><a href="/id/guides/">Panduan</a></li>
+        <li aria-current="page">Interval Kepercayaan dan Ukuran Sampel Dijelaskan</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Hub: Matematika</span>
+
+    <h1>Interval Kepercayaan dan Ukuran Sampel Dijelaskan</h1>
+    <p class="lede">Rata-rata sampel hanyalah perkiraan dari rata-rata sebenarnya, jadi satu angka saja menyembunyikan seberapa yakin Anda. Interval kepercayaan menunjukkan rentang tempat rata-rata sebenarnya kemungkinan berada, dan alat ukuran sampel menghitung berapa orang yang perlu Anda survei sebelum memulai, agar rentangnya berakhir sesempit yang Anda butuhkan. Kedua alat memakai tiga nilai-z yang sama: 1.645 untuk kepercayaan 90%, 1.96 untuk 95%, dan 2.576 untuk 99%. Alat interval membulatkan setengah ke atas hingga 4 tempat desimal, sedangkan alat ukuran sampel selalu membulatkan ke atas menjadi satu orang utuh, karena Anda tidak dapat mensurvei sebagian orang.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Jawaban cepat</h2>
+      <p>Interval kepercayaan adalah rata-rata sampel ditambah atau dikurangi margin kesalahan, di mana marginnya adalah nilai-z untuk tingkat kepercayaan dikali kesalahan standar. Misalnya, rata-rata 50 dengan simpangan baku 5 dan sampel 25 menghasilkan interval 95% sebesar 48.0400 hingga 51.9600.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Cara interval kepercayaan dibangun</h2>
+      <p>Pertama bagi simpangan baku dengan akar kuadrat dari ukuran sampel untuk mendapatkan kesalahan standar. Kesalahan standar mengukur seberapa besar rata-rata sampel akan bergoyang jika pengambilan sampel diulang. Lalu kalikan kesalahan standar dengan nilai-z untuk tingkat kepercayaan untuk mendapatkan margin kesalahan. Terakhir, tambah dan kurangi margin itu dari rata-rata untuk mendapatkan batas bawah dan atas. Tingkat kepercayaan yang lebih tinggi memberi interval yang lebih lebar, karena nilai-z bertambah: interval 99% dari sampel yang sama adalah 47.4240 sampai 52.5760.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Cara ukuran sampel dihitung</h2>
+      <p>Alat ukuran sampel dimulai dari tingkat kepercayaan dan margin kesalahan, memakai kasus paling hati-hati di mana separuh orang menjawab setiap arah, karena pembagian 50-50 adalah kasus tersulit untuk diukur dan membutuhkan sampel terbesar. Alat pertama menghitung ukuran untuk populasi tak berujung dengan rumus Cochran: nilai-z kuadrat dikali 0.25, dibagi margin kesalahan kuadrat. Untuk kepercayaan 95% dan margin 5%, itu memberi 384.16. Lalu alat mengecilkan angka itu dengan koreksi populasi terbatas, yang memperhitungkan ukuran populasi nyata. Untuk populasi 1,000, ukuran yang dikoreksi adalah 277.74, yang dibulatkan ke atas menjadi 278 orang.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Cara kedua alat saling melengkapi</h2>
+      <p>Kedua alat adalah dua sisi dari trade-off yang sama. Sampel yang lebih besar memberi interval yang lebih sempit, karena kesalahan standar adalah simpangan baku dibagi akar kuadrat dari ukuran sampel: sampel yang lebih besar membagi dengan bilangan yang lebih besar, jadi kesalahan standar dan margin menyusut. Tingkat kepercayaan yang lebih tinggi memberi interval yang lebih lebar dan membutuhkan sampel yang lebih besar: 99% membutuhkan lebih banyak orang daripada 95% untuk margin yang sama. Alat interval membutuhkan ukuran sampel setidaknya 2, dan alat ukuran sampel membutuhkan populasi setidaknya 10 dan margin kesalahan antara 1% dan 50%. Kedua alat mengasumsikan data mengikuti pola yang kira-kira berbentuk lonceng, normal, jadi untuk sampel kecil dari data yang jauh dari bentuk itu interval hanya panduan kasar.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Contoh yang dikerjakan: interval 95%, dan survei 1,000 orang</h2>
+      <ol class="steps">
+        <li>Interval kepercayaan: mulai dengan rata-rata sampel 50, simpangan baku 5, ukuran sampel 25, dan kepercayaan 95%.</li>
+        <li>Cari kesalahan standar: 5 dibagi akar kuadrat dari 25 adalah 5 dibagi 5, yaitu 1.0000.</li>
+        <li>Cari margin kesalahan: 1.96 dikali 1.0000 adalah 1.9600, memakai nilai-z untuk kepercayaan 95%.</li>
+        <li>Tambahkan dan kurangkan margin dari rata-rata: 50 dikurangi 1.9600 adalah 48.0400, dan 50 ditambah 1.9600 adalah 51.9600. Jadi interval kepercayaan 95% adalah 48.0400 hingga 51.9600.</li>
+        <li>Ukuran sampel: mulai dengan populasi 1,000, kepercayaan 95% dengan nilai-z 1.96, dan margin kesalahan 5%.</li>
+        <li class="ans">Hitung ukuran untuk populasi tak terbatas: 384.16. Perhitungkan populasinya menjadi 277.74, dan bulatkan ke atas menjadi orang utuh menjadi 278. Jadi survei 278 orang.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Pertanyaan yang sering diajukan</h2>
+      <details>
+        <summary>Apa arti interval kepercayaan 95%?</summary>
+        <p>Itu berarti jika pengambilan sampel yang sama diulang berkali-kali, sekitar 95 dari 100 interval yang dihitung dengan cara itu akan memuat rata-rata sebenarnya. Itu tidak berarti ada peluang 95% bahwa interval yang satu ini memuatnya: rata-rata sebenarnya tetap, dan interval adalah perkiraannya.</p>
+      </details>
+      <details>
+        <summary>Mengapa sampel yang lebih besar memberi interval yang lebih sempit?</summary>
+        <p>Karena kesalahan standar adalah simpangan baku dibagi akar kuadrat dari ukuran sampel. Sampel yang lebih besar dibagi dengan angka yang lebih besar, jadi kesalahan standar dan margin kesalahan mengecil, dan interval menyempit.</p>
+      </details>
+      <details>
+        <summary>Mengapa rumus ukuran sampel mengasumsikan separuh orang menjawab setiap arah?</summary>
+        <p>Karena pembagian 50-50 adalah kasus tersulit untuk diukur, jadi membutuhkan sampel terbesar.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Gunakan kalkulator</h2>
+      <p class="small">Hitung dengan angka Anda sendiri — gratis, tanpa mendaftar:</p>
+      <ul class="related">
+        <li><a href="/id/math/confidence-interval-calculator/">Kalkulator Interval Kepercayaan<span class="d">Rentang yang memuat rata-rata sebenarnya, pada tingkat kepercayaan yang dipilih.</span><span class="u mono">calculatorly.online/math/confidence-interval-calculator/</span></a></li>
+        <li><a href="/id/math/sample-size-calculator/">Kalkulator Ukuran Sampel<span class="d">Orang yang harus disurvei untuk kepercayaan dan margin kesalahan yang dipilih.</span><span class="u mono">calculatorly.online/math/sample-size-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/id/guides/">← Semua panduan</a> · <a href="/id/math/">Kalkulator Matematika lainnya</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Footer">
+      <a href="../../about/">Tentang</a>
+      <a href="../../contact/">Kontak</a>
+      <a href="../../privacy/">Privasi</a>
+      <a href="../../terms/">Ketentuan</a>
+      <a href="../../disclaimer/">Penafian</a>
+    </nav>
+    <span>Calculatorly — kalkulator gratis, tanpa pendaftaran. Domain calculatorly.online sudah dibeli; hosting terpisah.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

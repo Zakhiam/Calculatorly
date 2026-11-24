@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fil">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Mga Batayan ng Subnet: Network, Broadcast at Hosts | Calculatorly</title>
+<meta name="description" content="Kwenta ang mga network at broadcast address at ang mga usable host para sa isang IPv4 address at haba ng prefix." />
+<link rel="canonical" href="https://calculatorly.online/fil/guides/subnet-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/subnet-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/subnet-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/subnet-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/subnet-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/subnet-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/subnet-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/subnet-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/subnet-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/subnet-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/subnet-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/subnet-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/subnet-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/subnet-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/subnet-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Mga Guide","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Mga batayan ng subnet: network, broadcast at hosts","item":"https://calculatorly.online/guides/subnet-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Tanong","name":"Bakit may 254 usable host sa isang /24, hindi 256?","acceptedAnswer":{"@type":"Sagot","text":"Dahil dalawang address ang nakalaan: ang network address mismo (192.168.1.0) at ang broadcast address (192.168.1.255). Ang 254 address sa pagitan nila, mula 192.168.1.1 hanggang 192.168.1.254, ay maaaring ibigay sa mga device."}},{"@type":"Tanong","name":"Ano ang ibig sabihin ng haba ng prefix?","acceptedAnswer":{"@type":"Sagot","text":"Ito ang bilang ng mga bit sa network part ng address. Ang /24 ay nagpapanatili ng unang 24 bits bilang network at nag-iiwan ng 8 bits para sa mga host, na 256 addresses. Ang /16 ay nag-iiwan ng 16 bits para sa mga host, o 65,536 addresses."}},{"@type":"Tanong","name":"Gumagana ba ito para sa IPv6?","acceptedAnswer":{"@type":"Sagot","text":"Hindi. Ang pahinang ito ay sumasakop lang sa IPv4, sa dotted form tulad ng 192.168.1.10. Ang mga IPv6 address ay gumagamit ng ibang form at hindi tinatanggap dito."}}]}</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Calculator<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Ang bawat calculator, na kinuwenta nang buo.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/subnet-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/subnet-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/subnet-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/subnet-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/subnet-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/subnet-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/subnet-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/subnet-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/subnet-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/subnet-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/subnet-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/subnet-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/subnet-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/subnet-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/subnet-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/subnet-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/subnet-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="./" hreflang="fil" aria-current="true">Filipino</a> · <a href="../../../vi/guides/subnet-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/subnet-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/subnet-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/subnet-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/subnet-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/subnet-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/subnet-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/subnet-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/subnet-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/subnet-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/subnet-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/subnet-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/subnet-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/subnet-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/fil/">Home</a></li>
+        <li><a href="/fil/guides/">Mga Guide</a></li>
+        <li aria-current="page">Mga batayan ng subnet: network, broadcast at hosts</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Hub: Pang-araw-araw</span>
+
+    <h1>Mga batayan ng subnet: network, broadcast at hosts</h1>
+    <p class="lede">Ang bawat device sa network ay nangangailangan ng address, at ang subnet ay paraan ng pagpapangkat sa mga address na iyon. Sinasabi ng prefix length kung gaano karami sa address ang nagpapangalan sa network at kung gaano karami ang natitira para sa mga device dito. Kung mali ang hati, ang device ay mapupunta sa maling network o sa address na walang device. Kinukuwenta ng Subnet Calculator ang network address, broadcast address at usable host range mula sa IPv4 address at prefix length, tulad ng 24 para sa /24 network. Mag-type ng IPv4 address sa dotted form at ang prefix length, at lumalabas ang sagot habang nagta-type ka, kasama ang subnet mask, broadcast address at mga usable host sa talahanayan sa ilalim.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Mabilis na sagot</h2>
+      <p>Hinahati ng subnet ang IPv4 address sa network part at host part, gamit ang prefix length. Ang address na 192.168.1.10 na may /24 prefix ay nasa network na 192.168.1.0, na may broadcast na 192.168.1.255 at 254 usable hosts. Mag-type ng address at prefix sa tool para makuha ang iyong subnet.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Kung ano ang subnet, at kung paano hinahanap ang mga address</h2>
+      <p>Hinahati ng subnet ang IPv4 address sa network part at host part, gamit ang prefix length. Ang subnet mask ay may 1 bits para sa prefix length at 0 bits pagkatapos nito, kaya ang /24 mask ay 255.255.255.0. Ang network address ay ang address AND ang subnet mask, na pinapanatili lang ang mga bit kung saan parehong may 1. Ang broadcast address ay ang network OR ang NOT ng subnet mask. Para sa 192.168.1.10 na may /24 prefix, ang network ay 192.168.1.10 AND 255.255.255.0, na 192.168.1.0, at ang broadcast ay 192.168.1.0 OR 0.0.0.255, na 192.168.1.255.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Mga usable host: bakit 254, hindi 256</h2>
+      <p>Ang mga usable host ay ang mga address sa pagitan ng network at broadcast address. Dalawang address ang nakalaan: ang network address mismo, 192.168.1.0, at ang broadcast address, 192.168.1.255. Ang 254 address sa pagitan nila, mula 192.168.1.1 hanggang 192.168.1.254, ay maaaring ibigay sa mga device. Ang unang usable host ay ang network address plus 1, at ang huli ay ang broadcast address minus 1, at ipinapakita ng table sa ilalim ng iyong resulta ang dalawa. Ang haba ng prefix ay ang bilang ng mga bit sa network part ng address. Ang /24 ay nagpapanatili sa unang 24 bit bilang network at nag-iiwan ng 8 bit para sa mga host, na 256 address, habang ang /16 ay nag-iiwan ng 16 bit para sa mga host, o 65,536 address.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Mga limitasyon: IPv4 lang, at valid na mga address lang</h2>
+      <p>Sinasaklaw lang ng pahinang ito ang IPv4, sa dotted form tulad ng 192.168.1.10. Ang mga IPv6 address ay gumagamit ng ibang anyo at hindi tinatanggap dito. Ang bawat isa sa apat na bahagi ng address ay dapat buong numero mula 0 hanggang 255, at ang prefix ay dapat mula 0 hanggang 32. Kung maglagay ka ng address na hindi wasto, halimbawa 999.1.1.1, magpapakita ang pahina ng mensahe sa halip na resulta. Ang kwenta ay tumatakbo sa iyong browser sa sarili mong device, at ang address na ilalagay mo ay hindi ipinapadala kahit saan.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Halimbawang kinwenta: 192.168.1.10/24</h2>
+      <ol class="steps">
+        <li>Subnet mask para sa /24: 255.255.255.0.</li>
+        <li>Network: 192.168.1.10 AND 255.255.255.0 ay 192.168.1.0.</li>
+        <li>Broadcast: ang 192.168.1.0 OR 0.0.0.255 ay 192.168.1.255.</li>
+        <li>Mga usable host: ang 256 minus 2 ay 254, mula 192.168.1.1 hanggang 192.168.1.254.</li>
+        <li class="ans">Sagot: 192.168.1.0/24. Subukan ito sa tool: mag-type ng 192.168.1.10 at 24, at ipapakita ng result line ang 192.168.1.0/24.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Mga madalas itanong</h2>
+      <details>
+        <summary>Bakit may 254 usable host sa isang /24, hindi 256?</summary>
+        <p>Dahil dalawang address ang nakalaan: ang network address mismo (192.168.1.0) at ang broadcast address (192.168.1.255). Ang 254 address sa pagitan nila, mula 192.168.1.1 hanggang 192.168.1.254, ay maaaring ibigay sa mga device.</p>
+      </details>
+      <details>
+        <summary>Ano ang ibig sabihin ng haba ng prefix?</summary>
+        <p>Ito ang bilang ng mga bit sa network part ng address. Ang /24 ay nagpapanatili ng unang 24 bits bilang network at nag-iiwan ng 8 bits para sa mga host, na 256 addresses. Ang /16 ay nag-iiwan ng 16 bits para sa mga host, o 65,536 addresses.</p>
+      </details>
+      <details>
+        <summary>Gumagana ba ito para sa IPv6?</summary>
+        <p>Hindi. Ang pahinang ito ay sumasakop lang sa IPv4, sa dotted form tulad ng 192.168.1.10. Ang mga IPv6 address ay gumagamit ng ibang form at hindi tinatanggap dito.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Gamitin ang calculator</h2>
+      <p class="small">Kwenta ito gamit ang sarili mong mga numero — libre, walang sign-up:</p>
+      <ul class="related">
+        <li><a href="/fil/everyday/subnet-calculator/">Subnet Calculator<span class="d">Network address, broadcast address at usable hosts para sa IPv4 subnet.</span><span class="u mono">calculatorly.online/everyday/subnet-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/fil/guides/">← Lahat ng gabay</a> · <a href="/fil/everyday/">Higit pang mga calculator ng Pang-araw-araw</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Footer">
+      <a href="../../about/">Tungkol sa</a>
+      <a href="../../contact/">Makipag-ugnayan</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../terms/">Mga Tuntunin</a>
+      <a href="../../disclaimer/">Disclaimer</a>
+    </nav>
+    <span>Calculatorly — libreng mga calculator, walang sign-up. Ang domain na calculatorly.online ay binili na; hiwalay ang hosting.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

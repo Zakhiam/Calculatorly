@@ -526,12 +526,20 @@ ENGINES["quadratic"] = {
       },
       render: function (ctx, r) {
         var sent, resultText;
+        /* One term formatter for the equation: negative terms print
+           " - 9.00", never "+ -9.00"; zero terms are omitted. */
+        function term(v, label, first) {
+          if (v === 0) return first ? "0.00" + label : "";
+          var s = fmtNum(Math.abs(v), 2) + label;
+          return first ? (v < 0 ? "\u2212" + s : s) : (v < 0 ? " \u2212 " + s : " + " + s);
+        }
+        var eq = term(r.a, "x\u00b2", true) + term(r.b, "x", false) + term(r.c, "", false) + " = 0";
         if (r.repeated) {
           resultText = "x = " + fmtNum(r.r1, 4) + " (repeated root)";
-          sent = "For " + fmtNum(r.a, 2) + "x\u00b2 + " + fmtNum(r.b, 2) + "x + " + fmtNum(r.c, 2) + " = 0, the discriminant is 0, so there is one repeated root: x = " + fmtNum(r.r1, 4) + ".";
+          sent = "For " + eq + ", the discriminant is 0, so there is one repeated root: x = " + fmtNum(r.r1, 4) + ".";
         } else {
           resultText = "x = " + fmtNum(r.r1, 4) + ", x = " + fmtNum(r.r2, 4);
-          sent = "For " + fmtNum(r.a, 2) + "x\u00b2 + " + fmtNum(r.b, 2) + "x + " + fmtNum(r.c, 2) + " = 0, the roots are x = " + fmtNum(r.r1, 4) + " and x = " + fmtNum(r.r2, 4) + ".";
+          sent = "For " + eq + ", the roots are x = " + fmtNum(r.r1, 4) + " and x = " + fmtNum(r.r2, 4) + ".";
         }
         setResult({
           resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,

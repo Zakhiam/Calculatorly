@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Przedziały ufności i rozmiar próbki | Calculatorly</title>
+<meta name="description" content="Dowiedz się, jak budowany jest przedział ufności na podstawie próbki i ile osób przebadać dla wybranej ufności i marginesu błędu." />
+<link rel="canonical" href="https://calculatorly.online/pl/guides/confidence-interval-sample-size-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Przewodniki","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Przedziały ufności i rozmiar próbki wyjaśnione","item":"https://calculatorly.online/guides/confidence-interval-sample-size-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Pytanie","name":"Co oznacza 95% przedział ufności?","acceptedAnswer":{"@type":"Odpowiedź","text":"Oznacza, że gdyby to samo pobieranie próbek powtórzono wiele razy, około 95 na 100 przedziałów obliczonych w ten sposób zawierałoby prawdziwą średnią. Nie oznacza, że istnieje 95% szans, że ten jeden przedział ją zawiera: prawdziwa średnia jest stała, a przedział jest szacunkiem."}},{"@type":"Pytanie","name":"Dlaczego większa próbka daje węższy przedział?","acceptedAnswer":{"@type":"Odpowiedź","text":"Ponieważ błąd standardowy to odchylenie standardowe podzielone przez pierwiastek kwadratowy z wielkości próby. Większa próba dzieli przez większą liczbę, więc błąd standardowy i margines błędu maleją, a przedział się zawęża."}},{"@type":"Pytanie","name":"Dlaczego wzór wielkości próbki zakłada, że połowa osób odpowiada w każdy sposób?","acceptedAnswer":{"@type":"Odpowiedź","text":"Ponieważ podział 50-50 to najtrudniejszy przypadek do zmierzenia, więc wymaga największej próby."}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Kalkulator<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Każdy kalkulator, obliczony w całości.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/confidence-interval-sample-size-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/confidence-interval-sample-size-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/confidence-interval-sample-size-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/confidence-interval-sample-size-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/confidence-interval-sample-size-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/confidence-interval-sample-size-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/confidence-interval-sample-size-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/confidence-interval-sample-size-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/confidence-interval-sample-size-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/confidence-interval-sample-size-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/confidence-interval-sample-size-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/confidence-interval-sample-size-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/confidence-interval-sample-size-guide/" hreflang="pt">Português</a> · <a href="./" hreflang="pl" aria-current="true">Polski</a> · <a href="../../../hi/guides/confidence-interval-sample-size-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/confidence-interval-sample-size-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/confidence-interval-sample-size-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/confidence-interval-sample-size-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/confidence-interval-sample-size-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/confidence-interval-sample-size-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/confidence-interval-sample-size-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/confidence-interval-sample-size-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/confidence-interval-sample-size-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/confidence-interval-sample-size-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/confidence-interval-sample-size-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/confidence-interval-sample-size-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/confidence-interval-sample-size-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/confidence-interval-sample-size-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/confidence-interval-sample-size-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/confidence-interval-sample-size-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/confidence-interval-sample-size-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/confidence-interval-sample-size-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Ścieżka nawigacyjna">
+      <ol>
+        <li><a href="/pl/">Strona główna</a></li>
+        <li><a href="/pl/guides/">Przewodniki</a></li>
+        <li aria-current="page">Przedziały ufności i rozmiar próbki wyjaśnione</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Hub: Matematyka</span>
+
+    <h1>Przedziały ufności i rozmiar próbki wyjaśnione</h1>
+    <p class="lede">Średnia z próby to tylko oszacowanie prawdziwej średniej, więc pojedyncza liczba sama w sobie ukrywa, jak pewny możesz być. Przedział ufności pokazuje zakres, w którym prawdopodobnie znajduje się prawdziwa średnia, a narzędzie wielkości próby oblicza, ile osób musisz zbadać przed rozpoczęciem, aby zakres był tak wąski, jak potrzebujesz. Oba narzędzia używają tych samych trzech wartości z: 1.645 dla ufności 90%, 1.96 dla 95% i 2.576 dla 99%. Narzędzie przedziału zaokrągla w połowie w górę do 4 miejsc po przecinku, natomiast narzędzie wielkości próby zawsze zaokrągla w górę do całej osoby, ponieważ nie można zbadać części osoby.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Szybka odpowiedź</h2>
+      <p>Przedział ufności to średnia z próby plus lub minus margines błędu, gdzie margines to wartość z dla poziomu ufności pomnożona przez błąd standardowy. Na przykład średnia 50 przy odchyleniu standardowym 5 i próbie 25 daje 95% przedział od 48.0400 do 51.9600.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Jak budowany jest przedział ufności</h2>
+      <p>Najpierw podziel odchylenie standardowe przez pierwiastek kwadratowy z rozmiaru próbki, aby uzyskać błąd standardowy. Błąd standardowy mierzy, jak bardzo średnia próbki wahałaby się, gdyby pobieranie próbek było powtarzane. Potem pomnóż błąd standardowy przez wartość z dla poziomu ufności, aby uzyskać margines błędu. Na koniec dodaj i odejmij ten margines od średniej, aby uzyskać dolny i górny limit. Wyższy poziom ufności daje szerszy przedział, ponieważ wartość z rośnie: przedział 99% z tej samej próbki to 47.4240 do 52.5760.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Jak obliczany jest rozmiar próbki</h2>
+      <p>Narzędzie wielkości próbki zaczyna od poziomu ufności i marginesu błędu, przy użyciu najbardziej ostrożnego przypadku, w którym połowa osób odpowiada w każdy sposób, ponieważ podział 50-50 to najtrudniejszy przypadek do zmierzenia i potrzebuje największej próbki. Najpierw oblicza rozmiar dla nieskończonej populacji wzorem Cochrana: wartość z do kwadratu razy 0.25, podzielona przez margines błędu do kwadratu. Dla 95% ufności i 5% marginesu daje to 384.16. Następnie zmniejsza tę liczbę korektą populacji skończonej, która uwzględnia rozmiar prawdziwej populacji. Dla populacji 1,000 poprawiony rozmiar to 277.74, co zaokrągla się w górę do 278 osób.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Jak oba narzędzia pasują do siebie</h2>
+      <p>Dwa narzędzia to dwie strony tego samego kompromisu. Większa próbka daje węższy przedział, ponieważ błąd standardowy to odchylenie standardowe podzielone przez pierwiastek kwadratowy z wielkości próbki: większa próbka dzieli przez większą liczbę, więc błąd standardowy i margines maleją. Wyższy poziom ufności daje szerszy przedział i potrzebuje większej próbki: 99% potrzebuje więcej osób niż 95% dla tego samego marginesu. Narzędzie przedziału potrzebuje próbki o rozmiarze co najmniej 2, a narzędzie wielkości próbki potrzebuje populacji co najmniej 10 i marginesu błędu między 1% a 50%. Oba narzędzia zakładają, że dane mają mniej więcej kształt dzwonu, normalny, więc dla małej próbki z danych dalekich od tego kształtu przedział jest tylko przybliżoną wskazówką.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Przykłady: 95% przedział i ankieta 1,000 osób</h2>
+      <ol class="steps">
+        <li>Przedział ufności: zacznij od średniej próbki 50, odchylenia standardowego 5, rozmiaru próbki 25 i 95% ufności.</li>
+        <li>Znajdź błąd standardowy: 5 podzielone przez pierwiastek kwadratowy z 25 to 5 podzielone przez 5, czyli 1.0000.</li>
+        <li>Znajdź margines błędu: 1.96 razy 1.0000 to 1.9600, używając wartości z dla 95% ufności.</li>
+        <li>Dodaj i odejmij margines od średniej: 50 minus 1.9600 to 48.0400, a 50 plus 1.9600 to 51.9600. Zatem 95% przedział ufności to od 48.0400 do 51.9600.</li>
+        <li>Wielkość próbki: zacznij od populacji 1,000, ufności 95% przy wartości z 1.96 i marginesu błędu 5%.</li>
+        <li class="ans">Oblicz rozmiar dla nieskończonej populacji: 384.16. Uwzględnij populację, aby uzyskać 277.74, i zaokrąglij w górę do całej osoby, aby uzyskać 278. Więc ankietuj 278 osób.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Często zadawane pytania</h2>
+      <details>
+        <summary>Co oznacza 95% przedział ufności?</summary>
+        <p>Oznacza, że gdyby to samo pobieranie próbek powtórzono wiele razy, około 95 na 100 przedziałów obliczonych w ten sposób zawierałoby prawdziwą średnią. Nie oznacza, że istnieje 95% szans, że ten jeden przedział ją zawiera: prawdziwa średnia jest stała, a przedział jest szacunkiem.</p>
+      </details>
+      <details>
+        <summary>Dlaczego większa próbka daje węższy przedział?</summary>
+        <p>Ponieważ błąd standardowy to odchylenie standardowe podzielone przez pierwiastek kwadratowy z wielkości próby. Większa próba dzieli przez większą liczbę, więc błąd standardowy i margines błędu maleją, a przedział się zawęża.</p>
+      </details>
+      <details>
+        <summary>Dlaczego wzór wielkości próbki zakłada, że połowa osób odpowiada w każdy sposób?</summary>
+        <p>Ponieważ podział 50-50 to najtrudniejszy przypadek do zmierzenia, więc wymaga największej próby.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Użyj kalkulatora</h2>
+      <p class="small">Oblicz to własnymi liczbami — za darmo, bez rejestracji:</p>
+      <ul class="related">
+        <li><a href="/pl/math/confidence-interval-calculator/">Kalkulator przedziału ufności<span class="d">Zakres, który zawiera prawdziwą średnią, przy wybranym poziomie ufności.</span><span class="u mono">calculatorly.online/math/confidence-interval-calculator/</span></a></li>
+        <li><a href="/pl/math/sample-size-calculator/">Kalkulator wielkości próbki<span class="d">Osoby do przebadania dla wybranej ufności i marginesu błędu.</span><span class="u mono">calculatorly.online/math/sample-size-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/pl/guides/">← Wszystkie przewodniki</a> · <a href="/pl/math/">Więcej kalkulatorów matematycznych</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Stopka">
+      <a href="../../about/">O nas</a>
+      <a href="../../contact/">Kontakt</a>
+      <a href="../../privacy/">Prywatność</a>
+      <a href="../../terms/">Warunki</a>
+      <a href="../../disclaimer/">Zastrzeżenie</a>
+    </nav>
+    <span>Calculatorly — darmowe kalkulatory, bez rejestracji. Domena calculatorly.online jest kupiona; hosting jest osobny.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

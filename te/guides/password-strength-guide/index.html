@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="తేలిక" />
+<title>How Strong Is My Password? Check the Bits | Calculatorly</title>
+<meta name="description" content="పాస్‌వర్డ్ బలాన్ని దాని పొడవు, అక్షర మిశ్రమం నుంచి entropy bitsలో తనిఖీ చేయండి, దాన్ని క్రాక్ చేయడానికి ఎంత సమయం పడుతుందో చూడండి." />
+<link rel="canonical" href="https://calculatorly.online/te/guides/password-strength-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"హోమ్","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"గైడ్లు","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"నా పాస్‌వర్డ్ ఎంత బలంగా ఉంది? bits తనిఖీ చేయండి","item":"https://calculatorly.online/guides/password-strength-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"ప్రశ్న","name":"నా పాస్‌వర్డ్ ఎక్కడికైనా పంపబడుతుందా?","acceptedAnswer":{"@type":"సమాధానం","text":"లేదు. పాస్‌వర్డ్ మీ సొంత పరికరంలో మీ బ్రౌజర్‌లో మాత్రమే తనిఖీ చేయబడుతుంది. అది ఎప్పుడూ పంపబడదు, నిల్వ చేయబడదు లేదా లాగ్ చేయబడదు, ఈ పేజీకి దాన్ని చూసే మార్గం లేదు."}},{"@type":"ప్రశ్న","name":"bits అంటే ఏమిటి?","acceptedAnswer":{"@type":"సమాధానం","text":"Entropy bits దాడి చేసే వ్యక్తి ఎన్ని ఊహలు ప్రయత్నించాలో కొలుస్తాయి. ప్రతి అదనపు bit అవసరమైన ఊహలను రెట్టింపు చేస్తుంది. 72-bit పాస్‌వర్డ్‌కు సెకనుకు 10 బిలియన్ ఊహల వద్ద సుమారు 9,000 సంవత్సరాలు అవసరం, 38-bit పాస్‌వర్డ్‌కు సుమారు 10 సెకన్లు అవసరం."}},{"@type":"ప్రశ్న","name":"బలమైన పాస్‌వర్డ్‌ను ఏది చేస్తుంది?","acceptedAnswer":{"@type":"సమాధానం","text":"పొడవు అత్యంత ముఖ్యం. యాదృచ్ఛిక పదాల పొడవైన పదబంధం గుర్తులతో కూడిన చిన్న పాస్‌వర్డ్‌ను ఓడిస్తుంది. కనీసం 80 bits లక్ష్యంగా పెట్టుకోండి: ఉదాహరణకు, నాలుగు అక్షర రకాలను కలిపిన 14 అక్షరాలు, లేదా యాదృచ్ఛికంగా ఎంచుకున్న 20 చిన్న అక్షరాలు."}}]}</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">కాలిక్యులేటర్<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">ప్రతి కాలిక్యులేటర్, పూర్తిగా లెక్కించబడింది.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/password-strength-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/password-strength-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/password-strength-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/password-strength-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/password-strength-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/password-strength-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/password-strength-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/password-strength-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/password-strength-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/password-strength-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/password-strength-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/password-strength-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/password-strength-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/password-strength-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/password-strength-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/password-strength-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/password-strength-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/password-strength-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/password-strength-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/password-strength-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/password-strength-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/password-strength-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/password-strength-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/password-strength-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/password-strength-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/password-strength-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/password-strength-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/password-strength-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/password-strength-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/password-strength-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/password-strength-guide/" hreflang="ta">தமிழ்</a> · <a href="./" hreflang="te" aria-current="true">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/te/">హోమ్</a></li>
+        <li><a href="/te/guides/">గైడ్లు</a></li>
+        <li aria-current="page">నా పాస్‌వర్డ్ ఎంత బలంగా ఉంది? bits తనిఖీ చేయండి</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">హబ్: రోజువారీ</span>
+
+    <h1>నా పాస్‌వర్డ్ ఎంత బలంగా ఉంది? bits తనిఖీ చేయండి</h1>
+    <p class="lede">పాస్‌వర్డ్ ఎంత బలంగా ఉంటుందంటే దాడి చేసే వ్యక్తి ప్రయత్నించాల్సిన ఊహల సంఖ్య అంత బలం, ఆ సంఖ్య రెండు విషయాల నుంచి వస్తుంది: పాస్‌వర్డ్ ఎంత పొడవుగా ఉంది, ఎన్ని వేర్వేరు అక్షరాలు వాడవచ్చు. సాధారణ పదాలతో చేసిన చిన్న పాస్‌వర్డ్ సెకన్లలో పడిపోవచ్చు, అక్షరాల విస్తృత మిశ్రమంతో ఉన్న పొడవైనది క్రాక్ చేయడానికి వేల సంవత్సరాలు పట్టవచ్చు. Password Strength Calculator దీన్ని entropy bitsలో కొలుస్తుంది. పెట్టెలో పాస్‌వర్డ్ నమోదు చేయండి, మీరు టైప్ చేస్తున్నప్పుడే సమాధానం బలం, bits, పొడవు, అక్షరాల మిశ్రమం, క్రాక్ చేయడానికి అంచనా సమయంతో కనిపిస్తుంది. పాస్‌వర్డ్ మీ సొంత పరికరంలో మీ బ్రౌజర్‌లో మాత్రమే తనిఖీ చేయబడుతుంది: అది ఎప్పుడూ పంపబడదు, నిల్వ చేయబడదు, లాగ్ చేయబడదు.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>త్వరిత సమాధానం</h2>
+      <p>పాస్‌వర్డ్ మీ బ్రౌజర్‌లో మాత్రమే తనిఖీ చేయబడుతుంది, ఎక్కడికీ పంపబడదు. దాని బలం దాని పొడవు, అక్షరాల మిశ్రమం నుంచి వస్తుంది: ఉదాహరణ పాస్‌వర్డ్ Tr0ub4dor&amp;3 72 bitsతో Strong స్కోరు చేస్తుంది, password అనే పదం 38 bitsతో Fair మాత్రమే స్కోరు చేస్తుంది. టూల్‌లో మీది తనిఖీ చేయండి, ఎక్కడైనా వాడే ముందు ఉదాహరణను మార్చండి.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Entropy bits, బలం బ్యాండ్‌లు</h2>
+      <p>bitsలో Entropy అంటే పాస్‌వర్డ్ పొడవు సార్లు అక్షర సమితి పరిమాణం యొక్క log. చిన్న అక్షరాలు 26 జోడిస్తాయి, పెద్ద అక్షరాలు 26 జోడిస్తాయి, అంకెలు 10 జోడిస్తాయి, గుర్తులు 33 జోడిస్తాయి. నాలుగు రకాలను ఉపయోగించే పాస్‌వర్డ్ 95 అక్షరాలను ఉపయోగించవచ్చు. బ్యాండ్లు ఇవి: 28 bits కింద Very weak, 36 కింద Weak, 60 కింద Fair, 80 కింద Strong, 80 లేదా అంతకంటే ఎక్కువ Very strong. ప్రతి అదనపు bit ఊహించాల్సిన సంఖ్యను రెట్టింపు చేస్తుంది, కాబట్టి bitsలో చిన్న పెరుగుదల పెద్ద తేడా చేస్తుంది. crack సమయం సెకనుకు 10 బిలియన్ ఊహల వద్ద లెక్కించబడుతుంది, ఫలితాలు దశాంశ స్థానాలు లేని పూర్ణ సంఖ్యలను ఉపయోగిస్తాయి.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>పొడవు అత్యంత ముఖ్యం</h2>
+      <p>ఉదాహరణ పాస్‌వర్డ్ Tr0ub4dor&amp;3 11 అక్షరాల పొడవు, చిన్న అక్షరాలు, పెద్ద అక్షరాలు, అంకెలు, గుర్తులను ఉపయోగిస్తుంది, కాబట్టి దాని character set 26 ప్లస్ 26 ప్లస్ 10 ప్లస్ 33, అది 95. దాని entropy అంటే 95 log2 సార్లు 11, అది 72 bits, పూర్ణ సంఖ్యకు గుండ్రం చేయబడింది, 72 bits 80 కింద ఉంది, కాబట్టి బలం Strong. సెకనుకు 10 బిలియన్ ఊహల వద్ద, సగం కలయికలను ప్రయత్నించడానికి సుమారు 9,000 సంవత్సరాలు పడుతుంది. password అనే పదం 26 నుంచి 8 చిన్న అక్షరాలు మాత్రమే, అది 38 bits, Fair రేటింగ్, crack చేయడానికి సుమారు 10 సెకన్లు ఇస్తుంది. ఒక్క అక్షరం, a, 5 bits, Very weak. యాదృచ్ఛిక పదాల పొడవైన పదబంధం గుర్తులతో కూడిన చిన్న పాస్‌వర్డ్‌ను ఓడిస్తుంది: CorrectHorseBatteryStaple 143 bits వద్ద Very strong స్కోర్ చేస్తుంది. కనీసం 80 bits లక్ష్యంగా పెట్టుకోండి, ఉదాహరణకు నాలుగు character రకాలను కలిపిన 14 అక్షరాలు, లేదా యాదృచ్ఛికంగా ఎంచుకున్న 20 చిన్న అక్షరాలు.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>తనిఖీ ఏమి చూడలేదు</h2>
+      <p>ఈ తనిఖీ పొడవు, character మిశ్రమాన్ని మాత్రమే చూస్తుంది, నిఘంటువు పదాలను కాదు. password అనే పదం 38 bits వద్ద Fair స్కోర్ చేస్తుంది, కానీ అది సాధారణ పదం కూడా, entropy తనిఖీ దాన్ని చూడదు, నిజమైన దాడి చేసేవాడు ముందు సాధారణ పదాలను ప్రయత్నిస్తాడు, కాబట్టి అది bits సూచించే దాని కంటే ఆచరణలో బలహీనం. 128 అక్షరాల వరకు పాస్‌వర్డ్‌లు ఆమోదించబడతాయి. చాలా సైట్‌లలో ఉపయోగించిన బలమైన పాస్‌వర్డ్ ఇంకా వాటన్నింటి నుంచి ఒక లీక్ దూరంలో ఉంటుంది, కాబట్టి ప్రతి ముఖ్యమైన ఖాతాకు వేరే పాస్‌వర్డ్‌ను ఉపయోగించండి, వాటిని ఉంచడానికి password managerను ఉపయోగించండి. ఈ పేజీ నుంచి ఉదాహరణ పాస్‌వర్డ్‌లను నిజమైన పాస్‌వర్డ్‌లుగా ఎప్పుడూ ఉపయోగించవద్దు: మీరు దాన్ని ఎక్కడైనా ఉపయోగించే ముందు ఉదాహరణను మార్చండి.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>worked example: Tr0ub4dor&amp;3</h2>
+      <ol class="steps">
+        <li>పొడవు: 11 అక్షరాలు.</li>
+        <li>అక్షర సమితి: చిన్న అక్షరాలు, పెద్ద అక్షరాలు, అంకెలు, గుర్తులు, కాబట్టి 26 ప్లస్ 26 ప్లస్ 10 ప్లస్ 33 అంటే 95.</li>
+        <li>Entropy: 95 యొక్క log2 సార్లు 11 అంటే 72 bits, పూర్ణ సంఖ్యకు గుండ్రం చేయబడింది.</li>
+        <li>బ్యాండ్: 72 bits 80 కంటే తక్కువ, కాబట్టి బలం Strong.</li>
+        <li class="ans">సమాధానం: Strong (72 bits). సెకనుకు 10 బిలియన్ ఊహల వద్ద, సగం కలయికలను ప్రయత్నించడానికి సుమారు 9,000 సంవత్సరాలు పడుతుంది. టూల్‌లో ప్రయత్నించండి: Tr0ub4dor&amp;3 నమోదు చేయండి, ఫలిత వరుస Strong (72 bits) చూపుతుంది.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>తరచుగా అడిగే ప్రశ్నలు</h2>
+      <details>
+        <summary>నా పాస్‌వర్డ్ ఎక్కడికైనా పంపబడుతుందా?</summary>
+        <p>లేదు. పాస్‌వర్డ్ మీ సొంత పరికరంలో మీ బ్రౌజర్‌లో మాత్రమే తనిఖీ చేయబడుతుంది. అది ఎప్పుడూ పంపబడదు, నిల్వ చేయబడదు లేదా లాగ్ చేయబడదు, ఈ పేజీకి దాన్ని చూసే మార్గం లేదు.</p>
+      </details>
+      <details>
+        <summary>bits అంటే ఏమిటి?</summary>
+        <p>Entropy bits దాడి చేసే వ్యక్తి ఎన్ని ఊహలు ప్రయత్నించాలో కొలుస్తాయి. ప్రతి అదనపు bit అవసరమైన ఊహలను రెట్టింపు చేస్తుంది. 72-bit పాస్‌వర్డ్‌కు సెకనుకు 10 బిలియన్ ఊహల వద్ద సుమారు 9,000 సంవత్సరాలు అవసరం, 38-bit పాస్‌వర్డ్‌కు సుమారు 10 సెకన్లు అవసరం.</p>
+      </details>
+      <details>
+        <summary>బలమైన పాస్‌వర్డ్‌ను ఏది చేస్తుంది?</summary>
+        <p>పొడవు అత్యంత ముఖ్యం. యాదృచ్ఛిక పదాల పొడవైన పదబంధం గుర్తులతో కూడిన చిన్న పాస్‌వర్డ్‌ను ఓడిస్తుంది. కనీసం 80 bits లక్ష్యంగా పెట్టుకోండి: ఉదాహరణకు, నాలుగు అక్షర రకాలను కలిపిన 14 అక్షరాలు, లేదా యాదృచ్ఛికంగా ఎంచుకున్న 20 చిన్న అక్షరాలు.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>కాలిక్యులేటర్‌ను ఉపయోగించండి</h2>
+      <p class="small">మీ సొంత సంఖ్యలతో లెక్కించండి — ఉచితం, సైన్-అప్ లేదు:</p>
+      <ul class="related">
+        <li><a href="/te/everyday/password-strength-calculator/">Password Strength Calculator<span class="d">మీరు టైప్ చేసే పాస్‌వర్డ్‌కు బలం స్కోరు, crack సమయం.</span><span class="u mono">calculatorly.online/everyday/password-strength-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/te/guides/">← అన్ని గైడ్‌లు</a> · <a href="/te/everyday/">మరిన్ని రోజువారీ కాలిక్యులేటర్లు</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="ఫుటర్">
+      <a href="../../about/">గురించి</a>
+      <a href="../../contact/">సంప్రదించండి</a>
+      <a href="../../privacy/">గోప్యత</a>
+      <a href="../../terms/">నిబంధనలు</a>
+      <a href="../../disclaimer/">నిరాకరణ</a>
+    </nav>
+    <span>Calculatorly — ఉచిత కాలిక్యులేటర్లు, సైన్-అప్ లేదు. calculatorly.online డొమైన్ కొనబడింది; హోస్టింగ్ వేరు.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

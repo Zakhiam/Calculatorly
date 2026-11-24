@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="lys" />
+<title>Konfidensintervaller og prøvestørrelse | Calculatorly</title>
+<meta name="description" content="Finn ut hvordan et konfidensintervall er bygget opp fra et utvalg, og hvor mange personer du skal spørre om for en valgt konfidens og feilmargin." />
+<link rel="canonical" href="https://calculatorly.online/no/guides/confidence-interval-sample-size-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Brødsmuleliste","itemListElement":[{"@type":"ListItem","position":1,"name":"Hjem","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Guider","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Konfidensintervaller og prøvestørrelse forklart","item":"https://calculatorly.online/guides/confidence-interval-sample-size-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQ-side","mainEntity":[{"@type":"Spørsmål","name":"Hva betyr et 95 % konfidensintervall?","acceptedAnswer":{"@type":"Svare","text":"Det betyr at hvis samme prøvetaking ble gjentatt mange ganger, ville omtrent 95 av 100 av intervallene som ble utarbeidet på den måten holde det sanne gjennomsnittet. Det betyr ikke at det er 95 % sjanse for at dette ene intervallet holder det: det sanne gjennomsnittet er fast, og intervallet er estimatet."}},{"@type":"Spørsmål","name":"Hvorfor gir et større utvalg et smalere intervall?","acceptedAnswer":{"@type":"Svare","text":"Fordi standardfeilen er standardavviket delt på kvadratroten av prøvestørrelsen. Et større utvalg deler med et større tall, slik at standardfeilen og feilmarginen krymper, og intervallet blir smalere."}},{"@type":"Spørsmål","name":"Hvorfor forutsetter prøvestørrelsesformelen at halvparten av personene svarer hver vei?","acceptedAnswer":{"@type":"Svare","text":"Fordi en 50-50 splitt er det vanskeligste tilfellet å måle, så det trenger den største prøven."}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Kalkulator<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Hver kalkulator, utarbeidet i sin helhet.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/confidence-interval-sample-size-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/confidence-interval-sample-size-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/confidence-interval-sample-size-guide/" hreflang="de">Deutsch</a> · <a href="./" hreflang="no" aria-current="true">Norsk</a> · <a href="../../../da/guides/confidence-interval-sample-size-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/confidence-interval-sample-size-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/confidence-interval-sample-size-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/confidence-interval-sample-size-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/confidence-interval-sample-size-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/confidence-interval-sample-size-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/confidence-interval-sample-size-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/confidence-interval-sample-size-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/confidence-interval-sample-size-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/confidence-interval-sample-size-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/confidence-interval-sample-size-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/confidence-interval-sample-size-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/confidence-interval-sample-size-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/confidence-interval-sample-size-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/confidence-interval-sample-size-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/confidence-interval-sample-size-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/confidence-interval-sample-size-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/confidence-interval-sample-size-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/confidence-interval-sample-size-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/confidence-interval-sample-size-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/confidence-interval-sample-size-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/confidence-interval-sample-size-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/confidence-interval-sample-size-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/confidence-interval-sample-size-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/confidence-interval-sample-size-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/confidence-interval-sample-size-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/confidence-interval-sample-size-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/confidence-interval-sample-size-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Brødsmule">
+      <ol>
+        <li><a href="/no/">Hjem</a></li>
+        <li><a href="/no/guides/">Guider</a></li>
+        <li aria-current="page">Konfidensintervaller og prøvestørrelse forklart</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Hub: Matematikk</span>
+
+    <h1>Konfidensintervaller og prøvestørrelse forklart</h1>
+    <p class="lede">Et utvalg gjennomsnitt er bare et estimat av det sanne gjennomsnittet, så et enkelt tall i seg selv skjuler hvor sikker du kan være. Konfidensintervallet viser området det sanne gjennomsnittet sannsynligvis vil sitte i, og prøvestørrelsesverktøyet regner ut hvor mange personer du må undersøke før du starter, slik at området ender opp så smalt som du trenger. Begge verktøyene bruker de samme tre z-verdiene: 1.645 for 90 % konfidens, 1.96 for 95 % og 2.576 for 99 %. Intervallverktøyet runder halvveis opp til 4 desimaler, mens prøvestørrelsesverktøyet alltid runder opp til en hel person, fordi du ikke kan kartlegge en del av en person.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Hurtigsvar</h2>
+      <p>Et konfidensintervall er prøvegjennomsnittet pluss eller minus en feilmargin, der marginen er z-verdien for konfidensnivået ganger standardfeilen. For eksempel gir et gjennomsnitt på 50 med et standardavvik på 5 og et utvalg på 25 et 95 % intervall fra 48.0400 til 51.9600.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Hvordan et konfidensintervall bygges</h2>
+      <p>Del først standardavviket med kvadratroten av prøvestørrelsen for å få standardfeilen. Standardfeilen måler hvor mye prøven betyr ville slingre seg hvis prøvetakingen ble gjentatt. Multipliser deretter standardfeilen med z-verdien for konfidensnivået for å få feilmarginen. Til slutt, legg til og trekk den marginen fra gjennomsnittet for å få de nedre og øvre grensene. Et høyere konfidensnivå gir et bredere intervall, fordi z-verdien vokser: et 99 % intervall fra samme prøve er 47.4240 til 52.5760.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Hvordan en prøvestørrelse er utarbeidet</h2>
+      <p>Prøvestørrelsesverktøyet starter fra konfidensnivået og feilmarginen, og bruker det mest forsiktige tilfellet der halvparten av personene svarer hver vei, fordi en 50-50-deling er det vanskeligste tilfellet å måle og trenger det største utvalget. Den regner først ut størrelsen for en endeløs populasjon med Cochrans formel: z-verdien opphøyd ganger 0.25, delt på feilmarginen opphøyd i andre. For 95 % tillit og 5 % margin gir det 384.16. Deretter krymper den tallet med den endelige populasjonskorreksjonen, som gir rom for størrelsen på den reelle populasjonen. For en befolkning på 1,000 er den korrigerte størrelsen 277.74, som runder opp til 278 personer.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Hvordan de to verktøyene passer sammen</h2>
+      <p>De to verktøyene er to sider av samme avveining. Et større utvalg gir et smalere intervall, fordi standardfeilen er standardavviket delt på kvadratroten av prøvestørrelsen: et større utvalg deler på et større tall, slik at standardfeilen og marginen krymper. Et høyere konfidensnivå gir et bredere intervall og trenger et større utvalg: 99 % trenger flere enn 95 % for samme margin. Intervallverktøyet trenger en prøvestørrelse på minst 2, og prøvestørrelsesverktøyet trenger en populasjon på minst 10 og en feilmargin mellom 1 % og 50 %. Begge verktøyene antar at dataene følger et omtrent klokkeformet, normalt mønster, så for et lite utvalg fra data langt fra den formen er intervallet bare en grov veiledning.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Bearbeidede eksempler: et intervall på 95 % og en undersøkelse av 1,000-personer</h2>
+      <ol class="steps">
+        <li>Konfidensintervall: start med et utvalgsgjennomsnitt på 50, et standardavvik på 5, en prøvestørrelse på 25 og 95 % konfidens.</li>
+        <li>Finn standardfeilen: 5 delt på kvadratroten av 25 er 5 delt på 5, som er 1.0000.</li>
+        <li>Finn feilmarginen: 1.96 ganger 1.0000 er 1.9600, bruk z-verdien for 95 % konfidens.</li>
+        <li>Legg til og trekk fra marginen fra gjennomsnittet: 50 minus 1.9600 er 48.0400, og 50 pluss 1.9600 er 51.9600. Så 95 % konfidensintervall er 48.0400 til 51.9600.</li>
+        <li>Prøvestørrelse: start med en populasjon på 1,000, 95 % konfidens med en z-verdi på 1.96 og en feilmargin på 5 %.</li>
+        <li class="ans">Regn ut størrelsen for en endeløs befolkning: 384.16. La befolkningen få 277.74, og rund opp til en hel person for å få 278. Så undersøk 278 personer.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Ofte stilte spørsmål</h2>
+      <details>
+        <summary>Hva betyr et 95 % konfidensintervall?</summary>
+        <p>Det betyr at hvis samme prøvetaking ble gjentatt mange ganger, ville omtrent 95 av 100 av intervallene som ble utarbeidet på den måten holde det sanne gjennomsnittet. Det betyr ikke at det er 95 % sjanse for at dette ene intervallet holder det: det sanne gjennomsnittet er fast, og intervallet er estimatet.</p>
+      </details>
+      <details>
+        <summary>Hvorfor gir et større utvalg et smalere intervall?</summary>
+        <p>Fordi standardfeilen er standardavviket delt på kvadratroten av prøvestørrelsen. Et større utvalg deler med et større tall, slik at standardfeilen og feilmarginen krymper, og intervallet blir smalere.</p>
+      </details>
+      <details>
+        <summary>Hvorfor forutsetter prøvestørrelsesformelen at halvparten av personene svarer hver vei?</summary>
+        <p>Fordi en 50-50 splitt er det vanskeligste tilfellet å måle, så det trenger den største prøven.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Bruk kalkulatoren</h2>
+      <p class="small">Tren det med dine egne tall – gratis, ingen registrering:</p>
+      <ul class="related">
+        <li><a href="/no/math/confidence-interval-calculator/">Kalkulator for konfidensintervall<span class="d">Intervallet som inneholder den sanne gjennomsnittsverdien, ved valgt konfidensnivå.</span><span class="u mono">calculatorly.online/math/confidence-interval-calculator/</span></a></li>
+        <li><a href="/no/math/sample-size-calculator/">Kalkulator for prøvestørrelse<span class="d">Folk til undersøkelse for en valgt tillit og feilmargin.</span><span class="u mono">calculatorly.online/math/sample-size-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/no/guides/">← Alle guider</a> · <a href="/no/math/">Flere matematikk-kalkulatorer</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Bunntekst">
+      <a href="../../about/">Om</a>
+      <a href="../../contact/">Kontakt</a>
+      <a href="../../privacy/">Privatliv</a>
+      <a href="../../terms/">Vilkår</a>
+      <a href="../../disclaimer/">Ansvarsfraskrivelse</a>
+    </nav>
+    <span>Calculatorly — gratis kalkulatorer, ingen registrering. Domenet calculatorly.online er kjøpt; hosting er separat.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

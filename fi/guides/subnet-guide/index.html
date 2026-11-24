@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="vaalea" />
+<title>Aliverkon perusteet: verkko, lähetys ja isännät | Calculatorly</title>
+<meta name="description" content="Laske verkko- ja lähetysosoitteet ja käytettävät isännät IPv4-osoitteelle ja etuliitteen pituudelle." />
+<link rel="canonical" href="https://calculatorly.online/fi/guides/subnet-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/subnet-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/subnet-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/subnet-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/subnet-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/subnet-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/subnet-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/subnet-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/subnet-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/subnet-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/subnet-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/subnet-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/subnet-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/subnet-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/subnet-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Etusivu","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Oppaat","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Aliverkon perusteet: verkko, lähetys ja isännät","item":"https://calculatorly.online/guides/subnet-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Kysymys","name":"Miksi /24:ssä on 254 käytettävää isäntää, ei 256?","acceptedAnswer":{"@type":"Vastaus","text":"Koska kaksi osoitetta on varattu: itse verkko-osoite (192.168.1.0) ja lähetysosoite (192.168.1.255). Niiden väliset 254 osoitetta, 192.168.1.1:stä 192.168.1.254:ään, voidaan antaa laitteille."}},{"@type":"Kysymys","name":"Mitä etuliitteen pituus tarkoittaa?","acceptedAnswer":{"@type":"Vastaus","text":"Se on bittien määrä osoitteen verkko-osassa. /24 pitää ensimmäiset 24 bittiä verkkona ja jättää 8 bittiä isännille, eli 256 osoitetta. /16 jättää 16 bittiä isännille, eli 65,536 osoitetta."}},{"@type":"Kysymys","name":"Toimiiko tämä IPv6:lla?","acceptedAnswer":{"@type":"Vastaus","text":"Ei. Tämä sivu kattaa vain IPv4:n, pisteillä erotetussa muodossa kuten 192.168.1.10. IPv6-osoitteet käyttävät erilaista muotoa, eikä niitä hyväksytä täällä."}}]}</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Laskuri<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Jokainen laskuri, laskettuna kokonaan.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/subnet-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/subnet-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/subnet-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/subnet-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/subnet-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/subnet-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/subnet-guide/" hreflang="sv">Svenska</a> · <a href="./" hreflang="fi" aria-current="true">Suomi</a> · <a href="../../../ja/guides/subnet-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/subnet-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/subnet-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/subnet-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/subnet-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/subnet-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/subnet-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/subnet-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/subnet-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/subnet-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/subnet-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/subnet-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/subnet-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/subnet-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/subnet-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/subnet-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/subnet-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/subnet-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/subnet-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/subnet-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/subnet-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/subnet-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/subnet-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/subnet-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Murupolku">
+      <ol>
+        <li><a href="/fi/">Etusivu</a></li>
+        <li><a href="/fi/guides/">Oppaat</a></li>
+        <li aria-current="page">Aliverkon perusteet: verkko, lähetys ja isännät</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Keskus: Arkipäivä</span>
+
+    <h1>Aliverkon perusteet: verkko, lähetys ja isännät</h1>
+    <p class="lede">Jokainen verkon laite tarvitsee osoitteen, ja aliverkko on tapa ryhmitellä nuo osoitteet. Etuliitteen pituus kertoo, kuinka paljon osoitteesta nimeää verkon ja kuinka paljon jää verkon laitteille. Jos jaat väärin, laite päätyy väärään verkkoon tai osoitteeseen, joka ei kuulu millekään laitteelle. Aliverkkolaskuri laskee verkko-osoitteen, yleislähetysosoitteen ja käytettävissä olevien isäntien alueen IPv4-osoitteesta ja etuliitteen pituudesta, kuten 24 /24-verkolle. Kirjoita IPv4-osoite pisteytetyssä muodossa ja etuliitteen pituus, niin vastaus ilmestyy kirjoittaessasi, aliverkon peite, yleislähetysosoite ja käytettävissä olevat isännät alla olevassa taulukossa.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Nopea vastaus</h2>
+      <p>Aliverkko jakaa IPv4-osoitteen verkko-osaan ja isäntäosaan käyttäen etuliitteen pituutta. Osoite 192.168.1.10 /24-etuliitteellä on verkossa 192.168.1.0, lähetysosoite 192.168.1.255 ja 254 käytettävissä olevaa isäntää. Kirjoita osoite ja etuliite työkaluun laskeaksesi aliverkkosi.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Mikä aliverkko on, ja miten osoitteet löydetään</h2>
+      <p>Aliverkko jakaa IPv4-osoitteen verkko-osaan ja isäntäosaan käyttäen etuliitteen pituutta. Aliverkon peitteessä on 1-bittejä etuliitteen pituuden verran ja 0-bittejä sen jälkeen, joten /24-peite on 255.255.255.0. Verkko-osoite on osoite JA aliverkon peite, säilyttäen vain bitit, joissa molemmissa on 1. Lähetysosoite on verkko TAI aliverkon peitteen EI. Osoitteella 192.168.1.10 /24-etuliitteellä verkko on 192.168.1.10 JA 255.255.255.0, mikä on 192.168.1.0, ja lähetysosoite on 192.168.1.0 TAI 0.0.0.255, mikä on 192.168.1.255.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Käytettävät isännät: miksi 254, ei 256</h2>
+      <p>Käytettävissä olevat isännät ovat osoitteet verkon ja lähetysosoitteen välillä. Kaksi osoitetta on varattu: itse verkko-osoite, 192.168.1.0, ja lähetysosoite, 192.168.1.255. 254 osoitetta niiden välillä, 192.168.1.1:stä 192.168.1.254:ään, voidaan antaa laitteille. Ensimmäinen käytettävissä oleva isäntä on verkko-osoite plus 1, ja viimeinen on lähetysosoite miinus 1, ja tuloksesi alla oleva taulukko näyttää molemmat. Etuliitteen pituus on bittien määrä osoitteen verkko-osassa. /24 pitää ensimmäiset 24 bittiä verkkona ja jättää 8 bittiä isännille, mikä on 256 osoitetta, kun taas /16 jättää 16 bittiä isännille, eli 65,536 osoitetta.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Rajat: vain IPv4, ja vain kelvolliset osoitteet</h2>
+      <p>Tämä sivu kattaa vain IPv4:n, pisteillä erotetussa muodossa kuten 192.168.1.10. IPv6-osoitteet käyttävät eri muotoa eikä niitä hyväksytä tässä. Jokaisen osoitteen neljästä osasta on oltava kokonaisluku 0–255, ja etuliitteen on oltava 0–32. Jos kirjoitat osoitteen, joka ei ole kelvollinen, esimerkiksi 999.1.1.1, sivu näyttää viestin tuloksen sijaan. Laskenta toimii selaimessasi omalla laitteellasi, eikä kirjoittamaasi osoitetta lähetetä minnekään.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Työstetty esimerkki: 192.168.1.10/24</h2>
+      <ol class="steps">
+        <li>Aliverkon peite /24:lle: 255.255.255.0.</li>
+        <li>Verkko: 192.168.1.10 AND 255.255.255.0 on 192.168.1.0.</li>
+        <li>Lähetysosoite: 192.168.1.0 TAI 0.0.0.255 on 192.168.1.255.</li>
+        <li>Käytettävät isännät: 256 miinus 2 on 254, 192.168.1.1:stä 192.168.1.254:ään.</li>
+        <li class="ans">Vastaus: 192.168.1.0/24. Kokeile sitä työkalussa: kirjoita 192.168.1.10 ja 24, niin tulosrivi näyttää 192.168.1.0/24.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Usein kysytyt kysymykset</h2>
+      <details>
+        <summary>Miksi /24:ssä on 254 käytettävää isäntää, ei 256?</summary>
+        <p>Koska kaksi osoitetta on varattu: itse verkko-osoite (192.168.1.0) ja lähetysosoite (192.168.1.255). Niiden väliset 254 osoitetta, 192.168.1.1:stä 192.168.1.254:ään, voidaan antaa laitteille.</p>
+      </details>
+      <details>
+        <summary>Mitä etuliitteen pituus tarkoittaa?</summary>
+        <p>Se on bittien määrä osoitteen verkko-osassa. /24 pitää ensimmäiset 24 bittiä verkkona ja jättää 8 bittiä isännille, eli 256 osoitetta. /16 jättää 16 bittiä isännille, eli 65,536 osoitetta.</p>
+      </details>
+      <details>
+        <summary>Toimiiko tämä IPv6:lla?</summary>
+        <p>Ei. Tämä sivu kattaa vain IPv4:n, pisteillä erotetussa muodossa kuten 192.168.1.10. IPv6-osoitteet käyttävät erilaista muotoa, eikä niitä hyväksytä täällä.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Käytä laskuria</h2>
+      <p class="small">Laske se omilla luvuillasi — ilmainen, ei rekisteröitymistä:</p>
+      <ul class="related">
+        <li><a href="/fi/everyday/subnet-calculator/">Aliverkkolaskuri<span class="d">Verkko-osoite, lähetysosoite ja käytettävät isännät IPv4-aliverkolle.</span><span class="u mono">calculatorly.online/everyday/subnet-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/fi/guides/">← Kaikki oppaat</a> · <a href="/fi/everyday/">Lisää Arkipäivä-laskureita</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Alatunniste">
+      <a href="../../about/">Tietoa</a>
+      <a href="../../contact/">Yhteystiedot</a>
+      <a href="../../privacy/">Tietosuoja</a>
+      <a href="../../terms/">Ehdot</a>
+      <a href="../../disclaimer/">Vastuuvapauslauseke</a>
+    </nav>
+    <span>Calculatorly — ilmaiset laskurit, ei rekisteröitymistä. Verkkotunnus calculatorly.online on ostettu; hosting on erillinen.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

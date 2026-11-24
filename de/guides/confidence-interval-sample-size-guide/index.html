@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Konfidenzintervalle und Stichprobengröße | Calculatorly</title>
+<meta name="description" content="Erfahren Sie, wie ein Konfidenzintervall aus einer Stichprobe aufgebaut wird und wie viele Menschen Sie für eine gewählte Konfidenz und Fehlerspanne befragen müssen." />
+<link rel="canonical" href="https://calculatorly.online/de/guides/confidence-interval-sample-size-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Anleitungen","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Konfidenzintervalle und Stichprobengröße erklärt","item":"https://calculatorly.online/guides/confidence-interval-sample-size-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Frage","name":"Was bedeutet ein 95%-Konfidenzintervall?","acceptedAnswer":{"@type":"Antwort","text":"Es bedeutet, dass, wenn dieselbe Stichprobenziehung viele Male wiederholt würde, etwa 95 von 100 der so berechneten Intervalle den wahren Mittelwert enthalten würden. Es bedeutet nicht, dass es eine 95-prozentige Wahrscheinlichkeit gibt, dass dieses eine Intervall ihn enthält: Der wahre Mittelwert ist fest, und das Intervall ist die Schätzung."}},{"@type":"Frage","name":"Warum ergibt eine größere Stichprobe ein engeres Intervall?","acceptedAnswer":{"@type":"Antwort","text":"Denn der Standardfehler ist die Standardabweichung geteilt durch die Quadratwurzel der Stichprobengröße. Eine größere Stichprobe teilt durch eine größere Zahl, also schrumpfen der Standardfehler und die Fehlerspanne, und das Intervall wird enger."}},{"@type":"Frage","name":"Warum geht die Stichprobengrößenformel davon aus, dass die Hälfte der Befragten jeweils so antwortet?","acceptedAnswer":{"@type":"Antwort","text":"Denn eine 50-50-Aufteilung ist der schwierigste Fall zu messen, also braucht sie die größte Stichprobe."}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Rechner<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Jeder Rechner, vollständig durchgerechnet.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/confidence-interval-sample-size-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/confidence-interval-sample-size-guide/" hreflang="fr">Français</a> · <a href="./" hreflang="de" aria-current="true">Deutsch</a> · <a href="../../../no/guides/confidence-interval-sample-size-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/confidence-interval-sample-size-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/confidence-interval-sample-size-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/confidence-interval-sample-size-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/confidence-interval-sample-size-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/confidence-interval-sample-size-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/confidence-interval-sample-size-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/confidence-interval-sample-size-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/confidence-interval-sample-size-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/confidence-interval-sample-size-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/confidence-interval-sample-size-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/confidence-interval-sample-size-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/confidence-interval-sample-size-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/confidence-interval-sample-size-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/confidence-interval-sample-size-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/confidence-interval-sample-size-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/confidence-interval-sample-size-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/confidence-interval-sample-size-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/confidence-interval-sample-size-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/confidence-interval-sample-size-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/confidence-interval-sample-size-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/confidence-interval-sample-size-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/confidence-interval-sample-size-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/confidence-interval-sample-size-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/confidence-interval-sample-size-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/confidence-interval-sample-size-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/confidence-interval-sample-size-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/confidence-interval-sample-size-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/confidence-interval-sample-size-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/de/">Startseite</a></li>
+        <li><a href="/de/guides/">Anleitungen</a></li>
+        <li aria-current="page">Konfidenzintervalle und Stichprobengröße erklärt</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Hub: Mathe</span>
+
+    <h1>Konfidenzintervalle und Stichprobengröße erklärt</h1>
+    <p class="lede">Ein Stichprobenmittelwert ist nur eine Schätzung des wahren Mittelwerts, also verbirgt eine einzelne Zahl für sich, wie sicher Sie sein können. Das Konfidenzintervall zeigt den Bereich, in dem der wahre Mittelwert wahrscheinlich liegt, und der Stichprobengrößen-Rechner ermittelt, wie viele Personen Sie befragen müssen, bevor Sie beginnen, damit der Bereich so eng wird, wie Sie es brauchen. Beide Rechner verwenden dieselben drei z-Werte: 1.645 für 90% Konfidenz, 1.96 für 95% und 2.576 für 99%. Der Intervall-Rechner rundet kaufmännisch auf 4 Dezimalstellen, während der Stichprobengrößen-Rechner immer auf eine ganze Person aufrundet, denn man kann keine halbe Person befragen.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Kurze Antwort</h2>
+      <p>Ein Konfidenzintervall ist der Stichprobenmittelwert plus oder minus eine Fehlerspanne, wobei die Spanne der z-Wert für das Konfidenzniveau mal dem Standardfehler ist. Zum Beispiel ergibt ein Mittelwert von 50 mit einer Standardabweichung von 5 und einer Stichprobe von 25 ein 95%-Intervall von 48.0400 bis 51.9600.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Wie ein Konfidenzintervall aufgebaut wird</h2>
+      <p>Teilen Sie zuerst die Standardabweichung durch die Quadratwurzel der Stichprobengröße, um den Standardfehler zu erhalten. Der Standardfehler misst, wie stark der Stichprobenmittelwert schwanken würde, wenn die Stichprobenziehung wiederholt würde. Multiplizieren Sie dann den Standardfehler mit dem z-Wert für das Konfidenzniveau, um die Fehlerspanne zu erhalten. Addieren und subtrahieren Sie schließlich diese Spanne vom Mittelwert, um die untere und obere Grenze zu erhalten. Ein höheres Konfidenzniveau ergibt ein breiteres Intervall, weil der z-Wert wächst: Ein 99 %-Intervall aus derselben Stichprobe ist 47.4240 bis 52.5760.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Wie eine Stichprobengröße berechnet wird</h2>
+      <p>Das Stichprobengrößen-Tool geht vom Konfidenzniveau und der Fehlerspanne aus und verwendet den vorsichtigsten Fall, in dem die Hälfte der Befragten jeweils so antwortet, weil eine 50:50-Aufteilung der schwierigste zu messende Fall ist und die größte Stichprobe braucht. Zuerst berechnet es die Größe für eine unendliche Bevölkerung mit der Cochran-Formel: der z-Wert zum Quadrat mal 0.25, geteilt durch die Fehlerspanne zum Quadrat. Bei 95% Konfidenz und 5% Fehlerspanne ergibt das 384.16. Dann verkleinert es diese Zahl mit der Korrektur für endliche Bevölkerungen, die die Größe der echten Bevölkerung berücksichtigt. Bei einer Bevölkerung von 1,000 beträgt die korrigierte Größe 277.74, aufgerundet auf 278 Personen.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Wie die beiden Tools zusammenpassen</h2>
+      <p>Die beiden Tools sind zwei Seiten desselben Kompromisses. Eine größere Stichprobe ergibt ein engeres Intervall, weil der Standardfehler die Standardabweichung geteilt durch die Quadratwurzel der Stichprobengröße ist: Eine größere Stichprobe teilt durch eine größere Zahl, sodass Standardfehler und Spanne schrumpfen. Ein höheres Konfidenzniveau ergibt ein breiteres Intervall und braucht eine größere Stichprobe: 99% braucht mehr Personen als 95% bei derselben Spanne. Das Intervall-Tool braucht eine Stichprobengröße von mindestens 2, und das Stichprobengrößen-Tool braucht eine Bevölkerung von mindestens 10 und eine Fehlerspanne zwischen 1% und 50%. Beide Tools gehen davon aus, dass die Daten ungefähr einer glockenförmigen Normalverteilung folgen, sodass das Intervall bei einer kleinen Stichprobe aus Daten, die weit von dieser Form abweichen, nur eine grobe Orientierung ist.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Beispiele: ein 95%-Intervall, und eine Umfrage mit 1,000 Personen</h2>
+      <ol class="steps">
+        <li>Konfidenzintervall: Beginnen Sie mit einem Stichprobenmittelwert von 50, einer Standardabweichung von 5, einer Stichprobengröße von 25 und 95% Konfidenz.</li>
+        <li>Finden Sie den Standardfehler: 5 geteilt durch die Quadratwurzel von 25 ist 5 geteilt durch 5, was 1.0000 ist.</li>
+        <li>Finden Sie die Fehlerspanne: 1.96 mal 1.0000 ist 1.9600, unter Verwendung des z-Werts für 95 % Konfidenz.</li>
+        <li>Addieren und subtrahieren Sie die Spanne vom Mittelwert: 50 minus 1.9600 ist 48.0400, und 50 plus 1.9600 ist 51.9600. Das 95%-Konfidenzintervall ist also 48.0400 bis 51.9600.</li>
+        <li>Stichprobengröße: Beginnen Sie mit einer Grundgesamtheit von 1,000, 95 % Konfidenz mit einem z-Wert von 1.96 und einer Fehlerspanne von 5 %.</li>
+        <li class="ans">Berechnen Sie die Größe für eine unendliche Bevölkerung: 384.16. Berücksichtigen Sie die Bevölkerung, um 277.74 zu erhalten, und runden Sie auf eine ganze Person auf, um 278 zu erhalten. Befragen Sie also 278 Personen.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Häufig gestellte Fragen</h2>
+      <details>
+        <summary>Was bedeutet ein 95%-Konfidenzintervall?</summary>
+        <p>Es bedeutet, dass, wenn dieselbe Stichprobenziehung viele Male wiederholt würde, etwa 95 von 100 der so berechneten Intervalle den wahren Mittelwert enthalten würden. Es bedeutet nicht, dass es eine 95-prozentige Wahrscheinlichkeit gibt, dass dieses eine Intervall ihn enthält: Der wahre Mittelwert ist fest, und das Intervall ist die Schätzung.</p>
+      </details>
+      <details>
+        <summary>Warum ergibt eine größere Stichprobe ein engeres Intervall?</summary>
+        <p>Denn der Standardfehler ist die Standardabweichung geteilt durch die Quadratwurzel der Stichprobengröße. Eine größere Stichprobe teilt durch eine größere Zahl, also schrumpfen der Standardfehler und die Fehlerspanne, und das Intervall wird enger.</p>
+      </details>
+      <details>
+        <summary>Warum geht die Stichprobengrößenformel davon aus, dass die Hälfte der Befragten jeweils so antwortet?</summary>
+        <p>Denn eine 50-50-Aufteilung ist der schwierigste Fall zu messen, also braucht sie die größte Stichprobe.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Verwenden Sie den Rechner</h2>
+      <p class="small">Rechnen Sie es mit Ihren eigenen Zahlen aus – kostenlos, keine Anmeldung:</p>
+      <ul class="related">
+        <li><a href="/de/math/confidence-interval-calculator/">Konfidenzintervall-Rechner<span class="d">Bereich, der den wahren Mittelwert enthält, bei einem gewählten Konfidenzniveau.</span><span class="u mono">calculatorly.online/math/confidence-interval-calculator/</span></a></li>
+        <li><a href="/de/math/sample-size-calculator/">Stichprobengrößen-Rechner<span class="d">Zu befragende Personen bei gewähltem Konfidenzniveau und gewählter Fehlerspanne.</span><span class="u mono">calculatorly.online/math/sample-size-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/de/guides/">← Alle Anleitungen</a> · <a href="/de/math/">Weitere Mathe-Rechner</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Fußzeile">
+      <a href="../../about/">Über</a>
+      <a href="../../contact/">Kontakt</a>
+      <a href="../../privacy/">Datenschutz</a>
+      <a href="../../terms/">Bedingungen</a>
+      <a href="../../disclaimer/">Haftungsausschluss</a>
+    </nav>
+    <span>Calculatorly — kostenlose Rechner, keine Anmeldung. Die Domain calculatorly.online ist gekauft; das Hosting ist separat.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="let" />
+<title>IRR-vejledning: Intern rente forklaret | Calculatorly</title>
+<meta name="description" content="Lær, hvad den interne rente betyder, hvordan den findes, og hvornår den ikke har noget svar." />
+<link rel="canonical" href="https://calculatorly.online/da/guides/irr-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/irr-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/irr-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/irr-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/irr-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/irr-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/irr-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/irr-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/irr-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/irr-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/irr-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/irr-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/irr-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/irr-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/irr-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/irr-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/irr-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/irr-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/irr-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/irr-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/irr-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/irr-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/irr-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/irr-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/irr-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/irr-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/irr-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/irr-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/irr-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/irr-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/irr-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/irr-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/irr-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hjem","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Vejledninger","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Hvad er den interne rente af en investering?","item":"https://calculatorly.online/guides/irr-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Spørgsmål","name":"Hvad betyder den interne rente med almindelige ord?","acceptedAnswer":{"@type":"Svar","text":"Det er det årlige afkast, en investering tjener, når pengenes tidspunkt tages i betragtning. Penge, der modtages tidligt, tæller for mere end penge, der modtages sent, fordi de kan bruges før. Den interne rente er den enkelte årlige sats, der får alle strømmene til at balancere."}},{"@type":"Spørgsmål","name":"Hvorfor er den første pengestrøm et negativt tal?","acceptedAnswer":{"@type":"Svar","text":"Fordi det er penge, der går ud, det beløb, du investerer. Senere pengestrømme er penge, der kommer ind, så de er positive. Beregneren har brug for det minustegn for at skelne investeringen fra afkastene. Hvis den første pengestrøm ikke er negativ, viser den en tydelig besked."}},{"@type":"Spørgsmål","name":"Hvordan er intern rente forskellig fra ROI?","acceptedAnswer":{"@type":"Svar","text":"ROI ser kun på den samlede gevinst mod det investerede beløb, og ignorerer, hvornår pengene ankommer. IRR tager højde for timingen: penge tilbage tidligt er mere værd end penge tilbage sent. ROI-beregneren på denne side regner det simple samlede-gevinst-regnestykke ud."}}]}</script>
+</head>
+<body class="hub-money">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Lommeregner<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Hver beregner, regnet helt ud.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/irr-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/irr-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/irr-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/irr-guide/" hreflang="no">Norsk</a> · <a href="./" hreflang="da" aria-current="true">Dansk</a> · <a href="../../../nl/guides/irr-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/irr-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/irr-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/irr-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/irr-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/irr-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/irr-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/irr-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/irr-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/irr-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/irr-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/irr-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/irr-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/irr-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/irr-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/irr-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/irr-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/irr-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/irr-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/irr-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/irr-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/irr-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/irr-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/irr-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/irr-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/irr-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/irr-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Brødkrumme">
+      <ol>
+        <li><a href="/da/">Hjem</a></li>
+        <li><a href="/da/guides/">Vejledninger</a></li>
+        <li aria-current="page">Hvad er den interne rente af en investering?</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Hub: Penge</span>
+
+    <h1>Hvad er den interne rente af en investering?</h1>
+    <p class="lede">IRR er det årlige afkast, en investering giver, når tidspunktet for pengene tages i betragtning. Penge, der modtages tidligt, tæller mere end penge, der modtages sent, fordi de kan bruges før. IRR er den ene årlige sats, der får alle strømmene til at balancere. Der findes ingen simpel formel for den, så beregneren finder den ved at indsnævre satsen trin for trin. Skriv pengestrømmene i rækkefølge, én pr. år, adskilt af kommaer. Den første strøm er pengene, der investeres, så skriv den som et negativt tal, for eksempel -1000, 300, 400, 500. Der skal mindst 2 pengestrømme til, og hver strøm kan være op til 1,000,000,000,000. Resultatet rundes op til 4 decimaler (halvdelen rundes op).</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Hurtigt svar</h2>
+      <p>Den interne rente er den årlige sats, der får nutidsværdien af alle pengestrømmene til at give nul tilsammen. For eksempel giver det at investere 1,000.00 og modtage 300.00, 400.00 og 500.00 over tre år 8.8963% om året. Skriv dine egne pengestrømme i beregneren, med investeringen som et negativt tal.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Formlen med almindelige ord</h2>
+      <p>IRR er den årlige sats r, der gør summen af hver pengestrøm divideret med én plus r opløftet til dens år lig med nul. I symboler er 0 = CF0 + CF1 / (1 + r) + CF2 / (1 + r) i anden + CF3 / (1 + r) i tredje, og så videre. Beregneren løser det ved halvering, idet den indsnævrer satsen, indtil nutidsværdien er nul. Ingen sats hentes nogen steder fra: kun de pengestrømme, du skriver, bruges.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Hvordan det gennemregnede eksempel indsnævres</h2>
+      <p>Start med pengestrømmene: år 0: -1,000.00 (investeret), år 1: 300.00, år 2: 400.00, år 3: 500.00. Prøv en sats på 8.00%: 300.00 / 1.08 + 400.00 / 1.08 i anden + 500.00 / 1.08 i tredje = 277.78 + 342.94 + 396.92 = 1,017.64, hvilket er over 1,000.00, så den sande sats er højere. Prøv en sats på 9.00%: 300.00 / 1.09 + 400.00 / 1.09 i anden + 500.00 / 1.09 i tredje = 275.23 + 336.68 + 386.09 = 998.00, hvilket er under 1,000.00, så den sande sats er mellem 8.00% og 9.00%. At indsnævre intervallet trin for trin giver 8.8963%, hvor de diskonterede pengestrømme giver præcis 1,000.00 tilsammen.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Når der ikke er nogen IRR, og hvordan IRR adskiller sig fra ROI</h2>
+      <p>Hvis pengestrømmene aldrig skifter fra negative til positive, findes der ingen intern rente, og beregneren siger det klart i stedet for at give et opdigtet tal. For eksempel er der, hvis hver strøm er positiv, ingen investering at tjene et afkast på; hvis hver strøm er negativ, kommer pengene aldrig tilbage. Hvis den første strøm ikke er negativ, viser beregneren en tydelig besked, fordi den har brug for det minustegn for at skelne investeringen fra afkastene. En investering kan have mere end én intern rente, hvis pengestrømmene skifter fortegn mere end én gang, f.eks. penge går ud, kommer ind, og går derefter ud igen. I det tilfælde kan mere end én sats balancere strømmene, og denne beregner giver den første, den finder. ROI ser kun på den samlede gevinst mod det investerede beløb, og ignorerer, hvornår pengene ankommer. Intern rente tager tidspunktet i betragtning: penge tilbage tidligt er mere værd end penge tilbage sent.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Gennemregnet eksempel: -1000, 300, 400, 500</h2>
+      <ol class="steps">
+        <li>Start med pengestrømmene: år 0: -1,000.00 (investeret), år 1: 300.00, år 2: 400.00, år 3: 500.00.</li>
+        <li>Test 8.00%: de diskonterede afkast giver 1,017.64 tilsammen, over 1,000.00, så den sande sats er højere.</li>
+        <li>Test 9.00%: de diskonterede afkast giver 998.00 tilsammen, under 1,000.00, så den sande sats er mellem 8.00% og 9.00%.</li>
+        <li class="ans">Svar: at indsnævre intervallet trin for trin giver en intern rente på 8.8963 % om året. Skriv -1000, 300, 400, 500 i IRR-beregneren, så viser resultatlinjen 8.8963 %.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Ofte stillede spørgsmål</h2>
+      <details>
+        <summary>Hvad betyder den interne rente med almindelige ord?</summary>
+        <p>Det er det årlige afkast, en investering tjener, når pengenes tidspunkt tages i betragtning. Penge, der modtages tidligt, tæller for mere end penge, der modtages sent, fordi de kan bruges før. Den interne rente er den enkelte årlige sats, der får alle strømmene til at balancere.</p>
+      </details>
+      <details>
+        <summary>Hvorfor er den første pengestrøm et negativt tal?</summary>
+        <p>Fordi det er penge, der går ud, det beløb, du investerer. Senere pengestrømme er penge, der kommer ind, så de er positive. Beregneren har brug for det minustegn for at skelne investeringen fra afkastene. Hvis den første pengestrøm ikke er negativ, viser den en tydelig besked.</p>
+      </details>
+      <details>
+        <summary>Hvordan er intern rente forskellig fra ROI?</summary>
+        <p>ROI ser kun på den samlede gevinst mod det investerede beløb, og ignorerer, hvornår pengene ankommer. IRR tager højde for timingen: penge tilbage tidligt er mere værd end penge tilbage sent. ROI-beregneren på denne side regner det simple samlede-gevinst-regnestykke ud.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Brug beregneren</h2>
+      <p class="small">Regn det ud med dine egne tal — gratis, ingen tilmelding:</p>
+      <ul class="related">
+        <li><a href="/da/money/irr-calculator/">IRR-beregner<span class="d">Årligt afkast af en investering ud fra dens pengestrømme.</span><span class="u mono">calculatorly.online/money/irr-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/da/guides/">← Alle vejledninger</a> · <a href="/da/money/">Flere pengeberegnere</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Sidefod">
+      <a href="../../about/">Om</a>
+      <a href="../../contact/">Kontakt</a>
+      <a href="../../privacy/">Privatliv</a>
+      <a href="../../terms/">Vilkår</a>
+      <a href="../../disclaimer/">Ansvarsfraskrivelse</a>
+    </nav>
+    <span>Calculatorly — gratis beregnere, ingen tilmelding. Domænet calculatorly.online er købt; hosting er separat.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

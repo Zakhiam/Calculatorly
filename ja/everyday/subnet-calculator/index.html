@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>サブネット計算機 | Calculatorly</title>
+<meta name="description" content="サブネットのネットワーク、ブロードキャスト、ホストの範囲を計算します。計算式、計算例、内訳付き。無料、登録不要、入力すると答えが表示されます。" />
+<link rel="canonical" href="https://calculatorly.online/ja/everyday/subnet-calculator/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"サブネット計算機","url":"https://calculatorly.online/everyday/subnet-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"どれでも（ウェブブラウザ）","browserRequirements":"JavaScriptが必要です","offers":{"@type":"オファー","price":"0","priceCurrency":"USD"},"provider":{"@type":"組織","name":"Calculatorly","url":"https://calculatorly.online/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"日常","item":"https://calculatorly.online/everyday/"},{"@type":"ListItem","position":3,"name":"サブネット計算機","item":"https://calculatorly.online/everyday/subnet-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"質問","name":"なぜ/24では256ではなく254個の使えるホストがあるのですか。","acceptedAnswer":{"@type":"答え","text":"2つのアドレスが別に取ってあるからです。ネットワークアドレスそのもの（192.168.1.0）とブロードキャストアドレス（192.168.1.255）です。その間の254個のアドレス、192.168.1.1から192.168.1.254までをデバイスに割り当てられます。"}},{"@type":"質問","name":"プレフィックスの長さは何を意味しますか。","acceptedAnswer":{"@type":"答え","text":"アドレスのネットワーク部分のビット数です。/24は、最初の24ビットをネットワークとして残し、ホストに8ビットを残します。これは256個のアドレスです。/16は、ホストに16ビットを残し、65,536個のアドレスです。"}},{"@type":"質問","name":"最初と最後に使えるアドレスは何ですか。","acceptedAnswer":{"@type":"答え","text":"最初はネットワークアドレスに1を加えたもの、最後はブロードキャストアドレスから1を引いたものです。192.168.1.0から始まる/24では、192.168.1.1と192.168.1.254です。結果の下の表に両方を示します。"}},{"@type":"質問","name":"これは、IPv6に対応していますか？","acceptedAnswer":{"@type":"答え","text":"いいえ。このページは、192.168.1.10のようなドット区切り形式のIPv4だけを扱います。IPv6アドレスは異なる形式を使い、ここでは受け付けません。"}},{"@type":"質問","name":"有効でないアドレスを入力した場合はどうなりますか。","acceptedAnswer":{"@type":"答え","text":"ページは、結果の代わりにメッセージを表示します。アドレスの4つの部分は、それぞれ0〜255の整数でなければならず、プレフィックスは0〜32でなければなりません。"}},{"@type":"質問","name":"この計算機は無料ですか。登録は必要ですか？","acceptedAnswer":{"@type":"答え","text":"はい、無料で、登録は不要です。何もアップロードされません。計算は自分のデバイスのブラウザで行われ、入力したアドレスはどこにも送られません。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"サブネット計算機の使い方","step":[{"@type":"HowToStep","position":1,"text":"ドット付きの形のIPv4アドレスとプレフィックスの長さを入力してください。/24ネットワークの場合は24です。計算ボタンはありません。入力すると答えが表示されます。"},{"@type":"HowToStep","position":2,"text":"結果の行で、ネットワークアドレスを読みます。"},{"@type":"HowToStep","position":3,"text":"結果の下の棒グラフと表で、サブネットマスク、ブロードキャストアドレス、使用できるホストを確認してください。"}]}</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">計算機<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">すべての計算機を、計算過程も含めて。</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../everyday/subnet-calculator/" hreflang="en">English</a> · <a href="../../../fr/everyday/subnet-calculator/" hreflang="fr">Français</a> · <a href="../../../de/everyday/subnet-calculator/" hreflang="de">Deutsch</a> · <a href="../../../no/everyday/subnet-calculator/" hreflang="no">Norsk</a> · <a href="../../../da/everyday/subnet-calculator/" hreflang="da">Dansk</a> · <a href="../../../nl/everyday/subnet-calculator/" hreflang="nl">Nederlands</a> · <a href="../../../sv/everyday/subnet-calculator/" hreflang="sv">Svenska</a> · <a href="../../../fi/everyday/subnet-calculator/" hreflang="fi">Suomi</a> · <a href="./" hreflang="ja" aria-current="true">日本語</a> · <a href="../../../es/everyday/subnet-calculator/" hreflang="es">Español</a> · <a href="../../../it/everyday/subnet-calculator/" hreflang="it">Italiano</a> · <a href="../../../ko/everyday/subnet-calculator/" hreflang="ko">한국어</a> · <a href="../../../pt/everyday/subnet-calculator/" hreflang="pt">Português</a> · <a href="../../../pl/everyday/subnet-calculator/" hreflang="pl">Polski</a> · <a href="../../../hi/everyday/subnet-calculator/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/everyday/subnet-calculator/" hreflang="ur">اردو</a> · <a href="../../../id/everyday/subnet-calculator/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/everyday/subnet-calculator/" hreflang="fil">Filipino</a> · <a href="../../../vi/everyday/subnet-calculator/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/everyday/subnet-calculator/" hreflang="ar">العربية</a> · <a href="../../../he/everyday/subnet-calculator/" hreflang="he">עברית</a> · <a href="../../../ru/everyday/subnet-calculator/" hreflang="ru">Русский</a> · <a href="../../../tr/everyday/subnet-calculator/" hreflang="tr">Türkçe</a> · <a href="../../../cs/everyday/subnet-calculator/" hreflang="cs">Čeština</a> · <a href="../../../hu/everyday/subnet-calculator/" hreflang="hu">Magyar</a> · <a href="../../../ro/everyday/subnet-calculator/" hreflang="ro">Română</a> · <a href="../../../el/everyday/subnet-calculator/" hreflang="el">Ελληνικά</a> · <a href="../../../th/everyday/subnet-calculator/" hreflang="th">ไทย</a> · <a href="../../../ms/everyday/subnet-calculator/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/everyday/subnet-calculator/" hreflang="bn">বাংলা</a> · <a href="../../../ta/everyday/subnet-calculator/" hreflang="ta">தமிழ்</a> · <a href="../../../te/everyday/subnet-calculator/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="パンくずリスト">
+      <ol>
+        <li><a href="/ja/">ホーム</a></li>
+        <li><a href="/ja/everyday/">日常</a></li>
+        <li aria-current="page">サブネット計算機</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">ハブ：日常</span>
+    
+    <h1>サブネット計算機</h1>
+
+    <section class="tool" aria-label="サブネット計算機ツール">
+      <p class="tool-q">サブネットのネットワークアドレスとブロードキャストアドレスは何ですか。</p>
+      <div class="fields">
+      <div class="field">
+        <label for="in-ip">IPv4アドレス</label>
+        <input id="in-ip" type="text" value="192.168.1.10" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="in-prefix">プレフィックスの長さ（例：/24の場合は24）</label>
+        <input id="in-prefix" type="number" inputmode="decimal" step="any" value="24" autocomplete="off" />
+      </div>
+      </div>
+
+      <div class="result-wrap" aria-live="polite">
+        <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
+        <div class="result-label">結果</div>
+        <div class="result" id="result">192.168.1.0/24</div>
+        <div class="result-sentence" id="sentence">ネットワーク192.168.1.0、ブロードキャスト192.168.1.255、使えるホスト254個。</div>
+        <p class="msg" id="msg" hidden></p>
+      </div>
+      <ol class="howto">
+        <li><strong>ドット付きの形のIPv4アドレスとプレフィックスの長さを入力してください。/24ネットワークの場合は24です。計算ボタンはありません。入力すると答えが表示されます。</strong></li>
+        <li><strong>結果の行で、ネットワークアドレスを読みます。</strong></li>
+        <li><strong>結果の下の棒グラフと表で、サブネットマスク、ブロードキャストアドレス、使用できるホストを確認してください。</strong></li>
+      </ol>
+      <p class="limit-note"><strong>上限：</strong> IPv4アドレスのみ、ドット区切り形式（例：192.168.1.0/24）。 <strong>丸め：</strong> すべての結果は、1つの名前付きの既定ルールを使います。小数点以下のない整数。答え、棒グラフ、表で使います。「確認済み」のスタンプは、有効な結果が表示されている間だけ、結果の欄に表示されます。</p>
+    </section>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">2</span>簡単な答え</h2>
+      <p id="quick-answer">サブネットは、プレフィックス長を使ってIPv4アドレスをネットワーク部分とホスト部分に分けます。192.168.1.10というアドレスに/24のプレフィックスを付けると、ネットワークは192.168.1.0、ブロードキャストは192.168.1.255で、使用できるホストは254個です。アドレスとプレフィックスを上に入力すると、サブネットが計算されます。</p>
+    </section>
+
+    <section class="part" aria-labelledby="formulaH">
+      <h2 id="formulaH"><span class="no">3</span>計算式</h2>
+      <p>サブネットマスクは、プレフィックスの長さ分の1ビットと、その後の0ビットを持ちます。/24のマスクは255.255.255.0です。使えるホストは、ネットワークアドレスとブロードキャストアドレスの間のアドレスです。</p>
+      <div class="formula-box">
+        <strong>ネットワークアドレス — 言葉で言うと：アドレスと、プレフィックスから作ったサブネットマスクを取り、両方が1のビットだけを残します。</strong>
+        <span class="sym">ネットワーク = アドレス AND サブネットマスク。ブロードキャスト = ネットワーク OR (NOT サブネットマスク)</span>
+      </div>
+      <p class="small">計算式の出典：入力したアドレスとプレフィックスのIPv4ビット演算です。このページはIPv4のみを対象とし、192.168.1.10のようなドット付きの形式です。</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">4</span>計算例：192.168.1.10/24</h2>
+      <ol class="steps">
+        <li>/24のサブネットマスク：255.255.255.0。</li>
+        <li>ネットワーク：192.168.1.10 AND 255.255.255.0 = 192.168.1.0。</li>
+        <li>ブロードキャスト：192.168.1.0 OR 0.0.0.255 = 192.168.1.255です。使用できるホスト：256 − 2 = 254です。</li>
+        <li class="ans">答え：192.168.1.0/24です。</li>
+      </ol>
+      <p class="small">上のツールで試してください。192.168.1.10と24と入力すると、結果の行に192.168.1.0/24と表示されます。</p>
+    </section>
+
+    <section class="part" aria-labelledby="chartH">
+      <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
+      <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：32ビットのうちプレフィックス長">
+        <div class="seg-a" style="width:75%"></div>
+        <div class="seg-b"></div>
+      </div>
+      <div class="bar-legend">
+        <span><span class="swatch a"></span><span id="legend-a">ネットワーク：192.168.1.0</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">ブロードキャスト：192.168.1.255</span></span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
+          <tbody id="break-body">
+            <tr><td>住所を入力済み</td><td class="num">192.168.1.10</td></tr>
+            <tr><td>サブネットマスク</td><td class="num">255.255.255.0</td></tr>
+            <tr><td>ネットワークアドレス（あなたの結果）</td><td class="num">192.168.1.0/24</td></tr>
+            <tr><td>ブロードキャストアドレス</td><td class="num">192.168.1.255</td></tr>
+            <tr><td>最初の使用できるホスト</td><td class="num">192.168.1.1</td></tr>
+            <tr><td>最後に使えるホスト</td><td class="num">192.168.1.254</td></tr>
+            <tr><td>使えるホスト</td><td class="num">254</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>サブネットについての質問</h2>
+      <details>
+        <summary>なぜ/24では256ではなく254個の使えるホストがあるのですか。</summary>
+        <p>2つのアドレスが別に取ってあるからです。ネットワークアドレスそのもの（192.168.1.0）とブロードキャストアドレス（192.168.1.255）です。その間の254個のアドレス、192.168.1.1から192.168.1.254までをデバイスに割り当てられます。</p>
+      </details>
+      <details>
+        <summary>プレフィックスの長さは何を意味しますか。</summary>
+        <p>アドレスのネットワーク部分のビット数です。/24は、最初の24ビットをネットワークとして残し、ホストに8ビットを残します。これは256個のアドレスです。/16は、ホストに16ビットを残し、65,536個のアドレスです。</p>
+      </details>
+      <details>
+        <summary>最初と最後に使えるアドレスは何ですか。</summary>
+        <p>最初はネットワークアドレスに1を加えたもの、最後はブロードキャストアドレスから1を引いたものです。192.168.1.0から始まる/24では、192.168.1.1と192.168.1.254です。結果の下の表に両方を示します。</p>
+      </details>
+      <details>
+        <summary>これは、IPv6に対応していますか？</summary>
+        <p>いいえ。このページは、192.168.1.10のようなドット区切り形式のIPv4だけを扱います。IPv6アドレスは異なる形式を使い、ここでは受け付けません。</p>
+      </details>
+      <details>
+        <summary>有効でないアドレスを入力した場合はどうなりますか。</summary>
+        <p>ページは、結果の代わりにメッセージを表示します。アドレスの4つの部分は、それぞれ0〜255の整数でなければならず、プレフィックスは0〜32でなければなりません。</p>
+      </details>
+      <details>
+        <summary>この計算機は無料ですか。登録は必要ですか？</summary>
+        <p>はい、無料で、登録は不要です。何もアップロードされません。計算は自分のデバイスのブラウザで行われ、入力したアドレスはどこにも送られません。</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="relatedH">
+      <h2 id="relatedH"><span class="no">7</span>関連ツール</h2>
+      <p class="small">この計算機と一緒に使う他のツール — それぞれ独自のページがあり、1ページで1つの仕事です。</p>
+      <ul class="related">
+        <li><a href="../../guides/subnet-guide/">学び方：サブネットの基礎：ネットワーク、ブロードキャスト、ホスト<span class="d">IPv4アドレスとプレフィックスの長さから、ネットワークアドレスとブロードキャストアドレス、使えるホストを計算します。</span><span class="u mono">calculatorly.online/guides/subnet-guide/</span></a></li>
+        <li><a href="/ja/everyday/password-strength-calculator/">パスワード強度計算機<span class="d">パスワードの強さと解読時間。ブラウザでのみ確認します。</span><span class="u mono">calculatorly.online/everyday/password-strength-calculator/</span></a></li>
+      </ul>
+    </section>
+
+    <section class="part" aria-labelledby="testsH">
+      <h2 id="testsH">既知の答えのテストケース — このページでライブ実行</h2>
+      <p>下の各テストは、このページが読み込まれた瞬間に、上の計算機と同じコードで計算され、既知の答えと比べて「合格」または「不合格」と表示されます。行が「不合格」を示したことがあれば、そのページは完成していません。</p>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">テスト</th><th scope="col">予想される答え</th><th scope="col">計算機が出した答え</th><th scope="col">結果</th></tr></thead>
+          <tbody id="test-body">
+            <tr><td class="num" data-label="#">1</td><td data-label="テスト">192.168.1.10/24</td><td class="num" data-label="予想される答え">192.168.1.0/24</td><td class="num" data-got data-label="計算機が出した答え">—</td><td data-label="結果"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">2</td><td data-label="テスト">10.0.0.5/8</td><td class="num" data-label="予想される答え">10.0.0.0/8</td><td class="num" data-got data-label="計算機が出した答え">—</td><td data-label="結果"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">3</td><td data-label="テスト">192.168.1.5/30</td><td class="num" data-label="予想される答え">192.168.1.4/30</td><td class="num" data-got data-label="計算機が出した答え">—</td><td data-label="結果"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">4</td><td data-label="テスト">空の入力：住所が空欄です</td><td class="num" data-label="予想される答え">プロンプトメッセージ、結果なし、NaNなし</td><td class="num" data-got data-label="計算機が出した答え">—</td><td data-label="結果"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">5</td><td data-label="テスト">有効なアドレスではありません：999.1.1.1</td><td class="num" data-label="予想される答え">有効なIPv4アドレスではありません。</td><td class="num" data-got data-label="計算機が出した答え">—</td><td data-label="結果"><span class="chip run" data-chip>RUNNING</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px" id="test-summary">テストを実行中…</p>
+    </section>
+
+    <section class="part" aria-labelledby="verdictH">
+      <h2 id="verdictH">ビルド記録 — このツールの判定</h2>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">ツール</th><th scope="col">結論</th><th scope="col">入力 → 出力</th><th scope="col">ライブラリ / 方法</th><th scope="col">ページに表示される上限または注記</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="num" data-label="#">1</td>
+              <td data-label="ツール">サブネット計算機</td>
+              <td data-label="結論"><strong>ブラウザ対応</strong></td>
+              <td data-label="入力 → 出力">IPv4アドレス + プレフィックス長 → ネットワーク、ブロードキャスト、使用できるホストの範囲</td>
+              <td data-label="ライブラリ / 方法">ライブラリなし。ブラウザでのプレーンなJavaScriptのビット演算</td>
+              <td data-label="ページに表示される上限または注記">IPv4アドレスのみ、ドット区切り形式（例：192.168.1.0/24）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 日常のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
+    </section>
+    <script type="application/json" id="tool-config">{"tool": "subnet", "chart": "bar-table", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "空の入力：住所が空欄です", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "空", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "有効なアドレスではありません：999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "invalid", "expect_text": "有効なIPv4アドレスではありません。"}], "fields": ["ip", "prefix"]}</script>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="フッター">
+      <a href="../../about/">このサイトについて</a>
+      <a href="../../contact/">お問い合わせ</a>
+      <a href="../../privacy/">プライバシー</a>
+      <a href="../../terms/">利用規約</a>
+      <a href="../../disclaimer/">免責事項</a>
+    </nav>
+    <span>Calculatorly — 無料計算機、登録不要。ドメインcalculatorly.onlineは購入済み。ホスティングは別です。</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+<script src="../../assets/js/calculatorly.js"></script>
+<script src="../../assets/js/engines-s3.js"></script>
+</body>
+</html>

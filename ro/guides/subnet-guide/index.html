@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="ușor" />
+<title>Elementele de bază ale subrețelei: rețea, difuzare și gazde | Calculatorly</title>
+<meta name="description" content="Calculează adresele de rețea și de difuzare și gazdele utilizabile pentru o adresă IPv4 și o lungime de prefix." />
+<link rel="canonical" href="https://calculatorly.online/ro/guides/subnet-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/subnet-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/subnet-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/subnet-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/subnet-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/subnet-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/subnet-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/subnet-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/subnet-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/subnet-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/subnet-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/subnet-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/subnet-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/subnet-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/subnet-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Acasă","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Ghiduri","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Elementele de bază ale subrețelei: rețea, difuzare și gazde","item":"https://calculatorly.online/guides/subnet-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Întrebare","name":"De ce sunt 254 de gazde utilizabile într-un /24, nu 256?","acceptedAnswer":{"@type":"Răspuns","text":"Deoarece două adrese sunt puse deoparte: însăși adresa de rețea (192.168.1.0) și adresa de broadcast (192.168.1.255). Cele 254 de adrese dintre ele, de la 192.168.1.1 la 192.168.1.254, pot fi date dispozitivelor."}},{"@type":"Întrebare","name":"Ce înseamnă lungimea prefixului?","acceptedAnswer":{"@type":"Răspuns","text":"Este numărul de biți din partea de rețea a adresei. Un /24 păstrează primii 24 de biți ca rețea și lasă 8 biți pentru gazde, adică 256 de adrese. Un /16 lasă 16 biți pentru gazde, adică 65,536 de adrese."}},{"@type":"Întrebare","name":"Aceasta funcționează pentru IPv6?","acceptedAnswer":{"@type":"Răspuns","text":"Nu. Această pagină acoperă doar IPv4, în formă cu puncte, cum ar fi 192.168.1.10. Adresele IPv6 folosesc o formă diferită și nu sunt acceptate aici."}}]}</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Calculator<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Fiecare calculator, calculat în întregime.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/subnet-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/subnet-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/subnet-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/subnet-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/subnet-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/subnet-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/subnet-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/subnet-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/subnet-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/subnet-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/subnet-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/subnet-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/subnet-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/subnet-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/subnet-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/subnet-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/subnet-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/subnet-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/subnet-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/subnet-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/subnet-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/subnet-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/subnet-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/subnet-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/subnet-guide/" hreflang="hu">Magyar</a> · <a href="./" hreflang="ro" aria-current="true">Română</a> · <a href="../../../el/guides/subnet-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/subnet-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/subnet-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/subnet-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/subnet-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/subnet-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Fir de navigare">
+      <ol>
+        <li><a href="/ro/">Acasă</a></li>
+        <li><a href="/ro/guides/">Ghiduri</a></li>
+        <li aria-current="page">Elementele de bază ale subrețelei: rețea, difuzare și gazde</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Hub: Zilnic</span>
+
+    <h1>Elementele de bază ale subrețelei: rețea, difuzare și gazde</h1>
+    <p class="lede">Fiecare dispozitiv dintr-o rețea are nevoie de o adresă, iar o subrețea este un mod de a grupa acele adrese. Lungimea prefixului spune cât din adresă numește rețeaua și cât rămâne pentru dispozitivele din ea. Dacă împarți greșit, un dispozitiv ajunge în rețeaua greșită sau cu o adresă care nu aparține niciunui dispozitiv. Calculatorul de subrețea calculează adresa de rețea, adresa de difuzare și intervalul de gazde utilizabile dintr-o adresă IPv4 și o lungime de prefix, cum ar fi 24 pentru o rețea /24. Tastează o adresă IPv4 în formă punctată și lungimea prefixului, iar răspunsul apare pe măsură ce tastezi, cu masca de subrețea, adresa de difuzare și gazdele utilizabile în tabelul de dedesubt.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Răspuns rapid</h2>
+      <p>O subrețea împarte o adresă IPv4 într-o parte de rețea și o parte de gazdă, folosind lungimea prefixului. Adresa 192.168.1.10 cu prefixul /24 se află în rețeaua 192.168.1.0, cu broadcast 192.168.1.255 și 254 gazde utilizabile. Tastează o adresă și un prefix în instrument pentru a-ți calcula subrețeaua.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Ce este o subrețea și cum se găsesc adresele</h2>
+      <p>O subrețea împarte o adresă IPv4 într-o parte de rețea și o parte de gazdă, folosind lungimea prefixului. Masca de subrețea are biți de 1 pentru lungimea prefixului și biți de 0 după aceasta, deci o mască /24 este 255.255.255.0. Adresa de rețea este adresa ȘI masca de subrețea, păstrând doar biții în care ambele au 1. Adresa de broadcast este rețeaua SAU NU-ul măștii de subrețea. Pentru 192.168.1.10 cu prefixul /24, rețeaua este 192.168.1.10 ȘI 255.255.255.0, adică 192.168.1.0, iar broadcastul este 192.168.1.0 SAU 0.0.0.255, adică 192.168.1.255.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Gazde utilizabile: de ce 254, nu 256</h2>
+      <p>Gazdele utilizabile sunt adresele dintre adresa de rețea și adresa de difuzare. Două adrese sunt puse deoparte: adresa de rețea însăși, 192.168.1.0, și adresa de difuzare, 192.168.1.255. Cele 254 de adrese dintre ele, de la 192.168.1.1 la 192.168.1.254, pot fi date dispozitivelor. Prima gazdă utilizabilă este adresa de rețea plus 1, iar ultima este adresa de difuzare minus 1, iar tabelul de sub rezultatul tău le arată pe amândouă. Lungimea prefixului este numărul de biți din partea de rețea a adresei. Un /24 păstrează primii 24 de biți ca rețea și lasă 8 biți pentru gazde, adică 256 de adrese, în timp ce un /16 lasă 16 biți pentru gazde, adică 65,536 de adrese.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Limite: doar IPv4 și doar adrese valide</h2>
+      <p>Această pagină acoperă doar IPv4, în formă cu puncte, ca 192.168.1.10. Adresele IPv6 folosesc o formă diferită și nu sunt acceptate aici. Fiecare dintre cele patru părți ale adresei trebuie să fie un număr întreg de la 0 la 255, iar prefixul trebuie să fie de la 0 la 32. Dacă tastezi o adresă care nu este validă, de exemplu 999.1.1.1, pagina arată un mesaj în locul unui rezultat. Calculul rulează în browserul tău pe propriul tău dispozitiv, iar adresa pe care o tastezi nu este trimisă nicăieri.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Exemplu lucrat: 192.168.1.10/24</h2>
+      <ol class="steps">
+        <li>Masca de subrețea pentru /24: 255.255.255.0.</li>
+        <li>Rețea: 192.168.1.10 AND 255.255.255.0 este 192.168.1.0.</li>
+        <li>Broadcast: 192.168.1.0 OR 0.0.0.255 înseamnă 192.168.1.255.</li>
+        <li>Gazde utilizabile: 256 minus 2 înseamnă 254, de la 192.168.1.1 la 192.168.1.254.</li>
+        <li class="ans">Răspuns: 192.168.1.0/24. Încearcă în instrument: tastează 192.168.1.10 și 24, iar rândul cu rezultat arată 192.168.1.0/24.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Întrebări frecvente</h2>
+      <details>
+        <summary>De ce sunt 254 de gazde utilizabile într-un /24, nu 256?</summary>
+        <p>Deoarece două adrese sunt puse deoparte: însăși adresa de rețea (192.168.1.0) și adresa de broadcast (192.168.1.255). Cele 254 de adrese dintre ele, de la 192.168.1.1 la 192.168.1.254, pot fi date dispozitivelor.</p>
+      </details>
+      <details>
+        <summary>Ce înseamnă lungimea prefixului?</summary>
+        <p>Este numărul de biți din partea de rețea a adresei. Un /24 păstrează primii 24 de biți ca rețea și lasă 8 biți pentru gazde, adică 256 de adrese. Un /16 lasă 16 biți pentru gazde, adică 65,536 de adrese.</p>
+      </details>
+      <details>
+        <summary>Aceasta funcționează pentru IPv6?</summary>
+        <p>Nu. Această pagină acoperă doar IPv4, în formă cu puncte, cum ar fi 192.168.1.10. Adresele IPv6 folosesc o formă diferită și nu sunt acceptate aici.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Folosește calculatorul</h2>
+      <p class="small">Calculează cu propriile tale numere — gratuit, fără înregistrare:</p>
+      <ul class="related">
+        <li><a href="/ro/everyday/subnet-calculator/">Calculator de subrețea<span class="d">Adresa de rețea, adresa de difuzare și gazdele utilizabile pentru o subrețea IPv4.</span><span class="u mono">calculatorly.online/everyday/subnet-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/ro/guides/">← Toate ghidurile</a> · <a href="/ro/everyday/">Mai multe calculatoare zilnice</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Subsol">
+      <a href="../../about/">Despre</a>
+      <a href="../../contact/">Contact</a>
+      <a href="../../privacy/">Confidențialitate</a>
+      <a href="../../terms/">Termeni</a>
+      <a href="../../disclaimer/">Declinarea răspunderii</a>
+    </nav>
+    <span>Calculatorly — calculatoare gratuite, fără înregistrare. Domeniul calculatorly.online este cumpărat; găzduirea este separată.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

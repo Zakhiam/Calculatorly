@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="let" />
+<title>Binære, oktale og hexadecimale tal forklaret | Calculatorly</title>
+<meta name="description" content="Se ét tal i binær, oktal, decimal og hexadecimal form, lær hvordan hver base virker, og hvorfor computere bruger binær og hex." />
+<link rel="canonical" href="https://calculatorly.online/da/guides/binary-hex-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hjem","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Vejledninger","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Binære, oktale og hexadecimale tal forklaret","item":"https://calculatorly.online/guides/binary-hex-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Spørgsmål","name":"Hvad er binær, og hvor bruges det?","acceptedAnswer":{"@type":"Svar","text":"Binær er base 2 og bruger kun cifrene 0 og 1. Det er computernes sprog: hver bit i en computer er et 0 eller et 1."}},{"@type":"Spørgsmål","name":"Hvad er hexadecimal, og hvorfor optræder bogstaverne A til F?","acceptedAnswer":{"@type":"Svar","text":"Hexadecimal er grundtal 16, så det kræver 16 cifre: 0 til 9, derefter A til F for værdierne 10 til 15. Det bruges til farver på nettet, hukommelsesadresser og filkoder, fordi ét hex-ciffer står for præcis fire binære cifre."}},{"@type":"Spørgsmål","name":"Hvorfor afviser beregneren mit tal?","acceptedAnswer":{"@type":"Svar","text":"Fordi cifrene skal passe til den base, du har valgt. Binær tillader kun 0 og 1, så 102 er ikke et binært tal. Oktal tillader kun 0 til 7, og hexadecimal tillader 0 til 9 og A til F. Beregneren viser en tydelig besked, der nævner de cifre, der er tilladt."}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Lommeregner<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Hver beregner, regnet helt ud.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/binary-hex-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/binary-hex-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/binary-hex-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/binary-hex-guide/" hreflang="no">Norsk</a> · <a href="./" hreflang="da" aria-current="true">Dansk</a> · <a href="../../../nl/guides/binary-hex-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/binary-hex-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/binary-hex-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/binary-hex-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/binary-hex-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/binary-hex-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/binary-hex-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/binary-hex-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/binary-hex-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/binary-hex-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/binary-hex-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/binary-hex-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/binary-hex-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/binary-hex-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/binary-hex-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/binary-hex-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/binary-hex-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/binary-hex-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/binary-hex-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/binary-hex-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/binary-hex-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/binary-hex-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/binary-hex-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/binary-hex-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/binary-hex-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/binary-hex-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/binary-hex-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Brødkrumme">
+      <ol>
+        <li><a href="/da/">Hjem</a></li>
+        <li><a href="/da/guides/">Vejledninger</a></li>
+        <li aria-current="page">Binære, oktale og hexadecimale tal forklaret</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Hub: Matematik</span>
+
+    <h1>Binære, oktale og hexadecimale tal forklaret</h1>
+    <p class="lede">Decimal føles naturlig, fordi vi tæller i tiere, men det er kun ét valg af grundtal. Ethvert grundtal er den samme idé med et andet sæt cifre: værdien af et tal er summen af hvert ciffer gange dets grundtal opløftet til dets plads. Den pladsværdiregel er det, der lader værktøjet omregne et tal skrevet i ét grundtal til det samme tal skrevet i et andet. Værktøjet tager et tal og det grundtal, det er skrevet i: binært, oktalt, decimalt eller hexadecimalt. Det viser det samme tal i alle fire grundtal, plus antallet af 1-bit i den binære form. Resultaterne er hele tal uden decimaler, og beregningen kører i din browser uden at noget uploades og uden tilmelding.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Hurtigt svar</h2>
+      <p>Et tal kan skrives i enhver base: binær bruger kun 0 og 1, oktal bruger 0 til 7, decimal bruger 0 til 9, og hexadecimal bruger 0 til 9 og A til F. For eksempel er 255 i decimaltal 11111111 i binær, 377 i oktal og FF i hexadecimal.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>De fire baser og deres cifre</h2>
+      <p>Binær er base 2 og bruger kun cifrene 0 og 1. Det er computernes sprog: hver bit i en computer er et 0 eller et 1. Oktal er base 8 og bruger cifrene 0 til 7. Det var engang almindeligt i databehandling, fordi ét oktalt ciffer står for præcis tre binære cifre, selvom det bruges mindre nu. Decimal er base 10, bruger 0 til 9 og er systemet til daglig tælling. Hexadecimal er base 16, så det har brug for 16 cifre: 0 til 9, derefter A til F for værdierne 10 til 15. Det bruges til farver på nettet, hukommelsesadresser og filkoder, fordi ét hex-ciffer står for præcis fire binære cifre, hvilket gør lange binære tal meget kortere at skrive.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Hvordan et tal omregnes til et andet grundtal</h2>
+      <p>Læs tallet i sin egen base for at få dets værdi, og divider så den værdi med den nye base igen og igen, og skriv resterne ned for at bygge den nye form. For at omregne 255 i decimal til binær, divider med 2 igen og igen og skriv resterne fra sidst til først, hvilket giver 11111111. Den samme gentagne division med 8 giver 377 i oktal, og med 16 giver FF i hexadecimal, fordi 15 skrives som F. Tabellen under resultatet viser hver form side om side, og antallet af 1-bit: den binære form af 255 har otte 1-bit ud af otte bit.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Cifre, der ikke passer, og størrelsesgrænsen</h2>
+      <p>Cifrene skal passe til den base, du valgte, ellers afviser beregneren tallet med en tydelig besked, der navngiver de cifre, der er tilladt. Binær tillader kun 0 og 1, så 102 er ikke et binært tal, fordi det indeholder et 2-tal. Oktal tillader kun 0 til 7, og hexadecimal tillader 0 til 9 og A til F. Tallet kan have op til 64 cifre, og dets værdi skal holde sig under 1,000,000,000,000. Et længere tal, eller en værdi over den grænse, viser en tydelig besked i stedet for et resultat. At vælge den forkerte base er den sædvanlige årsag til et afvist tal, så tjek basen først, når en besked vises.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Gennemregnet eksempel: 255 i decimal</h2>
+      <ol class="steps">
+        <li>Start med tallet: 255 i decimal, hvilket er base 10.</li>
+        <li>Til binær: divider med 2 igen og igen, og skriv resterne fra sidst til først. 255 er 11111111 i binær.</li>
+        <li>Til oktal: divider med 8 igen og igen. 255 er 377 i oktal.</li>
+        <li>Til hexadecimal: divider med 16 igen og igen. 255 er FF i hexadecimal, fordi 15 skrives som F.</li>
+        <li class="ans">Svar: 255 i decimaltal er 11111111 i binær, 377 i oktal og FF i hexadecimal. Prøv det i værktøjet ovenfor ved at skrive 255 og vælge Decimal, så viser resultatlinjen alle fire former.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Ofte stillede spørgsmål</h2>
+      <details>
+        <summary>Hvad er binær, og hvor bruges det?</summary>
+        <p>Binær er base 2 og bruger kun cifrene 0 og 1. Det er computernes sprog: hver bit i en computer er et 0 eller et 1.</p>
+      </details>
+      <details>
+        <summary>Hvad er hexadecimal, og hvorfor optræder bogstaverne A til F?</summary>
+        <p>Hexadecimal er grundtal 16, så det kræver 16 cifre: 0 til 9, derefter A til F for værdierne 10 til 15. Det bruges til farver på nettet, hukommelsesadresser og filkoder, fordi ét hex-ciffer står for præcis fire binære cifre.</p>
+      </details>
+      <details>
+        <summary>Hvorfor afviser beregneren mit tal?</summary>
+        <p>Fordi cifrene skal passe til den base, du har valgt. Binær tillader kun 0 og 1, så 102 er ikke et binært tal. Oktal tillader kun 0 til 7, og hexadecimal tillader 0 til 9 og A til F. Beregneren viser en tydelig besked, der nævner de cifre, der er tilladt.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Brug beregneren</h2>
+      <p class="small">Regn det ud med dine egne tal — gratis, ingen tilmelding:</p>
+      <ul class="related">
+        <li><a href="/da/math/binary-hex-calculator/">Binær-hex-beregner<span class="d">Ét tal vist i binær, decimal og hexadecimal form.</span><span class="u mono">calculatorly.online/math/binary-hex-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/da/guides/">← Alle vejledninger</a> · <a href="/da/math/">Flere matematikberegnere</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Sidefod">
+      <a href="../../about/">Om</a>
+      <a href="../../contact/">Kontakt</a>
+      <a href="../../privacy/">Privatliv</a>
+      <a href="../../terms/">Vilkår</a>
+      <a href="../../disclaimer/">Ansvarsfraskrivelse</a>
+    </nav>
+    <span>Calculatorly — gratis beregnere, ingen tilmelding. Domænet calculatorly.online er købt; hosting er separat.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

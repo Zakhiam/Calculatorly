@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Milyen Erős a Jelszavam? Ellenőrizze a Biteket | Calculatorly</title>
+<meta name="description" content="Ellenőrizze egy jelszó erősségét entrópiabitekben a hossza és a karakterkeveréke alapján, és nézze meg, mennyi időbe telne feltörni." />
+<link rel="canonical" href="https://calculatorly.online/hu/guides/password-strength-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/password-strength-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kezdőlap","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Útmutatók","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Milyen erős a jelszavam? Ellenőrizze a biteket","item":"https://calculatorly.online/guides/password-strength-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Kérdés","name":"Elküldik valahová a jelszavamat?","acceptedAnswer":{"@type":"Válasz","text":"Nem. A jelszót csak a böngészőjében ellenőrzik a saját eszközén. Sosem küldik el, tárolják vagy naplózzák sehol, és ennek az oldalnak nincs módja látni azt."}},{"@type":"Kérdés","name":"Mit jelentenek a bitek?","acceptedAnswer":{"@type":"Válasz","text":"Az entrópia bitjei azt mérik, hány találgatást kell megpróbálnia egy támadónak. Minden plusz bit megduplázza a szükséges találgatások számát. Egy 72 bites jelszóhoz kb. 9,000 év kell másodpercenként 10 milliárd találgatás mellett, míg egy 38 bites jelszóhoz kb. 10 másodperc."}},{"@type":"Kérdés","name":"Mitől erős egy jelszó?","acceptedAnswer":{"@type":"Válasz","text":"A hossz számít a legjobban. A véletlenszerű szavakból álló hosszú kifejezés legyőzi a szimbólumokkal ellátott rövid jelszót. Célozzon legalább 80 bitet: például 14 karaktert, amely mind a négy karaktertípust keveri, vagy 20 véletlenszerűen választott kisbetűt."}}]}</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Kalkulátor<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Minden kalkulátor, teljesen kidolgozva.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/password-strength-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/password-strength-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/password-strength-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/password-strength-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/password-strength-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/password-strength-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/password-strength-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/password-strength-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/password-strength-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/password-strength-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/password-strength-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/password-strength-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/password-strength-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/password-strength-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/password-strength-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/password-strength-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/password-strength-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/password-strength-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/password-strength-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/password-strength-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/password-strength-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/password-strength-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/password-strength-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/password-strength-guide/" hreflang="cs">Čeština</a> · <a href="./" hreflang="hu" aria-current="true">Magyar</a> · <a href="../../../ro/guides/password-strength-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/password-strength-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/password-strength-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/password-strength-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/password-strength-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/password-strength-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/password-strength-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Morzsamenü">
+      <ol>
+        <li><a href="/hu/">Kezdőlap</a></li>
+        <li><a href="/hu/guides/">Útmutatók</a></li>
+        <li aria-current="page">Milyen erős a jelszavam? Ellenőrizze a biteket</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Központ: Mindennapi</span>
+
+    <h1>Milyen erős a jelszavam? Ellenőrizze a biteket</h1>
+    <p class="lede">A jelszó csak annyira erős, ahány találgatást a támadónak meg kell próbálnia, és ez a szám két dologból adódik: milyen hosszú a jelszó, és hány különböző karaktert használhat. Egy gyakori szavakból álló rövid jelszó másodpercek alatt eleshet, míg egy hosszú, széles karakterkeverékkel rendelkező feltörése több ezer évig is eltarthat. A Jelszóerősség Kalkulátor ezt entrópiabitekben méri. Írjon be egy jelszót a mezőbe, és a válasz gépelés közben megjelenik, az erősséggel, a bitekkel, a hosszal, a karakterkeverékkel és a becsült feltörési idővel. A jelszót csak az Ön böngészőjében, a saját eszközén ellenőrzik: sosem küldik el, nem tárolják és nem naplózzák sehol.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Gyors válasz</h2>
+      <p>A jelszót csak az Ön böngészőjében ellenőrzik, és sosem küldik el sehová. Erőssége a hosszából és a karakterek keverékéből adódik: a Tr0ub4dor&amp;3 példajelszó Erős 72 bittel, míg a password szó csak Közepes 38 bittel. Ellenőrizze a sajátját az eszközben, és változtassa meg a példát, mielőtt bárhol használná.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Entrópia bitek és az erősségi sávok</h2>
+      <p>Az entrópia bitekben a jelszó hossza szorozva a karakterkészlet méretének logaritmusával. A kisbetűk 26-ot, a nagybetűk 26-ot, a számjegyek 10-et, a szimbólumok pedig 33-at adnak hozzá a karakterkészlethez. A mind a négy típust használó jelszó 95 karakterből meríthet. A sávok: 28 bit alatt Nagyon gyenge, 36 alatt Gyenge, 60 alatt Közepes, 80 alatt Erős, 80 vagy afölött pedig Nagyon erős. Minden plusz bit megduplázza a szükséges találgatások számát, így a bitek kis emelkedése nagy különbséget jelent. A feltörési időt másodpercenként 10 milliárd találgatással számolják ki, az eredmények pedig egész számokat használnak, tizedesjegyek nélkül.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>A hossz számít a legjobban</h2>
+      <p>A Tr0ub4dor&amp;3 példa jelszó 11 karakter hosszú, és kisbetűket, nagybetűket, számjegyeket és szimbólumokat használ, így a karakterkészlete 26 plusz 26 plusz 10 plusz 33, ami 95. Az entrópiája 11 szorozva a 95 log2-jével, ami 72 bit, egész számra kerekítve, és a 72 bit 80 alatt van, így az erősség Erős. Másodpercenként 10 milliárd találgatással a kombinációk felének kipróbálása körülbelül 9,000 évig tartana. A password szó csak 8 kisbetű 26-ból, ami 38 bitet és Megfelelő értékelést ad, és körülbelül 10 másodpercet a feltöréshez. Egyetlen betű, az a, 5 bit és Nagyon gyenge. A véletlenszerű szavakból álló hosszú kifejezés legyőzi a szimbólumokkal ellátott rövid jelszót: a CorrectHorseBatteryStaple Nagyon erős 143 biten. Célozzon legalább 80 bitet, például 14 karaktert, amely mind a négy karaktertípust keveri, vagy 20 véletlenszerűen választott kisbetűt.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Mit nem lát az ellenőrzés</h2>
+      <p>Ez az ellenőrzés csak a hosszt és a karakterkeveréket nézi, nem a szótári szavakat. A password szó Megfelelő értékelést kap 38 biten, de egyben gyakori szó is, amit az entrópia-ellenőrzés nem lát, és egy valódi támadó először a gyakori szavakat próbálja ki, így a gyakorlatban gyengébb, mint amit a bitek sugallnak. Legfeljebb 128 karakteres jelszavakat fogadnak el. Egy erős jelszó, amelyet sok oldalon használnak, még mindig egy szivárgásra van az összes oldaltól, ezért használjon különböző jelszót minden fontos fiókhoz, és egy jelszókezelőt, hogy megtartsa őket. És sosem használja az oldal példajelszavait valódi jelszóként: változtassa meg a példát, mielőtt bárhol használná.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Kidolgozott példa: Tr0ub4dor&amp;3</h2>
+      <ol class="steps">
+        <li>Hossz: 11 karakter.</li>
+        <li>Karakterkészlet: kisbetűk, nagybetűk, számjegyek és szimbólumok, így 26 plusz 26 plusz 10 plusz 33 az 95.</li>
+        <li>Entrópia: 11 szorozva 95 log2-ével az 72 bit, egész számra kerekítve.</li>
+        <li>Sáv: 72 bit 80 alatt van, így az erősség Erős.</li>
+        <li class="ans">Válasz: Erős (72 bit). Másodpercenként 10 milliárd találgatás mellett a kombinációk felének kipróbálása kb. 9,000 évig tartana. Próbálja ki az eszközben: írja be a Tr0ub4dor&amp;3-at, és az eredménysor Erős (72 bit) értéket mutat.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Gyakran ismételt kérdések</h2>
+      <details>
+        <summary>Elküldik valahová a jelszavamat?</summary>
+        <p>Nem. A jelszót csak a böngészőjében ellenőrzik a saját eszközén. Sosem küldik el, tárolják vagy naplózzák sehol, és ennek az oldalnak nincs módja látni azt.</p>
+      </details>
+      <details>
+        <summary>Mit jelentenek a bitek?</summary>
+        <p>Az entrópia bitjei azt mérik, hány találgatást kell megpróbálnia egy támadónak. Minden plusz bit megduplázza a szükséges találgatások számát. Egy 72 bites jelszóhoz kb. 9,000 év kell másodpercenként 10 milliárd találgatás mellett, míg egy 38 bites jelszóhoz kb. 10 másodperc.</p>
+      </details>
+      <details>
+        <summary>Mitől erős egy jelszó?</summary>
+        <p>A hossz számít a legjobban. A véletlenszerű szavakból álló hosszú kifejezés legyőzi a szimbólumokkal ellátott rövid jelszót. Célozzon legalább 80 bitet: például 14 karaktert, amely mind a négy karaktertípust keveri, vagy 20 véletlenszerűen választott kisbetűt.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Használja a kalkulátort</h2>
+      <p class="small">Számolja ki a saját számaival — ingyenes, regisztráció nélkül:</p>
+      <ul class="related">
+        <li><a href="/hu/everyday/password-strength-calculator/">Jelszó Erősség Kalkulátor<span class="d">Egy beírt jelszó erősségi pontszáma és feltörési ideje.</span><span class="u mono">calculatorly.online/everyday/password-strength-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/hu/guides/">← Minden útmutató</a> · <a href="/hu/everyday/">További Mindennapi kalkulátorok</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Lábléc">
+      <a href="../../about/">Névjegy</a>
+      <a href="../../contact/">Kapcsolat</a>
+      <a href="../../privacy/">Adatvédelem</a>
+      <a href="../../terms/">Feltételek</a>
+      <a href="../../disclaimer/">Felelősségkizárás</a>
+    </nav>
+    <span>Calculatorly — ingyenes kalkulátorok, regisztráció nélkül. A calculatorly.online domain megvásárolva; a tárhely külön van.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

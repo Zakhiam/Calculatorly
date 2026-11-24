@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="lys" />
+<title>Grunnleggende undernettverk: nettverk, kringkasting og verter | Calculatorly</title>
+<meta name="description" content="Finn ut nettverks- og kringkastingsadressene og de brukbare vertene for en IPv4-adresse og prefikslengde." />
+<link rel="canonical" href="https://calculatorly.online/no/guides/subnet-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/subnet-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/subnet-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/subnet-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/subnet-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/subnet-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/subnet-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/subnet-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/subnet-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/subnet-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/subnet-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/subnet-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/subnet-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/subnet-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/subnet-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Brødsmuleliste","itemListElement":[{"@type":"ListItem","position":1,"name":"Hjem","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Guider","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Grunnleggende om undernett: nettverk, kringkasting og verter","item":"https://calculatorly.online/guides/subnet-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQ-side","mainEntity":[{"@type":"Spørsmål","name":"Hvorfor er det 254 brukbare verter i en /24, ikke 256?","acceptedAnswer":{"@type":"Svare","text":"Fordi to adresser er satt til side: selve nettverksadressen (192.168.1.0) og kringkastingsadressen (192.168.1.255). De 254 adressene mellom dem, fra 192.168.1.1 til 192.168.1.254, kan gis til enheter."}},{"@type":"Spørsmål","name":"Hva betyr prefikslengden?","acceptedAnswer":{"@type":"Svare","text":"Det er antall biter i nettverksdelen av adressen. En /24 beholder de første 24 bitene som nettverket og etterlater 8 biter for verter, som er 256 adresser. En /16 etterlater 16 biter for verter, eller 65,536-adresser."}},{"@type":"Spørsmål","name":"Fungerer dette for IPv6?","acceptedAnswer":{"@type":"Svare","text":"Nei. Denne siden dekker kun IPv4, i prikket form som 192.168.1.10. IPv6-adresser bruker en annen form og godtas ikke her."}}]}</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Kalkulator<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Hver kalkulator, utarbeidet i sin helhet.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/subnet-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/subnet-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/subnet-guide/" hreflang="de">Deutsch</a> · <a href="./" hreflang="no" aria-current="true">Norsk</a> · <a href="../../../da/guides/subnet-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/subnet-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/subnet-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/subnet-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/subnet-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/subnet-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/subnet-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/subnet-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/subnet-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/subnet-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/subnet-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/subnet-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/subnet-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/subnet-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/subnet-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/subnet-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/subnet-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/subnet-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/subnet-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/subnet-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/subnet-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/subnet-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/subnet-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/subnet-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/subnet-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/subnet-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/subnet-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/subnet-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Brødsmule">
+      <ol>
+        <li><a href="/no/">Hjem</a></li>
+        <li><a href="/no/guides/">Guider</a></li>
+        <li aria-current="page">Grunnleggende om undernett: nettverk, kringkasting og verter</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Hub: Hver dag</span>
+
+    <h1>Grunnleggende om undernett: nettverk, kringkasting og verter</h1>
+    <p class="lede">Hver enhet på et nettverk trenger en adresse, og et subnett er en måte å gruppere disse adressene på. Prefikset lengde sier hvor mye av adressen navngir nettverket og hvor mye som er igjen for enhetene på det. Få feildelingen, og en enhet havner på feil nettverk eller med en adresse som ikke tilhører noen enhet i det hele tatt. Subnettkalkulatoren regner ut nettverksadressen, kringkastingsadressen og det brukbare vertsområdet fra en IPv4-adresse og en prefikslengde, for eksempel 24 for et /24-nettverk. Skriv inn en IPv4-adresse i stiplet form og prefikslengden, og svaret vises mens du skriver, med nettverksmasken, kringkastingsadressen og de brukbare vertene i tabellen under.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Hurtigsvar</h2>
+      <p>Et subnett deler en IPv4-adresse i en nettverksdel og en vertsdel ved å bruke prefikslengden. Adressen 192.168.1.10 med et /24 prefiks sitter på nettverket 192.168.1.0, med kringkasting 192.168.1.255 og 254 brukbare verter. Skriv inn en adresse og et prefiks i verktøyet for å finne subnettverket ditt.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Hva et subnett er, og hvordan adressene blir funnet</h2>
+      <p>Et subnett deler en IPv4-adresse i en nettverksdel og en vertsdel ved å bruke prefikslengden. Subnettmasken har 1 bits for prefikslengden og 0 biter etter den, så en /24-maske er 255.255.255.0. Nettverksadressen er adressen OG subnettmasken, og beholder bare bitene der begge har en 1. Kringkastingsadressen er nettverket ELLER IKKE til subnettmasken. For 192.168.1.10 med et /24-prefiks er nettverket 192.168.1.10 OG 255.255.255.0, som er 192.168.1.0, og sendingen er 192.168.1.0 ELLER 0.0.0.255, som er 192.168.1.255.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Brukbare verter: hvorfor 254, ikke 256</h2>
+      <p>De brukbare vertene er adressene mellom nettverket og kringkastingsadressen. To adresser er satt til side: selve nettverksadressen, 192.168.1.0, og kringkastingsadressen, 192.168.1.255. De 254 adressene mellom dem, fra 192.168.1.1 til 192.168.1.254, kan gis til enheter. Den første brukbare verten er nettverksadressen pluss 1, og den siste er kringkastingsadressen minus 1, og tabellen under resultatet viser begge. Prefikslengden er antall biter i nettverksdelen av adressen. En /24 beholder de første 24 bitene som nettverket og etterlater 8 biter for verter, som er 256 adresser, mens en /16 etterlater 16 biter for verter, eller 65,536 adresser.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Begrensninger: Kun IPv4, og kun gyldige adresser</h2>
+      <p>Denne siden dekker kun IPv4, i prikket form som 192.168.1.10. IPv6-adresser bruker en annen form og godtas ikke her. Hver av de fire delene av adressen må være et heltall fra 0 til 255, og prefikset må være fra 0 til 32. Hvis du skriver inn en adresse som ikke er gyldig, for eksempel 999.1.1.1, viser siden en melding i stedet for et resultat. Beregningen kjører i nettleseren din på din egen enhet, og adressen du skriver blir ikke sendt noe sted.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Utført eksempel: 192.168.1.10/24</h2>
+      <ol class="steps">
+        <li>Nettverksmaske for /24: 255.255.255.0.</li>
+        <li>Nettverk: 192.168.1.10 OG 255.255.255.0 er 192.168.1.0.</li>
+        <li>Kringkasting: 192.168.1.0 ELLER 0.0.0.255 er 192.168.1.255.</li>
+        <li>Brukbare verter: 256 minus 2 er 254, fra 192.168.1.1 til 192.168.1.254.</li>
+        <li class="ans">Svar: 192.168.1.0/24. Prøv det i verktøyet: skriv 192.168.1.10 og 24, og resultatlinjen viser 192.168.1.0/24.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Ofte stilte spørsmål</h2>
+      <details>
+        <summary>Hvorfor er det 254 brukbare verter i en /24, ikke 256?</summary>
+        <p>Fordi to adresser er satt til side: selve nettverksadressen (192.168.1.0) og kringkastingsadressen (192.168.1.255). De 254 adressene mellom dem, fra 192.168.1.1 til 192.168.1.254, kan gis til enheter.</p>
+      </details>
+      <details>
+        <summary>Hva betyr prefikslengden?</summary>
+        <p>Det er antall biter i nettverksdelen av adressen. En /24 beholder de første 24 bitene som nettverket og etterlater 8 biter for verter, som er 256 adresser. En /16 etterlater 16 biter for verter, eller 65,536-adresser.</p>
+      </details>
+      <details>
+        <summary>Fungerer dette for IPv6?</summary>
+        <p>Nei. Denne siden dekker kun IPv4, i prikket form som 192.168.1.10. IPv6-adresser bruker en annen form og godtas ikke her.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Bruk kalkulatoren</h2>
+      <p class="small">Tren det med dine egne tall – gratis, ingen registrering:</p>
+      <ul class="related">
+        <li><a href="/no/everyday/subnet-calculator/">Subnettkalkulator<span class="d">Nettverksadresse, kringkastingsadresse og brukbare verter for et IPv4-undernett.</span><span class="u mono">calculatorly.online/everyday/subnet-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/no/guides/">← Alle guider</a> · <a href="/no/everyday/">Flere hverdagskalkulatorer</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Bunntekst">
+      <a href="../../about/">Om</a>
+      <a href="../../contact/">Kontakt</a>
+      <a href="../../privacy/">Privatliv</a>
+      <a href="../../terms/">Vilkår</a>
+      <a href="../../disclaimer/">Ansvarsfraskrivelse</a>
+    </nav>
+    <span>Calculatorly — gratis kalkulatorer, ingen registrering. Domenet calculatorly.online er kjøpt; hosting er separat.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

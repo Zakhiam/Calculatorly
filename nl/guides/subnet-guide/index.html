@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="licht" />
+<title>Subnetbasis: netwerk, broadcast en hosts | Calculatorly</title>
+<meta name="description" content="Bereken de netwerk- en broadcastadressen en de bruikbare hosts voor een IPv4-adres en prefixlengte." />
+<link rel="canonical" href="https://calculatorly.online/nl/guides/subnet-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/subnet-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/subnet-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/subnet-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/subnet-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/subnet-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/subnet-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/subnet-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/subnet-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/subnet-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/subnet-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/subnet-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/subnet-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/subnet-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/subnet-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Broodkruimellijst","itemListElement":[{"@type":"LijstItem","position":1,"name":"Thuis","item":"https://calculatorly.online/"},{"@type":"LijstItem","position":2,"name":"Gidsen","item":"https://calculatorly.online/guides/"},{"@type":"LijstItem","position":3,"name":"Subnetbasis: netwerk, broadcast en hosts","item":"https://calculatorly.online/guides/subnet-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQ-pagina","mainEntity":[{"@type":"Vraag","name":"Waarom er 254 bruikbare hosts zijn in een /24, niet 256?","acceptedAnswer":{"@type":"Antwoord","text":"Omdat er twee adressen worden gereserveerd: het netwerkadres zelf (192.168.1.0) en het broadcastadres (192.168.1.255). De 254-adressen daartussen, van 192.168.1.1 tot 192.168.1.254,, kunnen aan apparaten worden gegeven."}},{"@type":"Vraag","name":"Wat betekent de prefixlengte?","acceptedAnswer":{"@type":"Antwoord","text":"Het is het aantal bits in het netwerkgedeelte van het adres. A /24 behoudt de eerste 24-bits als het netwerk en laat 8-bits achter voor hosts, wat 256-adressen zijn. A /16 laat 16-bits achter voor hosts, of 65,536-adressen."}},{"@type":"Vraag","name":"Werkt dit voor IPv6?","acceptedAnswer":{"@type":"Antwoord","text":"Nee. Deze pagina heeft alleen betrekking op IPv4, in gestippelde vorm zoals 192.168.1.10.. IPv6-adressen gebruiken een andere vorm en worden hier niet geaccepteerd."}}]}</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Rekenmachine<span class="ly">leugen</span></a></div>
+    <div class="domain mono">rekenmachine.online</div>
+    <div class="mast-note">Elke rekenmachine, volledig uitgewerkt.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/subnet-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/subnet-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/subnet-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/subnet-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/subnet-guide/" hreflang="da">Dansk</a> · <a href="./" hreflang="nl" aria-current="true">Nederlands</a> · <a href="../../../sv/guides/subnet-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/subnet-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/subnet-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/subnet-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/subnet-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/subnet-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/subnet-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/subnet-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/subnet-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/subnet-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/subnet-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/subnet-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/subnet-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/subnet-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/subnet-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/subnet-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/subnet-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/subnet-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/subnet-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/subnet-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/subnet-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/subnet-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/subnet-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/subnet-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/subnet-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/subnet-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Broodkruimel">
+      <ol>
+        <li><a href="/nl/">Thuis</a></li>
+        <li><a href="/nl/guides/">Gidsen</a></li>
+        <li aria-current="page">Subnetbasis: netwerk, broadcast en hosts</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Hub: Elke dag</span>
+
+    <h1>Subnetbasis: netwerk, broadcast en hosts</h1>
+    <p class="lede">Elk apparaat in een netwerk heeft een adres nodig, en een subnet is een manier om die adressen te groeperen. De lengte van het voorvoegsel geeft aan hoeveel van het adres het netwerk noemt en hoeveel er overblijft voor de apparaten erop. Als de splitsing verkeerd is, komt een apparaat op het verkeerde netwerk terecht of met een adres dat helemaal niet bij een apparaat hoort. De Subnet Calculator berekent het netwerkadres, het broadcastadres en het bruikbare hostbereik op basis van een IPv4-adres en een prefixlengte, zoals 24 voor een /24-netwerk. Typ een IPv4-adres in de gestippelde vorm en de lengte van het voorvoegsel. Het antwoord verschijnt terwijl u typt, met het subnetmasker, het broadcastadres en de bruikbare hosts in de tabel eronder.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Snel antwoord</h2>
+      <p>Een subnet splitst een IPv4-adres op in een netwerkdeel en een hostdeel, met behulp van de prefixlengte. Het adres 192.168.1.10 met een /24-voorvoegsel bevindt zich op het netwerk 192.168.1.0, met broadcast 192.168.1.255 en 254 bruikbare hosts. Typ een adres en een voorvoegsel in de tool om uw subnet te bepalen.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Wat een subnet is, en hoe de adressen worden gevonden</h2>
+      <p>Een subnet splitst een IPv4-adres op in een netwerkdeel en een hostdeel, met behulp van de prefixlengte. Het subnetmasker heeft 1-bits voor de prefixlengte en 0-bits erna, dus een /24-masker is 255.255.255.0.. Het netwerkadres is het adres EN het subnetmasker, waarbij alleen de bits worden bewaard waar beide een 1. hebben. Het uitzendingsadres is het netwerk OF de NOT van het subnetmasker. Voor 192.168.1.10 met een /24-voorvoegsel is het netwerk 192.168.1.10 EN 255.255.255.0,, wat 192.168.1.0, is, en de uitzending is 192.168.1.0 OF 0.0.0.255,, wat 192.168.1.255. is</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Bruikbare hosts: waarom 254, niet 256</h2>
+      <p>De bruikbare hosts zijn de adressen tussen het netwerk- en het broadcastadres. Twee adressen zijn gereserveerd: het netwerkadres zelf, 192.168.1.0, en het broadcastadres, 192.168.1.255. De 254 adressen ertussen, van 192.168.1.1 tot 192.168.1.254, kunnen aan apparaten worden gegeven. De eerste bruikbare host is het netwerkadres plus 1 en de laatste is het broadcastadres min 1, en de tabel onder uw resultaat laat beide zien. De prefixlengte is het aantal bits in het netwerkdeel van het adres. Een /24 houdt de eerste 24 bits als netwerk en laat 8 bits over voor hosts, wat 256 adressen is, terwijl een /16 16 bits overlaat voor hosts, of 65,536 adressen.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Limieten: alleen IPv4 en alleen geldige adressen</h2>
+      <p>Deze pagina behandelt alleen IPv4, in puntvorm zoals 192.168.1.10. IPv6-adressen gebruiken een andere vorm en worden hier niet geaccepteerd. Elk van de vier delen van het adres moet een heel getal van 0 tot 255 zijn en het prefix moet van 0 tot 32 zijn. Als u een adres typt dat niet geldig is, bijvoorbeeld 999.1.1.1, laat de pagina een melding zien in plaats van een resultaat. De berekening draait in uw browser op uw eigen apparaat en het adres dat u typt wordt nergens naartoe verzonden.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Uitgewerkt voorbeeld: 192.168.1.10/24</h2>
+      <ol class="steps">
+        <li>Subnetmasker voor /24: 255.255.255.0.</li>
+        <li>Netwerk: 192.168.1.10 EN 255.255.255.0 is 192.168.1.0.</li>
+        <li>Uitzending: 192.168.1.0 OF 0.0.0.255 is 192.168.1.255.</li>
+        <li>Bruikbare hosts: 256 min 2 is 254, van 192.168.1.1 tot 192.168.1.254.</li>
+        <li class="ans">Antwoord: 192.168.1.0/24. Probeer het in de tool: typ 192.168.1.10 en 24, en de resultaatregel toont 192.168.1.0/24.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Veelgestelde vragen</h2>
+      <details>
+        <summary>Waarom er 254 bruikbare hosts zijn in een /24, niet 256?</summary>
+        <p>Omdat er twee adressen worden gereserveerd: het netwerkadres zelf (192.168.1.0) en het broadcastadres (192.168.1.255). De 254-adressen daartussen, van 192.168.1.1 tot 192.168.1.254,, kunnen aan apparaten worden gegeven.</p>
+      </details>
+      <details>
+        <summary>Wat betekent de prefixlengte?</summary>
+        <p>Het is het aantal bits in het netwerkgedeelte van het adres. A /24 behoudt de eerste 24-bits als het netwerk en laat 8-bits achter voor hosts, wat 256-adressen zijn. A /16 laat 16-bits achter voor hosts, of 65,536-adressen.</p>
+      </details>
+      <details>
+        <summary>Werkt dit voor IPv6?</summary>
+        <p>Nee. Deze pagina heeft alleen betrekking op IPv4, in gestippelde vorm zoals 192.168.1.10.. IPv6-adressen gebruiken een andere vorm en worden hier niet geaccepteerd.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Gebruik de calculator</h2>
+      <p class="small">Reken het uit met uw eigen cijfers — gratis, geen aanmelding:</p>
+      <ul class="related">
+        <li><a href="/nl/everyday/subnet-calculator/">Subnetcalculator<span class="d">Netwerkadres, broadcastadres en bruikbare hosts voor een IPv4-subnet.</span><span class="u mono">calculatorly.online/everyday/subnet-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/nl/guides/">← Alle gidsen</a> · <a href="/nl/everyday/">Meer alledaagse rekenmachines</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Voettekst">
+      <a href="../../about/">Over</a>
+      <a href="../../contact/">Contacteer</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../terms/">Voorwaarden</a>
+      <a href="../../disclaimer/">Vrijwaring</a>
+    </nav>
+    <span>Calculatorly — gratis rekenmachines, geen aanmelding. Het domein calculatorly.online is gekocht; hosting is apart.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

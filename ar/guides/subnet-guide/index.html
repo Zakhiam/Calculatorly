@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="فاتح" />
+<title>أساسيات الشبكة الفرعية: الشبكة والبث والمضيفون | Calculatorly</title>
+<meta name="description" content="احسب عناوين الشبكة والبث والمضيفين القابلين للاستخدام لعنوان IPv4 وطول بادئة." />
+<link rel="canonical" href="https://calculatorly.online/ar/guides/subnet-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/subnet-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/subnet-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/subnet-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/subnet-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/subnet-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/subnet-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/subnet-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/subnet-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/subnet-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/subnet-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/subnet-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/subnet-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/subnet-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/subnet-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الصفحة الرئيسية","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"أدلة","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"أساسيات الشبكة الفرعية: الشبكة والبث والمضيفون","item":"https://calculatorly.online/guides/subnet-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"سؤال","name":"لماذا يوجد 254 مضيفًا قابلًا للاستخدام في /24، وليس 256؟","acceptedAnswer":{"@type":"الإجابة","text":"لأن عنوانين محجوزان: عنوان الشبكة نفسه (192.168.1.0) وعنوان البث (192.168.1.255). ويمكن منح العناوين الـ 254 بينهما، من 192.168.1.1 إلى 192.168.1.254، للأجهزة."}},{"@type":"سؤال","name":"ماذا يعني طول البادئة؟","acceptedAnswer":{"@type":"الإجابة","text":"إنه عدد البتات في جزء الشبكة من العنوان. فـ /24 تحتفظ بأول 24 بتًا كشبكة وتترك 8 بتات للمضيفين، أي 256 عنوانًا. و/16 تترك 16 بتًا للمضيفين، أو 65,536 عنوانًا."}},{"@type":"سؤال","name":"هل يعمل هذا مع IPv6؟","acceptedAnswer":{"@type":"الإجابة","text":"لا. فهذه الصفحة تغطي IPv4 فقط، بصيغة منقطة مثل 192.168.1.10. وتستخدم عناوين IPv6 صيغة مختلفة ولا تُقبل هنا."}}]}</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">حاسبة<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">كل حاسبة، محسوبة بالكامل.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/subnet-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/subnet-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/subnet-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/subnet-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/subnet-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/subnet-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/subnet-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/subnet-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/subnet-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/subnet-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/subnet-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/subnet-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/subnet-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/subnet-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/subnet-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/subnet-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/subnet-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/subnet-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/subnet-guide/" hreflang="vi">Tiếng Việt</a> · <a href="./" hreflang="ar" aria-current="true">العربية</a> · <a href="../../../he/guides/subnet-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/subnet-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/subnet-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/subnet-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/subnet-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/subnet-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/subnet-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/subnet-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/subnet-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/subnet-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/subnet-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/subnet-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/ar/">الصفحة الرئيسية</a></li>
+        <li><a href="/ar/guides/">أدلة</a></li>
+        <li aria-current="page">أساسيات الشبكة الفرعية: الشبكة والبث والمضيفون</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">المركز: يومية</span>
+
+    <h1>أساسيات الشبكة الفرعية: الشبكة والبث والمضيفون</h1>
+    <p class="lede">كل جهاز على شبكة يحتاج إلى عنوان، والشبكة الفرعية هي طريقة لتجميع تلك العناوين. ويقول طول البادئة مقدار العنوان الذي يسمي الشبكة ومقدار ما يتبقى للأجهزة عليها. وإذا أخطأت التقسيم، انتهى الجهاز على الشبكة الخاطئة أو بعنوان لا ينتمي إلى أي جهاز. وتحسب حاسبة الشبكة الفرعية عنوان الشبكة وعنوان البث ونطاق المضيفين القابلين للاستخدام من عنوان IPv4 وطول بادئة، مثل 24 لشبكة /24. اكتب عنوان IPv4 بصيغة منقطة وطول البادئة، وستظهر الإجابة أثناء الكتابة، مع قناع الشبكة الفرعية وعنوان البث والمضيفين القابلين للاستخدام في الجدول تحتها.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>إجابة سريعة</h2>
+      <p>الشبكة الفرعية تقسّم عنوان IPv4 إلى جزء شبكة وجزء مضيف، باستخدام طول البادئة. العنوان 192.168.1.10 مع بادئة /24 يقع على الشبكة 192.168.1.0، مع بث 192.168.1.255 و254 مضيفًا قابلًا للاستخدام. اكتب عنوانًا وبادئة في الأداة لحساب شبكتك الفرعية.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>ما الشبكة الفرعية، وكيف تُوجد العناوين</h2>
+      <p>الشبكة الفرعية تقسّم عنوان IPv4 إلى جزء شبكة وجزء مضيف، باستخدام طول البادئة. يحتوي قناع الشبكة الفرعية على بتات 1 بطول البادئة وبتات 0 بعدها، لذا فإن قناع /24 هو 255.255.255.0. عنوان الشبكة هو العنوان AND قناع الشبكة الفرعية، مع الاحتفاظ فقط بالبتات التي يكون فيها كلاهما 1. وعنوان البث هو الشبكة OR عكس قناع الشبكة الفرعية. بالنسبة لـ 192.168.1.10 مع بادئة /24، الشبكة هي 192.168.1.10 AND 255.255.255.0، أي 192.168.1.0، والبث هو 192.168.1.0 OR 0.0.0.255، أي 192.168.1.255.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>المضيفون القابلون للاستخدام: لماذا 254 وليس 256</h2>
+      <p>المضيفون القابلون للاستخدام هم العناوين بين عنوان الشبكة وعنوان البث. وعنوانان مخصصان: عنوان الشبكة نفسه، 192.168.1.0، وعنوان البث، 192.168.1.255. والعناوين الـ 254 بينهما، من 192.168.1.1 إلى 192.168.1.254، يمكن إعطاؤها للأجهزة. والمضيف القابل للاستخدام الأول هو عنوان الشبكة زائد 1، والأخير هو عنوان البث ناقص 1، ويعرض الجدول تحت نتيجتك كليهما. وطول البادئة هو عدد البتات في جزء الشبكة من العنوان. و/24 تحافظ على أول 24 بتًا كشبكة وتترك 8 بتات للمضيفين، أي 256 عنوانًا، بينما /16 تترك 16 بتًا للمضيفين، أو 65,536 عنوانًا.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>الحدود: IPv4 فقط، وعناوين صالحة فقط</h2>
+      <p>تغطي هذه الصفحة IPv4 فقط، بصيغة منقطة مثل 192.168.1.10. وعناوين IPv6 تستخدم صيغة مختلفة ولا تُقبل هنا. ويجب أن يكون كل جزء من الأجزاء الأربعة للعنوان عددًا صحيحًا من 0 إلى 255، والبادئة من 0 إلى 32. وإذا كتبت عنوانًا غير صالح، على سبيل المثال 999.1.1.1، تعرض الصفحة رسالة بدلًا من نتيجة. والحساب يعمل في متصفحك على جهازك الخاص، والعنوان الذي تكتبه لا يُرسل إلى أي مكان.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>مثال محلول: 192.168.1.10/24</h2>
+      <ol class="steps">
+        <li>قناع الشبكة الفرعية لـ /24: 255.255.255.0.</li>
+        <li>الشبكة: 192.168.1.10 AND 255.255.255.0 هي 192.168.1.0.</li>
+        <li>البث: 192.168.1.0 OR 0.0.0.255 يساوي 192.168.1.255.</li>
+        <li>المضيفون القابلون للاستخدام: 256 ناقص 2 هي 254، من 192.168.1.1 إلى 192.168.1.254.</li>
+        <li class="ans">الإجابة: 192.168.1.0/24. جرّبها في الأداة: اكتب 192.168.1.10 و24، وسيعرض سطر النتيجة 192.168.1.0/24.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>الأسئلة الشائعة</h2>
+      <details>
+        <summary>لماذا يوجد 254 مضيفًا قابلًا للاستخدام في /24، وليس 256؟</summary>
+        <p>لأن عنوانين محجوزان: عنوان الشبكة نفسه (192.168.1.0) وعنوان البث (192.168.1.255). ويمكن منح العناوين الـ 254 بينهما، من 192.168.1.1 إلى 192.168.1.254، للأجهزة.</p>
+      </details>
+      <details>
+        <summary>ماذا يعني طول البادئة؟</summary>
+        <p>إنه عدد البتات في جزء الشبكة من العنوان. فـ /24 تحتفظ بأول 24 بتًا كشبكة وتترك 8 بتات للمضيفين، أي 256 عنوانًا. و/16 تترك 16 بتًا للمضيفين، أو 65,536 عنوانًا.</p>
+      </details>
+      <details>
+        <summary>هل يعمل هذا مع IPv6؟</summary>
+        <p>لا. فهذه الصفحة تغطي IPv4 فقط، بصيغة منقطة مثل 192.168.1.10. وتستخدم عناوين IPv6 صيغة مختلفة ولا تُقبل هنا.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>استخدم الحاسبة</h2>
+      <p class="small">احسبها بأرقامك الخاصة — مجانية، دون تسجيل:</p>
+      <ul class="related">
+        <li><a href="/ar/everyday/subnet-calculator/">حاسبة الشبكة الفرعية<span class="d">عنوان الشبكة وعنوان البث والمضيفون القابلون للاستخدام لشبكة فرعية IPv4.</span><span class="u mono">calculatorly.online/everyday/subnet-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/ar/guides/">← كل الأدلة</a> · <a href="/ar/everyday/">المزيد من حاسبات الحياة اليومية</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="تذييل">
+      <a href="../../about/">حول</a>
+      <a href="../../contact/">اتصل بنا</a>
+      <a href="../../privacy/">الخصوصية</a>
+      <a href="../../terms/">الشروط</a>
+      <a href="../../disclaimer/">إخلاء مسؤولية</a>
+    </nav>
+    <span>Calculatorly — حاسبات مجانية، بدون تسجيل. النطاق calculatorly.online مشترى؛ والاستضافة منفصلة.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

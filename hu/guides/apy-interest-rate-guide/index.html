@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>APY Útmutató: Nominális Kamatláb vs. Éves Hozam | Calculatorly</title>
+<meta name="description" content="Tanulja meg, mit jelent az APY, hogyan számolják ki, és miért ez a tisztességes szám az összehasonlításhoz." />
+<link rel="canonical" href="https://calculatorly.online/hu/guides/apy-interest-rate-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/apy-interest-rate-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kezdőlap","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Útmutatók","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Mit jelent az APY, és hogyan számítják ki","item":"https://calculatorly.online/guides/apy-interest-rate-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Kérdés","name":"Mi a különbség a névleges kamatláb és az APY között?","acceptedAnswer":{"@type":"Válasz","text":"A névleges kamatláb a kamatláb a tőkésítés számbavétele előtt; az APY a valódi éves növekedés a tőkésítés után. Egy havi tőkésítéssel 5%-os névleges kamatláb valójában évi 5.12%. Amikor a kamatot évente egyszer adják hozzá, a kettő ugyanaz."}},{"@type":"Kérdés","name":"Melyik számot hasonlítsam össze, amikor számlát választok?","acceptedAnswer":{"@type":"Válasz","text":"Az APY-t hasonlítsa össze, ne a nominális kamatlábat. Két számla ugyanazt a nominális kamatlábat hirdetheti, mégis eltérő APY-t fizethet, ha az egyik havonta, a másik pedig évente egyszer tőkésít. Az APY a tisztességes összehasonlítás."}},{"@type":"Kérdés","name":"Lehet-e az APY alacsonyabb, mint a nominális kamatláb?","acceptedAnswer":{"@type":"Válasz","text":"Nem. A tőkésítés csak növeli a növekedést, így az APY mindig a névleges kamatláb vagy magasabb. A kettő csak akkor egyenlő, amikor a kamatot évente egyszer adják hozzá."}}]}</script>
+</head>
+<body class="hub-money">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Kalkulátor<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Minden kalkulátor, teljesen kidolgozva.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/apy-interest-rate-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/apy-interest-rate-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/apy-interest-rate-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/apy-interest-rate-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/apy-interest-rate-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/apy-interest-rate-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/apy-interest-rate-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/apy-interest-rate-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/apy-interest-rate-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/apy-interest-rate-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/apy-interest-rate-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/apy-interest-rate-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/apy-interest-rate-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/apy-interest-rate-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/apy-interest-rate-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/apy-interest-rate-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/apy-interest-rate-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/apy-interest-rate-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/apy-interest-rate-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/apy-interest-rate-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/apy-interest-rate-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/apy-interest-rate-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/apy-interest-rate-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/apy-interest-rate-guide/" hreflang="cs">Čeština</a> · <a href="./" hreflang="hu" aria-current="true">Magyar</a> · <a href="../../../ro/guides/apy-interest-rate-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/apy-interest-rate-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/apy-interest-rate-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/apy-interest-rate-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/apy-interest-rate-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/apy-interest-rate-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/apy-interest-rate-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Morzsamenü">
+      <ol>
+        <li><a href="/hu/">Kezdőlap</a></li>
+        <li><a href="/hu/guides/">Útmutatók</a></li>
+        <li aria-current="page">Mit jelent az APY, és hogyan számítják ki</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Központ: Pénz</span>
+
+    <h1>Mit jelent az APY, és hogyan számítják ki</h1>
+    <p class="lede">A nominális kamatláb kihagyja a kamatos kamat hatását, így két számla ugyanazt a nominális kamatlábat hirdetheti, mégis eltérő összeget fizethet. Az APY visszateszi a kamatos kamatot, így két eltérően tőkésítő számla tisztességesen összehasonlítható. Ezért az APY, nem a nominális kamatláb az a szám, amelyet számlaválasztáskor össze kell hasonlítani. A nominális kamatlábat Ön írja be. Ez az oldal nem kér le élő megtakarítási kamatokat, és a számok a kamatadó és a számladíjak előtti értékek. Az eredmények felfelé kerekítve 2 tizedesjegyre jelennek meg.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Gyors válasz</h2>
+      <p>Az éves hozam, vagyis az APY, egy kamatláb valódi éves növekedése, ha a tőkésítést számolják. Egy évi 5%-os névleges kamatláb, amelyet havonta tőkésítenek, valójában évi 5.12%, mert minden hónap kamata is kamatot szerez. Írjon be bármilyen névleges kamatlábat és tőkésítési választást a kalkulátorba, és az egyszerre megadja az APY-t.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>A képlet egyszerű szavakkal</h2>
+      <p>Ossza el a nominális kamatlábat azzal, ahányszor évente hozzáadják a kamatot, adjon hozzá egyet, emelje erre a számra, és vonjon le egyet. Jelekkel: APY = ((1 + r / n)^n - 1) x 100, ahol r a nominális kamatláb részként, n pedig az, ahányszor évente hozzáadják a kamatot. 5% esetén havonta tőkésítve a havi kamatláb 5 / 100 / 12 = 0.004167, az összeg pedig ((1.004167)^12 - 1) x 100 = 5.12%. Tehát 100 egy év alatt 105.12-re nő.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Milyen gyakran adják hozzá a kamatot, az megváltoztatja az APY-t</h2>
+      <p>A hamarabb hozzáadott kamat hamarabb kezd saját kamatot termelni, így az APY a gyakorisággal emelkedik. 6%-os névleges kamatlábbal az APY 6.00% évente egyszer tőkésítve, 6.09% évente kétszer, 6.14% évente négyszer és 6.17% havonta. A különbségek kicsik, de valódiak, és pontosan ezért tévesztheti meg önmagában a névleges kamatláb. Amikor a kamatláb évente egyszer tőkésít, a névleges kamatláb és az APY ugyanaz.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Mit nem tartalmaz az APY</h2>
+      <p>Az APY sosem lehet alacsonyabb, mint a névleges kamatláb, mert a tőkésítés csak növeli a növekedést. A kettő csak akkor egyenlő, amikor a kamatot évente egyszer adják hozzá. Az APY nem tartalmazza az adót vagy a díjakat: a számok a kamat adója előtti és a számladíjak előtti értékek, így a bankja meg tudja mondani, milyen adó és díjak vonatkoznak a számlájára. Használja az APY-t a számlák összehasonlításához, majd ellenőrizze külön az adót és a díjakat, mielőtt dönt.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Kidolgozott példa: 5% névleges, havonta tőkésítve</h2>
+      <ol class="steps">
+        <li>Kezdje a számokkal: névleges éves kamatláb 5%, kamat évi 12-szer hozzáadva.</li>
+        <li>Számolja ki a havi kamatlábat: 5 / 100 / 12 = 0.004167.</li>
+        <li>Tegye be a számokat a képletbe: ((1.004167)^12 - 1) x 100.</li>
+        <li class="ans">Válasz: az APY 5.12%. Tehát 100 egy év alatt 105.12-re nő. Írja be az 5-öt, a Minden hónap kiválasztásával a Kamatláb APY Kalkulátorba, és az eredménysor 5.12%-ot mutat.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Gyakran ismételt kérdések</h2>
+      <details>
+        <summary>Mi a különbség a névleges kamatláb és az APY között?</summary>
+        <p>A névleges kamatláb a kamatláb a tőkésítés számbavétele előtt; az APY a valódi éves növekedés a tőkésítés után. Egy havi tőkésítéssel 5%-os névleges kamatláb valójában évi 5.12%. Amikor a kamatot évente egyszer adják hozzá, a kettő ugyanaz.</p>
+      </details>
+      <details>
+        <summary>Melyik számot hasonlítsam össze, amikor számlát választok?</summary>
+        <p>Az APY-t hasonlítsa össze, ne a nominális kamatlábat. Két számla ugyanazt a nominális kamatlábat hirdetheti, mégis eltérő APY-t fizethet, ha az egyik havonta, a másik pedig évente egyszer tőkésít. Az APY a tisztességes összehasonlítás.</p>
+      </details>
+      <details>
+        <summary>Lehet-e az APY alacsonyabb, mint a nominális kamatláb?</summary>
+        <p>Nem. A tőkésítés csak növeli a növekedést, így az APY mindig a névleges kamatláb vagy magasabb. A kettő csak akkor egyenlő, amikor a kamatot évente egyszer adják hozzá.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Használja a kalkulátort</h2>
+      <p class="small">Számolja ki a saját számaival — ingyenes, regisztráció nélkül:</p>
+      <ul class="related">
+        <li><a href="/hu/money/interest-rate-apy-calculator/">Kamatláb APY Kalkulátor<span class="d">Valódi éves hozam egy névleges kamatlábból és tőkésítési gyakoriságból.</span><span class="u mono">calculatorly.online/money/interest-rate-apy-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/hu/guides/">← Minden útmutató</a> · <a href="/hu/money/">További Pénz kalkulátorok</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Lábléc">
+      <a href="../../about/">Névjegy</a>
+      <a href="../../contact/">Kapcsolat</a>
+      <a href="../../privacy/">Adatvédelem</a>
+      <a href="../../terms/">Feltételek</a>
+      <a href="../../disclaimer/">Felelősségkizárás</a>
+    </nav>
+    <span>Calculatorly — ingyenes kalkulátorok, regisztráció nélkül. A calculatorly.online domain megvásárolva; a tárhely külön van.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

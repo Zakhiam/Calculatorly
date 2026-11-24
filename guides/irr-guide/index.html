@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>IRR Guide: Internal Rate of Return Explained | Calculatorly</title>
+<meta name="description" content="Learn what the internal rate of return means, how it is found, and when it has no answer." />
+<link rel="canonical" href="https://calculatorly.online/guides/irr-guide/" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"What Is the Internal Rate of Return of an Investment?","item":"https://calculatorly.online/guides/irr-guide/"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the internal rate of return mean in plain words?","acceptedAnswer":{"@type":"Answer","text":"It is the yearly return an investment earns, once the timing of the money is taken into account. Money received early counts for more than money received late, because it can be used sooner. The IRR is the single yearly rate that makes all the flows balance out."}},{"@type":"Question","name":"Why is the first cash flow a negative number?","acceptedAnswer":{"@type":"Answer","text":"Because it is money going out, the amount you invest. Later flows are money coming in, so they are positive. The calculator needs that minus sign to tell the investment apart from the returns. If the first flow is not negative, it shows a clear message."}},{"@type":"Question","name":"How is IRR different from ROI?","acceptedAnswer":{"@type":"Answer","text":"ROI looks only at the total gain against the amount invested, and ignores when the money arrives. IRR takes the timing into account: money back early is worth more than money back late. The ROI Calculator on this site does the simple total-gain sum."}}]}
+</script>
+</head>
+<body class="hub-money">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Calculator<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Every calculator, worked out in full.</div>
+  </header>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://calculatorly.online/">Home</a></li>
+        <li><a href="https://calculatorly.online/guides/">Guides</a></li>
+        <li aria-current="page">What Is the Internal Rate of Return of an Investment?</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Hub: Money</span>
+
+    <h1>What Is the Internal Rate of Return of an Investment?</h1>
+    <p class="lede">The IRR is the yearly return an investment earns, once the timing of the money is taken into account. Money received early counts for more than money received late, because it can be used sooner. The IRR is the single yearly rate that makes all the flows balance out. There is no plain formula for it, so the calculator finds it by narrowing down the rate step by step.
+
+Type the cash flows in order, one per year, separated by commas. The first flow is the money invested, so type it as a negative number, for example -1000, 300, 400, 500. At least 2 cash flows are needed, and each flow can be up to 1,000,000,000,000. The result is rounded half-up to 4 decimal places.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Quick answer</h2>
+      <p>The internal rate of return is the yearly rate that makes the present value of all the cash flows add up to zero. For example, investing 1,000.00 and receiving 300.00, 400.00 and 500.00 over three years earns 8.8963% a year. Type your own cash flows into the calculator, with the investment as a negative number.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>The formula in plain words</h2>
+      <p>The IRR is the yearly rate r that makes the sum of each cash flow divided by one plus r to the power of its year equal zero. In symbols, 0 = CF0 + CF1 / (1 + r) + CF2 / (1 + r) squared + CF3 / (1 + r) cubed, and so on. The calculator solves it by bisection, narrowing the rate until the net present value is zero. No rate is taken from anywhere else: only the cash flows you type are used.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>How the worked example is narrowed down</h2>
+      <p>Start with the cash flows: year 0: -1,000.00 (invested), year 1: 300.00, year 2: 400.00, year 3: 500.00. Test a rate of 8.00%: 300.00 / 1.08 + 400.00 / 1.08 squared + 500.00 / 1.08 cubed = 277.78 + 342.94 + 396.92 = 1,017.64, which is above 1,000.00, so the true rate is higher. Test a rate of 9.00%: 300.00 / 1.09 + 400.00 / 1.09 squared + 500.00 / 1.09 cubed = 275.23 + 336.68 + 386.09 = 998.00, which is below 1,000.00, so the true rate is between 8.00% and 9.00%. Narrowing the range step by step gives 8.8963%, where the discounted flows add up to exactly 1,000.00.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>When there is no IRR, and how IRR differs from ROI</h2>
+      <p>If the cash flows never change from negative to positive, no internal rate of return exists, and the calculator says so plainly instead of giving a made-up number. For example, if every flow is positive, there is no investment to earn a return on; if every flow is negative, the money never comes back. If the first flow is not negative, the calculator shows a clear message, because it needs that minus sign to tell the investment apart from the returns. An investment can have more than one IRR if the cash flows change sign more than once, for example money goes out, comes in, then goes out again. In that case more than one rate can balance the flows, and this calculator gives the first one it finds. ROI looks only at the total gain against the amount invested, and ignores when the money arrives. IRR takes the timing into account: money back early is worth more than money back late.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Worked example: -1000, 300, 400, 500</h2>
+      <ol class="steps">
+        <li>Start with the cash flows: year 0: -1,000.00 (invested), year 1: 300.00, year 2: 400.00, year 3: 500.00.</li>
+        <li>Test 8.00%: the discounted returns add up to 1,017.64, above 1,000.00, so the true rate is higher.</li>
+        <li>Test 9.00%: the discounted returns add up to 998.00, below 1,000.00, so the true rate is between 8.00% and 9.00%.</li>
+        <li class="ans">Answer: narrowing the range step by step gives an internal rate of return of 8.8963% a year. Type -1000, 300, 400, 500 into the IRR Calculator and the result line shows 8.8963%.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Frequently asked questions</h2>
+      <details>
+        <summary>What does the internal rate of return mean in plain words?</summary>
+        <p>It is the yearly return an investment earns, once the timing of the money is taken into account. Money received early counts for more than money received late, because it can be used sooner. The IRR is the single yearly rate that makes all the flows balance out.</p>
+      </details>
+      <details>
+        <summary>Why is the first cash flow a negative number?</summary>
+        <p>Because it is money going out, the amount you invest. Later flows are money coming in, so they are positive. The calculator needs that minus sign to tell the investment apart from the returns. If the first flow is not negative, it shows a clear message.</p>
+      </details>
+      <details>
+        <summary>How is IRR different from ROI?</summary>
+        <p>ROI looks only at the total gain against the amount invested, and ignores when the money arrives. IRR takes the timing into account: money back early is worth more than money back late. The ROI Calculator on this site does the simple total-gain sum.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Use the calculator</h2>
+      <p class="small">Work it out with your own numbers &mdash; free, no sign-up:</p>
+      <ul class="related">
+        <li><a href="https://calculatorly.online/money/irr-calculator/">IRR Calculator<span class="d">Yearly return rate of an investment from its cash flows.</span><span class="u mono">calculatorly.online/money/irr-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="https://calculatorly.online/guides/">&larr; All guides</a> &middot; <a href="https://calculatorly.online/money/">More Money calculators</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Footer">
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../terms/">Terms</a>
+      <a href="../../disclaimer/">Disclaimer</a>
+    </nav>
+    <span>Calculatorly — free calculators, no sign-up. The domain calculatorly.online is bought; hosting is separate.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

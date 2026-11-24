@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Confidence Intervals and Sample Size | Calculatorly</title>
+<meta name="description" content="Learn how a confidence interval is built from a sample, and how many people to survey for a chosen confidence and margin of error." />
+<link rel="canonical" href="https://calculatorly.online/guides/confidence-interval-sample-size-guide/" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Confidence Intervals and Sample Size Explained","item":"https://calculatorly.online/guides/confidence-interval-sample-size-guide/"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does a 95% confidence interval mean?","acceptedAnswer":{"@type":"Answer","text":"It means that if the same sampling were repeated many times, about 95 out of 100 of the intervals worked out that way would hold the true mean. It does not mean there is a 95% chance that this one interval holds it: the true mean is fixed, and the interval is the estimate."}},{"@type":"Question","name":"Why does a bigger sample give a narrower interval?","acceptedAnswer":{"@type":"Answer","text":"Because the standard error is the standard deviation divided by the square root of the sample size. A bigger sample divides by a bigger number, so the standard error and the margin of error shrink, and the interval narrows."}},{"@type":"Question","name":"Why does the sample size formula assume half the people answer each way?","acceptedAnswer":{"@type":"Answer","text":"Because a 50-50 split is the hardest case to measure, so it needs the biggest sample."}}]}
+</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Calculator<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Every calculator, worked out in full.</div>
+  </header>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://calculatorly.online/">Home</a></li>
+        <li><a href="https://calculatorly.online/guides/">Guides</a></li>
+        <li aria-current="page">Confidence Intervals and Sample Size Explained</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Hub: Math</span>
+
+    <h1>Confidence Intervals and Sample Size Explained</h1>
+    <p class="lede">A sample mean is only an estimate of the true mean, so a single number on its own hides how sure you can be. The confidence interval shows the range the true mean is likely to sit in, and the sample size tool works out how many people you need to survey before you start, so that the range ends up as narrow as you need.
+
+Both tools use the same three z-values: 1.645 for 90% confidence, 1.96 for 95% and 2.576 for 99%. The interval tool rounds half-up to 4 decimal places, while the sample size tool always rounds up to a whole person, because you cannot survey part of a person.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Quick answer</h2>
+      <p>A confidence interval is the sample mean plus or minus a margin of error, where the margin is the z-value for the confidence level times the standard error. For example, a mean of 50 with a standard deviation of 5 and a sample of 25 gives a 95% interval of 48.0400 to 51.9600.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>How a confidence interval is built</h2>
+      <p>First divide the standard deviation by the square root of the sample size to get the standard error. The standard error measures how much the sample mean would wobble if the sampling were repeated. Then multiply the standard error by the z-value for the confidence level to get the margin of error. Finally, add and subtract that margin from the mean to get the lower and upper limits. A higher confidence level gives a wider interval, because the z-value grows: a 99% interval from the same sample is 47.4240 to 52.5760.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>How a sample size is worked out</h2>
+      <p>The sample size tool starts from the confidence level and the margin of error, using the most careful case where half the people answer each way, because a 50-50 split is the hardest case to measure and needs the biggest sample. It first works out the size for an endless population with Cochran&#x27;s formula: the z-value squared times 0.25, divided by the margin of error squared. For 95% confidence and a 5% margin, that gives 384.16. Then it shrinks that figure with the finite population correction, which allows for the size of the real population. For a population of 1,000, the corrected size is 277.74, which rounds up to 278 people.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>How the two tools fit together</h2>
+      <p>The two tools are two sides of the same trade-off. A bigger sample gives a narrower interval, because the standard error is the standard deviation divided by the square root of the sample size: a bigger sample divides by a bigger number, so the standard error and the margin shrink. A higher confidence level gives a wider interval and needs a bigger sample: 99% needs more people than 95% for the same margin. The interval tool needs a sample size of at least 2, and the sample size tool needs a population of at least 10 and a margin of error between 1% and 50%. Both tools assume the data follows a roughly bell-shaped, normal pattern, so for a small sample from data far from that shape the interval is only a rough guide.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Worked examples: a 95% interval, and a survey of 1,000 people</h2>
+      <ol class="steps">
+        <li>Confidence interval: start with a sample mean of 50, a standard deviation of 5, a sample size of 25 and 95% confidence.</li>
+        <li>Find the standard error: 5 divided by the square root of 25 is 5 divided by 5, which is 1.0000.</li>
+        <li>Find the margin of error: 1.96 times 1.0000 is 1.9600, using the z-value for 95% confidence.</li>
+        <li>Add and subtract the margin from the mean: 50 minus 1.9600 is 48.0400, and 50 plus 1.9600 is 51.9600. So the 95% confidence interval is 48.0400 to 51.9600.</li>
+        <li>Sample size: start with a population of 1,000, 95% confidence with a z-value of 1.96, and a margin of error of 5%.</li>
+        <li class="ans">Work out the size for an endless population: 384.16. Allow for the population to get 277.74, and round up to a whole person to get 278. So survey 278 people.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Frequently asked questions</h2>
+      <details>
+        <summary>What does a 95% confidence interval mean?</summary>
+        <p>It means that if the same sampling were repeated many times, about 95 out of 100 of the intervals worked out that way would hold the true mean. It does not mean there is a 95% chance that this one interval holds it: the true mean is fixed, and the interval is the estimate.</p>
+      </details>
+      <details>
+        <summary>Why does a bigger sample give a narrower interval?</summary>
+        <p>Because the standard error is the standard deviation divided by the square root of the sample size. A bigger sample divides by a bigger number, so the standard error and the margin of error shrink, and the interval narrows.</p>
+      </details>
+      <details>
+        <summary>Why does the sample size formula assume half the people answer each way?</summary>
+        <p>Because a 50-50 split is the hardest case to measure, so it needs the biggest sample.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Use the calculator</h2>
+      <p class="small">Work it out with your own numbers &mdash; free, no sign-up:</p>
+      <ul class="related">
+        <li><a href="https://calculatorly.online/math/confidence-interval-calculator/">Confidence Interval Calculator<span class="d">Range that holds the true mean, at a chosen confidence level.</span><span class="u mono">calculatorly.online/math/confidence-interval-calculator/</span></a></li>
+        <li><a href="https://calculatorly.online/math/sample-size-calculator/">Sample Size Calculator<span class="d">People to survey for a chosen confidence and margin of error.</span><span class="u mono">calculatorly.online/math/sample-size-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="https://calculatorly.online/guides/">&larr; All guides</a> &middot; <a href="https://calculatorly.online/math/">More Math calculators</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Footer">
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../terms/">Terms</a>
+      <a href="../../disclaimer/">Disclaimer</a>
+    </nav>
+    <span>Calculatorly — free calculators, no sign-up. The domain calculatorly.online is bought; hosting is separate.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

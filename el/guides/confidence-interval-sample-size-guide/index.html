@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="Πλάτος=συσκευή-πλάτος, initial-κλίμακα=1, viewport-fit=καλύπτει" />
+<meta name="color-scheme" content="light" />
+<title>Εμπιστοσύνη Intervals και μέγεθος δείγματος | Calculatorly</title>
+<meta name="description" content="Μάθετε πώς διάστημα εμπιστοσύνης είναι χτισμένο από δείγμα, και πόσα άνθρωποι σε έρευνα για chosen εμπιστοσύνη και περιθώριο του σφάλμα." />
+<link rel="canonical" href="https://calculatorly.online/el/guides/confidence-interval-sample-size-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Αρχική","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Οδηγοί","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Εμπιστοσύνη Intervals και μέγεθος δείγματος εξηγείται","item":"https://calculatorly.online/guides/confidence-interval-sample-size-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Ερώτηση","name":"Τι 95% διάστημα εμπιστοσύνης μέση τιμή?","acceptedAnswer":{"@type":"Απάντηση","text":"Αυτό σημαίνει που αν το ίδιο sampling ήταν επαναλαμβανόμενο πολλά ώρες, σχετικά με 95 από 100 του intervals υπολογίστηκε έξω που τρόπος θα hold αληθινός μέση τιμή. Αυτό δεν μέση τιμή υπάρχει 95% chance που αυτό ένα διάστημα κρατάει αυτό: αληθινός μέση τιμή είναι σταθερό, και το διάστημα είναι το εκτίμηση."}},{"@type":"Ερώτηση","name":"Γιατί μεγαλύτερο δείγμα δώστε narrower διάστημα?","acceptedAnswer":{"@type":"Απάντηση","text":"Επειδή το πρότυπο σφάλμα είναι το τυπική απόκλιση διαιρούμενο με το τετραγωνική ρίζα του μέγεθος δείγματος. Μεγαλύτερο δείγμα διαιρεί από μεγαλύτερο αριθμός, ώστε το τυπικός σφάλμα και το περιθώριο του σφάλμα shrink, και το διάστημα narrows."}},{"@type":"Ερώτηση","name":"Γιατί μέγεθος δείγματος τύπος υποθέστε μισό άνθρωποι απάντηση κάθε τρόπος?","acceptedAnswer":{"@type":"Απάντηση","text":"Επειδή 50-50 μοιράστε είναι το hardest περίπτωση σε μέτρο, έτσι αυτό ανάγκες biggest δείγμα."}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Υπολογιστής<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Κάθε υπολογιστής, υπολογίστηκε έξω σε πλήρης.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/confidence-interval-sample-size-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/confidence-interval-sample-size-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/confidence-interval-sample-size-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/confidence-interval-sample-size-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/confidence-interval-sample-size-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/confidence-interval-sample-size-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/confidence-interval-sample-size-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/confidence-interval-sample-size-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/confidence-interval-sample-size-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/confidence-interval-sample-size-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/confidence-interval-sample-size-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/confidence-interval-sample-size-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/confidence-interval-sample-size-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/confidence-interval-sample-size-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/confidence-interval-sample-size-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/confidence-interval-sample-size-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/confidence-interval-sample-size-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/confidence-interval-sample-size-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/confidence-interval-sample-size-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/confidence-interval-sample-size-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/confidence-interval-sample-size-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/confidence-interval-sample-size-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/confidence-interval-sample-size-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/confidence-interval-sample-size-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/confidence-interval-sample-size-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/confidence-interval-sample-size-guide/" hreflang="ro">Română</a> · <a href="./" hreflang="el" aria-current="true">Ελληνικά</a> · <a href="../../../th/guides/confidence-interval-sample-size-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/confidence-interval-sample-size-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/confidence-interval-sample-size-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/confidence-interval-sample-size-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/confidence-interval-sample-size-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/el/">Αρχική</a></li>
+        <li><a href="/el/guides/">Οδηγοί</a></li>
+        <li aria-current="page">Εμπιστοσύνη Intervals και μέγεθος δείγματος εξηγείται</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Κέντρο: μαθηματικά</span>
+
+    <h1>Εμπιστοσύνη Intervals και μέγεθος δείγματος εξηγείται</h1>
+    <p class="lede">Μέση τιμή δείγματος είναι μόνο εκτίμηση του αληθινός μέση τιμή, έτσι άγαμος αριθμός σε δικό σας hides πώς sure μπορείτε είναι. Διάστημα εμπιστοσύνης δείχνει εύρος αληθινός μέση τιμή είναι likely σε κάθονται σε, και το μέγεθος δείγματος εργαλείο λειτουργεί έξω πόσα άνθρωποι χρειάζεστε σε έρευνα πριν από ξεκινάτε, έτσι που εύρος τελειώνει πάνω ως narrow ως χρειάζεστε. Και τα δύο εργαλεία χρησιμοποιήστε το ίδιο τρία τιμές z: 1.645 για 90% εμπιστοσύνη, 1.96 για 95% και 2.576 για 99%. Διάστημα εργαλείο γύροι προς τα πάνω (half-up) σε 4 δεκαδικά ψηφία, ενώ μέγεθος δείγματος εργαλείο πάντα γύροι έως σύνολο άτομο, επειδή εσείς δεν μπορεί έρευνα μέρος του άτομο.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Quick απάντηση</h2>
+      <p>Διάστημα εμπιστοσύνης είναι το μέση τιμή δείγματος συν ή μείον περιθώριο του σφάλμα, πού περιθώριο είναι το τιμή z για το εμπιστοσύνη επίπεδο ώρες το πρότυπο σφάλμα. Για παράδειγμα, μέση τιμή του 50 με τυπική απόκλιση του 5 και δείγμα του 25 δίνει 95% διάστημα του 48.0400 σε 51.9600.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Πώς διάστημα εμπιστοσύνης είναι χτισμένο</h2>
+      <p>Πρώτος διαιρέστε η τυπική απόκλιση από το τετραγωνική ρίζα του μέγεθος δείγματος σε πάρτε το πρότυπο σφάλμα. Το πρότυπο σφάλμα μετράει πόσο μέση τιμή δείγματος θα wobble αν sampling ήταν επαναλαμβανόμενο. Τότε πολλαπλασιάστε το πρότυπο σφάλμα από το τιμή z για το εμπιστοσύνη επίπεδο σε πάρτε περιθώριο του σφάλμα. Finally, προσθέστε και αφαιρέστε που περιθώριο από το μέση τιμή σε πάρτε χαμηλότερο και upper όρια. Υψηλότερο εμπιστοσύνη επίπεδο δίνει wider διάστημα, επειδή τιμή z αυξάνεται: 99% διάστημα από το ίδιο δείγμα είναι 47.4240 σε 52.5760.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Πώς μέγεθος δείγματος υπολογίζεται</h2>
+      <p>Μέγεθος δείγματος εργαλείο ξεκινάει από το εμπιστοσύνη επίπεδο και το περιθώριο του σφάλμα, χρησιμοποιώντας τα περισσότερα careful περίπτωση πού μισό άνθρωποι απάντηση κάθε τρόπος, επειδή 50-50 μοιράστε είναι το hardest περίπτωση σε μέτρο και ανάγκες biggest δείγμα. Αυτό πρώτος λειτουργεί έξω μέγεθος για endless πληθυσμός με Cochran's τύπος: τιμή z στο τετράγωνο ώρες 0.25, διαιρούμενο με το περιθώριο του σφάλμα στο τετράγωνο. Για 95% εμπιστοσύνη και 5% περιθώριο, που δίνει 384.16. Τότε αυτό shrinks που αριθμός με το finite πληθυσμός correction, που επιτρέπει για το μέγεθος του πραγματικό πληθυσμός. Για πληθυσμός του 1,000, corrected μέγεθος είναι 277.74, που γύροι έως 278 άνθρωποι.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Πώς δύο εργαλεία fit μαζί</h2>
+      <p>Δύο εργαλεία είναι δύο πλευρές του ίδιο trade-από. Μεγαλύτερο δείγμα δίνει narrower διάστημα, επειδή το πρότυπο σφάλμα είναι το τυπική απόκλιση διαιρούμενο με το τετραγωνική ρίζα του μέγεθος δείγματος: μεγαλύτερο δείγμα διαιρεί από μεγαλύτερο αριθμός, ώστε το τυπικός σφάλμα και το περιθώριο shrink. Υψηλότερο εμπιστοσύνη επίπεδο δίνει wider διάστημα και ανάγκες μεγαλύτερο δείγμα: 99% ανάγκες περισσότερο άνθρωποι από 95% για το ίδιο περιθώριο. Διάστημα εργαλείο ανάγκες μέγεθος δείγματος του τουλάχιστον 2, και το μέγεθος δείγματος εργαλείο ανάγκες πληθυσμός του τουλάχιστον 10 και περιθώριο του σφάλμα μεταξύ 1% και 50%. Και τα δύο εργαλεία υποθέστε δεδομένα follows περίπου bell-shaped, φυσιολογικός μοτίβο, έτσι για μικρός δείγμα από δεδομένα μακριά από που shape διάστημα είναι μόνο περίπου οδηγός.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Λυμένα παραδείγματα: 95% διάστημα, και έρευνα του 1,000 άνθρωποι</h2>
+      <ol class="steps">
+        <li>Διάστημα εμπιστοσύνης: ξεκινήστε με μέση τιμή δείγματος του 50, τυπική απόκλιση του 5, μέγεθος δείγματος του 25 και 95% εμπιστοσύνη.</li>
+        <li>Βρείτε το πρότυπο σφάλμα: 5 διαιρούμενο με το τετραγωνική ρίζα του 25 είναι 5 διαιρούμενο με 5, που είναι 1.0000.</li>
+        <li>Βρείτε περιθώριο του σφάλμα: 1.96 ώρες 1.0000 είναι 1.9600, χρησιμοποιώντας τιμή z για 95% εμπιστοσύνη.</li>
+        <li>Προσθέστε και αφαιρέστε περιθώριο από το μέση τιμή: 50 μείον 1.9600 είναι 48.0400, και 50 συν 1.9600 είναι 51.9600. Ώστε το 95% διάστημα εμπιστοσύνης είναι 48.0400 σε 51.9600.</li>
+        <li>Μέγεθος δείγματος: ξεκινήστε με πληθυσμός του 1,000, 95% εμπιστοσύνη με τιμή z του 1.96, και περιθώριο του σφάλμα του 5%.</li>
+        <li class="ans">Υπολογίστε μέγεθος για endless πληθυσμός: 384.16. Επιτρέπουν για το πληθυσμός σε πάρτε 277.74, και γύρος έως σύνολο άτομο σε πάρτε 278. Έτσι έρευνα 278 άνθρωποι.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Frequently asked ερωτήσεις</h2>
+      <details>
+        <summary>Τι 95% διάστημα εμπιστοσύνης μέση τιμή?</summary>
+        <p>Αυτό σημαίνει που αν το ίδιο sampling ήταν επαναλαμβανόμενο πολλά ώρες, σχετικά με 95 από 100 του intervals υπολογίστηκε έξω που τρόπος θα hold αληθινός μέση τιμή. Αυτό δεν μέση τιμή υπάρχει 95% chance που αυτό ένα διάστημα κρατάει αυτό: αληθινός μέση τιμή είναι σταθερό, και το διάστημα είναι το εκτίμηση.</p>
+      </details>
+      <details>
+        <summary>Γιατί μεγαλύτερο δείγμα δώστε narrower διάστημα?</summary>
+        <p>Επειδή το πρότυπο σφάλμα είναι το τυπική απόκλιση διαιρούμενο με το τετραγωνική ρίζα του μέγεθος δείγματος. Μεγαλύτερο δείγμα διαιρεί από μεγαλύτερο αριθμός, ώστε το τυπικός σφάλμα και το περιθώριο του σφάλμα shrink, και το διάστημα narrows.</p>
+      </details>
+      <details>
+        <summary>Γιατί μέγεθος δείγματος τύπος υποθέστε μισό άνθρωποι απάντηση κάθε τρόπος?</summary>
+        <p>Επειδή 50-50 μοιράστε είναι το hardest περίπτωση σε μέτρο, έτσι αυτό ανάγκες biggest δείγμα.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Χρησιμοποιήστε ο υπολογιστής</h2>
+      <p class="small">Εργασία αυτό έξω με δικό σας αριθμοί — δωρεάν, χωρίς εγγραφή:</p>
+      <ul class="related">
+        <li><a href="/el/math/confidence-interval-calculator/">Υπολογιστής διαστήματος εμπιστοσύνης<span class="d">Εύρος που κρατάει αληθινός μέση τιμή, σε chosen εμπιστοσύνη επίπεδο.</span><span class="u mono">calculatorly.online/math/confidence-interval-calculator/</span></a></li>
+        <li><a href="/el/math/sample-size-calculator/">Υπολογιστής μεγέθους δείγματος<span class="d">Άνθρωποι σε έρευνα για chosen εμπιστοσύνη και περιθώριο του σφάλμα.</span><span class="u mono">calculatorly.online/math/sample-size-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/el/guides/">← Όλοι οι οδηγοί</a> · <a href="/el/math/">Περισσότερο μαθηματικά υπολογιστές</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Footer">
+      <a href="../../about/">Σχετικά με</a>
+      <a href="../../contact/">Επικοινωνία</a>
+      <a href="../../privacy/">Απόρρητο</a>
+      <a href="../../terms/">Όροι</a>
+      <a href="../../disclaimer/">Disclaimer</a>
+    </nav>
+    <span>Calculatorly — δωρεάν υπολογιστές, όχι εγγραφή. domain calculatorly.online είναι bought; hosting είναι ξεχωριστό.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

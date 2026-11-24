@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="తేలిక" />
+<title>Subnet Basics: Network, Broadcast and Hosts | Calculatorly</title>
+<meta name="description" content="IPv4 చిరునామా, prefix lengthకు network, broadcast చిరునామాలు, ఉపయోగించదగిన hostsను లెక్కించండి." />
+<link rel="canonical" href="https://calculatorly.online/te/guides/subnet-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/subnet-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/subnet-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/subnet-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/subnet-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/subnet-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/subnet-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/subnet-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/subnet-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/subnet-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/subnet-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/subnet-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/subnet-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/subnet-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/subnet-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"హోమ్","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"గైడ్లు","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Subnet ప్రాథమికాలు: network, broadcast, hosts","item":"https://calculatorly.online/guides/subnet-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"ప్రశ్న","name":"/24లో 256 కాకుండా 254 ఉపయోగించదగిన hosts ఎందుకు ఉన్నాయి?","acceptedAnswer":{"@type":"సమాధానం","text":"రెండు చిరునామాలు పక్కన పెట్టబడ్డాయి కాబట్టి: నెట్‌వర్క్ చిరునామా (192.168.1.0), బ్రాడ్‌కాస్ట్ చిరునామా (192.168.1.255). వాటి మధ్య 254 చిరునామాలు, 192.168.1.1 నుంచి 192.168.1.254 వరకు, పరికరాలకు ఇవ్వవచ్చు."}},{"@type":"ప్రశ్న","name":"prefix length అంటే ఏమిటి?","acceptedAnswer":{"@type":"సమాధానం","text":"అది చిరునామాలో network భాగంలోని bits సంఖ్య. /24 మొదటి 24 bitsను networkగా ఉంచి hostsకు 8 bits వదులుతుంది, అది 256 చిరునామాలు. /16 hostsకు 16 bits వదులుతుంది, అంటే 65,536 చిరునామాలు."}},{"@type":"ప్రశ్న","name":"ఇది IPv6 కోసం పనిచేస్తుందా?","acceptedAnswer":{"@type":"సమాధానం","text":"లేదు. ఈ పేజీ IPv4 మాత్రమే కవర్ చేస్తుంది, 192.168.1.10 వంటి చుక్కల రూపంలో. IPv6 చిరునామాలు వేరే రూపాన్ని ఉపయోగిస్తాయి, ఇక్కడ అంగీకరించబడవు."}}]}</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">కాలిక్యులేటర్<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">ప్రతి కాలిక్యులేటర్, పూర్తిగా లెక్కించబడింది.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/subnet-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/subnet-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/subnet-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/subnet-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/subnet-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/subnet-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/subnet-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/subnet-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/subnet-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/subnet-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/subnet-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/subnet-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/subnet-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/subnet-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/subnet-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/subnet-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/subnet-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/subnet-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/subnet-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/subnet-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/subnet-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/subnet-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/subnet-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/subnet-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/subnet-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/subnet-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/subnet-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/subnet-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/subnet-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/subnet-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/subnet-guide/" hreflang="ta">தமிழ்</a> · <a href="./" hreflang="te" aria-current="true">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/te/">హోమ్</a></li>
+        <li><a href="/te/guides/">గైడ్లు</a></li>
+        <li aria-current="page">Subnet ప్రాథమికాలు: network, broadcast, hosts</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">హబ్: రోజువారీ</span>
+
+    <h1>Subnet ప్రాథమికాలు: network, broadcast, hosts</h1>
+    <p class="lede">నెట్‌వర్క్‌లోని ప్రతి పరికరానికి చిరునామా అవసరం, subnet అంటే ఆ చిరునామాలను సమూహం చేసే మార్గం. prefix length చిరునామాలో ఎంత భాగం నెట్‌వర్క్‌ను సూచిస్తుందో, ఎంత భాగం దానిపై ఉన్న పరికరాలకు మిగిలిందో చెబుతుంది. విభజన తప్పుగా చేస్తే, పరికరం తప్పు నెట్‌వర్క్‌లో ముగుస్తుంది లేదా ఏ పరికరానికీ చెందని చిరునామా పొందుతుంది. Subnet Calculator IPv4 చిరునామా, prefix length నుంచి నెట్‌వర్క్ చిరునామా, broadcast చిరునామా, ఉపయోగించదగిన host పరిధిని లెక్కిస్తుంది, ఉదాహరణకు /24 నెట్‌వర్క్‌కు 24. చుక్కల రూపంలో IPv4 చిరునామా, prefix length టైప్ చేయండి, సమాధానం మీరు టైప్ చేస్తున్నప్పుడు కనిపిస్తుంది, కింద పట్టికలో subnet mask, broadcast చిరునామా, ఉపయోగించదగిన hostsతో.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>త్వరిత సమాధానం</h2>
+      <p>సబ్‌నెట్ IPv4 చిరునామాను ప్రిఫిక్స్ పొడవును ఉపయోగించి నెట్‌వర్క్ భాగం, హోస్ట్ భాగంగా విభజిస్తుంది. /24 ప్రిఫిక్స్‌తో 192.168.1.10 చిరునామా 192.168.1.0 నెట్‌వర్క్‌లో ఉంటుంది, బ్రాడ్‌కాస్ట్ 192.168.1.255, ఉపయోగించగల హోస్ట్‌లు 254. మీ సబ్‌నెట్ లెక్కించడానికి టూల్‌లో చిరునామా, ప్రిఫిక్స్ నమోదు చేయండి.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>subnet అంటే ఏమిటి, చిరునామాలు ఎలా కనుగొనబడతాయి</h2>
+      <p>సబ్‌నెట్ IPv4 చిరునామాను ప్రిఫిక్స్ పొడవును ఉపయోగించి నెట్‌వర్క్ భాగం, హోస్ట్ భాగంగా విభజిస్తుంది. సబ్‌నెట్ మాస్క్‌లో ప్రిఫిక్స్ పొడవుకు 1 bits, ఆ తర్వాత 0 bits ఉంటాయి, కాబట్టి /24 మాస్క్ 255.255.255.0. నెట్‌వర్క్ చిరునామా అంటే చిరునామా AND సబ్‌నెట్ మాస్క్, రెండింటిలో 1 ఉన్న bits మాత్రమే ఉంచుతుంది. బ్రాడ్‌కాస్ట్ చిరునామా అంటే నెట్‌వర్క్ OR సబ్‌నెట్ మాస్క్ యొక్క NOT. /24 ప్రిఫిక్స్‌తో 192.168.1.10 కోసం, నెట్‌వర్క్ అంటే 192.168.1.10 AND 255.255.255.0, అది 192.168.1.0, బ్రాడ్‌కాస్ట్ అంటే 192.168.1.0 OR 0.0.0.255, అది 192.168.1.255.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>ఉపయోగించదగిన hosts: 256 కాదు, 254 ఎందుకు</h2>
+      <p>ఉపయోగించదగిన hostలు network, broadcast చిరునామా మధ్య చిరునామాలు. రెండు చిరునామాలు పక్కన పెట్టబడ్డాయి: network చిరునామా స్వయంగా, 192.168.1.0, broadcast చిరునామా, 192.168.1.255. వాటి మధ్య 254 చిరునామాలు, 192.168.1.1 నుంచి 192.168.1.254 వరకు, పరికరాలకు ఇవ్వవచ్చు. మొదటి ఉపయోగించదగిన host network చిరునామా ప్లస్ 1, చివరిది broadcast చిరునామా మైనస్ 1, మీ ఫలితం కింద పట్టిక రెండింటినీ చూపుతుంది. prefix పొడవు అంటే చిరునామా network భాగంలో bits సంఖ్య. /24 మొదటి 24 bitsను networkగా ఉంచుతుంది, hostలకు 8 bits వదిలివేస్తుంది, అది 256 చిరునామాలు, /16 hostలకు 16 bits వదిలివేస్తుంది, లేదా 65,536 చిరునామాలు.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>పరిమితులు: IPv4 మాత్రమే, చెల్లుబాటు అయ్యే చిరునామాలు మాత్రమే</h2>
+      <p>ఈ పేజీ IPv4 మాత్రమే కవర్ చేస్తుంది, 192.168.1.10 వంటి చుక్కల రూపంలో. IPv6 చిరునామాలు వేరే రూపాన్ని ఉపయోగిస్తాయి, ఇక్కడ ఆమోదించబడవు. చిరునామా నాలుగు భాగాలలో ప్రతిది 0 నుంచి 255 వరకు పూర్ణ సంఖ్యగా ఉండాలి, prefix 0 నుంచి 32 వరకు ఉండాలి. మీరు చెల్లుబాటు కాని చిరునామాను టైప్ చేస్తే, ఉదాహరణకు 999.1.1.1, పేజీ ఫలితానికి బదులుగా సందేశాన్ని చూపుతుంది. లెక్క మీ సొంత పరికరంలో మీ బ్రౌజర్‌లో నడుస్తుంది, మీరు టైప్ చేసే చిరునామా ఎక్కడికీ పంపబడదు.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>worked example: 192.168.1.10/24</h2>
+      <ol class="steps">
+        <li>Subnet mask /24 కోసం: 255.255.255.0.</li>
+        <li>Network: 192.168.1.10 AND 255.255.255.0 అంటే 192.168.1.0.</li>
+        <li>బ్రాడ్‌కాస్ట్: 192.168.1.0 OR 0.0.0.255 అంటే 192.168.1.255.</li>
+        <li>ఉపయోగించదగిన hosts: 256 మైనస్ 2 అంటే 254, 192.168.1.1 నుంచి 192.168.1.254 వరకు.</li>
+        <li class="ans">సమాధానం: 192.168.1.0/24. టూల్‌లో ప్రయత్నించండి: 192.168.1.10, 24 నమోదు చేయండి, ఫలిత వరుస 192.168.1.0/24 చూపుతుంది.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>తరచుగా అడిగే ప్రశ్నలు</h2>
+      <details>
+        <summary>/24లో 256 కాకుండా 254 ఉపయోగించదగిన hosts ఎందుకు ఉన్నాయి?</summary>
+        <p>రెండు చిరునామాలు పక్కన పెట్టబడ్డాయి కాబట్టి: నెట్‌వర్క్ చిరునామా (192.168.1.0), బ్రాడ్‌కాస్ట్ చిరునామా (192.168.1.255). వాటి మధ్య 254 చిరునామాలు, 192.168.1.1 నుంచి 192.168.1.254 వరకు, పరికరాలకు ఇవ్వవచ్చు.</p>
+      </details>
+      <details>
+        <summary>prefix length అంటే ఏమిటి?</summary>
+        <p>అది చిరునామాలో network భాగంలోని bits సంఖ్య. /24 మొదటి 24 bitsను networkగా ఉంచి hostsకు 8 bits వదులుతుంది, అది 256 చిరునామాలు. /16 hostsకు 16 bits వదులుతుంది, అంటే 65,536 చిరునామాలు.</p>
+      </details>
+      <details>
+        <summary>ఇది IPv6 కోసం పనిచేస్తుందా?</summary>
+        <p>లేదు. ఈ పేజీ IPv4 మాత్రమే కవర్ చేస్తుంది, 192.168.1.10 వంటి చుక్కల రూపంలో. IPv6 చిరునామాలు వేరే రూపాన్ని ఉపయోగిస్తాయి, ఇక్కడ అంగీకరించబడవు.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>కాలిక్యులేటర్‌ను ఉపయోగించండి</h2>
+      <p class="small">మీ సొంత సంఖ్యలతో లెక్కించండి — ఉచితం, సైన్-అప్ లేదు:</p>
+      <ul class="related">
+        <li><a href="/te/everyday/subnet-calculator/">Subnet Calculator<span class="d">IPv4 subnetకు network చిరునామా, broadcast చిరునామా, ఉపయోగించదగిన hosts.</span><span class="u mono">calculatorly.online/everyday/subnet-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/te/guides/">← అన్ని గైడ్‌లు</a> · <a href="/te/everyday/">మరిన్ని రోజువారీ కాలిక్యులేటర్లు</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="ఫుటర్">
+      <a href="../../about/">గురించి</a>
+      <a href="../../contact/">సంప్రదించండి</a>
+      <a href="../../privacy/">గోప్యత</a>
+      <a href="../../terms/">నిబంధనలు</a>
+      <a href="../../disclaimer/">నిరాకరణ</a>
+    </nav>
+    <span>Calculatorly — ఉచిత కాలిక్యులేటర్లు, సైన్-అప్ లేదు. calculatorly.online డొమైన్ కొనబడింది; హోస్టింగ్ వేరు.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

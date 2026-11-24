@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="vaalea" />
+<title>IRR-laskuri | Calculatorly</title>
+<meta name="description" content="Laske sisäinen korkokanta kassavirroista — kaava, työstetty esimerkki ja erittely. Ilmainen, ei rekisteröitymistä, vastaukset kirjoittaessasi." />
+<link rel="canonical" href="https://calculatorly.online/fi/money/irr-calculator/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/money/irr-calculator/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/money/irr-calculator/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/money/irr-calculator/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/money/irr-calculator/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/money/irr-calculator/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/money/irr-calculator/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/money/irr-calculator/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/money/irr-calculator/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/money/irr-calculator/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/money/irr-calculator/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/money/irr-calculator/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/money/irr-calculator/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/money/irr-calculator/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/money/irr-calculator/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/money/irr-calculator/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/money/irr-calculator/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/money/irr-calculator/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/money/irr-calculator/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/money/irr-calculator/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/money/irr-calculator/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/money/irr-calculator/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/money/irr-calculator/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/money/irr-calculator/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/money/irr-calculator/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/money/irr-calculator/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/money/irr-calculator/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/money/irr-calculator/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/money/irr-calculator/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/money/irr-calculator/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/money/irr-calculator/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/money/irr-calculator/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/money/irr-calculator/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"IRR-laskuri","url":"https://calculatorly.online/money/irr-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Mikä tahansa (verkkoselain)","browserRequirements":"Vaatii JavaScriptin","offers":{"@type":"Tarjous","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organisaatio","name":"Calculatorly","url":"https://calculatorly.online/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Etusivu","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Raha","item":"https://calculatorly.online/money/"},{"@type":"ListItem","position":3,"name":"IRR-laskuri","item":"https://calculatorly.online/money/irr-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Kysymys","name":"Mitä sisäinen korkokanta tarkoittaa selkein sanoin?","acceptedAnswer":{"@type":"Vastaus","text":"Se on sijoituksen ansaitsema vuosituotto, kun rahan ajoitus otetaan huomioon. Aikaisin saatu raha lasketaan enemmän kuin myöhään saatu raha, koska sitä voidaan käyttää aikaisemmin. IRR on yksittäinen vuosikorko, joka saa kaikki virrat tasapainottumaan."}},{"@type":"Kysymys","name":"Miksi ensimmäinen kassavirta on negatiivinen luku?","acceptedAnswer":{"@type":"Vastaus","text":"Koska se on rahaa ulos — sijoittamasi määrä. Myöhemmät virrat ovat rahaa sisään, joten ne ovat positiivisia. Laskuri tarvitsee tuon miinusmerkin erottaakseen sijoituksen tuotoista. Jos ensimmäinen virta ei ole negatiivinen, se näyttää selkeän viestin."}},{"@type":"Kysymys","name":"Entä jos kassavirrat eivät koskaan muutu negatiivisesta positiiviseksi?","acceptedAnswer":{"@type":"Vastaus","text":"Silloin sisäistä korkokantaa ei ole olemassa, ja laskuri sanoo niin selkeästi keksityn luvun antamisen sijaan. Esimerkiksi jos jokainen virta on positiivinen, ei ole sijoitusta, josta ansaita tuottoa; jos jokainen virta on negatiivinen, raha ei koskaan palaa."}},{"@type":"Kysymys","name":"Voiko sijoituksella olla useampi kuin yksi IRR?","acceptedAnswer":{"@type":"Vastaus","text":"Kyllä, jos kassavirrat vaihtavat merkkiä useammin kuin kerran — esimerkiksi raha menee ulos, tulee sisään, ja menee sitten ulos uudelleen. Siinä tapauksessa useampi kuin yksi korko voi tasapainottaa virrat, ja tämä laskuri antaa ensimmäisen, jonka se löytää. Useimmat yksinkertaiset sijoitukset vaihtavat merkkiä vain kerran, joten niillä on yksi IRR."}},{"@type":"Kysymys","name":"Miten IRR eroaa ROI:sta?","acceptedAnswer":{"@type":"Vastaus","text":"ROI katsoo vain kokonaisvoittoa sijoitettua summaa vastaan, eikä huomioi, milloin raha saapuu. IRR ottaa ajoituksen huomioon: aikaisin takaisin saatu raha on arvokkaampaa kuin myöhään takaisin saatu raha. Tämän sivuston ROI-laskuri tekee yksinkertaisen kokonaisvoittolaskun."}},{"@type":"Kysymys","name":"Onko tämä laskuri ilmainen, ja pitääkö minun rekisteröityä?","acceptedAnswer":{"@type":"Vastaus","text":"Kyllä, se on ilmainen, eikä rekisteröitymistä tarvita. Mitään ei ladata: lasku toimii selaimessasi omalla laitteellasi, eikä kirjoittamiasi lukuja lähetetä minnekään."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Miten käyttää IRR-laskuria","step":[{"@type":"HowToStep","position":1,"text":"Kirjoita kassavirrat järjestyksessä, yksi vuodessa, pilkuilla eroteltuina. Ensimmäinen virta on sijoitettu raha, joten kirjoita se negatiivisena lukuna — esimerkiksi -1000, 300, 400, 500."},{"@type":"HowToStep","position":2,"text":"Laske-painiketta ei ole — vastaus näkyy kirjoittaessasi. Lue tuottokorko tulosriviltä, pyöristettynä puolikkaasta ylöspäin 4 desimaaliin."},{"@type":"HowToStep","position":3,"text":"Katso tuloksen alla oleva palkki ja taulukko (kohta 5 alla) nähdäksesi rahat sisään, rahat ulos ja nettovoiton."}]}</script>
+</head>
+<body class="hub-money">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Laskuri<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Jokainen laskuri, laskettuna kokonaan.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../money/irr-calculator/" hreflang="en">English</a> · <a href="../../../fr/money/irr-calculator/" hreflang="fr">Français</a> · <a href="../../../de/money/irr-calculator/" hreflang="de">Deutsch</a> · <a href="../../../no/money/irr-calculator/" hreflang="no">Norsk</a> · <a href="../../../da/money/irr-calculator/" hreflang="da">Dansk</a> · <a href="../../../nl/money/irr-calculator/" hreflang="nl">Nederlands</a> · <a href="../../../sv/money/irr-calculator/" hreflang="sv">Svenska</a> · <a href="./" hreflang="fi" aria-current="true">Suomi</a> · <a href="../../../ja/money/irr-calculator/" hreflang="ja">日本語</a> · <a href="../../../es/money/irr-calculator/" hreflang="es">Español</a> · <a href="../../../it/money/irr-calculator/" hreflang="it">Italiano</a> · <a href="../../../ko/money/irr-calculator/" hreflang="ko">한국어</a> · <a href="../../../pt/money/irr-calculator/" hreflang="pt">Português</a> · <a href="../../../pl/money/irr-calculator/" hreflang="pl">Polski</a> · <a href="../../../hi/money/irr-calculator/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/money/irr-calculator/" hreflang="ur">اردو</a> · <a href="../../../id/money/irr-calculator/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/money/irr-calculator/" hreflang="fil">Filipino</a> · <a href="../../../vi/money/irr-calculator/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/money/irr-calculator/" hreflang="ar">العربية</a> · <a href="../../../he/money/irr-calculator/" hreflang="he">עברית</a> · <a href="../../../ru/money/irr-calculator/" hreflang="ru">Русский</a> · <a href="../../../tr/money/irr-calculator/" hreflang="tr">Türkçe</a> · <a href="../../../cs/money/irr-calculator/" hreflang="cs">Čeština</a> · <a href="../../../hu/money/irr-calculator/" hreflang="hu">Magyar</a> · <a href="../../../ro/money/irr-calculator/" hreflang="ro">Română</a> · <a href="../../../el/money/irr-calculator/" hreflang="el">Ελληνικά</a> · <a href="../../../th/money/irr-calculator/" hreflang="th">ไทย</a> · <a href="../../../ms/money/irr-calculator/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/money/irr-calculator/" hreflang="bn">বাংলা</a> · <a href="../../../ta/money/irr-calculator/" hreflang="ta">தமிழ்</a> · <a href="../../../te/money/irr-calculator/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Murupolku">
+      <ol>
+        <li><a href="/fi/">Etusivu</a></li>
+        <li><a href="/fi/money/">Raha</a></li>
+        <li aria-current="page">IRR-laskuri</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Keskus: Raha</span>
+    
+    <h1>IRR-laskuri</h1>
+
+    <section class="tool" aria-label="IRR-laskuri-työkalu">
+      <p class="tool-q">Mikä on näiden kassavirtojen sisäinen korkokanta?</p>
+      <div class="fields">
+      <div class="field">
+        <label for="in-flows">Kassavirrat, yksi vuodessa, pilkuilla eroteltuna (ensimmäinen on sijoitettu raha negatiivisena lukuna)</label>
+        <input id="in-flows" type="text" value="-1000, 300, 400, 500" autocomplete="off" />
+      </div>
+      </div>
+
+      <div class="result-wrap" aria-live="polite">
+        <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
+        <div class="result-label">Tulos</div>
+        <div class="result" id="result">8.8963%</div>
+        <div class="result-sentence" id="sentence">Kassavirrat -1,000.00, 300.00, 400.00, 500.00 antavat sisäiseksi korkokannaksi 8.8963% vuodessa.</div>
+        <p class="msg" id="msg" hidden></p>
+      </div>
+      <ol class="howto">
+        <li><strong>Kirjoita kassavirrat järjestyksessä, yksi vuodessa, pilkuilla eroteltuina. Ensimmäinen virta on sijoitettu raha, joten kirjoita se negatiivisena lukuna — esimerkiksi -1000, 300, 400, 500.</strong></li>
+        <li><strong>Laske-painiketta ei ole — vastaus näkyy kirjoittaessasi. Lue tuottokorko tulosriviltä, pyöristettynä puolikkaasta ylöspäin 4 desimaaliin.</strong></li>
+        <li><strong>Katso tuloksen alla oleva palkki ja taulukko (kohta 5 alla) nähdäksesi rahat sisään, rahat ulos ja nettovoiton.</strong></li>
+      </ol>
+      <p class="limit-note"><strong>Raja:</strong> Vähintään 2 kassavirtaa; kukin virta enintään 1,000,000,000,000; tyhjä syöte näyttää selkeän viestin. <strong>Pyöristys:</strong> jokainen tulos käyttää yhtä nimettyä oletusta — puolikkaasta ylöspäin 4 desimaaliin — vastauksessa, palkissa ja taulukossa. Tarkistettu-leima näkyy tuloslaatikossa vain, kun kelvollinen tulos näytetään.</p>
+    </section>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">2</span>Nopea vastaus</h2>
+      <p id="quick-answer">Sisäinen korkokanta on vuosikorko, joka saa kaikkien kassavirtojen nykyarvon olemaan yhteensä nolla. Esimerkiksi $1,000.00 sijoittaminen ja $300.00, $400.00 ja $500.00 saaminen kolmen vuoden aikana ansaitsee 8.8963% vuodessa. Kirjoita omat kassavirtasi yllä, sijoitus negatiivisena lukuna.</p>
+    </section>
+
+    <section class="part" aria-labelledby="formulaH">
+      <h2 id="formulaH"><span class="no">3</span>Kaava</h2>
+      <p>IRR on korko, joka tasapainottaa ulos menevän rahan sisään tulevaa rahaa vastaan, kun jokainen virta on diskontattu takaisin tähän päivään. Sille ei ole yksinkertaista kaavaa, joten laskuri löytää sen kaventamalla korkoa askel askeleelta:</p>
+      <div class="formula-box">
+        <strong>Sisäinen korkokanta — sanoin: vuosikorko r, joka tekee jokaisen kassavirran summasta jaettuna yhdellä plus r sen vuoden potenssiin yhtä kuin nolla.</strong>
+        <span class="sym">0 = CF0 + CF1 ÷ (1 + r) + CF2 ÷ (1 + r)² + CF3 ÷ (1 + r)³ + …</span>
+      </div>
+      <p class="small">Kaavan lähde: IRR:n vakio nettonykyarvon määritelmä, ratkaistuna puolittamalla (kaventamalla korkoa, kunnes nettonykyarvo on nolla). Mitään korkoa ei oteta mistään muualta — vain kirjoittamasi kassavirrat.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">4</span>Työstetty esimerkki: -1000, 300, 400, 500</h2>
+      <ol class="steps">
+        <li>Aloita kassavirroista: vuosi 0: -1,000.00 (sijoitettu), vuosi 1: 300.00, vuosi 2: 400.00, vuosi 3: 500.00.</li>
+        <li>Testaa korkoa 8.00%: 300.00 ÷ 1.08 + 400.00 ÷ 1.08² + 500.00 ÷ 1.08³ = 277.78 + 342.94 + 396.92 = 1,017.64, mikä on yli 1,000.00, joten todellinen korko on korkeampi.</li>
+        <li>Testaa korkoa 9.00%: 300.00 ÷ 1.09 + 400.00 ÷ 1.09² + 500.00 ÷ 1.09³ = 275.23 + 336.68 + 386.09 = 998.00, mikä on alle 1,000.00, joten todellinen korko on 8.00%:n ja 9.00%:n välillä.</li>
+        <li>Vaihteluvälin kaventaminen askel askeleelta antaa 8.8963%, jossa diskontatut virrat summautuvat täsmälleen 1,000.00:een.</li>
+        <li class="ans">Vastaus: sisäinen korkokanta on 8.8963% vuodessa.</li>
+      </ol>
+      <p class="small">Kokeile sitä yllä olevassa työkalussa: kirjoita -1000, 300, 400, 500, niin tulosrivi näyttää 8.8963%.</p>
+    </section>
+
+    <section class="part" aria-labelledby="chartH">
+      <h2 id="chartH"><span class="no">5</span>Tuloksesi, piirrettynä</h2>
+      <p>Tämä palkki ja taulukko piirretään yllä kirjoittamistasi luvuista. Muuta lukua, niin ne muuttuvat sen mukana.</p>
+      <div class="bar" role="img" id="bar" aria-label="Palkki näyttää tuottoprosentin, 100%:sta">
+        <div class="seg-a" style="width:8.9%"></div>
+        <div class="seg-b"></div>
+      </div>
+      <div class="bar-legend">
+        <span><span class="swatch a"></span><span id="legend-a">Sisäinen korkokanta: 8.8963%</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Nettovoitto: $200.00</span></span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Osa laskustasi</th><th scope="col" class="num">Arvo</th></tr></thead>
+          <tbody id="break-body">
+            <tr><td>Kassavirrat</td><td class="num">-1,000.00, 300.00, 400.00, 500.00</td></tr>
+            <tr><td>Raha sisään</td><td class="num">$1,200.00</td></tr>
+            <tr><td>Raha ulos</td><td class="num">$1,000.00</td></tr>
+            <tr><td>Nettovoitto</td><td class="num">$200.00</td></tr>
+            <tr><td>Sisäinen korkokanta</td><td class="num">8.8963%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Kysymyksiä IRR-laskurista</h2>
+      <details>
+        <summary>Mitä sisäinen korkokanta tarkoittaa selkein sanoin?</summary>
+        <p>Se on sijoituksen ansaitsema vuosituotto, kun rahan ajoitus otetaan huomioon. Aikaisin saatu raha lasketaan enemmän kuin myöhään saatu raha, koska sitä voidaan käyttää aikaisemmin. IRR on yksittäinen vuosikorko, joka saa kaikki virrat tasapainottumaan.</p>
+      </details>
+      <details>
+        <summary>Miksi ensimmäinen kassavirta on negatiivinen luku?</summary>
+        <p>Koska se on rahaa ulos — sijoittamasi määrä. Myöhemmät virrat ovat rahaa sisään, joten ne ovat positiivisia. Laskuri tarvitsee tuon miinusmerkin erottaakseen sijoituksen tuotoista. Jos ensimmäinen virta ei ole negatiivinen, se näyttää selkeän viestin.</p>
+      </details>
+      <details>
+        <summary>Entä jos kassavirrat eivät koskaan muutu negatiivisesta positiiviseksi?</summary>
+        <p>Silloin sisäistä korkokantaa ei ole olemassa, ja laskuri sanoo niin selkeästi keksityn luvun antamisen sijaan. Esimerkiksi jos jokainen virta on positiivinen, ei ole sijoitusta, josta ansaita tuottoa; jos jokainen virta on negatiivinen, raha ei koskaan palaa.</p>
+      </details>
+      <details>
+        <summary>Voiko sijoituksella olla useampi kuin yksi IRR?</summary>
+        <p>Kyllä, jos kassavirrat vaihtavat merkkiä useammin kuin kerran — esimerkiksi raha menee ulos, tulee sisään, ja menee sitten ulos uudelleen. Siinä tapauksessa useampi kuin yksi korko voi tasapainottaa virrat, ja tämä laskuri antaa ensimmäisen, jonka se löytää. Useimmat yksinkertaiset sijoitukset vaihtavat merkkiä vain kerran, joten niillä on yksi IRR.</p>
+      </details>
+      <details>
+        <summary>Miten IRR eroaa ROI:sta?</summary>
+        <p>ROI katsoo vain kokonaisvoittoa sijoitettua summaa vastaan, eikä huomioi, milloin raha saapuu. IRR ottaa ajoituksen huomioon: aikaisin takaisin saatu raha on arvokkaampaa kuin myöhään takaisin saatu raha. Tämän sivuston ROI-laskuri tekee yksinkertaisen kokonaisvoittolaskun.</p>
+      </details>
+      <details>
+        <summary>Onko tämä laskuri ilmainen, ja pitääkö minun rekisteröityä?</summary>
+        <p>Kyllä, se on ilmainen, eikä rekisteröitymistä tarvita. Mitään ei ladata: lasku toimii selaimessasi omalla laitteellasi, eikä kirjoittamiasi lukuja lähetetä minnekään.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="relatedH">
+      <h2 id="relatedH"><span class="no">7</span>Liittyvät työkalut</h2>
+      <p class="small">Lisää työkaluja, jotka sopivat tähän — jokaisella oma sivu, yksi tehtävä sivua kohden:</p>
+      <ul class="related">
+        <li><a href="../../guides/irr-guide/">Opi miten: Mikä on sijoituksen sisäinen korkokanta?<span class="d">Opi, mitä sisäinen korkokanta tarkoittaa, miten se löydetään, ja milloin sillä ei ole vastausta.</span><span class="u mono">calculatorly.online/guides/irr-guide/</span></a></li>
+        <li><a href="/fi/money/roi-calculator/">ROI-laskuri<span class="d">Voitto prosentteina sijoitetusta määrästä.</span><span class="u mono">calculatorly.online/money/roi-calculator/</span></a></li>
+        <li><a href="/fi/money/payback-period-calculator/">Takaisinmaksuajalaskuri<span class="d">Vuodet ja kuukaudet, kunnes sijoitus kannattaa.</span><span class="u mono">calculatorly.online/money/payback-period-calculator/</span></a></li>
+      </ul>
+    </section>
+
+    <section class="part" aria-labelledby="testsH">
+      <h2 id="testsH">Tunnetun vastauksen testitapaukset — suoritetaan reaaliajassa tällä sivulla</h2>
+      <p>Jokainen alla oleva testi lasketaan samalla koodilla kuin yllä oleva laskuri, heti kun tämä sivu latautuu, ja merkitään Läpäisty tai Hylätty tunnettua vastausta vastaan. Jos rivi näyttää koskaan Hylätty, sivu ei ole valmis.</p>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">Testi</th><th scope="col">Odotettu vastaus</th><th scope="col">Laskuri antoi</th><th scope="col">Tulos</th></tr></thead>
+          <tbody id="test-body">
+            <tr><td class="num" data-label="#">1</td><td data-label="Testi">Sijoita $100.00, saa $110.00 vuoden kuluttua</td><td class="num" data-label="Odotettu vastaus">10.0000%</td><td class="num" data-got data-label="Laskuri antoi">—</td><td data-label="Tulos"><span class="chip run" data-chip>KÄYNNISSÄ</span></td></tr>
+            <tr><td class="num" data-label="#">2</td><td data-label="Testi">Sijoita $100.00, saa $60.00 ja $60.00</td><td class="num" data-label="Odotettu vastaus">13.0662%</td><td class="num" data-got data-label="Laskuri antoi">—</td><td data-label="Tulos"><span class="chip run" data-chip>KÄYNNISSÄ</span></td></tr>
+            <tr><td class="num" data-label="#">3</td><td data-label="Testi">Sijoita $1,000.00, saa $300.00, $400.00, $500.00</td><td class="num" data-label="Odotettu vastaus">8.8963%</td><td class="num" data-got data-label="Laskuri antoi">—</td><td data-label="Tulos"><span class="chip run" data-chip>KÄYNNISSÄ</span></td></tr>
+            <tr><td class="num" data-label="#">4</td><td data-label="Testi">Sijoita $5,000.00, saa $1,500.00, $2,000.00, $2,500.00, $1,000.00</td><td class="num" data-label="Odotettu vastaus">15.3221%</td><td class="num" data-got data-label="Laskuri antoi">—</td><td data-label="Tulos"><span class="chip run" data-chip>KÄYNNISSÄ</span></td></tr>
+            <tr><td class="num" data-label="#">5</td><td data-label="Testi">Ei merkin vaihtoa: kaikki virrat positiivisia, joten IRR:ää ei ole olemassa</td><td class="num" data-label="Odotettu vastaus">Selkeä viesti: sisäistä korkokantaa ei ole olemassa</td><td class="num" data-got data-label="Laskuri antoi">—</td><td data-label="Tulos"><span class="chip run" data-chip>KÄYNNISSÄ</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px" id="test-summary">Testit ovat käynnissä…</p>
+    </section>
+
+    <section class="part" aria-labelledby="verdictH">
+      <h2 id="verdictH">Rakennustietue — tuomio tälle työkalulle</h2>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">Työkalu</th><th scope="col">Tuomio</th><th scope="col">Syöte → Tuloste</th><th scope="col">Kirjasto / menetelmä</th><th scope="col">Raja tai huomautus, joka näytetään sivulla</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="num" data-label="#">1</td>
+              <td data-label="Työkalu">IRR-laskuri</td>
+              <td data-label="Tuomio"><strong>Selain-tosi</strong></td>
+              <td data-label="Syöte → Tuloste">Luettelo vuosittaisista kassavirroista -&gt; sisäinen korkokanta</td>
+              <td data-label="Kirjasto / menetelmä">Ei kirjastoa. Tavallinen JavaScript-laskenta selaimessa</td>
+              <td data-label="Raja tai huomautus, joka näytetään sivulla">Vähintään 2 kassavirtaa; kukin virta enintään 1,000,000,000,000; tyhjä syöte näyttää selkeän viestin.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Raha-keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
+    </section>
+    <script type="application/json" id="tool-config">{"tool": "irr", "chart": "irr", "tests": [{"label": "Sijoita $100.00, saa $110.00 vuoden kuluttua", "inputs": {"flows": "-100, 110"}, "expect": "10.0000%"}, {"label": "Sijoita $100.00, saa $60.00 ja $60.00", "inputs": {"flows": "-100, 60, 60"}, "expect": "13.0662%"}, {"label": "Sijoita $1,000.00, saa $300.00, $400.00, $500.00", "inputs": {"flows": "-1000, 300, 400, 500"}, "expect": "8.8963%"}, {"label": "Sijoita $5,000.00, saa $1,500.00, $2,000.00, $2,500.00, $1,000.00", "inputs": {"flows": "-5000, 1500, 2000, 2500, 1000"}, "expect": "15.3221%"}, {"label": "Ei merkin vaihtoa: kaikki virrat positiivisia, joten IRR:ää ei ole olemassa", "inputs": {"flows": "100, 110"}, "expect_state": "virhe", "expect_text": "Selkeä viesti: sisäistä korkokantaa ei ole olemassa"}], "fields": ["virrat"]}</script>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Alatunniste">
+      <a href="../../about/">Tietoa</a>
+      <a href="../../contact/">Yhteystiedot</a>
+      <a href="../../privacy/">Tietosuoja</a>
+      <a href="../../terms/">Ehdot</a>
+      <a href="../../disclaimer/">Vastuuvapauslauseke</a>
+    </nav>
+    <span>Calculatorly — ilmaiset laskurit, ei rekisteröitymistä. Verkkotunnus calculatorly.online on ostettu; hosting on erillinen.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+<script src="../../assets/js/calculatorly.js"></script>
+<script src="../../assets/js/engines-s4.js"></script>
+</body>
+</html>

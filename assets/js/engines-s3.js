@@ -322,11 +322,22 @@ ENGINES["overtime"] = {
       },
       format: function (r) { return fmtMoney("USD", r.pay); },
       render: function (ctx, r) {
-        var countryName = r.country === "au" ? "Australia" : "the USA";
+        var otRate = 1.5 * r.rate;
+        var sent;
+        if (r.country === "au") {
+          var first2 = Math.min(r.otHours, 2), rest = Math.max(0, r.otHours - 2);
+          if (rest > 0) {
+            sent = "In Australia, " + fmtNum(r.otHours, 2) + " overtime hours pay " + fmtMoney("USD", r.pay) + ": the first " + fmtNum(first2, 2) + " hours at " + fmtMoney("USD", otRate) + " an hour (1.5 \u00d7 " + fmtMoney("USD", r.rate) + ") and the other " + fmtNum(rest, 2) + " hours at " + fmtMoney("USD", 2 * r.rate) + " an hour (2 \u00d7 " + fmtMoney("USD", r.rate) + ").";
+          } else {
+            sent = "In Australia, " + fmtNum(r.otHours, 2) + " overtime hours at " + fmtMoney("USD", otRate) + " an hour (1.5 \u00d7 " + fmtMoney("USD", r.rate) + ") pay " + fmtMoney("USD", r.pay) + ".";
+          }
+        } else {
+          sent = "In the USA, " + fmtNum(r.otHours, 2) + " overtime hours at " + fmtMoney("USD", otRate) + " an hour (1.5 \u00d7 " + fmtMoney("USD", r.rate) + ") pay " + fmtMoney("USD", r.pay) + ".";
+        }
         setResult({
           resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
           valid: true, resultText: this.format(r),
-          sentenceText: "In " + countryName + ", " + fmtNum(r.otHours, 2) + " overtime hours at " + fmtMoney("USD", r.rate) + " an hour pay " + fmtMoney("USD", r.pay) + "."
+          sentenceText: sent
         });
         renderBar(ctx.bar, r.hours > 0 ? r.otHours / r.hours * 100 : 0);
         ctx.legendA.textContent = "Overtime hours: " + fmtNum(r.otHours, 2);
@@ -334,6 +345,7 @@ ENGINES["overtime"] = {
         ctx.bar.setAttribute("aria-label", "Bar showing overtime hours out of the hours worked");
         renderTable(ctx.breakBody, [
           ["Hourly rate", fmtMoney("USD", r.rate)],
+          ["Overtime rate", fmtMoney("USD", otRate) + " an hour (1.5 \u00d7 " + fmtMoney("USD", r.rate) + ")"],
           ["Total hours worked", fmtNum(r.hours, 2)],
           ["Ordinary hours", fmtNum(r.ordinary, 2)],
           ["Overtime hours", fmtNum(r.otHours, 2)],
@@ -965,7 +977,7 @@ ENGINES["working-days-between"] = {
       setResult({
         resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
         valid: true, resultText: this.format(r),
-        sentenceText: "From " + fmtDate(r.start) + " to " + fmtDate(r.end) + " there are " + r.business + " business days, and with " + r.holidays + " public holidays taken off there are " + r.working + " working days."
+        sentenceText: "From " + fmtDate(r.start) + " to " + fmtDate(r.end) + " there are " + r.business + " " + pluralWord(r.business, "business day", "business days") + ", and with " + r.holidays + " " + pluralWord(r.holidays, "public holiday", "public holidays") + " taken off there are " + r.working + " " + pluralWord(r.working, "working day", "working days") + "."
       });
       renderBar(ctx.bar, r.business > 0 ? r.working / r.business * 100 : 0);
       ctx.legendA.textContent = "Working days: " + r.working;

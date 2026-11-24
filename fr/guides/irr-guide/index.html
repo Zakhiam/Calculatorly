@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="léger" />
+<title>Guide du TRI : le taux de rendement interne expliqué | Calculatorly</title>
+<meta name="description" content="Apprenez ce que signifie le taux de rendement interne, comment on le trouve, et quand il n&amp;#x27;a pas de réponse." />
+<link rel="canonical" href="https://calculatorly.online/fr/guides/irr-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/irr-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/irr-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/irr-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/irr-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/irr-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/irr-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/irr-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/irr-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/irr-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/irr-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/irr-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/irr-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/irr-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/irr-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/irr-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/irr-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/irr-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/irr-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/irr-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/irr-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/irr-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/irr-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/irr-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/irr-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/irr-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/irr-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/irr-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/irr-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/irr-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/irr-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/irr-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/irr-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Quel est le taux de rendement interne d'un investissement ?","item":"https://calculatorly.online/guides/irr-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Que signifie le taux de rendement interne en mots simples ?","acceptedAnswer":{"@type":"Réponse","text":"C'est le rendement annuel qu'un investissement rapporte, une fois le moment de l'argent pris en compte. L'argent reçu tôt compte plus que l'argent reçu tard, car il peut être utilisé plus tôt. Le TRI est le taux annuel unique qui équilibre tous les flux."}},{"@type":"Question","name":"Pourquoi le premier flux de trésorerie est-il un nombre négatif ?","acceptedAnswer":{"@type":"Réponse","text":"Car c'est de l'argent qui sort, le montant que vous investissez. Les flux suivants sont de l'argent qui entre : ils sont donc positifs. La calculatrice a besoin de ce signe moins pour distinguer l'investissement des rendements. Si le premier flux n'est pas négatif, elle affiche un message clair."}},{"@type":"Question","name":"En quoi le TRI diffère-t-il du ROI ?","acceptedAnswer":{"@type":"Réponse","text":"Le ROI ne regarde que le gain total par rapport au montant investi, et ignore le moment où l'argent arrive. Le TRI tient compte du calendrier : l'argent récupéré tôt vaut plus que l'argent récupéré tard. Le calculateur de ROI de ce site fait la simple somme du gain total."}}]}</script>
+</head>
+<body class="hub-money">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Calculatrice<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Chaque calculateur, calculé en entier.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/irr-guide/" hreflang="en">English</a> · <a href="./" hreflang="fr" aria-current="true">Français</a> · <a href="../../../de/guides/irr-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/irr-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/irr-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/irr-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/irr-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/irr-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/irr-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/irr-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/irr-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/irr-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/irr-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/irr-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/irr-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/irr-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/irr-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/irr-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/irr-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/irr-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/irr-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/irr-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/irr-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/irr-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/irr-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/irr-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/irr-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/irr-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/irr-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/irr-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/irr-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/irr-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Fil d&amp;#x27;Ariane">
+      <ol>
+        <li><a href="/fr/">Accueil</a></li>
+        <li><a href="/fr/guides/">Guides</a></li>
+        <li aria-current="page">Quel est le taux de rendement interne d'un investissement ?</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Rubrique : Argent</span>
+
+    <h1>Quel est le taux de rendement interne d'un investissement ?</h1>
+    <p class="lede">Le TRI est le rendement annuel qu'un investissement rapporte, une fois prise en compte la date des mouvements d'argent. L'argent reçu tôt compte plus que l'argent reçu tard, parce qu'on peut l'utiliser plus tôt. Le TRI est le taux annuel unique qui équilibre tous les flux. Il n'existe pas de formule simple pour le calculer, donc la calculatrice le trouve en resserrant le taux étape par étape. Saisissez les flux dans l'ordre, un par année, séparés par des virgules. Le premier flux est l'argent investi, donc saisissez-le en nombre négatif, par exemple -1000, 300, 400, 500. Il faut au moins 2 flux de trésorerie, et chaque flux peut aller jusqu'à 1,000,000,000,000. Le résultat est arrondi à 4 décimales, moitié supérieure.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Réponse rapide</h2>
+      <p>Le taux de rentabilité interne est le taux annuel qui fait que la valeur actuelle de tous les flux de trésorerie totalise zéro. Par exemple, investir 1,000.00 et recevoir 300.00, 400.00 et 500.00 sur trois ans rapporte 8.8963 % par an. Saisissez vos propres flux de trésorerie dans la calculatrice, avec l'investissement en nombre négatif.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>La formule en mots simples</h2>
+      <p>Le TRI est le taux annuel r qui fait que la somme de chaque flux de trésorerie divisé par un plus r à la puissance de son année est égale à zéro. En symboles, 0 = CF0 + CF1 / (1 + r) + CF2 / (1 + r) au carré + CF3 / (1 + r) au cube, et ainsi de suite. La calculatrice le résout par dichotomie, en resserrant le taux jusqu'à ce que la valeur actuelle nette soit zéro. Aucun taux n'est pris ailleurs : seuls les flux de trésorerie que vous saisissez sont utilisés.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Comment l'exemple détaillé est réduit</h2>
+      <p>Commencez avec les flux de trésorerie : année 0 : -1,000.00 (investi), année 1 : 300.00, année 2 : 400.00, année 3 : 500.00. Testez un taux de 8.00 % : 300.00 / 1.08 + 400.00 / 1.08 au carré + 500.00 / 1.08 au cube = 277.78 + 342.94 + 396.92 = 1,017.64, soit au-dessus de 1,000.00, donc le vrai taux est plus élevé. Testez un taux de 9.00 % : 300.00 / 1.09 + 400.00 / 1.09 au carré + 500.00 / 1.09 au cube = 275.23 + 336.68 + 386.09 = 998.00, soit en dessous de 1,000.00, donc le vrai taux est entre 8.00 % et 9.00 %. En resserrant la plage étape par étape, on obtient 8.8963 %, où les flux actualisés totalisent exactement 1,000.00.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Quand il n'y a pas de TRI, et en quoi le TRI diffère du ROI</h2>
+      <p>Si les flux de trésorerie ne passent jamais du négatif au positif, aucun taux de rendement interne n'existe, et le calculateur le dit clairement au lieu de donner un nombre inventé. Par exemple, si tous les flux sont positifs, il n'y a pas d'investissement sur lequel gagner un rendement ; si tous les flux sont négatifs, l'argent ne revient jamais. Si le premier flux n'est pas négatif, le calculateur affiche un message clair, car il a besoin de ce signe moins pour distinguer l'investissement des rendements. Un investissement peut avoir plusieurs TRI si les flux de trésorerie changent de signe plus d'une fois, par exemple l'argent sort, rentre, puis ressort. Dans ce cas, plusieurs taux peuvent équilibrer les flux, et ce calculateur donne le premier qu'il trouve. Le ROI ne regarde que le gain total par rapport au montant investi, et ignore quand l'argent arrive. Le TRI tient compte du moment : l'argent reçu tôt vaut plus que l'argent reçu tard.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Exemple détaillé : -1000, 300, 400, 500</h2>
+      <ol class="steps">
+        <li>Commencez avec les flux de trésorerie : année 0 : -1,000.00 (investi), année 1 : 300.00, année 2 : 400.00, année 3 : 500.00.</li>
+        <li>Test à 8.00 % : les retours actualisés totalisent 1,017.64, au-dessus de 1,000.00, donc le vrai taux est plus élevé.</li>
+        <li>Test à 9.00 % : les retours actualisés totalisent 998.00, en dessous de 1,000.00, donc le vrai taux est entre 8.00 % et 9.00 %.</li>
+        <li class="ans">Réponse : en réduisant la plage étape par étape, on obtient un taux de rendement interne de 8.8963 % par an. Saisissez -1000, 300, 400, 500 dans le calculateur de TRI et la ligne de résultat affiche 8.8963%.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Questions fréquemment posées</h2>
+      <details>
+        <summary>Que signifie le taux de rendement interne en mots simples ?</summary>
+        <p>C'est le rendement annuel qu'un investissement rapporte, une fois le moment de l'argent pris en compte. L'argent reçu tôt compte plus que l'argent reçu tard, car il peut être utilisé plus tôt. Le TRI est le taux annuel unique qui équilibre tous les flux.</p>
+      </details>
+      <details>
+        <summary>Pourquoi le premier flux de trésorerie est-il un nombre négatif ?</summary>
+        <p>Car c'est de l'argent qui sort, le montant que vous investissez. Les flux suivants sont de l'argent qui entre : ils sont donc positifs. La calculatrice a besoin de ce signe moins pour distinguer l'investissement des rendements. Si le premier flux n'est pas négatif, elle affiche un message clair.</p>
+      </details>
+      <details>
+        <summary>En quoi le TRI diffère-t-il du ROI ?</summary>
+        <p>Le ROI ne regarde que le gain total par rapport au montant investi, et ignore le moment où l'argent arrive. Le TRI tient compte du calendrier : l'argent récupéré tôt vaut plus que l'argent récupéré tard. Le calculateur de ROI de ce site fait la simple somme du gain total.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Utiliser le calculateur</h2>
+      <p class="small">Calculez avec vos propres chiffres — gratuit, sans inscription :</p>
+      <ul class="related">
+        <li><a href="/fr/money/irr-calculator/">Calculateur de TRI<span class="d">Taux de rendement annuel d'un investissement à partir de ses flux de trésorerie.</span><span class="u mono">calculatorly.online/money/irr-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/fr/guides/">← Tous les guides</a> · <a href="/fr/money/">Plus de calculateurs d'argent</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Pied de page">
+      <a href="../../about/">À propos</a>
+      <a href="../../contact/">Contact</a>
+      <a href="../../privacy/">Confidentialité</a>
+      <a href="../../terms/">Conditions</a>
+      <a href="../../disclaimer/">Avertissement</a>
+    </nav>
+    <span>Calculatorly — des calculatrices gratuites, sans inscription. Le domaine calculatorly.online est acheté ; l'hébergement est séparé.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

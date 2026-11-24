@@ -17,7 +17,8 @@ var LIMIT = 1000000000000; /* 1 trillion, stated on the tool pages */
 function roundHalfUp(value, decimals) {
   var d = Math.pow(10, decimals);
   var sign = value < 0 ? -1 : 1;
-  return sign * Math.round(Math.abs(value) * d + 1e-9) / d;
+  var out = sign * Math.round(Math.abs(value) * d + 1e-9) / d;
+  return out === 0 ? 0 : out; /* never return -0: a zero amount prints $0.00, not $-0.00 */
 }
 
 /* Format a number with thousands separators and 2 decimal places. */
@@ -382,7 +383,8 @@ function amortSchedule(P, annualPct, years) {
   var yearly = [], first = [];
   for (var m = 1; m <= n; m++) {
     var i = bal * r, pr = p - i;
-    bal -= pr; totI += i; yi += i; yp += pr;
+    bal -= pr; if (m === n) bal = 0; /* final balance is exactly zero, never a hair below it */
+    totI += i; yi += i; yp += pr;
     if (m <= 12) first.push({ month: m, interest: i, principal: pr, balance: bal });
     if (m % 12 === 0) { yearly.push({ year: m / 12, interest: yi, principal: yp, balance: bal }); yi = 0; yp = 0; }
   }
@@ -932,8 +934,10 @@ function wireTool() {
     bar: document.getElementById("bar"),
     legendA: document.getElementById("legend-a"),
     legendB: document.getElementById("legend-b"),
-    breakBody: document.getElementById("break-body")
+    breakBody: document.getElementById("break-body"),
+    quick: document.getElementById("quick-answer")
   };
+  ctx.quickStatic = ctx.quick ? ctx.quick.textContent : "";
   var anyField = false;
   fieldIds.forEach(function (id) { if (inputs[id]) anyField = true; });
   if (!anyField) return;
@@ -971,10 +975,25 @@ function wireTool() {
     return engine.computeInputs ? engine.computeInputs(vals) : engine.compute(vals);
   }
 
+  function updateQuick() {
+    /* Quick answer shows the visitor's own live result first, then the
+       static explainer. Countdown and Dice re-roll every render, so they
+       keep the static text. Empty/invalid input restores the static text. */
+    if (!ctx.quick) return;
+    var s = ctx.sentence ? ctx.sentence.textContent : "";
+    var skip = (config.tool === "countdown" || config.tool === "dice-random");
+    if (skip || !s || s === "Type your numbers above and the answer appears here.") {
+      ctx.quick.textContent = ctx.quickStatic;
+      return;
+    }
+    ctx.quick.textContent = "Your answer: " + s + " " + ctx.quickStatic;
+  }
+
   function render() {
     var r = compute(collectVals());
-    if (r.state !== "ok") { showState(r.state, r.message); return; }
+    if (r.state !== "ok") { showState(r.state, r.message); updateQuick(); return; }
     engine.render(ctx, r);
+    updateQuick();
   }
   ctx.rerender = render;
 
@@ -1048,17 +1067,24 @@ function runTests(config, engine) {
 function wireSearch() {
   var input = document.getElementById("tool-search");
   if (!input) return;
+  var form = document.getElementById("tool-search-form");
   var items = Array.prototype.slice.call(document.querySelectorAll("[data-tool-item]"));
   var sections = Array.prototype.slice.call(document.querySelectorAll("[data-hub-section]"));
   var countEl = document.getElementById("search-count");
   var timer = null;
   function apply() {
     var q = input.value.trim().toLowerCase();
+    var seen = {};
     var shown = 0;
     items.forEach(function (item) {
       var hit = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
       item.hidden = !hit;
-      if (hit) shown++;
+      if (hit) {
+        /* Featured and hub lists show the same tool twice: count it once. */
+        var a = item.querySelector("a");
+        var key = a ? a.getAttribute("href") : item.textContent;
+        if (!seen[key]) { seen[key] = true; shown++; }
+      }
     });
     sections.forEach(function (sec) {
       var anyVisible = sec.querySelectorAll("[data-tool-item]:not([hidden])").length > 0;
@@ -1067,11 +1093,38 @@ function wireSearch() {
     if (countEl) {
       countEl.textContent = q ? (shown + (shown === 1 ? " tool matches " : " tools match ") + "\u201C" + input.value.trim() + "\u201D.") : "";
     }
+    return shown;
+  }
+  function focusFirstMatch() {
+    var first = null;
+    items.forEach(function (item) {
+      if (!first && !item.hidden) first = item.querySelector("a");
+    });
+    if (first) first.focus();
   }
   input.addEventListener("input", function () {
     if (timer) clearTimeout(timer);
     timer = setTimeout(apply, 250);
   });
+  /* Enter (form submit) applies the filter at once and moves focus to the
+     first matching tool, instead of doing nothing. */
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (timer) clearTimeout(timer);
+      apply();
+      focusFirstMatch();
+    });
+  } else {
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (timer) clearTimeout(timer);
+        apply();
+        focusFirstMatch();
+      }
+    });
+  }
 }
 
 /* ---------- stacked table labels for small screens ---------- */

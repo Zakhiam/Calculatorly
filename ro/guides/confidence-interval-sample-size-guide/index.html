@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="ușor" />
+<title>Intervale de încredere și mărimea eșantionului | Calculatorly</title>
+<meta name="description" content="Învață cum se construiește un interval de încredere dintr-un eșantion și câte persoane să chestionezi pentru o încredere și o marjă de eroare alese." />
+<link rel="canonical" href="https://calculatorly.online/ro/guides/confidence-interval-sample-size-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Acasă","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Ghiduri","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Intervalele de încredere și mărimea eșantionului explicate","item":"https://calculatorly.online/guides/confidence-interval-sample-size-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Întrebare","name":"Ce înseamnă un interval de încredere de 95%?","acceptedAnswer":{"@type":"Răspuns","text":"Înseamnă că dacă aceeași eșantionare s-ar repeta de multe ori, aproximativ 95 din 100 dintre intervalele calculate astfel ar conține media adevărată. Nu înseamnă că există o șansă de 95% ca acest interval să o conțină: media adevărată este fixă, iar intervalul este estimarea."}},{"@type":"Întrebare","name":"De ce un eșantion mai mare dă un interval mai îngust?","acceptedAnswer":{"@type":"Răspuns","text":"Deoarece eroarea standard este abaterea standard împărțită la rădăcina pătrată a mărimii eșantionului. Un eșantion mai mare împarte la un număr mai mare, deci eroarea standard și marja de eroare se micșorează, iar intervalul se îngustează."}},{"@type":"Întrebare","name":"De ce formula mărimii eșantionului presupune că jumătate dintre oameni răspund într-un fel și jumătate în celălalt?","acceptedAnswer":{"@type":"Răspuns","text":"Deoarece o împărțire 50-50 este cel mai greu caz de măsurat, deci are nevoie de cel mai mare eșantion."}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Calculator<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Fiecare calculator, calculat în întregime.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/confidence-interval-sample-size-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/confidence-interval-sample-size-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/confidence-interval-sample-size-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/confidence-interval-sample-size-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/confidence-interval-sample-size-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/confidence-interval-sample-size-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/confidence-interval-sample-size-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/confidence-interval-sample-size-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/confidence-interval-sample-size-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/confidence-interval-sample-size-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/confidence-interval-sample-size-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/confidence-interval-sample-size-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/confidence-interval-sample-size-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/confidence-interval-sample-size-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/confidence-interval-sample-size-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/confidence-interval-sample-size-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/confidence-interval-sample-size-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/confidence-interval-sample-size-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/confidence-interval-sample-size-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/confidence-interval-sample-size-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/confidence-interval-sample-size-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/confidence-interval-sample-size-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/confidence-interval-sample-size-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/confidence-interval-sample-size-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/confidence-interval-sample-size-guide/" hreflang="hu">Magyar</a> · <a href="./" hreflang="ro" aria-current="true">Română</a> · <a href="../../../el/guides/confidence-interval-sample-size-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/confidence-interval-sample-size-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/confidence-interval-sample-size-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/confidence-interval-sample-size-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/confidence-interval-sample-size-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/confidence-interval-sample-size-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Fir de navigare">
+      <ol>
+        <li><a href="/ro/">Acasă</a></li>
+        <li><a href="/ro/guides/">Ghiduri</a></li>
+        <li aria-current="page">Intervalele de încredere și mărimea eșantionului explicate</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Hub: Matematică</span>
+
+    <h1>Intervalele de încredere și mărimea eșantionului explicate</h1>
+    <p class="lede">O medie a eșantionului este doar o estimare a mediei reale, deci un singur număr singur ascunde cât de sigur poți fi. Intervalul de încredere arată intervalul în care este probabil să se afle media reală, iar instrumentul pentru mărimea eșantionului calculează câte persoane trebuie să chestionezi înainte să începi, astfel încât intervalul să ajungă la fel de îngust cât ai nevoie. Ambele instrumente folosesc aceleași trei valori z: 1.645 pentru încredere de 90%, 1.96 pentru 95% și 2.576 pentru 99%. Instrumentul pentru interval rotunjește în sus la 4 zecimale, în timp ce instrumentul pentru mărimea eșantionului rotunjește mereu în sus la o persoană întreagă, deoarece nu poți chestiona o parte dintr-o persoană.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Răspuns rapid</h2>
+      <p>Un interval de încredere este media eșantionului plus sau minus o marjă de eroare, unde marja este valoarea z pentru nivelul de încredere înmulțită cu eroarea standard. De exemplu, o medie de 50 cu o abatere standard de 5 și un eșantion de 25 dă un interval de 95% de la 48.0400 la 51.9600.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Cum se construiește un interval de încredere</h2>
+      <p>Mai întâi împarte abaterea standard la rădăcina pătrată a mărimii eșantionului pentru a obține eroarea standard. Eroarea standard măsoară cât de mult ar fluctua media eșantionului dacă eșantionarea s-ar repeta. Apoi înmulțește eroarea standard cu valoarea z pentru nivelul de încredere pentru a obține marja de eroare. În final, adună și scade acea marjă din medie pentru a obține limitele inferioară și superioară. Un nivel de încredere mai mare dă un interval mai larg, deoarece valoarea z crește: un interval de 99% din același eșantion este 47.4240 la 52.5760.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Cum se calculează mărimea unui eșantion</h2>
+      <p>Instrumentul de mărime a eșantionului pornește de la nivelul de încredere și marja de eroare, folosind cazul cel mai prudent, în care jumătate dintre oameni răspund într-un fel și jumătate în celălalt, deoarece o împărțire 50-50 este cazul cel mai greu de măsurat și are nevoie de cel mai mare eșantion. Mai întâi calculează mărimea pentru o populație fără sfârșit cu formula lui Cochran: valoarea z la pătrat ori 0.25, împărțită la marja de eroare la pătrat. Pentru 95% încredere și o marjă de 5%, asta dă 384.16. Apoi micșorează acea cifră cu corecția pentru populație finită, care ține cont de mărimea populației reale. Pentru o populație de 1,000, mărimea corectată este 277.74, care se rotunjește în sus la 278 de persoane.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Cum se potrivesc cele două instrumente</h2>
+      <p>Cele două instrumente sunt două fețe ale aceluiași compromis. Un eșantion mai mare dă un interval mai îngust, deoarece eroarea standard este abaterea standard împărțită la rădăcina pătrată a mărimii eșantionului: un eșantion mai mare împarte la un număr mai mare, deci eroarea standard și marja se micșorează. Un nivel de încredere mai mare dă un interval mai larg și are nevoie de un eșantion mai mare: 99% are nevoie de mai mulți oameni decât 95% pentru aceeași marjă. Instrumentul de interval are nevoie de o mărime a eșantionului de cel puțin 2, iar instrumentul de mărime a eșantionului are nevoie de o populație de cel puțin 10 și o marjă de eroare între 1% și 50%. Ambele instrumente presupun că datele urmează un model aproximativ în formă de clopot, normal, deci pentru un eșantion mic din date departe de acea formă, intervalul este doar un ghid aproximativ.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Exemple lucrate: un interval de 95% și un sondaj de 1,000 de persoane</h2>
+      <ol class="steps">
+        <li>Intervalul de încredere: începe cu o medie a eșantionului de 50, o abatere standard de 5, o mărime a eșantionului de 25 și o încredere de 95%.</li>
+        <li>Găsește eroarea standard: 5 împărțit la rădăcina pătrată a lui 25 este 5 împărțit la 5, adică 1.0000.</li>
+        <li>Găsește marja de eroare: 1.96 ori 1.0000 este 1.9600, folosind valoarea z pentru încredere de 95%.</li>
+        <li>Adună și scade marja din medie: 50 minus 1.9600 este 48.0400, iar 50 plus 1.9600 este 51.9600. Deci intervalul de încredere de 95% este de la 48.0400 la 51.9600.</li>
+        <li>Mărimea eșantionului: începe cu o populație de 1,000, încredere 95% cu o valoare z de 1.96 și o marjă de eroare de 5%.</li>
+        <li class="ans">Calculează mărimea pentru o populație fără sfârșit: 384.16. Ține cont de populație pentru a obține 277.74 și rotunjește în sus la o persoană întreagă pentru a obține 278. Deci întreabă 278 de persoane.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Întrebări frecvente</h2>
+      <details>
+        <summary>Ce înseamnă un interval de încredere de 95%?</summary>
+        <p>Înseamnă că dacă aceeași eșantionare s-ar repeta de multe ori, aproximativ 95 din 100 dintre intervalele calculate astfel ar conține media adevărată. Nu înseamnă că există o șansă de 95% ca acest interval să o conțină: media adevărată este fixă, iar intervalul este estimarea.</p>
+      </details>
+      <details>
+        <summary>De ce un eșantion mai mare dă un interval mai îngust?</summary>
+        <p>Deoarece eroarea standard este abaterea standard împărțită la rădăcina pătrată a mărimii eșantionului. Un eșantion mai mare împarte la un număr mai mare, deci eroarea standard și marja de eroare se micșorează, iar intervalul se îngustează.</p>
+      </details>
+      <details>
+        <summary>De ce formula mărimii eșantionului presupune că jumătate dintre oameni răspund într-un fel și jumătate în celălalt?</summary>
+        <p>Deoarece o împărțire 50-50 este cel mai greu caz de măsurat, deci are nevoie de cel mai mare eșantion.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Folosește calculatorul</h2>
+      <p class="small">Calculează cu propriile tale numere — gratuit, fără înregistrare:</p>
+      <ul class="related">
+        <li><a href="/ro/math/confidence-interval-calculator/">Calculator de interval de încredere<span class="d">Intervalul care conține media adevărată, la un nivel de încredere ales.</span><span class="u mono">calculatorly.online/math/confidence-interval-calculator/</span></a></li>
+        <li><a href="/ro/math/sample-size-calculator/">Calculator de mărime a eșantionului<span class="d">Persoane de chestionat pentru o încredere și o marjă de eroare alese.</span><span class="u mono">calculatorly.online/math/sample-size-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/ro/guides/">← Toate ghidurile</a> · <a href="/ro/math/">Mai multe calculatoare de matematică</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Subsol">
+      <a href="../../about/">Despre</a>
+      <a href="../../contact/">Contact</a>
+      <a href="../../privacy/">Confidențialitate</a>
+      <a href="../../terms/">Termeni</a>
+      <a href="../../disclaimer/">Declinarea răspunderii</a>
+    </nav>
+    <span>Calculatorly — calculatoare gratuite, fără înregistrare. Domeniul calculatorly.online este cumpărat; găzduirea este separată.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

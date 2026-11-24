@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>傾き：上昇、横移動、直線の方程式 | Calculatorly</title>
+<meta name="description" content="2点から直線の傾きを計算し、傾きが急さと方向について何を言うか読み取り、直線の方程式を書きます。" />
+<link rel="canonical" href="https://calculatorly.online/ja/guides/slope-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/slope-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/slope-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/slope-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/slope-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/slope-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/slope-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/slope-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/slope-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/slope-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/slope-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/slope-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/slope-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/slope-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/slope-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/slope-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/slope-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/slope-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/slope-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/slope-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/slope-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/slope-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/slope-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/slope-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/slope-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/slope-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/slope-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/slope-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/slope-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/slope-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/slope-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/slope-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/slope-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"ガイド","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"傾きの解説：上昇、横移動、直線の方程式","item":"https://calculatorly.online/guides/slope-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"質問","name":"傾きは直線について何を教えてくれますか。","acceptedAnswer":{"@type":"答え","text":"直線がどれだけ急で、どちらに傾いているかを伝えます。傾きが2の場合、直線は右に1進むごとに2上がります。傾きが-1の場合、右に1進むごとに1下がります。傾きが0の場合、直線は平らです。"}},{"@type":"質問","name":"表の直線の方程式は何ですか。","acceptedAnswer":{"@type":"答え","text":"y = mx + bと書かれる直線です。ここでmは傾き、bはy切片です。y軸と直線が交わる点でのyの値です。点(0, 0)と(2, 4)の場合、方程式はy = 2.0000x + 0.0000です。"}},{"@type":"質問","name":"2つの点のxの値が同じ場合はどうなりますか。","acceptedAnswer":{"@type":"答え","text":"その場合、ページは結果の代わりにメッセージを表示します。"}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">計算機<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">すべての計算機を、計算過程も含めて。</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/slope-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/slope-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/slope-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/slope-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/slope-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/slope-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/slope-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/slope-guide/" hreflang="fi">Suomi</a> · <a href="./" hreflang="ja" aria-current="true">日本語</a> · <a href="../../../es/guides/slope-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/slope-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/slope-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/slope-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/slope-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/slope-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/slope-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/slope-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/slope-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/slope-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/slope-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/slope-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/slope-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/slope-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/slope-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/slope-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/slope-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/slope-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/slope-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/slope-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/slope-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/slope-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/slope-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="パンくずリスト">
+      <ol>
+        <li><a href="/ja/">ホーム</a></li>
+        <li><a href="/ja/guides/">ガイド</a></li>
+        <li aria-current="page">傾きの解説：上昇、横移動、直線の方程式</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">ハブ：数学</span>
+
+    <h1>傾きの解説：上昇、横移動、直線の方程式</h1>
+    <p class="lede">傾きは、直線全体を表す1つの数字です。どれだけ急で、どちらに傾いているかです。急に上がる直線は傾きが大きく、ゆるやかに上がる直線は傾きが小さく、平らな直線は傾きが0です。傾きと1つの点が分かれば、直線の方程式を書き、直線上の他の点も見つけられます。ツールは4つの数字を必要とします。1番目の点のxとy、2番目の点のxとyです。答えは入力するとすぐに表示され、小数第4位で四捨五入します。1,000,000,000,000までの数値を受け付け、結果の下の表に、上昇、横移動、傾き、y切片が表示されるので、計算のすべての部分が分かります。</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>簡単な答え</h2>
+      <p>直線の傾きは、上昇を横移動で割ったものです。2点の間のyの変化をxの変化で割ったものです。たとえば、(0, 0)と(2, 4)を通る直線は、横移動2に対して4上がるので、傾きは4 ÷ 2で2.0000です。</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>横移動に対する上昇</h2>
+      <p>2番目のyから1番目のyを引いて上昇を出し、2番目のxから1番目のxを引いて横移動を出し、上昇を横移動で割ります。点(0, 0)と(2, 4)の場合、上昇は4 − 0で4、横移動は2 − 0で2なので、傾きは4 ÷ 2で2.0000です。点の順番は問題ありません。両方とも同じ順番で引く限り、点を入れ替えると上昇と横移動の両方の符号が変わり、2つのマイナスが相殺されます。傾き2は、直線が右に1進むごとに2上がることを意味します。</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>符号と大きさの読み方</h2>
+      <p>傾きが正なら右上がり、負なら右下がり、ゼロなら水平です。(0, 3)と(5, 3)の傾きは0.0000です。yの値が同じで、上昇がゼロだからです。(0, 0)と(1, -1)の傾きは-1.0000です。右に1進むごとに1下がるからです。傾きが大きいほど線は急になります。傾き10は傾き2よりはるかに急です。</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>直線の方程式</h2>
+      <p>直線は、y = mx + bと書かれます。ここでmは傾き、bはy切片です。y軸と直線が交わる点でのyの値です。点(0, 0)と(2, 4)の場合、方程式はy = 2.0000x + 0.0000です。傾きが2で、直線が原点を通るからです。xの値が同じ2点は垂直線になり、横移動が0で、傾きは定義されません。0で割ることは答えがないからです。計算機は、垂直線に対して分かりやすいメッセージを表示し、2点が同じ点の場合にも同じメッセージを表示します。1つの点では方向を定められないからです。</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>計算例：(0, 0)から(2, 4)</h2>
+      <ol class="steps">
+        <li>2つの点から始めます。(0, 0)と(2, 4)。</li>
+        <li>上昇を求めます。4 − 0 = 4です。</li>
+        <li>水平距離を求めます。2 − 0 = 2です。</li>
+        <li>上昇を水平距離で割ります。4 ÷ 2 = 2です。</li>
+        <li class="ans">答え：傾きは2.0000で、直線の方程式はy = 2.0000x + 0.0000です。上のツールで0、0、2、4と入力すると、結果の行に2.0000と表示されます。</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>よくある質問</h2>
+      <details>
+        <summary>傾きは直線について何を教えてくれますか。</summary>
+        <p>直線がどれだけ急で、どちらに傾いているかを伝えます。傾きが2の場合、直線は右に1進むごとに2上がります。傾きが-1の場合、右に1進むごとに1下がります。傾きが0の場合、直線は平らです。</p>
+      </details>
+      <details>
+        <summary>表の直線の方程式は何ですか。</summary>
+        <p>y = mx + bと書かれる直線です。ここでmは傾き、bはy切片です。y軸と直線が交わる点でのyの値です。点(0, 0)と(2, 4)の場合、方程式はy = 2.0000x + 0.0000です。</p>
+      </details>
+      <details>
+        <summary>2つの点のxの値が同じ場合はどうなりますか。</summary>
+        <p>その場合、ページは結果の代わりにメッセージを表示します。</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>計算機を使う</h2>
+      <p class="small">自分の数字で計算してください。無料、登録不要：</p>
+      <ul class="related">
+        <li><a href="/ja/math/slope-calculator/">傾き計算機<span class="d">2点からの傾きと直線の方程式。</span><span class="u mono">calculatorly.online/math/slope-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/ja/guides/">← すべてのガイド</a> · <a href="/ja/math/">その他の数学の計算機</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="フッター">
+      <a href="../../about/">このサイトについて</a>
+      <a href="../../contact/">お問い合わせ</a>
+      <a href="../../privacy/">プライバシー</a>
+      <a href="../../terms/">利用規約</a>
+      <a href="../../disclaimer/">免責事項</a>
+    </nav>
+    <span>Calculatorly — 無料計算機、登録不要。ドメインcalculatorly.onlineは購入済み。ホスティングは別です。</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Alhálózat Kalkulátor | Calculatorly</title>
+<meta name="description" content="Számolja ki egy alhálózat hálózati, broadcast és hoszt tartományát — képlet, kidolgozott példa és bontás. Ingyenes, regisztráció nélkül, válaszok gépelés közben." />
+<link rel="canonical" href="https://calculatorly.online/hu/everyday/subnet-calculator/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Alhálózat Kalkulátor","url":"https://calculatorly.online/everyday/subnet-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Bármelyik (webböngésző)","browserRequirements":"JavaScript szükséges","offers":{"@type":"Ajánlat","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"Calculatorly","url":"https://calculatorly.online/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kezdőlap","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Mindennapi","item":"https://calculatorly.online/everyday/"},{"@type":"ListItem","position":3,"name":"Alhálózat Kalkulátor","item":"https://calculatorly.online/everyday/subnet-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Kérdés","name":"Miért van 254 használható hoszt egy /24-ben, nem 256?","acceptedAnswer":{"@type":"Válasz","text":"Mert két címet félretesznek: magát a hálózati címet (192.168.1.0) és a szórási címet (192.168.1.255). A köztük lévő 254 cím, 192.168.1.1-től 192.168.1.254-ig, eszközöknek adható."}},{"@type":"Kérdés","name":"Mit jelent az előtag hossza?","acceptedAnswer":{"@type":"Válasz","text":"Ez a bitek száma a cím hálózati részében. A /24 az első 24 bitet hálózatként tartja meg, és 8 bitet hagy a hosztoknak, ami 256 cím. A /16 16 bitet hagy a hosztoknak, vagyis 65,536 címet."}},{"@type":"Kérdés","name":"Mi az első és az utolsó használható cím?","acceptedAnswer":{"@type":"Válasz","text":"Az első a hálózati cím plusz 1, az utolsó pedig a broadcast cím mínusz 1. Egy 192.168.1.0-ról induló /24-ben ezek 192.168.1.1 és 192.168.1.254. Az eredmény alatti táblázat mindkettőt mutatja."}},{"@type":"Kérdés","name":"Ez működik IPv6-ra?","acceptedAnswer":{"@type":"Válasz","text":"Nem. Ez az oldal csak IPv4-et fed le, pontozott formában, például 192.168.1.10. Az IPv6-címek más formát használnak, és itt nem fogadják el őket."}},{"@type":"Kérdés","name":"Mi van, ha egy olyan címet írok be, amely nem érvényes?","acceptedAnswer":{"@type":"Válasz","text":"Az oldal üzenetet mutat eredmény helyett. Mind a négy résznek 0-tól 255-ig terjedő egész számnak kell lennie, az előtagnak pedig 0-tól 32-ig."}},{"@type":"Kérdés","name":"Ingyenes ez a kalkulátor, és kell regisztrálnom?","acceptedAnswer":{"@type":"Válasz","text":"Igen, ingyenes, és nincs szükség regisztrációra. Semmit nem töltenek fel: a számítás az Ön böngészőjében, a saját eszközén fut, és a beírt cím sehova nem kerül elküldésre."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Hogyan használja az Alhálózat Kalkulátort","step":[{"@type":"HowToStep","position":1,"text":"Írjon be egy IPv4 címet pontozott formában és az előtag hosszát, például 24-et egy /24-es hálózathoz. Nincs Számítás gomb — a válasz gépelés közben jelenik meg."},{"@type":"HowToStep","position":2,"text":"Olvassa el az eredménysort a hálózati címhez."},{"@type":"HowToStep","position":3,"text":"Ellenőrizze az eredmény alatti sávot és táblázatot: az alhálózati maszk, a szórási cím és a használható hosztok."}]}</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Kalkulátor<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Minden kalkulátor, teljesen kidolgozva.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../everyday/subnet-calculator/" hreflang="en">English</a> · <a href="../../../fr/everyday/subnet-calculator/" hreflang="fr">Français</a> · <a href="../../../de/everyday/subnet-calculator/" hreflang="de">Deutsch</a> · <a href="../../../no/everyday/subnet-calculator/" hreflang="no">Norsk</a> · <a href="../../../da/everyday/subnet-calculator/" hreflang="da">Dansk</a> · <a href="../../../nl/everyday/subnet-calculator/" hreflang="nl">Nederlands</a> · <a href="../../../sv/everyday/subnet-calculator/" hreflang="sv">Svenska</a> · <a href="../../../fi/everyday/subnet-calculator/" hreflang="fi">Suomi</a> · <a href="../../../ja/everyday/subnet-calculator/" hreflang="ja">日本語</a> · <a href="../../../es/everyday/subnet-calculator/" hreflang="es">Español</a> · <a href="../../../it/everyday/subnet-calculator/" hreflang="it">Italiano</a> · <a href="../../../ko/everyday/subnet-calculator/" hreflang="ko">한국어</a> · <a href="../../../pt/everyday/subnet-calculator/" hreflang="pt">Português</a> · <a href="../../../pl/everyday/subnet-calculator/" hreflang="pl">Polski</a> · <a href="../../../hi/everyday/subnet-calculator/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/everyday/subnet-calculator/" hreflang="ur">اردو</a> · <a href="../../../id/everyday/subnet-calculator/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/everyday/subnet-calculator/" hreflang="fil">Filipino</a> · <a href="../../../vi/everyday/subnet-calculator/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/everyday/subnet-calculator/" hreflang="ar">العربية</a> · <a href="../../../he/everyday/subnet-calculator/" hreflang="he">עברית</a> · <a href="../../../ru/everyday/subnet-calculator/" hreflang="ru">Русский</a> · <a href="../../../tr/everyday/subnet-calculator/" hreflang="tr">Türkçe</a> · <a href="../../../cs/everyday/subnet-calculator/" hreflang="cs">Čeština</a> · <a href="./" hreflang="hu" aria-current="true">Magyar</a> · <a href="../../../ro/everyday/subnet-calculator/" hreflang="ro">Română</a> · <a href="../../../el/everyday/subnet-calculator/" hreflang="el">Ελληνικά</a> · <a href="../../../th/everyday/subnet-calculator/" hreflang="th">ไทย</a> · <a href="../../../ms/everyday/subnet-calculator/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/everyday/subnet-calculator/" hreflang="bn">বাংলা</a> · <a href="../../../ta/everyday/subnet-calculator/" hreflang="ta">தமிழ்</a> · <a href="../../../te/everyday/subnet-calculator/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Morzsamenü">
+      <ol>
+        <li><a href="/hu/">Kezdőlap</a></li>
+        <li><a href="/hu/everyday/">Mindennapi</a></li>
+        <li aria-current="page">Alhálózat Kalkulátor</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Központ: Mindennapi</span>
+    
+    <h1>Alhálózat Kalkulátor</h1>
+
+    <section class="tool" aria-label="Alhálózat Kalkulátor eszköz">
+      <p class="tool-q">Mi egy alhálózat hálózati címe és broadcast címe?</p>
+      <div class="fields">
+      <div class="field">
+        <label for="in-ip">IPv4-cím</label>
+        <input id="in-ip" type="text" value="192.168.1.10" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="in-prefix">Prefix hossza (például 24 /24 esetén)</label>
+        <input id="in-prefix" type="number" inputmode="decimal" step="any" value="24" autocomplete="off" />
+      </div>
+      </div>
+
+      <div class="result-wrap" aria-live="polite">
+        <div class="stamp" id="stamp" aria-hidden="true" hidden>Ellenőrizve ✓</div>
+        <div class="result-label">Eredmény</div>
+        <div class="result" id="result">192.168.1.0/24</div>
+        <div class="result-sentence" id="sentence">Hálózat 192.168.1.0, broadcast 192.168.1.255, 254 használható hoszt.</div>
+        <p class="msg" id="msg" hidden></p>
+      </div>
+      <ol class="howto">
+        <li><strong>Írjon be egy IPv4 címet pontozott formában és az előtag hosszát, például 24-et egy /24-es hálózathoz. Nincs Számítás gomb — a válasz gépelés közben jelenik meg.</strong></li>
+        <li><strong>Olvassa el az eredménysort a hálózati címhez.</strong></li>
+        <li><strong>Ellenőrizze az eredmény alatti sávot és táblázatot: az alhálózati maszk, a szórási cím és a használható hosztok.</strong></li>
+      </ol>
+      <p class="limit-note"><strong>Korlát:</strong> Csak IPv4-címek, pontozott formában (például 192.168.1.0/24). <strong>Kerekítés:</strong> minden eredmény egy megnevezett alapértelmezést használ — Egész számok, tizedesjegyek nélkül — a válaszban, a sávban és a táblázatban. Az Ellenőrizve bélyeg csak akkor jelenik meg az eredménymezőn, amíg érvényes eredmény látható.</p>
+    </section>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">2</span>Gyors válasz</h2>
+      <p id="quick-answer">Az alhálózat egy IPv4-címet hálózati részre és hoszt részre oszt, az előtag hosszát használva. A 192.168.1.10 cím /24 előtaggal a 192.168.1.0 hálózaton van, 192.168.1.255 szórási címmel és 254 használható hoszttal. Írjon be egy címet és egy előtagot fent az alhálózat kiszámításához.</p>
+    </section>
+
+    <section class="part" aria-labelledby="formulaH">
+      <h2 id="formulaH"><span class="no">3</span>A képlet</h2>
+      <p>Az alhálózati maszk 1 biteket tartalmaz az előtag hosszáig, utána pedig 0 biteket. Egy /24-es maszk 255.255.255.0. A használható hosztok a hálózati és a broadcast cím közötti címek.</p>
+      <div class="formula-box">
+        <strong>Hálózati cím — szavakkal: vegye a címet és a prefixből készített alhálózati maszkot, és csak azokat a biteket tartsa meg, ahol mindkettőnek 1-ese van.</strong>
+        <span class="sym">hálózat = cím ÉS alhálózati maszk; broadcast = hálózat VAGY (NEM alhálózati maszk)</span>
+      </div>
+      <p class="small">Képlet forrása: IPv4 bitenkénti számtan a beírt címen és előtagon. Ez az oldal csak az IPv4-et fedi le, pontozott formában, például 192.168.1.10.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">4</span>Kidolgozott példa: 192.168.1.10/24</h2>
+      <ol class="steps">
+        <li>Alhálózati maszk /24 esetén: 255.255.255.0.</li>
+        <li>Hálózat: 192.168.1.10 ÉS 255.255.255.0 = 192.168.1.0.</li>
+        <li>Szórás: 192.168.1.0 VAGY 0.0.0.255 = 192.168.1.255. Használható hosztok: 256 − 2 = 254.</li>
+        <li class="ans">Válasz: 192.168.1.0/24.</li>
+      </ol>
+      <p class="small">Próbálja ki a fenti eszközben: írjon be 192.168.1.10-et és 24-et, és az eredménysor 192.168.1.0/24-et mutat.</p>
+    </section>
+
+    <section class="part" aria-labelledby="chartH">
+      <h2 id="chartH"><span class="no">5</span>Az Ön eredménye, lerajzolva</h2>
+      <p>Ez a sáv és táblázat a fent beírt számokból készül. Változtasson meg egy számot, és velük együtt változnak.</p>
+      <div class="bar" role="img" id="bar" aria-label="Sáv: az előtag hossza a 32 bitből">
+        <div class="seg-a" style="width:75%"></div>
+        <div class="seg-b"></div>
+      </div>
+      <div class="bar-legend">
+        <span><span class="swatch a"></span><span id="legend-a">Hálózat: 192.168.1.0</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Szórás: 192.168.1.255</span></span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Az összeg része</th><th scope="col" class="num">Érték</th></tr></thead>
+          <tbody id="break-body">
+            <tr><td>Cím megadva</td><td class="num">192.168.1.10</td></tr>
+            <tr><td>Alhálózati maszk</td><td class="num">255.255.255.0</td></tr>
+            <tr><td>Hálózati cím (az Ön eredménye)</td><td class="num">192.168.1.0/24</td></tr>
+            <tr><td>Szórási cím</td><td class="num">192.168.1.255</td></tr>
+            <tr><td>Első használható hoszt</td><td class="num">192.168.1.1</td></tr>
+            <tr><td>Utolsó használható hoszt</td><td class="num">192.168.1.254</td></tr>
+            <tr><td>Használható hosztok</td><td class="num">254</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Kérdések az alhálózatról</h2>
+      <details>
+        <summary>Miért van 254 használható hoszt egy /24-ben, nem 256?</summary>
+        <p>Mert két címet félretesznek: magát a hálózati címet (192.168.1.0) és a szórási címet (192.168.1.255). A köztük lévő 254 cím, 192.168.1.1-től 192.168.1.254-ig, eszközöknek adható.</p>
+      </details>
+      <details>
+        <summary>Mit jelent az előtag hossza?</summary>
+        <p>Ez a bitek száma a cím hálózati részében. A /24 az első 24 bitet hálózatként tartja meg, és 8 bitet hagy a hosztoknak, ami 256 cím. A /16 16 bitet hagy a hosztoknak, vagyis 65,536 címet.</p>
+      </details>
+      <details>
+        <summary>Mi az első és az utolsó használható cím?</summary>
+        <p>Az első a hálózati cím plusz 1, az utolsó pedig a broadcast cím mínusz 1. Egy 192.168.1.0-ról induló /24-ben ezek 192.168.1.1 és 192.168.1.254. Az eredmény alatti táblázat mindkettőt mutatja.</p>
+      </details>
+      <details>
+        <summary>Ez működik IPv6-ra?</summary>
+        <p>Nem. Ez az oldal csak IPv4-et fed le, pontozott formában, például 192.168.1.10. Az IPv6-címek más formát használnak, és itt nem fogadják el őket.</p>
+      </details>
+      <details>
+        <summary>Mi van, ha egy olyan címet írok be, amely nem érvényes?</summary>
+        <p>Az oldal üzenetet mutat eredmény helyett. Mind a négy résznek 0-tól 255-ig terjedő egész számnak kell lennie, az előtagnak pedig 0-tól 32-ig.</p>
+      </details>
+      <details>
+        <summary>Ingyenes ez a kalkulátor, és kell regisztrálnom?</summary>
+        <p>Igen, ingyenes, és nincs szükség regisztrációra. Semmit nem töltenek fel: a számítás az Ön böngészőjében, a saját eszközén fut, és a beírt cím sehova nem kerül elküldésre.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="relatedH">
+      <h2 id="relatedH"><span class="no">7</span>Kapcsolódó eszközök</h2>
+      <p class="small">További eszközök, amelyek ehhez illenek — mindegyik saját oldallal, oldalanként egy feladattal:</p>
+      <ul class="related">
+        <li><a href="../../guides/subnet-guide/">Tanulja meg, hogyan: Alhálózat alapjai: hálózat, broadcast és hosztok<span class="d">Számolja ki egy IPv4 cím és előtaghossz hálózati és broadcast címeit és a használható hosztokat.</span><span class="u mono">calculatorly.online/guides/subnet-guide/</span></a></li>
+        <li><a href="/hu/everyday/password-strength-calculator/">Jelszó Erősség Kalkulátor<span class="d">Egy jelszó erőssége és feltörési ideje, csak a böngészőjében ellenőrizve.</span><span class="u mono">calculatorly.online/everyday/password-strength-calculator/</span></a></li>
+      </ul>
+    </section>
+
+    <section class="part" aria-labelledby="testsH">
+      <h2 id="testsH">Ismert válaszú tesztesetek — élőben futtatva ezen az oldalon</h2>
+      <p>Az alábbi minden tesztet ugyanaz a kód számolja ki, mint a fenti kalkulátor, az oldal betöltésének pillanatában, és a ismert válasz alapján Sikeres vagy Sikertelen jelölést kap. Ha egy sor valaha Sikertelent mutat, az oldal nincs kész.</p>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">Teszt</th><th scope="col">Várt válasz</th><th scope="col">A kalkulátor adta</th><th scope="col">Eredmény</th></tr></thead>
+          <tbody id="test-body">
+            <tr><td class="num" data-label="#">1</td><td data-label="Teszt">192.168.1.10/24</td><td class="num" data-label="Várt válasz">192.168.1.0/24</td><td class="num" data-got data-label="A kalkulátor adta">—</td><td data-label="Eredmény"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">2</td><td data-label="Teszt">10.0.0.5/8</td><td class="num" data-label="Várt válasz">10.0.0.0/8</td><td class="num" data-got data-label="A kalkulátor adta">—</td><td data-label="Eredmény"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">3</td><td data-label="Teszt">192.168.1.5/30</td><td class="num" data-label="Várt válasz">192.168.1.4/30</td><td class="num" data-got data-label="A kalkulátor adta">—</td><td data-label="Eredmény"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">4</td><td data-label="Teszt">Üres bevitel: cím üresen maradt</td><td class="num" data-label="Várt válasz">Kérdező üzenet, nincs eredmény, nincs NaN</td><td class="num" data-got data-label="A kalkulátor adta">—</td><td data-label="Eredmény"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">5</td><td data-label="Teszt">Nem érvényes cím: 999.1.1.1</td><td class="num" data-label="Várt válasz">Ez nem érvényes IPv4-cím.</td><td class="num" data-got data-label="A kalkulátor adta">—</td><td data-label="Eredmény"><span class="chip run" data-chip>RUNNING</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px" id="test-summary">A tesztek futnak…</p>
+    </section>
+
+    <section class="part" aria-labelledby="verdictH">
+      <h2 id="verdictH">Építési nyilvántartás — ítélet ehhez az eszközhöz</h2>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">Eszköz</th><th scope="col">Ítélet</th><th scope="col">Bevitel → Kimenet</th><th scope="col">Könyvtár / módszer</th><th scope="col">Az oldalon mutatott korlát vagy megjegyzés</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="num" data-label="#">1</td>
+              <td data-label="Eszköz">Alhálózat Kalkulátor</td>
+              <td data-label="Ítélet"><strong>Böngésző-valós</strong></td>
+              <td data-label="Bevitel → Kimenet">Egy IPv4-cím + egy előtag hossza -&gt; a hálózat, a szórás és a használható hoszttartomány</td>
+              <td data-label="Könyvtár / módszer">Nincs könyvtár. Egyszerű JavaScript bitenkénti számtan a böngészőben</td>
+              <td data-label="Az oldalon mutatott korlát vagy megjegyzés">Csak IPv4-címek, pontozott formában (például 192.168.1.0/24).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px"><strong>Terv ehhez az eszközhöz:</strong> csak egy oldal, a Mindennapi központban, a megosztott sablonból építve, könyvtárak és szerver nélkül. A szervert igénylő biztonsági tételek (bejelentkezés, adatbázis, jelszószabályok) N/A — ez egy statikus oldal bejelentkezés és tárolt adatok nélkül.</p>
+    </section>
+    <script type="application/json" id="tool-config">{"tool": "subnet", "chart": "bar-table", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "Üres bevitel: cím üresen maradt", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nem érvényes cím: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "invalid", "expect_text": "Ez nem érvényes IPv4-cím."}], "fields": ["ip", "prefix"]}</script>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Lábléc">
+      <a href="../../about/">Névjegy</a>
+      <a href="../../contact/">Kapcsolat</a>
+      <a href="../../privacy/">Adatvédelem</a>
+      <a href="../../terms/">Feltételek</a>
+      <a href="../../disclaimer/">Felelősségkizárás</a>
+    </nav>
+    <span>Calculatorly — ingyenes kalkulátorok, regisztráció nélkül. A calculatorly.online domain megvásárolva; a tárhely külön van.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+<script src="../../assets/js/calculatorly.js"></script>
+<script src="../../assets/js/engines-s3.js"></script>
+</body>
+</html>

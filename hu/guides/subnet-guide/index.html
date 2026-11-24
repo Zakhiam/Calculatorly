@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Alhálózat Alapjai: Hálózat, Broadcast és Hosztok | Calculatorly</title>
+<meta name="description" content="Számolja ki egy IPv4 cím és előtaghossz hálózati és broadcast címeit és a használható hosztokat." />
+<link rel="canonical" href="https://calculatorly.online/hu/guides/subnet-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/subnet-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/subnet-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/subnet-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/subnet-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/subnet-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/subnet-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/subnet-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/subnet-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/subnet-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/subnet-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/subnet-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/subnet-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/subnet-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/subnet-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kezdőlap","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Útmutatók","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Alhálózat alapjai: hálózat, broadcast és hosztok","item":"https://calculatorly.online/guides/subnet-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Kérdés","name":"Miért van 254 használható hoszt egy /24-ben, nem 256?","acceptedAnswer":{"@type":"Válasz","text":"Mert két címet félretesznek: magát a hálózati címet (192.168.1.0) és a szórási címet (192.168.1.255). A köztük lévő 254 cím, 192.168.1.1-től 192.168.1.254-ig, eszközöknek adható."}},{"@type":"Kérdés","name":"Mit jelent az előtag hossza?","acceptedAnswer":{"@type":"Válasz","text":"Ez a bitek száma a cím hálózati részében. A /24 az első 24 bitet hálózatként tartja meg, és 8 bitet hagy a hosztoknak, ami 256 cím. A /16 16 bitet hagy a hosztoknak, vagyis 65,536 címet."}},{"@type":"Kérdés","name":"Ez működik IPv6-ra?","acceptedAnswer":{"@type":"Válasz","text":"Nem. Ez az oldal csak IPv4-et fed le, pontozott formában, például 192.168.1.10. Az IPv6-címek más formát használnak, és itt nem fogadják el őket."}}]}</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Kalkulátor<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Minden kalkulátor, teljesen kidolgozva.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/subnet-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/subnet-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/subnet-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/subnet-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/subnet-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/subnet-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/subnet-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/subnet-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/subnet-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/subnet-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/subnet-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/subnet-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/subnet-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/subnet-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/subnet-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/subnet-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/subnet-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/subnet-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/subnet-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/subnet-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/subnet-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/subnet-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/subnet-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/subnet-guide/" hreflang="cs">Čeština</a> · <a href="./" hreflang="hu" aria-current="true">Magyar</a> · <a href="../../../ro/guides/subnet-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/subnet-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/subnet-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/subnet-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/subnet-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/subnet-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/subnet-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Morzsamenü">
+      <ol>
+        <li><a href="/hu/">Kezdőlap</a></li>
+        <li><a href="/hu/guides/">Útmutatók</a></li>
+        <li aria-current="page">Alhálózat alapjai: hálózat, broadcast és hosztok</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Központ: Mindennapi</span>
+
+    <h1>Alhálózat alapjai: hálózat, broadcast és hosztok</h1>
+    <p class="lede">A hálózat minden eszközének címre van szüksége, és az alhálózat az címek csoportosításának módja. Az előtag hossza megmondja, mekkora része a címnek nevezi meg a hálózatot, és mennyi marad az azon lévő eszközöknek. Ha rosszul osztja fel, egy eszköz rossz hálózatra kerül, vagy olyan címet kap, amely egyetlen eszközhöz sem tartozik. Az Alhálózat Kalkulátor az IPv4-címből és az előtag hosszából számolja ki a hálózati címet, a szórási címet és a használható hoszttartományt, például 24-et egy /24 hálózatnál. Írjon be egy pontozott formájú IPv4-címet és az előtag hosszát, és a válasz gépelés közben megjelenik, az alatta lévő táblázatban pedig az alhálózati maszk, a szórási cím és a használható hosztok szerepelnek.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Gyors válasz</h2>
+      <p>Az alhálózat egy IPv4-címet hálózati részre és hoszt részre oszt, az előtag hosszát használva. A 192.168.1.10 cím /24 előtaggal a 192.168.1.0 hálózaton van, 192.168.1.255 szórási címmel és 254 használható hoszttal. Írjon be egy címet és egy előtagot az eszközbe az alhálózat kiszámításához.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Mi az alhálózat, és hogyan találják meg a címeket</h2>
+      <p>Az alhálózat egy IPv4-címet hálózati részre és hoszt részre oszt, az előtag hosszát használva. Az alhálózati maszk 1 biteket tartalmaz az előtag hosszáig, utána 0 biteket, így a /24 maszk 255.255.255.0. A hálózati cím a cím ÉS az alhálózati maszk, csak azokat a biteket megtartva, ahol mindkettő 1-et tartalmaz. A szórási cím a hálózat VAGY az alhálózati maszk NEM-je. 192.168.1.10 esetén /24 előtaggal a hálózat 192.168.1.10 ÉS 255.255.255.0, ami 192.168.1.0, a szórás pedig 192.168.1.0 VAGY 0.0.0.255, ami 192.168.1.255.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Használható hosztok: miért 254, nem 256</h2>
+      <p>A használható hosztok a hálózati és a broadcast cím közötti címek. Két cím félre van téve: maga a hálózati cím, a 192.168.1.0, és a broadcast cím, a 192.168.1.255. A közöttük lévő 254 cím, a 192.168.1.1-től a 192.168.1.254-ig, eszközöknek adható. Az első használható hoszt a hálózati cím plusz 1, az utolsó pedig a broadcast cím mínusz 1, és az eredmény alatti táblázat mindkettőt mutatja. Az előtag hossza a hálózati rész bitjeinek száma a címben. Egy /24 az első 24 bitet hálózatként tartja meg, és 8 bitet hagy a hosztoknak, ami 256 cím, míg egy /16 16 bitet hagy a hosztoknak, vagyis 65,536 címet.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Korlátok: csak IPv4, és csak érvényes címek</h2>
+      <p>Ez az oldal csak IPv4-et fed le, pontozott formában, például 192.168.1.10. Az IPv6 címek más formát használnak, és itt nem fogadják el őket. A cím mind a négy részének 0-tól 255-ig terjedő egész számnak kell lennie, az előtagnak pedig 0-tól 32-ig. Ha olyan címet ír be, amely nem érvényes, például 999.1.1.1, az oldal üzenetet mutat eredmény helyett. A számítás a böngészőjében fut a saját eszközén, és a beírt címet sehová nem küldik el.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Kidolgozott példa: 192.168.1.10/24</h2>
+      <ol class="steps">
+        <li>Alhálózati maszk /24 esetén: 255.255.255.0.</li>
+        <li>Hálózat: 192.168.1.10 ÉS 255.255.255.0 az 192.168.1.0.</li>
+        <li>Szórás: 192.168.1.0 VAGY 0.0.0.255 az 192.168.1.255.</li>
+        <li>Használható hosztok: 256 mínusz 2 az 254, 192.168.1.1-től 192.168.1.254-ig.</li>
+        <li class="ans">Válasz: 192.168.1.0/24. Próbálja ki az eszközben: írja be a 192.168.1.10-et és a 24-et, és az eredménysor 192.168.1.0/24-et mutat.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Gyakran ismételt kérdések</h2>
+      <details>
+        <summary>Miért van 254 használható hoszt egy /24-ben, nem 256?</summary>
+        <p>Mert két címet félretesznek: magát a hálózati címet (192.168.1.0) és a szórási címet (192.168.1.255). A köztük lévő 254 cím, 192.168.1.1-től 192.168.1.254-ig, eszközöknek adható.</p>
+      </details>
+      <details>
+        <summary>Mit jelent az előtag hossza?</summary>
+        <p>Ez a bitek száma a cím hálózati részében. A /24 az első 24 bitet hálózatként tartja meg, és 8 bitet hagy a hosztoknak, ami 256 cím. A /16 16 bitet hagy a hosztoknak, vagyis 65,536 címet.</p>
+      </details>
+      <details>
+        <summary>Ez működik IPv6-ra?</summary>
+        <p>Nem. Ez az oldal csak IPv4-et fed le, pontozott formában, például 192.168.1.10. Az IPv6-címek más formát használnak, és itt nem fogadják el őket.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Használja a kalkulátort</h2>
+      <p class="small">Számolja ki a saját számaival — ingyenes, regisztráció nélkül:</p>
+      <ul class="related">
+        <li><a href="/hu/everyday/subnet-calculator/">Alhálózat Kalkulátor<span class="d">Hálózati cím, broadcast cím és használható hosztok egy IPv4 alhálózathoz.</span><span class="u mono">calculatorly.online/everyday/subnet-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/hu/guides/">← Minden útmutató</a> · <a href="/hu/everyday/">További Mindennapi kalkulátorok</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Lábléc">
+      <a href="../../about/">Névjegy</a>
+      <a href="../../contact/">Kapcsolat</a>
+      <a href="../../privacy/">Adatvédelem</a>
+      <a href="../../terms/">Feltételek</a>
+      <a href="../../disclaimer/">Felelősségkizárás</a>
+    </nav>
+    <span>Calculatorly — ingyenes kalkulátorok, regisztráció nélkül. A calculatorly.online domain megvásárolva; a tárhely külön van.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>サブネットの基礎：ネットワーク、ブロードキャスト、ホスト | Calculatorly</title>
+<meta name="description" content="IPv4アドレスとプレフィックスの長さから、ネットワークアドレスとブロードキャストアドレス、使えるホストを計算します。" />
+<link rel="canonical" href="https://calculatorly.online/ja/guides/subnet-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/subnet-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/subnet-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/subnet-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/subnet-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/subnet-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/subnet-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/subnet-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/subnet-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/subnet-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/subnet-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/subnet-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/subnet-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/subnet-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/subnet-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"ガイド","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"サブネットの基礎：ネットワーク、ブロードキャスト、ホスト","item":"https://calculatorly.online/guides/subnet-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"質問","name":"なぜ/24では256ではなく254個の使えるホストがあるのですか。","acceptedAnswer":{"@type":"答え","text":"2つのアドレスが別に取ってあるからです。ネットワークアドレスそのもの（192.168.1.0）とブロードキャストアドレス（192.168.1.255）です。その間の254個のアドレス、192.168.1.1から192.168.1.254までをデバイスに割り当てられます。"}},{"@type":"質問","name":"プレフィックスの長さは何を意味しますか。","acceptedAnswer":{"@type":"答え","text":"アドレスのネットワーク部分のビット数です。/24は、最初の24ビットをネットワークとして残し、ホストに8ビットを残します。これは256個のアドレスです。/16は、ホストに16ビットを残し、65,536個のアドレスです。"}},{"@type":"質問","name":"これは、IPv6に対応していますか？","acceptedAnswer":{"@type":"答え","text":"いいえ。このページは、192.168.1.10のようなドット区切り形式のIPv4だけを扱います。IPv6アドレスは異なる形式を使い、ここでは受け付けません。"}}]}</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">計算機<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">すべての計算機を、計算過程も含めて。</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/subnet-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/subnet-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/subnet-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/subnet-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/subnet-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/subnet-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/subnet-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/subnet-guide/" hreflang="fi">Suomi</a> · <a href="./" hreflang="ja" aria-current="true">日本語</a> · <a href="../../../es/guides/subnet-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/subnet-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/subnet-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/subnet-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/subnet-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/subnet-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/subnet-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/subnet-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/subnet-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/subnet-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/subnet-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/subnet-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/subnet-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/subnet-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/subnet-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/subnet-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/subnet-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/subnet-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/subnet-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/subnet-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/subnet-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/subnet-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/subnet-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="パンくずリスト">
+      <ol>
+        <li><a href="/ja/">ホーム</a></li>
+        <li><a href="/ja/guides/">ガイド</a></li>
+        <li aria-current="page">サブネットの基礎：ネットワーク、ブロードキャスト、ホスト</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">ハブ：日常</span>
+
+    <h1>サブネットの基礎：ネットワーク、ブロードキャスト、ホスト</h1>
+    <p class="lede">ネットワーク上のすべてのデバイスにはアドレスが必要で、サブネットはそれらのアドレスをまとめる方法です。プレフィックス長は、アドレスのうちどれだけがネットワークを表し、どれだけがそのネットワークのデバイスに残されるかを示します。分け方を間違えると、デバイスが間違ったネットワークに入ったり、どのデバイスにも属さないアドレスになったりします。サブネット計算機は、IPv4アドレスとプレフィックス長（/24ネットワークなら24）から、ネットワークアドレス、ブロードキャストアドレス、使用できるホストの範囲を計算します。ドット付きのIPv4アドレスとプレフィックス長を入力すると、答えが入力するたびに表示され、下の表にサブネットマスク、ブロードキャストアドレス、使用できるホストが表示されます。</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>簡単な答え</h2>
+      <p>サブネットは、プレフィックス長を使ってIPv4アドレスをネットワーク部分とホスト部分に分けます。192.168.1.10というアドレスに/24のプレフィックスを付けると、ネットワークは192.168.1.0、ブロードキャストは192.168.1.255で、使用できるホストは254個です。アドレスとプレフィックスをツールに入力すると、サブネットが計算されます。</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>サブネットとは何か、アドレスの見つけ方</h2>
+      <p>サブネットは、プレフィックス長を使ってIPv4アドレスをネットワーク部分とホスト部分に分けます。サブネットマスクは、プレフィックス長までのビットが1で、それ以降が0です。つまり/24のマスクは255.255.255.0です。ネットワークアドレスは、アドレスとサブネットマスクのANDで、両方が1のビットだけを残します。ブロードキャストアドレスは、ネットワークとサブネットマスクのNOTのORです。192.168.1.10に/24のプレフィックスを付けると、ネットワークは192.168.1.10 AND 255.255.255.0で192.168.1.0、ブロードキャストは192.168.1.0 OR 0.0.0.255で192.168.1.255になります。</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>使えるホスト：256ではなく254の理由</h2>
+      <p>使えるホストは、ネットワークアドレスとブロードキャストアドレスの間のアドレスです。2つのアドレスは取っておきます。ネットワークアドレス自体の192.168.1.0と、ブロードキャストアドレスの192.168.1.255です。その間の254個のアドレス、192.168.1.1から192.168.1.254は、デバイスに割り当てることができます。最初に使えるホストは、ネットワークアドレスに1を加えたもの、最後はブロードキャストアドレスから1を引いたもので、結果の下の表に両方を示します。プレフィックスの長さは、アドレスのネットワーク部分のビット数です。/24は、最初の24ビットをネットワークとして残し、ホストに8ビットを残します。これは256個のアドレスで、/16はホストに16ビットを残し、65,536個のアドレスです。</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>上限：IPv4のみ、有効なアドレスのみ</h2>
+      <p>このページは、192.168.1.10のようなドット付きの形のIPv4のみを対象とします。IPv6アドレスは異なる形を使い、ここでは受け付けられません。アドレスの4つの部分は、それぞれ0〜255の整数でなければならず、プレフィックスは0〜32でなければなりません。999.1.1.1のような有効でないアドレスを入力した場合、ページは結果の代わりにメッセージを表示します。計算は自分のデバイスのブラウザで行われ、入力したアドレスはどこにも送られません。</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>計算例：192.168.1.10/24</h2>
+      <ol class="steps">
+        <li>/24のサブネットマスク：255.255.255.0。</li>
+        <li>ネットワーク：192.168.1.10 AND 255.255.255.0は192.168.1.0です。</li>
+        <li>ブロードキャスト：192.168.1.0 OR 0.0.0.255は192.168.1.255です。</li>
+        <li>使えるホスト：256から2を引くと254で、192.168.1.1から192.168.1.254までです。</li>
+        <li class="ans">答え：192.168.1.0/24です。ツールで試してみてください。192.168.1.10と24と入力すると、結果の行に192.168.1.0/24と表示されます。</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>よくある質問</h2>
+      <details>
+        <summary>なぜ/24では256ではなく254個の使えるホストがあるのですか。</summary>
+        <p>2つのアドレスが別に取ってあるからです。ネットワークアドレスそのもの（192.168.1.0）とブロードキャストアドレス（192.168.1.255）です。その間の254個のアドレス、192.168.1.1から192.168.1.254までをデバイスに割り当てられます。</p>
+      </details>
+      <details>
+        <summary>プレフィックスの長さは何を意味しますか。</summary>
+        <p>アドレスのネットワーク部分のビット数です。/24は、最初の24ビットをネットワークとして残し、ホストに8ビットを残します。これは256個のアドレスです。/16は、ホストに16ビットを残し、65,536個のアドレスです。</p>
+      </details>
+      <details>
+        <summary>これは、IPv6に対応していますか？</summary>
+        <p>いいえ。このページは、192.168.1.10のようなドット区切り形式のIPv4だけを扱います。IPv6アドレスは異なる形式を使い、ここでは受け付けません。</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>計算機を使う</h2>
+      <p class="small">自分の数字で計算してください。無料、登録不要：</p>
+      <ul class="related">
+        <li><a href="/ja/everyday/subnet-calculator/">サブネット計算機<span class="d">IPv4サブネットのネットワークアドレス、ブロードキャストアドレス、使えるホスト。</span><span class="u mono">calculatorly.online/everyday/subnet-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/ja/guides/">← すべてのガイド</a> · <a href="/ja/everyday/">その他の日常の計算機</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="フッター">
+      <a href="../../about/">このサイトについて</a>
+      <a href="../../contact/">お問い合わせ</a>
+      <a href="../../privacy/">プライバシー</a>
+      <a href="../../terms/">利用規約</a>
+      <a href="../../disclaimer/">免責事項</a>
+    </nav>
+    <span>Calculatorly — 無料計算機、登録不要。ドメインcalculatorly.onlineは購入済み。ホスティングは別です。</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

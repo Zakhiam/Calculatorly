@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>IRRガイド：内部収益率の解説 | Calculatorly</title>
+<meta name="description" content="内部収益率の意味、求め方、答えがない場合を学ぶ。" />
+<link rel="canonical" href="https://calculatorly.online/ja/guides/irr-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/irr-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/irr-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/irr-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/irr-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/irr-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/irr-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/irr-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/irr-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/irr-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/irr-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/irr-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/irr-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/irr-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/irr-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/irr-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/irr-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/irr-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/irr-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/irr-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/irr-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/irr-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/irr-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/irr-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/irr-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/irr-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/irr-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/irr-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/irr-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/irr-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/irr-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/irr-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/irr-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"ガイド","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"投資の内部収益率とは何ですか。","item":"https://calculatorly.online/guides/irr-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"質問","name":"内部収益率とは、平易な言葉で何を意味しますか。","acceptedAnswer":{"@type":"答え","text":"お金のタイミングを考慮した、投資の年間の収益です。早く受け取ったお金は、遅く受け取ったお金より価値があります。早く使えるからです。IRRは、すべてのフローを釣り合わせる、1つの年間の利率です。"}},{"@type":"質問","name":"なぜ最初のキャッシュフローはマイナスの数字なのですか。","acceptedAnswer":{"@type":"答え","text":"お金が出ていく、つまり投資する金額だからです。後のフローはお金が入ってくるので、正の数です。計算機は、投資とリターンを区別するためにマイナス記号が必要です。最初のフローがマイナスでない場合、分かりやすいメッセージが表示されます。"}},{"@type":"質問","name":"IRRはROIとどう違いますか？","acceptedAnswer":{"@type":"答え","text":"ROIは、投資額に対する合計の利益だけを見て、お金がいつ届くかを無視します。IRRはタイミングを考慮します。早く戻ってきたお金は、遅く戻ってきたお金より価値があります。このサイトのROI計算機は、単純な合計利益の計算をします。"}}]}</script>
+</head>
+<body class="hub-money">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">計算機<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">すべての計算機を、計算過程も含めて。</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/irr-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/irr-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/irr-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/irr-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/irr-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/irr-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/irr-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/irr-guide/" hreflang="fi">Suomi</a> · <a href="./" hreflang="ja" aria-current="true">日本語</a> · <a href="../../../es/guides/irr-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/irr-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/irr-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/irr-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/irr-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/irr-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/irr-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/irr-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/irr-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/irr-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/irr-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/irr-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/irr-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/irr-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/irr-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/irr-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/irr-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/irr-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/irr-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/irr-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/irr-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/irr-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/irr-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="パンくずリスト">
+      <ol>
+        <li><a href="/ja/">ホーム</a></li>
+        <li><a href="/ja/guides/">ガイド</a></li>
+        <li aria-current="page">投資の内部収益率とは何ですか。</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">ハブ：お金</span>
+
+    <h1>投資の内部収益率とは何ですか。</h1>
+    <p class="lede">IRRは、お金のタイミングを考慮した、投資の年間の収益です。早く受け取ったお金は、遅く受け取ったお金より価値があります。早く使えるからです。IRRは、すべてのフローを釣り合わせる、1つの年間の利率です。単純な計算式はないので、計算機は利率を段階的に絞って見つけます。キャッシュフローを順番に、1年に1つずつ、カンマで区切って入力してください。最初のフローは投資したお金なので、マイナスの数字で入力してください。たとえば、-1000、300、400、500です。少なくとも2つのキャッシュフローが必要で、各フローは最大1,000,000,000,000までです。結果は小数第4位で四捨五入します。</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>簡単な答え</h2>
+      <p>内部収益率は、すべてのキャッシュフローの現在価値の合計が0になる年間の利率です。たとえば、1,000.00を投資し、3年間で300.00、400.00、500.00を受け取ると、年間8.8963%が得られます。自分のキャッシュフローを計算機に入力してください。投資額はマイナスの数字で入力します。</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>平易な言葉での計算式</h2>
+      <p>IRRは、各キャッシュフローを1にrを加えたものをその年で累乗したもので割ったものの合計が0になる、年間の利率rです。記号では、0 = CF0 + CF1 / (1 + r) + CF2 / (1 + r)の2乗 + CF3 / (1 + r)の3乗、などです。計算機は二分法で解き、正味現在価値が0になるまで利率を絞ります。金利はどこからも取りません。入力したキャッシュフローだけを使います。</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>計算例の絞り込み方</h2>
+      <p>キャッシュフローから始めます。0年目：-1,000.00（投資）、1年目：300.00、2年目：400.00、3年目：500.00。金利8.00%で試します。300.00 / 1.08 + 400.00 / 1.08の2乗 + 500.00 / 1.08の3乗 = 277.78 + 342.94 + 396.92 = 1,017.64で、1,000.00を超えるので、真の金利はもっと高いです。金利9.00%で試します。300.00 / 1.09 + 400.00 / 1.09の2乗 + 500.00 / 1.09の3乗 = 275.23 + 336.68 + 386.09 = 998.00で、1,000.00を下回るので、真の金利は8.00%と9.00%の間です。範囲を段階的に狭めると8.8963%になり、割り引いたフローはちょうど1,000.00に合計されます。</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>IRRがない場合と、IRRとROIの違い</h2>
+      <p>キャッシュフローがマイナスからプラスに一度も変わらない場合、内部収益率は存在せず、計算機はでたらめな数字の代わりにその旨をはっきり伝えます。たとえば、すべてのフローがプラスの場合、収益を得るための投資がありません。すべてのフローがマイナスの場合、お金は決して戻ってきません。最初のフローがマイナスでない場合、計算機は分かりやすいメッセージを表示します。投資と収益を区別するためにマイナス記号が必要だからです。キャッシュフローの符号が2回以上変わる場合、投資には複数のIRRがある可能性があります。たとえば、お金が出て、入って、また出る場合です。その場合、フローを釣り合わせる利率が複数あり、この計算機は最初に見つけたものを示します。ROIは投資額に対する合計の利益だけを見て、お金がいつ届くかを無視します。IRRはタイミングを考慮します。早く戻ってきたお金は、遅く戻ってきたお金より価値があります。</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>計算例：-1000、300、400、500</h2>
+      <ol class="steps">
+        <li>キャッシュフローから始めます。0年目：-1,000.00（投資）、1年目：300.00、2年目：400.00、3年目：500.00。</li>
+        <li>8.00%でテスト：割り引いた収益は合計1,017.64で、1,000.00を超えるので、真の金利はもっと高いです。</li>
+        <li>9.00%でテスト：割り引いた収益は合計998.00で、1,000.00を下回るので、真の金利は8.00%と9.00%の間です。</li>
+        <li class="ans">答え：範囲を少しずつ狭めると、内部収益率は年8.8963%になります。IRR計算機に-1000、300、400、500と入力すると、結果の行に8.8963%と表示されます。</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>よくある質問</h2>
+      <details>
+        <summary>内部収益率とは、平易な言葉で何を意味しますか。</summary>
+        <p>お金のタイミングを考慮した、投資の年間の収益です。早く受け取ったお金は、遅く受け取ったお金より価値があります。早く使えるからです。IRRは、すべてのフローを釣り合わせる、1つの年間の利率です。</p>
+      </details>
+      <details>
+        <summary>なぜ最初のキャッシュフローはマイナスの数字なのですか。</summary>
+        <p>お金が出ていく、つまり投資する金額だからです。後のフローはお金が入ってくるので、正の数です。計算機は、投資とリターンを区別するためにマイナス記号が必要です。最初のフローがマイナスでない場合、分かりやすいメッセージが表示されます。</p>
+      </details>
+      <details>
+        <summary>IRRはROIとどう違いますか？</summary>
+        <p>ROIは、投資額に対する合計の利益だけを見て、お金がいつ届くかを無視します。IRRはタイミングを考慮します。早く戻ってきたお金は、遅く戻ってきたお金より価値があります。このサイトのROI計算機は、単純な合計利益の計算をします。</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>計算機を使う</h2>
+      <p class="small">自分の数字で計算してください。無料、登録不要：</p>
+      <ul class="related">
+        <li><a href="/ja/money/irr-calculator/">IRR計算機<span class="d">キャッシュフローから出した投資の年間の収益率。</span><span class="u mono">calculatorly.online/money/irr-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/ja/guides/">← すべてのガイド</a> · <a href="/ja/money/">その他のお金の計算機</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="フッター">
+      <a href="../../about/">このサイトについて</a>
+      <a href="../../contact/">お問い合わせ</a>
+      <a href="../../privacy/">プライバシー</a>
+      <a href="../../terms/">利用規約</a>
+      <a href="../../disclaimer/">免責事項</a>
+    </nav>
+    <span>Calculatorly — 無料計算機、登録不要。ドメインcalculatorly.onlineは購入済み。ホスティングは別です。</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

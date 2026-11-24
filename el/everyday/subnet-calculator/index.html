@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="Πλάτος=συσκευή-πλάτος, initial-κλίμακα=1, viewport-fit=καλύπτει" />
+<meta name="color-scheme" content="light" />
+<title>Υπολογιστής υποδικτύου | Calculatorly</title>
+<meta name="description" content="Υπολογίστε δίκτυο, εκπομπή και κεντρικός υπολογιστής εύρος του υποδίκτυο — τύπος, λυμένο παράδειγμα και ανάλυση. Δωρεάν, χωρίς εγγραφή, απαντά καθώς πληκτρολογείτε." />
+<link rel="canonical" href="https://calculatorly.online/el/everyday/subnet-calculator/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Υπολογιστής υποδικτύου","url":"https://calculatorly.online/everyday/subnet-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Οποιοδήποτε (web πρόγραμμα περιήγησης)","browserRequirements":"Requires JavaScript","offers":{"@type":"Προσφορά","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"Calculatorly","url":"https://calculatorly.online/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Αρχική","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Καθημερινός","item":"https://calculatorly.online/everyday/"},{"@type":"ListItem","position":3,"name":"Υπολογιστής υποδικτύου","item":"https://calculatorly.online/everyday/subnet-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Ερώτηση","name":"Γιατί είναι εκεί 254 χρησιμοποιήσιμο κεντρικοί υπολογιστές σε /24, δεν 256?","acceptedAnswer":{"@type":"Απάντηση","text":"Επειδή δύο διευθύνσεις είναι ορίστε aside: δίκτυο διεύθυνση αυτό καθαυτό (192.168.1.0) και το εκπομπή διεύθυνση (192.168.1.255). 254 διευθύνσεις μεταξύ αυτά, από 192.168.1.1 σε 192.168.1.254, μπορεί να είναι given σε devices."}},{"@type":"Ερώτηση","name":"Τι πρόθεμα μήκος μέση τιμή?","acceptedAnswer":{"@type":"Απάντηση","text":"Είναι το αριθμός του bit στο δίκτυο μέρος του διεύθυνση. /24 keeps το πρώτο 24 bit ως δίκτυο και αφήνει 8 bit για κεντρικοί υπολογιστές, που είναι 256 διευθύνσεις. /16 αφήνει 16 bit για κεντρικοί υπολογιστές, ή 65,536 διευθύνσεις."}},{"@type":"Ερώτηση","name":"Ποιο είναι το πρώτος και τελευταίος χρησιμοποιήσιμο διεύθυνση?","acceptedAnswer":{"@type":"Απάντηση","text":"Το πρώτο είναι το δίκτυο διεύθυνση συν 1, και το τελευταίος είναι το εκπομπή διεύθυνση μείον 1. Σε /24 αρχικό σε 192.168.1.0, αυτοί είναι 192.168.1.1 και 192.168.1.254. Πίνακας κάτω από το αποτέλεσμά σας δείχνει και τα δύο."}},{"@type":"Ερώτηση","name":"Αυτό εργασία για IPv6?","acceptedAnswer":{"@type":"Απάντηση","text":"Όχι. Αυτή η σελίδα καλύπτει IPv4 μόνο, σε dotted φόρμα όπως ως 192.168.1.10. IPv6 διευθύνσεις χρησιμοποιήστε διαφορετικό φόρμα και δεν είναι αποδεκτό εδώ."}},{"@type":"Ερώτηση","name":"Τι αν I πληκτρολογήστε διεύθυνση αυτό είναι δεν valid?","acceptedAnswer":{"@type":"Απάντηση","text":"Η σελίδα δείχνει μήνυμα αντί για αποτέλεσμα. Κάθε του τέσσερα μέρη πρέπει να είναι σύνολο αριθμός από 0 σε 255, και το πρόθεμα πρέπει να είναι από 0 σε 32."}},{"@type":"Ερώτηση","name":"Είναι αυτός ο υπολογιστής δωρεάν, και I χρειάζεται σε εγγραφή?","acceptedAnswer":{"@type":"Απάντηση","text":"Ναι, είναι δωρεάν, και όχι εγγραφή είναι απαιτείται. Τίποτα είναι μεταφορτώθηκε: υπολογισμός τρέχει σε σας πρόγραμμα περιήγησης σε δικό σας συσκευή, και το διεύθυνση πληκτρολογείτε δεν είναι στάλθηκε οπουδήποτε."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Πώς να χρησιμοποιήσετε τον Υπολογιστή υποδικτύου","step":[{"@type":"HowToStep","position":1,"text":"Πληκτρολογήστε IPv4 διεύθυνση σε dotted φόρμα και το πρόθεμα μήκος, όπως ως 24 για /24 δίκτυο. Δεν υπάρχει κουμπί υπολογισμού — η απάντηση εμφανίζεται καθώς πληκτρολογείτε."},{"@type":"HowToStep","position":2,"text":"Διαβάστε η γραμμή αποτελέσματος για το δίκτυο διεύθυνση."},{"@type":"HowToStep","position":3,"text":"Δείτε τη μπάρα και τον πίνακα κάτω από το αποτέλεσμα για το υποδίκτυο μάσκα, εκπομπή διεύθυνση και το χρησιμοποιήσιμο κεντρικοί υπολογιστές."}]}</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Υπολογιστής<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Κάθε υπολογιστής, υπολογίστηκε έξω σε πλήρης.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../everyday/subnet-calculator/" hreflang="en">English</a> · <a href="../../../fr/everyday/subnet-calculator/" hreflang="fr">Français</a> · <a href="../../../de/everyday/subnet-calculator/" hreflang="de">Deutsch</a> · <a href="../../../no/everyday/subnet-calculator/" hreflang="no">Norsk</a> · <a href="../../../da/everyday/subnet-calculator/" hreflang="da">Dansk</a> · <a href="../../../nl/everyday/subnet-calculator/" hreflang="nl">Nederlands</a> · <a href="../../../sv/everyday/subnet-calculator/" hreflang="sv">Svenska</a> · <a href="../../../fi/everyday/subnet-calculator/" hreflang="fi">Suomi</a> · <a href="../../../ja/everyday/subnet-calculator/" hreflang="ja">日本語</a> · <a href="../../../es/everyday/subnet-calculator/" hreflang="es">Español</a> · <a href="../../../it/everyday/subnet-calculator/" hreflang="it">Italiano</a> · <a href="../../../ko/everyday/subnet-calculator/" hreflang="ko">한국어</a> · <a href="../../../pt/everyday/subnet-calculator/" hreflang="pt">Português</a> · <a href="../../../pl/everyday/subnet-calculator/" hreflang="pl">Polski</a> · <a href="../../../hi/everyday/subnet-calculator/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/everyday/subnet-calculator/" hreflang="ur">اردو</a> · <a href="../../../id/everyday/subnet-calculator/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/everyday/subnet-calculator/" hreflang="fil">Filipino</a> · <a href="../../../vi/everyday/subnet-calculator/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/everyday/subnet-calculator/" hreflang="ar">العربية</a> · <a href="../../../he/everyday/subnet-calculator/" hreflang="he">עברית</a> · <a href="../../../ru/everyday/subnet-calculator/" hreflang="ru">Русский</a> · <a href="../../../tr/everyday/subnet-calculator/" hreflang="tr">Türkçe</a> · <a href="../../../cs/everyday/subnet-calculator/" hreflang="cs">Čeština</a> · <a href="../../../hu/everyday/subnet-calculator/" hreflang="hu">Magyar</a> · <a href="../../../ro/everyday/subnet-calculator/" hreflang="ro">Română</a> · <a href="./" hreflang="el" aria-current="true">Ελληνικά</a> · <a href="../../../th/everyday/subnet-calculator/" hreflang="th">ไทย</a> · <a href="../../../ms/everyday/subnet-calculator/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/everyday/subnet-calculator/" hreflang="bn">বাংলা</a> · <a href="../../../ta/everyday/subnet-calculator/" hreflang="ta">தமிழ்</a> · <a href="../../../te/everyday/subnet-calculator/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/el/">Αρχική</a></li>
+        <li><a href="/el/everyday/">Καθημερινός</a></li>
+        <li aria-current="page">Υπολογιστής υποδικτύου</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Κέντρο: καθημερινός</span>
+    
+    <h1>Υπολογιστής υποδικτύου</h1>
+
+    <section class="tool" aria-label="Υπολογιστής υποδικτύου — εργαλείο">
+      <p class="tool-q">Ποιο είναι το δίκτυο διεύθυνση και εκπομπή διεύθυνση του υποδίκτυο?</p>
+      <div class="fields">
+      <div class="field">
+        <label for="in-ip">IPv4 διεύθυνση</label>
+        <input id="in-ip" type="text" value="192.168.1.10" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="in-prefix">Πρόθεμα μήκος (για παράδειγμα 24 για /24)</label>
+        <input id="in-prefix" type="number" inputmode="decimal" step="any" value="24" autocomplete="off" />
+      </div>
+      </div>
+
+      <div class="result-wrap" aria-live="polite">
+        <div class="stamp" id="stamp" aria-hidden="true" hidden>Ελέγχθηκε ✓</div>
+        <div class="result-label">Αποτέλεσμα</div>
+        <div class="result" id="result">192.168.1.0/24</div>
+        <div class="result-sentence" id="sentence">Δίκτυο 192.168.1.0, εκπομπή 192.168.1.255, 254 χρησιμοποιήσιμο κεντρικοί υπολογιστές.</div>
+        <p class="msg" id="msg" hidden></p>
+      </div>
+      <ol class="howto">
+        <li><strong>Πληκτρολογήστε IPv4 διεύθυνση σε dotted φόρμα και το πρόθεμα μήκος, όπως ως 24 για /24 δίκτυο. Δεν υπάρχει κουμπί υπολογισμού — η απάντηση εμφανίζεται καθώς πληκτρολογείτε.</strong></li>
+        <li><strong>Διαβάστε η γραμμή αποτελέσματος για το δίκτυο διεύθυνση.</strong></li>
+        <li><strong>Δείτε τη μπάρα και τον πίνακα κάτω από το αποτέλεσμα για το υποδίκτυο μάσκα, εκπομπή διεύθυνση και το χρησιμοποιήσιμο κεντρικοί υπολογιστές.</strong></li>
+      </ol>
+      <p class="limit-note"><strong>Όριο:</strong> IPv4 διευθύνσεις μόνο, σε dotted φόρμα (για παράδειγμα 192.168.1.0/24). <strong>Rounding:</strong> Κάθε αποτέλεσμα χρησιμοποιεί ένα named default — σύνολο αριθμοί, όχι δεκαδικά ψηφία — στο απάντηση, μπάρα και το πίνακας. Ελέγχθηκε stamp εμφανίζεται στο αποτέλεσμα κουτί μόνο ενώ valid αποτέλεσμα είναι δείχνοντας.</p>
+    </section>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">2</span>Quick απάντηση</h2>
+      <p id="quick-answer">Υποδίκτυο splits IPv4 διεύθυνση σε δίκτυο μέρος και κεντρικός υπολογιστής μέρος, χρησιμοποιώντας πρόθεμα μήκος. Διεύθυνση 192.168.1.10 με /24 πρόθεμα βρίσκεται στο δίκτυο 192.168.1.0, με εκπομπή 192.168.1.255 και 254 χρησιμοποιήσιμο κεντρικοί υπολογιστές. Πληκτρολογήστε διεύθυνση και πρόθεμα παραπάνω σε υπολογίστε το δικό σας υποδίκτυο.</p>
+    </section>
+
+    <section class="part" aria-labelledby="formulaH">
+      <h2 id="formulaH"><span class="no">3</span>Τύπος</h2>
+      <p>Υποδίκτυο μάσκα έχει 1 bit για το πρόθεμα μήκος και 0 bit μετά από αυτό. /24 μάσκα είναι 255.255.255.0. Χρησιμοποιήσιμο κεντρικοί υπολογιστές είναι διευθύνσεις μεταξύ δίκτυο και το εκπομπή διεύθυνση.</p>
+      <div class="formula-box">
+        <strong>Δίκτυο διεύθυνση — με λόγια: πάρτε διεύθυνση και το υποδίκτυο μάσκα έγινε από το πρόθεμα, και κρατήστε μόνο bit πού και τα δύο έχετε 1.</strong>
+        <span class="sym">Δίκτυο = διεύθυνση και υποδίκτυο μάσκα; εκπομπή = δίκτυο ή (δεν υποδίκτυο μάσκα)</span>
+      </div>
+      <p class="small">Πηγή τύπου: IPv4 bitwise αριθμητική στο διεύθυνση και πρόθεμα πληκτρολογείτε. Αυτή η σελίδα καλύπτει IPv4 μόνο, σε dotted φόρμα όπως ως 192.168.1.10.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">4</span>Λυμένο παράδειγμα: 192.168.1.10/24</h2>
+      <ol class="steps">
+        <li>Υποδίκτυο μάσκα για /24: 255.255.255.0.</li>
+        <li>Δίκτυο: 192.168.1.10 και 255.255.255.0 = 192.168.1.0.</li>
+        <li>Εκπομπή: 192.168.1.0 ή 0.0.0.255 = 192.168.1.255. Χρησιμοποιήσιμο κεντρικοί υπολογιστές: 256 − 2 = 254.</li>
+        <li class="ans">Απάντηση: 192.168.1.0/24.</li>
+      </ol>
+      <p class="small">Δοκιμάστε το στο παραπάνω εργαλείο: πληκτρολογήστε 192.168.1.10 και 24, και η γραμμή αποτελέσματος δείχνει 192.168.1.0/24.</p>
+    </section>
+
+    <section class="part" aria-labelledby="chartH">
+      <h2 id="chartH"><span class="no">5</span>Το αποτέλεσμά σας, σχεδιασμένο</h2>
+      <p>Αυτό μπάρα και πίνακας είναι σχεδιασμένο από το αριθμοί εσείς πληκτρολογήθηκε παραπάνω. Αλλαγή αριθμός και αυτοί αλλαγή με αυτό.</p>
+      <div class="bar" role="img" id="bar" aria-label="Η μπάρα δείχνει πρόθεμα μήκος από 32 bit">
+        <div class="seg-a" style="width:75%"></div>
+        <div class="seg-b"></div>
+      </div>
+      <div class="bar-legend">
+        <span><span class="swatch a"></span><span id="legend-a">Δίκτυο: 192.168.1.0</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Εκπομπή: 192.168.1.255</span></span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Μέρος του σας άθροισμα</th><th scope="col" class="num">Τιμή</th></tr></thead>
+          <tbody id="break-body">
+            <tr><td>Διεύθυνση given</td><td class="num">192.168.1.10</td></tr>
+            <tr><td>Υποδίκτυο μάσκα</td><td class="num">255.255.255.0</td></tr>
+            <tr><td>Δίκτυο διεύθυνση (το αποτέλεσμά σας)</td><td class="num">192.168.1.0/24</td></tr>
+            <tr><td>Εκπομπή διεύθυνση</td><td class="num">192.168.1.255</td></tr>
+            <tr><td>Πρώτος χρησιμοποιήσιμο κεντρικός υπολογιστής</td><td class="num">192.168.1.1</td></tr>
+            <tr><td>Τελευταίος χρησιμοποιήσιμο κεντρικός υπολογιστής</td><td class="num">192.168.1.254</td></tr>
+            <tr><td>Χρησιμοποιήσιμο κεντρικοί υπολογιστές</td><td class="num">254</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Ερωτήσεις σχετικά με υποδίκτυο</h2>
+      <details>
+        <summary>Γιατί είναι εκεί 254 χρησιμοποιήσιμο κεντρικοί υπολογιστές σε /24, δεν 256?</summary>
+        <p>Επειδή δύο διευθύνσεις είναι ορίστε aside: δίκτυο διεύθυνση αυτό καθαυτό (192.168.1.0) και το εκπομπή διεύθυνση (192.168.1.255). 254 διευθύνσεις μεταξύ αυτά, από 192.168.1.1 σε 192.168.1.254, μπορεί να είναι given σε devices.</p>
+      </details>
+      <details>
+        <summary>Τι πρόθεμα μήκος μέση τιμή?</summary>
+        <p>Είναι το αριθμός του bit στο δίκτυο μέρος του διεύθυνση. /24 keeps το πρώτο 24 bit ως δίκτυο και αφήνει 8 bit για κεντρικοί υπολογιστές, που είναι 256 διευθύνσεις. /16 αφήνει 16 bit για κεντρικοί υπολογιστές, ή 65,536 διευθύνσεις.</p>
+      </details>
+      <details>
+        <summary>Ποιο είναι το πρώτος και τελευταίος χρησιμοποιήσιμο διεύθυνση?</summary>
+        <p>Το πρώτο είναι το δίκτυο διεύθυνση συν 1, και το τελευταίος είναι το εκπομπή διεύθυνση μείον 1. Σε /24 αρχικό σε 192.168.1.0, αυτοί είναι 192.168.1.1 και 192.168.1.254. Πίνακας κάτω από το αποτέλεσμά σας δείχνει και τα δύο.</p>
+      </details>
+      <details>
+        <summary>Αυτό εργασία για IPv6?</summary>
+        <p>Όχι. Αυτή η σελίδα καλύπτει IPv4 μόνο, σε dotted φόρμα όπως ως 192.168.1.10. IPv6 διευθύνσεις χρησιμοποιήστε διαφορετικό φόρμα και δεν είναι αποδεκτό εδώ.</p>
+      </details>
+      <details>
+        <summary>Τι αν I πληκτρολογήστε διεύθυνση αυτό είναι δεν valid?</summary>
+        <p>Η σελίδα δείχνει μήνυμα αντί για αποτέλεσμα. Κάθε του τέσσερα μέρη πρέπει να είναι σύνολο αριθμός από 0 σε 255, και το πρόθεμα πρέπει να είναι από 0 σε 32.</p>
+      </details>
+      <details>
+        <summary>Είναι αυτός ο υπολογιστής δωρεάν, και I χρειάζεται σε εγγραφή?</summary>
+        <p>Ναι, είναι δωρεάν, και όχι εγγραφή είναι απαιτείται. Τίποτα είναι μεταφορτώθηκε: υπολογισμός τρέχει σε σας πρόγραμμα περιήγησης σε δικό σας συσκευή, και το διεύθυνση πληκτρολογείτε δεν είναι στάλθηκε οπουδήποτε.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="relatedH">
+      <h2 id="relatedH"><span class="no">7</span>Related εργαλεία</h2>
+      <p class="small">Περισσότερο εργαλεία που πηγαίνετε με αυτό ένα — κάθε με δικό σας σελίδα, ένα εργασία ανά σελίδα:</p>
+      <ul class="related">
+        <li><a href="../../guides/subnet-guide/">Μάθετε πώς: υποδίκτυο basics: δίκτυο, εκπομπή και κεντρικοί υπολογιστές<span class="d">Υπολογίστε δίκτυο και εκπομπή διευθύνσεις και το χρησιμοποιήσιμο κεντρικοί υπολογιστές για IPv4 διεύθυνση και πρόθεμα μήκος.</span><span class="u mono">calculatorly.online/guides/subnet-guide/</span></a></li>
+        <li><a href="/el/everyday/password-strength-calculator/">Υπολογιστής ισχύος κωδικού<span class="d">Ισχύς και ρωγμή ώρα για κωδικός, ελέγχθηκε σε σας πρόγραμμα περιήγησης μόνο.</span><span class="u mono">calculatorly.online/everyday/password-strength-calculator/</span></a></li>
+      </ul>
+    </section>
+
+    <section class="part" aria-labelledby="testsH">
+      <h2 id="testsH">Known-απάντηση τεστ cases — εκτέλεση ζείτε σε αυτή τη σελίδα</h2>
+      <p>Κάθε τεστ παρακάτω υπολογίζεται από το ίδιο κωδικός ως ο υπολογιστής παραπάνω, moment αυτή η σελίδα loads, και marked περνάει ή Fail έναντι known απάντηση. Αν row ever δείχνει Fail, η σελίδα δεν είναι finished.</p>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">Τεστ</th><th scope="col">Expected απάντηση</th><th scope="col">Υπολογιστής gave</th><th scope="col">Αποτέλεσμα</th></tr></thead>
+          <tbody id="test-body">
+            <tr><td class="num" data-label="#">1</td><td data-label="Τεστ">192.168.1.10/24</td><td class="num" data-label="Expected απάντηση">192.168.1.0/24</td><td class="num" data-got data-label="Υπολογιστής gave">—</td><td data-label="Αποτέλεσμα"><span class="chip run" data-chip>Τρέξιμο</span></td></tr>
+            <tr><td class="num" data-label="#">2</td><td data-label="Τεστ">10.0.0.5/8</td><td class="num" data-label="Expected απάντηση">10.0.0.0/8</td><td class="num" data-got data-label="Υπολογιστής gave">—</td><td data-label="Αποτέλεσμα"><span class="chip run" data-chip>Τρέξιμο</span></td></tr>
+            <tr><td class="num" data-label="#">3</td><td data-label="Τεστ">192.168.1.5/30</td><td class="num" data-label="Expected απάντηση">192.168.1.4/30</td><td class="num" data-got data-label="Υπολογιστής gave">—</td><td data-label="Αποτέλεσμα"><span class="chip run" data-chip>Τρέξιμο</span></td></tr>
+            <tr><td class="num" data-label="#">4</td><td data-label="Τεστ">Κενός είσοδος: διεύθυνση απομένει κενό</td><td class="num" data-label="Expected απάντηση">Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN</td><td class="num" data-got data-label="Υπολογιστής gave">—</td><td data-label="Αποτέλεσμα"><span class="chip run" data-chip>Τρέξιμο</span></td></tr>
+            <tr><td class="num" data-label="#">5</td><td data-label="Τεστ">Δεν valid διεύθυνση: 999.1.1.1</td><td class="num" data-label="Expected απάντηση">Αυτό είναι δεν valid IPv4 διεύθυνση.</td><td class="num" data-got data-label="Υπολογιστής gave">—</td><td data-label="Αποτέλεσμα"><span class="chip run" data-chip>Τρέξιμο</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px" id="test-summary">Tests είναι τρέξιμο…</p>
+    </section>
+
+    <section class="part" aria-labelledby="verdictH">
+      <h2 id="verdictH">Χτίστε αρχείο — ετυμηγορία για αυτό το εργαλείο</h2>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">Εργαλείο</th><th scope="col">Ετυμηγορία</th><th scope="col">Είσοδος → έξοδος</th><th scope="col">Library / μέθοδος</th><th scope="col">Όριο ή σημείωση εμφανίζεται στο σελίδα</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="num" data-label="#">1</td>
+              <td data-label="Εργαλείο">Υπολογιστής υποδικτύου</td>
+              <td data-label="Ετυμηγορία"><strong>Πρόγραμμα περιήγησης-πραγματικό</strong></td>
+              <td data-label="Είσοδος → έξοδος">IPv4 διεύθυνση + πρόθεμα μήκος -&gt; δίκτυο, εκπομπή και χρησιμοποιήσιμο κεντρικός υπολογιστής εύρος</td>
+              <td data-label="Library / μέθοδος">Όχι library. Απλός JavaScript bitwise αριθμητική στο πρόγραμμα περιήγησης</td>
+              <td data-label="Όριο ή σημείωση εμφανίζεται στο σελίδα">IPv4 διευθύνσεις μόνο, σε dotted φόρμα (για παράδειγμα 192.168.1.0/24).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο καθημερινός κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
+    </section>
+    <script type="application/json" id="tool-config">{"tool": "Υποδίκτυο", "chart": "bar-table", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "Κενός είσοδος: διεύθυνση απομένει κενό", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "Κενός", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Δεν valid διεύθυνση: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "invalid", "expect_text": "Αυτό είναι δεν valid IPv4 διεύθυνση."}], "fields": ["ip", "Πρόθεμα"]}</script>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Footer">
+      <a href="../../about/">Σχετικά με</a>
+      <a href="../../contact/">Επικοινωνία</a>
+      <a href="../../privacy/">Απόρρητο</a>
+      <a href="../../terms/">Όροι</a>
+      <a href="../../disclaimer/">Disclaimer</a>
+    </nav>
+    <span>Calculatorly — δωρεάν υπολογιστές, όχι εγγραφή. domain calculatorly.online είναι bought; hosting είναι ξεχωριστό.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+<script src="../../assets/js/calculatorly.js"></script>
+<script src="../../assets/js/engines-s3.js"></script>
+</body>
+</html>

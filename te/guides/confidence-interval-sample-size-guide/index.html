@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="తేలిక" />
+<title>Confidence Intervals and Sample Size | Calculatorly</title>
+<meta name="description" content="నమూనా నుంచి confidence interval ఎలా నిర్మించబడుతుందో, ఎంచుకున్న confidence, margin of error కోసం ఎంత మందిని సర్వే చేయాలో తెలుసుకోండి." />
+<link rel="canonical" href="https://calculatorly.online/te/guides/confidence-interval-sample-size-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"హోమ్","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"గైడ్లు","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"విశ్వాస విరామాలు, నమూనా పరిమాణం వివరించబడింది","item":"https://calculatorly.online/guides/confidence-interval-sample-size-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"ప్రశ్న","name":"95% confidence interval అంటే ఏమిటి?","acceptedAnswer":{"@type":"సమాధానం","text":"అదే నమూనా చాలాసార్లు పునరావృతమైతే, ఆ విధంగా లెక్కించిన intervalsలో 100 లో సుమారు 95 నిజమైన సగటును కలిగి ఉంటాయని అర్థం. ఈ ఒక్క interval దాన్ని కలిగి ఉండే 95% అవకాశం ఉందని అర్థం కాదు: నిజమైన సగటు స్థిరం, interval అంచనా."}},{"@type":"ప్రశ్న","name":"పెద్ద sample ఇరుకైన intervalను ఎందుకు ఇస్తుంది?","acceptedAnswer":{"@type":"సమాధానం","text":"ప్రామాణిక లోపం అంటే ప్రామాణిక విచలనాన్ని నమూనా పరిమాణం యొక్క వర్గమూలంతో భాగించినది కాబట్టి. పెద్ద నమూనా పెద్ద సంఖ్యతో భాగిస్తుంది, కాబట్టి ప్రామాణిక లోపం, లోప పరిమితి తగ్గుతాయి, విరామం ఇరుకవుతుంది."}},{"@type":"ప్రశ్న","name":"sample size ఫార్ములా సగం మంది ప్రతి విధంగా సమాధానం ఇస్తారని ఎందుకు ఊహిస్తుంది?","acceptedAnswer":{"@type":"సమాధానం","text":"50-50 విభజన కొలవడానికి అత్యంత కష్టమైన సందర్భం, కాబట్టి దానికి అతిపెద్ద నమూనా అవసరం."}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">కాలిక్యులేటర్<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">ప్రతి కాలిక్యులేటర్, పూర్తిగా లెక్కించబడింది.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/confidence-interval-sample-size-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/confidence-interval-sample-size-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/confidence-interval-sample-size-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/confidence-interval-sample-size-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/confidence-interval-sample-size-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/confidence-interval-sample-size-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/confidence-interval-sample-size-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/confidence-interval-sample-size-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/confidence-interval-sample-size-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/confidence-interval-sample-size-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/confidence-interval-sample-size-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/confidence-interval-sample-size-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/confidence-interval-sample-size-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/confidence-interval-sample-size-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/confidence-interval-sample-size-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/confidence-interval-sample-size-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/confidence-interval-sample-size-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/confidence-interval-sample-size-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/confidence-interval-sample-size-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/confidence-interval-sample-size-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/confidence-interval-sample-size-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/confidence-interval-sample-size-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/confidence-interval-sample-size-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/confidence-interval-sample-size-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/confidence-interval-sample-size-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/confidence-interval-sample-size-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/confidence-interval-sample-size-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/confidence-interval-sample-size-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/confidence-interval-sample-size-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/confidence-interval-sample-size-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/confidence-interval-sample-size-guide/" hreflang="ta">தமிழ்</a> · <a href="./" hreflang="te" aria-current="true">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/te/">హోమ్</a></li>
+        <li><a href="/te/guides/">గైడ్లు</a></li>
+        <li aria-current="page">విశ్వాస విరామాలు, నమూనా పరిమాణం వివరించబడింది</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">హబ్: గణితం</span>
+
+    <h1>విశ్వాస విరామాలు, నమూనా పరిమాణం వివరించబడింది</h1>
+    <p class="lede">నమూనా సగటు నిజమైన సగటుకు కేవలం అంచనా మాత్రమే, కాబట్టి ఒక్క సంఖ్య మాత్రమే మీరు ఎంత నిశ్చితంగా ఉండగలరో దాచిపెడుతుంది. విశ్వాస విరామం నిజమైన సగటు ఉండే అవకాశం ఉన్న పరిధిని చూపుతుంది, నమూనా పరిమాణం టూల్ మీరు ప్రారంభించే ముందు ఎంతమందిని సర్వే చేయాలో లెక్కిస్తుంది, తద్వారా పరిధి మీకు అవసరమైనంత ఇరుకైనదిగా ముగుస్తుంది. రెండు టూల్స్ ఒకే మూడు z-విలువలను ఉపయోగిస్తాయి: 90% విశ్వాసానికి 1.645, 95%కి 1.96, 99%కి 2.576. విరామం టూల్ 4 దశాంశ స్థానాలకు half-up పద్ధతిలో గుండ్రం చేస్తుంది, నమూనా పరిమాణం టూల్ ఎప్పుడూ పూర్తి వ్యక్తికి గుండ్రం చేస్తుంది, ఎందుకంటే మీరు సగం వ్యక్తిని సర్వే చేయలేరు.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>త్వరిత సమాధానం</h2>
+      <p>కాన్ఫిడెన్స్ ఇంటర్వెల్ అంటే నమూనా సగటు ప్లస్ లేదా మైనస్ లోపం యొక్క మార్జిన్, ఇక్కడ మార్జిన్ అంటే కాన్ఫిడెన్స్ స్థాయికి z-విలువను స్టాండర్డ్ ఎర్రర్‌తో గుణించడం. ఉదాహరణకు, 5 స్టాండర్డ్ డీవియేషన్ మరియు 25 నమూనాతో 50 సగటు 48.0400 నుండి 51.9600 వరకు 95% ఇంటర్వెల్ ఇస్తుంది.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>విశ్వాస విరామం ఎలా నిర్మించబడుతుంది</h2>
+      <p>ముందు ప్రామాణిక లోపం పొందడానికి ప్రామాణిక విచలనాన్ని నమూనా పరిమాణం యొక్క వర్గమూలంతో భాగించండి. ప్రామాణిక లోపం నమూనా తీసుకోవడం పునరావృతం చేస్తే నమూనా సగటు ఎంత ఊగుతుందో కొలుస్తుంది. ఆపై లోప పరిమితి పొందడానికి ప్రామాణిక లోపాన్ని విశ్వాస స్థాయికి z-విలువతో గుణించండి. చివరగా, దిగువ, ఎగువ పరిమితులు పొందడానికి ఆ పరిమితిని సగటుకు కూడి తీసివేయండి. ఎక్కువ విశ్వాస స్థాయి విశాలమైన విరామం ఇస్తుంది, ఎందుకంటే z-విలువ పెరుగుతుంది: అదే నమూనా నుంచి 99% విరామం 47.4240 నుంచి 52.5760 వరకు ఉంటుంది.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>నమూనా పరిమాణం ఎలా లెక్కించబడుతుంది</h2>
+      <p>sample size టూల్ confidence స్థాయి, margin of error నుంచి ప్రారంభమవుతుంది, సగం మంది ప్రతి విధంగా సమాధానం ఇచ్చే అత్యంత జాగ్రత్త కేసును ఉపయోగించి, ఎందుకంటే 50-50 విభజన కొలవడానికి కష్టమైన కేసు, అతిపెద్ద sample అవసరం. అది ముందు Cochran's ఫార్ములాతో అంతులేని జనాభాకు పరిమాణాన్ని లెక్కిస్తుంది: z-value squared × 0.25, margin of error squaredతో భాగించబడింది. 95% confidence, 5% marginకు, అది 384.16 ఇస్తుంది. ఆపై అది finite population correctionతో ఆ సంఖ్యను తగ్గిస్తుంది, అది నిజమైన జనాభా పరిమాణానికి అనుమతిస్తుంది. 1,000 జనాభాకు, సరిదిద్దిన పరిమాణం 277.74, అది 278 మందికి గుండ్రం చేయబడుతుంది.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>రెండు టూల్స్ ఎలా కలిసి సరిపోతాయి</h2>
+      <p>రెండు టూల్స్ అదే trade-offకు రెండు వైపులు. పెద్ద sample సన్నని intervalను ఇస్తుంది, ఎందుకంటే standard error అంటే standard deviation ÷ sample పరిమాణం square root: పెద్ద sample పెద్ద సంఖ్యతో భాగిస్తుంది, కాబట్టి standard error, margin తగ్గుతాయి. ఎక్కువ confidence స్థాయి విస్తృత intervalను ఇస్తుంది, పెద్ద sample అవసరం: అదే marginకు 99%కు 95% కంటే ఎక్కువ మంది అవసరం. interval టూల్‌కు కనీసం 2 sample పరిమాణం అవసరం, sample size టూల్‌కు కనీసం 10 జనాభా, 1% నుంచి 50% మధ్య margin of error అవసరం. రెండు టూల్స్ డేటా సుమారు గంట-ఆకార, సాధారణ నమూనాను అనుసరిస్తుందని భావిస్తాయి, కాబట్టి ఆ ఆకారం నుంచి దూరంగా ఉన్న డేటా నుంచి చిన్న sampleకు interval కేవలం కఠినమైన మార్గదర్శకం.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>worked examples: 95% interval, 1,000 మంది survey</h2>
+      <ol class="steps">
+        <li>విశ్వాస విరామం: 50 నమూనా సగటు, 5 ప్రామాణిక విచలనం, 25 నమూనా పరిమాణం, 95% విశ్వాసంతో ప్రారంభించండి.</li>
+        <li>ప్రామాణిక లోపాన్ని కనుగొనండి: 5 భాగించి 25 యొక్క వర్గమూలం అంటే 5 భాగించి 5, అంటే 1.0000.</li>
+        <li>లోప పరిమితిని కనుగొనండి: 1.96 సార్లు 1.0000 అంటే 1.9600, 95% విశ్వాసం కోసం z-విలువను ఉపయోగించి.</li>
+        <li>సగటు నుంచి మార్జిన్‌ను కూడి తీసివేయండి: 50 మైనస్ 1.9600 అంటే 48.0400, 50 ప్లస్ 1.9600 అంటే 51.9600. కాబట్టి 95% విశ్వాస విరామం 48.0400 నుంచి 51.9600.</li>
+        <li>Sample size: 1,000 జనాభా, 1.96 z-valueతో 95% విశ్వాసం, 5% లోపం మార్జిన్‌తో ప్రారంభించండి.</li>
+        <li class="ans">అంతులేని జనాభాకు పరిమాణాన్ని లెక్కించండి: 384.16. జనాభాను లెక్కలోకి తీసుకుని 277.74 పొందండి, పూర్తి వ్యక్తికి పైకి గుండ్రం చేసి 278 పొందండి. కాబట్టి 278 మందిని survey చేయండి.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>తరచుగా అడిగే ప్రశ్నలు</h2>
+      <details>
+        <summary>95% confidence interval అంటే ఏమిటి?</summary>
+        <p>అదే నమూనా చాలాసార్లు పునరావృతమైతే, ఆ విధంగా లెక్కించిన intervalsలో 100 లో సుమారు 95 నిజమైన సగటును కలిగి ఉంటాయని అర్థం. ఈ ఒక్క interval దాన్ని కలిగి ఉండే 95% అవకాశం ఉందని అర్థం కాదు: నిజమైన సగటు స్థిరం, interval అంచనా.</p>
+      </details>
+      <details>
+        <summary>పెద్ద sample ఇరుకైన intervalను ఎందుకు ఇస్తుంది?</summary>
+        <p>ప్రామాణిక లోపం అంటే ప్రామాణిక విచలనాన్ని నమూనా పరిమాణం యొక్క వర్గమూలంతో భాగించినది కాబట్టి. పెద్ద నమూనా పెద్ద సంఖ్యతో భాగిస్తుంది, కాబట్టి ప్రామాణిక లోపం, లోప పరిమితి తగ్గుతాయి, విరామం ఇరుకవుతుంది.</p>
+      </details>
+      <details>
+        <summary>sample size ఫార్ములా సగం మంది ప్రతి విధంగా సమాధానం ఇస్తారని ఎందుకు ఊహిస్తుంది?</summary>
+        <p>50-50 విభజన కొలవడానికి అత్యంత కష్టమైన సందర్భం, కాబట్టి దానికి అతిపెద్ద నమూనా అవసరం.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>కాలిక్యులేటర్‌ను ఉపయోగించండి</h2>
+      <p class="small">మీ సొంత సంఖ్యలతో లెక్కించండి — ఉచితం, సైన్-అప్ లేదు:</p>
+      <ul class="related">
+        <li><a href="/te/math/confidence-interval-calculator/">Confidence Interval Calculator<span class="d">ఎంచుకున్న విశ్వాస స్థాయిలో నిజమైన meanను కలిగి ఉన్న పరిధి.</span><span class="u mono">calculatorly.online/math/confidence-interval-calculator/</span></a></li>
+        <li><a href="/te/math/sample-size-calculator/">Sample Size Calculator<span class="d">ఎంచుకున్న విశ్వాసం, లోపం మార్జిన్ కోసం సర్వే చేయాల్సిన వ్యక్తులు.</span><span class="u mono">calculatorly.online/math/sample-size-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/te/guides/">← అన్ని గైడ్‌లు</a> · <a href="/te/math/">మరిన్ని గణిత కాలిక్యులేటర్లు</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="ఫుటర్">
+      <a href="../../about/">గురించి</a>
+      <a href="../../contact/">సంప్రదించండి</a>
+      <a href="../../privacy/">గోప్యత</a>
+      <a href="../../terms/">నిబంధనలు</a>
+      <a href="../../disclaimer/">నిరాకరణ</a>
+    </nav>
+    <span>Calculatorly — ఉచిత కాలిక్యులేటర్లు, సైన్-అప్ లేదు. calculatorly.online డొమైన్ కొనబడింది; హోస్టింగ్ వేరు.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

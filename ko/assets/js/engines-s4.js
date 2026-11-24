@@ -1,0 +1,877 @@
+ENGINES["annuity"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "p" }, { id: "r" }, { id: "y" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.p < 0) return { state: "error", message: "일시불은 0보다 작을 수 없습니다." };
+if (v.y < 1 || v.y > 50) return { state: "error", message: "지불 연도는 1에서 50 사이여야 합니다." };
+if (v.r < 0 || v.r > 100) return { state: "error", message: "연간 이자율은 0%에서 100% 사이여야 합니다." };
+var pay = loanPaymentYears(v.p, v.r, v.y);
+return { state: "ok", value: pay, p: v.p, r: v.r, y: v.y,
+total: pay * v.y * 12, interest: pay * v.y * 12 - v.p };
+},
+format: function (r) { return fmtMoney("USD", r.value); },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtMoney("USD", r.value),
+sentenceText: "일시금 " + fmtMoney("USD", r.p) + " ~에 " + fmtNum(r.r, 2) + "연간 지불액 % " + r.y + " " + pluralWord(r.y, "year", "years") + " 준다 " + fmtMoney("USD", r.value) + " 한 달."
+});
+renderBar(ctx.bar, r.total > 0 ? r.p / r.total * 100 : 0);
+ctx.legendA.textContent = "일시불: " + fmtMoney("USD", r.p);
+ctx.legendB.textContent = "이자 부분: " + fmtMoney("USD", r.interest);
+ctx.bar.setAttribute("aria-label", "총 소득에 대한 일시금을 나타내는 막대");
+renderTable(ctx.breakBody, [
+["월수입", fmtMoney("USD", r.value)],
+["Months", String(Math.round(r.y * 12))],
+["일시금", fmtMoney("USD", r.p)],
+["총수입", fmtMoney("USD", r.total)],
+["이자 부분", fmtMoney("USD", r.interest)]
+]);
+}
+};
+ENGINES["binary-hex"] = {
+computeInputs: function (inputs) {
+var val = (inputs.val === null || inputs.val === undefined) ? "" : String(inputs.val).trim();
+if (val === "") return { state: "empty" };
+var frm = parseInt((inputs.frm || "10").trim(), 10);
+if ([2, 8, 10, 16].indexOf(frm) === -1) return { state: "error", message: "목록에서 진수(2진수, 8진수, 10진수, 16진수)를 선택하세요." };
+var re = { 2: /^[01]+$/, 8: /^[0-7]+$/, 10: /^[0-9]+$/, 16: /^[0-9a-fA-F]+$/ }[frm];
+var name = { 2: "binary", 8: "octal", 10: "decimal", 16: "hexadecimal" }[frm];
+var digits = { 2: "0과 1만", 8: "0~7만", 10: "0~9만", 16: "0-9 및 A-F만 해당" }[frm];
+if (!re.test(val)) return { state: "error", message: "그건 아니다 " + name + " 번호: " + name + " 숫자는 " + digits + "." };
+if (val.length > 64) return { state: "error", message: "해당 번호는 64자리를 초과합니다. 최대 64자리의 숫자를 입력하세요." };
+var value = parseInt(val, frm);
+if (!isFinite(value)) return { state: "limit" };
+if (value > LIMIT) return { state: "limit" };
+return { state: "ok", value: value, frm: frm };
+},
+format: function (r) {
+return r.value.toString(10) + " 십진수로 = " + r.value.toString(2) + " 바이너리로, " + r.value.toString(8) + " 8진수로, " + r.value.toString(16).toUpperCase() + " 16진수로";
+},
+render: function (ctx, r) {
+var b = r.value.toString(2), o = r.value.toString(8),
+dd = r.value.toString(10), h = r.value.toString(16).toUpperCase();
+var names = { 2: "binary", 8: "octal", 10: "decimal", 16: "hexadecimal" };
+var shown = (r.frm === 10) ? dd : { 2: b, 8: o, 16: h }[r.frm];
+var ones = 0;
+for (var i = 0; i < b.length; i++) if (b[i] === "1") ones++;
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: dd + " 십진수로 = " + b + " 바이너리로, " + o + " 8진수로, " + h + " 16진수로",
+sentenceText: shown + " 안으로 " + names[r.frm] + " 이다 " + b + " 바이너리로, " + o + " 8진수로 " + h + " 16진수로."
+});
+renderBar(ctx.bar, b.length ? ones / b.length * 100 : 0);
+ctx.legendA.textContent = "바이너리 형식의 것: " + ones + " 의 " + b.length + " 비트";
+ctx.legendB.textContent = "이진법에서 1비트의 비중";
+ctx.bar.setAttribute("aria-label", "바이너리 형태로 1비트의 점유율을 보여주는 막대");
+renderTable(ctx.breakBody, [
+["Binary", b],
+["Octal", o],
+["Decimal", dd],
+["Hexadecimal", h],
+["1비트 수", String(ones)]
+]);
+}
+};
+ENGINES["college-cost"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "t" }, { id: "l" }, { id: "y" }, { id: "a" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.t < 0 || v.l < 0 || v.a < 0) return { state: "error", message: "비용과 지원은 0보다 낮을 수 없습니다." };
+if (v.y < 1 || v.y > 10) return { state: "error", message: "학업 기간은 1년에서 10년 사이여야 합니다." };
+if (v.t + v.l - v.a < 0) return { state: "error", message: "학자금 지원액은 1년 등록금과 생활비를 합한 금액보다 많아 총액은 0 이하가 된다. 원조 수치를 확인하세요." };
+var tt = v.t * v.y, lt = v.l * v.y, at = v.a * v.y;
+return { state: "ok", value: tt + lt - at, t: v.t, l: v.l, y: v.y, a: v.a,
+tt: tt, lt: lt, at: at };
+},
+format: function (r) { return fmtMoney("USD", r.value); },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtMoney("USD", r.value),
+sentenceText: "수업료 " + fmtMoney("USD", r.t) + " 1년 생활비와 " + fmtMoney("USD", r.l) + " 1년 동안 " + r.y + " " + pluralWord(r.y, "year", "years") + ", 덜 " + fmtMoney("USD", r.a) + " 1년의 원조, 어서 오세요 " + fmtMoney("USD", r.value) + " 전체적으로."
+});
+renderBar(ctx.bar, (r.tt + r.lt) > 0 ? r.tt / (r.tt + r.lt) * 100 : 0);
+ctx.legendA.textContent = "총 수업료: " + fmtMoney("USD", r.tt);
+ctx.legendB.textContent = "생활 총계: " + fmtMoney("USD", r.lt);
+ctx.bar.setAttribute("aria-label", "등록금을 등록금과 생활비의 비율로 표시하는 바");
+renderTable(ctx.breakBody, [
+["총 수업료", fmtMoney("USD", r.tt)],
+["생활비 총액", fmtMoney("USD", r.lt)],
+["총 원조", fmtMoney("USD", r.at)],
+["총 비용", fmtMoney("USD", r.value)]
+]);
+}
+};
+ENGINES["commission"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "s" }, { id: "r" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.s < 0) return { state: "error", message: "총 판매량은 0보다 작을 수 없습니다." };
+if (v.r < 0 || v.r > 100) return { state: "error", message: "수수료율은 0%에서 100% 사이여야 합니다." };
+return { state: "ok", value: v.s * v.r / 100, s: v.s, r: v.r };
+},
+format: function (r) { return fmtMoney("USD", r.value); },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtMoney("USD", r.value),
+sentenceText: "매출 " + fmtMoney("USD", r.s) + " 수수료율로 " + fmtNum(r.r, 2) + "% 적립 " + fmtMoney("USD", r.value) + " 수수료로."
+});
+renderBar(ctx.bar, r.r);
+ctx.legendA.textContent = "커미션: " + fmtMoney("USD", r.value);
+ctx.legendB.textContent = "판매: " + fmtMoney("USD", r.s);
+ctx.bar.setAttribute("aria-label", "수수료를 매출의 일부로 표시하는 막대");
+renderTable(ctx.breakBody, [
+["총 매출", fmtMoney("USD", r.s)],
+["수수료율", fmtNum(r.r, 2) + "%"],
+["커미션 획득", fmtMoney("USD", r.value)],
+["매출 $1,000당 수수료", fmtMoney("USD", r.r * 10)]
+]);
+}
+};
+ENGINES["confidence-interval"] = {
+computeInputs: function (inputs) {
+var conf = (inputs.conf || "").trim();
+if (!Z_VALUES[conf]) return { state: "error", message: "목록에서 신뢰 수준을 선택합니다." };
+var c = collectNums(inputs, [{ id: "m" }, { id: "s" }, { id: "n" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.n < 2) return { state: "error", message: "표본 크기는 2 이상이어야 합니다. 표본 1개로는 신뢰 구간을 제공할 수 없습니다." };
+if (v.n > 1000000) return { state: "error", message: "표본 크기는 1,000,000개 이하여야 합니다." };
+if (v.s <= 0) return { state: "error", message: "표준편차는 0보다 커야 합니다." };
+var z = Z_VALUES[conf];
+var se = v.s / Math.sqrt(v.n);
+var margin = z * se;
+return { state: "ok", value: margin, m: v.m, s: v.s, n: v.n, conf: conf,
+lo: v.m - margin, hi: v.m + margin, se: se, margin: margin };
+},
+format: function (r) { return fmtNum(r.lo, 4) + " 에 " + fmtNum(r.hi, 4); },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtNum(r.lo, 4) + " 에 " + fmtNum(r.hi, 4),
+sentenceText: "와 " + r.conf + "% 신뢰도, 실제 평균은 다음 사이에 있습니다. " + fmtNum(r.lo, 4) + " 그리고 " + fmtNum(r.hi, 4) + "."
+});
+renderBar(ctx.bar, r.m !== 0 ? Math.min(100, r.margin / Math.abs(r.m) * 100) : 0);
+ctx.legendA.textContent = "오류 한계: " + fmtNum(r.margin, 4);
+ctx.legendB.textContent = "평균의 몫으로서의 마진";
+ctx.bar.setAttribute("aria-label", "평균의 비율로 오차 한계를 표시하는 막대");
+renderTable(ctx.breakBody, [
+["표본평균", fmtNum(r.m, 4)],
+["표준오차", fmtNum(r.se, 4)],
+["오류의 한계", fmtNum(r.margin, 4)],
+["하한", fmtNum(r.lo, 4)],
+["상한", fmtNum(r.hi, 4)]
+]);
+}
+};
+ENGINES["dice-random"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "d" }, { id: "s" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.d < 1 || v.d > 100) return { state: "error", message: "주사위 수는 1에서 100 사이여야 합니다." };
+if (v.s < 2 || v.s > 100) return { state: "error", message: "주사위당 면 수는 2에서 100 사이여야 합니다." };
+var rolls = [];
+for (var i = 0; i < v.d; i++) {
+var roll = secureRandomInt(v.s);
+if (roll === null) return { state: "error", message: "이 브라우저에서는 보안 난수를 사용할 수 없으므로 주사위를 굴릴 수 없습니다." };
+rolls.push(roll + 1);
+}
+var total = 0;
+rolls.forEach(function (x) { total += x; });
+return { state: "ok", value: total, d: v.d, s: v.s, rolls: rolls, total: total };
+},
+format: function (r) { return "합계 " + r.total; },
+render: function (ctx, r) {
+var mx = r.d * r.s;
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: "합계 " + r.total,
+sentenceText: r.d + " " + pluralWord(r.d, "die", "dice") + " 압연 " + r.rolls.join(" 그리고 ") + ", 총 " + r.total + " 가능한 것 중 " + mx + "."
+});
+renderBar(ctx.bar, mx > 0 ? r.total / mx * 100 : 0);
+ctx.legendA.textContent = "합계: " + r.total;
+ctx.legendB.textContent = "가능한 최고: " + mx;
+ctx.bar.setAttribute("aria-label", "가능한 가장 높은 총계 대비 총계를 표시하는 막대");
+var rows = r.rolls.map(function (roll, i) { return ["다이 " + (i + 1), String(roll)]; });
+rows.push(["Total", String(r.total)]);
+rows.push(["가능한 최저", String(r.d)]);
+rows.push(["가능한 최고", String(mx)]);
+renderTable(ctx.breakBody, rows);
+}
+};
+ENGINES["exponent"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "a" }, { id: "b" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.a === 0 && v.b <= 0) return { state: "error", message: "0을 0 또는 음수로 거듭제곱한 값은 정의되지 않습니다." };
+if (v.a < 0 && Math.floor(v.b) !== v.b) return { state: "error", message: "십진수 지수가 있는 음수 밑수는 실수가 아닙니다." };
+var val = Math.pow(v.a, v.b);
+if (!isFinite(val)) return { state: "error", message: "결과가 너무 커서 표시할 수 없습니다. 더 작은 밑수나 지수를 사용해 보세요." };
+return { state: "ok", value: val, a: v.a, b: v.b };
+},
+format: function (r) { return fmtNum(r.value, 4); },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtNum(r.value, 4),
+sentenceText: fmtNum(r.a, 2) + " 권력으로 올라섰다 " + fmtNum(r.b, 2) + " 이다 " + fmtNum(r.value, 4) + "."
+});
+renderBar(ctx.bar, r.value >= 0 ? Math.min(100, Math.abs(r.value)) : 0);
+ctx.legendA.textContent = "결과: " + fmtNum(r.value, 4);
+ctx.legendB.textContent = "100으로 제한되어 표시됨";
+ctx.bar.setAttribute("aria-label", "결과를 표시하는 막대(최대 100)");
+renderTable(ctx.breakBody, [
+["Base", fmtNum(r.a, 2)],
+["Exponent", fmtNum(r.b, 2)],
+["Result", fmtNum(r.value, 4)],
+["밑수의 제곱", fmtNum(r.a * r.a, 4)],
+["밑수의 제곱근", (r.a >= 0) ? fmtNum(Math.sqrt(r.a), 4) : "실수가 아닙니다"]
+]);
+}
+};
+ENGINES["future-value"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "p" }, { id: "r" }, { id: "y" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.p < 0) return { state: "error", message: "오늘의 금액은 0보다 작을 수 없습니다." };
+if (v.r < 0 || v.r > 100) return { state: "error", message: "증가율은 0%에서 100% 사이여야 합니다." };
+if (v.y < 0 || v.y > 100) return { state: "error", message: "연도는 0에서 100 사이여야 합니다." };
+var fv = v.p * Math.pow(1 + v.r / 100, v.y);
+if (!isFinite(fv)) return { state: "error", message: "결과가 너무 커서 표시할 수 없습니다. 더 적은 금액, 요율 또는 연수를 시도해 보세요." };
+return { state: "ok", value: fv, p: v.p, r: v.r, y: v.y };
+},
+format: function (r) { return fmtMoney("USD", r.value); },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtMoney("USD", r.value),
+sentenceText: fmtMoney("USD", r.p) + " ~에 " + fmtNum(r.r, 2) + "연간 % " + r.y + " " + pluralWord(r.y, "year", "years") + " 성장하다 " + fmtMoney("USD", r.value) + "."
+});
+renderBar(ctx.bar, r.value > 0 ? r.p / r.value * 100 : 0);
+ctx.legendA.textContent = "시작 금액: " + fmtMoney("USD", r.p);
+ctx.legendB.textContent = "성장: " + fmtMoney("USD", r.value - r.p);
+ctx.bar.setAttribute("aria-label", "미래 가치의 일부로 시작 금액을 표시하는 막대");
+renderTable(ctx.breakBody, [
+["시작 금액", fmtMoney("USD", r.p)],
+["Growth", fmtMoney("USD", r.value - r.p)],
+["미래가치", fmtMoney("USD", r.value)],
+["Years", String(r.y)]
+]);
+}
+};
+ENGINES["irr"] = {
+computeInputs: function (inputs) {
+var raw = (inputs.flows === null || inputs.flows === undefined) ? "" : String(inputs.flows).trim();
+if (raw === "") return { state: "empty" };
+var parts = raw.split(",");
+var flows = [];
+for (var i = 0; i < parts.length; i++) {
+var t = parts[i].trim();
+if (t === "") continue;
+var v = Number(t);
+if (!isFinite(v)) return { state: "error", message: "각 현금 흐름은 숫자여야 합니다. \"라는 흐름을 확인하세요." + t + "”." };
+if (Math.abs(v) > LIMIT) return { state: "limit" };
+flows.push(v);
+}
+if (flows.length < 2) return { state: "error", message: "현금 흐름을 2개 이상 입력하세요. 먼저 투자한 돈, 그다음에 돌아오는 돈입니다." };
+if (flows[0] >= 0) return { state: "error", message: "첫 번째 현금흐름은 투자한 돈이므로 음수로 입력합니다." };
+var hasPos = false, hasNeg = false;
+flows.forEach(function (cf) { if (cf > 0) hasPos = true; if (cf < 0) hasNeg = true; });
+if (!hasPos || !hasNeg) return { state: "error", message: "현금 흐름은 결코 음수에서 양수로 변하지 않으므로 내부 수익률이 존재하지 않습니다." };
+function npv(rate) {
+var s = 0;
+for (var t = 0; t < flows.length; t++) s += flows[t] / Math.pow(1 + rate, t);
+return s;
+}
+var grid = [-0.9, -0.5, -0.25, 0, 0.25, 0.5, 1, 2, 5, 10, 20, 50, 100];
+var vals = grid.map(npv);
+for (var g = 0; g < grid.length - 1; g++) {
+if (vals[g] === 0) return { state: "ok", value: grid[g] * 100, flows: flows };
+if (vals[g] * vals[g + 1] < 0) {
+var lo = grid[g], hi = grid[g + 1], flo = vals[g];
+for (var k = 0; k < 200; k++) {
+var mid = (lo + hi) / 2, fm = npv(mid);
+if (flo * fm <= 0) hi = mid; else { lo = mid; flo = fm; }
+}
+return { state: "ok", value: (lo + hi) / 2 * 100, flows: flows };
+}
+}
+return { state: "error", message: "이러한 현금 흐름에 대한 내부 수익률은 찾을 수 없습니다." };
+},
+format: function (r) { return fmtNum(r.value, 4) + "%"; },
+render: function (ctx, r) {
+var totalIn = 0, totalOut = 0;
+r.flows.forEach(function (cf) { if (cf > 0) totalIn += cf; else totalOut -= cf; });
+var joined = r.flows.map(function (cf) { return fmtNum(cf, 2); }).join(", ");
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtNum(r.value, 4) + "%",
+sentenceText: "현금 흐름 " + joined + " 내부 수익률을 제공 " + fmtNum(r.value, 4) + "연간 %."
+});
+renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+ctx.legendA.textContent = "내부수익률: " + fmtNum(r.value, 4) + "%";
+ctx.legendB.textContent = "순이익: " + fmtMoney("USD", totalIn - totalOut);
+ctx.bar.setAttribute("aria-label", "100% 중 수익률을 보여주는 막대");
+renderTable(ctx.breakBody, [
+["현금흐름", joined],
+["돈이 들어오다", fmtMoney("USD", totalIn)],
+["돈이 나가다", fmtMoney("USD", totalOut)],
+["순이익", fmtMoney("USD", totalIn - totalOut)],
+["내부수익률", fmtNum(r.value, 4) + "%"]
+]);
+}
+};
+ENGINES["log"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "x" }, { id: "b" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.x <= 0) return { state: "error", message: "숫자는 0보다 커야 합니다. 양의 밑수는 0이나 음수를 제공할 수 없습니다." };
+if (v.b <= 0) return { state: "error", message: "밑은 0보다 커야 합니다." };
+if (v.b === 1) return { state: "error", message: "밑수는 1:1이 되어서는 안 됩니다. 1의 거듭제곱은 항상 1이므로 다른 숫자를 줄 수 없습니다." };
+return { state: "ok", value: Math.log(v.x) / Math.log(v.b), x: v.x, b: v.b };
+},
+format: function (r) { return fmtNum(r.value, 10); },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtNum(r.value, 10),
+sentenceText: "로그 " + fmtNum(r.x, 2) + " 진법으로 " + fmtNum(r.b, 2) + " 이다 " + fmtNum(r.value, 10) + "."
+});
+renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 10 * 100)));
+ctx.legendA.textContent = "로그 결과: " + fmtNum(r.value, 10);
+ctx.legendB.textContent = "10에 대해 표시됨";
+ctx.bar.setAttribute("aria-label", "10에 대한 로그 결과를 표시하는 막대");
+renderTable(ctx.breakBody, [
+["Number", fmtNum(r.x, 2)],
+["Base", fmtNum(r.b, 2)],
+["숫자의 자연로그", fmtNum(Math.log(r.x), 10)],
+["밑수의 자연로그", fmtNum(Math.log(r.b), 10)],
+["로그 결과", fmtNum(r.value, 10)]
+]);
+}
+};
+ENGINES["margin"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "c" }, { id: "p" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.c < 0 || v.p < 0) return { state: "error", message: "비용과 판매 가격은 0보다 작을 수 없습니다." };
+if (v.p === 0) return { state: "zero", message: "판매 가격이 0이므로 마진을 계산할 수 없습니다. 합계를 판매 가격으로 나누고 0으로 나누면 답이 없습니다." };
+var profit = v.p - v.c;
+return { state: "ok", value: profit / v.p * 100, c: v.c, p: v.p, profit: profit,
+markup: (v.c !== 0) ? profit / v.c * 100 : null };
+},
+format: function (r) { return fmtNum(r.value, 2) + "% 마진"; },
+render: function (ctx, r) {
+var sent = "비용 " + fmtMoney("USD", r.c) + " 그리고 가격 " + fmtMoney("USD", r.p) + " 이익을 주다 " + fmtMoney("USD", r.profit) + ": 여백 " + fmtNum(r.value, 2) + "%";
+sent += (r.markup !== null) ? " 그리고 마크업 " + fmtNum(r.markup, 2) + "%."
+: ". 비용이 0이면 마크업이 정의되지 않습니다.";
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtNum(r.value, 2) + "% 마진",
+sentenceText: sent
+});
+renderBar(ctx.bar, r.p > 0 ? r.c / r.p * 100 : 0);
+ctx.legendA.textContent = "비용: " + fmtMoney("USD", r.c);
+ctx.legendB.textContent = "이익: " + fmtMoney("USD", r.profit);
+ctx.bar.setAttribute("aria-label", "판매 가격의 일부로 비용을 표시하는 막대");
+renderTable(ctx.breakBody, [
+["Cost", fmtMoney("USD", r.c)],
+["판매가격", fmtMoney("USD", r.p)],
+["Profit", fmtMoney("USD", r.profit)],
+["Margin", fmtNum(r.value, 2) + "%"],
+["Markup", (r.markup !== null) ? fmtNum(r.markup, 2) + "%" : "정의되지 않음(비용은 0임)"]
+]);
+}
+};
+ENGINES["payback-period"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "i" }, { id: "c" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.i <= 0) return { state: "error", message: "투자 금액은 0보다 커야 합니다." };
+if (v.c <= 0) return { state: "error", message: "연간 현금 흐름은 0보다 커야 합니다. 그렇지 않으면 투자 자체에 대한 비용을 지불할 수 없습니다." };
+var yrs = v.i / v.c;
+var whole = Math.floor(yrs);
+var months = Math.round((yrs - whole) * 12);
+if (months === 12) { whole += 1; months = 0; }
+var text = whole + " " + pluralWord(whole, "year", "years") + ", " + months + " " + pluralWord(months, "month", "months");
+return { state: "ok", value: yrs, i: v.i, c: v.c, whole: whole, months: months, text: text };
+},
+format: function (r) { return r.text; },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: r.text,
+sentenceText: "투자 " + fmtMoney("USD", r.i) + " 와 " + fmtMoney("USD", r.c) + " 매년 다시 방문하면 그만한 가치가 있습니다. " + r.text + "."
+});
+renderBar(ctx.bar, Math.min(100, r.value / 10 * 100));
+ctx.legendA.textContent = "회수 시간: " + r.text;
+ctx.legendB.textContent = "10년 동안 표시됨";
+ctx.bar.setAttribute("aria-label", "10년에 대한 투자 회수 기간을 보여주는 막대");
+renderTable(ctx.breakBody, [
+["Investment", fmtMoney("USD", r.i)],
+["연간 현금 흐름", fmtMoney("USD", r.c)],
+["수년 안에 투자 회수", fmtNum(r.value, 2)],
+["Years", String(r.whole)],
+["Months", String(r.months)]
+]);
+}
+};
+ENGINES["pension-401k-ira"] = {
+computeInputs: function (inputs) {
+var country = (inputs.country || "").trim();
+if (!PENSION_COUNTRIES[country]) return { state: "error", message: "목록에서 국가를 선택하세요." };
+var c = collectNums(inputs, [{ id: "m" }, { id: "g" }, { id: "y" }, { id: "b" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.m < 0 || v.b < 0) return { state: "error", message: "월별 지불액과 현재 저축액은 0보다 작을 수 없습니다." };
+if (v.y < 1 || v.y > 60) return { state: "error", message: "퇴직까지의 연수는 1년에서 60년 사이여야 합니다." };
+if (v.g < 0 || v.g > 30) return { state: "error", message: "연간 성장률은 0%에서 30% 사이여야 합니다." };
+var r = v.g / 100 / 12, n = v.y * 12;
+var fvPay = (r === 0) ? v.m * n : v.m * ((Math.pow(1 + r, n) - 1) / r);
+var fvBal = v.b * Math.pow(1 + r, n);
+var total = fvPay + fvBal;
+var paidIn = v.m * n + v.b;
+return { state: "ok", value: total, country: country, m: v.m, g: v.g, y: v.y,
+b: v.b, n: n, paidIn: paidIn, growth: total - paidIn };
+},
+format: function (r) { return fmtMoney(PENSION_COUNTRIES[r.country].code, r.value); },
+render: function (ctx, r) {
+var info = PENSION_COUNTRIES[r.country];
+var sym = info.code;
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtMoney(sym, r.value),
+sentenceText: "와 " + info.name + ", 지불 " + fmtMoney(sym, r.m) + " 한 달 동안 " + r.y + " " + pluralWord(r.y, "year", "years") + " ~에 " + fmtNum(r.g, 2) + "연간 성장률 %는 다음과 같습니다. " + fmtMoney(sym, r.value) + "."
+});
+renderBar(ctx.bar, r.value > 0 ? r.paidIn / r.value * 100 : 0);
+ctx.legendA.textContent = "지불 날짜: " + fmtMoney(sym, r.paidIn);
+ctx.legendB.textContent = "성장: " + fmtMoney(sym, r.growth);
+ctx.bar.setAttribute("aria-label", "예상 가치의 일부로 지불된 금액을 표시하는 막대");
+renderTable(ctx.breakBody, [
+["월별 결제", fmtMoney(sym, r.m)],
+["Months", String(Math.round(r.n))],
+["지불한 총액", fmtMoney(sym, r.paidIn)],
+["Growth", fmtMoney(sym, r.growth)],
+["예상 가치", fmtMoney(sym, r.value)],
+["참고사항 " + info.place, info.note]
+]);
+}
+};
+ENGINES["present-value"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "f" }, { id: "r" }, { id: "y" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.f < 0) return { state: "error", message: "미래 금액은 0보다 작을 수 없습니다." };
+if (v.r < 0 || v.r > 100) return { state: "error", message: "할인율은 0%에서 100% 사이여야 합니다." };
+if (v.y < 0 || v.y > 100) return { state: "error", message: "연도는 0에서 100 사이여야 합니다." };
+var pv = v.f / Math.pow(1 + v.r / 100, v.y);
+return { state: "ok", value: pv, f: v.f, r: v.r, y: v.y };
+},
+format: function (r) { return fmtMoney("USD", r.value); },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtMoney("USD", r.value),
+sentenceText: fmtMoney("USD", r.f) + " 안으로 " + r.y + " " + pluralWord(r.y, "year", "years") + " 할인율로 " + fmtNum(r.r, 2) + "%의 1년 가치가 있습니다 " + fmtMoney("USD", r.value) + " 오늘."
+});
+renderBar(ctx.bar, r.f > 0 ? r.value / r.f * 100 : 0);
+ctx.legendA.textContent = "현재 가치: " + fmtMoney("USD", r.value);
+ctx.legendB.textContent = "할인: " + fmtMoney("USD", r.f - r.value);
+ctx.bar.setAttribute("aria-label", "현재 가치를 미래 금액의 일부로 표시하는 막대");
+renderTable(ctx.breakBody, [
+["미래 금액", fmtMoney("USD", r.f)],
+["Discount", fmtMoney("USD", r.f - r.value)],
+["현재가치", fmtMoney("USD", r.value)],
+["Years", String(r.y)]
+]);
+}
+};
+ENGINES["quadratic"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "a" }, { id: "b" }, { id: "c" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.a === 0) return { state: "error", message: "첫 번째 숫자(a)는 0이므로 이차 방정식이 아닙니다. 0이 아닌 값을 입력하십시오." };
+var disc = v.b * v.b - 4 * v.a * v.c;
+if (disc < 0) return { state: "error", message: "실제 뿌리가 없습니다. 판별자는 다음과 같습니다. " + fmtNum(disc, 4) + ", 이는 0보다 작으므로 제곱근은 실수가 아니며 곡선은 x축을 절대 교차하지 않습니다." };
+if (disc === 0) {
+var root = -v.b / (2 * v.a);
+return { state: "ok", value: root, a: v.a, b: v.b, c: v.c, disc: disc,
+repeated: true, r1: root, r2: root };
+}
+var sq = Math.sqrt(disc);
+return { state: "ok", value: (-v.b + sq) / (2 * v.a), a: v.a, b: v.b, c: v.c,
+disc: disc, repeated: false,
+r1: (-v.b + sq) / (2 * v.a), r2: (-v.b - sq) / (2 * v.a) };
+},
+format: function (r) {
+if (r.repeated) return "x = " + fmtNum(r.r1, 4) + " (반복되는 루트)";
+return "x = " + fmtNum(r.r1, 4) + ", x = " + fmtNum(r.r2, 4);
+},
+render: function (ctx, r) {
+var sent, resultText;
+
+function term(v, label, first) {
+if (v === 0) return first ? "0.00" + label : "";
+var s = fmtNum(Math.abs(v), 2) + label;
+return first ? (v < 0 ? "\u2212" + s : s) : (v < 0 ? " \u2212 " + s : " + " + s);
+}
+var eq = term(r.a, "x\u00b2", true) + term(r.b, "x", false) + term(r.c, "", false) + " = 0";
+if (r.repeated) {
+resultText = "x = " + fmtNum(r.r1, 4) + " (반복되는 루트)";
+sent = "에 대한 " + eq + ", 판별식이 0이므로 하나의 반복되는 근이 있습니다: x = " + fmtNum(r.r1, 4) + ".";
+} else {
+resultText = "x = " + fmtNum(r.r1, 4) + ", x = " + fmtNum(r.r2, 4);
+sent = "에 대한 " + eq + ", 근은 x = " + fmtNum(r.r1, 4) + " 그리고 x = " + fmtNum(r.r2, 4) + ".";
+}
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: resultText, sentenceText: sent
+});
+renderBar(ctx.bar, Math.min(100, Math.abs(r.disc)));
+ctx.legendA.textContent = "판별자: " + fmtNum(r.disc, 4);
+ctx.legendB.textContent = "100으로 제한되어 표시됨";
+ctx.bar.setAttribute("aria-label", "판별식을 표시하는 막대(최대 100)");
+renderTable(ctx.breakBody, [
+["a", fmtNum(r.a, 2)],
+["b", fmtNum(r.b, 2)],
+["c", fmtNum(r.c, 2)],
+["Discriminant", fmtNum(r.disc, 4)],
+["루트 1", fmtNum(r.r1, 4)],
+["루트 2", r.repeated ? "같은 루트(반복)" : fmtNum(r.r2, 4)]
+]);
+}
+};
+ENGINES["roi"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "c" }, { id: "v" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.c < 0 || v.v < 0) return { state: "error", message: "금액은 0보다 작을 수 없습니다." };
+if (v.c === 0) return { state: "zero", message: "투자한 금액이 0이므로 수익을 계산할 수 없습니다. 합계를 투자한 금액으로 나누고 0으로 나누면 답이 없습니다." };
+return { state: "ok", value: (v.v - v.c) / v.c * 100, c: v.c, v: v.v, gain: v.v - v.c };
+},
+format: function (r) { return fmtNum(r.value, 2) + "%"; },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtNum(r.value, 2) + "%",
+sentenceText: "투자 " + fmtMoney("USD", r.c) + " 그리고 수신 " + fmtMoney("USD", r.v) + " 는 " + (r.gain >= 0 ? "gain" : "loss") + " 의 " + fmtMoney("USD", Math.abs(r.gain)) + ", 의 반환 " + fmtNum(r.value, 2) + "%."
+});
+var mx = Math.max(r.c, r.v);
+renderBar(ctx.bar, mx > 0 ? r.v / mx * 100 : 0);
+ctx.legendA.textContent = "수신: " + fmtMoney("USD", r.v);
+ctx.legendB.textContent = "투자: " + fmtMoney("USD", r.c);
+ctx.bar.setAttribute("aria-label", "두 금액 중 더 큰 금액에 대해 수령한 금액을 표시하는 막대");
+renderTable(ctx.breakBody, [
+["투자 금액", fmtMoney("USD", r.c)],
+["받은 금액", fmtMoney("USD", r.v)],
+["이익 또는 손실", fmtMoney("USD", r.gain)],
+["투자 수익", fmtNum(r.value, 2) + "%"]
+]);
+}
+};
+ENGINES["roman-numerals"] = {
+computeInputs: function (inputs) {
+var val = (inputs.val === null || inputs.val === undefined) ? "" : String(inputs.val).trim();
+if (val === "") return { state: "empty" };
+if (/^[0-9]+$/.test(val)) {
+var n = parseInt(val, 10);
+if (n < 1 || n > 3999) return { state: "error", message: "로마숫자는 1부터 3,999까지만 사용할 수 있습니다. 해당 범위의 숫자를 입력하세요." };
+return { state: "ok", value: n, numeral: toRoman(n), fromNumeral: false };
+}
+if (/^[ivxlcdm]+$/i.test(val)) {
+var up = val.toUpperCase();
+var num = fromRoman(up);
+if (num < 1 || num > 3999 || toRoman(num) !== up) return { state: "error", message: "이는 표준 방식으로 작성된 유효한 로마 숫자가 아닙니다. 뺄셈 규칙과 함께 문자 I, V, X, L, C, D 및 M을 사용합니다. 예를 들어 IIII이 아닌 IV가 4입니다." };
+return { state: "ok", value: num, numeral: up, fromNumeral: true };
+}
+return { state: "error", message: "1~3,999 사이의 숫자를 입력하거나 문자 I, V, X, L, C, D 및 M을 사용하여 로마 숫자를 입력합니다." };
+},
+format: function (r) {
+if (r.fromNumeral) return r.numeral + " = " + fmtNum(r.value, 0);
+return fmtNum(r.value, 0) + " = " + r.numeral;
+},
+render: function (ctx, r) {
+var resultText, sentenceText, rows;
+if (r.fromNumeral) {
+resultText = r.numeral + " = " + fmtNum(r.value, 0);
+sentenceText = r.numeral + " 숫자로는 " + fmtNum(r.value, 0) + ".";
+rows = [["로마숫자", r.numeral], ["Number", fmtNum(r.value, 0)]].concat(romanRows(r.value));
+} else {
+resultText = fmtNum(r.value, 0) + " = " + r.numeral;
+sentenceText = fmtNum(r.value, 0) + " 로마숫자로는 " + r.numeral + ".";
+rows = [["Number", fmtNum(r.value, 0)], ["로마숫자", r.numeral]].concat(romanRows(r.value));
+}
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: resultText, sentenceText: sentenceText
+});
+renderBar(ctx.bar, r.value / 3999 * 100);
+ctx.legendA.textContent = "번호: " + fmtNum(r.value, 0);
+ctx.legendB.textContent = "여기에서 가장 큰 로마 숫자인 3,999에 대해 표시됩니다.";
+ctx.bar.setAttribute("aria-label", "3,999에 대한 숫자를 표시하는 막대");
+renderTable(ctx.breakBody, rows);
+}
+};
+ENGINES["sample-size"] = {
+computeInputs: function (inputs) {
+var conf = (inputs.conf || "").trim();
+if (!Z_VALUES[conf]) return { state: "error", message: "목록에서 신뢰 수준을 선택합니다." };
+var c = collectNums(inputs, [{ id: "pop" }, { id: "e" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.pop < 10) return { state: "error", message: "인구는 10명 이상이어야 합니다." };
+if (v.pop > 1000000000) return { state: "error", message: "인구는 1,000,000,000명을 초과할 수 없습니다." };
+if (v.e < 1 || v.e > 50) return { state: "error", message: "오차 한계는 1%에서 50% 사이여야 합니다." };
+var z = Z_VALUES[conf];
+var er = v.e / 100;
+var n0 = z * z * 0.25 / (er * er);
+var n = n0 / (1 + (n0 - 1) / v.pop);
+return { state: "ok", value: Math.ceil(n), pop: v.pop, conf: conf, e: v.e, n0: n0 };
+},
+format: function (r) { return String(r.value); },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: String(r.value),
+sentenceText: "설문조사 " + r.value + " " + pluralWord(r.value, "person", "people") + " 인구 중 " + fmtNum(r.pop, 0) + " 얻기 위해 " + r.conf + "% 신뢰 수준 " + fmtNum(r.e, 2) + "% 오류 한계."
+});
+renderBar(ctx.bar, Math.min(100, r.value / r.pop * 100));
+ctx.legendA.textContent = "필요한 샘플: " + r.value + " 사람들";
+ctx.legendB.textContent = "모집단의 일부로 표본 추출";
+ctx.bar.setAttribute("aria-label", "표본을 모집단의 비율로 표시하는 막대");
+renderTable(ctx.breakBody, [
+["Population", fmtNum(r.pop, 0)],
+["신뢰 수준", r.conf + "%"],
+["오류의 한계", fmtNum(r.e, 2) + "%"],
+["조정되지 않은 크기", String(Math.ceil(r.n0))],
+["필요한 샘플 크기", String(r.value)]
+]);
+}
+};
+ENGINES["slope"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "x1" }, { id: "y1" }, { id: "x2" }, { id: "y2" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+var dx = v.x2 - v.x1, dy = v.y2 - v.y1;
+if (dx === 0) return { state: "error", message: "두 점의 x 값이 동일하므로 선이 수직이고 기울기가 정의되지 않습니다." };
+var m = dy / dx;
+return { state: "ok", value: m, x1: v.x1, y1: v.y1, x2: v.x2, y2: v.y2,
+dx: dx, dy: dy, b: v.y1 - m * v.x1 };
+},
+format: function (r) { return fmtNum(r.value, 4); },
+render: function (ctx, r) {
+var eq = "와이 = " + fmtNum(r.value, 4) + "x " + (r.b >= 0 ? "+" : "\u2212") + " " + fmtNum(Math.abs(r.b), 4);
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtNum(r.value, 4),
+sentenceText: "을 지나는 직선 (" + fmtNum(r.x1, 2) + ", " + fmtNum(r.y1, 2) + ") 및 (" + fmtNum(r.x2, 2) + ", " + fmtNum(r.y2, 2) + ")의 기울기는 " + fmtNum(r.value, 4) + " 그리고 방정식 " + eq + "."
+});
+renderBar(ctx.bar, Math.min(100, Math.abs(r.value) / 10 * 100));
+ctx.legendA.textContent = "경사: " + fmtNum(r.value, 4);
+ctx.legendB.textContent = "10의 경사에 대해 표시됨";
+ctx.bar.setAttribute("aria-label", "10에 대한 기울기를 보여주는 막대");
+renderTable(ctx.breakBody, [
+["포인트 1", "(" + fmtNum(r.x1, 2) + ", " + fmtNum(r.y1, 2) + ")"],
+["포인트 2", "(" + fmtNum(r.x2, 2) + ", " + fmtNum(r.y2, 2) + ")"],
+["Rise", fmtNum(r.dy, 2)],
+["Run", fmtNum(r.dx, 2)],
+["Slope", fmtNum(r.value, 4)],
+["Y-intercept", fmtNum(r.b, 4)]
+]);
+}
+};
+ENGINES["student-loan"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "p" }, { id: "r" }, { id: "y" }]);
+if (c.state !== "ok") {
+if (c.state === "empty") return c;
+return { state: "limit" };
+}
+var v = c.vals;
+if (v.p < 0) return { state: "error", message: "대출 금액은 0보다 작을 수 없습니다." };
+if (v.y < 1 || v.y > 50) return { state: "error", message: "대출 기간은 1년에서 50년 사이여야 합니다." };
+if (v.r < 0 || v.r > 100) return { state: "error", message: "연간 이자율은 0%에서 100% 사이여야 합니다." };
+var pay = loanPaymentYears(v.p, v.r, v.y);
+return { state: "ok", value: pay, p: v.p, r: v.r, y: v.y,
+total: pay * v.y * 12, interest: pay * v.y * 12 - v.p };
+},
+format: function (r) { return fmtMoney("USD", r.value); },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtMoney("USD", r.value),
+sentenceText: "대출 " + fmtMoney("USD", r.p) + " ~에 " + fmtNum(r.r, 2) + "연간 % " + r.y + " " + pluralWord(r.y, "year", "years") + " 비용 " + fmtMoney("USD", r.value) + " 한 달."
+});
+renderBar(ctx.bar, r.total > 0 ? r.p / r.total * 100 : 0);
+ctx.legendA.textContent = "대출 금액: " + fmtMoney("USD", r.p);
+ctx.legendB.textContent = "이자 부분: " + fmtMoney("USD", r.interest);
+ctx.bar.setAttribute("aria-label", "지불된 총 금액에 대한 대출 금액을 비율로 표시하는 막대");
+renderTable(ctx.breakBody, [
+["월별 결제", fmtMoney("USD", r.value)],
+["Months", String(Math.round(r.y * 12))],
+["대출금액", fmtMoney("USD", r.p)],
+["지불된 총액", fmtMoney("USD", r.total)],
+["총이자", fmtMoney("USD", r.interest)]
+]);
+}
+};
+ENGINES["time-card"] = {
+computeInputs: function (inputs) {
+var days = [["Monday", "mon_in", "mon_out"], ["Tuesday", "tue_in", "tue_out"],
+["Wednesday", "wed_in", "wed_out"], ["Thursday", "thu_in", "thu_out"],
+["Friday", "fri_in", "fri_out"]];
+var parsed = [];
+for (var i = 0; i < days.length; i++) {
+var label = days[i][0];
+var inn = (inputs[days[i][1]] || "").trim();
+var out = (inputs[days[i][2]] || "").trim();
+if (inn === "" || out === "") return { state: "empty" };
+var pin = parseHHMM(inn), pout = parseHHMM(out);
+if (!pin) return { state: "error", message: "출근 시간을 입력하세요. " + label + " HH:MM 형식으로, 시간은 00~23, 분은 00~59입니다." };
+if (!pout) return { state: "error", message: "퇴근 시간을 입력하세요. " + label + " HH:MM 형식으로, 시간은 00~23, 분은 00~59입니다." };
+parsed.push({ label: label, inMin: pin.h * 60 + pin.m, outMin: pout.h * 60 + pout.m });
+}
+var c = collectNums(inputs, [{ id: "brk" }, { id: "rate" }]);
+if (c.state !== "ok") return c;
+var brk = c.vals.brk, rate = c.vals.rate;
+if (brk < 0 || brk > 480) return { state: "error", message: "무급 휴식 시간은 하루 0분에서 480분 사이여야 합니다." };
+if (rate < 0) return { state: "error", message: "시간당 급여는 0보다 낮을 수 없습니다." };
+var rows = [], totalMin = 0;
+for (var j = 0; j < parsed.length; j++) {
+var day = parsed[j];
+var mins;
+if (day.outMin === day.inMin) {
+mins = 0;
+} else if (day.outMin < day.inMin) {
+return { state: "error", message: "퇴근 시간은 출근 시간 이후여야 합니다. " + day.label + ". 자정 이후의 교대근무는 여기서 다루지 않습니다." };
+} else {
+mins = day.outMin - day.inMin - brk;
+if (mins < 0) return { state: "error", message: "휴식시간은 근무시간보다 길다 " + day.label + ". 휴식시간을 줄이거나 시간을 확인하세요." };
+}
+totalMin += mins;
+rows.push([day.label, fmtNum(mins / 60, 2)]);
+}
+var totalH = totalMin / 60;
+var overtime = Math.max(0, totalH - 40);
+return { state: "ok", value: totalH, rows: rows, totalH: totalH,
+overtime: overtime, rate: rate, pay: totalH * rate };
+},
+format: function (r) { return fmtNum(r.totalH, 2) + " 시간"; },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtNum(r.totalH, 2) + " 시간",
+sentenceText: "이번 주: " + fmtNum(r.totalH, 2) + " 포함한 총 시간 " + fmtNum(r.overtime, 2) + " 초과 근무 시간, " + fmtMoney("USD", r.rate) + " an hour \u2014 pay " + fmtMoney("USD", r.pay) + "."
+});
+renderBar(ctx.bar, Math.min(100, r.totalH / 40 * 100));
+ctx.legendA.textContent = "총 시간: " + fmtNum(r.totalH, 2);
+ctx.legendB.textContent = "주 40시간 근무 대비 시간";
+ctx.bar.setAttribute("aria-label", "주 40시간 근무 대비 총 근무 시간을 표시하는 막대");
+renderTable(ctx.breakBody, r.rows.concat([
+["총 시간", fmtNum(r.totalH, 2)],
+["초과 근무 시간", fmtNum(r.overtime, 2)],
+["시간당 요금", fmtMoney("USD", r.rate)],
+["총 급여", fmtMoney("USD", r.pay)]
+]));
+}
+};
+ENGINES["time-zone"] = {
+computeInputs: function (inputs) {
+var dateRaw = (inputs.date || "").trim();
+var timeRaw = (inputs.time || "").trim();
+var fromTz = (inputs.frm || "").trim();
+var toTz = (inputs.to || "").trim();
+if (dateRaw === "" || timeRaw === "" || fromTz === "" || toTz === "") return { state: "empty" };
+var dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateRaw);
+if (!dm) return { state: "error", message: "유효한 날짜를 선택하세요." };
+var y = +dm[1], mo = +dm[2], dd = +dm[3];
+var check = new Date(Date.UTC(y, mo - 1, dd));
+if (check.getUTCFullYear() !== y || check.getUTCMonth() !== mo - 1 || check.getUTCDate() !== dd)
+return { state: "error", message: "해당 날짜가 존재하지 않습니다. 실제 날짜를 선택하세요." };
+if (y < 1900 || y > 2100) return { state: "error", message: "날짜는 1900년에서 2100년 사이여야 합니다." };
+var tm = parseHHMM(timeRaw);
+if (!tm) return { state: "error", message: "시간은 00~23, 분은 00~59로 HH:MM 형식으로 입력합니다(예: 14:00)." };
+var utc;
+try {
+utc = wallToUtc(y, mo, dd, tm.h, tm.m, fromTz);
+} catch (e) {
+return { state: "error", message: "해당 시간대는 이 브라우저에 알려지지 않았습니다." };
+}
+var dstParts, srcParts;
+try {
+dstParts = tzParts(toTz, utc);
+srcParts = tzParts(fromTz, utc);
+} catch (e2) {
+return { state: "error", message: "해당 시간대는 이 브라우저에 알려지지 않았습니다." };
+}
+var offFrom = tzOffsetMinutes(fromTz, utc);
+var offTo = tzOffsetMinutes(toTz, utc);
+var result = ("0" + ((+dstParts.hour) % 24)).slice(-2) + ":" + dstParts.minute;
+return { state: "ok", value: result, dateRaw: dateRaw, timeRaw: timeRaw,
+fromTz: fromTz, toTz: toTz, srcDate: fmtDayFromParts(srcParts),
+dstDate: fmtDayFromParts(dstParts), diff: offTo - offFrom,
+hour: (+dstParts.hour) % 24, minute: +dstParts.minute };
+},
+format: function (r) { return r.value; },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: r.value,
+sentenceText: r.timeRaw + " 에 " + r.srcDate + " 안으로 " + r.fromTz + " 이다 " + r.value + " 에 " + r.dstDate + " 안으로 " + r.toTz + " (" + fmtDiffMinutes(r.diff) + ")."
+});
+renderBar(ctx.bar, (r.hour + r.minute / 60) / 24 * 100);
+ctx.legendA.textContent = "시간 " + r.toTz + ": " + r.value;
+ctx.legendB.textContent = "새로운 구역의 시간";
+ctx.bar.setAttribute("aria-label", "새로운 구역의 시간을 보여주는 바");
+renderTable(ctx.breakBody, [
+["Date", r.srcDate],
+["시간 " + r.fromTz, r.timeRaw],
+["시간 " + r.toTz, r.value],
+["Difference", fmtDiffMinutes(r.diff)]
+]);
+}
+};
+ENGINES["z-score"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "v" }, { id: "m" }, { id: "s" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.s < 0) return { state: "error", message: "표준편차는 0보다 작을 수 없습니다." };
+if (v.s === 0) return { state: "zero", message: "표준 편차는 0이므로 z-점수를 계산할 수 없습니다. 합계를 표준 편차로 나누고 0으로 나누면 답이 없습니다." };
+return { state: "ok", value: (v.v - v.m) / v.s, v: v.v, m: v.m, s: v.s };
+},
+format: function (r) { return fmtNum(r.value, 4); },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtNum(r.value, 4),
+sentenceText: "값 " + fmtNum(r.v, 2) + " ~의 뜻으로 " + fmtNum(r.m, 2) + " 그리고 표준편차는 " + fmtNum(r.s, 2) + " z-점수는 다음과 같습니다. " + fmtNum(r.value, 4) + "."
+});
+renderBar(ctx.bar, Math.max(0, Math.min(100, (r.value + 3) / 6 * 100)));
+ctx.legendA.textContent = "Z-점수: " + fmtNum(r.value, 4);
+ctx.legendB.textContent = "-3에서 +3까지의 척도로 표시됩니다.";
+ctx.bar.setAttribute("aria-label", "-3에서 +3까지의 z-점수를 표시하는 막대");
+renderTable(ctx.breakBody, [
+["Value", fmtNum(r.v, 2)],
+["Mean", fmtNum(r.m, 2)],
+["표준편차", fmtNum(r.s, 2)],
+["평균과의 차이", fmtNum(r.v - r.m, 2)],
+["Z-score", fmtNum(r.value, 4)]
+]);
+}
+};

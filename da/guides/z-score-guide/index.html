@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="let" />
+<title>Z-score forklaret: Afstand fra gennemsnittet | Calculatorly</title>
+<meta name="description" content="Lær, hvordan en z-score måler en værdi i standardafvigelser fra gennemsnittet, så scorer fra forskellige sæt kan sammenlignes." />
+<link rel="canonical" href="https://calculatorly.online/da/guides/z-score-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/z-score-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/z-score-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/z-score-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/z-score-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/z-score-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/z-score-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/z-score-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/z-score-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/z-score-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/z-score-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/z-score-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/z-score-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/z-score-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/z-score-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/z-score-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/z-score-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/z-score-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/z-score-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/z-score-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/z-score-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/z-score-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/z-score-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/z-score-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/z-score-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hjem","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Vejledninger","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Z-score forklaret: Afstand fra gennemsnittet","item":"https://calculatorly.online/guides/z-score-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Spørgsmål","name":"Hvad betyder en z-score på 1?","acceptedAnswer":{"@type":"Svar","text":"Det betyder, at værdien ligger præcis én standardafvigelse over gennemsnittet. En z-score på 0 betyder, at værdien er lig med gennemsnittet, en z-score på minus 1 betyder, at den ligger én standardafvigelse under gennemsnittet, og en z-score på 2 betyder, at den ligger to standardafvigelser over det."}},{"@type":"Spørgsmål","name":"Hvad betyder en negativ z-score?","acceptedAnswer":{"@type":"Svar","text":"Det betyder, at værdien ligger under gennemsnittet. For eksempel har en værdi på 70 med et gennemsnit på 75 og en standardafvigelse på 10 en z-score på minus 0.5000. En negativ z-score er et rigtigt svar, ikke en fejl: den viser blot, at værdien ligger på den lave side."}},{"@type":"Spørgsmål","name":"Hvad bruges en z-score til?","acceptedAnswer":{"@type":"Svar","text":"Den bruges til at sammenligne værdier fra forskellige datasæt, og til at finde, hvor usædvanlig en værdi er. En testscore på 85 i en klasse med et gennemsnit på 75 og en standardafvigelse på 10 har en z-score på 1.0000, som kan sammenlignes med en score fra en anden test med et andet gennemsnit og en anden spredning."}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Lommeregner<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Hver beregner, regnet helt ud.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/z-score-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/z-score-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/z-score-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/z-score-guide/" hreflang="no">Norsk</a> · <a href="./" hreflang="da" aria-current="true">Dansk</a> · <a href="../../../nl/guides/z-score-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/z-score-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/z-score-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/z-score-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/z-score-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/z-score-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/z-score-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/z-score-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/z-score-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/z-score-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/z-score-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/z-score-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/z-score-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/z-score-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/z-score-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/z-score-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/z-score-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/z-score-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/z-score-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/z-score-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/z-score-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/z-score-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/z-score-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/z-score-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/z-score-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/z-score-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/z-score-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Brødkrumme">
+      <ol>
+        <li><a href="/da/">Hjem</a></li>
+        <li><a href="/da/guides/">Vejledninger</a></li>
+        <li aria-current="page">Z-score forklaret: Afstand fra gennemsnittet</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Hub: Matematik</span>
+
+    <h1>Z-score forklaret: Afstand fra gennemsnittet</h1>
+    <p class="lede">Rå scorer er svære at sammenligne, når de kommer fra forskellige sæt. En score på 85 kan være fremragende i én klasse og almindelig i en anden, afhængigt af klassens gennemsnit og hvor spredte scorerne er. En z-score retter op på det ved at omregne hver værdi til en afstand målt i standardafvigelser, så værdier fra forskellige datasæt kan sættes på samme skala. Værktøjet har brug for tre tal: værdien, gennemsnittet og standardafvigelsen. Der er ingen knap at trykke på; svaret vises, mens du skriver, rundet op til 4 decimaler (halvdelen rundes op). Tal op til 1,000,000,000,000 accepteres, og en standardafvigelse på nul viser en tydelig besked, fordi formlen dividerer med standardafvigelsen, og at dividere med nul har intet svar.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Hurtigt svar</h2>
+      <p>En z-score er værdien minus gennemsnittet, divideret med standardafvigelsen. For eksempel har en værdi på 85 med et gennemsnit på 75 og en standardafvigelse på 10 en z-score på 1.0000, hvilket betyder, at den ligger præcis én standardafvigelse over gennemsnittet.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Formlen med almindelige ord</h2>
+      <p>Træk gennemsnittet fra værdien for at finde, hvor langt værdien ligger fra midten, og divider så forskellen med standardafvigelsen for at måle afstanden i standardafvigelsesenheder. Formlen er, at z er lig med værdien minus gennemsnittet, divideret med standardafvigelsen. For eksemplet er 85 minus 75 lig med 10, og 10 divideret med 10 er 1, så z-scoren er 1.0000. Fortegnet bærer retningen: en positiv z-score er over gennemsnittet, og en negativ z-score er under det. Størrelsen bærer afstanden: en z-score på 2 er dobbelt så langt fra gennemsnittet som en z-score på 1, i de samme enheder.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>At læse en z-score</h2>
+      <p>En z-score på 1 betyder, at værdien ligger præcis én standardafvigelse over gennemsnittet. En z-score på 0 betyder, at værdien er lig med gennemsnittet. En z-score på minus 1 betyder, at den ligger én standardafvigelse under gennemsnittet, og en z-score på 2 betyder, at den ligger to standardafvigelser over det. Det gennemregnede eksempel nedenfor bruger en testscore, men den samme læsning gælder for enhver måling: en højde, en vægt eller et salgstal kan alle omsættes til z-scorer, når du kender gennemsnittet og standardafvigelsen for deres sæt. Det er det, der gør z-scoren nyttig til at spotte usædvanlige værdier: en z-score på 4, som en værdi på 100 med et gennemsnit på 80 og en standardafvigelse på 5, ligger langt fra midten og er værd at se nærmere på.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Grænser og afrunding</h2>
+      <p>Standardafvigelsen kan ikke være nul. En standardafvigelse på nul ville betyde, at alle værdier i datasættet er ens, så der er ingen spredning at måle imod, og beregneren viser en tydelig besked i stedet for et opdigtet tal. Resultaterne rundes op til 4 decimaler (halvdelen rundes op), så en z-score på 0.33333 og så videre rundes til 0.3333. Den samme regel bruges i svaret og i tabellen under resultatet, så tallene altid stemmer overens. Beregningen kører i din browser, intet uploades, og værktøjet er gratis uden tilmelding.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Gennemregnet eksempel: værdi 85, gennemsnit 75, standardafvigelse 10</h2>
+      <ol class="steps">
+        <li>Start med tallene: værdi 85, gennemsnit 75, standardafvigelse 10.</li>
+        <li>Find forskellen fra gennemsnittet: 85 minus 75 er 10.</li>
+        <li>Divider forskellen med standardafvigelsen: 10 divideret med 10 er 1.</li>
+        <li class="ans">Svar: z-scoren er 1.0000, så værdien ligger én standardafvigelse over gennemsnittet. Prøv det i værktøjet ovenfor ved at skrive 85, 75 og 10, så viser resultatlinjen 1.0000.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Ofte stillede spørgsmål</h2>
+      <details>
+        <summary>Hvad betyder en z-score på 1?</summary>
+        <p>Det betyder, at værdien ligger præcis én standardafvigelse over gennemsnittet. En z-score på 0 betyder, at værdien er lig med gennemsnittet, en z-score på minus 1 betyder, at den ligger én standardafvigelse under gennemsnittet, og en z-score på 2 betyder, at den ligger to standardafvigelser over det.</p>
+      </details>
+      <details>
+        <summary>Hvad betyder en negativ z-score?</summary>
+        <p>Det betyder, at værdien ligger under gennemsnittet. For eksempel har en værdi på 70 med et gennemsnit på 75 og en standardafvigelse på 10 en z-score på minus 0.5000. En negativ z-score er et rigtigt svar, ikke en fejl: den viser blot, at værdien ligger på den lave side.</p>
+      </details>
+      <details>
+        <summary>Hvad bruges en z-score til?</summary>
+        <p>Den bruges til at sammenligne værdier fra forskellige datasæt, og til at finde, hvor usædvanlig en værdi er. En testscore på 85 i en klasse med et gennemsnit på 75 og en standardafvigelse på 10 har en z-score på 1.0000, som kan sammenlignes med en score fra en anden test med et andet gennemsnit og en anden spredning.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Brug beregneren</h2>
+      <p class="small">Regn det ud med dine egne tal — gratis, ingen tilmelding:</p>
+      <ul class="related">
+        <li><a href="/da/math/z-score-calculator/">Z-score-beregner<span class="d">Hvor mange standardafvigelser en værdi ligger fra gennemsnittet.</span><span class="u mono">calculatorly.online/math/z-score-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/da/guides/">← Alle vejledninger</a> · <a href="/da/math/">Flere matematikberegnere</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Sidefod">
+      <a href="../../about/">Om</a>
+      <a href="../../contact/">Kontakt</a>
+      <a href="../../privacy/">Privatliv</a>
+      <a href="../../terms/">Vilkår</a>
+      <a href="../../disclaimer/">Ansvarsfraskrivelse</a>
+    </nav>
+    <span>Calculatorly — gratis beregnere, ingen tilmelding. Domænet calculatorly.online er købt; hosting er separat.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

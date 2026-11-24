@@ -1,0 +1,877 @@
+ENGINES["annuity"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "p" }, { id: "r" }, { id: "y" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.p < 0) return { state: "error", message: "Jumlah sekali gus tidak boleh di bawah sifar." };
+if (v.y < 1 || v.y > 50) return { state: "error", message: "Tahun bayaran mestilah antara 1 dan 50." };
+if (v.r < 0 || v.r > 100) return { state: "error", message: "Kadar faedah tahunan mestilah antara 0% dan 100%." };
+var pay = loanPaymentYears(v.p, v.r, v.y);
+return { state: "ok", value: pay, p: v.p, r: v.r, y: v.y,
+total: pay * v.y * 12, interest: pay * v.y * 12 - v.p };
+},
+format: function (r) { return fmtMoney("USD", r.value); },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtMoney("USD", r.value),
+sentenceText: "Jumlah sekali gus sebanyak " + fmtMoney("USD", r.p) + " pada " + fmtNum(r.r, 2) + "% setahun dibayar selama " + r.y + " " + pluralWord(r.y, "year", "years") + " memberikan " + fmtMoney("USD", r.value) + " sebulan."
+});
+renderBar(ctx.bar, r.total > 0 ? r.p / r.total * 100 : 0);
+ctx.legendA.textContent = "Jumlah sekali gus: " + fmtMoney("USD", r.p);
+ctx.legendB.textContent = "Bahagian faedah: " + fmtMoney("USD", r.interest);
+ctx.bar.setAttribute("aria-label", "Bar menunjukkan jumlah sekali gus sebagai bahagian jumlah pendapatan");
+renderTable(ctx.breakBody, [
+["Pendapatan bulanan", fmtMoney("USD", r.value)],
+["Months", String(Math.round(r.y * 12))],
+["Jumlah sekali gus", fmtMoney("USD", r.p)],
+["Jumlah pendapatan", fmtMoney("USD", r.total)],
+["Bahagian faedah", fmtMoney("USD", r.interest)]
+]);
+}
+};
+ENGINES["binary-hex"] = {
+computeInputs: function (inputs) {
+var val = (inputs.val === null || inputs.val === undefined) ? "" : String(inputs.val).trim();
+if (val === "") return { state: "empty" };
+var frm = parseInt((inputs.frm || "10").trim(), 10);
+if ([2, 8, 10, 16].indexOf(frm) === -1) return { state: "error", message: "Pilih asas daripada senarai: binari, oktal, perpuluhan atau heksadesimal." };
+var re = { 2: /^[01]+$/, 8: /^[0-7]+$/, 10: /^[0-9]+$/, 16: /^[0-9a-fA-F]+$/ }[frm];
+var name = { 2: "binary", 8: "octal", 10: "decimal", 16: "hexadecimal" }[frm];
+var digits = { 2: "0 dan 1 sahaja", 8: "0 hingga 7 sahaja", 10: "0 hingga 9 sahaja", 16: "0-9 dan A-F sahaja" }[frm];
+if (!re.test(val)) return { state: "error", message: "Itu bukan " + name + " nombor: " + name + " digit ialah " + digits + "." };
+if (val.length > 64) return { state: "error", message: "Nombor itu mempunyai lebih daripada 64 digit. Taipkan nombor dengan sehingga 64 digit." };
+var value = parseInt(val, frm);
+if (!isFinite(value)) return { state: "limit" };
+if (value > LIMIT) return { state: "limit" };
+return { state: "ok", value: value, frm: frm };
+},
+format: function (r) {
+return r.value.toString(10) + " dalam perpuluhan = " + r.value.toString(2) + " dalam binari, " + r.value.toString(8) + " dalam oktal, " + r.value.toString(16).toUpperCase() + " dalam heksadesimal";
+},
+render: function (ctx, r) {
+var b = r.value.toString(2), o = r.value.toString(8),
+dd = r.value.toString(10), h = r.value.toString(16).toUpperCase();
+var names = { 2: "binary", 8: "octal", 10: "decimal", 16: "hexadecimal" };
+var shown = (r.frm === 10) ? dd : { 2: b, 8: o, 16: h }[r.frm];
+var ones = 0;
+for (var i = 0; i < b.length; i++) if (b[i] === "1") ones++;
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: dd + " dalam perpuluhan = " + b + " dalam binari, " + o + " dalam oktal, " + h + " dalam heksadesimal",
+sentenceText: shown + " dalam " + names[r.frm] + " ialah " + b + " dalam binari, " + o + " dalam oktal dan " + h + " dalam heksadesimal."
+});
+renderBar(ctx.bar, b.length ? ones / b.length * 100 : 0);
+ctx.legendA.textContent = "Satu dalam bentuk binari: " + ones + " daripada " + b.length + " bit";
+ctx.legendB.textContent = "Bahagian bit 1 dalam bentuk binari";
+ctx.bar.setAttribute("aria-label", "Bar menunjukkan bahagian bit 1 dalam bentuk binari");
+renderTable(ctx.breakBody, [
+["Binary", b],
+["Octal", o],
+["Decimal", dd],
+["Hexadecimal", h],
+["Bilangan bit 1", String(ones)]
+]);
+}
+};
+ENGINES["college-cost"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "t" }, { id: "l" }, { id: "y" }, { id: "a" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.t < 0 || v.l < 0 || v.a < 0) return { state: "error", message: "Kos dan bantuan tidak boleh di bawah sifar." };
+if (v.y < 1 || v.y > 10) return { state: "error", message: "Tahun pengajian mestilah antara 1 dan 10." };
+if (v.t + v.l - v.a < 0) return { state: "error", message: "Bantuan kewangan melebihi yuran tahunan ditambah kos sara hidup, jadi jumlahnya akan berada di bawah sifar. Semak angka bantuan." };
+var tt = v.t * v.y, lt = v.l * v.y, at = v.a * v.y;
+return { state: "ok", value: tt + lt - at, t: v.t, l: v.l, y: v.y, a: v.a,
+tt: tt, lt: lt, at: at };
+},
+format: function (r) { return fmtMoney("USD", r.value); },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtMoney("USD", r.value),
+sentenceText: "Yuran sebanyak " + fmtMoney("USD", r.t) + " setahun dan kos sara hidup sebanyak " + fmtMoney("USD", r.l) + " setahun bagi " + r.y + " " + pluralWord(r.y, "year", "years") + ", tolak " + fmtMoney("USD", r.a) + " setahun bantuan, berjumlah " + fmtMoney("USD", r.value) + " secara keseluruhan."
+});
+renderBar(ctx.bar, (r.tt + r.lt) > 0 ? r.tt / (r.tt + r.lt) * 100 : 0);
+ctx.legendA.textContent = "Jumlah yuran: " + fmtMoney("USD", r.tt);
+ctx.legendB.textContent = "Jumlah sara hidup: " + fmtMoney("USD", r.lt);
+ctx.bar.setAttribute("aria-label", "Bar menunjukkan yuran sebagai bahagian yuran ditambah kos sara hidup");
+renderTable(ctx.breakBody, [
+["Jumlah yuran", fmtMoney("USD", r.tt)],
+["Jumlah kos sara hidup", fmtMoney("USD", r.lt)],
+["Jumlah bantuan", fmtMoney("USD", r.at)],
+["Jumlah kos", fmtMoney("USD", r.value)]
+]);
+}
+};
+ENGINES["commission"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "s" }, { id: "r" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.s < 0) return { state: "error", message: "Jumlah jualan tidak boleh di bawah sifar." };
+if (v.r < 0 || v.r > 100) return { state: "error", message: "Kadar komisyen mestilah antara 0% dan 100%." };
+return { state: "ok", value: v.s * v.r / 100, s: v.s, r: v.r };
+},
+format: function (r) { return fmtMoney("USD", r.value); },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtMoney("USD", r.value),
+sentenceText: "Jualan sebanyak " + fmtMoney("USD", r.s) + " pada kadar komisyen sebanyak " + fmtNum(r.r, 2) + "% memperoleh " + fmtMoney("USD", r.value) + " dalam komisyen."
+});
+renderBar(ctx.bar, r.r);
+ctx.legendA.textContent = "Komisyen: " + fmtMoney("USD", r.value);
+ctx.legendB.textContent = "Jualan: " + fmtMoney("USD", r.s);
+ctx.bar.setAttribute("aria-label", "Bar menunjukkan komisyen sebagai bahagian jualan");
+renderTable(ctx.breakBody, [
+["Jumlah jualan", fmtMoney("USD", r.s)],
+["Kadar komisyen", fmtNum(r.r, 2) + "%"],
+["Komisyen diperoleh", fmtMoney("USD", r.value)],
+["Komisyen bagi setiap $1,000 jualan", fmtMoney("USD", r.r * 10)]
+]);
+}
+};
+ENGINES["confidence-interval"] = {
+computeInputs: function (inputs) {
+var conf = (inputs.conf || "").trim();
+if (!Z_VALUES[conf]) return { state: "error", message: "Pilih tahap keyakinan daripada senarai." };
+var c = collectNums(inputs, [{ id: "m" }, { id: "s" }, { id: "n" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.n < 2) return { state: "error", message: "Saiz sampel mestilah sekurang-kurangnya 2. Sampel satu tidak boleh memberikan selang keyakinan." };
+if (v.n > 1000000) return { state: "error", message: "Saiz sampel mestilah tidak lebih daripada 1,000,000." };
+if (v.s <= 0) return { state: "error", message: "Sisihan piawai mestilah melebihi sifar." };
+var z = Z_VALUES[conf];
+var se = v.s / Math.sqrt(v.n);
+var margin = z * se;
+return { state: "ok", value: margin, m: v.m, s: v.s, n: v.n, conf: conf,
+lo: v.m - margin, hi: v.m + margin, se: se, margin: margin };
+},
+format: function (r) { return fmtNum(r.lo, 4) + " kepada " + fmtNum(r.hi, 4); },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtNum(r.lo, 4) + " kepada " + fmtNum(r.hi, 4),
+sentenceText: "Dengan " + r.conf + "% keyakinan, min sebenar terletak antara " + fmtNum(r.lo, 4) + " dan " + fmtNum(r.hi, 4) + "."
+});
+renderBar(ctx.bar, r.m !== 0 ? Math.min(100, r.margin / Math.abs(r.m) * 100) : 0);
+ctx.legendA.textContent = "Margin ralat: " + fmtNum(r.margin, 4);
+ctx.legendB.textContent = "Margin sebagai bahagian min";
+ctx.bar.setAttribute("aria-label", "Bar menunjukkan margin ralat sebagai bahagian min");
+renderTable(ctx.breakBody, [
+["Min sampel", fmtNum(r.m, 4)],
+["Ralat piawai", fmtNum(r.se, 4)],
+["Margin ralat", fmtNum(r.margin, 4)],
+["Had bawah", fmtNum(r.lo, 4)],
+["Had atas", fmtNum(r.hi, 4)]
+]);
+}
+};
+ENGINES["dice-random"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "d" }, { id: "s" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.d < 1 || v.d > 100) return { state: "error", message: "Bilangan dadu mestilah antara 1 dan 100." };
+if (v.s < 2 || v.s > 100) return { state: "error", message: "Sisi setiap dadu mestilah antara 2 dan 100." };
+var rolls = [];
+for (var i = 0; i < v.d; i++) {
+var roll = secureRandomInt(v.s);
+if (roll === null) return { state: "error", message: "Nombor rawak selamat tidak tersedia dalam pelayar ini, jadi tiada dadu boleh dibaling." };
+rolls.push(roll + 1);
+}
+var total = 0;
+rolls.forEach(function (x) { total += x; });
+return { state: "ok", value: total, d: v.d, s: v.s, rolls: rolls, total: total };
+},
+format: function (r) { return "Jumlah " + r.total; },
+render: function (ctx, r) {
+var mx = r.d * r.s;
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: "Jumlah " + r.total,
+sentenceText: r.d + " " + pluralWord(r.d, "die", "dice") + " dibaling " + r.rolls.join(" dan ") + ", dengan jumlah " + r.total + " daripada kemungkinan " + mx + "."
+});
+renderBar(ctx.bar, mx > 0 ? r.total / mx * 100 : 0);
+ctx.legendA.textContent = "Jumlah: " + r.total;
+ctx.legendB.textContent = "Tertinggi yang mungkin: " + mx;
+ctx.bar.setAttribute("aria-label", "Bar menunjukkan jumlah berbanding jumlah tertinggi yang mungkin");
+var rows = r.rolls.map(function (roll, i) { return ["Dadu " + (i + 1), String(roll)]; });
+rows.push(["Total", String(r.total)]);
+rows.push(["Terendah yang mungkin", String(r.d)]);
+rows.push(["Tertinggi yang mungkin", String(mx)]);
+renderTable(ctx.breakBody, rows);
+}
+};
+ENGINES["exponent"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "a" }, { id: "b" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.a === 0 && v.b <= 0) return { state: "error", message: "0 kuasa sifar atau negatif tidak ditakrifkan." };
+if (v.a < 0 && Math.floor(v.b) !== v.b) return { state: "error", message: "Asas negatif dengan eksponen perpuluhan bukan nombor sebenar." };
+var val = Math.pow(v.a, v.b);
+if (!isFinite(val)) return { state: "error", message: "Keputusan terlalu besar untuk ditunjukkan. Cuba asas atau eksponen yang lebih kecil." };
+return { state: "ok", value: val, a: v.a, b: v.b };
+},
+format: function (r) { return fmtNum(r.value, 4); },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtNum(r.value, 4),
+sentenceText: fmtNum(r.a, 2) + " kuasa " + fmtNum(r.b, 2) + " ialah " + fmtNum(r.value, 4) + "."
+});
+renderBar(ctx.bar, r.value >= 0 ? Math.min(100, Math.abs(r.value)) : 0);
+ctx.legendA.textContent = "Keputusan: " + fmtNum(r.value, 4);
+ctx.legendB.textContent = "Ditunjukkan dihadkan pada 100";
+ctx.bar.setAttribute("aria-label", "Bar menunjukkan keputusan, dihadkan pada 100");
+renderTable(ctx.breakBody, [
+["Base", fmtNum(r.a, 2)],
+["Exponent", fmtNum(r.b, 2)],
+["Result", fmtNum(r.value, 4)],
+["Kuasa dua bagi asas", fmtNum(r.a * r.a, 4)],
+["Punca kuasa dua bagi asas", (r.a >= 0) ? fmtNum(Math.sqrt(r.a), 4) : "Bukan nombor sebenar"]
+]);
+}
+};
+ENGINES["future-value"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "p" }, { id: "r" }, { id: "y" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.p < 0) return { state: "error", message: "Amaun hari ini tidak boleh di bawah sifar." };
+if (v.r < 0 || v.r > 100) return { state: "error", message: "Kadar pertumbuhan mestilah antara 0% dan 100%." };
+if (v.y < 0 || v.y > 100) return { state: "error", message: "Tahun mestilah antara 0 dan 100." };
+var fv = v.p * Math.pow(1 + v.r / 100, v.y);
+if (!isFinite(fv)) return { state: "error", message: "Keputusan terlalu besar untuk ditunjukkan. Cuba amaun, kadar atau bilangan tahun yang lebih kecil." };
+return { state: "ok", value: fv, p: v.p, r: v.r, y: v.y };
+},
+format: function (r) { return fmtMoney("USD", r.value); },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtMoney("USD", r.value),
+sentenceText: fmtMoney("USD", r.p) + " pada " + fmtNum(r.r, 2) + "% setahun selama " + r.y + " " + pluralWord(r.y, "year", "years") + " berkembang kepada " + fmtMoney("USD", r.value) + "."
+});
+renderBar(ctx.bar, r.value > 0 ? r.p / r.value * 100 : 0);
+ctx.legendA.textContent = "Amaun permulaan: " + fmtMoney("USD", r.p);
+ctx.legendB.textContent = "Pertumbuhan: " + fmtMoney("USD", r.value - r.p);
+ctx.bar.setAttribute("aria-label", "Bar menunjukkan amaun permulaan sebagai bahagian nilai masa depan");
+renderTable(ctx.breakBody, [
+["Amaun permulaan", fmtMoney("USD", r.p)],
+["Growth", fmtMoney("USD", r.value - r.p)],
+["Nilai masa depan", fmtMoney("USD", r.value)],
+["Years", String(r.y)]
+]);
+}
+};
+ENGINES["irr"] = {
+computeInputs: function (inputs) {
+var raw = (inputs.flows === null || inputs.flows === undefined) ? "" : String(inputs.flows).trim();
+if (raw === "") return { state: "empty" };
+var parts = raw.split(",");
+var flows = [];
+for (var i = 0; i < parts.length; i++) {
+var t = parts[i].trim();
+if (t === "") continue;
+var v = Number(t);
+if (!isFinite(v)) return { state: "error", message: "Setiap aliran tunai mestilah nombor. Semak aliran yang berbunyi “" + t + "”." };
+if (Math.abs(v) > LIMIT) return { state: "limit" };
+flows.push(v);
+}
+if (flows.length < 2) return { state: "error", message: "Taipkan sekurang-kurangnya 2 aliran tunai: wang yang dilaburkan dahulu, kemudian wang yang kembali." };
+if (flows[0] >= 0) return { state: "error", message: "Aliran tunai pertama ialah wang yang dilaburkan, jadi masukkannya sebagai nombor negatif." };
+var hasPos = false, hasNeg = false;
+flows.forEach(function (cf) { if (cf > 0) hasPos = true; if (cf < 0) hasNeg = true; });
+if (!hasPos || !hasNeg) return { state: "error", message: "Aliran tunai tidak pernah berubah dari negatif kepada positif, jadi tiada kadar pulangan dalaman wujud." };
+function npv(rate) {
+var s = 0;
+for (var t = 0; t < flows.length; t++) s += flows[t] / Math.pow(1 + rate, t);
+return s;
+}
+var grid = [-0.9, -0.5, -0.25, 0, 0.25, 0.5, 1, 2, 5, 10, 20, 50, 100];
+var vals = grid.map(npv);
+for (var g = 0; g < grid.length - 1; g++) {
+if (vals[g] === 0) return { state: "ok", value: grid[g] * 100, flows: flows };
+if (vals[g] * vals[g + 1] < 0) {
+var lo = grid[g], hi = grid[g + 1], flo = vals[g];
+for (var k = 0; k < 200; k++) {
+var mid = (lo + hi) / 2, fm = npv(mid);
+if (flo * fm <= 0) hi = mid; else { lo = mid; flo = fm; }
+}
+return { state: "ok", value: (lo + hi) / 2 * 100, flows: flows };
+}
+}
+return { state: "error", message: "Tiada kadar pulangan dalaman dapat dijumpai bagi aliran tunai ini." };
+},
+format: function (r) { return fmtNum(r.value, 4) + "%"; },
+render: function (ctx, r) {
+var totalIn = 0, totalOut = 0;
+r.flows.forEach(function (cf) { if (cf > 0) totalIn += cf; else totalOut -= cf; });
+var joined = r.flows.map(function (cf) { return fmtNum(cf, 2); }).join(", ");
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtNum(r.value, 4) + "%",
+sentenceText: "Aliran tunai " + joined + " memberikan kadar pulangan dalaman sebanyak " + fmtNum(r.value, 4) + "% setahun."
+});
+renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+ctx.legendA.textContent = "Kadar pulangan dalaman: " + fmtNum(r.value, 4) + "%";
+ctx.legendB.textContent = "Keuntungan bersih: " + fmtMoney("USD", totalIn - totalOut);
+ctx.bar.setAttribute("aria-label", "Bar menunjukkan kadar pulangan, daripada 100%");
+renderTable(ctx.breakBody, [
+["Aliran tunai", joined],
+["Wang masuk", fmtMoney("USD", totalIn)],
+["Wang keluar", fmtMoney("USD", totalOut)],
+["Keuntungan bersih", fmtMoney("USD", totalIn - totalOut)],
+["Kadar pulangan dalaman", fmtNum(r.value, 4) + "%"]
+]);
+}
+};
+ENGINES["log"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "x" }, { id: "b" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.x <= 0) return { state: "error", message: "Nombor mestilah melebihi sifar: tiada kuasa bagi asas positif boleh memberikan sifar atau nombor negatif." };
+if (v.b <= 0) return { state: "error", message: "Asas mestilah melebihi sifar." };
+if (v.b === 1) return { state: "error", message: "Asas tidak boleh 1: 1 kuasa apa-apa sentiasa 1, jadi ia tidak boleh memberikan sebarang nombor lain." };
+return { state: "ok", value: Math.log(v.x) / Math.log(v.b), x: v.x, b: v.b };
+},
+format: function (r) { return fmtNum(r.value, 10); },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtNum(r.value, 10),
+sentenceText: "Logaritma bagi " + fmtNum(r.x, 2) + " kepada asas " + fmtNum(r.b, 2) + " ialah " + fmtNum(r.value, 10) + "."
+});
+renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 10 * 100)));
+ctx.legendA.textContent = "Keputusan log: " + fmtNum(r.value, 10);
+ctx.legendB.textContent = "Ditunjukkan berbanding 10";
+ctx.bar.setAttribute("aria-label", "Bar menunjukkan keputusan log berbanding 10");
+renderTable(ctx.breakBody, [
+["Number", fmtNum(r.x, 2)],
+["Base", fmtNum(r.b, 2)],
+["Log asli bagi nombor", fmtNum(Math.log(r.x), 10)],
+["Log asli bagi asas", fmtNum(Math.log(r.b), 10)],
+["Keputusan log", fmtNum(r.value, 10)]
+]);
+}
+};
+ENGINES["margin"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "c" }, { id: "p" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.c < 0 || v.p < 0) return { state: "error", message: "Kos dan harga jualan tidak boleh di bawah sifar." };
+if (v.p === 0) return { state: "zero", message: "Harga jualan ialah sifar, jadi margin tidak boleh dikira: jumlah dibahagi dengan harga jualan, dan membahagi dengan sifar tiada jawapan." };
+var profit = v.p - v.c;
+return { state: "ok", value: profit / v.p * 100, c: v.c, p: v.p, profit: profit,
+markup: (v.c !== 0) ? profit / v.c * 100 : null };
+},
+format: function (r) { return fmtNum(r.value, 2) + "% margin"; },
+render: function (ctx, r) {
+var sent = "Kos " + fmtMoney("USD", r.c) + " dan harga " + fmtMoney("USD", r.p) + " memberikan keuntungan sebanyak " + fmtMoney("USD", r.profit) + ": margin sebanyak " + fmtNum(r.value, 2) + "%";
+sent += (r.markup !== null) ? " dan markup sebanyak " + fmtNum(r.markup, 2) + "%."
+: ". Markup tidak ditakrifkan apabila kos ialah sifar.";
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtNum(r.value, 2) + "% margin",
+sentenceText: sent
+});
+renderBar(ctx.bar, r.p > 0 ? r.c / r.p * 100 : 0);
+ctx.legendA.textContent = "Kos: " + fmtMoney("USD", r.c);
+ctx.legendB.textContent = "Keuntungan: " + fmtMoney("USD", r.profit);
+ctx.bar.setAttribute("aria-label", "Bar menunjukkan kos sebagai bahagian harga jualan");
+renderTable(ctx.breakBody, [
+["Cost", fmtMoney("USD", r.c)],
+["Harga jualan", fmtMoney("USD", r.p)],
+["Profit", fmtMoney("USD", r.profit)],
+["Margin", fmtNum(r.value, 2) + "%"],
+["Markup", (r.markup !== null) ? fmtNum(r.markup, 2) + "%" : "Tidak ditakrifkan (kos ialah sifar)"]
+]);
+}
+};
+ENGINES["payback-period"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "i" }, { id: "c" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.i <= 0) return { state: "error", message: "Pelaburan mestilah melebihi sifar." };
+if (v.c <= 0) return { state: "error", message: "Aliran tunai tahunan mestilah melebihi sifar, atau pelaburan tidak pernah pulang modal." };
+var yrs = v.i / v.c;
+var whole = Math.floor(yrs);
+var months = Math.round((yrs - whole) * 12);
+if (months === 12) { whole += 1; months = 0; }
+var text = whole + " " + pluralWord(whole, "year", "years") + ", " + months + " " + pluralWord(months, "month", "months");
+return { state: "ok", value: yrs, i: v.i, c: v.c, whole: whole, months: months, text: text };
+},
+format: function (r) { return r.text; },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: r.text,
+sentenceText: "Pelaburan sebanyak " + fmtMoney("USD", r.i) + " dengan " + fmtMoney("USD", r.c) + " yang kembali setiap tahun membayar balik dirinya dalam " + r.text + "."
+});
+renderBar(ctx.bar, Math.min(100, r.value / 10 * 100));
+ctx.legendA.textContent = "Masa pulang modal: " + r.text;
+ctx.legendB.textContent = "Ditunjukkan berbanding 10 tahun";
+ctx.bar.setAttribute("aria-label", "Bar menunjukkan masa pulang modal berbanding 10 tahun");
+renderTable(ctx.breakBody, [
+["Investment", fmtMoney("USD", r.i)],
+["Aliran tunai tahunan", fmtMoney("USD", r.c)],
+["Bayar balik dalam tahun", fmtNum(r.value, 2)],
+["Years", String(r.whole)],
+["Months", String(r.months)]
+]);
+}
+};
+ENGINES["pension-401k-ira"] = {
+computeInputs: function (inputs) {
+var country = (inputs.country || "").trim();
+if (!PENSION_COUNTRIES[country]) return { state: "error", message: "Pilih negara daripada senarai." };
+var c = collectNums(inputs, [{ id: "m" }, { id: "g" }, { id: "y" }, { id: "b" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.m < 0 || v.b < 0) return { state: "error", message: "Ansuran bulanan dan simpanan semasa tidak boleh di bawah sifar." };
+if (v.y < 1 || v.y > 60) return { state: "error", message: "Tahun sehingga persaraan mestilah antara 1 dan 60." };
+if (v.g < 0 || v.g > 30) return { state: "error", message: "Pertumbuhan tahunan mestilah antara 0% dan 30%." };
+var r = v.g / 100 / 12, n = v.y * 12;
+var fvPay = (r === 0) ? v.m * n : v.m * ((Math.pow(1 + r, n) - 1) / r);
+var fvBal = v.b * Math.pow(1 + r, n);
+var total = fvPay + fvBal;
+var paidIn = v.m * n + v.b;
+return { state: "ok", value: total, country: country, m: v.m, g: v.g, y: v.y,
+b: v.b, n: n, paidIn: paidIn, growth: total - paidIn };
+},
+format: function (r) { return fmtMoney(PENSION_COUNTRIES[r.country].code, r.value); },
+render: function (ctx, r) {
+var info = PENSION_COUNTRIES[r.country];
+var sym = info.code;
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtMoney(sym, r.value),
+sentenceText: "Dengan " + info.name + ", membayar " + fmtMoney(sym, r.m) + " sebulan bagi " + r.y + " " + pluralWord(r.y, "year", "years") + " pada " + fmtNum(r.g, 2) + "% pertumbuhan tahunan memberikan " + fmtMoney(sym, r.value) + "."
+});
+renderBar(ctx.bar, r.value > 0 ? r.paidIn / r.value * 100 : 0);
+ctx.legendA.textContent = "Dibayar masuk: " + fmtMoney(sym, r.paidIn);
+ctx.legendB.textContent = "Pertumbuhan: " + fmtMoney(sym, r.growth);
+ctx.bar.setAttribute("aria-label", "Bar menunjukkan wang yang dibayar masuk sebagai bahagian nilai yang diunjurkan");
+renderTable(ctx.breakBody, [
+["Ansuran bulanan", fmtMoney(sym, r.m)],
+["Months", String(Math.round(r.n))],
+["Jumlah yang dibayar masuk", fmtMoney(sym, r.paidIn)],
+["Growth", fmtMoney(sym, r.growth)],
+["Nilai yang diunjurkan", fmtMoney(sym, r.value)],
+["Nota bagi " + info.place, info.note]
+]);
+}
+};
+ENGINES["present-value"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "f" }, { id: "r" }, { id: "y" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.f < 0) return { state: "error", message: "Amaun masa depan tidak boleh di bawah sifar." };
+if (v.r < 0 || v.r > 100) return { state: "error", message: "Kadar diskaun mestilah antara 0% dan 100%." };
+if (v.y < 0 || v.y > 100) return { state: "error", message: "Tahun mestilah antara 0 dan 100." };
+var pv = v.f / Math.pow(1 + v.r / 100, v.y);
+return { state: "ok", value: pv, f: v.f, r: v.r, y: v.y };
+},
+format: function (r) { return fmtMoney("USD", r.value); },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtMoney("USD", r.value),
+sentenceText: fmtMoney("USD", r.f) + " dalam " + r.y + " " + pluralWord(r.y, "year", "years") + " pada kadar diskaun sebanyak " + fmtNum(r.r, 2) + "% setahun bernilai " + fmtMoney("USD", r.value) + " hari ini."
+});
+renderBar(ctx.bar, r.f > 0 ? r.value / r.f * 100 : 0);
+ctx.legendA.textContent = "Nilai kini: " + fmtMoney("USD", r.value);
+ctx.legendB.textContent = "Diskaun: " + fmtMoney("USD", r.f - r.value);
+ctx.bar.setAttribute("aria-label", "Bar menunjukkan nilai kini sebagai bahagian amaun masa depan");
+renderTable(ctx.breakBody, [
+["Amaun masa depan", fmtMoney("USD", r.f)],
+["Discount", fmtMoney("USD", r.f - r.value)],
+["Nilai kini", fmtMoney("USD", r.value)],
+["Years", String(r.y)]
+]);
+}
+};
+ENGINES["quadratic"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "a" }, { id: "b" }, { id: "c" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.a === 0) return { state: "error", message: "Nombor pertama (a) ialah sifar, jadi ini bukan persamaan kuadratik. Taipkan nilai a yang bukan sifar." };
+var disc = v.b * v.b - 4 * v.a * v.c;
+if (disc < 0) return { state: "error", message: "Tiada punca sebenar: diskriminan ialah " + fmtNum(disc, 4) + ", yang berada di bawah sifar, jadi punca kuasa duanya bukan nombor sebenar dan lengkung tidak pernah melintasi paksi-x." };
+if (disc === 0) {
+var root = -v.b / (2 * v.a);
+return { state: "ok", value: root, a: v.a, b: v.b, c: v.c, disc: disc,
+repeated: true, r1: root, r2: root };
+}
+var sq = Math.sqrt(disc);
+return { state: "ok", value: (-v.b + sq) / (2 * v.a), a: v.a, b: v.b, c: v.c,
+disc: disc, repeated: false,
+r1: (-v.b + sq) / (2 * v.a), r2: (-v.b - sq) / (2 * v.a) };
+},
+format: function (r) {
+if (r.repeated) return "x = " + fmtNum(r.r1, 4) + " (punca berulang)";
+return "x = " + fmtNum(r.r1, 4) + ", x = " + fmtNum(r.r2, 4);
+},
+render: function (ctx, r) {
+var sent, resultText;
+
+function term(v, label, first) {
+if (v === 0) return first ? "0.00" + label : "";
+var s = fmtNum(Math.abs(v), 2) + label;
+return first ? (v < 0 ? "\u2212" + s : s) : (v < 0 ? " \u2212 " + s : " + " + s);
+}
+var eq = term(r.a, "x\u00b2", true) + term(r.b, "x", false) + term(r.c, "", false) + " = 0";
+if (r.repeated) {
+resultText = "x = " + fmtNum(r.r1, 4) + " (punca berulang)";
+sent = "Bagi " + eq + ", diskriminan ialah 0, jadi terdapat satu punca berulang: x = " + fmtNum(r.r1, 4) + ".";
+} else {
+resultText = "x = " + fmtNum(r.r1, 4) + ", x = " + fmtNum(r.r2, 4);
+sent = "Bagi " + eq + ", puncanya ialah x = " + fmtNum(r.r1, 4) + " dan x = " + fmtNum(r.r2, 4) + ".";
+}
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: resultText, sentenceText: sent
+});
+renderBar(ctx.bar, Math.min(100, Math.abs(r.disc)));
+ctx.legendA.textContent = "Diskriminan: " + fmtNum(r.disc, 4);
+ctx.legendB.textContent = "Ditunjukkan dihadkan pada 100";
+ctx.bar.setAttribute("aria-label", "Bar menunjukkan diskriminan, dihadkan pada 100");
+renderTable(ctx.breakBody, [
+["a", fmtNum(r.a, 2)],
+["b", fmtNum(r.b, 2)],
+["c", fmtNum(r.c, 2)],
+["Discriminant", fmtNum(r.disc, 4)],
+["Punca 1", fmtNum(r.r1, 4)],
+["Punca 2", r.repeated ? "Punca yang sama (berulang)" : fmtNum(r.r2, 4)]
+]);
+}
+};
+ENGINES["roi"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "c" }, { id: "v" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.c < 0 || v.v < 0) return { state: "error", message: "Amaun tidak boleh di bawah sifar." };
+if (v.c === 0) return { state: "zero", message: "Amaun yang dilaburkan ialah sifar, jadi pulangan tidak boleh dikira: jumlah dibahagi dengan amaun yang dilaburkan, dan membahagi dengan sifar tiada jawapan." };
+return { state: "ok", value: (v.v - v.c) / v.c * 100, c: v.c, v: v.v, gain: v.v - v.c };
+},
+format: function (r) { return fmtNum(r.value, 2) + "%"; },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtNum(r.value, 2) + "%",
+sentenceText: "Melabur " + fmtMoney("USD", r.c) + " dan menerima " + fmtMoney("USD", r.v) + " ialah " + (r.gain >= 0 ? "gain" : "loss") + " daripada " + fmtMoney("USD", Math.abs(r.gain)) + ", pulangan sebanyak " + fmtNum(r.value, 2) + "%."
+});
+var mx = Math.max(r.c, r.v);
+renderBar(ctx.bar, mx > 0 ? r.v / mx * 100 : 0);
+ctx.legendA.textContent = "Diterima: " + fmtMoney("USD", r.v);
+ctx.legendB.textContent = "Dilaburkan: " + fmtMoney("USD", r.c);
+ctx.bar.setAttribute("aria-label", "Bar menunjukkan amaun yang diterima berbanding yang lebih besar daripada kedua-dua amaun");
+renderTable(ctx.breakBody, [
+["Amaun yang dilaburkan", fmtMoney("USD", r.c)],
+["Amaun yang diterima", fmtMoney("USD", r.v)],
+["Keuntungan atau kerugian", fmtMoney("USD", r.gain)],
+["Pulangan ke atas pelaburan", fmtNum(r.value, 2) + "%"]
+]);
+}
+};
+ENGINES["roman-numerals"] = {
+computeInputs: function (inputs) {
+var val = (inputs.val === null || inputs.val === undefined) ? "" : String(inputs.val).trim();
+if (val === "") return { state: "empty" };
+if (/^[0-9]+$/.test(val)) {
+var n = parseInt(val, 10);
+if (n < 1 || n > 3999) return { state: "error", message: "Angka Roman meliputi 1 hingga 3,999 sahaja. Taipkan nombor dalam julat itu." };
+return { state: "ok", value: n, numeral: toRoman(n), fromNumeral: false };
+}
+if (/^[ivxlcdm]+$/i.test(val)) {
+var up = val.toUpperCase();
+var num = fromRoman(up);
+if (num < 1 || num > 3999 || toRoman(num) !== up) return { state: "error", message: "Itu bukan angka Roman yang sah yang ditulis cara piawai. Gunakan huruf I, V, X, L, C, D dan M, dengan peraturan penolakan — contohnya, IV bagi 4, bukan IIII." };
+return { state: "ok", value: num, numeral: up, fromNumeral: true };
+}
+return { state: "error", message: "Taipkan nombor dari 1 hingga 3,999, atau angka Roman menggunakan huruf I, V, X, L, C, D dan M." };
+},
+format: function (r) {
+if (r.fromNumeral) return r.numeral + " = " + fmtNum(r.value, 0);
+return fmtNum(r.value, 0) + " = " + r.numeral;
+},
+render: function (ctx, r) {
+var resultText, sentenceText, rows;
+if (r.fromNumeral) {
+resultText = r.numeral + " = " + fmtNum(r.value, 0);
+sentenceText = r.numeral + " sebagai nombor ialah " + fmtNum(r.value, 0) + ".";
+rows = [["Angka Roman", r.numeral], ["Number", fmtNum(r.value, 0)]].concat(romanRows(r.value));
+} else {
+resultText = fmtNum(r.value, 0) + " = " + r.numeral;
+sentenceText = fmtNum(r.value, 0) + " dalam angka Roman ialah " + r.numeral + ".";
+rows = [["Number", fmtNum(r.value, 0)], ["Angka Roman", r.numeral]].concat(romanRows(r.value));
+}
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: resultText, sentenceText: sentenceText
+});
+renderBar(ctx.bar, r.value / 3999 * 100);
+ctx.legendA.textContent = "Nombor: " + fmtNum(r.value, 0);
+ctx.legendB.textContent = "Ditunjukkan berbanding 3,999, angka Roman terbesar di sini";
+ctx.bar.setAttribute("aria-label", "Bar menunjukkan nombor berbanding 3,999");
+renderTable(ctx.breakBody, rows);
+}
+};
+ENGINES["sample-size"] = {
+computeInputs: function (inputs) {
+var conf = (inputs.conf || "").trim();
+if (!Z_VALUES[conf]) return { state: "error", message: "Pilih tahap keyakinan daripada senarai." };
+var c = collectNums(inputs, [{ id: "pop" }, { id: "e" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.pop < 10) return { state: "error", message: "Populasi mestilah sekurang-kurangnya 10." };
+if (v.pop > 1000000000) return { state: "error", message: "Populasi mestilah tidak lebih daripada 1,000,000,000." };
+if (v.e < 1 || v.e > 50) return { state: "error", message: "Margin ralat mestilah antara 1% dan 50%." };
+var z = Z_VALUES[conf];
+var er = v.e / 100;
+var n0 = z * z * 0.25 / (er * er);
+var n = n0 / (1 + (n0 - 1) / v.pop);
+return { state: "ok", value: Math.ceil(n), pop: v.pop, conf: conf, e: v.e, n0: n0 };
+},
+format: function (r) { return String(r.value); },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: String(r.value),
+sentenceText: "Tinjauan " + r.value + " " + pluralWord(r.value, "person", "people") + " daripada populasi sebanyak " + fmtNum(r.pop, 0) + " untuk mendapatkan " + r.conf + "% tahap keyakinan dengan " + fmtNum(r.e, 2) + "% margin ralat."
+});
+renderBar(ctx.bar, Math.min(100, r.value / r.pop * 100));
+ctx.legendA.textContent = "Sampel diperlukan: " + r.value + " orang";
+ctx.legendB.textContent = "Sampel sebagai bahagian populasi";
+ctx.bar.setAttribute("aria-label", "Bar menunjukkan sampel sebagai bahagian populasi");
+renderTable(ctx.breakBody, [
+["Population", fmtNum(r.pop, 0)],
+["Tahap keyakinan", r.conf + "%"],
+["Margin ralat", fmtNum(r.e, 2) + "%"],
+["Saiz tidak diselaraskan", String(Math.ceil(r.n0))],
+["Saiz sampel diperlukan", String(r.value)]
+]);
+}
+};
+ENGINES["slope"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "x1" }, { id: "y1" }, { id: "x2" }, { id: "y2" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+var dx = v.x2 - v.x1, dy = v.y2 - v.y1;
+if (dx === 0) return { state: "error", message: "Kedua-dua titik mempunyai nilai x yang sama, jadi garis itu menegak dan cerun tidak ditakrifkan." };
+var m = dy / dx;
+return { state: "ok", value: m, x1: v.x1, y1: v.y1, x2: v.x2, y2: v.y2,
+dx: dx, dy: dy, b: v.y1 - m * v.x1 };
+},
+format: function (r) { return fmtNum(r.value, 4); },
+render: function (ctx, r) {
+var eq = "y = " + fmtNum(r.value, 4) + "x " + (r.b >= 0 ? "+" : "\u2212") + " " + fmtNum(Math.abs(r.b), 4);
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtNum(r.value, 4),
+sentenceText: "Garis melalui (" + fmtNum(r.x1, 2) + ", " + fmtNum(r.y1, 2) + ") dan (" + fmtNum(r.x2, 2) + ", " + fmtNum(r.y2, 2) + ") mempunyai cerun sebanyak " + fmtNum(r.value, 4) + " dan persamaan " + eq + "."
+});
+renderBar(ctx.bar, Math.min(100, Math.abs(r.value) / 10 * 100));
+ctx.legendA.textContent = "Cerun: " + fmtNum(r.value, 4);
+ctx.legendB.textContent = "Ditunjukkan berbanding cerun 10";
+ctx.bar.setAttribute("aria-label", "Bar menunjukkan cerun berbanding 10");
+renderTable(ctx.breakBody, [
+["Titik 1", "(" + fmtNum(r.x1, 2) + ", " + fmtNum(r.y1, 2) + ")"],
+["Titik 2", "(" + fmtNum(r.x2, 2) + ", " + fmtNum(r.y2, 2) + ")"],
+["Rise", fmtNum(r.dy, 2)],
+["Run", fmtNum(r.dx, 2)],
+["Slope", fmtNum(r.value, 4)],
+["Y-intercept", fmtNum(r.b, 4)]
+]);
+}
+};
+ENGINES["student-loan"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "p" }, { id: "r" }, { id: "y" }]);
+if (c.state !== "ok") {
+if (c.state === "empty") return c;
+return { state: "limit" };
+}
+var v = c.vals;
+if (v.p < 0) return { state: "error", message: "Amaun pinjaman tidak boleh di bawah sifar." };
+if (v.y < 1 || v.y > 50) return { state: "error", message: "Tempoh pinjaman mestilah antara 1 dan 50 tahun." };
+if (v.r < 0 || v.r > 100) return { state: "error", message: "Kadar faedah tahunan mestilah antara 0% dan 100%." };
+var pay = loanPaymentYears(v.p, v.r, v.y);
+return { state: "ok", value: pay, p: v.p, r: v.r, y: v.y,
+total: pay * v.y * 12, interest: pay * v.y * 12 - v.p };
+},
+format: function (r) { return fmtMoney("USD", r.value); },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtMoney("USD", r.value),
+sentenceText: "Meminjam " + fmtMoney("USD", r.p) + " pada " + fmtNum(r.r, 2) + "% setahun selama " + r.y + " " + pluralWord(r.y, "year", "years") + " menelan belanja " + fmtMoney("USD", r.value) + " sebulan."
+});
+renderBar(ctx.bar, r.total > 0 ? r.p / r.total * 100 : 0);
+ctx.legendA.textContent = "Amaun pinjaman: " + fmtMoney("USD", r.p);
+ctx.legendB.textContent = "Faedah: " + fmtMoney("USD", r.interest);
+ctx.bar.setAttribute("aria-label", "Bar menunjukkan amaun pinjaman sebagai bahagian jumlah yang dibayar");
+renderTable(ctx.breakBody, [
+["Ansuran bulanan", fmtMoney("USD", r.value)],
+["Months", String(Math.round(r.y * 12))],
+["Amaun pinjaman", fmtMoney("USD", r.p)],
+["Jumlah yang dibayar", fmtMoney("USD", r.total)],
+["Jumlah faedah", fmtMoney("USD", r.interest)]
+]);
+}
+};
+ENGINES["time-card"] = {
+computeInputs: function (inputs) {
+var days = [["Monday", "mon_in", "mon_out"], ["Tuesday", "tue_in", "tue_out"],
+["Wednesday", "wed_in", "wed_out"], ["Thursday", "thu_in", "thu_out"],
+["Friday", "fri_in", "fri_out"]];
+var parsed = [];
+for (var i = 0; i < days.length; i++) {
+var label = days[i][0];
+var inn = (inputs[days[i][1]] || "").trim();
+var out = (inputs[days[i][2]] || "").trim();
+if (inn === "" || out === "") return { state: "empty" };
+var pin = parseHHMM(inn), pout = parseHHMM(out);
+if (!pin) return { state: "error", message: "Taipkan masa masuk pada " + label + " sebagai JJ:MM, dengan jam 00 hingga 23 dan minit 00 hingga 59." };
+if (!pout) return { state: "error", message: "Taipkan masa keluar pada " + label + " sebagai JJ:MM, dengan jam 00 hingga 23 dan minit 00 hingga 59." };
+parsed.push({ label: label, inMin: pin.h * 60 + pin.m, outMin: pout.h * 60 + pout.m });
+}
+var c = collectNums(inputs, [{ id: "brk" }, { id: "rate" }]);
+if (c.state !== "ok") return c;
+var brk = c.vals.brk, rate = c.vals.rate;
+if (brk < 0 || brk > 480) return { state: "error", message: "Rehat tanpa gaji mestilah antara 0 dan 480 minit sehari." };
+if (rate < 0) return { state: "error", message: "Kadar gaji sejam tidak boleh di bawah sifar." };
+var rows = [], totalMin = 0;
+for (var j = 0; j < parsed.length; j++) {
+var day = parsed[j];
+var mins;
+if (day.outMin === day.inMin) {
+mins = 0;
+} else if (day.outMin < day.inMin) {
+return { state: "error", message: "Masa keluar mesti selepas masa masuk pada " + day.label + ". Syif yang merentas tengah malam tidak diliputi di sini." };
+} else {
+mins = day.outMin - day.inMin - brk;
+if (mins < 0) return { state: "error", message: "Rehat lebih panjang daripada syif pada " + day.label + ". Pendekkan rehat atau semak masa." };
+}
+totalMin += mins;
+rows.push([day.label, fmtNum(mins / 60, 2)]);
+}
+var totalH = totalMin / 60;
+var overtime = Math.max(0, totalH - 40);
+return { state: "ok", value: totalH, rows: rows, totalH: totalH,
+overtime: overtime, rate: rate, pay: totalH * rate };
+},
+format: function (r) { return fmtNum(r.totalH, 2) + " jam"; },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtNum(r.totalH, 2) + " jam",
+sentenceText: "Minggu ini: " + fmtNum(r.totalH, 2) + " jam secara keseluruhan, termasuk " + fmtNum(r.overtime, 2) + " jam kerja lebih masa, pada " + fmtMoney("USD", r.rate) + " an hour \u2014 pay " + fmtMoney("USD", r.pay) + "."
+});
+renderBar(ctx.bar, Math.min(100, r.totalH / 40 * 100));
+ctx.legendA.textContent = "Jumlah jam: " + fmtNum(r.totalH, 2);
+ctx.legendB.textContent = "Jam berbanding seminggu 40 jam";
+ctx.bar.setAttribute("aria-label", "Bar menunjukkan jumlah jam berbanding seminggu 40 jam");
+renderTable(ctx.breakBody, r.rows.concat([
+["Jumlah jam", fmtNum(r.totalH, 2)],
+["Jam kerja lebih masa", fmtNum(r.overtime, 2)],
+["Kadar sejam", fmtMoney("USD", r.rate)],
+["Jumlah gaji", fmtMoney("USD", r.pay)]
+]));
+}
+};
+ENGINES["time-zone"] = {
+computeInputs: function (inputs) {
+var dateRaw = (inputs.date || "").trim();
+var timeRaw = (inputs.time || "").trim();
+var fromTz = (inputs.frm || "").trim();
+var toTz = (inputs.to || "").trim();
+if (dateRaw === "" || timeRaw === "" || fromTz === "" || toTz === "") return { state: "empty" };
+var dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateRaw);
+if (!dm) return { state: "error", message: "Pilih tarikh yang sah." };
+var y = +dm[1], mo = +dm[2], dd = +dm[3];
+var check = new Date(Date.UTC(y, mo - 1, dd));
+if (check.getUTCFullYear() !== y || check.getUTCMonth() !== mo - 1 || check.getUTCDate() !== dd)
+return { state: "error", message: "Tarikh itu tidak wujud. Pilih tarikh sebenar." };
+if (y < 1900 || y > 2100) return { state: "error", message: "Tarikh mestilah antara 1900 dan 2100." };
+var tm = parseHHMM(timeRaw);
+if (!tm) return { state: "error", message: "Taipkan masa sebagai JJ:MM, dengan jam 00 hingga 23 dan minit 00 hingga 59 — contohnya, 14:00." };
+var utc;
+try {
+utc = wallToUtc(y, mo, dd, tm.h, tm.m, fromTz);
+} catch (e) {
+return { state: "error", message: "Zon masa itu tidak diketahui oleh pelayar ini." };
+}
+var dstParts, srcParts;
+try {
+dstParts = tzParts(toTz, utc);
+srcParts = tzParts(fromTz, utc);
+} catch (e2) {
+return { state: "error", message: "Zon masa itu tidak diketahui oleh pelayar ini." };
+}
+var offFrom = tzOffsetMinutes(fromTz, utc);
+var offTo = tzOffsetMinutes(toTz, utc);
+var result = ("0" + ((+dstParts.hour) % 24)).slice(-2) + ":" + dstParts.minute;
+return { state: "ok", value: result, dateRaw: dateRaw, timeRaw: timeRaw,
+fromTz: fromTz, toTz: toTz, srcDate: fmtDayFromParts(srcParts),
+dstDate: fmtDayFromParts(dstParts), diff: offTo - offFrom,
+hour: (+dstParts.hour) % 24, minute: +dstParts.minute };
+},
+format: function (r) { return r.value; },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: r.value,
+sentenceText: r.timeRaw + " pada " + r.srcDate + " dalam " + r.fromTz + " ialah " + r.value + " pada " + r.dstDate + " dalam " + r.toTz + " (" + fmtDiffMinutes(r.diff) + ")."
+});
+renderBar(ctx.bar, (r.hour + r.minute / 60) / 24 * 100);
+ctx.legendA.textContent = "Masa dalam " + r.toTz + ": " + r.value;
+ctx.legendB.textContent = "Masa hari dalam zon baharu";
+ctx.bar.setAttribute("aria-label", "Bar menunjukkan masa hari dalam zon baharu");
+renderTable(ctx.breakBody, [
+["Date", r.srcDate],
+["Masa dalam " + r.fromTz, r.timeRaw],
+["Masa dalam " + r.toTz, r.value],
+["Difference", fmtDiffMinutes(r.diff)]
+]);
+}
+};
+ENGINES["z-score"] = {
+computeInputs: function (inputs) {
+var c = collectNums(inputs, [{ id: "v" }, { id: "m" }, { id: "s" }]);
+if (c.state !== "ok") return c;
+var v = c.vals;
+if (v.s < 0) return { state: "error", message: "Sisihan piawai tidak boleh di bawah sifar." };
+if (v.s === 0) return { state: "zero", message: "Sisihan piawai ialah sifar, jadi skor-z tidak boleh dikira: jumlah dibahagi dengan sisihan piawai, dan membahagi dengan sifar tiada jawapan." };
+return { state: "ok", value: (v.v - v.m) / v.s, v: v.v, m: v.m, s: v.s };
+},
+format: function (r) { return fmtNum(r.value, 4); },
+render: function (ctx, r) {
+setResult({
+resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+valid: true, resultText: fmtNum(r.value, 4),
+sentenceText: "Nilai sebanyak " + fmtNum(r.v, 2) + " dengan min sebanyak " + fmtNum(r.m, 2) + " dan sisihan piawai sebanyak " + fmtNum(r.s, 2) + " mempunyai skor-z sebanyak " + fmtNum(r.value, 4) + "."
+});
+renderBar(ctx.bar, Math.max(0, Math.min(100, (r.value + 3) / 6 * 100)));
+ctx.legendA.textContent = "Skor-z: " + fmtNum(r.value, 4);
+ctx.legendB.textContent = "Ditunjukkan pada skala dari -3 hingga +3";
+ctx.bar.setAttribute("aria-label", "Bar menunjukkan skor-z pada skala dari -3 hingga +3");
+renderTable(ctx.breakBody, [
+["Value", fmtNum(r.v, 2)],
+["Mean", fmtNum(r.m, 2)],
+["Sisihan piawai", fmtNum(r.s, 2)],
+["Perbezaan daripada min", fmtNum(r.v - r.m, 2)],
+["Z-score", fmtNum(r.value, 4)]
+]);
+}
+};

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="너비=장치 너비, 초기 크기=1, 뷰포트-맞춤=커버" />
+<meta name="color-scheme" content="빛" />
+<title>이진수, 8진수, 16진수 설명 | Calculatorly</title>
+<meta name="description" content="2진수, 8진수, 10진수, 16진수로 된 숫자를 확인하고, 각 진수가 어떻게 작동하는지, 컴퓨터가 2진수와 16진수를 사용하는 이유를 알아보세요." />
+<link rel="canonical" href="https://calculatorly.online/ko/guides/binary-hex-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/binary-hex-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"탐색경로 목록","itemListElement":[{"@type":"목록항목","position":1,"name":"홈","item":"https://calculatorly.online/"},{"@type":"목록항목","position":2,"name":"가이드","item":"https://calculatorly.online/guides/"},{"@type":"목록항목","position":3,"name":"이진수, 8진수, 16진수 설명","item":"https://calculatorly.online/guides/binary-hex-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQ페이지","mainEntity":[{"@type":"질문","name":"바이너리란 무엇이며 어디에 사용되나요?","acceptedAnswer":{"@type":"답변","text":"이진수는 숫자 0과 1만 사용하는 2진수입니다. 이는 컴퓨터의 언어입니다. 컴퓨터의 모든 비트는 0 또는 1입니다."}},{"@type":"질문","name":"16진수란 무엇이며, A부터 F까지의 문자가 나타나는 이유는 무엇입니까?","acceptedAnswer":{"@type":"답변","text":"16진수는 기본 16이므로 16자리 숫자(0~9, 값 10~15에는 A~F)가 필요합니다. 16진수는 정확히 4개의 이진수를 나타내기 때문에 웹의 색상, 메모리 주소 및 파일 코드에 사용됩니다."}},{"@type":"질문","name":"계산기가 내 번호를 거부하는 이유는 무엇입니까?","acceptedAnswer":{"@type":"답변","text":"숫자는 선택한 기본에 맞아야 하기 때문입니다. 2진수는 0과 1만 허용하므로 102는 2진수가 아닙니다. 8진수는 0~7만 허용하고 16진수는 0~9, A~F를 허용합니다. 계산기는 허용되는 숫자의 이름을 지정하는 명확한 메시지를 표시합니다."}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">계산기<span class="ly">리</span></a></div>
+    <div class="domain mono">계산기로 온라인으로</div>
+    <div class="mast-note">모든 계산기는 완전히 계산되었습니다.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/binary-hex-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/binary-hex-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/binary-hex-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/binary-hex-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/binary-hex-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/binary-hex-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/binary-hex-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/binary-hex-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/binary-hex-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/binary-hex-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/binary-hex-guide/" hreflang="it">Italiano</a> · <a href="./" hreflang="ko" aria-current="true">한국어</a> · <a href="../../../pt/guides/binary-hex-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/binary-hex-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/binary-hex-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/binary-hex-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/binary-hex-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/binary-hex-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/binary-hex-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/binary-hex-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/binary-hex-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/binary-hex-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/binary-hex-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/binary-hex-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/binary-hex-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/binary-hex-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/binary-hex-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/binary-hex-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/binary-hex-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/binary-hex-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/binary-hex-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/binary-hex-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="탐색경로">
+      <ol>
+        <li><a href="/ko/">홈</a></li>
+        <li><a href="/ko/guides/">가이드</a></li>
+        <li aria-current="page">이진수, 8진수, 16진수 설명</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">허브: 수학</span>
+
+    <h1>이진수, 8진수, 16진수 설명</h1>
+    <p class="lede">십진수는 십의 단위로 세기 때문에 자연스러우나, 기수의 하나의 선택일 뿐입니다. 모든 진수는 서로 다른 숫자 집합을 갖는 동일한 아이디어입니다. 숫자의 값은 각 숫자의 합과 그 자리까지 올라간 진수를 곱한 값입니다. 이 자리값 규칙은 도구가 한 진법에 쓰여진 숫자를 다른 진법에 쓰여진 동일한 숫자로 바꾸는 것입니다. 이 도구는 숫자와 그것이 기록되는 기본(2진수, 8진수, 10진수 또는 16진수)을 사용합니다. 4개 염기 모두에 동일한 숫자와 이진 형식의 1비트 개수가 표시됩니다. 결과는 소수점 이하 자릿수가 없는 정수이며, 업로드나 가입이 필요 없이 브라우저에서 계산이 실행됩니다.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>빠른 답변</h2>
+      <p>숫자는 어떤 진수로도 쓸 수 있습니다. 2진수는 0과 1만 사용하고, 8진수는 0~7을 사용하고, 10진수는 0~9를 사용하고, 16진수는 0~9, A~F를 사용합니다. 예를 들어 10진수 255는 2진수 11111111, 8진수 377, 16진수 FF입니다.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>네 개의 염기와 그 숫자</h2>
+      <p>이진수는 숫자 0과 1만 사용하는 2진법입니다. 이것은 컴퓨터의 언어입니다. 컴퓨터의 모든 비트는 0 또는 1입니다. 8진법은 0부터 7까지의 숫자를 사용하는 8진수입니다. 지금은 덜 사용되지만 8진수 1개가 정확히 3진수를 나타내기 때문에 한때 컴퓨팅에서 일반적이었습니다. 십진법은 0부터 9까지를 사용하는 10진법으로 일상적인 계산 방식이다. 16진수는 기본 16이므로 16자리 숫자가 필요합니다(0~9, 그 다음 A~F 값 10~15). 웹의 색상, 메모리 주소 및 파일 코드에 사용됩니다. 16진수는 정확히 4개의 이진수를 나타내기 때문에 긴 이진수를 작성하는 것이 훨씬 짧기 때문입니다.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>숫자가 다른 염기로 바뀌는 방법</h2>
+      <p>숫자를 읽어서 값을 얻은 다음 해당 값을 새 밑수로 계속해서 나누고 나머지를 기록하여 새 형식을 만듭니다. 10진수 255를 2진수로 바꾸려면 계속해서 2로 나누고 마지막부터 처음까지 나머지를 쓰면 11111111이 됩니다. 8로 똑같이 반복해서 나누면 8진수 377이 되고 16으로 나누면 16진수 FF가 됩니다. 15는 F로 기록되기 때문입니다. 결과 아래 표에는 각 형식이 나란히 표시되어 있으며 1비트 수는 다음과 같습니다. 255의 2진수 형식은 8개 중 8개의 1비트를 가집니다. 비트.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>맞지 않는 숫자와 크기 제한</h2>
+      <p>숫자는 선택한 기본에 맞아야 합니다. 그렇지 않으면 계산기는 허용되는 숫자의 이름을 지정하는 명확한 메시지와 함께 숫자를 거부합니다. 2진수는 0과 1만 허용하므로 102는 2를 포함하므로 2진수가 아닙니다. 8진수는 0~7만 허용하고 16진수는 0~9, A~F를 허용합니다. 숫자는 최대 64자리까지 가능하며 값은 1,000,000,000,000 미만이어야 합니다. 숫자가 길거나 해당 제한을 초과하는 값은 결과 대신 명확한 메시지를 표시합니다. 잘못된 베이스 선택은 번호 거부의 일반적인 원인이므로 메시지가 나타나면 먼저 베이스를 확인하세요.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>실제 예: 십진수로 255</h2>
+      <ol class="steps">
+        <li>10진수 255(10진수)로 시작하세요.</li>
+        <li>이진수로: 계속해서 2로 나누고 나머지를 마지막에서 처음으로 씁니다. 255는 이진수로 11111111입니다.</li>
+        <li>8진수로: 8로 계속해서 나눕니다. 255는 8진수로 377입니다.</li>
+        <li>16진수로: 16으로 계속해서 나눕니다. 255는 16진수로 FF입니다. 왜냐하면 15는 F로 쓰여지기 때문입니다.</li>
+        <li class="ans">답: 10진수 255는 2진수 11111111, 8진수 377, 16진수 FF입니다. 위의 도구에서 255를 입력하고 Decimal을 선택하면 결과 줄에 네 가지 형식이 모두 표시됩니다.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>자주 묻는 질문</h2>
+      <details>
+        <summary>바이너리란 무엇이며 어디에 사용되나요?</summary>
+        <p>이진수는 숫자 0과 1만 사용하는 2진수입니다. 이는 컴퓨터의 언어입니다. 컴퓨터의 모든 비트는 0 또는 1입니다.</p>
+      </details>
+      <details>
+        <summary>16진수란 무엇이며, A부터 F까지의 문자가 나타나는 이유는 무엇입니까?</summary>
+        <p>16진수는 기본 16이므로 16자리 숫자(0~9, 값 10~15에는 A~F)가 필요합니다. 16진수는 정확히 4개의 이진수를 나타내기 때문에 웹의 색상, 메모리 주소 및 파일 코드에 사용됩니다.</p>
+      </details>
+      <details>
+        <summary>계산기가 내 번호를 거부하는 이유는 무엇입니까?</summary>
+        <p>숫자는 선택한 기본에 맞아야 하기 때문입니다. 2진수는 0과 1만 허용하므로 102는 2진수가 아닙니다. 8진수는 0~7만 허용하고 16진수는 0~9, A~F를 허용합니다. 계산기는 허용되는 숫자의 이름을 지정하는 명확한 메시지를 표시합니다.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>계산기를 사용하세요</h2>
+      <p class="small">나만의 전화번호로 문제를 해결하세요. 무료이며 가입이 필요하지 않습니다.</p>
+      <ul class="related">
+        <li><a href="/ko/math/binary-hex-calculator/">바이너리 16진수 계산기<span class="d">2진수, 10진수, 16진수로 하나의 숫자가 표시됩니다.</span><span class="u mono">calculatorly.online/math/binary-hex-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/ko/guides/">← 모든 가이드</a> · <a href="/ko/math/">더 많은 수학 계산기</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="바닥글">
+      <a href="../../about/">소개</a>
+      <a href="../../contact/">연락처</a>
+      <a href="../../privacy/">개인정보 보호</a>
+      <a href="../../terms/">용어</a>
+      <a href="../../disclaimer/">면책조항</a>
+    </nav>
+    <span>Calculatorly — 가입이 필요 없는 무료 계산기입니다. calculatorly.online 도메인을 구입했습니다. 호스팅은 별도입니다.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

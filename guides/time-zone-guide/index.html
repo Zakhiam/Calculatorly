@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>What Time Is It in Another Time Zone? | Calculatorly</title>
+<meta name="description" content="Convert a time between time zones with daylight saving handled on the date you pick, so the answer is right all year round." />
+<link rel="canonical" href="https://calculatorly.online/guides/time-zone-guide/" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"What time is it in another time zone?","item":"https://calculatorly.online/guides/time-zone-guide/"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does the answer change with the date?","acceptedAnswer":{"@type":"Answer","text":"Because of daylight saving: zones move their clocks forward in spring and back in autumn, on different dates in different places. London and New York are 5 hours apart in both June and November, but other pairs change, so always pick the real date."}},{"@type":"Question","name":"Where do the time zone offsets come from?","acceptedAnswer":{"@type":"Answer","text":"From the browser's built-in time zone data, which holds the real IANA time zone rules, including daylight saving. This page never guesses an offset and never stores a fixed list of offsets; it asks the browser for the offset that applies on the date you pick."}},{"@type":"Question","name":"Can the converted time fall on a different day?","acceptedAnswer":{"@type":"Answer","text":"Yes, often. For example, 12:00 on 15 January 2026 in Sydney is 17:00 on 14 January 2026 in Los Angeles, the day before, because Los Angeles is 19 hours behind Sydney on that date. The sentence under the result always names both dates."}}]}
+</script>
+</head>
+<body class="hub-date-time">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Calculator<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Every calculator, worked out in full.</div>
+  </header>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://calculatorly.online/">Home</a></li>
+        <li><a href="https://calculatorly.online/guides/">Guides</a></li>
+        <li aria-current="page">What time is it in another time zone?</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Hub: Date and Time</span>
+
+    <h1>What time is it in another time zone?</h1>
+    <p class="lede">Time zones are not fixed numbers. The offset of a zone changes with daylight saving, so a conversion that is right in January can be wrong in July if the date is ignored. The Time Zone Calculator uses the offset that applies on the date you pick, so the answer stays right all year round.
+
+The page uses the browser&#x27;s built-in time zone data, which holds the real IANA time zone rules, including daylight saving. No offset is typed in or guessed: the offsets come from the browser itself, for the date you pick. Pick the date, type the time as hours and minutes, then pick the two time zones, and the answer appears as you type.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Quick answer</h2>
+      <p>To find the time in another zone, take the time you have, work out the real offset of each zone on that date, including daylight saving, and shift the time by the difference. For example, 14:00 on 11 November 2026 in London is 09:00 the same day in New York, 5 hours behind.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Why the date matters</h2>
+      <p>Zones move their clocks forward in spring and back in autumn, on different dates in different places, so the gap between two zones can change during the year. London and New York are 5 hours apart in both June and November, but other pairs change: Sydney and Los Angeles, for example, are 17 hours apart in January and 19 hours apart in July. Always pick the real date, because a conversion without the date can be hours out. The worked example on the page shows this in practice: 14:00 in London on 11 November 2026 is 09:00 in New York, and 14:00 in London on 11 June 2026 is also 09:00 in New York, but the offsets behind those answers are not the same.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>How the conversion works</h2>
+      <p>The conversion turns the date and time in the first zone into one exact moment, then reads that same moment in the second zone, using the real offset of each zone on that date. In words, the time in zone B is the time in zone A plus the offset of B minus the offset of A. On 11 November 2026, London is on Greenwich Mean Time, UTC+0, because daylight saving has ended, and New York is on Eastern Standard Time, UTC-5, because daylight saving has ended there too. Shifting 14:00 by the 5-hour difference gives 09:00. The page never stores a fixed list of offsets; it asks the browser for the offset that applies on the date you pick.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>When the day changes, and which zones you can pick</h2>
+      <p>The converted time can fall on a different day, and often does. For example, 12:00 on 15 January 2026 in Sydney is 17:00 on 14 January 2026 in Los Angeles, the day before, because Los Angeles is 19 hours behind Sydney on that date. The sentence under the result always names both dates, so the day change is never hidden. The list holds the zones most visitors need, from London, Paris and Berlin to New York, Toronto, Sydney, Tokyo and Auckland. If a zone you need is missing, pick the nearest city in the same zone: Paris and Berlin share the same time. Hours must be 00 to 23 and minutes 00 to 59, written as HH:MM, for example 09:30 or 14:00, and a time like 25:00 shows a clear message instead of a result.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Worked example: 14:00 in London on 11 November 2026</h2>
+      <ol class="steps">
+        <li>Start with the moment: 14:00 on 11 November 2026 in London (Europe/London).</li>
+        <li>Find the offset of London on that date: Greenwich Mean Time, UTC+0, because daylight saving has ended.</li>
+        <li>Find the offset of New York on that date: Eastern Standard Time, UTC-5, because daylight saving has ended there too.</li>
+        <li>Shift the time by the difference: 14:00 minus 5 hours is 09:00.</li>
+        <li class="ans">Answer: 14:00 in London is 09:00 the same day in New York. Try it in the tool with 11 November 2026, 14:00, London to New York, and the result line shows 09:00.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Frequently asked questions</h2>
+      <details>
+        <summary>Why does the answer change with the date?</summary>
+        <p>Because of daylight saving: zones move their clocks forward in spring and back in autumn, on different dates in different places. London and New York are 5 hours apart in both June and November, but other pairs change, so always pick the real date.</p>
+      </details>
+      <details>
+        <summary>Where do the time zone offsets come from?</summary>
+        <p>From the browser&#x27;s built-in time zone data, which holds the real IANA time zone rules, including daylight saving. This page never guesses an offset and never stores a fixed list of offsets; it asks the browser for the offset that applies on the date you pick.</p>
+      </details>
+      <details>
+        <summary>Can the converted time fall on a different day?</summary>
+        <p>Yes, often. For example, 12:00 on 15 January 2026 in Sydney is 17:00 on 14 January 2026 in Los Angeles, the day before, because Los Angeles is 19 hours behind Sydney on that date. The sentence under the result always names both dates.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Use the calculator</h2>
+      <p class="small">Work it out with your own numbers &mdash; free, no sign-up:</p>
+      <ul class="related">
+        <li><a href="https://calculatorly.online/date-time/time-zone-calculator/">Time Zone Calculator<span class="d">One moment shown in two time zones at once.</span><span class="u mono">calculatorly.online/date-time/time-zone-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="https://calculatorly.online/guides/">&larr; All guides</a> &middot; <a href="https://calculatorly.online/date-time/">More Date and Time calculators</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Footer">
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../terms/">Terms</a>
+      <a href="../../disclaimer/">Disclaimer</a>
+    </nav>
+    <span>Calculatorly — free calculators, no sign-up. The domain calculatorly.online is bought; hosting is separate.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

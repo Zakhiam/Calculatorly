@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="leve" />
+<title>Calculadora de Sub-rede | Calculatorly</title>
+<meta name="description" content="Calcule a rede, o broadcast e o intervalo de anfitriões de uma sub-rede — fórmula, exemplo resolvido e detalhe. Grátis, sem registo, respostas à medida que escreve." />
+<link rel="canonical" href="https://calculatorly.online/pt/everyday/subnet-calculator/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/everyday/subnet-calculator/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de Sub-rede","url":"https://calculatorly.online/everyday/subnet-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Qualquer (navegador web)","browserRequirements":"Requer JavaScript","offers":{"@type":"Oferta","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organização","name":"Calculatorly","url":"https://calculatorly.online/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Quotidiano","item":"https://calculatorly.online/everyday/"},{"@type":"ListItem","position":3,"name":"Calculadora de Sub-rede","item":"https://calculatorly.online/everyday/subnet-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Pergunta","name":"Por que há 254 anfitriões utilizáveis numa /24, e não 256?","acceptedAnswer":{"@type":"Resposta","text":"Porque dois endereços são reservados: o próprio endereço de rede (192.168.1.0) e o endereço de broadcast (192.168.1.255). Os 254 endereços entre eles, de 192.168.1.1 a 192.168.1.254, podem ser dados a dispositivos."}},{"@type":"Pergunta","name":"O que significa o comprimento do prefixo?","acceptedAnswer":{"@type":"Resposta","text":"É o número de bits na parte de rede do endereço. Um /24 mantém os primeiros 24 bits como rede e deixa 8 bits para anfitriões, que são 256 endereços. Um /16 deixa 16 bits para anfitriões, ou 65,536 endereços."}},{"@type":"Pergunta","name":"Qual é o primeiro e o último endereço utilizável?","acceptedAnswer":{"@type":"Resposta","text":"O primeiro é o endereço de rede mais 1, e o último é o endereço de broadcast menos 1. Numa /24 a começar em 192.168.1.0, são 192.168.1.1 e 192.168.1.254. A tabela por baixo do seu resultado mostra ambos."}},{"@type":"Pergunta","name":"Isto funciona para IPv6?","acceptedAnswer":{"@type":"Resposta","text":"Não. Esta página abrange apenas IPv4, em forma pontuada como 192.168.1.10. Os endereços IPv6 usam uma forma diferente e não são aceites aqui."}},{"@type":"Pergunta","name":"E se eu introduzir um endereço que não é válido?","acceptedAnswer":{"@type":"Resposta","text":"A página mostra uma mensagem em vez de um resultado. Cada uma das quatro partes tem de ser um número inteiro de 0 a 255, e o prefixo tem de ser de 0 a 32."}},{"@type":"Pergunta","name":"Esta calculadora é gratuita, e preciso de me registar?","acceptedAnswer":{"@type":"Resposta","text":"Sim, é grátis, e não é preciso registo. Nada é carregado: o cálculo corre no seu navegador no seu próprio dispositivo, e o endereço que introduz não é enviado para lado nenhum."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Como usar a Calculadora de Sub-rede","step":[{"@type":"HowToStep","position":1,"text":"Introduza um endereço IPv4 em forma pontuada e o comprimento do prefixo, como 24 para uma rede /24. Não há botão Calcular — a resposta aparece à medida que escreve."},{"@type":"HowToStep","position":2,"text":"Leia a linha do resultado para o endereço de rede."},{"@type":"HowToStep","position":3,"text":"Consulte a barra e a tabela por baixo do resultado para ver a máscara de sub-rede, o endereço de broadcast e os anfitriões utilizáveis."}]}</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Calculadora<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Cada calculadora, calculada por completo.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../everyday/subnet-calculator/" hreflang="en">English</a> · <a href="../../../fr/everyday/subnet-calculator/" hreflang="fr">Français</a> · <a href="../../../de/everyday/subnet-calculator/" hreflang="de">Deutsch</a> · <a href="../../../no/everyday/subnet-calculator/" hreflang="no">Norsk</a> · <a href="../../../da/everyday/subnet-calculator/" hreflang="da">Dansk</a> · <a href="../../../nl/everyday/subnet-calculator/" hreflang="nl">Nederlands</a> · <a href="../../../sv/everyday/subnet-calculator/" hreflang="sv">Svenska</a> · <a href="../../../fi/everyday/subnet-calculator/" hreflang="fi">Suomi</a> · <a href="../../../ja/everyday/subnet-calculator/" hreflang="ja">日本語</a> · <a href="../../../es/everyday/subnet-calculator/" hreflang="es">Español</a> · <a href="../../../it/everyday/subnet-calculator/" hreflang="it">Italiano</a> · <a href="../../../ko/everyday/subnet-calculator/" hreflang="ko">한국어</a> · <a href="./" hreflang="pt" aria-current="true">Português</a> · <a href="../../../pl/everyday/subnet-calculator/" hreflang="pl">Polski</a> · <a href="../../../hi/everyday/subnet-calculator/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/everyday/subnet-calculator/" hreflang="ur">اردو</a> · <a href="../../../id/everyday/subnet-calculator/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/everyday/subnet-calculator/" hreflang="fil">Filipino</a> · <a href="../../../vi/everyday/subnet-calculator/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/everyday/subnet-calculator/" hreflang="ar">العربية</a> · <a href="../../../he/everyday/subnet-calculator/" hreflang="he">עברית</a> · <a href="../../../ru/everyday/subnet-calculator/" hreflang="ru">Русский</a> · <a href="../../../tr/everyday/subnet-calculator/" hreflang="tr">Türkçe</a> · <a href="../../../cs/everyday/subnet-calculator/" hreflang="cs">Čeština</a> · <a href="../../../hu/everyday/subnet-calculator/" hreflang="hu">Magyar</a> · <a href="../../../ro/everyday/subnet-calculator/" hreflang="ro">Română</a> · <a href="../../../el/everyday/subnet-calculator/" hreflang="el">Ελληνικά</a> · <a href="../../../th/everyday/subnet-calculator/" hreflang="th">ไทย</a> · <a href="../../../ms/everyday/subnet-calculator/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/everyday/subnet-calculator/" hreflang="bn">বাংলা</a> · <a href="../../../ta/everyday/subnet-calculator/" hreflang="ta">தமிழ்</a> · <a href="../../../te/everyday/subnet-calculator/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/pt/">Início</a></li>
+        <li><a href="/pt/everyday/">Quotidiano</a></li>
+        <li aria-current="page">Calculadora de Sub-rede</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Centro: Quotidiano</span>
+    
+    <h1>Calculadora de Sub-rede</h1>
+
+    <section class="tool" aria-label="Ferramenta Calculadora de Sub-rede">
+      <p class="tool-q">Quais são o endereço de rede e o endereço de broadcast de uma sub-rede?</p>
+      <div class="fields">
+      <div class="field">
+        <label for="in-ip">Endereço IPv4</label>
+        <input id="in-ip" type="text" value="192.168.1.10" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="in-prefix">Comprimento do prefixo (por exemplo 24 para /24)</label>
+        <input id="in-prefix" type="number" inputmode="decimal" step="any" value="24" autocomplete="off" />
+      </div>
+      </div>
+
+      <div class="result-wrap" aria-live="polite">
+        <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
+        <div class="result-label">Resultado</div>
+        <div class="result" id="result">192.168.1.0/24</div>
+        <div class="result-sentence" id="sentence">Rede 192.168.1.0, broadcast 192.168.1.255, 254 anfitriões utilizáveis.</div>
+        <p class="msg" id="msg" hidden></p>
+      </div>
+      <ol class="howto">
+        <li><strong>Introduza um endereço IPv4 em forma pontuada e o comprimento do prefixo, como 24 para uma rede /24. Não há botão Calcular — a resposta aparece à medida que escreve.</strong></li>
+        <li><strong>Leia a linha do resultado para o endereço de rede.</strong></li>
+        <li><strong>Consulte a barra e a tabela por baixo do resultado para ver a máscara de sub-rede, o endereço de broadcast e os anfitriões utilizáveis.</strong></li>
+      </ol>
+      <p class="limit-note"><strong>Limite:</strong> Apenas endereços IPv4, em forma pontuada (por exemplo 192.168.1.0/24). <strong>Arredondamento:</strong> cada resultado usa um padrão nomeado — Números inteiros, sem casas decimais — na resposta, na barra e na tabela. O selo Verificado aparece na caixa do resultado apenas enquanto um resultado válido estiver a ser mostrado.</p>
+    </section>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">2</span>Resposta rápida</h2>
+      <p id="quick-answer">Uma sub-rede divide um endereço IPv4 numa parte de rede e numa parte de anfitrião, usando o comprimento do prefixo. O endereço 192.168.1.10 com um prefixo /24 está na rede 192.168.1.0, com broadcast 192.168.1.255 e 254 anfitriões utilizáveis. Introduza um endereço e um prefixo acima para calcular a sua sub-rede.</p>
+    </section>
+
+    <section class="part" aria-labelledby="formulaH">
+      <h2 id="formulaH"><span class="no">3</span>A fórmula</h2>
+      <p>A máscara de sub-rede tem bits 1 para o comprimento do prefixo e bits 0 depois dele. Uma máscara /24 é 255.255.255.0. Os anfitriões utilizáveis são os endereços entre o endereço de rede e o endereço de broadcast.</p>
+      <div class="formula-box">
+        <strong>Endereço de rede — por outras palavras: pegue no endereço e na máscara de sub-rede feita a partir do prefixo, e mantenha apenas os bits onde ambos têm um 1.</strong>
+        <span class="sym">rede = endereço AND máscara de sub-rede; broadcast = rede OR (NOT máscara de sub-rede)</span>
+      </div>
+      <p class="small">Fonte da fórmula: aritmética bit a bit IPv4 sobre o endereço e o prefixo que introduz. Esta página abrange apenas IPv4, em forma pontuada como 192.168.1.10.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">4</span>Exemplo resolvido: 192.168.1.10/24</h2>
+      <ol class="steps">
+        <li>Máscara de sub-rede para /24: 255.255.255.0.</li>
+        <li>Rede: 192.168.1.10 AND 255.255.255.0 = 192.168.1.0.</li>
+        <li>Broadcast: 192.168.1.0 OR 0.0.0.255 = 192.168.1.255. Anfitriões utilizáveis: 256 − 2 = 254.</li>
+        <li class="ans">Resposta: 192.168.1.0/24.</li>
+      </ol>
+      <p class="small">Experimente na ferramenta acima: introduza 192.168.1.10 e 24, e a linha do resultado mostra 192.168.1.0/24.</p>
+    </section>
+
+    <section class="part" aria-labelledby="chartH">
+      <h2 id="chartH"><span class="no">5</span>O seu resultado, desenhado</h2>
+      <p>Esta barra e tabela são desenhadas a partir dos números que introduziu acima. Mude um número e elas mudam com ele.</p>
+      <div class="bar" role="img" id="bar" aria-label="Barra a mostrar o comprimento do prefixo de 32 bits">
+        <div class="seg-a" style="width:75%"></div>
+        <div class="seg-b"></div>
+      </div>
+      <div class="bar-legend">
+        <span><span class="swatch a"></span><span id="legend-a">Rede: 192.168.1.0</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Broadcast: 192.168.1.255</span></span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Parte da sua conta</th><th scope="col" class="num">Valor</th></tr></thead>
+          <tbody id="break-body">
+            <tr><td>Morada indicada</td><td class="num">192.168.1.10</td></tr>
+            <tr><td>Máscara de sub-rede</td><td class="num">255.255.255.0</td></tr>
+            <tr><td>Endereço de rede (o seu resultado)</td><td class="num">192.168.1.0/24</td></tr>
+            <tr><td>Endereço de broadcast</td><td class="num">192.168.1.255</td></tr>
+            <tr><td>Primeiro anfitrião utilizável</td><td class="num">192.168.1.1</td></tr>
+            <tr><td>Último anfitrião utilizável</td><td class="num">192.168.1.254</td></tr>
+            <tr><td>Anfitriões utilizáveis</td><td class="num">254</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Perguntas sobre sub-rede</h2>
+      <details>
+        <summary>Por que há 254 anfitriões utilizáveis numa /24, e não 256?</summary>
+        <p>Porque dois endereços são reservados: o próprio endereço de rede (192.168.1.0) e o endereço de broadcast (192.168.1.255). Os 254 endereços entre eles, de 192.168.1.1 a 192.168.1.254, podem ser dados a dispositivos.</p>
+      </details>
+      <details>
+        <summary>O que significa o comprimento do prefixo?</summary>
+        <p>É o número de bits na parte de rede do endereço. Um /24 mantém os primeiros 24 bits como rede e deixa 8 bits para anfitriões, que são 256 endereços. Um /16 deixa 16 bits para anfitriões, ou 65,536 endereços.</p>
+      </details>
+      <details>
+        <summary>Qual é o primeiro e o último endereço utilizável?</summary>
+        <p>O primeiro é o endereço de rede mais 1, e o último é o endereço de broadcast menos 1. Numa /24 a começar em 192.168.1.0, são 192.168.1.1 e 192.168.1.254. A tabela por baixo do seu resultado mostra ambos.</p>
+      </details>
+      <details>
+        <summary>Isto funciona para IPv6?</summary>
+        <p>Não. Esta página abrange apenas IPv4, em forma pontuada como 192.168.1.10. Os endereços IPv6 usam uma forma diferente e não são aceites aqui.</p>
+      </details>
+      <details>
+        <summary>E se eu introduzir um endereço que não é válido?</summary>
+        <p>A página mostra uma mensagem em vez de um resultado. Cada uma das quatro partes tem de ser um número inteiro de 0 a 255, e o prefixo tem de ser de 0 a 32.</p>
+      </details>
+      <details>
+        <summary>Esta calculadora é gratuita, e preciso de me registar?</summary>
+        <p>Sim, é grátis, e não é preciso registo. Nada é carregado: o cálculo corre no seu navegador no seu próprio dispositivo, e o endereço que introduz não é enviado para lado nenhum.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="relatedH">
+      <h2 id="relatedH"><span class="no">7</span>Ferramentas relacionadas</h2>
+      <p class="small">Mais ferramentas que acompanham esta — cada uma com a sua própria página, um trabalho por página:</p>
+      <ul class="related">
+        <li><a href="../../guides/subnet-guide/">Aprenda como: Noções básicas de sub-rede: rede, broadcast e anfitriões<span class="d">Calcule os endereços de rede e de broadcast e os anfitriões utilizáveis para um endereço IPv4 e comprimento do prefixo.</span><span class="u mono">calculatorly.online/guides/subnet-guide/</span></a></li>
+        <li><a href="/pt/everyday/password-strength-calculator/">Calculadora de Segurança de Palavras-Passe<span class="d">Segurança e tempo de decifra de uma palavra-passe, verificados apenas no seu navegador.</span><span class="u mono">calculatorly.online/everyday/password-strength-calculator/</span></a></li>
+      </ul>
+    </section>
+
+    <section class="part" aria-labelledby="testsH">
+      <h2 id="testsH">Casos de teste de resposta conhecida — executados em direto nesta página</h2>
+      <p>Cada teste abaixo é calculado pelo mesmo código que a calculadora acima, no momento em que esta página carrega, e marcado como Aprovado ou Reprovado em relação à sua resposta conhecida. Se alguma linha mostrar Reprovado, a página não está terminada.</p>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">Teste</th><th scope="col">Resposta esperada</th><th scope="col">A calculadora deu</th><th scope="col">Resultado</th></tr></thead>
+          <tbody id="test-body">
+            <tr><td class="num" data-label="#">1</td><td data-label="Teste">192.168.1.10/24</td><td class="num" data-label="Resposta esperada">192.168.1.0/24</td><td class="num" data-got data-label="A calculadora deu">—</td><td data-label="Resultado"><span class="chip run" data-chip>A CORRER</span></td></tr>
+            <tr><td class="num" data-label="#">2</td><td data-label="Teste">10.0.0.5/8</td><td class="num" data-label="Resposta esperada">10.0.0.0/8</td><td class="num" data-got data-label="A calculadora deu">—</td><td data-label="Resultado"><span class="chip run" data-chip>A CORRER</span></td></tr>
+            <tr><td class="num" data-label="#">3</td><td data-label="Teste">192.168.1.5/30</td><td class="num" data-label="Resposta esperada">192.168.1.4/30</td><td class="num" data-got data-label="A calculadora deu">—</td><td data-label="Resultado"><span class="chip run" data-chip>A CORRER</span></td></tr>
+            <tr><td class="num" data-label="#">4</td><td data-label="Teste">Entrada vazia: endereço deixado em branco</td><td class="num" data-label="Resposta esperada">Mensagem de aviso, sem resultado, sem NaN</td><td class="num" data-got data-label="A calculadora deu">—</td><td data-label="Resultado"><span class="chip run" data-chip>A CORRER</span></td></tr>
+            <tr><td class="num" data-label="#">5</td><td data-label="Teste">Não é um endereço válido: 999.1.1.1</td><td class="num" data-label="Resposta esperada">Isso não é um endereço IPv4 válido.</td><td class="num" data-got data-label="A calculadora deu">—</td><td data-label="Resultado"><span class="chip run" data-chip>A CORRER</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px" id="test-summary">Os testes estão a decorrer…</p>
+    </section>
+
+    <section class="part" aria-labelledby="verdictH">
+      <h2 id="verdictH">Registo de construção — veredito desta ferramenta</h2>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">Ferramenta</th><th scope="col">Veredicto</th><th scope="col">Entrada → Saída</th><th scope="col">Biblioteca / método</th><th scope="col">Limite ou nota mostrada na página</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="num" data-label="#">1</td>
+              <td data-label="Ferramenta">Calculadora de Sub-rede</td>
+              <td data-label="Veredicto"><strong>Navegador-real</strong></td>
+              <td data-label="Entrada → Saída">Um endereço IPv4 + um comprimento de prefixo -&gt; a rede, o broadcast e o intervalo de anfitriões utilizáveis</td>
+              <td data-label="Biblioteca / método">Sem biblioteca. Aritmética bit a bit JavaScript simples no navegador</td>
+              <td data-label="Limite ou nota mostrada na página">Apenas endereços IPv4, em forma pontuada (por exemplo 192.168.1.0/24).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro Quotidiano, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
+    </section>
+    <script type="application/json" id="tool-config">{"tool": "subnet", "chart": "bar-table", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "Entrada vazia: endereço deixado em branco", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "vazio", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Não é um endereço válido: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "inválido", "expect_text": "Isso não é um endereço IPv4 válido."}], "fields": ["ip", "prefix"]}</script>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Rodapé">
+      <a href="../../about/">Sobre</a>
+      <a href="../../contact/">Contacto</a>
+      <a href="../../privacy/">Privacidade</a>
+      <a href="../../terms/">Termos</a>
+      <a href="../../disclaimer/">Aviso legal</a>
+    </nav>
+    <span>Calculatorly — calculadoras gratuitas, sem registo. O domínio calculatorly.online está comprado; o alojamento é separado.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+<script src="../../assets/js/calculatorly.js"></script>
+<script src="../../assets/js/engines-s3.js"></script>
+</body>
+</html>

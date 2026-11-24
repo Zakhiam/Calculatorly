@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="cerah" />
+<title>Selang Keyakinan dan Saiz Sampel | Calculatorly</title>
+<meta name="description" content="Ketahui cara selang keyakinan dibina daripada sampel, dan berapa banyak orang untuk ditinjau bagi keyakinan dan margin ralat yang dipilih." />
+<link rel="canonical" href="https://calculatorly.online/ms/guides/confidence-interval-sample-size-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/confidence-interval-sample-size-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Laman utama","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Panduan","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Selang Keyakinan dan Saiz Sampel Diterangkan","item":"https://calculatorly.online/guides/confidence-interval-sample-size-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Soalan","name":"Apakah maksud selang keyakinan 95%?","acceptedAnswer":{"@type":"Jawapan","text":"Ia bermakna jika persampelan yang sama diulang berkali-kali, kira-kira 95 daripada 100 selang yang dikira dengan cara itu akan mengandungi min sebenar. Ia tidak bermakna terdapat 95% peluang bahawa selang ini mengandungi min sebenar: min sebenar adalah tetap, dan selang ialah anggaran."}},{"@type":"Soalan","name":"Mengapa sampel yang lebih besar memberikan selang yang lebih sempit?","acceptedAnswer":{"@type":"Jawapan","text":"Kerana ralat piawai ialah sisihan piawai dibahagi punca kuasa dua saiz sampel. Sampel yang lebih besar membahagi dengan nombor yang lebih besar, jadi ralat piawai dan margin ralat mengecil, dan selang itu menyempit."}},{"@type":"Soalan","name":"Mengapa formula saiz sampel mengandaikan separuh orang menjawab setiap cara?","acceptedAnswer":{"@type":"Jawapan","text":"Kerana pembahagian 50-50 ialah kes paling sukar untuk diukur, jadi ia memerlukan sampel terbesar."}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Kalkulator<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Setiap kalkulator, dikira sepenuhnya.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/confidence-interval-sample-size-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/confidence-interval-sample-size-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/confidence-interval-sample-size-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/confidence-interval-sample-size-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/confidence-interval-sample-size-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/confidence-interval-sample-size-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/confidence-interval-sample-size-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/confidence-interval-sample-size-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/confidence-interval-sample-size-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/confidence-interval-sample-size-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/confidence-interval-sample-size-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/confidence-interval-sample-size-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/confidence-interval-sample-size-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/confidence-interval-sample-size-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/confidence-interval-sample-size-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/confidence-interval-sample-size-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/confidence-interval-sample-size-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/confidence-interval-sample-size-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/confidence-interval-sample-size-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/confidence-interval-sample-size-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/confidence-interval-sample-size-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/confidence-interval-sample-size-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/confidence-interval-sample-size-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/confidence-interval-sample-size-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/confidence-interval-sample-size-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/confidence-interval-sample-size-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/confidence-interval-sample-size-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/confidence-interval-sample-size-guide/" hreflang="th">ไทย</a> · <a href="./" hreflang="ms" aria-current="true">Bahasa Melayu</a> · <a href="../../../bn/guides/confidence-interval-sample-size-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/confidence-interval-sample-size-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/confidence-interval-sample-size-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/ms/">Laman utama</a></li>
+        <li><a href="/ms/guides/">Panduan</a></li>
+        <li aria-current="page">Selang Keyakinan dan Saiz Sampel Diterangkan</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Hab: Matematik</span>
+
+    <h1>Selang Keyakinan dan Saiz Sampel Diterangkan</h1>
+    <p class="lede">Min sampel hanyalah anggaran min sebenar, jadi satu nombor sahaja menyembunyikan tahap keyakinan anda. Selang keyakinan menunjukkan julat yang mungkin diduduki min sebenar, dan alat saiz sampel mengira berapa orang yang perlu anda tinjau sebelum anda bermula, supaya julat itu berakhir senipis yang anda perlukan. Kedua-dua alat menggunakan tiga nilai z yang sama: 1.645 untuk keyakinan 90%, 1.96 untuk 95% dan 2.576 untuk 99%. Alat selang membundarkan separuh ke atas kepada 4 tempat perpuluhan, manakala alat saiz sampel sentiasa membundarkan ke atas kepada seorang yang lengkap, kerana anda tidak boleh meninjau sebahagian orang.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Jawapan pantas</h2>
+      <p>Selang keyakinan ialah min sampel tambah atau tolak margin ralat, di mana margin itu ialah nilai z untuk tahap keyakinan didarab ralat piawai. Contohnya, min 50 dengan sisihan piawai 5 dan sampel 25 memberikan selang 95% dari 48.0400 hingga 51.9600.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Cara selang keyakinan dibina</h2>
+      <p>Mula-mula bahagikan sisihan piawai dengan punca kuasa dua saiz sampel untuk mendapatkan ralat piawai. Ralat piawai mengukur sejauh mana min sampel akan berubah jika persampelan diulang. Kemudian darabkan ralat piawai dengan nilai z untuk tahap keyakinan untuk mendapatkan margin ralat. Akhir sekali, tambah dan tolak margin itu daripada min untuk mendapatkan had bawah dan atas. Tahap keyakinan yang lebih tinggi memberikan selang yang lebih lebar, kerana nilai z bertambah: selang 99% daripada sampel yang sama ialah 47.4240 hingga 52.5760.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Cara saiz sampel dikira</h2>
+      <p>Alat saiz sampel bermula daripada tahap keyakinan dan margin ralat, menggunakan kes paling berhati-hati di mana separuh orang menjawab setiap cara, kerana pembahagian 50-50 ialah kes paling sukar untuk diukur dan memerlukan sampel terbesar. Ia mula-mula mengira saiz bagi populasi tanpa had dengan formula Cochran: nilai-z kuasa dua didarab 0.25, dibahagi margin ralat kuasa dua. Bagi keyakinan 95% dan margin 5%, itu memberikan 384.16. Kemudian ia mengecilkan angka itu dengan pembetulan populasi terhingga, yang mengambil kira saiz populasi sebenar. Bagi populasi 1,000, saiz yang dibetulkan ialah 277.74, yang dibundarkan ke atas kepada 278 orang.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Cara kedua-dua alat sesuai bersama</h2>
+      <p>Dua alat ini ialah dua sisi pertukaran yang sama. Sampel yang lebih besar memberikan selang yang lebih sempit, kerana ralat piawai ialah sisihan piawai dibahagi punca kuasa dua saiz sampel: sampel yang lebih besar membahagi dengan nombor yang lebih besar, jadi ralat piawai dan margin mengecil. Tahap keyakinan yang lebih tinggi memberikan selang yang lebih lebar dan memerlukan sampel yang lebih besar: 99% memerlukan lebih ramai orang daripada 95% bagi margin yang sama. Alat selang memerlukan saiz sampel sekurang-kurangnya 2, dan alat saiz sampel memerlukan populasi sekurang-kurangnya 10 dan margin ralat antara 1% dan 50%. Kedua-dua alat mengandaikan data mengikut corak lebih kurang bentuk loceng, normal, jadi bagi sampel kecil daripada data yang jauh daripada bentuk itu selang itu hanya panduan kasar.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Contoh kerja: selang 95%, dan tinjauan 1,000 orang</h2>
+      <ol class="steps">
+        <li>Selang keyakinan: bermula dengan min sampel 50, sisihan piawai 5, saiz sampel 25 dan keyakinan 95%.</li>
+        <li>Cari ralat piawai: 5 dibahagi punca kuasa dua 25 ialah 5 dibahagi 5, iaitu 1.0000.</li>
+        <li>Cari margin ralat: 1.96 darab 1.0000 ialah 1.9600, menggunakan nilai z untuk keyakinan 95%.</li>
+        <li>Tambah dan tolak margin daripada min: 50 tolak 1.9600 ialah 48.0400, dan 50 campur 1.9600 ialah 51.9600. Jadi selang keyakinan 95% ialah 48.0400 hingga 51.9600.</li>
+        <li>Saiz sampel: mulakan dengan populasi 1,000, keyakinan 95% dengan nilai-z 1.96, dan margin ralat 5%.</li>
+        <li class="ans">Kira saiz bagi populasi tanpa had: 384.16. Ambil kira populasi untuk mendapatkan 277.74, dan bundarkan ke atas kepada seorang penuh untuk mendapatkan 278. Jadi tinjau 278 orang.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Soalan lazim</h2>
+      <details>
+        <summary>Apakah maksud selang keyakinan 95%?</summary>
+        <p>Ia bermakna jika persampelan yang sama diulang berkali-kali, kira-kira 95 daripada 100 selang yang dikira dengan cara itu akan mengandungi min sebenar. Ia tidak bermakna terdapat 95% peluang bahawa selang ini mengandungi min sebenar: min sebenar adalah tetap, dan selang ialah anggaran.</p>
+      </details>
+      <details>
+        <summary>Mengapa sampel yang lebih besar memberikan selang yang lebih sempit?</summary>
+        <p>Kerana ralat piawai ialah sisihan piawai dibahagi punca kuasa dua saiz sampel. Sampel yang lebih besar membahagi dengan nombor yang lebih besar, jadi ralat piawai dan margin ralat mengecil, dan selang itu menyempit.</p>
+      </details>
+      <details>
+        <summary>Mengapa formula saiz sampel mengandaikan separuh orang menjawab setiap cara?</summary>
+        <p>Kerana pembahagian 50-50 ialah kes paling sukar untuk diukur, jadi ia memerlukan sampel terbesar.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Gunakan kalkulator</h2>
+      <p class="small">Kira dengan nombor anda sendiri — percuma, tanpa pendaftaran:</p>
+      <ul class="related">
+        <li><a href="/ms/math/confidence-interval-calculator/">Kalkulator Selang Keyakinan<span class="d">Julat yang memegang min sebenar, pada tahap keyakinan yang dipilih.</span><span class="u mono">calculatorly.online/math/confidence-interval-calculator/</span></a></li>
+        <li><a href="/ms/math/sample-size-calculator/">Kalkulator Saiz Sampel<span class="d">Orang untuk ditinjau bagi keyakinan dan margin ralat yang dipilih.</span><span class="u mono">calculatorly.online/math/sample-size-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/ms/guides/">← Semua panduan</a> · <a href="/ms/math/">Lebih banyak kalkulator Matematik</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Pengaki">
+      <a href="../../about/">Tentang</a>
+      <a href="../../contact/">Hubungi</a>
+      <a href="../../privacy/">Privasi</a>
+      <a href="../../terms/">Syarat</a>
+      <a href="../../disclaimer/">Penafian</a>
+    </nav>
+    <span>Calculatorly — kalkulator percuma, tanpa pendaftaran. Domain calculatorly.online telah dibeli; pengehosan adalah berasingan.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

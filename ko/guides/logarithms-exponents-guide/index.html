@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="너비=장치 너비, 초기 크기=1, 뷰포트-맞춤=커버" />
+<meta name="color-scheme" content="빛" />
+<title>로그와 지수를 간단하게 설명 | Calculatorly</title>
+<meta name="description" content="정수, 음수, 십진수 지수와 로그의 거듭제곱을 배우고 두 가지가 어떻게 서로 취소되는지 알아보세요." />
+<link rel="canonical" href="https://calculatorly.online/ko/guides/logarithms-exponents-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/logarithms-exponents-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"탐색경로 목록","itemListElement":[{"@type":"목록항목","position":1,"name":"홈","item":"https://calculatorly.online/"},{"@type":"목록항목","position":2,"name":"가이드","item":"https://calculatorly.online/guides/"},{"@type":"목록항목","position":3,"name":"간단하게 설명되는 로그와 지수","item":"https://calculatorly.online/guides/logarithms-exComponents-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQ페이지","mainEntity":[{"@type":"질문","name":"음수 지수는 무엇을 의미하나요?","acceptedAnswer":{"@type":"답변","text":"힘으로 나눈 것을 의미합니다. 예를 들어, 2를 마이너스 2로 올리면 1을 2로 나눈 값이고, 1을 4로 나눈 값은 0.2500입니다. 음수 지수는 답을 음수로 만들지 않습니다. 즉, 작은 분수로 만듭니다."}},{"@type":"질문","name":"십진 지수는 무엇을 의미하나요?","acceptedAnswer":{"@type":"답변","text":"뿌리라는 뜻입니다. 0.5의 지수는 제곱근입니다. 3 곱하기 3은 9이므로 9를 0.5로 올리면 3.0000이 됩니다. 0.3333의 지수는 세제곱근에 가깝습니다. 소수점 지수를 입력하면 계산기가 계산됩니다."}},{"@type":"질문","name":"로그 베이스가 1이 될 수 없는 이유는 무엇입니까?","acceptedAnswer":{"@type":"답변","text":"1의 거듭제곱은 항상 1이기 때문에 다른 숫자는 절대 제공할 수 없습니다. 1의 거듭제곱이 100을 제공하는 질문에는 답이 없습니다. 또한 밑은 0보다 커야 합니다. 계산기는 1 또는 0 이하의 밑수에 대한 명확한 메시지를 표시합니다."}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">계산기<span class="ly">리</span></a></div>
+    <div class="domain mono">계산기로 온라인으로</div>
+    <div class="mast-note">모든 계산기는 완전히 계산되었습니다.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/logarithms-exponents-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/logarithms-exponents-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/logarithms-exponents-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/logarithms-exponents-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/logarithms-exponents-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/logarithms-exponents-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/logarithms-exponents-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/logarithms-exponents-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/logarithms-exponents-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/logarithms-exponents-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/logarithms-exponents-guide/" hreflang="it">Italiano</a> · <a href="./" hreflang="ko" aria-current="true">한국어</a> · <a href="../../../pt/guides/logarithms-exponents-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/logarithms-exponents-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/logarithms-exponents-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/logarithms-exponents-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/logarithms-exponents-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/logarithms-exponents-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/logarithms-exponents-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/logarithms-exponents-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/logarithms-exponents-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/logarithms-exponents-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/logarithms-exponents-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/logarithms-exponents-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/logarithms-exponents-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/logarithms-exponents-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/logarithms-exponents-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/logarithms-exponents-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/logarithms-exponents-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/logarithms-exponents-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/logarithms-exponents-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/logarithms-exponents-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="탐색경로">
+      <ol>
+        <li><a href="/ko/">홈</a></li>
+        <li><a href="/ko/guides/">가이드</a></li>
+        <li aria-current="page">간단하게 설명되는 로그와 지수</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">허브: 수학</span>
+
+    <h1>간단하게 설명되는 로그와 지수</h1>
+    <p class="lede">거듭제곱과 로그는 수학의 반대편처럼 보이지만 양면에서 보면 같은 개념입니다. 거듭제곱은 밑수와 지수로 시작하여 결과를 묻습니다. 로그는 밑과 결과로 시작하고 지수를 묻습니다. 그렇기 때문에 그들은 하나의 가이드에 속합니다. 일단 하나를 읽을 수 있으면 다른 하나는 제자리에 놓이게 됩니다. 지수 도구는 밑수와 지수를 사용하여 소수점 4자리까지 반올림하여 거듭제곱을 제공합니다. 로그 도구는 숫자와 밑수를 사용하여 소수점 이하 10자리까지 반올림된 로그를 제공합니다.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>빠른 답변</h2>
+      <p>거듭제곱은 지수가 말하는 대로 밑수에 그 자체를 곱한 것입니다. 2의 10제곱은 1,024.0000입니다. 로그는 숫자를 제공하기 위해 밑수를 올려야 하는 거듭제곱입니다. 100의 로그 밑수 10은 2.0000000000입니다. 10의 2제곱은 100이기 때문입니다.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>거듭제곱: 정수, 음수 및 소수 지수</h2>
+      <p>정수 지수는 반복되는 곱셈입니다. 2의 10제곱은 2에 10을 곱한 값인 1,024입니다. 음의 지수는 1을 해당 거듭제곱으로 나눈 것을 의미합니다. 2를 마이너스 2로 올리면 1을 4로 나눈 값, 즉 0.2500이 됩니다. 음수 지수는 답을 음수로 만들지 않습니다. 그것은 그것을 작은 부분으로 만듭니다. 0을 제곱한 것은 모두 1이고, 0을 제외한 모든 진수에 대해 0을 5로 올리면 1.0000이고 100을 0으로 올리면 1.0000입니다. 0의 0승은 정의되지 않았으므로 계산기는 이에 대한 명확한 메시지를 표시합니다.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>로그: 숫자를 제공하는 거듭제곱</h2>
+      <p>로그는 다음 질문에 답합니다. 이 숫자를 얻으려면 밑수를 몇 제곱해야 합니까? 10의 제곱이 100이기 때문에 밑이 10인 100의 로그은 2입니다. 2의 세제곱이 8이므로 8의 로그 밑수 2는 3입니다. 밑이 5인 25의 로그는 2입니다. 공통 종류 사이의 밑수만 변경됩니다. 로그 밑수 10은 데시벨과 같은 단위에 사용되는 공통 로그입니다. 자연로그는 밑수 e(약 2.718281828)를 사용하며 성장과 붕괴에 사용됩니다. 컴퓨터가 바이너리로 작동하기 때문에 로그 베이스 2가 컴퓨팅에 사용됩니다. 도구에서 자연로그를 얻으려면 2.718281828을 기본으로 입력하세요. 10의 자연로그는 2.3025850934입니다. 이 도구는 밑수 변경 규칙을 사용하여 모든 밑수를 계산합니다. x의 밑수 b는 x의 자연 로그를 b의 자연 로그로 나눈 값과 같습니다.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>진짜 답이 없을 때</h2>
+      <p>거듭제곱과 로그 모두 실제 답이 존재하지 않는 가장자리를 갖습니다. 음수 밑수는 마이너스 2의 세제곱(마이너스 8.0000)과 같이 정수 지수로 작동하지만 소수 지수의 경우에는 실제 답이 없습니다. 마이너스 4를 0.5로 올리면 마이너스 4의 제곱근이 되므로 계산기에 명확한 메시지가 표시됩니다. 로그의 경우 숫자는 0보다 커야 합니다. 왜냐하면 양의 밑수에 대한 거듭제곱이 0이나 음수를 제공할 수 없기 때문입니다. 또한 밑수는 0보다 크고 1이 아니어야 합니다. 왜냐하면 1의 거듭제곱은 항상 1이므로 다른 숫자를 제공할 수 없기 때문입니다.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>실제 예: 2의 10제곱, 로그 밑수 10/100</h2>
+      <ol class="steps">
+        <li>거듭제곱: 밑수 2와 지수 10으로 시작합니다.</li>
+        <li>밑수 자체를 10번 곱합니다. 그러면 1,024가 됩니다.</li>
+        <li>답: 2의 10제곱은 1,024.0000입니다. 2와 10을 입력하여 지수 도구에 시도해 보면 결과 줄에 1,024.0000이 표시됩니다.</li>
+        <li>로그: 숫자 100과 밑수 10으로 시작하여 10의 몇 제곱이 100이 되는지 물어보세요.</li>
+        <li class="ans">10의 2제곱은 100입니다. 답: 밑이 10인 100의 로그은 2.0000000000입니다. 100과 10을 입력하여 로그 도구에서 시도해 보세요.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>자주 묻는 질문</h2>
+      <details>
+        <summary>음수 지수는 무엇을 의미하나요?</summary>
+        <p>힘으로 나눈 것을 의미합니다. 예를 들어, 2를 마이너스 2로 올리면 1을 2로 나눈 값이고, 1을 4로 나눈 값은 0.2500입니다. 음수 지수는 답을 음수로 만들지 않습니다. 즉, 작은 분수로 만듭니다.</p>
+      </details>
+      <details>
+        <summary>십진 지수는 무엇을 의미하나요?</summary>
+        <p>뿌리라는 뜻입니다. 0.5의 지수는 제곱근입니다. 3 곱하기 3은 9이므로 9를 0.5로 올리면 3.0000이 됩니다. 0.3333의 지수는 세제곱근에 가깝습니다. 소수점 지수를 입력하면 계산기가 계산됩니다.</p>
+      </details>
+      <details>
+        <summary>로그 베이스가 1이 될 수 없는 이유는 무엇입니까?</summary>
+        <p>1의 거듭제곱은 항상 1이기 때문에 다른 숫자는 절대 제공할 수 없습니다. 1의 거듭제곱이 100을 제공하는 질문에는 답이 없습니다. 또한 밑은 0보다 커야 합니다. 계산기는 1 또는 0 이하의 밑수에 대한 명확한 메시지를 표시합니다.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>계산기를 사용하세요</h2>
+      <p class="small">나만의 전화번호로 문제를 해결하세요. 무료이며 가입이 필요하지 않습니다.</p>
+      <ul class="related">
+        <li><a href="/ko/math/log-calculator/">로그 계산기<span class="d">10진수, e진수 또는 선택한 진수의 숫자를 기록합니다.</span><span class="u mono">calculatorly.online/math/log-calculator/</span></a></li>
+        <li><a href="/ko/math/exponent-calculator/">지수 계산기<span class="d">전체 및 소수 지수를 사용하여 단계별로 거듭제곱합니다.</span><span class="u mono">calculatorly.online/math/지수-계산기/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/ko/guides/">← 모든 가이드</a> · <a href="/ko/math/">더 많은 수학 계산기</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="바닥글">
+      <a href="../../about/">소개</a>
+      <a href="../../contact/">연락처</a>
+      <a href="../../privacy/">개인정보 보호</a>
+      <a href="../../terms/">용어</a>
+      <a href="../../disclaimer/">면책조항</a>
+    </nav>
+    <span>Calculatorly — 가입이 필요 없는 무료 계산기입니다. calculatorly.online 도메인을 구입했습니다. 호스팅은 별도입니다.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

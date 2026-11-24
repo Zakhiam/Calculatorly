@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Основы подсетей: сеть, широковещание и хосты | Calculatorly</title>
+<meta name="description" content="Посчитайте сетевой и широковещательный адреса и доступные хосты для IPv4-адреса и длины префикса." />
+<link rel="canonical" href="https://calculatorly.online/ru/guides/subnet-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/subnet-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/subnet-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/subnet-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/subnet-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/subnet-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/subnet-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/subnet-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/subnet-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/subnet-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/subnet-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/subnet-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/subnet-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/subnet-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/subnet-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Руководства","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Основы подсетей: сеть, широковещание и хосты","item":"https://calculatorly.online/guides/subnet-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Вопрос","name":"Почему в /24 есть 254 доступных хоста, а не 256?","acceptedAnswer":{"@type":"Ответ","text":"Потому что два адреса отложены: сам сетевой адрес (192.168.1.0) и широковещательный адрес (192.168.1.255). 254 адреса между ними, от 192.168.1.1 до 192.168.1.254, можно выдавать устройствам."}},{"@type":"Вопрос","name":"Что означает длина префикса?","acceptedAnswer":{"@type":"Ответ","text":"Это число бит в сетевой части адреса. /24 сохраняет первые 24 бита как сеть и оставляет 8 бит для хостов, то есть 256 адресов. /16 оставляет 16 бит для хостов, или 65,536 адресов."}},{"@type":"Вопрос","name":"Работает ли это для IPv6?","acceptedAnswer":{"@type":"Ответ","text":"Нет. Эта страница охватывает только IPv4, в точечной форме, например 192.168.1.10. IPv6-адреса используют другую форму и здесь не принимаются."}}]}</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Калькулятор<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Каждый калькулятор — с полным расчётом.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/subnet-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/subnet-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/subnet-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/subnet-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/subnet-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/subnet-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/subnet-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/subnet-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/subnet-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/subnet-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/subnet-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/subnet-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/subnet-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/subnet-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/subnet-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/subnet-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/subnet-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/subnet-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/subnet-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/subnet-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/subnet-guide/" hreflang="he">עברית</a> · <a href="./" hreflang="ru" aria-current="true">Русский</a> · <a href="../../../tr/guides/subnet-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/subnet-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/subnet-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/subnet-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/subnet-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/subnet-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/subnet-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/subnet-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/subnet-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/subnet-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Хлебные крошки">
+      <ol>
+        <li><a href="/ru/">Главная</a></li>
+        <li><a href="/ru/guides/">Руководства</a></li>
+        <li aria-current="page">Основы подсетей: сеть, широковещание и хосты</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Раздел: Повседневные</span>
+
+    <h1>Основы подсетей: сеть, широковещание и хосты</h1>
+    <p class="lede">Каждому устройству в сети нужен адрес, а подсеть — это способ группировать эти адреса. Длина префикса показывает, какая часть адреса называет сеть, а какая остаётся для устройств в ней. Если разделить неправильно, устройство окажется не в той сети или получит адрес, который не принадлежит ни одному устройству. Калькулятор подсети вычисляет сетевой адрес, широковещательный адрес и диапазон доступных хостов по IPv4-адресу и длине префикса, например 24 для сети /24. Введите IPv4-адрес в точечной форме и длину префикса, и ответ появится по мере ввода, а маска подсети, широковещательный адрес и доступные хосты — в таблице ниже.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Краткий ответ</h2>
+      <p>Подсеть делит IPv4-адрес на сетевую часть и часть хоста по длине префикса. Адрес 192.168.1.10 с префиксом /24 находится в сети 192.168.1.0, широковещательный адрес — 192.168.1.255, а usable-хостов — 254. Введите адрес и префикс в инструмент, чтобы посчитать свою подсеть.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Что такое подсеть и как находятся адреса</h2>
+      <p>Подсеть делит IPv4-адрес на сетевую часть и часть хоста по длине префикса. Маска подсети имеет единицы на длине префикса и нули после неё, поэтому маска /24 — это 255.255.255.0. Сетевой адрес — это адрес И маска подсети, остаются только биты, где у обоих стоит 1. Широковещательный адрес — это сеть ИЛИ НЕ маски подсети. Для 192.168.1.10 с префиксом /24 сеть — это 192.168.1.10 И 255.255.255.0, то есть 192.168.1.0, а широковещательный адрес — это 192.168.1.0 ИЛИ 0.0.0.255, то есть 192.168.1.255.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Доступные хосты: почему 254, а не 256</h2>
+      <p>Доступные хосты — это адреса между сетевым и широковещательным адресами. Два адреса откладываются: сам сетевой адрес, 192.168.1.0, и широковещательный адрес, 192.168.1.255. 254 адреса между ними, от 192.168.1.1 до 192.168.1.254, можно давать устройствам. Первый доступный хост — это сетевой адрес плюс 1, а последний — это широковещательный адрес минус 1, и таблица под вашим результатом показывает оба. Длина префикса — это число битов в сетевой части адреса. /24 сохраняет первые 24 бита как сеть и оставляет 8 бит для хостов, то есть 256 адресов, а /16 оставляет 16 бит для хостов, или 65,536 адресов.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Лимиты: только IPv4 и только действительные адреса</h2>
+      <p>Эта страница охватывает только IPv4, в точечной форме, например 192.168.1.10. IPv6-адреса используют другую форму и здесь не принимаются. Каждая из четырёх частей адреса должна быть целым числом от 0 до 255, а префикс — от 0 до 32. Если вы введёте недействительный адрес, например 999.1.1.1, страница покажет сообщение вместо результата. Расчёт выполняется в вашем браузере на вашем устройстве, а введённый вами адрес никуда не отправляется.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Пример расчёта: 192.168.1.10/24</h2>
+      <ol class="steps">
+        <li>Маска подсети для /24: 255.255.255.0.</li>
+        <li>Сеть: 192.168.1.10 AND 255.255.255.0 — это 192.168.1.0.</li>
+        <li>Широковещательный адрес: 192.168.1.0 OR 0.0.0.255 — это 192.168.1.255.</li>
+        <li>Доступные хосты: 256 минус 2 — это 254, от 192.168.1.1 до 192.168.1.254.</li>
+        <li class="ans">Ответ: 192.168.1.0/24. Попробуйте в инструменте: введите 192.168.1.10 и 24, и строка результата покажет 192.168.1.0/24.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Часто задаваемые вопросы</h2>
+      <details>
+        <summary>Почему в /24 есть 254 доступных хоста, а не 256?</summary>
+        <p>Потому что два адреса отложены: сам сетевой адрес (192.168.1.0) и широковещательный адрес (192.168.1.255). 254 адреса между ними, от 192.168.1.1 до 192.168.1.254, можно выдавать устройствам.</p>
+      </details>
+      <details>
+        <summary>Что означает длина префикса?</summary>
+        <p>Это число бит в сетевой части адреса. /24 сохраняет первые 24 бита как сеть и оставляет 8 бит для хостов, то есть 256 адресов. /16 оставляет 16 бит для хостов, или 65,536 адресов.</p>
+      </details>
+      <details>
+        <summary>Работает ли это для IPv6?</summary>
+        <p>Нет. Эта страница охватывает только IPv4, в точечной форме, например 192.168.1.10. IPv6-адреса используют другую форму и здесь не принимаются.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Используйте калькулятор</h2>
+      <p class="small">Посчитайте со своими числами — бесплатно, без регистрации:</p>
+      <ul class="related">
+        <li><a href="/ru/everyday/subnet-calculator/">Калькулятор подсети<span class="d">Сетевой адрес, широковещательный адрес и доступные хосты для подсети IPv4.</span><span class="u mono">calculatorly.online/everyday/subnet-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/ru/guides/">← Все руководства</a> · <a href="/ru/everyday/">Больше повседневных калькуляторов</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Нижний колонтитул">
+      <a href="../../about/">О нас</a>
+      <a href="../../contact/">Контакты</a>
+      <a href="../../privacy/">Конфиденциальность</a>
+      <a href="../../terms/">Условия</a>
+      <a href="../../disclaimer/">Отказ от ответственности</a>
+    </nav>
+    <span>Calculatorly — бесплатные калькуляторы, без регистрации. Домен calculatorly.online куплен; хостинг — отдельно.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

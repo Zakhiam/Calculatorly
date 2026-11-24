@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="Πλάτος=συσκευή-πλάτος, initial-κλίμακα=1, viewport-fit=καλύπτει" />
+<meta name="color-scheme" content="light" />
+<title>Υποδίκτυο Basics: δίκτυο, εκπομπή και κεντρικοί υπολογιστές | Calculatorly</title>
+<meta name="description" content="Υπολογίστε δίκτυο και εκπομπή διευθύνσεις και το χρησιμοποιήσιμο κεντρικοί υπολογιστές για IPv4 διεύθυνση και πρόθεμα μήκος." />
+<link rel="canonical" href="https://calculatorly.online/el/guides/subnet-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/subnet-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/subnet-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/subnet-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/subnet-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/subnet-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/subnet-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/subnet-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/subnet-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/subnet-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/subnet-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/subnet-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/subnet-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/subnet-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/subnet-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/subnet-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/subnet-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/subnet-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/subnet-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/subnet-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Αρχική","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Οδηγοί","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Υποδίκτυο basics: δίκτυο, εκπομπή και κεντρικοί υπολογιστές","item":"https://calculatorly.online/guides/subnet-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Ερώτηση","name":"Γιατί είναι εκεί 254 χρησιμοποιήσιμο κεντρικοί υπολογιστές σε /24, δεν 256?","acceptedAnswer":{"@type":"Απάντηση","text":"Επειδή δύο διευθύνσεις είναι ορίστε aside: δίκτυο διεύθυνση αυτό καθαυτό (192.168.1.0) και το εκπομπή διεύθυνση (192.168.1.255). 254 διευθύνσεις μεταξύ αυτά, από 192.168.1.1 σε 192.168.1.254, μπορεί να είναι given σε devices."}},{"@type":"Ερώτηση","name":"Τι πρόθεμα μήκος μέση τιμή?","acceptedAnswer":{"@type":"Απάντηση","text":"Είναι το αριθμός του bit στο δίκτυο μέρος του διεύθυνση. /24 keeps το πρώτο 24 bit ως δίκτυο και αφήνει 8 bit για κεντρικοί υπολογιστές, που είναι 256 διευθύνσεις. /16 αφήνει 16 bit για κεντρικοί υπολογιστές, ή 65,536 διευθύνσεις."}},{"@type":"Ερώτηση","name":"Αυτό εργασία για IPv6?","acceptedAnswer":{"@type":"Απάντηση","text":"Όχι. Αυτή η σελίδα καλύπτει IPv4 μόνο, σε dotted φόρμα όπως ως 192.168.1.10. IPv6 διευθύνσεις χρησιμοποιήστε διαφορετικό φόρμα και δεν είναι αποδεκτό εδώ."}}]}</script>
+</head>
+<body class="hub-everyday">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Υπολογιστής<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Κάθε υπολογιστής, υπολογίστηκε έξω σε πλήρης.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/subnet-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/subnet-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/subnet-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/subnet-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/subnet-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/subnet-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/subnet-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/subnet-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/subnet-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/subnet-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/subnet-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/subnet-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/subnet-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/subnet-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/subnet-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/subnet-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/subnet-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/subnet-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/subnet-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/subnet-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/subnet-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/subnet-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/subnet-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/subnet-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/subnet-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/subnet-guide/" hreflang="ro">Română</a> · <a href="./" hreflang="el" aria-current="true">Ελληνικά</a> · <a href="../../../th/guides/subnet-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/subnet-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/subnet-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/subnet-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/subnet-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/el/">Αρχική</a></li>
+        <li><a href="/el/guides/">Οδηγοί</a></li>
+        <li aria-current="page">Υποδίκτυο basics: δίκτυο, εκπομπή και κεντρικοί υπολογιστές</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Κέντρο: καθημερινός</span>
+
+    <h1>Υποδίκτυο basics: δίκτυο, εκπομπή και κεντρικοί υπολογιστές</h1>
+    <p class="lede">Κάθε συσκευή σε δίκτυο ανάγκες διεύθυνση, και υποδίκτυο είναι ένα τρόπος του grouping αυτά διευθύνσεις. Πρόθεμα μήκος λέει πόσο του διεύθυνση names δίκτυο και πόσο απομένει για το devices σε αυτό. Πάρτε μοιράστε λάθος, και συσκευή τελειώνει πάνω στο λάθος δίκτυο ή με διεύθυνση που belongs σε όχι συσκευή σε όλα. Υποδίκτυο υπολογιστής λειτουργεί έξω δίκτυο διεύθυνση, εκπομπή διεύθυνση και το χρησιμοποιήσιμο κεντρικός υπολογιστής εύρος από IPv4 διεύθυνση και πρόθεμα μήκος, όπως ως 24 για /24 δίκτυο. Πληκτρολογήστε IPv4 διεύθυνση σε dotted φόρμα και το πρόθεμα μήκος, και το απάντηση εμφανίζεται καθώς πληκτρολογείτε, με το υποδίκτυο μάσκα, εκπομπή διεύθυνση και το χρησιμοποιήσιμο κεντρικοί υπολογιστές στο πίνακας underneath.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Quick απάντηση</h2>
+      <p>Υποδίκτυο splits IPv4 διεύθυνση σε δίκτυο μέρος και κεντρικός υπολογιστής μέρος, χρησιμοποιώντας πρόθεμα μήκος. Διεύθυνση 192.168.1.10 με /24 πρόθεμα βρίσκεται στο δίκτυο 192.168.1.0, με εκπομπή 192.168.1.255 και 254 χρησιμοποιήσιμο κεντρικοί υπολογιστές. Πληκτρολογήστε διεύθυνση και πρόθεμα στο εργαλείο σε υπολογίστε το δικό σας υποδίκτυο.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Τι υποδίκτυο είναι, και πώς διευθύνσεις είναι found</h2>
+      <p>Υποδίκτυο splits IPv4 διεύθυνση σε δίκτυο μέρος και κεντρικός υπολογιστής μέρος, χρησιμοποιώντας πρόθεμα μήκος. Υποδίκτυο μάσκα έχει 1 bit για το πρόθεμα μήκος και 0 bit μετά από αυτό, έτσι /24 μάσκα είναι 255.255.255.0. Δίκτυο διεύθυνση είναι το διεύθυνση και το υποδίκτυο μάσκα, keeping μόνο bit πού και τα δύο έχετε 1. Εκπομπή διεύθυνση είναι το δίκτυο ή δεν του υποδίκτυο μάσκα. Για 192.168.1.10 με /24 πρόθεμα, δίκτυο είναι 192.168.1.10 και 255.255.255.0, που είναι 192.168.1.0, και το εκπομπή είναι 192.168.1.0 ή 0.0.0.255, που είναι 192.168.1.255.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Χρησιμοποιήσιμο κεντρικοί υπολογιστές: γιατί 254, δεν 256</h2>
+      <p>Χρησιμοποιήσιμο κεντρικοί υπολογιστές είναι διευθύνσεις μεταξύ δίκτυο και το εκπομπή διεύθυνση. Δύο διευθύνσεις είναι ορίστε aside: δίκτυο διεύθυνση αυτό καθαυτό, 192.168.1.0, και το εκπομπή διεύθυνση, 192.168.1.255. 254 διευθύνσεις μεταξύ αυτά, από 192.168.1.1 σε 192.168.1.254, μπορεί να είναι given σε devices. Το πρώτο χρησιμοποιήσιμο κεντρικός υπολογιστής είναι το δίκτυο διεύθυνση συν 1, και το τελευταίος είναι το εκπομπή διεύθυνση μείον 1, και το πίνακας κάτω από το αποτέλεσμά σας δείχνει και τα δύο. Πρόθεμα μήκος είναι το αριθμός του bit στο δίκτυο μέρος του διεύθυνση. /24 keeps το πρώτο 24 bit ως δίκτυο και αφήνει 8 bit για κεντρικοί υπολογιστές, που είναι 256 διευθύνσεις, ενώ /16 αφήνει 16 bit για κεντρικοί υπολογιστές, ή 65,536 διευθύνσεις.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Όρια: IPv4 μόνο, και valid διευθύνσεις μόνο</h2>
+      <p>Αυτή η σελίδα καλύπτει IPv4 μόνο, σε dotted φόρμα όπως ως 192.168.1.10. IPv6 διευθύνσεις χρησιμοποιήστε διαφορετικό φόρμα και δεν είναι αποδεκτό εδώ. Κάθε του τέσσερα μέρη του διεύθυνση πρέπει να είναι σύνολο αριθμός από 0 σε 255, και το πρόθεμα πρέπει να είναι από 0 σε 32. Αν πληκτρολογείτε διεύθυνση αυτό είναι δεν valid, για παράδειγμα 999.1.1.1, η σελίδα δείχνει μήνυμα αντί για αποτέλεσμα. Υπολογισμός τρέχει σε σας πρόγραμμα περιήγησης σε δικό σας συσκευή, και το διεύθυνση πληκτρολογείτε δεν είναι στάλθηκε οπουδήποτε.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>Λυμένο παράδειγμα: 192.168.1.10/24</h2>
+      <ol class="steps">
+        <li>Υποδίκτυο μάσκα για /24: 255.255.255.0.</li>
+        <li>Δίκτυο: 192.168.1.10 και 255.255.255.0 είναι 192.168.1.0.</li>
+        <li>Εκπομπή: 192.168.1.0 ή 0.0.0.255 είναι 192.168.1.255.</li>
+        <li>Χρησιμοποιήσιμο κεντρικοί υπολογιστές: 256 μείον 2 είναι 254, από 192.168.1.1 σε 192.168.1.254.</li>
+        <li class="ans">Απάντηση: 192.168.1.0/24. Δοκιμάστε το στο εργαλείο: πληκτρολογήστε 192.168.1.10 και 24, και η γραμμή αποτελέσματος δείχνει 192.168.1.0/24.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Frequently asked ερωτήσεις</h2>
+      <details>
+        <summary>Γιατί είναι εκεί 254 χρησιμοποιήσιμο κεντρικοί υπολογιστές σε /24, δεν 256?</summary>
+        <p>Επειδή δύο διευθύνσεις είναι ορίστε aside: δίκτυο διεύθυνση αυτό καθαυτό (192.168.1.0) και το εκπομπή διεύθυνση (192.168.1.255). 254 διευθύνσεις μεταξύ αυτά, από 192.168.1.1 σε 192.168.1.254, μπορεί να είναι given σε devices.</p>
+      </details>
+      <details>
+        <summary>Τι πρόθεμα μήκος μέση τιμή?</summary>
+        <p>Είναι το αριθμός του bit στο δίκτυο μέρος του διεύθυνση. /24 keeps το πρώτο 24 bit ως δίκτυο και αφήνει 8 bit για κεντρικοί υπολογιστές, που είναι 256 διευθύνσεις. /16 αφήνει 16 bit για κεντρικοί υπολογιστές, ή 65,536 διευθύνσεις.</p>
+      </details>
+      <details>
+        <summary>Αυτό εργασία για IPv6?</summary>
+        <p>Όχι. Αυτή η σελίδα καλύπτει IPv4 μόνο, σε dotted φόρμα όπως ως 192.168.1.10. IPv6 διευθύνσεις χρησιμοποιήστε διαφορετικό φόρμα και δεν είναι αποδεκτό εδώ.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Χρησιμοποιήστε ο υπολογιστής</h2>
+      <p class="small">Εργασία αυτό έξω με δικό σας αριθμοί — δωρεάν, χωρίς εγγραφή:</p>
+      <ul class="related">
+        <li><a href="/el/everyday/subnet-calculator/">Υπολογιστής υποδικτύου<span class="d">Δίκτυο διεύθυνση, εκπομπή διεύθυνση και χρησιμοποιήσιμο κεντρικοί υπολογιστές για IPv4 υποδίκτυο.</span><span class="u mono">calculatorly.online/everyday/subnet-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/el/guides/">← Όλοι οι οδηγοί</a> · <a href="/el/everyday/">Περισσότερο καθημερινός υπολογιστές</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Footer">
+      <a href="../../about/">Σχετικά με</a>
+      <a href="../../contact/">Επικοινωνία</a>
+      <a href="../../privacy/">Απόρρητο</a>
+      <a href="../../terms/">Όροι</a>
+      <a href="../../disclaimer/">Disclaimer</a>
+    </nav>
+    <span>Calculatorly — δωρεάν υπολογιστές, όχι εγγραφή. domain calculatorly.online είναι bought; hosting είναι ξεχωριστό.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+

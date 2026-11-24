@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="हल्का" />
+<title>Z-Score समझाया गया: माध्य से दूरी | Calculatorly</title>
+<meta name="description" content="जानें कि z-स्कोर माध्य से मानक विचलन में मान कैसे मापता है, ताकि अलग-अलग समूहों के स्कोर की तुलना की जा सके।" />
+<link rel="canonical" href="https://calculatorly.online/hi/guides/z-score-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/z-score-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/z-score-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/z-score-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/z-score-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/z-score-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/z-score-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/z-score-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/z-score-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/z-score-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/z-score-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/z-score-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/z-score-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/z-score-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/z-score-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/z-score-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/z-score-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/z-score-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/z-score-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/z-score-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/z-score-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/z-score-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/z-score-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/z-score-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/z-score-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/z-score-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"होम","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"मार्गदर्शिकाएँ","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Z-Score समझाया गया: माध्य से दूरी","item":"https://calculatorly.online/guides/z-score-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"सवाल","name":"1 के z-score का क्या मतलब है?","acceptedAnswer":{"@type":"उत्तर","text":"इसका मतलब है कि मान माध्य से ठीक एक मानक विचलन ऊपर बैठता है। 0 का z-स्कोर मतलब है कि मान माध्य के बराबर है, घटा 1 का z-स्कोर मतलब है कि यह माध्य से एक मानक विचलन नीचे बैठता है, और 2 का z-स्कोर मतलब है कि यह दो मानक विचलन ऊपर बैठता है।"}},{"@type":"सवाल","name":"ऋणात्मक z-score का क्या मतलब है?","acceptedAnswer":{"@type":"उत्तर","text":"इसका मतलब है कि मान माध्य से नीचे है। उदाहरण के लिए, 75 के माध्य और 10 के मानक विचलन के साथ 70 के मान का z-स्कोर घटा 0.5000 है। ऋणात्मक z-स्कोर असली उत्तर है, त्रुटि नहीं: यह सिर्फ़ दिखाता है कि मान नीचे की ओर है।"}},{"@type":"सवाल","name":"z-score किस लिए इस्तेमाल होता है?","acceptedAnswer":{"@type":"उत्तर","text":"यह अलग-अलग डेटा सेटों के मानों की तुलना करने के लिए इस्तेमाल होता है, और यह खोजने के लिए कि कोई मान कितना असामान्य है। 75 के माध्य और 10 के मानक विचलन वाली कक्षा में 85 के टेस्ट स्कोर का z-स्कोर 1.0000 है, जिसकी तुलना अलग माध्य और फैलाव वाले अलग टेस्ट के स्कोर से की जा सकती है।"}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">कैलकुलेटर<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">हर कैलकुलेटर, पूरी तरह निकाला गया।</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/z-score-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/z-score-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/z-score-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/z-score-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/z-score-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/z-score-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/z-score-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/z-score-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/z-score-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/z-score-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/z-score-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/z-score-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/z-score-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/z-score-guide/" hreflang="pl">Polski</a> · <a href="./" hreflang="hi" aria-current="true">हिन्दी</a> · <a href="../../../ur/guides/z-score-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/z-score-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/z-score-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/z-score-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/z-score-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/z-score-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/z-score-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/z-score-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/z-score-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/z-score-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/z-score-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/z-score-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/z-score-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/z-score-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/z-score-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/z-score-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/z-score-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="ब्रेडक्रंब">
+      <ol>
+        <li><a href="/hi/">होम</a></li>
+        <li><a href="/hi/guides/">मार्गदर्शिकाएँ</a></li>
+        <li aria-current="page">Z-Score समझाया गया: माध्य से दूरी</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">हब: गणित</span>
+
+    <h1>Z-Score समझाया गया: माध्य से दूरी</h1>
+    <p class="lede">कच्चे स्कोर की तुलना करना कठिन है जब वे अलग-अलग समूहों से आते हैं। 85 का स्कोर एक कक्षा में उत्कृष्ट और दूसरी में सामान्य हो सकता है, यह कक्षा माध्य और स्कोर कितने फैले हैं, इस पर निर्भर करता है। z-स्कोर इसे ठीक करता है, हर मान को मानक विचलन में मापी गई दूरी में बदलकर, ताकि अलग-अलग डेटा सेटों के मान एक ही पैमाने पर रखे जा सकें। टूल को तीन संख्याएँ चाहिए: मान, माध्य और मानक विचलन। दबाने के लिए कोई बटन नहीं है; उत्तर लिखते ही दिखता है, आधा-ऊपर 4 दशमलव स्थानों तक पूर्णांकित। 1,000,000,000,000 तक की संख्याएँ स्वीकार की जाती हैं, और शून्य का मानक विचलन साफ़ संदेश दिखाता है, क्योंकि सूत्र मानक विचलन से भाग देता है और शून्य से भाग का कोई उत्तर नहीं है।</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>त्वरित उत्तर</h2>
+      <p>z-स्कोर मान घटा माध्य, भाग मानक विचलन होता है। उदाहरण के लिए, 75 के माध्य और 10 के मानक विचलन के साथ 85 के मान का z-स्कोर 1.0000 है, जिसका मतलब है कि यह माध्य से ठीक एक मानक विचलन ऊपर बैठता है।</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>सीधे शब्दों में सूत्र</h2>
+      <p>मान माध्य से कितनी दूर बैठता है, यह जानने के लिए मान से माध्य घटाएँ, फिर उस अंतर को मानक विचलन से भाग दें ताकि दूरी मानक-विचलन इकाइयों में मापी जा सके। सूत्र है z मान घटा माध्य के बराबर है, भाग मानक विचलन। उदाहरण के लिए, 85 घटा 75 है 10, और 10 भाग 10 है 1, इसलिए z-स्कोर 1.0000 है। चिह्न दिशा बताता है: धनात्मक z-स्कोर माध्य से ऊपर है और ऋणात्मक z-स्कोर नीचे है। आकार दूरी बताता है: 2 का z-स्कोर माध्य से दोगुनी दूरी है जितनी 1 का z-स्कोर, समान इकाइयों में।</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>z-स्कोर पढ़ना</h2>
+      <p>1 का z-स्कोर का मतलब है कि मान माध्य से ठीक एक मानक विचलन ऊपर बैठता है। 0 का z-स्कोर का मतलब है कि मान माध्य के बराबर है। ऋण 1 का z-स्कोर का मतलब है कि यह माध्य से एक मानक विचलन नीचे बैठता है, और 2 का z-स्कोर का मतलब है कि यह उससे दो मानक विचलन ऊपर बैठता है। नीचे दिया गया काम किया हुआ उदाहरण एक परीक्षा स्कोर इस्तेमाल करता है, लेकिन वही पढ़ाई किसी भी माप पर लागू होती है: एक ऊँचाई, एक वजन या एक बिक्री आँकड़ा, सभी को z-स्कोर में बदला जा सकता है जब आप उनके समूह का माध्य और मानक विचलन जानते हों। यही z-स्कोर को असामान्य मानों को पकड़ने के लिए उपयोगी बनाता है: 4 का z-स्कोर, जैसे 80 के माध्य और 5 के मानक विचलन के साथ 100 का मान, केंद्र से बहुत दूर बैठता है और दूसरी नज़र के लायक है।</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>सीमाएँ और पूर्णांकन</h2>
+      <p>मानक विचलन शून्य नहीं हो सकता। शून्य मानक विचलन का मतलब होगा कि डेटा सेट की हर कीमत एक जैसी है, इसलिए मापने के लिए कोई फैलाव नहीं है, और कैलकुलेटर गढ़ा हुआ नंबर दिखाने के बजाय स्पष्ट संदेश दिखाता है। परिणाम आधा ऊपर की ओर, 4 दशमलव स्थानों तक पूर्णांकित किए जाते हैं, इसलिए 0.33333 आदि का z-स्कोर 0.3333 तक पूर्णांकित हो जाता है। वही नियम उत्तर में और परिणाम के नीचे तालिका में इस्तेमाल किया जाता है, इसलिए आँकड़े हमेशा मेल खाते हैं। गणना आपके ब्राउज़र में चलती है, कुछ भी अपलोड नहीं होता, और टूल बिना साइन-अप के मुफ्त है।</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">5</span>काम किया गया उदाहरण: मान 85, माध्य 75, मानक विचलन 10</h2>
+      <ol class="steps">
+        <li>आँकड़ों से शुरू करें: मान 85, माध्य 75, मानक विचलन 10।</li>
+        <li>माध्य से अंतर खोजें: 85 घटा 75 बराबर 10 है।</li>
+        <li>अंतर को मानक विचलन से भाग दें: 10 भाग 10 बराबर 1 है।</li>
+        <li class="ans">उत्तर: z-स्कोर 1.0000 है, इसलिए मान माध्य से एक मानक विचलन ऊपर बैठता है। ऊपर टूल में 85, 75 और 10 लिखकर आज़माएँ, और परिणाम पंक्ति में 1.0000 दिखता है।</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>अक्सर पूछे जाने वाले प्रश्न</h2>
+      <details>
+        <summary>1 के z-score का क्या मतलब है?</summary>
+        <p>इसका मतलब है कि मान माध्य से ठीक एक मानक विचलन ऊपर बैठता है। 0 का z-स्कोर मतलब है कि मान माध्य के बराबर है, घटा 1 का z-स्कोर मतलब है कि यह माध्य से एक मानक विचलन नीचे बैठता है, और 2 का z-स्कोर मतलब है कि यह दो मानक विचलन ऊपर बैठता है।</p>
+      </details>
+      <details>
+        <summary>ऋणात्मक z-score का क्या मतलब है?</summary>
+        <p>इसका मतलब है कि मान माध्य से नीचे है। उदाहरण के लिए, 75 के माध्य और 10 के मानक विचलन के साथ 70 के मान का z-स्कोर घटा 0.5000 है। ऋणात्मक z-स्कोर असली उत्तर है, त्रुटि नहीं: यह सिर्फ़ दिखाता है कि मान नीचे की ओर है।</p>
+      </details>
+      <details>
+        <summary>z-score किस लिए इस्तेमाल होता है?</summary>
+        <p>यह अलग-अलग डेटा सेटों के मानों की तुलना करने के लिए इस्तेमाल होता है, और यह खोजने के लिए कि कोई मान कितना असामान्य है। 75 के माध्य और 10 के मानक विचलन वाली कक्षा में 85 के टेस्ट स्कोर का z-स्कोर 1.0000 है, जिसकी तुलना अलग माध्य और फैलाव वाले अलग टेस्ट के स्कोर से की जा सकती है।</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>कैलकुलेटर इस्तेमाल करें</h2>
+      <p class="small">अपनी संख्याओं से निकालें — मुफ्त, बिना साइन-अप:</p>
+      <ul class="related">
+        <li><a href="/hi/math/z-score-calculator/">Z-Score कैलकुलेटर<span class="d">माध्य से कोई मान कितने मानक विचलन दूर बैठता है।</span><span class="u mono">calculatorly.online/math/z-score-calculator/</span></a></li>
+      </ul>
+    </section>
+
+
+
+    <p><a href="/hi/guides/">← सभी मार्गदर्शिकाएँ</a> · <a href="/hi/math/">और गणित कैलकुलेटर</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="फ़ुटर">
+      <a href="../../about/">बारे में</a>
+      <a href="../../contact/">संपर्क</a>
+      <a href="../../privacy/">गोपनीयता</a>
+      <a href="../../terms/">शर्तें</a>
+      <a href="../../disclaimer/">अस्वीकरण</a>
+    </nav>
+    <span>Calculatorly — मुफ़्त कैलकुलेटर, बिना साइन-अप। डोमेन calculatorly.online खरीदा गया है; होस्टिंग अलग है।</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>
+
