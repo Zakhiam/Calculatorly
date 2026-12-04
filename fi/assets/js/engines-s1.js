@@ -63,7 +63,7 @@ resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.sta
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Kuukausimaksusi on " + fmtNum(r.value, 2) + " lainaamalla " + fmtNum(r.borrowed, 2) +
 " (auto, jonka hinta on " + fmtNum(r.price, 2) + " miinus käsiraha " + fmtNum(r.deposit, 2) + ") " +
-fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " " + fmtNum(r.rate, 2) + "% vuodessa, omassa valuutassasi."
+fmtNum(r.years, 0) + " " + pluralWord(r.years, "vuosi", "vuotta") + " " + fmtNum(r.rate, 2) + "% vuodessa, omassa valuutassasi."
 });
 renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
 ctx.legendA.textContent = "Kokonaiskorko: " + fmtNum(r.interest, 2);
@@ -199,7 +199,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
-sentenceText: fmtNum(r.principal, 2) + " kasvaa " + fmtNum(r.value, 2) + " " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+sentenceText: fmtNum(r.principal, 2) + " kasvaa " + fmtNum(r.value, 2) + " " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "vuosi", "vuotta") +
 " " + fmtNum(r.rate, 2) + "% vuodessa, korkoa korolle " + (r.n === 1 ? "kerran vuodessa" : r.n + " kertaa vuodessa") + ", omassa valuutassasi."
 });
 renderBar(ctx.bar, r.value > 0 ? r.interest / r.value * 100 : 0);
@@ -242,7 +242,7 @@ var shiftLabel = (r.dir === "before" ? fmtNum(r.days, 0) + " päivää ennen " :
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: betweenText,
-sentenceText: " " + betweenText + " välillä " + fmtDateLong(r.start) + " ja " + fmtDateLong(r.second) + ". " +
+sentenceText:  betweenText + " välillä " + fmtDateLong(r.start) + " ja " + fmtDateLong(r.second) + ". " +
 shiftLabel + fmtDateLong(r.start) + " " + fmtDateLong(r.shifted) + "."
 });
 renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 365 * 100)));
@@ -512,7 +512,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Kuukausimaksusi on " + fmtNum(r.value, 2) + " lainalle " + fmtNum(r.loan, 2) +
-" " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " " + fmtNum(r.rate, 2) + "% vuodessa, omassa valuutassasi."
+" " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "vuosi", "vuotta") + " " + fmtNum(r.rate, 2) + "% vuodessa, omassa valuutassasi."
 });
 renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
 ctx.legendA.textContent = "Kokonaiskorko: " + fmtNum(r.interest, 2);
@@ -553,7 +553,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney(cur, r.value),
 sentenceText: "Kuukausimaksusi on " + fmtMoney(cur, r.value) + " lainalle " + fmtMoney(cur, r.loan) +
-" " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " " + fmtNum(r.rate, 2) + "% vuodessa."
+" " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "vuosi", "vuotta") + " " + fmtNum(r.rate, 2) + "% vuodessa."
 });
 renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
 ctx.legendA.textContent = "Kokonaiskorko: " + fmtMoney(cur, r.interest);
@@ -584,7 +584,7 @@ var word = r.value > 0 ? "nousu" : (r.value < 0 ? "lasku" : "ei muutosta");
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: (r.value >= 0 ? "+" : "") + fmtPct(r.value),
-sentenceText: " " + fmtNum(r.a, 2) + " " + fmtNum(r.b, 2) + " " + word + " " + fmtNum(Math.abs(r.value), 2) + "%."
+sentenceText:  fmtNum(r.a, 2) + " " + fmtNum(r.b, 2) + " " + word + " " + fmtNum(Math.abs(r.value), 2) + "%."
 });
 var maxV = Math.max(Math.abs(r.a), Math.abs(r.b));
 renderBar(ctx.bar, maxV > 0 ? Math.abs(r.b) / maxV * 100 : 0);
@@ -644,7 +644,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
-sentenceText: "Säästösi voisivat olla arvoltaan " + fmtNum(r.value, 2) + " " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+sentenceText: "Säästösi voisivat olla arvoltaan " + fmtNum(r.value, 2) + " " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "vuosi", "vuotta") +
 " jos ne kasvavat " + fmtNum(r.rate, 2) + "% vuodessa ja säästät " + fmtNum(r.monthly, 2) +
 " kuukaudessa, omassa valuutassasi. Kasvukorko on oma oletuksesi, ei lupaus."
 });
@@ -737,7 +737,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Säästä " + fmtNum(r.value, 2) + " kuukaudessa " + fmtNum(r.months, 0) + " kuukautta saavuttaa " +
-fmtNum(r.target, 2) + " " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " " + fmtNum(r.rate, 2) + "% vuodessa, omassa valuutassasi."
+fmtNum(r.target, 2) + " " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "vuosi", "vuotta") + " " + fmtNum(r.rate, 2) + "% vuodessa, omassa valuutassasi."
 });
 renderBar(ctx.bar, r.target > 0 ? r.paid / r.target * 100 : 0);
 ctx.legendA.textContent = "Maksat sisään: " + fmtNum(r.paid, 2);
@@ -799,7 +799,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Kokonaissumma on " + fmtNum(r.value, 2) + ": " + fmtNum(r.principal, 2) + " plus " + fmtNum(r.interest, 2) +
-" yksinkertaista korkoa " + fmtNum(r.rate, 2) + "% vuodessa " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + ", omassa valuutassasi."
+" yksinkertaista korkoa " + fmtNum(r.rate, 2) + "% vuodessa " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "vuosi", "vuotta") + ", omassa valuutassasi."
 });
 renderBar(ctx.bar, r.value > 0 ? r.interest / r.value * 100 : 0);
 ctx.legendA.textContent = "Ansaittu korko: " + fmtNum(r.interest, 2);
@@ -1125,3 +1125,668 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+ENGINES["dividend"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "shares", label: "Osakkeiden lukumäärä", min: 0, allowZero: false }, { id: "price", label: "Osakekurssi", min: 0, allowZero: false }, { id: "div", label: "Vuosiosinko osakkeelta", min: 0 }, { id: "divgrowth", label: "Osingon kasvu vuodessa", min: -90, max: 100 }, { id: "pricegrowth", label: "Kurssin kasvu vuodessa", min: -90, max: 100 }, { id: "years", label: "Vuotta", min: 0, allowZero: false, max: 50 }, { id: "tax", label: "Osinkoveroprosentti", min: 0, max: 100 }],
+          "Syötä osakkeet, kurssi, osinko ja vuodet, ja ennuste näkyy tässä — painiketta ei tarvitse painaa.");
+        if (!g.ok) return g;
+        var shares = g.values.shares, price = g.values.price, div = g.values.div;
+        var dg = g.values.divgrowth, pg = g.values.pricegrowth, years = g.values.years, tax = g.values.tax;
+        if (years !== Math.floor(years)) {
+          return { state: "invalid", message: "\"Vuotta\" on oltava kokonainen vuosimäärä, koska osingot maksetaan tässä kerran vuodessa. Syötä kokonaisluku." };
+        }
+        var reinvest = (v.reinvest || "reinvest") !== "cash";
+        var startShares = shares, startPrice = price, startValue = shares * price;
+        var totalDiv = 0, finalYearDiv = 0, rows = [];
+        for (var y = 1; y <= years; y++) {
+          var gross = shares * div;
+          var net = gross * (1 - tax / 100);
+          totalDiv += net;
+          finalYearDiv = gross;
+          if (reinvest) shares += net / price;
+          rows.push({ year: y, gross: gross, net: net, sharesEnd: shares });
+          div *= (1 + dg / 100);
+          price *= (1 + pg / 100);
+        }
+        var endValue = shares * price;
+        var yoc = startValue > 0 ? finalYearDiv / startValue * 100 : 0;
+        return { state: "ok", value: endValue, startShares: startShares, startPrice: startPrice, startValue: startValue,
+                 endShares: shares, endPrice: price, totalDiv: totalDiv, finalYearDiv: finalYearDiv, yoc: yoc,
+                 years: years, reinvest: reinvest, tax: tax, rows: rows };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: fmtNum(r.startShares, 2) + " osaketta ostettuna hintaan " + fmtNum(r.startValue, 2) + " voisi olla arvoltaan " + fmtNum(r.value, 2) +
+            " " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "vuosi", "vuotta") + " kuluttua, ja matkan varrella kertyi " + fmtNum(r.totalDiv, 2) +
+            " osinkoja verojen jälkeen omassa valuutassasi. Osingot ja kurssit ovat omia oletuksiasi, eivät lupaus."
+        });
+        var growth = r.value - r.startValue;
+        renderBar(ctx.bar, r.value > 0 ? Math.max(0, growth) / r.value * 100 : 0);
+        ctx.legendA.textContent = "Arvon kasvu: " + fmtNum(growth, 2);
+        ctx.legendB.textContent = "Aloitusarvo: " + fmtNum(r.startValue, 2);
+        ctx.bar.setAttribute("aria-label", "Palkki, joka näyttää arvon kasvun " + fmtNum(growth, 2) + " loppuarvosta " + fmtNum(r.value, 2));
+        var rows = [
+          ["Aloitusarvo (" + fmtNum(r.startShares, 2) + " osaketta hintaan " + fmtNum(r.startPrice, 2) + ")", fmtNum(r.startValue, 2)],
+          ["Saadut osingot yhteensä (verojen jälkeen)", fmtNum(r.totalDiv, 2)],
+          ["Osakkeet lopussa", fmtNum(r.endShares, 2)],
+          ["Osakekurssi lopussa", fmtNum(r.endPrice, 2)],
+          ["Salkun loppuarvo (tuloksesi)", fmtNum(r.value, 2)],
+          ["Osinkotulo viimeisenä vuonna (ennen veroa)", fmtNum(r.finalYearDiv, 2)],
+          ["Kustannustuotto (viimeisen vuoden osinko ÷ aloitusarvo)", fmtPct(r.yoc)]
+        ];
+        r.rows.forEach(function (row) {
+          rows.push(["Vuosi " + row.year + " osinko (verojen jälkeen)", fmtNum(row.net, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-yield"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "div", label: "Vuosiosinko osakkeelta", min: 0 }, { id: "price", label: "Osakekurssi", min: 0, allowZero: false }],
+          "Syötä vuosiosinko osakkeelta ja osakekurssi, ja tuotto näkyy tässä — painiketta ei tarvitse painaa.");
+        if (!g.ok) return g;
+        var div = g.values.div, price = g.values.price;
+        var y = div / price * 100;
+        return { state: "ok", value: y, div: div, price: price, yearly100: div * 100, monthly100: div * 100 / 12 };
+      },
+      format: function (r) { return fmtPct(r.value); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtPct(r.value),
+          sentenceText: "Osinko " + fmtNum(r.div, 2) + " vuodessa osakkeelta, jonka hinta on " + fmtNum(r.price, 2) +
+            ", antaa osinkotuotoksi " + fmtPct(r.value) + ". Sata osaketta maksaisi " + fmtNum(r.yearly100, 2) +
+            " vuodessa, noin " + fmtNum(r.monthly100, 2) + " kuukaudessa, omassa valuutassasi."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 10 * 100)));
+        ctx.legendA.textContent = "Osinkotuotto: " + fmtPct(r.value);
+        ctx.legendB.textContent = "Osakekurssi: " + fmtNum(r.price, 2);
+        ctx.bar.setAttribute("aria-label", "Palkki, joka näyttää osinkotuoton " + fmtPct(r.value) + " asteikolla 10%:iin asti");
+        var rows = [
+          ["Vuosiosinko osakkeelta", fmtNum(r.div, 2)],
+          ["Osakekurssi", fmtNum(r.price, 2)],
+          ["Osinkotuotto (tuloksesi)", fmtPct(r.value)],
+          ["Vuosiosinko 100 osakkeesta", fmtNum(r.yearly100, 2)],
+          ["Keskimääräinen kuukausitulo 100 osakkeesta", fmtNum(r.monthly100, 2)]
+        ];
+        [2, 4, 6, 8, 10].forEach(function (target) {
+          rows.push(["Osinko osakkeelta, joka tarvitaan tuottoon " + target + "% tällä kurssilla", fmtNum(r.price * target / 100, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-tax"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "amount", label: "Osinkosumma", min: 0, allowZero: false }],
+          "Syötä osinkosumma ja valitse maa ja kannat, ja vero näkyy tässä — painiketta ei tarvitse painaa.");
+        if (!g.ok) return g;
+        var amount = g.values.amount;
+        var country = (v.country || "us") === "ca" ? "ca" : "us";
+        if (country === "us") {
+          var rate = Number(v.usrate) || 0;
+          var qualified = (v.ustype || "qualified") !== "nonqualified";
+          var base = amount * rate / 100;
+          var niit = (v.niit || "no") === "yes" ? amount * 0.038 : 0;
+          var tax = base + niit;
+          return { state: "ok", value: tax, country: country, amount: amount, tax: tax, after: amount - tax,
+                   rate: rate, qualified: qualified, niit: niit };
+        }
+        var eligible = String(v.catype || "eligible") !== "noneligible";
+        var crate = Number(v.carate) || 0;
+        var factor = eligible ? 1.38 : 1.15;
+        var taxable = amount * factor;
+        var fed = taxable * crate / 100;
+        var credit = taxable * (eligible ? 0.150198 : 0.090301);
+        var net = Math.max(0, fed - credit);
+        return { state: "ok", value: net, country: country, amount: amount, tax: net, after: amount - net,
+                 eligible: eligible, crate: crate, taxable: taxable, fed: fed, credit: credit };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var rows;
+        if (r.country === "us") {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "Yhdysvaltain liittovaltion vero osingosta (tyyppi: " + fmtNum(r.amount, 2) + " " + (r.qualified ? "qualified" : "ei-kelpoinen") +
+              ") verokannalla " + fmtNum(r.rate, 2) + "%" + (r.niit > 0 ? ", plus nettosijoitustulovero 3.8%," : "") +
+              " on " + fmtNum(r.tax, 2) + ", joten jäljelle jää " + fmtNum(r.after, 2) + " verojen jälkeen Yhdysvaltain dollareina. Osavaltioveroa ei sisälly."
+          });
+          rows = [
+            ["Osinkosumma", fmtNum(r.amount, 2)],
+            ["Osinkotyyppi", r.qualified ? "Kelpoinen" : "Ei-kelpoinen"],
+            ["Valitsemasi liittovaltion verokanta", fmtPct(r.rate)],
+            ["Liittovaltion vero tuolla kannalla", fmtNum(r.amount * r.rate / 100, 2)],
+            ["Nettosijoitustulovero (3.8%)", fmtNum(r.niit, 2)],
+            ["Liittovaltion kokonaisvero (tuloksesi)", fmtNum(r.tax, 2)],
+            ["Osinko, joka jää verojen jälkeen", fmtNum(r.after, 2)]
+          ];
+        } else {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "Kanadan liittovaltion vero osingosta (tyyppi: " + fmtNum(r.amount, 2) + " " + (r.eligible ? "eligible" : "ei-kelpoinen") +
+              ") liittovaltion marginaaliverokannalla " + fmtNum(r.crate, 2) + "% on " + fmtNum(r.tax, 2) +
+              " liittovaltion osinkoverohyvityksen jälkeen, joten jäljelle jää " + fmtNum(r.after, 2) + " liittovaltion veron jälkeen Kanadan dollareina. Maakuntaveroa ja maakunnallista hyvitystä ei sisälly."
+          });
+          rows = [
+            ["Osinkosumma", fmtNum(r.amount, 2)],
+            ["Osinkotyyppi", r.eligible ? "Kelpoinen" : "Ei-kelpoinen"],
+            ["Korotettu (verotettava) summa", fmtNum(r.taxable, 2)],
+            ["Liittovaltion vero ennen hyvitystä", fmtNum(r.fed, 2)],
+            ["Liittovaltion osinkoverohyvitys", "\u2212" + fmtNum(r.credit, 2)],
+            ["Liittovaltion nettovero (tuloksesi)", fmtNum(r.tax, 2)],
+            ["Osinko, joka jää liittovaltion veron jälkeen", fmtNum(r.after, 2)]
+          ];
+        }
+        renderBar(ctx.bar, r.amount > 0 ? r.tax / r.amount * 100 : 0);
+        ctx.legendA.textContent = "Vero: " + fmtNum(r.tax, 2);
+        ctx.legendB.textContent = "Sinulle jää: " + fmtNum(r.after, 2);
+        ctx.bar.setAttribute("aria-label", "Palkki, joka näyttää veron " + fmtNum(r.tax, 2) + " osingosta " + fmtNum(r.amount, 2));
+        renderTable(ctx.breakBody, rows);
+      },
+      init: function (ctx) {
+        var countryEl = ctx.inputs.country;
+        if (!countryEl) return;
+        var groups = { us: ["ustype", "usrate", "niit"], ca: ["catype", "carate"] };
+        var sync = function () {
+          var c = countryEl.value === "ca" ? "ca" : "us";
+          ["us", "ca"].forEach(function (k) {
+            groups[k].forEach(function (id) {
+              var el = ctx.inputs[id];
+              if (!el) return;
+              var wrap = el.closest ? el.closest(".field") : null;
+              if (wrap) wrap.style.display = (k === c) ? "" : "none";
+            });
+          });
+        };
+        countryEl.addEventListener("change", function () { sync(); if (ctx.rerender) ctx.rerender(); });
+        sync();
+      }
+    };
+    ENGINES["boat-loan"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "Veneen hinta", min: 0, allowZero: false },
+          { id: "down", label: "K\u00e4siraha", min: 0 },
+          { id: "years", label: "Laina-aika (vuotta)", min: 0, allowZero: false, max: 30 },
+          { id: "apr", label: "Korko (APR)", min: 0, max: 40 }
+        ], "Kirjoita veneen hinta, k\u00e4siraha, aika ja korko, niin kuukausimaksu ilmestyy t\u00e4h\u00e4n \u2014 ei painettavaa painiketta.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, years = g.values.years, apr = g.values.apr;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "\u201dLaina-aika (vuotta)\u201d on oltava kokonainen vuosim\u00e4\u00e4r\u00e4, kuten 5 tai 10. Sy\u00f6t\u00e4 kokonaisluku." };
+        if (down >= price) return { state: "invalid", message: "K\u00e4sirahan on oltava pienempi kuin veneen hinta, tai lainattavaa ei j\u00e4\u00e4 mit\u00e4\u00e4n. Sy\u00f6t\u00e4 pienempi k\u00e4siraha." };
+        if (price > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var s = amortSchedule(loan, apr, years);
+        var totalPayments = s.payment * years * 12;
+        return { state: "ok", value: s.payment, price: price, down: down, loan: loan, years: years, apr: apr,
+                 totalInterest: s.totalInterest, totalPayments: totalPayments, totalCost: down + totalPayments, yearly: s.yearly };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Lainataan " + fmtNum(r.loan, 2) + " over " + r.years + pluralWord(r.years, " vuosi", " vuotta") + " korolla " + fmtNum(r.apr, 2) + "% maksaa " + fmtNum(r.value, 2) + " kuukaudessa. Pelkk\u00e4 korko tulee olemaan " + fmtNum(r.totalInterest, 2) + ", joten vene maksaa " + fmtNum(r.totalCost, 2) + " kaikki mukaan lukien k\u00e4sirahasi."
+        });
+        var ipct = r.totalPayments > 0 ? r.totalInterest / r.totalPayments * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "Korko: " + fmtNum(r.totalInterest, 2);
+        ctx.legendB.textContent = "Laina maksettu takaisin: " + fmtNum(r.loan, 2);
+        ctx.bar.setAttribute("aria-label", "Palkki, joka n\u00e4ytt\u00e4\u00e4, ett\u00e4 korko on " + fmtNum(ipct, 1) + " prosenttia kaikesta, mit\u00e4 maksat lainanantajalle");
+        var rows = [
+          ["Veneen hinta", fmtNum(r.price, 2)],
+          ["K\u00e4siraha", fmtNum(r.down, 2)],
+          ["Lainattu m\u00e4\u00e4r\u00e4", fmtNum(r.loan, 2)],
+          ["Kuukausier\u00e4 (tuloksesi)", fmtNum(r.value, 2)],
+          ["Kokonaiskorko lainan aikana", fmtNum(r.totalInterest, 2)],
+          ["Kaikkien erien summa", fmtNum(r.totalPayments, 2)],
+          ["Kokonaiskustannus k\u00e4siraha mukaan lukien", fmtNum(r.totalCost, 2)]
+        ];
+        r.yearly.forEach(function (y) { rows.push(["Saldo vuoden j\u00e4lkeen " + y.year, fmtNum(y.balance, 2)]); });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["savings-bond"] = {
+      compute: function (v) {
+        var series = (v.series || "i") === "ee" ? "ee" : "i";
+        var g = readNums(v, [
+          { id: "amount", label: "Ostom\u00e4\u00e4r\u00e4", min: 0, allowZero: false },
+          { id: "rate", label: "Korko", min: 0, max: 20 },
+          { id: "years", label: "Pidetyt vuodet", min: 0, allowZero: false, max: 30 }
+        ], "Valitse sarja, kirjoita m\u00e4\u00e4r\u00e4, korko ja kuinka kauan obligaatiota pidet\u00e4\u00e4n, niin arvo ilmestyy t\u00e4h\u00e4n \u2014 ei painettavaa painiketta.");
+        if (!g.ok) return g;
+        var amount = g.values.amount, rate = g.values.rate, years = g.values.years;
+        var per = years * 2;
+        if (Math.abs(per - Math.round(per)) > 1e-9) return { state: "invalid", message: "\u201dPid\u00e4tetyt vuodet\u201d on oltava kokonaisina puolivuosina (0.5, 1, 1.5, 2 \u2026), koska s\u00e4\u00e4st\u00f6obligaation korko lis\u00e4t\u00e4\u00e4n kuuden kuukauden v\u00e4lein. S\u00e4\u00e4d\u00e4 sit\u00e4." };
+        if (amount > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var value = amount * Math.pow(1 + rate / 200, per);
+        var guaranteed = false;
+        if (series === "ee" && years >= 20 && value < amount * 2) { value = amount * 2; guaranteed = true; }
+        var redeem = value, penalty = 0;
+        if (years < 5) {
+          redeem = amount * Math.pow(1 + rate / 200, Math.max(0, per - 0.5));
+          if (series === "ee" && years >= 20) redeem = value;
+          penalty = value - redeem;
+        }
+        return { state: "ok", value: value, amount: amount, rate: rate, years: years, series: series,
+                 interest: value - amount, redeem: redeem, penalty: penalty, guaranteed: guaranteed };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var name = r.series === "ee" ? "Series EE" : "Series I";
+        var sentence = "A " + fmtNum(r.amount, 2) + " " + name + " obligaatio, joka ansaitsee " + fmtNum(r.rate, 2) + "% olisi arvoltaan " + fmtNum(r.value, 2) + " j\u00e4lkeen " + fmtSci(r.years) + pluralWord(r.years, " vuosi", " vuotta") + " \u2014 " + fmtNum(r.interest, 2) + " siit\u00e4 on korkoa.";
+        if (r.guaranteed) sentence += " Luku k\u00e4ytt\u00e4\u00e4 valtiovarainministeri\u00f6n takuuta, ett\u00e4 Series EE -obligaatio on arvoltaan v\u00e4hint\u00e4\u00e4n kaksinkertainen ostohintaansa n\u00e4hden 20 vuoden kohdalla, koska pelkk\u00e4 korko ei vie sit\u00e4 sinne.";
+        if (r.penalty > 0) sentence += " Ennen 5 vuotta lunastaminen menett\u00e4isi viimeisten 3 kuukauden koron, antaen " + fmtNum(r.redeem, 2) + " sen sijaan.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2), sentenceText: sentence
+        });
+        var ipct = r.value > 0 ? r.interest / r.value * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "Ansaittu korko: " + fmtNum(r.interest, 2);
+        ctx.legendB.textContent = "Laitoit sis\u00e4\u00e4n: " + fmtNum(r.amount, 2);
+        ctx.bar.setAttribute("aria-label", "Palkki, joka n\u00e4ytt\u00e4\u00e4, ett\u00e4 korko on " + fmtNum(ipct, 1) + " prosenttia obligaation arvosta");
+        var rows = [
+          ["Obligaatiosarja", name],
+          ["Ostom\u00e4\u00e4r\u00e4", fmtNum(r.amount, 2)],
+          ["K\u00e4ytetty korkoprosentti", fmtNum(r.rate, 2) + "%"],
+          ["Pidetyt vuodet", fmtSci(r.years)],
+          ["Ansaittu korko", fmtNum(r.interest, 2)],
+          ["Nykyarvo (tuloksesi)", fmtNum(r.value, 2)]
+        ];
+        if (r.guaranteed) rows.push(["20 vuoden kaksinkertaistamistakuu sovellettu", "Kyll\u00e4 \u2014 arvo nostettu tasolle " + fmtNum(r.amount * 2, 2)]);
+        if (r.penalty > 0) rows.push(["Arvo, jos lunastetaan t\u00e4n\u00e4\u00e4n (3 kuukauden korko menetetty)", fmtNum(r.redeem, 2)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["self-employed-mortgage"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "Asunnon hinta", min: 0, allowZero: false },
+          { id: "down", label: "K\u00e4siraha", min: 0 },
+          { id: "income", label: "Yritt\u00e4j\u00e4tulot (2 vuoden keskiarvo)", min: 0, allowZero: false },
+          { id: "debts", label: "Kuukausivelat", min: 0 },
+          { id: "rate", label: "Korko", min: 0, max: 30 },
+          { id: "years", label: "Laina-aika (vuotta)", min: 0, allowZero: false, max: 40 }
+        ], "Kirjoita kodin hinta, k\u00e4siraha, keskim\u00e4\u00e4r\u00e4inen yritt\u00e4j\u00e4tulosi, velat, korko ja aika, niin maksu ja suhteet ilmestyv\u00e4t t\u00e4h\u00e4n \u2014 ei painettavaa painiketta.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, income = g.values.income, debts = g.values.debts, rate = g.values.rate, years = g.values.years;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "\u201dLaina-aika (vuotta)\u201d on oltava kokonainen vuosim\u00e4\u00e4r\u00e4, kuten 15 tai 30. Sy\u00f6t\u00e4 kokonaisluku." };
+        if (down >= price) return { state: "invalid", message: "K\u00e4sirahan on oltava pienempi kuin kodin hinta, tai lainattavaa ei j\u00e4\u00e4 mit\u00e4\u00e4n. Sy\u00f6t\u00e4 pienempi k\u00e4siraha." };
+        if (price > LIMIT || income > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var pmt = monthlyPayment(loan, rate, years);
+        var mi = income / 12;
+        var front = pmt / mi * 100, back = (pmt + debts) / mi * 100;
+        var maxPmt = Math.min(0.28 * mi, 0.43 * mi - debts);
+        if (maxPmt < 0) maxPmt = 0;
+        var maxLoan = 0;
+        if (maxPmt > 0) {
+          if (rate === 0) maxLoan = maxPmt * years * 12;
+          else { var mr = rate / 100 / 12, n = years * 12; maxLoan = maxPmt * (1 - Math.pow(1 + mr, -n)) / mr; }
+        }
+        return { state: "ok", value: pmt, price: price, down: down, loan: loan, income: income, debts: debts,
+                 rate: rate, years: years, mi: mi, front: front, back: back, maxPmt: maxPmt,
+                 maxLoan: maxLoan, maxPrice: maxLoan + down, within: pmt <= maxPmt + 1e-9 };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var verdict = r.within
+          ? "Se maksu istuu 28/43-ohjeen sis\u00e4ll\u00e4, jota lainanantajat yleisesti k\u00e4ytt\u00e4v\u00e4t."
+          : "Se maksu on yli 28/43-ohjeen, jota lainanantajat yleisesti k\u00e4ytt\u00e4v\u00e4t \u2014 n\u00e4ill\u00e4 luvuilla suurin maksu ohjeen sis\u00e4ll\u00e4 on " + fmtNum(r.maxPmt, 2) + ", mik\u00e4 tukee kotia noin " + fmtNum(r.maxPrice, 2) + " k\u00e4sirahallasi.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Maksu lainasta " + fmtNum(r.loan, 2) + " korolla " + fmtNum(r.rate, 2) + "% over " + r.years + " vuotta on " + fmtNum(r.value, 2) + " kuukaudessa. Keskim\u00e4\u00e4r\u00e4ist\u00e4 kuukausituloa vastaan, joka on " + fmtNum(r.mi, 2) + " se on etup\u00e4\u00e4n suhde " + fmtNum(r.front, 2) + "% ja takap\u00e4\u00e4n suhde " + fmtNum(r.back, 2) + "%. " + verdict
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.back / 43 * 100)));
+        ctx.legendA.textContent = "Takap\u00e4\u00e4n suhde: " + fmtNum(r.back, 2) + "%";
+        ctx.legendB.textContent = "Yleinen ohjeraja: 43%";
+        ctx.bar.setAttribute("aria-label", "Palkki, joka n\u00e4ytt\u00e4\u00e4 takap\u00e4\u00e4n suhteen " + fmtNum(r.back, 2) + " prosenttia 43 prosentin ohjerajaa vastaan");
+        renderTable(ctx.breakBody, [
+          ["Asunnon hinta", fmtNum(r.price, 2)],
+          ["K\u00e4siraha", fmtNum(r.down, 2)],
+          ["Lainattu m\u00e4\u00e4r\u00e4", fmtNum(r.loan, 2)],
+          ["Kuukausier\u00e4 (tuloksesi)", fmtNum(r.value, 2)],
+          ["Keskim\u00e4\u00e4r\u00e4inen kuukausitulo (2 vuoden keskiarvo \u00f7 12)", fmtNum(r.mi, 2)],
+          ["Etuosan suhdeluku (vain er\u00e4)", fmtNum(r.front, 2) + "%"],
+          ["Takaosan suhdeluku (er\u00e4 + velat)", fmtNum(r.back, 2) + "%"],
+          ["Suurin er\u00e4 28/43-ohjeen sis\u00e4ll\u00e4", fmtNum(r.maxPmt, 2)],
+          ["Kallein asunto ohjeen sis\u00e4ll\u00e4 (k\u00e4sirahasi kanssa)", fmtNum(r.maxPrice, 2)],
+          ["28/43-ohjeen sis\u00e4ll\u00e4?", r.within ? "Kyll\u00e4" : "Ei"]
+        ]);
+      }
+    };
+
+    ENGINES["simplify"] = {
+      compute: function (v) {
+        var mode = v.mode || "fraction";
+        var raw = (v.expr == null ? "" : String(v.expr)).trim();
+        if (raw === "") return { state: "empty", message: "Kirjoita lauseke yll\u00e4 \u2014 esimerkiksi 36/48, 7/4, 12:18 tai 2x+3x \u2014 niin sievennetty muoto ilmestyy t\u00e4h\u00e4n. Valitse ensin, millainen lauseke se on." };
+        function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+        var result = null, steps = [], barPct = 100, kindLabel = "";
+        var i, m;
+        if (mode === "fraction" || mode === "mixed") {
+          m = raw.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+          var single = raw.match(/^(-?\d+)$/);
+          if (!m && !single) return { state: "invalid", message: "\u201C" + raw + "\u201d ei ole murto-osa, jonka t\u00e4m\u00e4 ty\u00f6kalu voi lukea. K\u00e4yt\u00e4 muotoa yl\u00e4/ala kokonaisluvuilla, kuten 36/48." };
+          var num = single ? parseInt(single[1], 10) : parseInt(m[1], 10);
+          var den = single ? 1 : parseInt(m[2], 10);
+          if (den === 0) return { state: "invalid", message: "Murto-osan alaosa ei voi olla 0 \u2014 nollalla jakamisella ei ole vastausta. Vaihda alaosan lukua." };
+          var d = gcd(num, den);
+          var rn = num / d, rd = den / d;
+          steps.push("Suurin yhteinen tekij\u00e4 luvuilla " + Math.abs(num) + " ja " + den + " is " + d + ".");
+          if (d > 1) steps.push("Jaa yl\u00e4- ja alaosa luvulla " + d + ": " + num + " \u00F7 " + d + " = " + rn + " ja " + den + " \u00F7 " + d + " = " + rd + ".");
+          else steps.push("Yl\u00e4- ja alaosalla ei ole yhteist\u00e4 tekij\u00e4\u00e4, joka olisi suurempi kuin 1, joten murto-osa on jo pienimmiss\u00e4 termeiss\u00e4\u00e4n.");
+          if (mode === "fraction") {
+            result = rd === 1 ? String(rn) : rn + "/" + rd;
+            barPct = rd !== 0 ? Math.max(0, Math.min(100, rn / rd * 100)) : 100;
+            kindLabel = "Murtoluku";
+          } else {
+            kindLabel = "Sekaluku";
+            if (rd === 1) { result = String(rn); steps.push("Alaosa jakaa yl\u00e4osan t\u00e4sm\u00e4lleen, joten vastaus on kokonaisluku " + rn + "."); }
+            else if (Math.abs(rn) < rd) { result = rn + "/" + rd; steps.push("Yl\u00e4osa on pienempi kuin alaosa, joten se pysyy aitona murto-osana: " + result + "."); }
+            else {
+              var whole = Math.trunc(rn / rd), rem = Math.abs(rn) % rd;
+              result = whole + " " + rem + "/" + rd;
+              steps.push("Jaa " + rn + " luvulla " + rd + ": se on " + whole + " kokonaista, ja " + rem + " j\u00e4ljelle, antaen sekaluvun " + result + ".");
+              barPct = Math.max(0, Math.min(100, (rn / rd - Math.floor(rn / rd)) * 100));
+            }
+            if (mode === "mixed" && rd !== 1 && Math.abs(rn) >= rd) { /* bar set above */ }
+            else if (mode === "mixed") barPct = Math.max(0, Math.min(100, rn / rd * 100));
+          }
+        } else if (mode === "ratio") {
+          var parts = raw.split(":");
+          if (parts.length !== 2) return { state: "invalid", message: "\u201C" + raw + "\u201d ei ole suhde, jonka t\u00e4m\u00e4 ty\u00f6kalu voi lukea. K\u00e4yt\u00e4 muotoa a:b, kuten 12:18." };
+          var a = parseFloat(parts[0]), b = parseFloat(parts[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(parts[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(parts[1]).trim()) || !isFinite(a) || !isFinite(b)) return { state: "invalid", message: "\u201C" + raw + "\u201d ei ole suhde, jonka t\u00e4m\u00e4 ty\u00f6kalu voi lukea. Molempien a:b:n puolien on oltava lukuja, kuten 12:18." };
+          if (b === 0) return { state: "invalid", message: "Suhteen toinen luku ei voi olla 0. Vaihda sit\u00e4." };
+          if (a < 0 || b < 0) return { state: "invalid", message: "T\u00e4m\u00e4 suhdety\u00f6kalu toimii positiivisilla luvuilla. Poista miinusmerkki." };
+          var scale = 1;
+          while ((Math.abs(a * scale - Math.round(a * scale)) > 1e-9 || Math.abs(b * scale - Math.round(b * scale)) > 1e-9) && scale < 1e6) scale *= 10;
+          var ai = Math.round(a * scale), bi = Math.round(b * scale);
+          var g2 = gcd(ai, bi);
+          if (scale > 1) steps.push("Kerro molemmat puolet luvulla " + scale + " poistaaksesi desimaalit: " + ai + ":" + bi + ".");
+          steps.push("Suurin yhteinen tekij\u00e4 luvuilla " + ai + " ja " + bi + " is " + g2 + ".");
+          if (g2 > 1) steps.push("Jaa molemmat puolet luvulla " + g2 + ": " + ai + " \u00F7 " + g2 + " = " + (ai / g2) + " ja " + bi + " \u00F7 " + g2 + " = " + (bi / g2) + ".");
+          result = (ai / g2) + ":" + (bi / g2);
+          barPct = (ai + bi) > 0 ? ai / (ai + bi) * 100 : 100;
+          kindLabel = "Suhdeluku";
+        } else {
+          kindLabel = "Algebra";
+          var slash = raw.match(/^([+-]?[^\/]+)\/(\d+)$/);
+          if (slash) {
+            var tm = slash[1].trim().match(/^(\d+(?:\.\d+)?)?([a-zA-Z]+)$/);
+            if (!tm) return { state: "invalid", message: "\u201C" + raw + "\u201d ei ole algebrallinen murto-osa, jonka t\u00e4m\u00e4 ty\u00f6kalu voi lukea. K\u00e4yt\u00e4 muotoa 6x/9 \u2014 termi kokonaisluvun p\u00e4\u00e4ll\u00e4." };
+            var coef = tm[1] === undefined || tm[1] === "" ? 1 : parseFloat(tm[1]);
+            var vars = tm[2], dn = parseInt(slash[2], 10);
+            if (dn === 0) return { state: "invalid", message: "Murto-osan alaosa ei voi olla 0. Vaihda sit\u00e4." };
+            if (Math.abs(coef - Math.round(coef)) > 1e-9) return { state: "invalid", message: "T\u00e4m\u00e4 ty\u00f6kalu sievent\u00e4\u00e4 kokonaislukukertoimia. K\u00e4yt\u00e4 kokonaislukua muuttujan edess\u00e4." };
+            var ci = Math.round(coef), gg = gcd(ci, dn);
+            steps.push("Suurin yhteinen tekij\u00e4 luvuilla " + ci + " ja " + dn + " is " + gg + ".");
+            if (gg > 1) steps.push("Jaa kerroin ja alaosa luvulla " + gg + ": " + ci + " \u00F7 " + gg + " = " + (ci / gg) + " ja " + dn + " \u00F7 " + gg + " = " + (dn / gg) + ".");
+            result = (dn / gg) === 1 ? (ci / gg) + vars : (ci / gg) + vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) !== 1) result = vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) === 1) result = vars;
+          } else {
+            var tokens = raw.replace(/\s+/g, "").match(/[+-]?[^+-]+/g);
+            if (!tokens) return { state: "invalid", message: "\u201C" + raw + "\u201d ei ole lauseke, jonka t\u00e4m\u00e4 ty\u00f6kalu voi lukea. K\u00e4yt\u00e4 termej\u00e4 kuten 2x+3x tai 10x-4x." };
+            var groups = {}, order = [], bad = null;
+            for (i = 0; i < tokens.length; i++) {
+              var tk = tokens[i], sign = 1;
+              if (tk.charAt(0) === "+") tk = tk.slice(1);
+              else if (tk.charAt(0) === "-") { sign = -1; tk = tk.slice(1); }
+              var mm = tk.match(/^(\d+(?:\.\d+)?)?([a-zA-Z]*)$/);
+              if (!mm || (mm[1] === undefined && mm[2] === "")) { bad = tokens[i]; break; }
+              var cf = mm[1] === undefined || mm[1] === "" ? 1 : parseFloat(mm[1]);
+              var key = mm[2] || "";
+              if (!(key in groups)) { groups[key] = 0; order.push(key); }
+              groups[key] += sign * cf;
+            }
+            if (bad !== null) return { state: "invalid", message: "\u201C" + raw + "\u201d ei ole lauseke, jonka t\u00e4m\u00e4 ty\u00f6kalu voi lukea. K\u00e4yt\u00e4 yksinkertaisia termej\u00e4 kuten 2x+3x, 10x-4x tai 3x+2y \u2014 yksi muuttuja per termi, ei sulkeita tai potensseja." };
+            var keys = order.filter(function (k) { return Math.abs(groups[k]) > 1e-12; });
+            keys.sort(function (x, y) { if (x === "") return 1; if (y === "") return -1; return x < y ? -1 : 1; });
+            if (!keys.length) result = "0";
+            else {
+              result = keys.map(function (k, ix) {
+                var c = groups[k], ac = Math.abs(c);
+                var term = k === "" ? fmtSci(ac) : (ac === 1 ? k : fmtSci(ac) + k);
+                if (ix === 0) return (c < 0 ? "-" : "") + term;
+                return (c < 0 ? " - " : " + ") + term;
+              }).join("");
+            }
+            var combined = order.filter(function (k) { return true; }).length;
+            steps.push("Ryhmittele samanlaiset termit \u2014 termit, joilla on t\u00e4sm\u00e4lleen sama muuttujaosa.");
+            steps.push("Lis\u00e4\u00e4 kertoimet jokaisen ryhm\u00e4n sis\u00e4ll\u00e4 ja pid\u00e4 muuttujaosa muuttumattomana.");
+            if (keys.length < combined) steps.push("Ryhm\u00e4t, jotka summautuvat nollaan, putoavat kokonaan pois.");
+          }
+          barPct = 100;
+        }
+        return { state: "ok", value: result, result: result, steps: steps, barPct: barPct, kindLabel: kindLabel, typed: raw };
+      },
+      format: function (r) { return r.result; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.result,
+          sentenceText: r.typed + " sievenee muotoon " + r.result + ". Alla olevat vaiheet n\u00e4ytt\u00e4v\u00e4t t\u00e4sm\u00e4lleen, miten se sinne p\u00e4\u00e4see \u2014 mit\u00e4\u00e4n ei py\u00f6ristet\u00e4 tai piiloteta."
+        });
+        renderBar(ctx.bar, r.barPct);
+        ctx.legendA.textContent = "Sievennetty: " + r.result;
+        ctx.legendB.textContent = "Kirjoitit: " + r.typed;
+        ctx.bar.setAttribute("aria-label", "Palkki sievennetylle tulokselle " + r.result);
+        var rows = r.steps.map(function (s, ix) { return ["Vaihe " + (ix + 1), s]; });
+        rows.push([r.kindLabel + " pienimmiss\u00e4 termeiss\u00e4 (tuloksesi)", r.result]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+ENGINES["iul-compound-interest"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "Aloitussumma", min: 0 }, { id: "contribution", label: "Vuosittainen maksu", min: 0 }, { id: "years", label: "Vuotta", min: 0, allowZero: false, max: 100 }, { id: "index", label: "Oletettu vuosittainen indeksituotto", min: -100, max: 100 }, { id: "cap", label: "Katto", min: 0, max: 100 }, { id: "floor", label: "Alaraja", min: 0, max: 100 }, { id: "participation", label: "Osallistumisaste", min: 0, max: 1000 }],
+          "Kirjoita aloitussumma, vuosittainen maksu, vuodet ja hyvityssäännöt, niin havainnollistettu arvo näkyy tässä \u2014 ei painettavaa painiketta.");
+        if (!g.ok) return g;
+        var p = g.values.principal, contrib = g.values.contribution, years = g.values.years;
+        var idx = g.values.index, cap = g.values.cap, floor = g.values.floor, part = g.values.participation;
+        if (floor > cap) return { state: "invalid", message: "Alaraja ei voi olla katon yläpuolella. Laske alarajaa tai nosta kattoa, niin havainnollistus näkyy tässä." };
+        var credited = Math.min(cap, Math.max(floor, idx * part / 100));
+        var fullYears = Math.floor(years), frac = years - fullYears;
+        var bal = p, paidIn = p, y;
+        for (y = 0; y < fullYears; y++) { bal = bal * (1 + credited / 100) + contrib; paidIn += contrib; }
+        if (frac > 0) { bal = bal * (1 + credited / 100 * frac) + contrib * frac; paidIn += contrib * frac; }
+        return { state: "ok", value: bal, principal: p, contrib: contrib, years: years, credited: credited, paidIn: paidIn, growth: bal - paidIn };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Kun hyvitetty korko on " + fmtPct(r.credited) + " vuodessa, " + fmtNum(r.principal, 2) + " plus " + fmtNum(r.contrib, 2) +
+            " vuodessa kasvaa " + fmtNum(r.value, 2) + " " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "vuosi", "vuotta") +
+            ". Tämä on havainnollistus siitä, miten indeksihyvitys toimii \u2014 ei vakuutustarjous eikä vakuutusneuvontaa."
+        });
+        renderBar(ctx.bar, r.value > 0 ? r.growth / r.value * 100 : 0);
+        ctx.legendA.textContent = "Hyvitetty kasvu: " + fmtNum(r.growth, 2);
+        ctx.legendB.textContent = "Raha, jonka olet laittanut sisään: " + fmtNum(r.paidIn, 2);
+        ctx.bar.setAttribute("aria-label", "Palkki näyttää hyvitetyn kasvun " + fmtNum(r.growth, 2) + " lopullisesta arvosta " + fmtNum(r.value, 2));
+        renderTable(ctx.breakBody, [
+          ["Aloitussumma", fmtNum(r.principal, 2)],
+          ["Lisätyt maksut", fmtNum(r.paidIn - r.principal, 2)],
+          ["Yhteensä laitoit sisään", fmtNum(r.paidIn, 2)],
+          ["Hyvitetty kasvu", fmtNum(r.growth, 2)],
+          ["Hyvitetty korko vuosittain", fmtPct(r.credited)],
+          ["Lopullinen arvo (tuloksesi)", fmtNum(r.value, 2)]
+        ]);
+      }
+    };
+ENGINES["reverse-compound-interest"] = {
+      compute: function (v) {
+        var mode = v.solve || "principal";
+        var emptyMsg = "Kirjoita tavoitesumma ja tuntemasi luvut, valitse ratkaistava suure, niin puuttuva luku näkyy tässä \u2014 ei painettavaa painiketta.";
+        var gF = readNums(v, [{ id: "futureValue", label: "Tavoiteltu tuleva arvo", min: 0, allowZero: false }], emptyMsg);
+        if (!gF.ok) return gF;
+        var fv = gF.values.futureValue;
+        var n = Number(v.times) || 12;
+        var p, rate, years, g;
+        if (mode === "principal") {
+          g = readNums(v, [{ id: "rate", label: "Vuosittainen korko", min: 0, max: 100 }, { id: "years", label: "Vuotta", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          rate = g.values.rate; years = g.values.years;
+          p = fv / Math.pow(1 + rate / 100 / n, n * years);
+          return { state: "ok", mode: mode, value: p, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        if (mode === "rate") {
+          g = readNums(v, [{ id: "principal", label: "Aloitussumma", min: 0, allowZero: false }, { id: "years", label: "Vuotta", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          p = g.values.principal; years = g.values.years;
+          rate = n * (Math.pow(fv / p, 1 / (n * years)) - 1) * 100;
+          return { state: "ok", mode: mode, value: rate, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        g = readNums(v, [{ id: "principal", label: "Aloitussumma", min: 0, allowZero: false }, { id: "rate", label: "Vuosittainen korko", min: 0, max: 100 }], emptyMsg);
+        if (!g.ok) return g;
+        p = g.values.principal; rate = g.values.rate;
+        if (rate <= 0) return { state: "invalid", message: "Nollakorolla raha ei koskaan kasva, joten aikaa ei voi laskea. Syötä nollaa suurempi korko." };
+        if (fv <= p) return { state: "invalid", message: "Tavoite ei ole aloitussummaa suurempi, joten laskettavaa kasviaikaa ei ole. Syötä aloitussummaa suurempi tavoite." };
+        years = Math.log(fv / p) / (n * Math.log(1 + rate / 100 / n));
+        return { state: "ok", mode: mode, value: years, principal: p, rate: rate, years: years, fv: fv, n: n };
+      },
+      format: function (r) { return r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var nText = r.n === 1 ? "kerran vuodessa" : r.n + " kertaa vuodessa";
+        var sentence;
+        if (r.mode === "principal") {
+          sentence = "Jotta saavuttaisit " + fmtNum(r.fv, 2) + " " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "vuosi", "vuotta") + " korolla " + fmtPct(r.rate) +
+            " vuodessa, korkoa korolle " + nText + ", sinun on aloitettava summalla " + fmtNum(r.principal, 2) + ".";
+        } else if (r.mode === "rate") {
+          sentence = fmtNum(r.principal, 2) + " kasvaa " + fmtNum(r.fv, 2) + " " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "vuosi", "vuotta") +
+            " vain, jos vuosikorko on " + fmtPct(r.rate) + ", korkoa korolle " + nText + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " tarvitsee " + fmtNum(r.years, 2) + " vuotta kasvaakseen " + fmtNum(r.fv, 2) + " korolla " + fmtPct(r.rate) +
+            " vuodessa, korkoa korolle " + nText + ".";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        if (r.mode === "principal") {
+          renderBar(ctx.bar, r.fv > 0 ? r.principal / r.fv * 100 : 0);
+          ctx.legendA.textContent = "Aloitussumma (tuloksesi): " + fmtNum(r.principal, 2);
+          ctx.legendB.textContent = "Tavoiteltu tuleva arvo: " + fmtNum(r.fv, 2);
+          ctx.bar.setAttribute("aria-label", "Palkki näyttää aloitussumman " + fmtNum(r.principal, 2) + " tavoitellusta tulevasta arvosta " + fmtNum(r.fv, 2));
+        } else {
+          renderBar(ctx.bar, r.fv > 0 ? (r.fv - r.principal) / r.fv * 100 : 0);
+          ctx.legendA.textContent = "Tarvittava kasvu: " + fmtNum(r.fv - r.principal, 2);
+          ctx.legendB.textContent = "Aloitussumma: " + fmtNum(r.principal, 2);
+          ctx.bar.setAttribute("aria-label", "Palkki näyttää tarvittavan kasvun " + fmtNum(r.fv - r.principal, 2) + " tavoitellusta tulevasta arvosta " + fmtNum(r.fv, 2));
+        }
+        renderTable(ctx.breakBody, [
+          ["Tavoiteltu tuleva arvo", fmtNum(r.fv, 2)],
+          ["Aloitussumma" + (r.mode === "principal" ? " (tuloksesi)" : ""), fmtNum(r.principal, 2)],
+          ["Vuosikorko" + (r.mode === "rate" ? " (tuloksesi)" : ""), fmtPct(r.rate)],
+          ["Vuotta" + (r.mode === "years" ? " (tuloksesi)" : ""), fmtNum(r.years, 2)],
+          ["Koron laskenta", r.n === 1 ? "Kerran vuodessa" : r.n + " kertaa vuodessa"]
+        ]);
+      }
+    };
+ENGINES["compound-withdrawals"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "Aloitussumma", min: 0 }, { id: "rate", label: "Vuosittainen korko", min: 0, max: 100 }, { id: "years", label: "Vuotta", min: 0, allowZero: false, max: 100 }, { id: "withdrawal", label: "Kullakin jaksolla nostettava määrä", min: 0 }],
+          "Kirjoita aloitussumma, vuosikorko, vuodet ja nostamasi määrä, niin jäljelle jäävä saldo näkyy tässä \u2014 ei painettavaa painiketta.");
+        if (!g.ok) return g;
+        var p = g.values.principal, rate = g.values.rate, years = g.values.years, w = g.values.withdrawal;
+        var n = Number(v.times) || 12;
+        var i = rate / 100 / n, periods = Math.round(n * years);
+        var bal = p, totW = 0, totI = 0, depPeriod = 0, k, interest, taken;
+        for (k = 1; k <= periods; k++) {
+          interest = bal * i; bal += interest; totI += interest;
+          taken = Math.min(w, bal); bal -= taken; totW += taken;
+          if (bal <= 0) { bal = 0; depPeriod = k; break; }
+        }
+        return { state: "ok", value: bal, principal: p, rate: rate, years: years, n: n, withdrawal: w, totW: totW, totI: totI, depPeriod: depPeriod, periods: periods };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var freq = r.n === 1 ? "joka vuosi" : r.n === 2 ? "joka puolivuosi" : r.n === 4 ? "joka vuosineljännes" : r.n === 12 ? "joka kuukausi" : "joka jakso";
+        var sentence;
+        if (r.depPeriod > 0) {
+          sentence = fmtNum(r.principal, 2) + " korolla " + fmtPct(r.rate) + " vuodessa, nostaen " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", loppuu vuonna " + Math.ceil(r.depPeriod / r.n) + " \u2014 sen jälkeen ei ole enää mitään nostettavaa. Yhteensä nostit " + fmtNum(r.totW, 2) + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " korolla " + fmtPct(r.rate) + " vuodessa, nostaen " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", jättää jäljelle " + fmtNum(r.value, 2) + " " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "vuosi", "vuotta") +
+            ". Nostit " + fmtNum(r.totW, 2) + " matkan varrella.";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, (r.totI + r.principal) > 0 ? r.totI / (r.totI + r.principal) * 100 : 0);
+        ctx.legendA.textContent = "Ansaittu korko: " + fmtNum(r.totI, 2);
+        ctx.legendB.textContent = "Aloitussumma: " + fmtNum(r.principal, 2);
+        ctx.bar.setAttribute("aria-label", "Palkki näyttää ansaitun koron " + fmtNum(r.totI, 2) + " aloitussummaan " + fmtNum(r.principal, 2));
+        var rows = [
+          ["Aloitussumma", fmtNum(r.principal, 2)],
+          ["Ansaittu korko", fmtNum(r.totI, 2)],
+          ["Yhteensä nostettu", fmtNum(r.totW, 2)],
+          ["Loppusaldo (tuloksesi)", fmtNum(r.value, 2)]
+        ];
+        if (r.depPeriod > 0) rows.push(["Raha loppuu", "Vuosi " + Math.ceil(r.depPeriod / r.n)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["metabolic-age"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "age", label: "Ikä vuosina", min: 10, max: 100 }, { id: "weight", label: "Paino kilogrammoina", min: 30, max: 300 }, { id: "height", label: "Pituus senttimetreinä", min: 100, max: 250 }],
+          "Kirjoita ikäsi, painosi ja pituutesi, niin aineenvaihdunnallinen ikäsi näkyy tässä \u2014 ei painettavaa painiketta.");
+        if (!g.ok) return g;
+        var age = g.values.age, w = g.values.weight, h = g.values.height;
+        var sex = v.sex || "male";
+        var bfRaw = (v.bodyfat === undefined || v.bodyfat === null) ? "" : String(v.bodyfat).trim();
+        var bf = null;
+        if (bfRaw !== "") {
+          bf = Number(bfRaw);
+          if (!isFinite(bf) || bf < 1 || bf > 70) return { state: "invalid", message: "\u201CKehon rasva\u201D on oltava prosentti välillä 1 ja 70, tai ruutu on jätettävä tyhjäksi. Tarkista luku ja yritä uudelleen." };
+        }
+        var c = 10 * w + 6.25 * h + (sex === "female" ? -161 : 5);
+        var bmr, method;
+        if (bf !== null) { bmr = 370 + 21.6 * (w * (1 - bf / 100)); method = "katch"; }
+        else { bmr = c - 5 * age; method = "msj"; }
+        var rawAge = (c - bmr) / 5;
+        var met = roundHalfUp(Math.max(10, Math.min(90, rawAge)), 0);
+        return { state: "ok", value: met, bmr: bmr, age: age, sex: sex, bf: bf, method: method, weight: w, height: h };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var diff = r.value - r.age;
+        var diffText = diff === 0 ? "sama kuin todellinen ikäsi" :
+          Math.abs(diff) + (Math.abs(diff) === 1 ? " vuosi " : " vuotta ") + (diff > 0 ? "vanhempi kuin todellinen ikäsi" : "nuorempi kuin todellinen ikäsi");
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0),
+          sentenceText: "Lepoaineenvaihduntasi (BMR) on noin " + fmtNum(r.bmr, 0) + " kaloria päivässä. Mifflin-St Jeor -ikäkaavalla se vastaa henkilön kulutusta, joka on " +
+            fmtNum(r.value, 0) + "-vuotias, jolla on sinun rakenteesi, joten aineenvaihdunnallinen ikäsi on noin " + fmtNum(r.value, 0) + " \u2014 " + diffText +
+            ". Se on vain arvio, ei lääketieteellinen mittaus."
+        });
+        renderBar(ctx.bar, r.value / 90 * 100);
+        ctx.legendA.textContent = "Aineenvaihdunnallinen ikä: " + fmtNum(r.value, 0) + " vuotta";
+        ctx.legendB.textContent = "Todellinen ikäsi: " + fmtNum(r.age, 0) + " vuotta";
+        ctx.bar.setAttribute("aria-label", "Palkki näyttää aineenvaihdunnallisen iän " + fmtNum(r.value, 0) + " asteikolla 90 vuoteen");
+        renderTable(ctx.breakBody, [
+          ["Todellinen ikäsi", fmtNum(r.age, 0) + " vuotta"],
+          ["Lepoaineenvaihdunta (BMR)", fmtNum(r.bmr, 0) + " kaloria päivässä"],
+          ["BMR-menetelmä", r.method === "katch" ? "Katch-McArdle (käyttää kehon rasvaasi)" : "Mifflin-St Jeor -yhtälö"],
+          ["Aineenvaihdunnallinen ikä (tuloksesi)", fmtNum(r.value, 0) + " vuotta"],
+          ["Verrattuna todelliseen ikääsi", diff === 0 ? "Sama" : Math.abs(diff) + (Math.abs(diff) === 1 ? " vuosi " : " vuotta ") + (diff > 0 ? "vanhempi" : "nuorempi")]
+        ]);
+      }
+    };
+

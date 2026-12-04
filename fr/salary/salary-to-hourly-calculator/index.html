@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">25.00</div>
-        <div class="result-sentence" id="sentence">Votre taux horaire est de 25.00 pour un salaire annuel de 52,000.00 à 40 heures par semaine pendant 52 semaines par an, dans votre propre monnaie.</div>
+        <div class="result-sentence" id="sentence">Votre taux horaire est 25.00 pour un salaire annuel de 52,000.00 à 40 heures par semaine pour 52 semaines par an, dans votre propre monnaie.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Salaire et impôt, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "bar-table", "tests": [{"label": "Taux horaire : 52,000 par an, 40 heures par semaine, 52 semaines", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "Taux horaire : 60,000 par an, 37.5 heures par semaine, 52 semaines", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "Taux horaire : 30,000 par an, 20 heures par semaine, 48 semaines", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "Saisie vide : la case du salaire laissée vide", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "vide", "expect_text": "État : vide"}, {"label": "Zéro heure : 52,000 par an à 0 heure par semaine", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "invalide", "expect_text": "Les heures ne peuvent pas être nulles, pas de résultat"}], "fields": ["salary", "heures", "semaines"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "bar-table", "tests": [{"label": "Taux horaire : 52,000 par an, 40 heures par semaine, 52 semaines", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "Taux horaire : 60,000 par an, 37.5 heures par semaine, 52 semaines", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "Taux horaire : 30,000 par an, 20 heures par semaine, 48 semaines", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "Saisie vide : la case du salaire laissée vide", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "empty", "expect_text": "État : vide"}, {"label": "Zéro heure : 52,000 par an à 0 heure par semaine", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "invalid", "expect_text": "Les heures ne peuvent pas être nulles, pas de résultat"}], "fields": ["salary", "hours", "weeks"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

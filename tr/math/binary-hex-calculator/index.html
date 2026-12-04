@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
-        <div class="result" id="result">Ondalık 255 = ikili 11111111, sekizli 377, onaltılı FF</div>
-        <div class="result-sentence" id="sentence">Ondalık 255, ikili 11111111, sekizli 377 ve onaltılı FF'dir.</div>
+        <div class="result" id="result">255 ondalık olarak = 11111111 ikili olarak, 377 sekizli olarak, FF onaltılık olarak</div>
+        <div class="result-sentence" id="sentence">255 decimal 11111111 ikili olarak, 377 sekizli olarak ve FF onaltılık olarak.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,23 +130,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: ikili biçimdeki 1 bitlerin payı">
+      <div class="bar" role="img" id="bar" aria-label="İkili biçimde 1 bitlerinin payını gösteren çubuk">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">İkili biçimde birler: 8 bitin 8'i</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">İkili biçimdeki 1 bitlerinin payı</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">İkili biçimde birler: 8 8 bit</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">İkili biçimde 1 bitlerinin payı</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>İkili</td><td class="num">11111111</td></tr>
-            <tr><td>Sekizli</td><td class="num">377</td></tr>
-            <tr><td>Ondalık</td><td class="num">255</td></tr>
-            <tr><td>Onaltılı</td><td class="num">FF</td></tr>
-            <tr><td>1 bit sayısı</td><td class="num">8</td></tr>
+            <tr><td>Binary</td><td class="num">11111111</td></tr>
+            <tr><td>Octal</td><td class="num">377</td></tr>
+            <tr><td>Decimal</td><td class="num">255</td></tr>
+            <tr><td>Hexadecimal</td><td class="num">FF</td></tr>
+            <tr><td>1 bitlerinin sayısı</td><td class="num">8</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Matematik merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "Ondalık 255", "inputs": {"val": "255", "frm": "10"}, "expect": "Ondalık 255 = ikili 11111111, sekizli 377, onaltılı FF"}, {"label": "İkili sistemde 1010", "inputs": {"val": "1010", "frm": "2"}, "expect": "Ondalık 10 = ikili 1010, sekizli 12, onaltılı A"}, {"label": "Onaltılı olarak FF", "inputs": {"val": "FF", "frm": "16"}, "expect": "Ondalık 255 = ikili 11111111, sekizli 377, onaltılı FF"}, {"label": "Sekizli sistemde 17", "inputs": {"val": "17", "frm": "8"}, "expect": "Ondalık 15 = ikili 1111, sekizli 17, onaltılı F"}, {"label": "İkili değil: 102'de 2 var; ikili buna izin vermez", "inputs": {"val": "102", "frm": "2"}, "expect_state": "hata", "expect_text": "Açık mesaj: ikili rakamlar yalnızca 0 ve 1'dir"}], "fields": ["val", "frm"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "Ondalık 255", "inputs": {"val": "255", "frm": "10"}, "expect": "Ondalık 255 = ikili 11111111, sekizli 377, onaltılı FF"}, {"label": "İkili sistemde 1010", "inputs": {"val": "1010", "frm": "2"}, "expect": "Ondalık 10 = ikili 1010, sekizli 12, onaltılı A"}, {"label": "Onaltılı olarak FF", "inputs": {"val": "FF", "frm": "16"}, "expect": "Ondalık 255 = ikili 11111111, sekizli 377, onaltılı FF"}, {"label": "Sekizli sistemde 17", "inputs": {"val": "17", "frm": "8"}, "expect": "Ondalık 15 = ikili 1111, sekizli 17, onaltılı F"}, {"label": "İkili değil: 102'de 2 var; ikili buna izin vermez", "inputs": {"val": "102", "frm": "2"}, "expect_state": "error", "expect_text": "Açık mesaj: ikili rakamlar yalnızca 0 ve 1'dir"}], "fields": ["val", "frm"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">Аренда дешевле на $34,604.63</div>
-        <div class="result-sentence" id="sentence">Покупка стоит $214,604.63 за 10 лет; аренда стоит $180,000.00. Два итога встречаются примерно через 23.63 года.</div>
+        <div class="result-sentence" id="sentence">Расходы на покупку $214,604.63 за 10 лет; аренда стоит $180,000.00. Два итога встретятся примерно через 23.63 лет.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -146,17 +146,17 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Итог более дешёвого варианта: $180,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Итог самого дорогого варианта: $214,604.63</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Итог более дешёвого выбора: $180,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Итог самого дорогого выбора: $214,604.63</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Ежемесячный платёж по ипотеке (срок 30 лет)</td><td class="num">$1,288.37</td></tr>
-            <tr><td>Общая стоимость покупки за 10 лет</td><td class="num">$214,604.63</td></tr>
-            <tr><td>Общая стоимость аренды за 10 лет</td><td class="num">$180,000.00</td></tr>
-            <tr><td>Разница</td><td class="num">$34,604.63</td></tr>
+            <tr><td>Итоговая стоимость покупки за 10 лет</td><td class="num">$214,604.63</td></tr>
+            <tr><td>Итоговая стоимость аренды за 10 лет</td><td class="num">$180,000.00</td></tr>
+            <tr><td>Difference</td><td class="num">$34,604.63</td></tr>
             <tr><td>Год безубыточности</td><td class="num">Около 23.63 лет</td></tr>
           </tbody>
         </table>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Деньги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "полоса", "tests": [{"label": "Аренда $1,500, дом $300,000, депозит $60,000, 5%, 10 лет", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "Аренда дешевле на $34,604.63"}, {"label": "Аренда $2,500, дом $200,000, депозит $40,000, 4%, 20 лет", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "Покупка дешевле на $376,672.53"}, {"label": "Аренда $1,200, дом $150,000, депозит $30,000, 6%, 5 лет", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "Аренда дешевле на $1,167.64"}, {"label": "Пустой ввод: поле аренды не заполнено", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большие суммы: аренда $50,000, дом $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "Аренда дешевле на $71,528,875,809.17"}], "fields": ["rent", "price", "deposit", "rate", "years"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "полоса", "tests": [{"label": "Аренда $1,500, дом $300,000, депозит $60,000, 5%, 10 лет", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "Аренда дешевле на $34,604.63"}, {"label": "Аренда $2,500, дом $200,000, депозит $40,000, 4%, 20 лет", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "Покупка дешевле на $376,672.53"}, {"label": "Аренда $1,200, дом $150,000, депозит $30,000, 6%, 5 лет", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "Аренда дешевле на $1,167.64"}, {"label": "Пустой ввод: поле аренды не заполнено", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большие суммы: аренда $50,000, дом $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "Аренда дешевле на $71,528,875,809.17"}], "fields": ["rent", "price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

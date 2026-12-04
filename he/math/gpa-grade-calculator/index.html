@@ -153,7 +153,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל מראה GPA 3.70 מתוך 4.00">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג ממוצע 3.70 מתוך 4.00">
         <div class="seg-a" style="width:92.5%"></div>
         <div class="seg-b"></div>
       </div>
@@ -167,10 +167,10 @@
           <tbody id="break-body">
             <tr><td>סך נקודות הזכות</td><td class="num">10</td></tr>
             <tr><td>סך נקודות ציון</td><td class="num">37.00</td></tr>
-            <tr><td>GPA (התוצאה שלך)</td><td class="num">3.70</td></tr>
-            <tr><td>קורס 1 (א', 3 נ"ז)</td><td class="num">12.00 נקודות</td></tr>
-            <tr><td>קורס 2 (ב', 3 נ"ז)</td><td class="num">9.00 נקודות</td></tr>
-            <tr><td>קורס 3 (A, 4 נ"ז)</td><td class="num">16.00 נקודות</td></tr>
+            <tr><td>ממוצע (התוצאה שלכם)</td><td class="num">3.70</td></tr>
+            <tr><td>קורס 1 (A, 3 נקודות זכות)</td><td class="num">12.00 נקודות</td></tr>
+            <tr><td>קורס 2 (B, 3 נקודות זכות)</td><td class="num">9.00 נקודות</td></tr>
+            <tr><td>קורס 3 (A, 4 נקודות זכות)</td><td class="num">16.00 נקודות</td></tr>
           </tbody>
         </table>
       </div>
@@ -252,7 +252,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז Math, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "דרגת gpa", "chart": "בר", "tests": [{"label": "א' ב-3 נ\"ז, ב' ב-3 נ\"ז, א' ב-4 נ\"ז", "inputs": {"grade1": "א", "credits1": "3", "grade2": "ב", "credits2": "3", "grade3": "א", "credits3": "4", "grade4": "", "credits4": "0"}, "expect": "3.70"}, {"label": "B ב-3 נ\"ז, ג ב-3 נ\"ז, D ב-2 נ\"ז, ו' ב-3 נ\"ז", "inputs": {"grade1": "ב", "credits1": "3", "grade2": "ג", "credits2": "3", "grade3": "ד", "credits3": "2", "grade4": "ו", "credits4": "3"}, "expect": "1.55"}, {"label": "קורס אחד: א' ב-4 נ\"ז", "inputs": {"grade1": "א", "credits1": "4", "grade2": "", "credits2": "0", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect": "4.00"}, {"label": "אין קורסים בכלל", "inputs": {"grade1": "", "credits1": "0", "grade2": "", "credits2": "0", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect_state": "לא בתוקף", "expect_text": "הוסף לפחות קורס אחד עם ציון ונקודות זכות"}, {"label": "א' ב-10 נ\"ז וב' ב-10 נ\"ז", "inputs": {"grade1": "א", "credits1": "10", "grade2": "ב", "credits2": "10", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect": "3.50"}], "fields": ["ציון 1", "קרדיטים 1", "ציון 2", "קרדיטים2", "ציון 3", "קרדיטים 3", "ציון 4", "קרדיטים 4"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "gpa-grade", "chart": "בר", "tests": [{"label": "א' ב-3 נ\"ז, ב' ב-3 נ\"ז, א' ב-4 נ\"ז", "inputs": {"grade1": "A", "credits1": "3", "grade2": "B", "credits2": "3", "grade3": "A", "credits3": "4", "grade4": "", "credits4": "0"}, "expect": "3.70"}, {"label": "B ב-3 נ\"ז, ג ב-3 נ\"ז, D ב-2 נ\"ז, ו' ב-3 נ\"ז", "inputs": {"grade1": "B", "credits1": "3", "grade2": "C", "credits2": "3", "grade3": "D", "credits3": "2", "grade4": "F", "credits4": "3"}, "expect": "1.55"}, {"label": "קורס אחד: א' ב-4 נ\"ז", "inputs": {"grade1": "A", "credits1": "4", "grade2": "", "credits2": "0", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect": "4.00"}, {"label": "אין קורסים בכלל", "inputs": {"grade1": "", "credits1": "0", "grade2": "", "credits2": "0", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect_state": "invalid", "expect_text": "הוסף לפחות קורס אחד עם ציון ונקודות זכות"}, {"label": "א' ב-10 נ\"ז וב' ב-10 נ\"ז", "inputs": {"grade1": "A", "credits1": "10", "grade2": "B", "credits2": "10", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect": "3.50"}], "fields": ["grade1", "credits1", "grade2", "credits2", "grade3", "credits3", "grade4", "credits4"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

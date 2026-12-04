@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">1,647.01</div>
-        <div class="result-sentence" id="sentence">1,000.00, yılda %5.00 ile 10 yılda, yılda 12 kez bileşiklenerek 1,647.01'e ulaşır; kendi para biriminizde.</div>
+        <div class="result-sentence" id="sentence">1,000.00 büyür: 1,647.01 10 years 5.00% yılda, bileşik 12 yılda kez, kendi para biriminizde.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: 1,647.01 gelecek değerden 647.01 kazanılan faiz">
+      <div class="bar" role="img" id="bar" aria-label="Kazanılan faiz gösteren çubuk 647.01 gelecekteki değerden 1,647.01">
         <div class="seg-a" style="width:39.28%"></div>
         <div class="seg-b"></div>
       </div>
@@ -151,7 +151,7 @@
           <tbody id="break-body">
             <tr><td>Başlangıç tutarı</td><td class="num">1,000.00</td></tr>
             <tr><td>Kazanılan faiz</td><td class="num">647.01</td></tr>
-            <tr><td>Gelecek değer (sonucunuz)</td><td class="num">1,647.01</td></tr>
+            <tr><td>Gelecekteki değer (sonucunuz)</td><td class="num">1,647.01</td></tr>
             <tr><td>Etkin yıllık oran</td><td class="num">5.12%</td></tr>
           </tbody>
         </table>
@@ -194,6 +194,9 @@
         <li><a href="/tr/money/simple-interest-calculator/">Basit Faiz Hesaplayıcı<span class="d">Bir tutar üzerinden zamanla basit faiz hesaplayın.</span><span class="u mono">calculatorly.online/money/simple-interest-calculator/</span></a></li>
         <li><a href="/tr/money/savings-goal-calculator/">Birikim Hedefi Hesaplayıcı<span class="d">Bir hedefe ulaşmak için her ay ne kadar biriktirmeniz gerektiğini hesaplayın.</span><span class="u mono">calculatorly.online/money/savings-goal-calculator/</span></a></li>
         <li><a href="/tr/money/retirement-calculator/">Emeklilik Hesaplayıcı<span class="d">Emeklilik birikiminizin ne kadar değerli olabileceğini hesaplayın.</span><span class="u mono">calculatorly.online/money/retirement-calculator/</span></a></li>
+        <li><a href="/tr/money/iul-compound-interest-calculator/">IUL Bileşik Faiz Hesaplayıcı<span class="d">Endeks kredilendirmeyi tavan, taban ve katılım oranıyla gösterin.</span><span class="u mono">calculatorly.online/money/iul-compound-interest-calculator/</span></a></li>
+        <li><a href="/tr/money/reverse-compound-interest-calculator/">Ters Bileşik Faiz Hesaplayıcı<span class="d">Bir hedefin ihtiyaç duyduğu başlangıç tutarını, oranı veya süreyi çözün.</span><span class="u mono">calculatorly.online/money/reverse-compound-interest-calculator/</span></a></li>
+        <li><a href="/tr/money/compound-interest-with-withdrawals-calculator/">Çekimlerle Bileşik Faiz Hesaplayıcı<span class="d">Her dönem para çekerken büyüme.</span><span class="u mono">calculatorly.online/money/compound-interest-with-withdrawals-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -234,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Para merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-table", "tests": [{"label": "10 yıl boyunca %5 ile 1,000, aylık bileşik", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "20 yıl boyunca %4 ile 5,000, yılda bir kez bileşik", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Sıfır faiz: %0 ile 5 yıl boyunca 2,000, 2,000 olarak kalır", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Boş girdi: başlangıç tutarı kutusu boş bırakıldı", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "boş", "expect_text": "Eyalet: boş"}, {"label": "Çok büyük değer: 10 yıl boyunca %5 ile 999,999,999,999, aylık", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["anapara", "oran", "yıl", "saatler"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-table", "tests": [{"label": "10 yıl boyunca %5 ile 1,000, aylık bileşik", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "20 yıl boyunca %4 ile 5,000, yılda bir kez bileşik", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Sıfır faiz: %0 ile 5 yıl boyunca 2,000, 2,000 olarak kalır", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Boş girdi: başlangıç tutarı kutusu boş bırakıldı", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "empty", "expect_text": "Eyalet: boş"}, {"label": "Çok büyük değer: 10 yıl boyunca %5 ile 999,999,999,999, aylık", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["principal", "rate", "years", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

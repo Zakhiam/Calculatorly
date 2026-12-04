@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">€7,200.00</div>
-        <div class="result-sentence" id="sentence">Ваш подоходный налог равен €7,200.00 в год при зарплате €50,000.00, посчитанный со стандартными налоговыми кредитами. Универсальный социальный сбор и PRSI не включены.</div>
+        <div class="result-sentence" id="sentence">Ваш подоходный налог — €7,200.00 в год при зарплате €50,000.00 , посчитанный со стандартными налоговыми кредитами. Универсальный социальный сбор и PRSI не включены.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,7 +142,7 @@
         <table>
           <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Валовая зарплата</td><td class="num">€50,000.00</td></tr>
+            <tr><td>Зарплата брутто</td><td class="num">€50,000.00</td></tr>
             <tr><td>Налоговые кредиты</td><td class="num">€4,000.00</td></tr>
             <tr><td>Подоходный налог (ваш результат)</td><td class="num">€7,200.00</td></tr>
             <tr><td>Подоходный налог в месяц</td><td class="num">€600.00</td></tr>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Зарплата и налоги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-ie", "chart": "bar-table", "tests": [{"label": "Подоходный налог: €50,000 в 2026 году", "inputs": {"salary": "50000"}, "expect": "€7,200.00"}, {"label": "Подоходный налог: €35,000 в 2026 году", "inputs": {"salary": "35000"}, "expect": "€3,000.00"}, {"label": "Подоходный налог: €120,000 в 2026 году", "inputs": {"salary": "120000"}, "expect": "€35,200.00"}, {"label": "Пустой ввод: поле зарплаты не заполнено", "inputs": {"salary": ""}, "expect_state": "пусто", "expect_text": "Штат: пусто"}, {"label": "Очень большая сумма: €999,999,999,999 в 2026", "inputs": {"salary": "999999999999"}, "expect": "€399,999,987,199.60"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-ie", "chart": "bar-table", "tests": [{"label": "Подоходный налог: €50,000 в 2026 году", "inputs": {"salary": "50000"}, "expect": "€7,200.00"}, {"label": "Подоходный налог: €35,000 в 2026 году", "inputs": {"salary": "35000"}, "expect": "€3,000.00"}, {"label": "Подоходный налог: €120,000 в 2026 году", "inputs": {"salary": "120000"}, "expect": "€35,200.00"}, {"label": "Пустой ввод: поле зарплаты не заполнено", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Штат: пусто"}, {"label": "Очень большая сумма: €999,999,999,999 в 2026", "inputs": {"salary": "999999999999"}, "expect": "€399,999,987,199.60"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sprawdzone ✓</div>
         <div class="result-label">Wynik</div>
         <div class="result" id="result">$32.88</div>
-        <div class="result-sentence" id="sentence">Faktura na $5,000.00 przy 8.00% rocznie, zapłacona 30 dni po terminie, generuje odsetki w wysokości $32.88.</div>
+        <div class="result-sentence" id="sentence">A $5,000.00 faktura przy 8.00% rocznie, płacone 30 dni opóźnienia, winien $32.88 odsetek.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan tego narzędzia:</strong> tylko jedna strona, w dziale Pensja i podatki, zbudowana ze wspólnego szablonu bez bibliotek i bez serwera. Elementy bezpieczeństwa wymagające serwera (logowanie, baza danych, zasady haseł) nie dotyczą — to statyczna strona bez logowania i bez przechowywanych danych.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 przy 8%, 30 dni opóźnienia", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 przy 10%, 90 dni opóźnienia", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Zapłacone w terminie: brak odsetek", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Puste dane: kwota pozostawiona pusta", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "Komunikat zachęty, brak wyniku, brak NaN"}, {"label": "Zapłacone przed terminem", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "Data płatności jest przed terminem, więc nie należą się odsetki za opóźnienie."}], "fields": ["kwota", "rate", "due", "paid"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 przy 8%, 30 dni opóźnienia", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 przy 10%, 90 dni opóźnienia", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Zapłacone w terminie: brak odsetek", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Puste dane: kwota pozostawiona pusta", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "Komunikat zachęty, brak wyniku, brak NaN"}, {"label": "Zapłacone przed terminem", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "Data płatności jest przed terminem, więc nie należą się odsetki za opóźnienie."}], "fields": ["amount", "rate", "due", "paid"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -127,7 +127,7 @@ fixedPay: fPay, varPay: vPay,
 fixedTotal: fPay * months, varTotal: vPay * months };
 },
 format: function (r) {
-if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "Cả hai khoản vay tốn như nhau: $" + fmtNum(r.fixedTotal, 2) + " tổng cộng.";
+if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "Cả hai khoản vay tốn như nhau: tổng cộng $" + fmtNum(r.fixedTotal, 2) + ".";
 if (r.fixedTotal < r.varTotal) return "Cố định rẻ hơn $" + fmtNum(r.varTotal - r.fixedTotal, 2);
 return "Biến đổi rẻ hơn $" + fmtNum(r.fixedTotal - r.varTotal, 2);
 },
@@ -232,7 +232,7 @@ var bt = v.b_salary + v.b_bonus + v.b_benefits;
 return { state: "ok", aTotal: at, bTotal: bt, a: v, b: v };
 },
 format: function (r) {
-if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "Cả hai đề nghị đều bằng nhau: $" + fmtNum(r.aTotal, 2) + " mỗi.";
+if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "Cả hai đề nghị bằng nhau: mỗi đề nghị $" + fmtNum(r.aTotal, 2) + ".";
 if (r.aTotal > r.bTotal) return "Đề nghị A tốt hơn $" + fmtNum(r.aTotal - r.bTotal, 2);
 return "Đề nghị B tốt hơn $" + fmtNum(r.bTotal - r.aTotal, 2);
 },
@@ -427,7 +427,7 @@ if (/[0-9]/.test(pw)) { pool += 10; hasDigit = true; }
 if (/[^a-zA-Z0-9]/.test(pw)) { pool += 33; hasSymbol = true; }
 var entropy = pw.length * Math.log(pool) / Math.log(2);
 var bits = wholeHalfUp(entropy);
-var band = entropy < 28 ? "Rất yếu" : (entropy < 36 ? "Weak" : (entropy < 60 ? "Fair" : (entropy < 80 ? "Strong" : "Rất mạnh")));
+var band = entropy < 28 ? "Rất yếu" : (entropy < 36 ? "Yếu" : (entropy < 60 ? "Khá" : (entropy < 80 ? "Mạnh" : "Rất mạnh")));
 var crackSec = Math.pow(2, entropy - 1) / 10000000000;
 return { state: "ok", length: pw.length, pool: pool, bits: bits, band: band,
 crackSec: crackSec, hasLower: hasLower, hasUpper: hasUpper,
@@ -577,7 +577,7 @@ var uk = s - ukTax(s) - ukNI(s);
 var us = s - usTax(s) - usFica(s).total;
 var au = s - auTax(s) - auLevy(s);
 var ca = s - caTax(s) - caCpp(s).total - caEi(s);
-var rows = [["UK", "£", uk], ["USA", "$", us], ["Australia", "A$", au], ["Canada", "C$", ca]];
+var rows = [["UK", "£", uk], ["Mỹ", "$", us], ["Úc", "A$", au], ["Canada", "C$", ca]];
 var best = rows[0];
 for (var i = 1; i < rows.length; i++) if (rows[i][2] > best[2]) best = rows[i];
 return { state: "ok", salary: s, uk: uk, us: us, au: au, ca: ca, best: best };
@@ -904,7 +904,7 @@ var tiles = Math.ceil(v.area / tileArea * (1 + v.waste / 100) - 1e-9);
 return { state: "ok", area: v.area, tileArea: tileArea, tiles: tiles,
 boxes: Math.ceil(tiles / 10 - 1e-9) };
 },
-format: function (r) { return r.tiles + " gạch"; },
+format: function (r) { return r.tiles + " viên gạch"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -990,3 +990,91 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "Tuổi của chó (năm)", min: 0, allowZero: false, max: 30 }
+        ], "Nhập tuổi của chó theo năm và tuổi tương đương theo năm người sẽ hiện ở đây — không cần nhấn nút.");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "Theo công thức logarit, một chú chó " + fmtSci(r.age) + " tuổi khoảng " + fmtNum(r.log, 0) + " theo năm người. Bảng kích thước cho " + fmtNum(r.table, 0) + " cho chó cỡ " + r.size + ". Quy tắc cũ “nhân với 7” sẽ nói " + fmtNum(r.myth, 0) + " — đó là một quan niệm sai, vì chó trải qua hai năm đầu rất nhanh rồi già đi chậm hơn nhiều."
+          : "Một chú chó con " + fmtSci(r.age) + " tuổi khoảng " + fmtNum(r.table, 0) + " theo năm người trên bảng kích thước (năm đầu tiên của chó khoảng 15 năm người). Công thức logarit chỉ áp dụng từ 1 tuổi trở lên. Quy tắc cũ “nhân với 7” sẽ nói " + fmtNum(r.myth, 0) + " — đó là một quan niệm sai, vì chó trưởng thành nhanh hơn thế nhiều khi còn nhỏ.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + " năm người",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "Năm người: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "Năm chó: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "Thanh hiển thị " + fmtNum(r.value, 0) + " năm người trên thang đến 100");
+        var rows = [
+          ["Tuổi của chó", fmtSci(r.age) + pluralWord(r.age, " năm", " năm")],
+          ["Năm người, công thức logarit (kết quả của bạn)", r.log !== null ? fmtNum(r.log, 0) : "Áp dụng từ 1 tuổi trở lên"],
+          ["Năm người, bảng kích thước — chó nhỏ", fmtNum(r.small, 0)],
+          ["Năm người, bảng kích thước — chó trung bình", fmtNum(r.medium, 0)],
+          ["Năm người, bảng kích thước — chó lớn", fmtNum(r.large, 0)],
+          ["Quy tắc 7 năm cũ (một quan niệm sai)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "Chọn một ngày ở trên và pha mặt trăng cho đêm đó sẽ hiện ở đây — không cần nhấn nút." };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "Không đọc được ngày đó. Vui lòng chọn lại ngày." };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["Trăng mới", "Trăng lưỡi liềm đầu tháng", "Trăng thượng huyền", "Trăng khuyết đầu tháng", "Trăng tròn", "Trăng khuyết cuối tháng", "Trăng hạ huyền", "Trăng lưỡi liềm cuối tháng"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "Vào " + fmtDateLong(r.date) + " mặt trăng là " + r.name + ", " + fmtNum(r.age, 1) + " ngày trong chu kỳ 29.53 ngày của nó và được chiếu sáng " + fmtNum(r.illum, 0) + "%. Trăng mới tiếp theo là " + fmtDateLong(r.nextNew) + " và trăng tròn tiếp theo là " + fmtDateLong(r.nextFull) + "."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "Được mặt trời chiếu sáng: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "Tuổi trăng: " + fmtNum(r.age, 1) + " ngày";
+        ctx.bar.setAttribute("aria-label", "Thanh hiển thị " + fmtNum(r.illum, 0) + " phần trăm mặt trăng được chiếu sáng");
+        renderTable(ctx.breakBody, [
+          ["Pha mặt trăng (kết quả của bạn)", r.name],
+          ["Độ chiếu sáng", fmtNum(r.illum, 1) + "%"],
+          ["Tuổi trăng", fmtNum(r.age, 1) + " ngày"],
+          ["Trăng mới tiếp theo", fmtDateLong(r.nextNew)],
+          ["Trăng tròn tiếp theo", fmtDateLong(r.nextFull)],
+          ["Ngày đã kiểm tra", fmtDateLong(r.date)]
+        ]);
+      }
+    };
+

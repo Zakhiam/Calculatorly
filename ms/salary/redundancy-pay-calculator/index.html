@@ -139,7 +139,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Minggu gaji: 12.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Kebanyakan sesiapa boleh dapat: 30 minggu</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Paling banyak sesiapa boleh dapat: 30 minggu</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Gaji dan Cukai, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "bar-table", "tests": [{"label": "Umur 45, 10 tahun, £600 seminggu", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "Umur 30, 8 tahun, £800 seminggu (dihadkan pada £751)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "Umur 20, 2 tahun, £400 seminggu", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "Input kosong: tahun dibiarkan kosong", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "kosong", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Kurang daripada 2 tahun perkhidmatan", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "julat", "expect_text": "Bayaran pemberhentian berkanun memerlukan sekurang-kurangnya 2 tahun perkhidmatan penuh."}], "fields": ["umur", "tahun", "weekly_pay"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "bar-table", "tests": [{"label": "Umur 45, 10 tahun, £600 seminggu", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "Umur 30, 8 tahun, £800 seminggu (dihadkan pada £751)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "Umur 20, 2 tahun, £400 seminggu", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "Input kosong: tahun dibiarkan kosong", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "empty", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Kurang daripada 2 tahun perkhidmatan", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "range", "expect_text": "Bayaran pemberhentian berkanun memerlukan sekurang-kurangnya 2 tahun perkhidmatan penuh."}], "fields": ["age", "years", "weekly_pay"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

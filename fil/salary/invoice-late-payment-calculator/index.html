@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">$32.88</div>
-        <div class="result-sentence" id="sentence">Ang $5,000.00 invoice sa 8.00% kada taon, na binayaran 30 araw na late, ay may utang na $32.88 na interes.</div>
+        <div class="result-sentence" id="sentence">A $5,000.00 invoice sa 8.00% sa isang taon, binayaran 30 araw na huli, may utang na $32.88 sa interes.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,12 +137,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng mga araw na late sa isang taon">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng mga araw na huli mula sa isang taon">
         <div class="seg-a" style="width:8.22%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Mga araw na late: 30</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Mga araw na huli: 30</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Interes: $32.88</span></span>
       </div>
       <div class="table-scroll">
@@ -151,8 +151,8 @@
           <tbody id="break-body">
             <tr><td>Halaga ng invoice</td><td class="num">$5,000.00</td></tr>
             <tr><td>Taunang interest rate</td><td class="num">8.00%</td></tr>
-            <tr><td>Mga araw na late</td><td class="num">30</td></tr>
-            <tr><td>Interes na dapat bayaran (ang iyong resulta)</td><td class="num">$32.88</td></tr>
+            <tr><td>Mga araw na huli</td><td class="num">30</td></tr>
+            <tr><td>Interes na utang (ang iyong resulta)</td><td class="num">$32.88</td></tr>
             <tr><td>Kabuuang babayaran (invoice + interes)</td><td class="num">$5,032.88</td></tr>
           </tbody>
         </table>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Salary and Tax hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 sa 8%, 30 araw na late", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 sa 10%, 90 araw na late", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Binayaran sa due date: walang interes", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Bakanteng input: blangko ang halaga", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "bakante", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Binayaran bago ang due date", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "Ang petsa ng bayad ay bago ang due date, kaya walang late interest na dapat bayaran."}], "fields": ["halaga", "rate", "due", "paid"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 sa 8%, 30 araw na late", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 sa 10%, 90 araw na late", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Binayaran sa due date: walang interes", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Bakanteng input: blangko ang halaga", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Binayaran bago ang due date", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "Ang petsa ng bayad ay bago ang due date, kaya walang late interest na dapat bayaran."}], "fields": ["amount", "rate", "due", "paid"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

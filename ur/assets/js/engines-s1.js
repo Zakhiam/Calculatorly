@@ -1125,3 +1125,671 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+ENGINES["dividend"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "shares", label: "Number of shares", min: 0, allowZero: false }, { id: "price", label: "Share price", min: 0, allowZero: false }, { id: "div", label: "Yearly dividend per share", min: 0 }, { id: "divgrowth", label: "Dividend growth a year", min: -90, max: 100 }, { id: "pricegrowth", label: "Share price growth a year", min: -90, max: 100 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 50 }, { id: "tax", label: "Dividend tax rate", min: 0, max: 100 }],
+          "Type the shares, price, dividend and years and the projection appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var shares = g.values.shares, price = g.values.price, div = g.values.div;
+        var dg = g.values.divgrowth, pg = g.values.pricegrowth, years = g.values.years, tax = g.values.tax;
+        if (years !== Math.floor(years)) {
+          return { state: "invalid", message: "\u201CYears\u201D must be a whole number of years, because dividends here are paid once a year. Please enter a whole number." };
+        }
+        var reinvest = (v.reinvest || "reinvest") !== "cash";
+        var startShares = shares, startPrice = price, startValue = shares * price;
+        var totalDiv = 0, finalYearDiv = 0, rows = [];
+        for (var y = 1; y <= years; y++) {
+          var gross = shares * div;
+          var net = gross * (1 - tax / 100);
+          totalDiv += net;
+          finalYearDiv = gross;
+          if (reinvest) shares += net / price;
+          rows.push({ year: y, gross: gross, net: net, sharesEnd: shares });
+          div *= (1 + dg / 100);
+          price *= (1 + pg / 100);
+        }
+        var endValue = shares * price;
+        var yoc = startValue > 0 ? finalYearDiv / startValue * 100 : 0;
+        return { state: "ok", value: endValue, startShares: startShares, startPrice: startPrice, startValue: startValue,
+                 endShares: shares, endPrice: price, totalDiv: totalDiv, finalYearDiv: finalYearDiv, yoc: yoc,
+                 years: years, reinvest: reinvest, tax: tax, rows: rows };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: fmtNum(r.startShares, 2) + " شیئرز " + fmtNum(r.startValue, 2) + " میں خریدے گئے " + fmtNum(r.value, 2) +
+            " میں " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "سال", "سال") + " کے ہو سکتے ہیں، ادا کرتے ہوئے " + fmtNum(r.totalDiv, 2) +
+            " in dividends after tax along the way, in your own currency. Dividends and prices are your own assumptions, not a promise."
+        });
+        var growth = r.value - r.startValue;
+        renderBar(ctx.bar, r.value > 0 ? Math.max(0, growth) / r.value * 100 : 0);
+        ctx.legendA.textContent = "قدر میں نمو: " + fmtNum(growth, 2);
+        ctx.legendB.textContent = "ابتدائی قدر: " + fmtNum(r.startValue, 2);
+        ctx.bar.setAttribute("aria-label", "Bar showing growth in value " + fmtNum(growth, 2) + " out of the end value " + fmtNum(r.value, 2));
+        var rows = [
+          ["Starting value (" + fmtNum(r.startShares, 2) + " shares at " + fmtNum(r.startPrice, 2) + ")", fmtNum(r.startValue, 2)],
+          ["موصول کل ڈیویڈنڈز (ٹیکس کے بعد)", fmtNum(r.totalDiv, 2)],
+          ["آخر میں شیئرز", fmtNum(r.endShares, 2)],
+          ["Share price at the end", fmtNum(r.endPrice, 2)],
+          ["End portfolio value (your result)", fmtNum(r.value, 2)],
+          ["آخری سال میں ڈیویڈنڈ آمدنی (ٹیکس سے پہلے)", fmtNum(r.finalYearDiv, 2)],
+          ["Yield on cost (final-year dividend \u00F7 starting value)", fmtPct(r.yoc)]
+        ];
+        r.rows.forEach(function (row) {
+          rows.push(["Year " + row.year + " dividend (after tax)", fmtNum(row.net, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-yield"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "div", label: "Yearly dividend per share", min: 0 }, { id: "price", label: "Share price", min: 0, allowZero: false }],
+          "Type the yearly dividend per share and the share price and the yield appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var div = g.values.div, price = g.values.price;
+        var y = div / price * 100;
+        return { state: "ok", value: y, div: div, price: price, yearly100: div * 100, monthly100: div * 100 / 12 };
+      },
+      format: function (r) { return fmtPct(r.value); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtPct(r.value),
+          sentenceText: "ڈیویڈنڈ " + fmtNum(r.div, 2) + " سال میں شیئر پر جس کی قیمت " + fmtNum(r.price, 2) +
+            " ہے ڈیویڈنڈ پیداوار " + fmtPct(r.value) + "۔ سو شیئرز ادا کریں گے " + fmtNum(r.yearly100, 2) +
+            " a year, about " + fmtNum(r.monthly100, 2) + " a month, in your own currency."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 10 * 100)));
+        ctx.legendA.textContent = "ڈیویڈنڈ پیداوار: " + fmtPct(r.value);
+        ctx.legendB.textContent = "شیئر قیمت: " + fmtNum(r.price, 2);
+        ctx.bar.setAttribute("aria-label", "بار جو ڈیویڈنڈ پیداوار دکھاتا ہے " + fmtPct(r.value) + " 10% تک کے پیمانے پر");
+        var rows = [
+          ["Yearly dividend per share", fmtNum(r.div, 2)],
+          ["Share price", fmtNum(r.price, 2)],
+          ["Dividend yield (your result)", fmtPct(r.value)],
+          ["100 شیئرز سے سالانہ ڈیویڈنڈ", fmtNum(r.yearly100, 2)],
+          ["100 شیئرز سے اوسط ماہانہ آمدنی", fmtNum(r.monthly100, 2)]
+        ];
+        [2, 4, 6, 8, 10].forEach(function (target) {
+          rows.push(["Dividend per share needed for a " + target + "% yield at this price", fmtNum(r.price * target / 100, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-tax"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "amount", label: "ڈیویڈنڈ رقم", min: 0, allowZero: false }],
+          "Type the dividend amount and pick the country and rates, and the tax appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var amount = g.values.amount;
+        var country = (v.country || "us") === "ca" ? "ca" : "us";
+        if (country === "us") {
+          var rate = Number(v.usrate) || 0;
+          var qualified = (v.ustype || "qualified") !== "nonqualified";
+          var base = amount * rate / 100;
+          var niit = (v.niit || "no") === "yes" ? amount * 0.038 : 0;
+          var tax = base + niit;
+          return { state: "ok", value: tax, country: country, amount: amount, tax: tax, after: amount - tax,
+                   rate: rate, qualified: qualified, niit: niit };
+        }
+        var eligible = String(v.catype || "eligible") !== "noneligible";
+        var crate = Number(v.carate) || 0;
+        var factor = eligible ? 1.38 : 1.15;
+        var taxable = amount * factor;
+        var fed = taxable * crate / 100;
+        var credit = taxable * (eligible ? 0.150198 : 0.090301);
+        var net = Math.max(0, fed - credit);
+        return { state: "ok", value: net, country: country, amount: amount, tax: net, after: amount - net,
+                 eligible: eligible, crate: crate, taxable: taxable, fed: fed, credit: credit };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var rows;
+        if (r.country === "us") {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "امریکی وفاقی ٹیکس " + fmtNum(r.amount, 2) + " " + (r.qualified ? "qualified" : "non-qualified") +
+              " dividend at " + fmtNum(r.rate, 2) + "%" + (r.niit > 0 ? ", plus the 3.8% net investment income tax," : "") +
+              " ہے " + fmtNum(r.tax, 2) + "، بچتا ہے " + fmtNum(r.after, 2) + " after tax, in US dollars. State tax is not included."
+          });
+          rows = [
+            ["ڈیویڈنڈ رقم", fmtNum(r.amount, 2)],
+            ["ڈیویڈنڈ قسم", r.qualified ? "Qualified" : "Non-qualified"],
+            ["آپ کی منتخب وفاقی شرح", fmtPct(r.rate)],
+            ["اس شرح پر وفاقی ٹیکس", fmtNum(r.amount * r.rate / 100, 2)],
+            ["خالص سرمایہ کاری آمدنی ٹیکس (3.8%)", fmtNum(r.niit, 2)],
+            ["Total federal tax (your result)", fmtNum(r.tax, 2)],
+            ["ٹیکس کے بعد بچا ڈیویڈنڈ", fmtNum(r.after, 2)]
+          ];
+        } else {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "کینیڈین وفاقی ٹیکس " + fmtNum(r.amount, 2) + " " + (r.eligible ? "eligible" : "non-eligible") +
+              " dividend at a " + fmtNum(r.crate, 2) + "% federal marginal rate is " + fmtNum(r.tax, 2) +
+              " after the federal dividend tax credit, leaving " + fmtNum(r.after, 2) + " after federal tax, in Canadian dollars. Provincial tax and the provincial credit are not included."
+          });
+          rows = [
+            ["ڈیویڈنڈ رقم", fmtNum(r.amount, 2)],
+            ["ڈیویڈنڈ قسم", r.eligible ? "Eligible" : "Non-eligible"],
+            ["گراس اپ شدہ (قابل ٹیکس) رقم", fmtNum(r.taxable, 2)],
+            ["Federal tax before the credit", fmtNum(r.fed, 2)],
+            ["وفاقی ڈیویڈنڈ ٹیکس کریڈٹ", "\u2212" + fmtNum(r.credit, 2)],
+            ["Net federal tax (your result)", fmtNum(r.tax, 2)],
+            ["Dividend left after federal tax", fmtNum(r.after, 2)]
+          ];
+        }
+        renderBar(ctx.bar, r.amount > 0 ? r.tax / r.amount * 100 : 0);
+        ctx.legendA.textContent = "ٹیکس: " + fmtNum(r.tax, 2);
+        ctx.legendB.textContent = "آپ رکھتے ہیں: " + fmtNum(r.after, 2);
+        ctx.bar.setAttribute("aria-label", "بار جو ٹیکس دکھاتا ہے " + fmtNum(r.tax, 2) + " ڈیویڈنڈ میں سے " + fmtNum(r.amount, 2));
+        renderTable(ctx.breakBody, rows);
+      },
+      init: function (ctx) {
+        var countryEl = ctx.inputs.country;
+        if (!countryEl) return;
+        var groups = { us: ["ustype", "usrate", "niit"], ca: ["catype", "carate"] };
+        var sync = function () {
+          var c = countryEl.value === "ca" ? "ca" : "us";
+          ["us", "ca"].forEach(function (k) {
+            groups[k].forEach(function (id) {
+              var el = ctx.inputs[id];
+              if (!el) return;
+              var wrap = el.closest ? el.closest(".field") : null;
+              if (wrap) wrap.style.display = (k === c) ? "" : "none";
+            });
+          });
+        };
+        countryEl.addEventListener("change", function () { sync(); if (ctx.rerender) ctx.rerender(); });
+        sync();
+      }
+    };
+    ENGINES["boat-loan"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "کشتی کی قیمت", min: 0, allowZero: false },
+          { id: "down", label: "پیشگی ادائیگی", min: 0 },
+          { id: "years", label: "قرض کی مدت (سال)", min: 0, allowZero: false, max: 30 },
+          { id: "apr", label: "شرح سود (APR)", min: 0, max: 40 }
+        ], "کشتی کی قیمت، پیشگی ادائیگی، مدت اور شرح لکھیں اور ماہانہ ادائیگی یہاں ظاہر ہوتی ہے — کوئی بٹن دبانا نہیں۔");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, years = g.values.years, apr = g.values.apr;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "«قرض کی مدت (سال)» پورے سالوں کی تعداد ہونی چاہیے، جیسے 5 یا 10۔ براہ کرم پورا عدد درج کریں۔" };
+        if (down >= price) return { state: "invalid", message: "پیشگی ادائیگی کشتی کی قیمت سے کم ہونی چاہیے، ورنہ ادھار لینے کے لیے کچھ نہیں بچتا۔ براہ کرم کم پیشگی ادائیگی درج کریں۔" };
+        if (price > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var s = amortSchedule(loan, apr, years);
+        var totalPayments = s.payment * years * 12;
+        return { state: "ok", value: s.payment, price: price, down: down, loan: loan, years: years, apr: apr,
+                 totalInterest: s.totalInterest, totalPayments: totalPayments, totalCost: down + totalPayments, yearly: s.yearly };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "قرض لینا " + fmtNum(r.loan, 2) + " سے زیادہ " + r.years + pluralWord(r.years, " سال", " years") + " پر " + fmtNum(r.apr, 2) + "% کی لاگت آتی ہے " + fmtNum(r.value, 2) + " ماہانہ۔ صرف سود بنتا ہے " + fmtNum(r.totalInterest, 2) + "، لہٰذا کشتی کی لاگت ہے " + fmtNum(r.totalCost, 2) + " آپ کی پیشگی ادائیگی سمیت کل ملا کر۔"
+        });
+        var ipct = r.totalPayments > 0 ? r.totalInterest / r.totalPayments * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "سود: " + fmtNum(r.totalInterest, 2);
+        ctx.legendB.textContent = "ادا کیا گیا قرض: " + fmtNum(r.loan, 2);
+        ctx.bar.setAttribute("aria-label", "سود دکھانے والا بار ہے " + fmtNum(ipct, 1) + " فیصد، اس سب کا جو آپ قرض دہندہ کو ادا کرتے ہیں");
+        var rows = [
+          ["کشتی کی قیمت", fmtNum(r.price, 2)],
+          ["پیشگی ادائیگی", fmtNum(r.down, 2)],
+          ["ادھار کی رقم", fmtNum(r.loan, 2)],
+          ["ماہانہ ادائیگی (آپ کا نتیجہ)", fmtNum(r.value, 2)],
+          ["قرض پر کل سود", fmtNum(r.totalInterest, 2)],
+          ["تمام ادائیگیوں کا مجموعہ", fmtNum(r.totalPayments, 2)],
+          ["پیشگی ادائیگی سمیت کل لاگت", fmtNum(r.totalCost, 2)]
+        ];
+        r.yearly.forEach(function (y) { rows.push(["سال کے بعد باقی بیلنس " + y.year, fmtNum(y.balance, 2)]); });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["savings-bond"] = {
+      compute: function (v) {
+        var series = (v.series || "i") === "ee" ? "ee" : "i";
+        var g = readNums(v, [
+          { id: "amount", label: "خریداری کی رقم", min: 0, allowZero: false },
+          { id: "rate", label: "شرح سود", min: 0, max: 20 },
+          { id: "years", label: "رکھے گئے سال", min: 0, allowZero: false, max: 30 }
+        ], "ایک سیریز منتخب کریں، رقم، شرح اور بانڈ کتنی دیر رکھا جائے لکھیں اور مالیت یہاں ظاہر ہوتی ہے — کوئی بٹن دبانا نہیں۔");
+        if (!g.ok) return g;
+        var amount = g.values.amount, rate = g.values.rate, years = g.values.years;
+        var per = years * 2;
+        if (Math.abs(per - Math.round(per)) > 1e-9) return { state: "invalid", message: "«رکھے گئے سال» پورے نصف سالوں میں ہونے چاہئیں (0.5, 1, 1.5, 2 …) کیونکہ بچت بانڈ کا سود ہر چھ ماہ میں شامل ہوتا ہے۔ براہ کرم اسے درست کریں۔" };
+        if (amount > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var value = amount * Math.pow(1 + rate / 200, per);
+        var guaranteed = false;
+        if (series === "ee" && years >= 20 && value < amount * 2) { value = amount * 2; guaranteed = true; }
+        var redeem = value, penalty = 0;
+        if (years < 5) {
+          redeem = amount * Math.pow(1 + rate / 200, Math.max(0, per - 0.5));
+          if (series === "ee" && years >= 20) redeem = value;
+          penalty = value - redeem;
+        }
+        return { state: "ok", value: value, amount: amount, rate: rate, years: years, series: series,
+                 interest: value - amount, redeem: redeem, penalty: penalty, guaranteed: guaranteed };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var name = r.series === "ee" ? "Series EE" : "Series I";
+        var sentence = "A " + fmtNum(r.amount, 2) + " " + name + " بانڈ جو کما رہا ہے " + fmtNum(r.rate, 2) + "% کی مالیت ہوگی " + fmtNum(r.value, 2) + " کے بعد " + fmtSci(r.years) + pluralWord(r.years, " سال", " years") + " \u2014 " + fmtNum(r.interest, 2) + " اس میں سے سود ہے۔";
+        if (r.guaranteed) sentence += " یہ اعداد خزانے کی اس ضمانت کا استعمال کرتے ہیں کہ Series EE بانڈ 20 سال میں کم از کم اس کی خریداری قیمت سے دوگنا ہوگا، کیونکہ شرح اکیلی اسے وہاں نہیں پہنچاتی۔";
+        if (r.penalty > 0) sentence += " 5 سال سے پہلے کیش کرانے پر آخری 3 ماہ کا سود ضبط ہو جائے گا، اور ملے گا " + fmtNum(r.redeem, 2) + " اس کے بجائے۔";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2), sentenceText: sentence
+        });
+        var ipct = r.value > 0 ? r.interest / r.value * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "کمایا گیا سود: " + fmtNum(r.interest, 2);
+        ctx.legendB.textContent = "آپ نے درج کیا: " + fmtNum(r.amount, 2);
+        ctx.bar.setAttribute("aria-label", "سود دکھانے والا بار ہے " + fmtNum(ipct, 1) + " فیصد، بانڈ کی مالیت کا");
+        var rows = [
+          ["بانڈ سیریز", name],
+          ["خریداری کی رقم", fmtNum(r.amount, 2)],
+          ["استعمال شدہ شرح سود", fmtNum(r.rate, 2) + "%"],
+          ["رکھے گئے سال", fmtSci(r.years)],
+          ["سود کمایا", fmtNum(r.interest, 2)],
+          ["موجودہ مالیت (آپ کا نتیجہ)", fmtNum(r.value, 2)]
+        ];
+        if (r.guaranteed) rows.push(["20 سالہ دوگنا ہونے کی ضمانت لاگو کی گئی", "ہاں — مالیت بڑھا کر " + fmtNum(r.amount * 2, 2)]);
+        if (r.penalty > 0) rows.push(["اگر آج کیش کرایا جائے تو مالیت (3 ماہ کا سود ضبط)", fmtNum(r.redeem, 2)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["self-employed-mortgage"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "گھر کی قیمت", min: 0, allowZero: false },
+          { id: "down", label: "پیشگی ادائیگی", min: 0 },
+          { id: "income", label: "خود روزگار آمدنی (2 سالہ اوسط)", min: 0, allowZero: false },
+          { id: "debts", label: "ماہانہ قرضے", min: 0 },
+          { id: "rate", label: "شرح سود", min: 0, max: 30 },
+          { id: "years", label: "قرض کی مدت (سال)", min: 0, allowZero: false, max: 40 }
+        ], "گھر کی قیمت، پیشگی ادائیگی، آپ کی اوسط خود روزگار آمدنی، قرضے، شرح اور مدت لکھیں اور ادائیگی اور تناسب یہاں ظاہر ہوتے ہیں — کوئی بٹن دبانا نہیں۔");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, income = g.values.income, debts = g.values.debts, rate = g.values.rate, years = g.values.years;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "«قرض کی مدت (سال)» پورے سالوں کی تعداد ہونی چاہیے، جیسے 15 یا 30۔ براہ کرم پورا عدد درج کریں۔" };
+        if (down >= price) return { state: "invalid", message: "پیشگی ادائیگی گھر کی قیمت سے کم ہونی چاہیے، ورنہ ادھار لینے کے لیے کچھ نہیں بچتا۔ براہ کرم کم پیشگی ادائیگی درج کریں۔" };
+        if (price > LIMIT || income > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var pmt = monthlyPayment(loan, rate, years);
+        var mi = income / 12;
+        var front = pmt / mi * 100, back = (pmt + debts) / mi * 100;
+        var maxPmt = Math.min(0.28 * mi, 0.43 * mi - debts);
+        if (maxPmt < 0) maxPmt = 0;
+        var maxLoan = 0;
+        if (maxPmt > 0) {
+          if (rate === 0) maxLoan = maxPmt * years * 12;
+          else { var mr = rate / 100 / 12, n = years * 12; maxLoan = maxPmt * (1 - Math.pow(1 + mr, -n)) / mr; }
+        }
+        return { state: "ok", value: pmt, price: price, down: down, loan: loan, income: income, debts: debts,
+                 rate: rate, years: years, mi: mi, front: front, back: back, maxPmt: maxPmt,
+                 maxLoan: maxLoan, maxPrice: maxLoan + down, within: pmt <= maxPmt + 1e-9 };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var verdict = r.within
+          ? "یہ ادائیگی اس 28/43 رہنمائی کے اندر ہے جو قرض دہندگان عام طور پر استعمال کرتے ہیں۔"
+          : "یہ ادائیگی اس 28/43 رہنمائی سے زیادہ ہے جو قرض دہندگان عام طور پر استعمال کرتے ہیں — ان اعداد پر رہنمائی کے اندر سب سے بڑی ادائیگی ہے " + fmtNum(r.maxPmt, 2) + "، جس سے تقریباً اتنی مالیت کا گھر ممکن ہے " + fmtNum(r.maxPrice, 2) + " آپ کی پیشگی ادائیگی کے ساتھ۔";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "ادائیگی برائے " + fmtNum(r.loan, 2) + " پر " + fmtNum(r.rate, 2) + "% سے زیادہ " + r.years + " سال ہے " + fmtNum(r.value, 2) + " ماہانہ۔ اوسط ماہانہ آمدنی کے مقابلے میں " + fmtNum(r.mi, 2) + " یعنی فرنٹ اینڈ تناسب ہے " + fmtNum(r.front, 2) + "% اور بیک اینڈ تناسب " + fmtNum(r.back, 2) + "%. " + verdict
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.back / 43 * 100)));
+        ctx.legendA.textContent = "بیک اینڈ تناسب: " + fmtNum(r.back, 2) + "%";
+        ctx.legendB.textContent = "عام رہنمائی حد: 43%";
+        ctx.bar.setAttribute("aria-label", "بیک اینڈ تناسب دکھانے والا بار " + fmtNum(r.back, 2) + " فیصد، 43 فیصد رہنمائی حد کے مقابلے میں");
+        renderTable(ctx.breakBody, [
+          ["گھر کی قیمت", fmtNum(r.price, 2)],
+          ["پیشگی ادائیگی", fmtNum(r.down, 2)],
+          ["ادھار کی رقم", fmtNum(r.loan, 2)],
+          ["ماہانہ ادائیگی (آپ کا نتیجہ)", fmtNum(r.value, 2)],
+          ["اوسط ماہانہ آمدنی (2 سالہ اوسط ÷ 12)", fmtNum(r.mi, 2)],
+          ["فرنٹ اینڈ تناسب (صرف ادائیگی)", fmtNum(r.front, 2) + "%"],
+          ["بیک اینڈ تناسب (ادائیگی + قرضے)", fmtNum(r.back, 2) + "%"],
+          ["28/43 رہنمائی کے اندر سب سے بڑی ادائیگی", fmtNum(r.maxPmt, 2)],
+          ["رہنمائی کے اندر سب سے مہنگا گھر (آپ کی پیشگی ادائیگی کے ساتھ)", fmtNum(r.maxPrice, 2)],
+          ["28/43 رہنمائی کے اندر؟", r.within ? "ہاں" : "نہیں"]
+        ]);
+      }
+    };
+
+    ENGINES["simplify"] = {
+      compute: function (v) {
+        var mode = v.mode || "fraction";
+        var raw = (v.expr == null ? "" : String(v.expr)).trim();
+        if (raw === "") return { state: "empty", message: "اوپر ایک اظہار لکھیں — مثال کے طور پر 36/48، 7/4، 12:18 یا 2x+3x — اور آسان کردہ شکل یہاں ظاہر ہوتی ہے۔ پہلے منتخب کریں کہ یہ کس قسم کا اظہار ہے۔" };
+        function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+        var result = null, steps = [], barPct = 100, kindLabel = "";
+        var i, m;
+        if (mode === "fraction" || mode === "mixed") {
+          m = raw.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+          var single = raw.match(/^(-?\d+)$/);
+          if (!m && !single) return { state: "invalid", message: "\u201C" + raw + "» کوئی کسر نہیں ہے جسے یہ ٹول پڑھ سکے۔ اوپر/نیچے کی شکل پورے اعداد کے ساتھ استعمال کریں، جیسے 36/48۔" };
+          var num = single ? parseInt(single[1], 10) : parseInt(m[1], 10);
+          var den = single ? 1 : parseInt(m[2], 10);
+          if (den === 0) return { state: "invalid", message: "کسر کا نیچے والا حصہ 0 نہیں ہو سکتا — صفر سے تقسیم کا کوئی جواب نہیں۔ براہ کرم نیچے والا عدد بدلیں۔" };
+          var d = gcd(num, den);
+          var rn = num / d, rd = den / d;
+          steps.push("سب سے بڑا مشترک مقسوم علیہ برائے " + Math.abs(num) + " اور " + den + " ہے " + d + ".");
+          if (d > 1) steps.push("اوپر اور نیچے کو تقسیم کریں " + d + ": " + num + " \u00F7 " + d + " = " + rn + " اور " + den + " \u00F7 " + d + " = " + rd + ".");
+          else steps.push("اوپر اور نیچے کا 1 سے بڑا کوئی مشترک عامل نہیں، لہٰذا کسر پہلے ہی کم ترین اصطلاحات میں ہے۔");
+          if (mode === "fraction") {
+            result = rd === 1 ? String(rn) : rn + "/" + rd;
+            barPct = rd !== 0 ? Math.max(0, Math.min(100, rn / rd * 100)) : 100;
+            kindLabel = "کسر";
+          } else {
+            kindLabel = "مخلوط عدد";
+            if (rd === 1) { result = String(rn); steps.push("نیچے والا اوپر کو بالکل تقسیم کرتا ہے، لہٰذا جواب پورا عدد ہے " + rn + "."); }
+            else if (Math.abs(rn) < rd) { result = rn + "/" + rd; steps.push("اوپر والا نیچے والے سے چھوٹا ہے، لہٰذا یہ مناسب کسر ہی رہتی ہے: " + result + "."); }
+            else {
+              var whole = Math.trunc(rn / rd), rem = Math.abs(rn) % rd;
+              result = whole + " " + rem + "/" + rd;
+              steps.push("تقسیم کریں " + rn + " سے " + rd + ": یعنی " + whole + " مکمل کے ساتھ " + rem + " باقی بچتا ہے، جس سے مخلوط عدد بنتا ہے " + result + ".");
+              barPct = Math.max(0, Math.min(100, (rn / rd - Math.floor(rn / rd)) * 100));
+            }
+            if (mode === "mixed" && rd !== 1 && Math.abs(rn) >= rd) { /* bar set above */ }
+            else if (mode === "mixed") barPct = Math.max(0, Math.min(100, rn / rd * 100));
+          }
+        } else if (mode === "ratio") {
+          var parts = raw.split(":");
+          if (parts.length !== 2) return { state: "invalid", message: "\u201C" + raw + "» کوئی تناسب نہیں ہے جسے یہ ٹول پڑھ سکے۔ a:b کی شکل استعمال کریں، جیسے 12:18۔" };
+          var a = parseFloat(parts[0]), b = parseFloat(parts[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(parts[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(parts[1]).trim()) || !isFinite(a) || !isFinite(b)) return { state: "invalid", message: "\u201C" + raw + "» کوئی تناسب نہیں ہے جسے یہ ٹول پڑھ سکے۔ a:b کے دونوں طرف اعداد ہونے چاہئیں، جیسے 12:18۔" };
+          if (b === 0) return { state: "invalid", message: "تناسب کا دوسرا عدد 0 نہیں ہو سکتا۔ براہ کرم اسے بدلیں۔" };
+          if (a < 0 || b < 0) return { state: "invalid", message: "یہ تناسب ٹول مثبت اعداد کے ساتھ کام کرتا ہے۔ براہ کرم منفی علامت ہٹا دیں۔" };
+          var scale = 1;
+          while ((Math.abs(a * scale - Math.round(a * scale)) > 1e-9 || Math.abs(b * scale - Math.round(b * scale)) > 1e-9) && scale < 1e6) scale *= 10;
+          var ai = Math.round(a * scale), bi = Math.round(b * scale);
+          var g2 = gcd(ai, bi);
+          if (scale > 1) steps.push("دونوں طرف کو ضرب دیں " + scale + " اعشاریے ختم کرنے کے لیے: " + ai + ":" + bi + ".");
+          steps.push("سب سے بڑا مشترک مقسوم علیہ برائے " + ai + " اور " + bi + " ہے " + g2 + ".");
+          if (g2 > 1) steps.push("دونوں طرف کو تقسیم کریں " + g2 + ": " + ai + " \u00F7 " + g2 + " = " + (ai / g2) + " اور " + bi + " \u00F7 " + g2 + " = " + (bi / g2) + ".");
+          result = (ai / g2) + ":" + (bi / g2);
+          barPct = (ai + bi) > 0 ? ai / (ai + bi) * 100 : 100;
+          kindLabel = "تناسب";
+        } else {
+          kindLabel = "الجبرا";
+          var slash = raw.match(/^([+-]?[^\/]+)\/(\d+)$/);
+          if (slash) {
+            var tm = slash[1].trim().match(/^(\d+(?:\.\d+)?)?([a-zA-Z]+)$/);
+            if (!tm) return { state: "invalid", message: "\u201C" + raw + "» کوئی الجبری کسر نہیں ہے جسے یہ ٹول پڑھ سکے۔ 6x/9 کی شکل استعمال کریں — پورے عدد پر ایک اصطلاح۔" };
+            var coef = tm[1] === undefined || tm[1] === "" ? 1 : parseFloat(tm[1]);
+            var vars = tm[2], dn = parseInt(slash[2], 10);
+            if (dn === 0) return { state: "invalid", message: "کسر کا نیچے والا حصہ 0 نہیں ہو سکتا۔ براہ کرم اسے بدلیں۔" };
+            if (Math.abs(coef - Math.round(coef)) > 1e-9) return { state: "invalid", message: "یہ ٹول پورے عدد کے سر آسان بناتا ہے۔ براہ کرم متغیر کے سامنے پورا عدد استعمال کریں۔" };
+            var ci = Math.round(coef), gg = gcd(ci, dn);
+            steps.push("سب سے بڑا مشترک مقسوم علیہ برائے " + ci + " اور " + dn + " ہے " + gg + ".");
+            if (gg > 1) steps.push("ضریب اور نیچے والے حصے کو تقسیم کریں " + gg + ": " + ci + " \u00F7 " + gg + " = " + (ci / gg) + " اور " + dn + " \u00F7 " + gg + " = " + (dn / gg) + ".");
+            result = (dn / gg) === 1 ? (ci / gg) + vars : (ci / gg) + vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) !== 1) result = vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) === 1) result = vars;
+          } else {
+            var tokens = raw.replace(/\s+/g, "").match(/[+-]?[^+-]+/g);
+            if (!tokens) return { state: "invalid", message: "\u201C" + raw + "» کوئی اظہار نہیں ہے جسے یہ ٹول پڑھ سکے۔ اصطلاحات جیسے 2x+3x یا 10x-4x استعمال کریں۔" };
+            var groups = {}, order = [], bad = null;
+            for (i = 0; i < tokens.length; i++) {
+              var tk = tokens[i], sign = 1;
+              if (tk.charAt(0) === "+") tk = tk.slice(1);
+              else if (tk.charAt(0) === "-") { sign = -1; tk = tk.slice(1); }
+              var mm = tk.match(/^(\d+(?:\.\d+)?)?([a-zA-Z]*)$/);
+              if (!mm || (mm[1] === undefined && mm[2] === "")) { bad = tokens[i]; break; }
+              var cf = mm[1] === undefined || mm[1] === "" ? 1 : parseFloat(mm[1]);
+              var key = mm[2] || "";
+              if (!(key in groups)) { groups[key] = 0; order.push(key); }
+              groups[key] += sign * cf;
+            }
+            if (bad !== null) return { state: "invalid", message: "\u201C" + raw + "» کوئی اظہار نہیں ہے جسے یہ ٹول پڑھ سکے۔ سادہ اصطلاحات جیسے 2x+3x، 10x-4x یا 3x+2y استعمال کریں — فی اصطلاح ایک متغیر، کوئی قوسین یا طاقتیں نہیں۔" };
+            var keys = order.filter(function (k) { return Math.abs(groups[k]) > 1e-12; });
+            keys.sort(function (x, y) { if (x === "") return 1; if (y === "") return -1; return x < y ? -1 : 1; });
+            if (!keys.length) result = "0";
+            else {
+              result = keys.map(function (k, ix) {
+                var c = groups[k], ac = Math.abs(c);
+                var term = k === "" ? fmtSci(ac) : (ac === 1 ? k : fmtSci(ac) + k);
+                if (ix === 0) return (c < 0 ? "-" : "") + term;
+                return (c < 0 ? " - " : " + ") + term;
+              }).join("");
+            }
+            var combined = order.filter(function (k) { return true; }).length;
+            steps.push("مشابہ اصطلاحات کو گروہ بنائیں — وہ اصطلاحات جن کا متغیر حصہ بالکل ایک جیسا ہو۔");
+            steps.push("ہر گروہ کے اندر سر (coefficients) جمع کریں اور متغیر والا حصہ ویسا ہی رکھیں۔");
+            if (keys.length < combined) steps.push("وہ گروہ جن کا مجموعہ صفر ہو مکمل طور پر ختم ہو جاتے ہیں۔");
+          }
+          barPct = 100;
+        }
+        return { state: "ok", value: result, result: result, steps: steps, barPct: barPct, kindLabel: kindLabel, typed: raw };
+      },
+      format: function (r) { return r.result; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.result,
+          sentenceText: r.typed + " آسان ہو کر بنتا ہے " + r.result + "۔ نیچے کے مراحل بالکل دکھاتے ہیں کہ یہ وہاں کیسے پہنچتا ہے — کچھ بھی گول یا چھپایا نہیں گیا۔"
+        });
+        renderBar(ctx.bar, r.barPct);
+        ctx.legendA.textContent = "آسان کردہ: " + r.result;
+        ctx.legendB.textContent = "آپ نے لکھا: " + r.typed;
+        ctx.bar.setAttribute("aria-label", "آسان کردہ نتیجے کے لیے بار " + r.result);
+        var rows = r.steps.map(function (s, ix) { return ["مرحلہ " + (ix + 1), s]; });
+        rows.push([r.kindLabel + " کم ترین اصطلاحات میں (آپ کا نتیجہ)", r.result]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+
+
+
+ENGINES["iul-compound-interest"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "ابتدائی رقم", min: 0 }, { id: "contribution", label: "سالانہ شراکت", min: 0 }, { id: "years", label: "سال", min: 0, allowZero: false, max: 100 }, { id: "index", label: "فرض شدہ سالانہ انڈیکس ریٹرن", min: -100, max: 100 }, { id: "cap", label: "زیادہ سے زیادہ حد", min: 0, max: 100 }, { id: "floor", label: "کم سے کم حد", min: 0, max: 100 }, { id: "participation", label: "شرکت کی شرح", min: 0, max: 1000 }],
+          "ابتدائی رقم، سالانہ شراکت، سال اور کریڈٹنگ کے قواعد لکھیں اور مثالی قیمت یہاں ظاہر ہوگی — دبانے کے لیے کوئی بٹن نہیں۔");
+        if (!g.ok) return g;
+        var p = g.values.principal, contrib = g.values.contribution, years = g.values.years;
+        var idx = g.values.index, cap = g.values.cap, floor = g.values.floor, part = g.values.participation;
+        if (floor > cap) return { state: "invalid", message: "کم سے کم حد زیادہ سے زیادہ حد سے اوپر نہیں ہو سکتی۔ کم سے کم حد گھٹائیں یا زیادہ سے زیادہ حد بڑھائیں اور مثال یہاں ظاہر ہوگی۔" };
+        var credited = Math.min(cap, Math.max(floor, idx * part / 100));
+        var fullYears = Math.floor(years), frac = years - fullYears;
+        var bal = p, paidIn = p, y;
+        for (y = 0; y < fullYears; y++) { bal = bal * (1 + credited / 100) + contrib; paidIn += contrib; }
+        if (frac > 0) { bal = bal * (1 + credited / 100 * frac) + contrib * frac; paidIn += contrib * frac; }
+        return { state: "ok", value: bal, principal: p, contrib: contrib, years: years, credited: credited, paidIn: paidIn, growth: bal - paidIn };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "سالانہ کریڈٹ شدہ شرح " + fmtPct(r.credited) + " کے ساتھ، " + fmtNum(r.principal, 2) + " جمع سالانہ " + fmtNum(r.contrib, 2) +
+            ", " + fmtNum(r.value, 2) + " میں " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            " تک بڑھتا ہے۔ یہ اس بات کی مثال ہے کہ انڈیکس کریڈٹنگ کیسے کام کرتی ہے — یہ پالیسی کوٹ نہیں اور انشورنس مشورہ نہیں۔"
+        });
+        renderBar(ctx.bar, r.value > 0 ? r.growth / r.value * 100 : 0);
+        ctx.legendA.textContent = "کریڈٹ شدہ اضافہ: " + fmtNum(r.growth, 2);
+        ctx.legendB.textContent = "آپ کی لگائی رقم: " + fmtNum(r.paidIn, 2);
+        ctx.bar.setAttribute("aria-label", "بار کریڈٹ شدہ اضافہ دکھا رہی ہے " + fmtNum(r.growth, 2) + " حتمی قیمت میں سے " + fmtNum(r.value, 2));
+        renderTable(ctx.breakBody, [
+          ["ابتدائی رقم", fmtNum(r.principal, 2)],
+          ["شامل کردہ شراکتیں", fmtNum(r.paidIn - r.principal, 2)],
+          ["آپ کی کل لگائی رقم", fmtNum(r.paidIn, 2)],
+          ["کریڈٹ شدہ اضافہ", fmtNum(r.growth, 2)],
+          ["ہر سال کریڈٹ شدہ شرح", fmtPct(r.credited)],
+          ["حتمی قیمت (آپ کا نتیجہ)", fmtNum(r.value, 2)]
+        ]);
+      }
+    };
+ENGINES["reverse-compound-interest"] = {
+      compute: function (v) {
+        var mode = v.solve || "principal";
+        var emptyMsg = "ہدف رقم اور جو اعداد آپ جانتے ہیں لکھیں، منتخب کریں کہ کیا حل کرنا ہے، اور گمشدہ عدد یہاں ظاہر ہوگا — دبانے کے لیے کوئی بٹن نہیں۔";
+        var gF = readNums(v, [{ id: "futureValue", label: "ہدف مستقبل قیمت", min: 0, allowZero: false }], emptyMsg);
+        if (!gF.ok) return gF;
+        var fv = gF.values.futureValue;
+        var n = Number(v.times) || 12;
+        var p, rate, years, g;
+        if (mode === "principal") {
+          g = readNums(v, [{ id: "rate", label: "سالانہ شرح سود", min: 0, max: 100 }, { id: "years", label: "سال", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          rate = g.values.rate; years = g.values.years;
+          p = fv / Math.pow(1 + rate / 100 / n, n * years);
+          return { state: "ok", mode: mode, value: p, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        if (mode === "rate") {
+          g = readNums(v, [{ id: "principal", label: "ابتدائی رقم", min: 0, allowZero: false }, { id: "years", label: "سال", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          p = g.values.principal; years = g.values.years;
+          rate = n * (Math.pow(fv / p, 1 / (n * years)) - 1) * 100;
+          return { state: "ok", mode: mode, value: rate, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        g = readNums(v, [{ id: "principal", label: "ابتدائی رقم", min: 0, allowZero: false }, { id: "rate", label: "سالانہ شرح سود", min: 0, max: 100 }], emptyMsg);
+        if (!g.ok) return g;
+        p = g.values.principal; rate = g.values.rate;
+        if (rate <= 0) return { state: "invalid", message: "صفر شرح کے ساتھ رقم کبھی نہیں بڑھتی، اس لیے وقت نہیں نکالا جا سکتا۔ صفر سے اوپر شرح درج کریں۔" };
+        if (fv <= p) return { state: "invalid", message: "ہدف ابتدائی رقم سے اوپر نہیں، اس لیے نکالنے کے لیے کوئی بڑھوتری کا وقت نہیں۔ ابتدائی رقم سے اوپر ہدف درج کریں۔" };
+        years = Math.log(fv / p) / (n * Math.log(1 + rate / 100 / n));
+        return { state: "ok", mode: mode, value: years, principal: p, rate: rate, years: years, fv: fv, n: n };
+      },
+      format: function (r) { return r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var nText = r.n === 1 ? "سال میں ایک بار" : r.n + " سال میں بار";
+        var sentence;
+        if (r.mode === "principal") {
+          sentence = "" + fmtNum(r.fv, 2) + " میں " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " پر، " + fmtPct(r.rate) +
+            " سالانہ، " + nText + " مرکب ہو کر پہنچنے کے لیے ابتدائی رقم: " + fmtNum(r.principal, 2) + ".";
+        } else if (r.mode === "rate") {
+          sentence = fmtNum(r.principal, 2) + " بڑھ کر " + fmtNum(r.fv, 2) + " میں " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            " میں صرف اس صورت میں جب سالانہ شرح " + fmtPct(r.rate) + " ہو، " + nText + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " کو " + fmtNum(r.years, 2) + " سال درکار ہیں: ہدف " + fmtNum(r.fv, 2) + " پر، " + fmtPct(r.rate) +
+            " سالانہ، " + nText + ".";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        if (r.mode === "principal") {
+          renderBar(ctx.bar, r.fv > 0 ? r.principal / r.fv * 100 : 0);
+          ctx.legendA.textContent = "ابتدائی رقم (آپ کا نتیجہ): " + fmtNum(r.principal, 2);
+          ctx.legendB.textContent = "ہدف مستقبل قیمت: " + fmtNum(r.fv, 2);
+          ctx.bar.setAttribute("aria-label", "بار ابتدائی رقم دکھا رہی ہے " + fmtNum(r.principal, 2) + " ہدف مستقبل قیمت میں سے " + fmtNum(r.fv, 2));
+        } else {
+          renderBar(ctx.bar, r.fv > 0 ? (r.fv - r.principal) / r.fv * 100 : 0);
+          ctx.legendA.textContent = "درکار اضافہ: " + fmtNum(r.fv - r.principal, 2);
+          ctx.legendB.textContent = "ابتدائی رقم: " + fmtNum(r.principal, 2);
+          ctx.bar.setAttribute("aria-label", "بار درکار اضافہ دکھا رہی ہے " + fmtNum(r.fv - r.principal, 2) + " ہدف مستقبل قیمت میں سے " + fmtNum(r.fv, 2));
+        }
+        renderTable(ctx.breakBody, [
+          ["ہدف مستقبل قیمت", fmtNum(r.fv, 2)],
+          ["ابتدائی رقم" + (r.mode === "principal" ? " (آپ کا نتیجہ)" : ""), fmtNum(r.principal, 2)],
+          ["سالانہ شرح" + (r.mode === "rate" ? " (آپ کا نتیجہ)" : ""), fmtPct(r.rate)],
+          ["سال" + (r.mode === "years" ? " (آپ کا نتیجہ)" : ""), fmtNum(r.years, 2)],
+          ["مرکب کاری", r.n === 1 ? "سال میں ایک بار" : r.n + " سال میں بار"]
+        ]);
+      }
+    };
+ENGINES["compound-withdrawals"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "ابتدائی رقم", min: 0 }, { id: "rate", label: "سالانہ شرح سود", min: 0, max: 100 }, { id: "years", label: "سال", min: 0, allowZero: false, max: 100 }, { id: "withdrawal", label: "ہر مدت میں نکالی گئی رقم", min: 0 }],
+          "ابتدائی رقم، سالانہ شرح، سال اور جو رقم آپ نکالتے ہیں لکھیں اور بقیہ بیلنس یہاں ظاہر ہوگا — دبانے کے لیے کوئی بٹن نہیں۔");
+        if (!g.ok) return g;
+        var p = g.values.principal, rate = g.values.rate, years = g.values.years, w = g.values.withdrawal;
+        var n = Number(v.times) || 12;
+        var i = rate / 100 / n, periods = Math.round(n * years);
+        var bal = p, totW = 0, totI = 0, depPeriod = 0, k, interest, taken;
+        for (k = 1; k <= periods; k++) {
+          interest = bal * i; bal += interest; totI += interest;
+          taken = Math.min(w, bal); bal -= taken; totW += taken;
+          if (bal <= 0) { bal = 0; depPeriod = k; break; }
+        }
+        return { state: "ok", value: bal, principal: p, rate: rate, years: years, n: n, withdrawal: w, totW: totW, totI: totI, depPeriod: depPeriod, periods: periods };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var freq = r.n === 1 ? "ہر سال" : r.n === 2 ? "ہر نصف سال" : r.n === 4 ? "ہر سہ ماہی" : r.n === 12 ? "ہر ماہ" : "ہر مدت";
+        var sentence;
+        if (r.depPeriod > 0) {
+          sentence = fmtNum(r.principal, 2) + " پر، " + fmtPct(r.rate) + " سالانہ، " + fmtNum(r.withdrawal, 2) + " " + freq +
+            "، ختم ہونے کا سال: " + Math.ceil(r.depPeriod / r.n) + " — اس کے بعد نکالنے کے لیے کچھ نہیں بچتا۔ مجموعی طور پر آپ نے " + fmtNum(r.totW, 2) + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " پر، " + fmtPct(r.rate) + " سالانہ، " + fmtNum(r.withdrawal, 2) + " " + freq +
+            "، بقیہ بیلنس " + fmtNum(r.value, 2) + "، مدت " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            "۔ اس دوران آپ نے کل " + fmtNum(r.totW, 2) + " نکالے۔";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, (r.totI + r.principal) > 0 ? r.totI / (r.totI + r.principal) * 100 : 0);
+        ctx.legendA.textContent = "حاصل کردہ سود: " + fmtNum(r.totI, 2);
+        ctx.legendB.textContent = "ابتدائی رقم: " + fmtNum(r.principal, 2);
+        ctx.bar.setAttribute("aria-label", "بار حاصل کردہ سود دکھا رہی ہے " + fmtNum(r.totI, 2) + " ابتدائی رقم کے مقابلے میں " + fmtNum(r.principal, 2));
+        var rows = [
+          ["ابتدائی رقم", fmtNum(r.principal, 2)],
+          ["حاصل کردہ سود", fmtNum(r.totI, 2)],
+          ["کل نکالا گیا", fmtNum(r.totW, 2)],
+          ["حتمی بیلنس (آپ کا نتیجہ)", fmtNum(r.value, 2)]
+        ];
+        if (r.depPeriod > 0) rows.push(["رقم ختم ہو جاتی ہے", "سال " + Math.ceil(r.depPeriod / r.n)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["metabolic-age"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "age", label: "عمر سالوں میں", min: 10, max: 100 }, { id: "weight", label: "وزن کلوگرام میں", min: 30, max: 300 }, { id: "height", label: "قد سینٹی میٹر میں", min: 100, max: 250 }],
+          "اپنی عمر، وزن اور قد لکھیں اور آپ کی میٹابولک عمر یہاں ظاہر ہوگی — دبانے کے لیے کوئی بٹن نہیں۔");
+        if (!g.ok) return g;
+        var age = g.values.age, w = g.values.weight, h = g.values.height;
+        var sex = v.sex || "male";
+        var bfRaw = (v.bodyfat === undefined || v.bodyfat === null) ? "" : String(v.bodyfat).trim();
+        var bf = null;
+        if (bfRaw !== "") {
+          bf = Number(bfRaw);
+          if (!isFinite(bf) || bf < 1 || bf > 70) return { state: "invalid", message: "“جسم کی چربی” 1 اور 70 کے درمیان فیصد ہونی چاہیے، یا خانہ خالی چھوڑا جائے۔ عدد چیک کر کے دوبارہ کوشش کریں۔" };
+        }
+        var c = 10 * w + 6.25 * h + (sex === "female" ? -161 : 5);
+        var bmr, method;
+        if (bf !== null) { bmr = 370 + 21.6 * (w * (1 - bf / 100)); method = "katch"; }
+        else { bmr = c - 5 * age; method = "msj"; }
+        var rawAge = (c - bmr) / 5;
+        var met = roundHalfUp(Math.max(10, Math.min(90, rawAge)), 0);
+        return { state: "ok", value: met, bmr: bmr, age: age, sex: sex, bf: bf, method: method, weight: w, height: h };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var diff = r.value - r.age;
+        var diffText = diff === 0 ? "آپ کی اصل عمر جیسی ہی" :
+          Math.abs(diff) + (Math.abs(diff) === 1 ? " سال " : " سال ") + (diff > 0 ? "آپ کی اصل عمر سے بڑی" : "آپ کی اصل عمر سے چھوٹی");
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0),
+          sentenceText: "آپ کا آرام کی حالت میں خرچ (BMR) تقریباً " + fmtNum(r.bmr, 0) + " کیلوریز روزانہ ہے۔ Mifflin-St Jeor عمر کے منحنی پر یہ آپ جیسی بناوٹ والے " +
+            fmtNum(r.value, 0) + " سالہ شخص کا خرچ ہے، اس لیے آپ کی میٹابولک عمر تقریباً " + fmtNum(r.value, 0) + " — " + diffText +
+            " ہے۔ یہ صرف ایک اندازہ ہے، طبی پیمائش نہیں۔"
+        });
+        renderBar(ctx.bar, r.value / 90 * 100);
+        ctx.legendA.textContent = "میٹابولک عمر: " + fmtNum(r.value, 0) + " سال";
+        ctx.legendB.textContent = "آپ کی اصل عمر: " + fmtNum(r.age, 0) + " سال";
+        ctx.bar.setAttribute("aria-label", "بار میٹابولک عمر دکھا رہی ہے " + fmtNum(r.value, 0) + " 90 سال کے پیمانے پر");
+        renderTable(ctx.breakBody, [
+          ["آپ کی اصل عمر", fmtNum(r.age, 0) + " سال"],
+          ["آرام کا خرچ (BMR)", fmtNum(r.bmr, 0) + " کیلوریز روزانہ"],
+          ["BMR کا طریقہ", r.method === "katch" ? "Katch-McArdle (آپ کی جسمانی چربی استعمال کرتا ہے)" : "Mifflin-St Jeor مساوات"],
+          ["میٹابولک عمر (آپ کا نتیجہ)", fmtNum(r.value, 0) + " سال"],
+          ["آپ کی اصل عمر کے مقابلے میں", diff === 0 ? "ویسی ہی" : Math.abs(diff) + (Math.abs(diff) === 1 ? " سال " : " سال ") + (diff > 0 ? "بڑی" : "چھوٹی")]
+        ]);
+      }
+    };
+

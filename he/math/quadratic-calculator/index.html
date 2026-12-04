@@ -134,22 +134,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל מראה את המבדיל, מוגבל ל-100">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את הדיסקרימיננטה, מוגבל ל-100">
         <div class="seg-a" style="width:1%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">מפלה: 1.0000</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">מוצג עם מכסה של 100</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">דיסקרימיננטה: 1.0000</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">מוצג מוגבל ל-100</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>א</td><td class="num">1.00</td></tr>
-            <tr><td>ב</td><td class="num">-5.00</td></tr>
-            <tr><td>ג</td><td class="num">6.00</td></tr>
-            <tr><td>מפלה</td><td class="num">1.0000</td></tr>
+            <tr><td>a</td><td class="num">1.00</td></tr>
+            <tr><td>b</td><td class="num">-5.00</td></tr>
+            <tr><td>c</td><td class="num">6.00</td></tr>
+            <tr><td>Discriminant</td><td class="num">1.0000</td></tr>
             <tr><td>שורש 1</td><td class="num">3.0000</td></tr>
             <tr><td>שורש 2</td><td class="num">2.0000</td></tr>
           </tbody>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז Math, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "רבועי", "chart": "רבועי", "tests": [{"label": "x² − 5x + 6 = 0", "inputs": {"a": "1", "b": "-5", "c": "6"}, "expect": "x = 3.0000, x = 2.0000"}, {"label": "שורש חוזר: x² + 2x + 1 = 0", "inputs": {"a": "1", "b": "2", "c": "1"}, "expect": "x = -1.0000 (שורש חוזר)"}, {"label": "2x² − 8 = 0", "inputs": {"a": "2", "b": "0", "c": "-8"}, "expect": "x = 2.0000, x = -2.0000"}, {"label": "x² − 4x + 4 = 0", "inputs": {"a": "1", "b": "-4", "c": "4"}, "expect": "x = 2.0000 (שורש חוזר)"}, {"label": "אין שורשים אמיתיים: x² + 1 = 0", "inputs": {"a": "1", "b": "0", "c": "1"}, "expect_state": "שגיאה", "expect_text": "מסר ברור: אין שורשים אמיתיים"}], "fields": ["א", "ב", "ג"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "quadratic", "chart": "רבועי", "tests": [{"label": "x² − 5x + 6 = 0", "inputs": {"a": "1", "b": "-5", "c": "6"}, "expect": "x = 3.0000, x = 2.0000"}, {"label": "שורש חוזר: x² + 2x + 1 = 0", "inputs": {"a": "1", "b": "2", "c": "1"}, "expect": "x = -1.0000 (שורש חוזר)"}, {"label": "2x² − 8 = 0", "inputs": {"a": "2", "b": "0", "c": "-8"}, "expect": "x = 2.0000, x = -2.0000"}, {"label": "x² − 4x + 4 = 0", "inputs": {"a": "1", "b": "-4", "c": "4"}, "expect": "x = 2.0000 (שורש חוזר)"}, {"label": "אין שורשים אמיתיים: x² + 1 = 0", "inputs": {"a": "1", "b": "0", "c": "1"}, "expect_state": "error", "expect_text": "מסר ברור: אין שורשים אמיתיים"}], "fields": ["a", "b", "c"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

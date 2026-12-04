@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">120.00</div>
-        <div class="result-sentence" id="sentence">Цена с НДС равна 120.00: НДС 20.00 при 20.00% на 100.00.</div>
+        <div class="result-sentence" id="sentence">Цена с НДС — 120.00: НДС 20.00 по 20.00 % на 100.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ваш результат, нарисованный</h2>
       <p>Эта полоса и таблица нарисованы из введённых вами чисел выше. Измените число, и они изменятся вместе с ним.</p>
-      <div class="bar" role="img" id="bar" aria-label="Полоса показывает НДС 20.00 из цены с налогом 120.00">
+      <div class="bar" role="img" id="bar" aria-label="Полоса показывает НДС 20.00 из цены брутто 120.00">
         <div class="seg-a" style="width:16.67%"></div>
         <div class="seg-b"></div>
       </div>
@@ -147,7 +147,7 @@
           <tbody id="break-body">
             <tr><td>Чистая цена (без НДС)</td><td class="num">100.00</td></tr>
             <tr><td>НДС по ставке 20.00%</td><td class="num">20.00</td></tr>
-            <tr><td>Валовая цена (с НДС)</td><td class="num">120.00</td></tr>
+            <tr><td>Цена брутто (с НДС)</td><td class="num">120.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Деньги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-table", "tests": [{"label": "Прибавить НДС 20% к 100", "inputs": {"price": "100", "rate": "20", "mode": "Добавить"}, "expect": "120.00"}, {"label": "Уберите 20% НДС из 120", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "Прибавить НДС 5% к 50", "inputs": {"price": "50", "rate": "5", "mode": "Добавить"}, "expect": "52.50"}, {"label": "Пустой ввод: поле цены не заполнено", "inputs": {"price": "", "rate": "20", "mode": "Добавить"}, "expect_state": "пусто", "expect_text": "Штат: пусто"}, {"label": "Очень большая сумма: добавить НДС 20% к 999,999,999,999", "inputs": {"price": "999999999999", "rate": "20", "mode": "Добавить"}, "expect": "1,199,999,999,998.80"}], "fields": ["price", "rate", "mode"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-table", "tests": [{"label": "Прибавить НДС 20% к 100", "inputs": {"price": "100", "rate": "20", "mode": "add"}, "expect": "120.00"}, {"label": "Уберите 20% НДС из 120", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "Прибавить НДС 5% к 50", "inputs": {"price": "50", "rate": "5", "mode": "add"}, "expect": "52.50"}, {"label": "Пустой ввод: поле цены не заполнено", "inputs": {"price": "", "rate": "20", "mode": "add"}, "expect_state": "empty", "expect_text": "Штат: пусто"}, {"label": "Очень большая сумма: добавить НДС 20% к 999,999,999,999", "inputs": {"price": "999999999999", "rate": "20", "mode": "add"}, "expect": "1,199,999,999,998.80"}], "fields": ["price", "rate", "mode"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

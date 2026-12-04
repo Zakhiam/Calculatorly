@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">23:15</div>
-        <div class="result-sentence" id="sentence">Để thức dậy lúc 07:00 sau 5 chu kỳ giấc ngủ 90 phút, hãy đi ngủ lúc 23:15. Với 6 chu kỳ hãy đi ngủ lúc 21:45, và với 4 chu kỳ lúc 00:45.</div>
+        <div class="result-sentence" id="sentence">Để thức dậy lúc 07:00 sau 5 chu kỳ giấc ngủ 90 phút, hãy đi ngủ lúc 23:15. Với 6 chu kỳ hãy đi ngủ lúc 21:45, và cho 4 chu kỳ lúc 00:45.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,7 +135,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Giờ đi ngủ tốt nhất (5 chu kỳ, 7.5 giờ): 23:15</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">6 chu kỳ (9 giờ): 21:45 | 4 chu kỳ (6 giờ): 00:45</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">6 chu kỳ (9 giờ): 21:45  |  4 chu kỳ (6 giờ): 00:45</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Sức khỏe và thể hình, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "giấc ngủ", "chart": "bar-table", "tests": [{"label": "Thức dậy 07:00, 15 phút để ngủ thiếp", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Thức dậy 06:00, 30 phút để ngủ thiếp", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Thức dậy 08:30, không có thời gian để ngủ thiếp", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Nhập trống: giờ thức dậy bị bỏ trống", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "trống", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Giá trị rất lớn: 999 phút để ngủ thiếp", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "khoảng", "expect_text": "Phút để ngủ phải từ 0 đến 120."}], "fields": ["thức dậy", "fall_asleep"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "Thức dậy 07:00, 15 phút để ngủ thiếp", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Thức dậy 06:00, 30 phút để ngủ thiếp", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Thức dậy 08:30, không có thời gian để ngủ thiếp", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Nhập trống: giờ thức dậy bị bỏ trống", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "empty", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Giá trị rất lớn: 999 phút để ngủ thiếp", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "Phút để ngủ phải từ 0 đến 120."}], "fields": ["wake", "fall_asleep"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -92,8 +92,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificat ✓</div>
         <div class="result-label">Rezultat</div>
-        <div class="result" id="result">33 de luni, dobândă $1,522.10</div>
-        <div class="result-sentence" id="sentence">Total plătit $6,522.10 pe 33 de luni. Dobânda din prima lună $83.33.</div>
+        <div class="result" id="result">33 de luni, $1,522.10 dobândă</div>
+        <div class="result-sentence" id="sentence">Totalul plătit $6,522.10 peste 33 luni. Dobânda din prima lună $83.33.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -145,10 +145,10 @@
         <table>
           <thead><tr><th scope="col">Partea din suma ta</th><th scope="col" class="num">Valoare</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Luni pentru stingerea cardului</td><td class="num">33 de luni</td></tr>
-            <tr><td>Total plătit</td><td class="num">$6,522.10</td></tr>
+            <tr><td>Luni până la achitarea cardului</td><td class="num">33 luni</td></tr>
+            <tr><td>Totalul plătit</td><td class="num">$6,522.10</td></tr>
             <tr><td>Dobânda totală (rezultatul tău)</td><td class="num">$1,522.10</td></tr>
-            <tr><td>Dobânda primei luni</td><td class="num">$83.33</td></tr>
+            <tr><td>Dobânda din prima lună</td><td class="num">$83.33</td></tr>
             <tr><td>Ultima plată</td><td class="num">$122.10</td></tr>
           </tbody>
         </table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Bani, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "bară", "tests": [{"label": "$5,000 la 20%, plătind $200 pe lună", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 de luni, dobândă $1,522.10"}, {"label": "$1,000 la 15%, plătind $100 pe lună", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 luni, dobândă $75.03"}, {"label": "Plată prea mică: $50 pe lună pe $5,000 la 20%", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "nevalid", "expect_text": "Plata nu acoperă dobânda lunară, deci soldul nu scade niciodată"}, {"label": "Intrare goală: caseta soldului lăsată goală", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "gol", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Sold foarte mare: $999,999,999,999 la 12%, plătind $20,000,000,000 pe lună", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 de luni, dobândă $393,236,631,603.61"}], "fields": ["sold", "rată", "payment"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "bară", "tests": [{"label": "$5,000 la 20%, plătind $200 pe lună", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 de luni, $1,522.10 dobândă"}, {"label": "$1,000 la 15%, plătind $100 pe lună", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 luni, $75.03 dobândă"}, {"label": "Plată prea mică: $50 pe lună pe $5,000 la 20%", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "Plata nu acoperă dobânda lunară, deci soldul nu scade niciodată"}, {"label": "Intrare goală: caseta soldului lăsată goală", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "empty", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Sold foarte mare: $999,999,999,999 la 12%, plătind $20,000,000,000 pe lună", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 de luni, $393,236,631,603.61 dobândă"}], "fields": ["balance", "rate", "payment"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

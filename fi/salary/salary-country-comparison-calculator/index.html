@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">Yhdysvallat: $50,390.00</div>
-        <div class="result-sentence" id="sentence">60,000.00:lla kussakin valuutassa Yhdistynyt kuningaskunta jättää £45,357.40, Yhdysvallat jättää $50,390.00, Australia jättää A$50,280.00 ja Kanada jättää C$49,467.52. Tämä on vain arvio, ei ammatillinen neuvo.</div>
+        <div class="result-sentence" id="sentence">60,000.00 jokaisessa valuutassa, Yhdistynyt kuningaskunta jättää £45,357.40, Yhdysvallat jättää $50,390.00, Australia jättää A$50,280.00 ja Kanada jättää C$49,467.52. Tämä on vain arvio, ei ammatillinen neuvo.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -131,8 +131,8 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Paras käteen jäävä palkka: USA $50,390.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Bruttopalkka: 60,000.00 kussakin valuutassa</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Paras käteen jäävä: Yhdysvallat $50,390.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Bruttopalkka: 60,000.00 jokaisessa valuutassa</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -142,7 +142,7 @@
             <tr><td>Yhdysvaltojen käteen jäävä palkka</td><td class="num">$50,390.00</td></tr>
             <tr><td>Australian käteen jäävä palkka</td><td class="num">A$50,280.00</td></tr>
             <tr><td>Kanadan käteen jäävä palkka</td><td class="num">C$49,467.52</td></tr>
-            <tr><td>Korkein käteen jäävä palkka (tuloksesi)</td><td class="num">Yhdysvallat: $50,390.00</td></tr>
+            <tr><td>Korkein käteen jäävä (tuloksesi)</td><td class="num">Yhdysvallat: $50,390.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -224,7 +224,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Palkka ja vero -keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-country-comparison", "chart": "bar-table", "tests": [{"label": "Palkka 60,000", "inputs": {"salary": "60000"}, "expect": "Yhdysvallat: $50,390.00"}, {"label": "Palkka 30,000", "inputs": {"salary": "30000"}, "expect": "Australia: A$28,031.10"}, {"label": "Palkka 120,000", "inputs": {"salary": "120000"}, "expect": "Kanada: C$95,575.23"}, {"label": "Tyhjä syöte: palkka jätetty tyhjäksi", "inputs": {"salary": ""}, "expect_state": "tyhjä", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Erittäin suuri arvo: palkka 999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "Kanada: C$670,000,022,329.82"}], "fields": ["palkka"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-country-comparison", "chart": "bar-table", "tests": [{"label": "Palkka 60,000", "inputs": {"salary": "60000"}, "expect": "Yhdysvallat: $50,390.00"}, {"label": "Palkka 30,000", "inputs": {"salary": "30000"}, "expect": "Australia: A$28,031.10"}, {"label": "Palkka 120,000", "inputs": {"salary": "120000"}, "expect": "Kanada: C$95,575.23"}, {"label": "Tyhjä syöte: palkka jätetty tyhjäksi", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Erittäin suuri arvo: palkka 999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "Kanada: C$670,000,022,329.82"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

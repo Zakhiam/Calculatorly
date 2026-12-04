@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">Huren is goedkoper met $34,604.63</div>
-        <div class="result-sentence" id="sentence">Kopen kost $214,604.63 gedurende 10-jaren; huurkosten $180,000.00. De twee totalen komen na ongeveer 23.63-jaren samen.</div>
+        <div class="result-sentence" id="sentence">Aankoopkosten $214,604.63 over 10 jaren; huren kost $180,000.00. De twee totalen ontmoeten elkaar na ongeveer 23.63 jaren.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,23 +141,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk die het goedkopere totaal $180,000.00 toont tegenover het duurste totaal $214,604.63">
+      <div class="bar" role="img" id="bar" aria-label="Balk met het goedkopere totaal $180,000.00 tegen het duurste totaal $214,604.63">
         <div class="seg-a" style="width:83.88%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Goedkopere keuze totaal: $180,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Beste keuze totaal: $214,604.63</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Totaal van de goedkoopste keuze: $180,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Totaal van de duurste keuze: $214,604.63</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Maandelijkse hypotheekbetaling (30-jaartermijn)</td><td class="num">$1,288.37</td></tr>
-            <tr><td>Totale kosten van kopen over 10 jaar</td><td class="num">$214,604.63</td></tr>
-            <tr><td>Totale kosten van huren over 10 jaar</td><td class="num">$180,000.00</td></tr>
-            <tr><td>Verschil</td><td class="num">$34,604.63</td></tr>
-            <tr><td>Break-even jaar</td><td class="num">Ongeveer 23.63 jaar</td></tr>
+            <tr><td>Maandelijkse hypotheekbetaling (looptijd van 30 jaar)</td><td class="num">$1,288.37</td></tr>
+            <tr><td>Totale kosten van kopen over 10 jaren</td><td class="num">$214,604.63</td></tr>
+            <tr><td>Totale kosten van huren over 10 jaren</td><td class="num">$180,000.00</td></tr>
+            <tr><td>Difference</td><td class="num">$34,604.63</td></tr>
+            <tr><td>Break-evenjaar</td><td class="num">Ongeveer 23.63 jaren</td></tr>
           </tbody>
         </table>
       </div>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Geld, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "huren versus kopen", "chart": "balk", "tests": [{"label": "Huur $1,500, huis $300,000, aanbetaling $60,000, 5%, 10 jaar", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "Huren is goedkoper met $34,604.63"}, {"label": "Huur $2,500, huis $200,000, aanbetaling $40,000, 4%, 20 jaar", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "Kopen is goedkoper met $376,672.53"}, {"label": "Huur $1,200, huis $150,000, aanbetaling $30,000, 6%, 5 jaar", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "Huren is goedkoper met $1,167.64"}, {"label": "Lege invoer: het huurvak is leeg gelaten", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer grote waarden: huur $50,000, woning $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "Huren is goedkoper met $71,528,875,809.17"}], "fields": ["huur", "prijs", "borg", "tarief", "years"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "balk", "tests": [{"label": "Huur $1,500, huis $300,000, aanbetaling $60,000, 5%, 10 jaar", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "Huren is goedkoper met $34,604.63"}, {"label": "Huur $2,500, huis $200,000, aanbetaling $40,000, 4%, 20 jaar", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "Kopen is goedkoper met $376,672.53"}, {"label": "Huur $1,200, huis $150,000, aanbetaling $30,000, 6%, 5 jaar", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "Huren is goedkoper met $1,167.64"}, {"label": "Lege invoer: het huurvak is leeg gelaten", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer grote waarden: huur $50,000, woning $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "Huren is goedkoper met $71,528,875,809.17"}], "fields": ["rent", "price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -100,8 +100,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
-        <div class="result" id="result">Louer coûte moins cher de $34,604.63</div>
-        <div class="result-sentence" id="sentence">L'achat coûte $214,604.63 sur 10 ans ; la location coûte $180,000.00. Les deux totaux se rejoignent après environ 23.63 ans.</div>
+        <div class="result" id="result">La location est moins chère de $34,604.63</div>
+        <div class="result-sentence" id="sentence">Frais d'achat $214,604.63 sur 10 ans ; la location coûte $180,000.00. Les deux totaux se rencontrent après environ 23.63 ans.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -153,10 +153,10 @@
         <table>
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Mensualité du prêt immobilier (durée de 30 ans)</td><td class="num">$1,288.37</td></tr>
+            <tr><td>Paiement hypothécaire mensuel (durée de 30 ans)</td><td class="num">$1,288.37</td></tr>
             <tr><td>Coût total d'achat sur 10 ans</td><td class="num">$214,604.63</td></tr>
             <tr><td>Coût total de location sur 10 ans</td><td class="num">$180,000.00</td></tr>
-            <tr><td>Différence</td><td class="num">$34,604.63</td></tr>
+            <tr><td>Difference</td><td class="num">$34,604.63</td></tr>
             <tr><td>Année d'équilibre</td><td class="num">Environ 23.63 ans</td></tr>
           </tbody>
         </table>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Argent, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "barre", "tests": [{"label": "Loyer $1,500, logement $300,000, apport $60,000, 5 %, 10 ans", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "Louer coûte moins cher de $34,604.63"}, {"label": "Loyer $2,500, logement $200,000, apport $40,000, 4 %, 20 ans", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "L'achat est moins cher de $376,672.53"}, {"label": "Loyer $1,200, logement $150,000, apport $30,000, 6 %, 5 ans", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "Louer coûte moins cher de $1,167.64"}, {"label": "Saisie vide : la case du loyer laissée vide", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Valeurs très élevées : loyer de $50,000, logement de $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "Louer coûte moins cher de $71,528,875,809.17"}], "fields": ["loyer", "prix", "apport", "taux", "années"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "barre", "tests": [{"label": "Loyer $1,500, logement $300,000, apport $60,000, 5 %, 10 ans", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "La location est moins chère de $34,604.63"}, {"label": "Loyer $2,500, logement $200,000, apport $40,000, 4 %, 20 ans", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "L'achat est moins cher de $376,672.53"}, {"label": "Loyer $1,200, logement $150,000, apport $30,000, 6 %, 5 ans", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "La location est moins chère de $1,167.64"}, {"label": "Saisie vide : la case du loyer laissée vide", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Valeurs très élevées : loyer de $50,000, logement de $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "La location est moins chère de $71,528,875,809.17"}], "fields": ["rent", "price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

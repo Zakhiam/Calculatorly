@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">$187.50</div>
-        <div class="result-sentence" id="sentence">ABD'de, $37.50 saatlik ücretle (1.5 × $25.00) 5.00 fazla mesai saati $187.50 öder.</div>
+        <div class="result-sentence" id="sentence">ABD'de, 5.00 fazla mesai saati, $37.50 an hour (1.5 × $25.00) öder $187.50.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: çalışılan saatlerden fazla mesai saatleri">
+      <div class="bar" role="img" id="bar" aria-label="Çalışılan saatler üzerinden fazla mesai saatlerini gösteren çubuk">
         <div class="seg-a" style="width:11.11%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,9 +145,9 @@
         <table>
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Saatlik oran</td><td class="num">$25.00</td></tr>
-            <tr><td>Fazla mesai oranı</td><td class="num">Saatte $37.50 (1.5 × $25.00)</td></tr>
-            <tr><td>Çalışılan toplam saat</td><td class="num">45.00</td></tr>
+            <tr><td>Saatlik ücret</td><td class="num">$25.00</td></tr>
+            <tr><td>Fazla mesai oranı</td><td class="num">$37.50 an hour (1.5 × $25.00)</td></tr>
+            <tr><td>Çalışılan toplam saatler</td><td class="num">45.00</td></tr>
             <tr><td>Normal saatler</td><td class="num">40.00</td></tr>
             <tr><td>Fazla mesai saatleri</td><td class="num">5.00</td></tr>
             <tr><td>Fazla mesai ücreti (sonucunuz)</td><td class="num">$187.50</td></tr>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Maaş ve Vergi merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fazla mesai", "chart": "bar-table", "tests": [{"label": "ABD: saatte $25, 45 saat", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Avustralya: saatte $25, 45 saat", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "ABD: saatte $20, 40 saat (fazla mesai yok)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Boş girdi: saatlik oran boş bırakıldı", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük değer: saatte $999,999,999,999", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["ülke", "oran", "hours"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "bar-table", "tests": [{"label": "ABD: saatte $25, 45 saat", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Avustralya: saatte $25, 45 saat", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "ABD: saatte $20, 40 saat (fazla mesai yok)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Boş girdi: saatlik oran boş bırakıldı", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük değer: saatte $999,999,999,999", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["country", "rate", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

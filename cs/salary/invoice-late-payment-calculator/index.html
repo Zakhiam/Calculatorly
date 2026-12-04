@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">$32.88</div>
-        <div class="result-sentence" id="sentence">Faktura na $5,000.00 při 8.00% ročně, zaplacená 30 dnů po splatnosti, dluží $32.88 na úrocích.</div>
+        <div class="result-sentence" id="sentence">A $5,000.00 faktura při 8.00% ročně, vyplácených 30 dnů po splatnosti, dluží $32.88 na úrocích.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,12 +137,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující dny zpoždění z roku">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující dny po splatnosti z roku">
         <div class="seg-a" style="width:8.22%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Dnů po splatnosti: 30</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Dny po splatnosti: 30</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Úrok: $32.88</span></span>
       </div>
       <div class="table-scroll">
@@ -151,9 +151,9 @@
           <tbody id="break-body">
             <tr><td>Částka faktury</td><td class="num">$5,000.00</td></tr>
             <tr><td>Roční úroková sazba</td><td class="num">8.00%</td></tr>
-            <tr><td>Dnů po splatnosti</td><td class="num">30</td></tr>
-            <tr><td>Dlužný úrok (váš výsledek)</td><td class="num">$32.88</td></tr>
-            <tr><td>Celkem k zaplacení (faktura + úrok)</td><td class="num">$5,032.88</td></tr>
+            <tr><td>Dny po splatnosti</td><td class="num">30</td></tr>
+            <tr><td>Dlužné úroky (váš výsledek)</td><td class="num">$32.88</td></tr>
+            <tr><td>Celkem k zaplacení (faktura + úroky)</td><td class="num">$5,032.88</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Mzda a daně, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 při 8%, 30 dní po splatnosti", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 při 10%, 90 dní po splatnosti", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Zaplaceno v termínu splatnosti: žádný úrok", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Prázdný vstup: částka nevyplněna", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Zaplaceno před termínem splatnosti", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "Datum platby je před datem splatnosti, takže není dlužen žádný úrok z prodlení."}], "fields": ["částka", "rate", "splatnost", "paid"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 při 8%, 30 dní po splatnosti", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 při 10%, 90 dní po splatnosti", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Zaplaceno v termínu splatnosti: žádný úrok", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Prázdný vstup: částka nevyplněna", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Zaplaceno před termínem splatnosti", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "Datum platby je před datem splatnosti, takže není dlužen žádný úrok z prodlení."}], "fields": ["amount", "rate", "due", "paid"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

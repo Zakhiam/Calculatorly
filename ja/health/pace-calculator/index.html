@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">5:00 分/km、8:03 分/マイル</div>
-        <div class="result-sentence" id="sentence">速度12.00 km/h（7.46 mph）、10.00 kmを50.00分で。</div>
+        <div class="result-sentence" id="sentence">速度 12.00 km/h（7.46 mph）で 10.00 kmで 50.00 分。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,24 +129,24 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：20 km/hのうち速度12.00 km/h">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：速度 12.00 km/h（20 km/hのうち）">
         <div class="seg-a" style="width:60%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">1 kmあたりのペース：5:00 min/km</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">1マイルあたりのペース：8:03 min/mile</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">1 kmあたりのペース： 5:00 min/km</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">1マイルあたりのペース： 8:03 min/mile</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>1キロメートルあたりのペース</td><td class="num">5:00 分/km</td></tr>
-            <tr><td>1マイルあたりのペース</td><td class="num">8:03 分/マイル</td></tr>
-            <tr><td>速度</td><td class="num">12.00 km/h</td></tr>
-            <tr><td>速度</td><td class="num">7.46 mph</td></tr>
-            <tr><td>距離</td><td class="num">10.00 km</td></tr>
-            <tr><td>時間</td><td class="num">50.00分</td></tr>
+            <tr><td>1キロメートルあたりのペース</td><td class="num">5:00 min/km</td></tr>
+            <tr><td>1マイルあたりのペース</td><td class="num">8:03 min/mile</td></tr>
+            <tr><td>Speed</td><td class="num">12.00 km/h</td></tr>
+            <tr><td>Speed</td><td class="num">7.46 mph</td></tr>
+            <tr><td>Distance</td><td class="num">10.00 km</td></tr>
+            <tr><td>Time</td><td class="num">50.00 分</td></tr>
           </tbody>
         </table>
       </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 健康とフィットネスのハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pace", "chart": "バー", "tests": [{"label": "50分で10 km", "inputs": {"distance": "10", "time": "50"}, "expect": "5:00 分/km、8:03 分/マイル"}, {"label": "マラソン：42.195 kmを240分で", "inputs": {"distance": "42.195", "time": "240"}, "expect": "5:41 分/km、9:09 分/マイル"}, {"label": "18分で3 km", "inputs": {"distance": "3", "time": "18"}, "expect": "6:00 分/km、9:39 分/マイル"}, {"label": "空の入力：距離の欄が空欄です", "inputs": {"distance": "", "time": "50"}, "expect_state": "空", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きな距離：500,000分で100,000 km", "inputs": {"distance": "100000", "time": "500000"}, "expect": "5:00 分/km、8:03 分/マイル"}], "fields": ["距離", "time"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pace", "chart": "バー", "tests": [{"label": "50分で10 km", "inputs": {"distance": "10", "time": "50"}, "expect": "5:00 分/km、8:03 分/マイル"}, {"label": "マラソン：42.195 kmを240分で", "inputs": {"distance": "42.195", "time": "240"}, "expect": "5:41 分/km、9:09 分/マイル"}, {"label": "18分で3 km", "inputs": {"distance": "3", "time": "18"}, "expect": "6:00 分/km、9:39 分/マイル"}, {"label": "空の入力：距離の欄が空欄です", "inputs": {"distance": "", "time": "50"}, "expect_state": "empty", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きな距離：500,000分で100,000 km", "inputs": {"distance": "100000", "time": "500000"}, "expect": "5:00 分/km、8:03 分/マイル"}], "fields": ["distance", "time"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

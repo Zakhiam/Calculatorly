@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">+25.00%</div>
-        <div class="result-sentence" id="sentence">De 80.00 a 100.00 es un aumento del 25.00%.</div>
+        <div class="result-sentence" id="sentence">Desde 80.00 a 100.00 es un aumento de 25.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,7 +130,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tu resultado, dibujado</h2>
       <p>Esta barra y esta tabla se dibujan a partir de los números que escribiste arriba. Cambia un número y cambian con él.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra que muestra el nuevo valor 100.00 frente al valor antiguo 80.00">
+      <div class="bar" role="img" id="bar" aria-label="Barra que muestra el nuevo valor 100.00 frente al valor anterior 80.00">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
@@ -142,7 +142,7 @@
         <table>
           <thead><tr><th scope="col">Parte de tu suma</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Valor antiguo</td><td class="num">80.00</td></tr>
+            <tr><td>Valor anterior</td><td class="num">80.00</td></tr>
             <tr><td>Nuevo valor</td><td class="num">100.00</td></tr>
             <tr><td>Diferencia (100.00 − 80.00)</td><td class="num">20.00</td></tr>
             <tr><td>Cambio (tu resultado)</td><td class="num">+25.00%</td></tr>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de matemáticas, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "percentage-increase-decrease", "chart": "cambio", "tests": [{"label": "Cambio de 80 a 100", "a": "80", "b": "100", "expect": "+25.00% de aumento"}, {"label": "Cambio de 100 a 80", "a": "100", "b": "80", "expect": "-20.00% de bajada"}, {"label": "Comprobación sin cambio: de 60 a 60", "a": "60", "b": "60", "expect": "+0.00% sin cambios"}, {"label": "Comprobación de cero: cambio de 0 a 50", "a": "0", "b": "50", "expect_state": "zero", "expect_text": "Mensaje claro de «no se puede dividir entre cero»"}, {"label": "Entrada vacía: la casilla de valor antiguo en blanco", "a": "", "b": "100", "expect_state": "vacío", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}], "fields": ["a", "b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "percentage-increase-decrease", "chart": "cambio", "tests": [{"label": "Cambio de 80 a 100", "a": "80", "b": "100", "expect": "+25.00% aumento"}, {"label": "Cambio de 100 a 80", "a": "100", "b": "80", "expect": "-20.00% disminución"}, {"label": "Comprobación sin cambio: de 60 a 60", "a": "60", "b": "60", "expect": "+0.00% sin cambios"}, {"label": "Comprobación de cero: cambio de 0 a 50", "a": "0", "b": "50", "expect_state": "zero", "expect_text": "Mensaje claro de «no se puede dividir entre cero»"}, {"label": "Entrada vacía: la casilla de valor antiguo en blanco", "a": "", "b": "100", "expect_state": "empty", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}], "fields": ["a", "b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

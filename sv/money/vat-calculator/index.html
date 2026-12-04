@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">120.00</div>
-        <div class="result-sentence" id="sentence">Priset med moms är 120.00: moms på 20.00 till 20.00 % på 100.00.</div>
+        <div class="result-sentence" id="sentence">Priset med moms är 120.00: moms på 20.00 vid 20.00 % på 100.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ditt resultat, ritat</h2>
       <p>Den här stapeln och tabellen ritas från talen du skrev in ovan. Ändra ett tal så ändras de med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Stapel som visar moms 20.00 av bruttopriset 120.00">
+      <div class="bar" role="img" id="bar" aria-label="Stapel som visar momsen 20.00 av bruttopriset 120.00">
         <div class="seg-a" style="width:16.67%"></div>
         <div class="seg-b"></div>
       </div>
@@ -146,7 +146,7 @@
           <thead><tr><th scope="col">Del av din summa</th><th scope="col" class="num">Värde</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Nettopris (utan moms)</td><td class="num">100.00</td></tr>
-            <tr><td>Moms till 20.00 %</td><td class="num">20.00</td></tr>
+            <tr><td>Moms till 20.00%</td><td class="num">20.00</td></tr>
             <tr><td>Bruttopris (med moms)</td><td class="num">120.00</td></tr>
           </tbody>
         </table>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i pengahubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-table", "tests": [{"label": "Lägg till 20 % moms på 100", "inputs": {"price": "100", "rate": "20", "mode": "lägg till"}, "expect": "120.00"}, {"label": "Ta ut 20 % moms från 120", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "Lägg till 5 % moms på 50", "inputs": {"price": "50", "rate": "5", "mode": "lägg till"}, "expect": "52.50"}, {"label": "Tom inmatning: prisrutan lämnas tom", "inputs": {"price": "", "rate": "20", "mode": "lägg till"}, "expect_state": "tom", "expect_text": "Delstat: tom"}, {"label": "Mycket stort värde: lägg till 20 % moms på 999,999,999,999", "inputs": {"price": "999999999999", "rate": "20", "mode": "lägg till"}, "expect": "1,199,999,999,998.80"}], "fields": ["price", "rate", "mode"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-table", "tests": [{"label": "Lägg till 20 % moms på 100", "inputs": {"price": "100", "rate": "20", "mode": "add"}, "expect": "120.00"}, {"label": "Ta ut 20 % moms från 120", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "Lägg till 5 % moms på 50", "inputs": {"price": "50", "rate": "5", "mode": "add"}, "expect": "52.50"}, {"label": "Tom inmatning: prisrutan lämnas tom", "inputs": {"price": "", "rate": "20", "mode": "add"}, "expect_state": "empty", "expect_text": "Delstat: tom"}, {"label": "Mycket stort värde: lägg till 20 % moms på 999,999,999,999", "inputs": {"price": "999999999999", "rate": "20", "mode": "add"}, "expect": "1,199,999,999,998.80"}], "fields": ["price", "rate", "mode"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

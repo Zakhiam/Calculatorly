@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">7.33 lít</div>
-        <div class="result-sentence" id="sentence">Với 40.00 m² với 2.00 lớp sơn bạn cần 7.33 lít sơn, tức là 2 thùng 5 lít.</div>
+        <div class="result-sentence" id="sentence">Cho 40.00 m² với 2.00 lớp bạn cần 7.33 lít sơn, tức là 2 thùng 5 lít.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị số lít cần thiết trên 20 lít">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị lít cần trên 20 lít">
         <div class="seg-a" style="width:36.67%"></div>
         <div class="seg-b"></div>
       </div>
@@ -150,10 +150,10 @@
           <thead><tr><th scope="col">Phần của phép tính của bạn</th><th scope="col" class="num">Giá trị</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Diện tích tường</td><td class="num">40.00 m²</td></tr>
-            <tr><td>Lớp sơn</td><td class="num">2.00</td></tr>
+            <tr><td>Coats</td><td class="num">2.00</td></tr>
             <tr><td>Sơn cho một lớp</td><td class="num">3.33 lít</td></tr>
             <tr><td>Sơn cần (kết quả của bạn)</td><td class="num">7.33 lít</td></tr>
-            <tr><td>Cần dùng hộp 5 lít</td><td class="num">2</td></tr>
+            <tr><td>Thùng 5 lít cần</td><td class="num">2</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Nhà ở và DIY, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sơn", "chart": "bar-table", "tests": [{"label": "40 m², 2 lớp sơn, 12 m² mỗi lít, hao hụt 10%", "inputs": {"area": "40", "coats": "2", "coverage": "12", "waste": "10"}, "expect": "7.33 lít"}, {"label": "24 m², 1 lớp sơn, 12 m² mỗi lít, không hao hụt", "inputs": {"area": "24", "coats": "1", "coverage": "12", "waste": "0"}, "expect": "2.00 lít"}, {"label": "100 m², 2 lớp sơn, 10 m² mỗi lít, hao hụt 10%", "inputs": {"area": "100", "coats": "2", "coverage": "10", "waste": "10"}, "expect": "22.00 lít"}, {"label": "Nhập trống: diện tích bị bỏ trống", "inputs": {"area": "", "coats": "2", "coverage": "12", "waste": "10"}, "expect_state": "trống", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Độ phủ mỗi lít bằng 0", "inputs": {"area": "40", "coats": "2", "coverage": "0", "waste": "10"}, "expect_state": "0", "expect_text": "Không thể chia cho 0."}], "fields": ["diện tích", "lớp sơn", "độ phủ", "hao phí"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "paint", "chart": "bar-table", "tests": [{"label": "40 m², 2 lớp sơn, 12 m² mỗi lít, hao hụt 10%", "inputs": {"area": "40", "coats": "2", "coverage": "12", "waste": "10"}, "expect": "7.33 lít"}, {"label": "24 m², 1 lớp sơn, 12 m² mỗi lít, không hao hụt", "inputs": {"area": "24", "coats": "1", "coverage": "12", "waste": "0"}, "expect": "2.00 lít"}, {"label": "100 m², 2 lớp sơn, 10 m² mỗi lít, hao hụt 10%", "inputs": {"area": "100", "coats": "2", "coverage": "10", "waste": "10"}, "expect": "22.00 lít"}, {"label": "Nhập trống: diện tích bị bỏ trống", "inputs": {"area": "", "coats": "2", "coverage": "12", "waste": "10"}, "expect_state": "empty", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Độ phủ mỗi lít bằng 0", "inputs": {"area": "40", "coats": "2", "coverage": "0", "waste": "10"}, "expect_state": "zero", "expect_text": "Không thể chia cho 0."}], "fields": ["area", "coats", "coverage", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

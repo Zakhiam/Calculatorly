@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">£7,200.00</div>
-        <div class="result-sentence" id="sentence">12.00 weken loon van £600.00 per week levert een wettelijke ontslagvergoeding op van £7,200.00.</div>
+        <div class="result-sentence" id="sentence">12.00 weken loon tegen £600.00 per week geeft een wettelijke ontslagvergoeding van £7,200.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,22 +133,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk die de weken toont van uitbetaling buiten het 30-weekmaximum">
+      <div class="bar" role="img" id="bar" aria-label="Balk met de weken loon van het maximum van 30 weken">
         <div class="seg-a" style="width:40%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Weken loon: 12.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Bijna iedereen kan: 30 weken krijgen</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Het meeste dat iemand kan krijgen: 30 weken</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Jaren onder 22 (0.5 week elk)</td><td class="num">0</td></tr>
-            <tr><td>Jaren van 22 tot 40 jaar (1 week elk)</td><td class="num">6</td></tr>
-            <tr><td>Jaren van 41 jaar of ouder (1.5 week elk)</td><td class="num">4</td></tr>
-            <tr><td>Totale weken loon</td><td class="num">12.00</td></tr>
+            <tr><td>Jaren onder 22 (0.5 week per jaar)</td><td class="num">0</td></tr>
+            <tr><td>Jaren van 22 tot 40 jaar (1 week per jaar)</td><td class="num">6</td></tr>
+            <tr><td>Jaren van 41 jaar of ouder (1.5 week per jaar)</td><td class="num">4</td></tr>
+            <tr><td>Totaal aantal weken loon</td><td class="num">12.00</td></tr>
             <tr><td>Gebruikt weekloon (begrensd op £751.00)</td><td class="num">£600.00</td></tr>
             <tr><td>Wettelijke ontslagvergoeding (uw resultaat)</td><td class="num">£7,200.00</td></tr>
           </tbody>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Salaris en Belastingen, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ontslagvergoeding", "chart": "bar-tafel", "tests": [{"label": "Leeftijd 45, 10 jaar, £600 per week", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "Leeftijd 30, 8 jaar, £800 per week (maximaal £751)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "Leeftijd 20, 2 jaar, £400 per week", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "Lege invoer: jaren blanco gelaten", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Minder dan 2 dienstjaren", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "bereik", "expect_text": "Wettelijke ontslagvergoeding vereist minimaal 2 volledige dienstjaren."}], "fields": ["leeftijd", "years", "weekly_pay"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "bar-tafel", "tests": [{"label": "Leeftijd 45, 10 jaar, £600 per week", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "Leeftijd 30, 8 jaar, £800 per week (maximaal £751)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "Leeftijd 20, 2 jaar, £400 per week", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "Lege invoer: jaren blanco gelaten", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Minder dan 2 dienstjaren", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "range", "expect_text": "Wettelijke ontslagvergoeding vereist minimaal 2 volledige dienstjaren."}], "fields": ["age", "years", "weekly_pay"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

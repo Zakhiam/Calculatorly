@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">120.00</div>
-        <div class="result-sentence" id="sentence">VAT가 포함된 가격은 120.00입니다. 100.00에 20.00%의 VAT가 20.00이 됩니다.</div>
+        <div class="result-sentence" id="sentence">VAT가 포함된 가격은 120.00: 부가가치세 20.00 ~에 20.00% 켜짐 100.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="총 가격 120.00 중 VAT 20.00을 표시하는 막대">
+      <div class="bar" role="img" id="bar" aria-label="VAT를 표시하는 막대 20.00 총 가격에서 120.00">
         <div class="seg-a" style="width:16.67%"></div>
         <div class="seg-b"></div>
       </div>
@@ -146,7 +146,7 @@
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
             <tr><td>순 가격(VAT 별도)</td><td class="num">100.00</td></tr>
-            <tr><td>부가세 20.00%</td><td class="num">20.00</td></tr>
+            <tr><td>부가가치세 20.00%</td><td class="num">20.00</td></tr>
             <tr><td>총 가격(VAT 포함)</td><td class="num">120.00</td></tr>
           </tbody>
         </table>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Money 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "통", "chart": "바 테이블", "tests": [{"label": "100에 20% VAT 추가", "inputs": {"price": "100", "rate": "20", "mode": "추가하다"}, "expect": "120.00"}, {"label": "120에서 VAT 20%를 빼세요.", "inputs": {"price": "120", "rate": "20", "mode": "제거하다"}, "expect": "100.00"}, {"label": "50에 5% VAT 추가", "inputs": {"price": "50", "rate": "5", "mode": "추가하다"}, "expect": "52.50"}, {"label": "빈 입력: 가격 상자가 비어 있습니다.", "inputs": {"price": "", "rate": "20", "mode": "추가하다"}, "expect_state": "비어 있음", "expect_text": "상태: 비어 있음"}, {"label": "매우 큰 값: 999,999,999,999에 20% VAT 추가", "inputs": {"price": "999999999999", "rate": "20", "mode": "추가하다"}, "expect": "1,199,999,999,998.80"}], "fields": ["가격", "비율", "모드"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "바 테이블", "tests": [{"label": "100에 20% VAT 추가", "inputs": {"price": "100", "rate": "20", "mode": "add"}, "expect": "120.00"}, {"label": "120에서 VAT 20%를 빼세요.", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "50에 5% VAT 추가", "inputs": {"price": "50", "rate": "5", "mode": "add"}, "expect": "52.50"}, {"label": "빈 입력: 가격 상자가 비어 있습니다.", "inputs": {"price": "", "rate": "20", "mode": "add"}, "expect_state": "empty", "expect_text": "상태: 비어 있음"}, {"label": "매우 큰 값: 999,999,999,999에 20% VAT 추가", "inputs": {"price": "999999999999", "rate": "20", "mode": "add"}, "expect": "1,199,999,999,998.80"}], "fields": ["price", "rate", "mode"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

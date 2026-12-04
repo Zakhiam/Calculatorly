@@ -147,16 +147,16 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Dagelijkse calorieën (TDEE): 2,556</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Rustverbranding (BMR): 1,649</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Rustverbruik (BMR): 1,649</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Rustverbranding (BMR)</td><td class="num">1,649 calorieën per dag</td></tr>
+            <tr><td>Rustverbruik (BMR)</td><td class="num">1,649 calorieën per dag</td></tr>
             <tr><td>Activiteitsfactor</td><td class="num">1.55</td></tr>
             <tr><td>Dagelijkse calorieën, TDEE (uw resultaat)</td><td class="num">2,556 calorieën per dag</td></tr>
-            <tr><td>Om ongeveer een halve kilogram per week af te vallen</td><td class="num">2,056 calorieën per dag</td></tr>
+            <tr><td>Om ongeveer een halve kilo per week af te vallen</td><td class="num">2,056 calorieën per dag</td></tr>
             <tr><td>Om langzaam aan te komen</td><td class="num">3,056 calorieën per dag</td></tr>
           </tbody>
         </table>
@@ -198,6 +198,7 @@
         <li><a href="../../guides/bmr-tdee-guide/">Leer hoe: BMR- en TDEE-gids: rustverbranding en dagelijkse calorieën<span class="d">Leer hoe het rustverbruik en de dagelijkse caloriebehoefte worden berekend, en hoe activiteit het antwoord verandert.</span><span class="u mono">calculatorly.online/guides/bmr-tdee-guide/</span></a></li>
         <li><a href="/nl/health/bmr-calculator/">BMR-calculator<span class="d">Bereken uw basaal metabolisme, de calorieën die u in rust verbrandt.</span><span class="u mono">calculatorly.online/health/bmr-calculator/</span></a></li>
         <li><a href="/nl/health/bmi-calculator/">BMI-calculator<span class="d">Bereken uw Body Mass Index uit lengte en gewicht.</span><span class="u mono">calculatorly.online/health/bmi-calculator/</span></a></li>
+        <li><a href="/nl/health/metabolic-age-calculator/">Metabole Leeftijdscalculator<span class="d">De leeftijd waarmee uw rustverbranding overeenkomt, met of zonder lichaamsvet.</span><span class="u mono">calculatorly.online/health/metabolic-age-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -238,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Gezondheid en fitness, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "calorie-tdee", "chart": "bar-tafel", "tests": [{"label": "TDEE: man, 30 jaar, 70 kg, 175 cm, matig actief", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "mannelijk", "activity": "1.55"}, "expect": "2,556"}, {"label": "TDEE: vrouw, 25 jaar, 60 kg, 165 cm, licht actief", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "vrouwelijk", "activity": "1.375"}, "expect": "1,850"}, {"label": "TDEE: man, 45 jaar, 90 kg, 180 cm, zittend", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "mannelijk", "activity": "1.2"}, "expect": "2,166"}, {"label": "Lege invoer: het gewichtsvak is leeg gelaten", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "mannelijk", "activity": "1.55"}, "expect_state": "leeg", "expect_text": "Staat: leeg"}, {"label": "Buiten bereik: leeftijd van 5 jaar", "inputs": {"weight": "70", "height": "175", "age": "5", "sex": "mannelijk", "activity": "1.55"}, "expect_state": "ongeldig", "expect_text": "Leeftijd buiten bereik, geen resultaat"}], "fields": ["weight", "hoogte", "leeftijd", "sex", "activiteit"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "calorie-tdee", "chart": "bar-tafel", "tests": [{"label": "TDEE: man, 30 jaar, 70 kg, 175 cm, matig actief", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect": "2,556"}, {"label": "TDEE: vrouw, 25 jaar, 60 kg, 165 cm, licht actief", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "female", "activity": "1.375"}, "expect": "1,850"}, {"label": "TDEE: man, 45 jaar, 90 kg, 180 cm, zittend", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "male", "activity": "1.2"}, "expect": "2,166"}, {"label": "Lege invoer: het gewichtsvak is leeg gelaten", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect_state": "empty", "expect_text": "Staat: leeg"}, {"label": "Buiten bereik: leeftijd van 5 jaar", "inputs": {"weight": "70", "height": "175", "age": "5", "sex": "male", "activity": "1.55"}, "expect_state": "invalid", "expect_text": "Leeftijd buiten bereik, geen resultaat"}], "fields": ["weight", "height", "age", "sex", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

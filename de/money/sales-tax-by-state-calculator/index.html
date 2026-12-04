@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">$7.25</div>
-        <div class="result-sentence" id="sentence">Bei einem Kauf für $100.00 in Kalifornien beträgt die Basis-Umsatzsteuer $7.25, sodass die Summe $107.25 beträgt. County- und Stadtsteuern können noch hinzukommen.</div>
+        <div class="result-sentence" id="sentence">Auf einem $100.00 Kauf in California die Basis-Umsatzsteuer ist $7.25, sodass die Summe ist $107.25. Bezirks- und Stadtsteuern können mehr hinzufügen.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,9 +142,9 @@
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Preis vor Steuern</td><td class="num">$100.00</td></tr>
-            <tr><td>Basissatz in Kalifornien</td><td class="num">7.250%</td></tr>
+            <tr><td>Basissatz in California</td><td class="num">7.250%</td></tr>
             <tr><td>Basis-Umsatzsteuer (Ihr Ergebnis)</td><td class="num">$7.25</td></tr>
-            <tr><td>Zu zahlender Gesamtbetrag</td><td class="num">$107.25</td></tr>
+            <tr><td>Zu zahlende Summe</td><td class="num">$107.25</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Geld“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "$100 in Kalifornien (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 in Texas (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 in Oregon (keine Umsatzsteuer)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "$100 in Ontario, Kanada (13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "Leere Eingabe: Preis leer gelassen", "inputs": {"price": "", "state": "ca"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}], "fields": ["price", "state"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "$100 in Kalifornien (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 in Texas (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 in Oregon (keine Umsatzsteuer)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "$100 in Ontario, Kanada (13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "Leere Eingabe: Preis leer gelassen", "inputs": {"price": "", "state": "ca"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}], "fields": ["price", "state"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

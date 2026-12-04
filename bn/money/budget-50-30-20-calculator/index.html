@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
         <div class="result" id="result">প্রয়োজন $2,000.00, চাওয়া $1,200.00, সঞ্চয় $800.00</div>
-        <div class="result-sentence" id="sentence">কর পরবর্তী মাসিক $4,000.00 থেকে প্রয়োজনে 50%, চাহিদায় 30% আর সঞ্চয়ে 20%।</div>
+        <div class="result-sentence" id="sentence">50% প্রয়োজনে, 30% চাহিদায় এবং 20% সঞ্চয়ে, $4,000.00 প্রতি মাসে করের পর।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -125,13 +125,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: আয়ের 50% হিসেবে প্রয়োজন">
+      <div class="bar" role="img" id="bar" aria-label="আয়ের 50% প্রয়োজনের বার">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">প্রয়োজন (50%): $2,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">চাওয়া (30%) আর সঞ্চয় (20%): $2,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">চাহিদা (30%) এবং সঞ্চয় (20%): $2,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -139,7 +139,7 @@
           <tbody id="break-body">
             <tr><td>করের পর মাসিক আয়</td><td class="num">$4,000.00</td></tr>
             <tr><td>প্রয়োজন (50%)</td><td class="num">$2,000.00</td></tr>
-            <tr><td>চাওয়া (30%)</td><td class="num">$1,200.00</td></tr>
+            <tr><td>চাহিদা (30%)</td><td class="num">$1,200.00</td></tr>
             <tr><td>সঞ্চয় (20%)</td><td class="num">$800.00</td></tr>
           </tbody>
         </table>
@@ -222,7 +222,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, টাকা হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "বার", "tests": [{"label": "করের পর মাসিক আয় $4,000", "inputs": {"income": "4000"}, "expect": "প্রয়োজন $2,000.00, চাওয়া $1,200.00, সঞ্চয় $800.00"}, {"label": "করের পর মাসিক আয় $3,000", "inputs": {"income": "3000"}, "expect": "প্রয়োজন $1,500.00, চাওয়া $900.00, সঞ্চয় $600.00"}, {"label": "শূন্য আয়: মাসে $0", "inputs": {"income": "0"}, "expect": "প্রয়োজন $0.00, চাওয়া $0.00, সঞ্চয় $0.00"}, {"label": "খালি লেখা: আয়ের ঘর খালি রাখা হয়েছে", "inputs": {"income": ""}, "expect_state": "খালি", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় আয়: মাসে $999,999,999,999", "inputs": {"income": "999999999999"}, "expect": "প্রয়োজন $499,999,999,999.50, চাওয়া $299,999,999,999.70, সঞ্চয় $199,999,999,999.80"}], "fields": ["আয়"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "বার", "tests": [{"label": "করের পর মাসিক আয় $4,000", "inputs": {"income": "4000"}, "expect": "প্রয়োজন $2,000.00, চাওয়া $1,200.00, সঞ্চয় $800.00"}, {"label": "করের পর মাসিক আয় $3,000", "inputs": {"income": "3000"}, "expect": "প্রয়োজন $1,500.00, চাওয়া $900.00, সঞ্চয় $600.00"}, {"label": "শূন্য আয়: মাসে $0", "inputs": {"income": "0"}, "expect": "প্রয়োজন $0.00, চাওয়া $0.00, সঞ্চয় $0.00"}, {"label": "খালি লেখা: আয়ের ঘর খালি রাখা হয়েছে", "inputs": {"income": ""}, "expect_state": "empty", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় আয়: মাসে $999,999,999,999", "inputs": {"income": "999999999999"}, "expect": "প্রয়োজন $499,999,999,999.50, চাওয়া $299,999,999,999.70, সঞ্চয় $199,999,999,999.80"}], "fields": ["income"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

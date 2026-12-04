@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
         <div class="result" id="result">$32.88</div>
-        <div class="result-sentence" id="sentence">$5,000.00 চালান বার্ষিক 8.00% হারে, 30 দিন দেরিতে পরিশোধে সুদ হয় $32.88।</div>
+        <div class="result-sentence" id="sentence">A $5,000.00 চালান 8.00% প্রতি বছর, প্রদান 30 দিন দেরি, পাওনা $32.88 সুদে।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,23 +137,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: এক বছরের মধ্যে দেরি হওয়া দিন">
+      <div class="bar" role="img" id="bar" aria-label="এক বছরের মধ্যে দেরির দিনের বার">
         <div class="seg-a" style="width:8.22%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">দেরি হওয়া দিন: 30</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">দেরির দিন: 30</span></span>
         <span><span class="swatch b"></span><span id="legend-b">সুদ: $32.88</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">আপনার হিসাবের অংশ</th><th scope="col" class="num">মান</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>ইনভয়েসের পরিমাণ</td><td class="num">$5,000.00</td></tr>
+            <tr><td>চালানের পরিমাণ</td><td class="num">$5,000.00</td></tr>
             <tr><td>বার্ষিক সুদের হার</td><td class="num">8.00%</td></tr>
-            <tr><td>দেরি হওয়া দিন</td><td class="num">30</td></tr>
-            <tr><td>বকেয়া সুদ (আপনার ফলাফল)</td><td class="num">$32.88</td></tr>
-            <tr><td>দিতে হবে মোট (ইনভয়েস + সুদ)</td><td class="num">$5,032.88</td></tr>
+            <tr><td>দেরির দিন</td><td class="num">30</td></tr>
+            <tr><td>পাওনা সুদ (আপনার ফলাফল)</td><td class="num">$32.88</td></tr>
+            <tr><td>মোট প্রদেয় (চালান + সুদ)</td><td class="num">$5,032.88</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, বেতন আর কর হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "8% হারে $5,000, 30 দিন দেরি", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "10% হারে $12,000, 90 দিন দেরি", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "নির্ধারিত তারিখে দেওয়া হয়েছে: কোনো সুদ নেই", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "খালি লেখা: পরিমাণ খালি রাখা হয়েছে", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "খালি", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "নির্ধারিত তারিখের আগে দেওয়া হয়েছে", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "পরিশোধের তারিখ নির্ধারিত তারিখের আগে, তাই কোনো দেরি সুদ পাওনা নেই।"}], "fields": ["পরিমাণ", "rate", "নির্ধারিত তারিখ", "paid"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "8% হারে $5,000, 30 দিন দেরি", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "10% হারে $12,000, 90 দিন দেরি", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "নির্ধারিত তারিখে দেওয়া হয়েছে: কোনো সুদ নেই", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "খালি লেখা: পরিমাণ খালি রাখা হয়েছে", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "নির্ধারিত তারিখের আগে দেওয়া হয়েছে", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "পরিশোধের তারিখ নির্ধারিত তারিখের আগে, তাই কোনো দেরি সুদ পাওনা নেই।"}], "fields": ["amount", "rate", "due", "paid"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

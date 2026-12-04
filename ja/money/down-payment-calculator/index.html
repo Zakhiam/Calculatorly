@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">$60,000.00</div>
-        <div class="result-sentence" id="sentence">$300,000.00の家に$60,000.00の頭金を入れると、ローンは$240,000.00になります。</div>
+        <div class="result-sentence" id="sentence">頭金 $60,000.00 における $300,000.00 住宅の場合、ローンは $240,000.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,13 +129,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：住宅価格$300,000.00のうち頭金$60,000.00">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：頭金 $60,000.00 住宅価格から $300,000.00">
         <div class="seg-a" style="width:20%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">頭金：$60,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">借りるローンの残り：$240,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">頭金： $60,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">借りる残りのローン： $240,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -144,7 +144,7 @@
             <tr><td>住宅価格</td><td class="num">$300,000.00</td></tr>
             <tr><td>頭金の割合</td><td class="num">20.00%</td></tr>
             <tr><td>頭金（あなたの結果）</td><td class="num">$60,000.00</td></tr>
-            <tr><td>借りるローンの残り</td><td class="num">$240,000.00</td></tr>
+            <tr><td>借りる残りのローン</td><td class="num">$240,000.00</td></tr>
             <tr><td>5%の頭金</td><td class="num">$15,000.00</td></tr>
             <tr><td>10%の頭金</td><td class="num">$30,000.00</td></tr>
             <tr><td>20%の頭金</td><td class="num">$60,000.00</td></tr>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> お金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "down-payment", "chart": "バー", "tests": [{"label": "$300,000の家に20%の頭金", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "$450,000の家に10%の頭金", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "$250,000の家に5%の頭金", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "空の入力：住宅価格の欄が空欄です", "inputs": {"price": "", "percent": "20"}, "expect_state": "空", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きな価格：20%の$999,999,999,999", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["price", "percent"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "down-payment", "chart": "バー", "tests": [{"label": "$300,000の家に20%の頭金", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "$450,000の家に10%の頭金", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "$250,000の家に5%の頭金", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "空の入力：住宅価格の欄が空欄です", "inputs": {"price": "", "percent": "20"}, "expect_state": "empty", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きな価格：20%の$999,999,999,999", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["price", "percent"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

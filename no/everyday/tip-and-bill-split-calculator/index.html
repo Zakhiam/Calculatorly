@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">23.00</div>
-        <div class="result-sentence" id="sentence">Hver av de 3 personene betaler 23.00: regningen på 60.00 pluss et tips på 9.00 (15.00%) er 69.00 totalt, i din egen valuta.</div>
+        <div class="result-sentence" id="sentence">Hver av de 3 folk betaler 23.00: regningen av 60.00 pluss et tips på 9.00 (15.00%) er 69.00 totalt i din egen valuta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser spissen 9.00 av den totale 69.00">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser tipset 9.00 ut av totalen 69.00">
         <div class="seg-a" style="width:13.04%"></div>
         <div class="seg-b"></div>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Everyday-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tips-og-regning-splitt", "chart": "bar-bord", "tests": [{"label": "Regning på 60, 15 % tips, 3 personer", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Bill of 100, 20% tips, 4 personer", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Regning på 45, ingen tips, 1 person", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Tom inntasting: regningsboksen er tom", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "tømme", "expect_text": "Tilstand: tom"}, {"label": "Null personer: regning på 60, 15 % tips, 0 personer", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "ugyldig", "expect_text": "Folk kan ikke være null, ingen resultat"}], "fields": ["regningen", "tupp", "mennesker"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-bord", "tests": [{"label": "Regning på 60, 15 % tips, 3 personer", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Bill of 100, 20% tips, 4 personer", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Regning på 45, ingen tips, 1 person", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Tom inntasting: regningsboksen er tom", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "empty", "expect_text": "Tilstand: tom"}, {"label": "Null personer: regning på 60, 15 % tips, 0 personer", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "Folk kan ikke være null, ingen resultat"}], "fields": ["bill", "tip", "people"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

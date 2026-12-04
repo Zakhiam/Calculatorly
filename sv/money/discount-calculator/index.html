@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">60.00</div>
-        <div class="result-sentence" id="sentence">Försäljningspriset är 60.00 efter att ha sparat 20.00 (25.00 % rabatt på priset 80.00).</div>
+        <div class="result-sentence" id="sentence">Försäljningspriset är 60.00 efter att ha sparat 20.00 (25.00 % rabatt på priset på 80.00).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ditt resultat, ritat</h2>
       <p>Den här stapeln och tabellen ritas från talen du skrev in ovan. Ändra ett tal så ändras de med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Stapel som visar reapriset 60.00 av det fulla priset 80.00">
+      <div class="bar" role="img" id="bar" aria-label="Stapel som visar försäljningspriset 60.00 av det fulla priset 80.00">
         <div class="seg-a" style="width:75%"></div>
         <div class="seg-b"></div>
       </div>
@@ -142,7 +142,7 @@
           <thead><tr><th scope="col">Del av din summa</th><th scope="col" class="num">Värde</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Fullt pris</td><td class="num">80.00</td></tr>
-            <tr><td>Rabatt (25.00 %)</td><td class="num">−20.00</td></tr>
+            <tr><td>Rabatt (25.00%)</td><td class="num">−20.00</td></tr>
             <tr><td>Du sparar</td><td class="num">20.00</td></tr>
             <tr><td>Försäljningspris (ditt resultat)</td><td class="num">60.00</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i pengahubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "rabatt", "chart": "bar-table", "tests": [{"label": "Vad är försäljningspriset för 80 med 25 % rabatt?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "Vad är försäljningspriset för 120 med 10 % rabatt?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Avrundningskontroll: 50 % rabatt på 49.99 (hälften av 49.99 är 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Tom inmatning: prisrutan lämnas tom", "inputs": {"price": "", "pct": "25"}, "expect_state": "tom", "expect_text": "Delstat: tom"}, {"label": "Mycket stort värde: 50 % rabatt på 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "discount", "chart": "bar-table", "tests": [{"label": "Vad är försäljningspriset för 80 med 25 % rabatt?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "Vad är försäljningspriset för 120 med 10 % rabatt?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Avrundningskontroll: 50 % rabatt på 49.99 (hälften av 49.99 är 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Tom inmatning: prisrutan lämnas tom", "inputs": {"price": "", "pct": "25"}, "expect_state": "empty", "expect_text": "Delstat: tom"}, {"label": "Mycket stort värde: 50 % rabatt på 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

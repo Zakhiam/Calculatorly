@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Controllato ✓</div>
         <div class="result-label">Risultato</div>
         <div class="result" id="result">198.01</div>
-        <div class="result-sentence" id="sentence">La tua rata mensile è 198.01 per un prestito di 10,000.00 in 5 anni al 7.00% all'anno, nella tua valuta.</div>
+        <div class="result-sentence" id="sentence">La tua rata mensile è 198.01 per un prestito di 10,000.00 in 5 anni a 7.00% all'anno, nella tua valuta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Piano per questo strumento:</strong> una pagina soltanto, nell'hub Denaro, costruita dal modello condiviso senza librerie e senza server. Le voci di sicurezza che richiedono un server (accesso, database, regole per le password) sono N/D — questa è una pagina statica senza accesso e senza dati memorizzati.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "prestito", "chart": "bar-table", "tests": [{"label": "Rata mensile su 10,000 al 7% per 5 anni", "inputs": {"loan": "10000", "rate": "7", "years": "5"}, "expect": "198.01"}, {"label": "Interessi zero: 5,000 in 2 anni sono 5,000 / 24 mesi", "inputs": {"loan": "5000", "rate": "0", "years": "2"}, "expect": "208.33"}, {"label": "Rata mensile su 20,000 al 9.5% per 7 anni", "inputs": {"loan": "20000", "rate": "9.5", "years": "7"}, "expect": "326.88"}, {"label": "Dato vuoto: la casella dell'importo del prestito lasciata vuota", "inputs": {"loan": "", "rate": "7", "years": "5"}, "expect_state": "vuoto", "expect_text": "Stato: vuoto"}, {"label": "Valore molto grande: 999,999,999,999 al 7% per 5 anni", "inputs": {"loan": "999999999999", "rate": "7", "years": "5"}, "expect": "19,801,198,540.33"}], "fields": ["prestito", "aliquota", "anni"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "loan", "chart": "bar-table", "tests": [{"label": "Rata mensile su 10,000 al 7% per 5 anni", "inputs": {"loan": "10000", "rate": "7", "years": "5"}, "expect": "198.01"}, {"label": "Interessi zero: 5,000 in 2 anni sono 5,000 / 24 mesi", "inputs": {"loan": "5000", "rate": "0", "years": "2"}, "expect": "208.33"}, {"label": "Rata mensile su 20,000 al 9.5% per 7 anni", "inputs": {"loan": "20000", "rate": "9.5", "years": "7"}, "expect": "326.88"}, {"label": "Dato vuoto: la casella dell'importo del prestito lasciata vuota", "inputs": {"loan": "", "rate": "7", "years": "5"}, "expect_state": "empty", "expect_text": "Stato: vuoto"}, {"label": "Valore molto grande: 999,999,999,999 al 7% per 5 anni", "inputs": {"loan": "999999999999", "rate": "7", "years": "5"}, "expect": "19,801,198,540.33"}], "fields": ["loan", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

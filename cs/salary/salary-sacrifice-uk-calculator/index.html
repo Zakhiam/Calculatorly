@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">£2,100.00</div>
-        <div class="result-sentence" id="sentence">Obětováním £5,000.00 ušetříte £2,100.00 na dani a národním pojištění; čistá mzda klesne na £42,457.40 a £5,000.00 jde do vašeho důchodu.</div>
+        <div class="result-sentence" id="sentence">Obětování £5,000.00 ušetří £2,100.00 na daních a národním pojištění; čistá mzda klesne na £42,457.40 a £5,000.00 jde do vašeho důchodu.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,12 +134,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující úsporu z obětované částky">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující úsporu z obětované částky">
         <div class="seg-a" style="width:42%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Daň a národní pojištění ušetřené: £2,100.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Ušetřeno na dani a národním pojištění: £2,100.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Obětováno: £5,000.00</span></span>
       </div>
       <div class="table-scroll">
@@ -152,7 +152,7 @@
             <tr><td>Národní pojištění po</td><td class="num">£3,110.60</td></tr>
             <tr><td>Celkem ušetřeno (váš výsledek)</td><td class="num">£2,100.00</td></tr>
             <tr><td>Čistá mzda po</td><td class="num">£42,457.40</td></tr>
-            <tr><td>Částka do penzijního spoření</td><td class="num">£5,000.00</td></tr>
+            <tr><td>Částka do penzijního fondu</td><td class="num">£5,000.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Mzda a daně, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-uk", "chart": "bar-table", "tests": [{"label": "Mzda £60,000, obětováno £5,000", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "Mzda £40,000, obětováno £4,000", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "Mzda £30,000, obětováno £2,000", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "Prázdný vstup: mzda nevyplněna", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velká hodnota: mzda £999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["salary", "obětování"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-uk", "chart": "bar-table", "tests": [{"label": "Mzda £60,000, obětováno £5,000", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "Mzda £40,000, obětováno £4,000", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "Mzda £30,000, obětováno £2,000", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "Prázdný vstup: mzda nevyplněna", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velká hodnota: mzda £999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

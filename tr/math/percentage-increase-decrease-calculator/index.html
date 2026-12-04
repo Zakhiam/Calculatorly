@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">+25.00%</div>
-        <div class="result-sentence" id="sentence">80.00'den 100.00'e %25.00 artıştır.</div>
+        <div class="result-sentence" id="sentence">Başlangıç: 80.00 100.00 bir artış 25.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,7 +130,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: 80.00 eski değere karşı 100.00 yeni değer">
+      <div class="bar" role="img" id="bar" aria-label="Yeni değeri gösteren çubuk 100.00 eski değere karşı 80.00">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Matematik merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "percentage-increase-decrease", "chart": "değişim", "tests": [{"label": "80'den 100'e değişim", "a": "80", "b": "100", "expect": "+%25.00 artış"}, {"label": "100'den 80'e değişim", "a": "100", "b": "80", "expect": "-%20.00 azalış"}, {"label": "Değişim yok kontrolü: 60'tan 60'a", "a": "60", "b": "60", "expect": "+%0.00 değişim yok"}, {"label": "Sıfır kontrolü: 0'dan 50'ye değişim", "a": "0", "b": "50", "expect_state": "sıfır", "expect_text": "Açık “sıfıra bölünemez” mesajı"}, {"label": "Boş girdi: eski değer kutusu boş bırakıldı", "a": "", "b": "100", "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}], "fields": ["a", "b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "percentage-increase-decrease", "chart": "değişim", "tests": [{"label": "80'den 100'e değişim", "a": "80", "b": "100", "expect": "+%25.00 artış"}, {"label": "100'den 80'e değişim", "a": "100", "b": "80", "expect": "-%20.00 azalış"}, {"label": "Değişim yok kontrolü: 60'tan 60'a", "a": "60", "b": "60", "expect": "+%0.00 değişim yok"}, {"label": "Sıfır kontrolü: 0'dan 50'ye değişim", "a": "0", "b": "50", "expect_state": "zero", "expect_text": "Açık “sıfıra bölünemez” mesajı"}, {"label": "Boş girdi: eski değer kutusu boş bırakıldı", "a": "", "b": "100", "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}], "fields": ["a", "b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

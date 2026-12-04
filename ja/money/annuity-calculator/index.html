@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">$659.96</div>
-        <div class="result-sentence" id="sentence">$100,000.00の一時金を年5.00%で20年間受け取ると、月$659.96になります。</div>
+        <div class="result-sentence" id="sentence">一括払いは $100,000.00 で 5.00% 年間で支払う 20 years となります $659.96 か月。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,21 +134,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：総収入に占める一時金の割合">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：収入合計に占める一括払いの割合">
         <div class="seg-a" style="width:63.14%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">一時金：$100,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">利息部分：$58,389.38</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">一括払い： $100,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">利息部分： $58,389.38</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
             <tr><td>月収</td><td class="num">$659.96</td></tr>
-            <tr><td>月数</td><td class="num">240</td></tr>
-            <tr><td>一時金</td><td class="num">$100,000.00</td></tr>
+            <tr><td>Months</td><td class="num">240</td></tr>
+            <tr><td>一括払い</td><td class="num">$100,000.00</td></tr>
             <tr><td>合計収入</td><td class="num">$158,389.38</td></tr>
             <tr><td>利息部分</td><td class="num">$58,389.38</td></tr>
           </tbody>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> お金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "年金", "chart": "年金", "tests": [{"label": "一時金$100,000.00、金利5%、20年", "inputs": {"p": "100000", "r": "5", "y": "20"}, "expect": "$659.96"}, {"label": "利息なしの確認：$120,000.00で0%、10年", "inputs": {"p": "120000", "r": "0", "y": "10"}, "expect": "$1,000.00"}, {"label": "一時金$50,000.00、金利4%、10年", "inputs": {"p": "50000", "r": "4", "y": "10"}, "expect": "$506.23"}, {"label": "一時金$250,000.00、金利6%、25年", "inputs": {"p": "250000", "r": "6", "y": "25"}, "expect": "$1,610.75"}, {"label": "空の入力：一時金の欄が空欄です", "inputs": {"p": "", "r": "5", "y": "20"}, "expect_state": "空", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}], "fields": ["p", "r", "y"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "annuity", "chart": "年金", "tests": [{"label": "一時金$100,000.00、金利5%、20年", "inputs": {"p": "100000", "r": "5", "y": "20"}, "expect": "$659.96"}, {"label": "利息なしの確認：$120,000.00で0%、10年", "inputs": {"p": "120000", "r": "0", "y": "10"}, "expect": "$1,000.00"}, {"label": "一時金$50,000.00、金利4%、10年", "inputs": {"p": "50000", "r": "4", "y": "10"}, "expect": "$506.23"}, {"label": "一時金$250,000.00、金利6%、25年", "inputs": {"p": "250000", "r": "6", "y": "25"}, "expect": "$1,610.75"}, {"label": "空の入力：一時金の欄が空欄です", "inputs": {"p": "", "r": "5", "y": "20"}, "expect_state": "empty", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}], "fields": ["p", "r", "y"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

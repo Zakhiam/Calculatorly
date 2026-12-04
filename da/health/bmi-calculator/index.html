@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">22.9</div>
-        <div class="result-sentence" id="sentence">Dit BMI er 22.9 (en sund vægt). BMI er kun en rettesnor — det måler ikke kropsfedt, muskler eller sundhed alene.</div>
+        <div class="result-sentence" id="sentence">Dit BMI er 22.9 (en sund vægt). BMI is a guide only — it does not measure body fat, muscle or health on its own.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -145,10 +145,10 @@
         <table>
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Vægt</td><td class="num">70.0 kg</td></tr>
-            <tr><td>Højde</td><td class="num">175.0 cm</td></tr>
+            <tr><td>Weight</td><td class="num">70.0 kg</td></tr>
+            <tr><td>Height</td><td class="num">175.0 cm</td></tr>
             <tr><td>BMI (dit resultat)</td><td class="num">22.9</td></tr>
-            <tr><td>Kategori</td><td class="num">en sund vægt</td></tr>
+            <tr><td>Category</td><td class="num">en sund vægt</td></tr>
             <tr><td>Sundt vægtinterval for din højde</td><td class="num">56.7 til 76.3 kg</td></tr>
           </tbody>
         </table>
@@ -190,7 +190,8 @@
         <li><a href="../../guides/bmi-guide/">Lær, hvordan: BMI-vejledning: Hvad dit kropsmasseindeks betyder<span class="d">Lær, hvad BMI betyder, hvordan formlen virker, og hvad dit resultat siger om vægt i forhold til højde.</span><span class="u mono">calculatorly.online/guides/bmi-guide/</span></a></li>
         <li><a href="/da/health/bmr-calculator/">BMR-beregner<span class="d">Regn dit basalstofskifte ud, de kalorier du forbrænder i hvile.</span><span class="u mono">calculatorly.online/health/bmr-calculator/</span></a></li>
         <li><a href="/da/health/calorie-tdee-calculator/">Kalorie-TDEE-beregner<span class="d">Regn dit daglige kaloriebehov (TDEE) ud fra aktivitetsniveau.</span><span class="u mono">calculatorly.online/health/calorie-tdee-calculator/</span></a></li>
-      </ul>
+      
+        <li><a href="/da/health/child-bmi-calculator/">Børne-BMI-kalkulator<span class="d">Et barns BMI-percentil på CDC's vækstkurver, aldre 2 til 20.</span><span class="u mono">calculatorly.online/health/child-bmi-calculator/</span></a></li></ul>
     </section>
 
     <section class="part" aria-labelledby="testsH">
@@ -230,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Sundhed og fitness-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "bmi", "chart": "bar-table", "tests": [{"label": "BMI: 70 kg ved 175 cm", "inputs": {"weight": "70", "height": "175", "units": "metrisk"}, "expect": "22.9"}, {"label": "BMI: 154 lb ved 69 in", "inputs": {"weight": "154", "height": "69", "units": "imperial"}, "expect": "22.7"}, {"label": "BMI: 50 kg ved 160 cm", "inputs": {"weight": "50", "height": "160", "units": "metrisk"}, "expect": "19.5"}, {"label": "Tomt input: vægtfeltet efterladt tomt", "inputs": {"weight": "", "height": "175", "units": "metrisk"}, "expect_state": "tom", "expect_text": "Stat: tom"}, {"label": "Uden for intervallet: højde på 300 cm", "inputs": {"weight": "70", "height": "300", "units": "metrisk"}, "expect_state": "ugyldig", "expect_text": "Højde uden for intervallet, intet resultat"}], "fields": ["vægt", "højde", "enheder"]}</script>
+    <script type="application/json" id="tool-config">{"tool":"bmi","chart":"bar-table","tests":[{"label":"BMI: 70 kg ved 175 cm","inputs":{"weight":"70","height":"175","units":"metric"},"expect":"22.9"},{"label":"BMI: 154 lb ved 69 in","inputs":{"weight":"154","height":"69","units":"imperial"},"expect":"22.7"},{"label":"BMI: 50 kg ved 160 cm","inputs":{"weight":"50","height":"160","units":"metric"},"expect":"19.5"},{"label":"Tomt input: vægtfeltet efterladt tomt","inputs":{"weight":"","height":"175","units":"metric"},"expect_state":"empty","expect_text":"Stat: tom"},{"label":"Uden for intervallet: højde på 300 cm","inputs":{"weight":"70","height":"300","units":"metric"},"expect_state":"invalid","expect_text":"Højde uden for intervallet, intet resultat"}],"fields":["weight","height","units"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

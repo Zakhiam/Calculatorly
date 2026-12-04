@@ -145,7 +145,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>ผลลัพธ์ของคุณ วาดไว้</h2>
       <p>แถบและตารางนี้วาดจากตัวเลขที่คุณกรอกด้านบน เปลี่ยนตัวเลขแล้วมันจะเปลี่ยนตาม</p>
-      <div class="bar" role="img" id="bar" aria-label="แถบแสดงข้อเสนอที่ดีกว่าจากสองยอดรวม">
+      <div class="bar" role="img" id="bar" aria-label="แถบแสดงข้อเสนอที่ดีกว่าจากยอดรวมสองยอด">
         <div class="seg-a" style="width:51.08%"></div>
         <div class="seg-b"></div>
       </div>
@@ -163,7 +163,7 @@
             <tr><td>ข้อเสนอ B: เงินเดือน</td><td class="num">$58,000.00</td></tr>
             <tr><td>ข้อเสนอ B: โบนัส + สวัสดิการ</td><td class="num">$13,000.00</td></tr>
             <tr><td>ยอดรวมข้อเสนอ B</td><td class="num">$71,000.00</td></tr>
-            <tr><td>ส่วนต่าง</td><td class="num">$3,000.00</td></tr>
+            <tr><td>Difference</td><td class="num">$3,000.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -245,7 +245,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมเงินเดือนและภาษี สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "job-offer-comparison", "chart": "bar-table", "tests": [{"label": "ข้อเสนอ A $68,000 เทียบกับข้อเสนอ B $71,000", "inputs": {"a_salary": "60000", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect": "ข้อเสนอ B ดีกว่า $3,000.00"}, {"label": "ข้อเสนอ A ชนะ: $70,000 เทียบกับ $60,000", "inputs": {"a_salary": "70000", "a_bonus": "0", "a_benefits": "0", "b_salary": "60000", "b_bonus": "0", "b_benefits": "0"}, "expect": "ข้อเสนอ A ดีกว่า $10,000.00"}, {"label": "ข้อเสนอทั้งสองเท่ากันที่ $50,000", "inputs": {"a_salary": "50000", "a_bonus": "0", "a_benefits": "0", "b_salary": "45000", "b_bonus": "5000", "b_benefits": "0"}, "expect": "ข้อเสนอทั้งสองเท่ากัน: $50,000.00 แต่ละข้อ"}, {"label": "ข้อมูลว่าง: เงินเดือนของข้อเสนอ A ปล่อยว่างไว้", "inputs": {"a_salary": "", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect_state": "ว่างเปล่า", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "ค่าที่ใหญ่มาก: ข้อเสนอทั้งสองใกล้หนึ่งล้านล้าน", "inputs": {"a_salary": "999999999999", "a_bonus": "0", "a_benefits": "0", "b_salary": "999999999998", "b_bonus": "0", "b_benefits": "0"}, "expect": "ข้อเสนอ A ดีกว่า $1.00"}], "fields": ["a_salary", "a_bonus", "a_benefits", "b_salary", "b_bonus", "b_benefits"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "job-offer-comparison", "chart": "bar-table", "tests": [{"label": "ข้อเสนอ A $68,000 เทียบกับข้อเสนอ B $71,000", "inputs": {"a_salary": "60000", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect": "ข้อเสนอ B ดีกว่า $3,000.00"}, {"label": "ข้อเสนอ A ชนะ: $70,000 เทียบกับ $60,000", "inputs": {"a_salary": "70000", "a_bonus": "0", "a_benefits": "0", "b_salary": "60000", "b_bonus": "0", "b_benefits": "0"}, "expect": "ข้อเสนอ A ดีกว่า $10,000.00"}, {"label": "ข้อเสนอทั้งสองเท่ากันที่ $50,000", "inputs": {"a_salary": "50000", "a_bonus": "0", "a_benefits": "0", "b_salary": "45000", "b_bonus": "5000", "b_benefits": "0"}, "expect": "ข้อเสนอทั้งสองเท่ากัน: $50,000.00 แต่ละข้อ"}, {"label": "ข้อมูลว่าง: เงินเดือนของข้อเสนอ A ปล่อยว่างไว้", "inputs": {"a_salary": "", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect_state": "empty", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "ค่าที่ใหญ่มาก: ข้อเสนอทั้งสองใกล้หนึ่งล้านล้าน", "inputs": {"a_salary": "999999999999", "a_bonus": "0", "a_benefits": "0", "b_salary": "999999999998", "b_bonus": "0", "b_benefits": "0"}, "expect": "ข้อเสนอ A ดีกว่า $1.00"}], "fields": ["a_salary", "a_bonus", "a_benefits", "b_salary", "b_bonus", "b_benefits"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

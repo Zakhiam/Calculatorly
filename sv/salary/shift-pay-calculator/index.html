@@ -105,7 +105,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">$280.00</div>
-        <div class="result-sentence" id="sentence">Dagslön $160.00 + nattlön $120.00 + helglön $0.00 = $280.00 för passet.</div>
+        <div class="result-sentence" id="sentence">Dagslön $160.00 + nattlön $120.00 + helglön $0.00 = $280.00 för skiftet.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -145,7 +145,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ditt resultat, ritat</h2>
       <p>Den här stapeln och tabellen ritas från talen du skrev in ovan. Ändra ett tal så ändras de med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Stapel som visar daglönen av den totala passlönen">
+      <div class="bar" role="img" id="bar" aria-label="Stapel som visar dagslönen av den totala skiftlönen">
         <div class="seg-a" style="width:57.14%"></div>
         <div class="seg-b"></div>
       </div>
@@ -242,7 +242,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i löne- och skattehubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "shift-pay", "chart": "bar-table", "tests": [{"label": "8 dagtimmar à $20, 4 nattimmar à $30", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$280.00"}, {"label": "Endast dagarbete: 8 timmar till $20", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$160.00"}, {"label": "Bara helg: 5 timmar till $40", "inputs": {"day_hours": "0", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "5", "weekend_rate": "40"}, "expect": "$200.00"}, {"label": "Tom inmatning: dagsatsen lämnas tom", "inputs": {"day_hours": "8", "day_rate": "", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stort värde: 999,999,999,999 dagtimmar", "inputs": {"day_hours": "999999999999", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$19,999,999,999,980.00"}], "fields": ["day_hours", "day_rate", "night_hours", "night_rate", "weekend_hours", "weekend_rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "shift-pay", "chart": "bar-table", "tests": [{"label": "8 dagtimmar à $20, 4 nattimmar à $30", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$280.00"}, {"label": "Endast dagarbete: 8 timmar till $20", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$160.00"}, {"label": "Bara helg: 5 timmar till $40", "inputs": {"day_hours": "0", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "5", "weekend_rate": "40"}, "expect": "$200.00"}, {"label": "Tom inmatning: dagsatsen lämnas tom", "inputs": {"day_hours": "8", "day_rate": "", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect_state": "empty", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stort värde: 999,999,999,999 dagtimmar", "inputs": {"day_hours": "999999999999", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$19,999,999,999,980.00"}], "fields": ["day_hours", "day_rate", "night_hours", "night_rate", "weekend_hours", "weekend_rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

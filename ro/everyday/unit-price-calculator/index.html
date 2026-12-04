@@ -96,7 +96,7 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificat ✓</div>
         <div class="result-label">Rezultat</div>
-        <div class="result" id="result">Pachetul B este valoarea mai bună</div>
+        <div class="result" id="result">Pachetul B are o valoare mai bună</div>
         <div class="result-sentence" id="sentence">Pachetul A: $0.0060 pe unitate. Pachetul B: $0.0050 pe unitate. Pachetul B economisește $0.0010 pe unitate.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
@@ -149,10 +149,10 @@
         <table>
           <thead><tr><th scope="col">Partea din suma ta</th><th scope="col" class="num">Valoare</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Prețul pe unitate al pachetului A</td><td class="num">$0.0060 pe unitate</td></tr>
-            <tr><td>Prețul pe unitate al pachetului B</td><td class="num">$0.0050 pe unitate</td></tr>
+            <tr><td>Prețul unitar al pachetului A</td><td class="num">$0.0060 pe unitate</td></tr>
+            <tr><td>Prețul unitar al pachetului B</td><td class="num">$0.0050 pe unitate</td></tr>
             <tr><td>Diferența pe unitate</td><td class="num">$0.0010</td></tr>
-            <tr><td>Valoare mai bună (rezultatul tău)</td><td class="num">Pachetul B este valoarea mai bună</td></tr>
+            <tr><td>Valoarea mai bună (rezultatul tău)</td><td class="num">Pachetul B are o valoare mai bună</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Zilnic, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "bară", "tests": [{"label": "Pachetul A $3.00 pentru 500, Pachetul B $5.00 pentru 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Pachetul B este valoarea mai bună"}, {"label": "Pachetul A $1.00 pentru 100, Pachetul B $3.00 pentru 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Pachetul A este valoarea mai bună"}, {"label": "Mărimea pachetului zero: mărimea Pachetului A este 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "Mărimea unui pachet nu poate fi zero"}, {"label": "Intrare goală: prețul pachetului A lăsat gol", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "gol", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Pachete foarte mari: $999,999,999,999 pentru 1,000,000 față de $5 pentru 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Pachetul B este valoarea mai bună"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "bară", "tests": [{"label": "Pachetul A $3.00 pentru 500, Pachetul B $5.00 pentru 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Pachetul B are o valoare mai bună"}, {"label": "Pachetul A $1.00 pentru 100, Pachetul B $3.00 pentru 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Pachetul A are o valoare mai bună"}, {"label": "Mărimea pachetului zero: mărimea Pachetului A este 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "Mărimea unui pachet nu poate fi zero"}, {"label": "Intrare goală: prețul pachetului A lăsat gol", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Pachete foarte mari: $999,999,999,999 pentru 1,000,000 față de $5 pentru 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Pachetul B are o valoare mai bună"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

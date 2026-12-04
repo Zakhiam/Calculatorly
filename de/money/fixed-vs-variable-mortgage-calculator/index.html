@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">Variabel ist um $25,196.07 günstiger</div>
-        <div class="result-sentence" id="sentence">Fixkosten insgesamt $500,249.23 und variable Kosten insgesamt $475,053.16 über 300 Monate, wenn der variable Zinssatz sich nie ändert.</div>
+        <div class="result-sentence" id="sentence">Fixkosten $500,249.23 insgesamt und variable Kosten $475,053.16 insgesamt über 300 Monate, wenn sich der variable Satz nie bewegt.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,16 +142,16 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Gesamtbetrag fest: $500,249.23</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Variable Summe: $475,053.16</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Gesamt fest: $500,249.23</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Gesamt variabel: $475,053.16</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Feste Monatszahlung</td><td class="num">$1,667.50</td></tr>
+            <tr><td>Feste Monatsrate</td><td class="num">$1,667.50</td></tr>
             <tr><td>Variable Monatsrate</td><td class="num">$1,583.51</td></tr>
-            <tr><td>Gesamtbetrag fest</td><td class="num">$500,249.23</td></tr>
+            <tr><td>Gesamtkosten fest</td><td class="num">$500,249.23</td></tr>
             <tr><td>Variable Gesamtkosten</td><td class="num">$475,053.16</td></tr>
             <tr><td>Differenz (Ihr Ergebnis)</td><td class="num">$25,196.07</td></tr>
           </tbody>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Geld“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, fest 4.5%, variabel 4%, 25 Jahre", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Variabel ist um $25,196.07 günstiger"}, {"label": "$200,000, fest 3%, variabel 5%, 20 Jahre", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "Fest ist um $50,571.91 günstiger"}, {"label": "Derselbe Satz in beide Richtungen: $100,000 bei 4 %, 10 Jahre", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "Beide Kredite kosten dasselbe: $121,494.17 insgesamt."}, {"label": "Leere Eingabe: Kredit leer gelassen", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr großer Wert: Darlehen von $999,999,999,999", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Variabel ist um $83,986,912,992.59 günstiger"}], "fields": ["loan", "fixed_rate", "variable_rate", "Laufzeit"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, fest 4.5%, variabel 4%, 25 Jahre", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Variabel ist um $25,196.07 günstiger"}, {"label": "$200,000, fest 3%, variabel 5%, 20 Jahre", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "Fest ist um $50,571.91 günstiger"}, {"label": "Derselbe Satz in beide Richtungen: $100,000 bei 4 %, 10 Jahre", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "Beide Kredite kosten dasselbe: $121,494.17 insgesamt."}, {"label": "Leere Eingabe: Kredit leer gelassen", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr großer Wert: Darlehen von $999,999,999,999", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Variabel ist um $83,986,912,992.59 günstiger"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

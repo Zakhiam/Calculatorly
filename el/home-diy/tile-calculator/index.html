@@ -96,7 +96,7 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ελέγχθηκε ✓</div>
         <div class="result-label">Αποτέλεσμα</div>
-        <div class="result" id="result">147 Πλακάκια</div>
+        <div class="result" id="result">147 πλακάκια</div>
         <div class="result-sentence" id="sentence">Για 12.00 m² χρειάζεστε 147 πλακάκια, που είναι 15 κουτιά του 10.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο αρχική και DIY κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "Πλακάκι", "chart": "bar-table", "tests": [{"label": "12 m², 0.3 m από 0.3 m πλακάκια, 10% σπατάλη", "inputs": {"area": "12", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect": "147 Πλακάκια"}, {"label": "10 m², 0.5 m από 0.5 m πλακάκια, όχι σπατάλη", "inputs": {"area": "10", "tile_length": "0.5", "tile_width": "0.5", "waste": "0"}, "expect": "40 Πλακάκια"}, {"label": "20 m², 0.6 m από 0.3 m πλακάκια, 5% σπατάλη", "inputs": {"area": "20", "tile_length": "0.6", "tile_width": "0.3", "waste": "5"}, "expect": "117 Πλακάκια"}, {"label": "Κενός είσοδος: εμβαδόν απομένει κενό", "inputs": {"area": "", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect_state": "Κενός", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Μηδέν πλακάκι μήκος", "inputs": {"area": "12", "tile_length": "0", "tile_width": "0.3", "waste": "10"}, "expect_state": "Μηδέν", "expect_text": "Δεν μπορεί διαιρέστε από μηδέν."}], "fields": ["Εμβαδόν", "tile_length", "tile_width", "Σπατάλη"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tile", "chart": "bar-table", "tests": [{"label": "12 m², 0.3 m από 0.3 m πλακάκια, 10% σπατάλη", "inputs": {"area": "12", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect": "147 πλακάκια"}, {"label": "10 m², 0.5 m από 0.5 m πλακάκια, όχι σπατάλη", "inputs": {"area": "10", "tile_length": "0.5", "tile_width": "0.5", "waste": "0"}, "expect": "40 πλακάκια"}, {"label": "20 m², 0.6 m από 0.3 m πλακάκια, 5% σπατάλη", "inputs": {"area": "20", "tile_length": "0.6", "tile_width": "0.3", "waste": "5"}, "expect": "117 πλακάκια"}, {"label": "Κενός είσοδος: εμβαδόν απομένει κενό", "inputs": {"area": "", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect_state": "empty", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Μηδέν πλακάκι μήκος", "inputs": {"area": "12", "tile_length": "0", "tile_width": "0.3", "waste": "10"}, "expect_state": "zero", "expect_text": "Δεν μπορεί διαιρέστε από μηδέν."}], "fields": ["area", "tile_length", "tile_width", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

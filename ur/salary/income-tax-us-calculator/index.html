@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">$5,020.00</div>
-        <div class="result-sentence" id="sentence">$60,000.00 تنخواہ پر آپ کا وفاقی انکم ٹیکس سالانہ $5,020.00 ہے، $16,100.00 معیاری کٹوتی کے بعد۔ ریاستی ٹیکس اور FICA شامل نہیں ہیں۔</div>
+        <div class="result-sentence" id="sentence">آپ کا وفاقی انکم ٹیکس ہے۔ $5,020.00 کی تنخواہ پر ایک سال $60,000.00، کے بعد $16,100.00 معیاری کٹوتی. ریاستی ٹیکس اور FICA شامل نہیں ہیں۔</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,7 +134,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>آپ کا نتیجہ، خاکے میں</h2>
       <p>یہ بار اور ٹیبل آپ کے اوپر ٹائپ کردہ نمبروں سے تیار کیے گئے ہیں۔ ایک نمبر تبدیل کریں اور وہ اس کے ساتھ بدل جاتے ہیں۔</p>
-      <div class="bar" role="img" id="bar" aria-label="بار جس میں وفاقی انکم ٹیکس $5,020.00 تنخواہ میں سے $60,000.00 دکھا رہا ہے">
+      <div class="bar" role="img" id="bar" aria-label="بار وفاقی انکم ٹیکس دکھا رہا ہے۔ $5,020.00 تنخواہ سے باہر $60,000.00">
         <div class="seg-a" style="width:8.37%"></div>
         <div class="seg-b"></div>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، تنخواہ اور ٹیکس کے مرکز میں، مشترکہ ٹیمپلیٹ سے بنایا گیا ہے جس میں کوئی لائبریری اور کوئی سرور نہیں ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "انکم ٹیکس - ہم", "chart": "بار ٹیبل", "tests": [{"label": "وفاقی ٹیکس: 2026 میں $60,000 پر سنگل فائلر", "inputs": {"salary": "60000", "status": "اکیلا"}, "expect": "$5,020.00"}, {"label": "وفاقی ٹیکس: 2026 میں $30,000 پر سنگل فائلر", "inputs": {"salary": "30000", "status": "اکیلا"}, "expect": "$1,420.00"}, {"label": "وفاقی ٹیکس: 2026 میں $100,000 پر مشترکہ طور پر شادی شدہ فائلنگ", "inputs": {"salary": "100000", "status": "ایم ایف جے"}, "expect": "$7,640.00"}, {"label": "خالی ان پٹ: تنخواہ کا خانہ خالی چھوڑ دیا گیا۔", "inputs": {"salary": "", "status": "اکیلا"}, "expect_state": "خالی", "expect_text": "ریاست: خالی"}, {"label": "بہت بڑی قدر: 2026 میں $999,999,999,999 پر سنگل فائلر", "inputs": {"salary": "999999999999", "status": "اکیلا"}, "expect": "$369,999,949,999.88"}], "fields": ["تنخواہ", "حیثیت"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "بار ٹیبل", "tests": [{"label": "وفاقی ٹیکس: 2026 میں $60,000 پر سنگل فائلر", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "وفاقی ٹیکس: 2026 میں $30,000 پر سنگل فائلر", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "وفاقی ٹیکس: 2026 میں $100,000 پر مشترکہ طور پر شادی شدہ فائلنگ", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "خالی ان پٹ: تنخواہ کا خانہ خالی چھوڑ دیا گیا۔", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "ریاست: خالی"}, {"label": "بہت بڑی قدر: 2026 میں $999,999,999,999 پر سنگل فائلر", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

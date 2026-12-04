@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">5 ngày làm việc</div>
-        <div class="result-sentence" id="sentence">Từ 2 November 2026 đến 6 November 2026 có tổng cộng 5 ngày, 0 ngày trong đó là cuối tuần, còn lại 5 ngày làm việc.</div>
+        <div class="result-sentence" id="sentence">Từ 2 November 2026 đến 6 November 2026 có 5 ngày tổng cộng, 0 trong số đó là ngày cuối tuần, còn lại 5 ngày làm việc.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,9 +141,9 @@
         <table>
           <thead><tr><th scope="col">Phần của phép tính của bạn</th><th scope="col" class="num">Giá trị</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Ngày bắt đầu</td><td class="num">2 tháng 11 năm 2026</td></tr>
-            <tr><td>Ngày kết thúc</td><td class="num">6 tháng 11 năm 2026</td></tr>
-            <tr><td>Tổng ngày (cả hai đầu được đếm)</td><td class="num">5</td></tr>
+            <tr><td>Ngày bắt đầu</td><td class="num">2 November 2026</td></tr>
+            <tr><td>Ngày kết thúc</td><td class="num">6 November 2026</td></tr>
+            <tr><td>Tổng số ngày (cả hai đầu được tính)</td><td class="num">5</td></tr>
             <tr><td>Ngày cuối tuần</td><td class="num">0</td></tr>
             <tr><td>Ngày làm việc (kết quả của bạn)</td><td class="num">5</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Ngày và giờ, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "business-days", "chart": "bar-table", "tests": [{"label": "Thứ Hai 2 November đến Thứ Sáu 6 November 2026", "inputs": {"start": "2026-11-02", "end": "2026-11-06"}, "expect": "5 ngày làm việc"}, {"label": "Saturday 7 November to Sunday 8 November 2026", "inputs": {"start": "2026-11-07", "end": "2026-11-08"}, "expect": "0 ngày làm việc"}, {"label": "Thứ Hai 9 November đến Thứ Sáu 13 November 2026", "inputs": {"start": "2026-11-09", "end": "2026-11-13"}, "expect": "5 ngày làm việc"}, {"label": "Nhập trống: ngày kết thúc bị bỏ trống", "inputs": {"start": "2026-11-02", "end": ""}, "expect_state": "trống", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Ngày bắt đầu sau ngày kết thúc", "inputs": {"start": "2026-11-06", "end": "2026-11-02"}, "expect_state": "khoảng", "expect_text": "Ngày bắt đầu sau ngày kết thúc."}], "fields": ["bắt đầu", "kết thúc"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "business-days", "chart": "bar-table", "tests": [{"label": "Thứ Hai 2 November đến Thứ Sáu 6 November 2026", "inputs": {"start": "2026-11-02", "end": "2026-11-06"}, "expect": "5 ngày làm việc"}, {"label": "Saturday 7 November to Sunday 8 November 2026", "inputs": {"start": "2026-11-07", "end": "2026-11-08"}, "expect": "0 ngày làm việc"}, {"label": "Thứ Hai 9 November đến Thứ Sáu 13 November 2026", "inputs": {"start": "2026-11-09", "end": "2026-11-13"}, "expect": "5 ngày làm việc"}, {"label": "Nhập trống: ngày kết thúc bị bỏ trống", "inputs": {"start": "2026-11-02", "end": ""}, "expect_state": "empty", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Ngày bắt đầu sau ngày kết thúc", "inputs": {"start": "2026-11-06", "end": "2026-11-02"}, "expect_state": "range", "expect_text": "Ngày bắt đầu sau ngày kết thúc."}], "fields": ["start", "end"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">Бензин: $1,000.00 в год, Электричество: $450.00 в год</div>
-        <div class="result-sentence" id="sentence">Электромобиль обходится на $550.00 дешевле в год. Бензин — $0.10 за милю; электричество — $0.05 за милю.</div>
+        <div class="result-sentence" id="sentence">Расходы на электричество $550.00 меньше в год. Бензин — $0.10 за милю; электричество — $0.05 за милю.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -153,11 +153,11 @@
         <table>
           <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Стоимость бензина в год</td><td class="num">$1,000.00</td></tr>
-            <tr><td>Стоимость электроэнергии в год</td><td class="num">$450.00</td></tr>
-            <tr><td>Разница за год</td><td class="num">$550.00</td></tr>
-            <tr><td>Стоимость бензина на милю</td><td class="num">$0.10</td></tr>
-            <tr><td>Стоимость электроэнергии на милю</td><td class="num">$0.05</td></tr>
+            <tr><td>Расход на бензин в год</td><td class="num">$1,000.00</td></tr>
+            <tr><td>Расход на электричество в год</td><td class="num">$450.00</td></tr>
+            <tr><td>Разница в год</td><td class="num">$550.00</td></tr>
+            <tr><td>Расход на бензин за милю</td><td class="num">$0.10</td></tr>
+            <tr><td>Расход на электричество за милю</td><td class="num">$0.05</td></tr>
           </tbody>
         </table>
       </div>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Деньги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fuel-vs-ev", "chart": "полоса", "tests": [{"label": "10,000 миль, 35 миль на галлон при $3.50, электромобиль 0.30 кВт·ч/миля при $0.15", "inputs": {"miles": "10000", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "Бензин: $1,000.00 в год, Электричество: $450.00 в год"}, {"label": "12,000 миль, 25 миль на галлон при $4.00, электромобиль 0.35 кВт·ч/миля при $0.20", "inputs": {"miles": "12000", "mpg": "25", "fuel_price": "4", "kwh_per_mile": "0.35", "elec_price": "0.2"}, "expect": "Бензин: $1,920.00 в год, Электричество: $840.00 в год"}, {"label": "8,000 миль, 50 миль на галлон при $3.00, электромобиль 0.40 кВт·ч/миля при $0.30", "inputs": {"miles": "8000", "mpg": "50", "fuel_price": "3", "kwh_per_mile": "0.4", "elec_price": "0.3"}, "expect": "Бензин: $480.00 в год, Электричество: $960.00 в год"}, {"label": "Пустой ввод: поле миль не заполнено", "inputs": {"miles": "", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень много миль: 1,000,000,000 миль в год", "inputs": {"miles": "1000000000", "mpg": "30", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "Бензин: $116,666,666.67 в год, Электричество: $45,000,000.00 в год"}], "fields": ["miles", "mpg", "fuel_price", "kwh_per_mile", "elec_price"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fuel-vs-ev", "chart": "полоса", "tests": [{"label": "10,000 миль, 35 миль на галлон при $3.50, электромобиль 0.30 кВт·ч/миля при $0.15", "inputs": {"miles": "10000", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "Бензин: $1,000.00 в год, Электричество: $450.00 в год"}, {"label": "12,000 миль, 25 миль на галлон при $4.00, электромобиль 0.35 кВт·ч/миля при $0.20", "inputs": {"miles": "12000", "mpg": "25", "fuel_price": "4", "kwh_per_mile": "0.35", "elec_price": "0.2"}, "expect": "Бензин: $1,920.00 в год, Электричество: $840.00 в год"}, {"label": "8,000 миль, 50 миль на галлон при $3.00, электромобиль 0.40 кВт·ч/миля при $0.30", "inputs": {"miles": "8000", "mpg": "50", "fuel_price": "3", "kwh_per_mile": "0.4", "elec_price": "0.3"}, "expect": "Бензин: $480.00 в год, Электричество: $960.00 в год"}, {"label": "Пустой ввод: поле миль не заполнено", "inputs": {"miles": "", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень много миль: 1,000,000,000 миль в год", "inputs": {"miles": "1000000000", "mpg": "30", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "Бензин: $116,666,666.67 в год, Электричество: $45,000,000.00 в год"}], "fields": ["miles", "mpg", "fuel_price", "kwh_per_mile", "elec_price"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

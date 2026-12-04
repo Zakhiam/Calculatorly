@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">1,647.01</div>
-        <div class="result-sentence" id="sentence">1,000.00 deviennent 1,647.01 en 10 ans à 5.00 % par an, intérêts composés 12 fois par an, dans votre propre devise.</div>
+        <div class="result-sentence" id="sentence">1,000.00 croît jusqu'à 1,647.01 en 10 ans à 5.00% par an, composés 12 fois par an, dans votre propre monnaie.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -194,6 +194,9 @@
         <li><a href="/fr/money/simple-interest-calculator/">Calculateur d'intérêts simples<span class="d">Calculez les intérêts simples sur une somme sur une période.</span><span class="u mono">calculatorly.online/money/simple-interest-calculator/</span></a></li>
         <li><a href="/fr/money/savings-goal-calculator/">Calculateur d'objectif d'épargne<span class="d">Calculez combien épargner chaque mois pour atteindre un objectif.</span><span class="u mono">calculatorly.online/money/savings-goal-calculator/</span></a></li>
         <li><a href="/fr/money/retirement-calculator/">Calculateur de retraite<span class="d">Calculez combien votre épargne retraite pourrait valoir.</span><span class="u mono">calculatorly.online/money/retirement-calculator/</span></a></li>
+        <li><a href="/fr/money/iul-compound-interest-calculator/">Calculateur d'intérêts composés IUL<span class="d">Illustrez le crédit indexé avec un plafond, un plancher et un taux de participation.</span><span class="u mono">calculatorly.online/money/iul-compound-interest-calculator/</span></a></li>
+        <li><a href="/fr/money/reverse-compound-interest-calculator/">Calculateur d'intérêts composés inversés<span class="d">Trouvez le montant de départ, le taux ou le temps qu'il faut à une cible.</span><span class="u mono">calculatorly.online/money/reverse-compound-interest-calculator/</span></a></li>
+        <li><a href="/fr/money/compound-interest-with-withdrawals-calculator/">Calculateur d'intérêts composés avec retraits<span class="d">La croissance pendant que vous retirez de l'argent à chaque période.</span><span class="u mono">calculatorly.online/money/compound-interest-with-withdrawals-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -234,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Argent, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-table", "tests": [{"label": "1,000 à 5 % pendant 10 ans, intérêts composés mensuels", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "5,000 à 4 % pendant 20 ans, intérêts composés une fois par an", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Intérêts nuls : 2,000 à 0 % pendant 5 ans restent 2,000", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Saisie vide : la case du montant de départ laissée vide", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "vide", "expect_text": "État : vide"}, {"label": "Valeur très élevée : 999,999,999,999 à 5 % pendant 10 ans, mensuel", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["capital", "taux", "années", "fois"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-table", "tests": [{"label": "1,000 à 5 % pendant 10 ans, intérêts composés mensuels", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "5,000 à 4 % pendant 20 ans, intérêts composés une fois par an", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Intérêts nuls : 2,000 à 0 % pendant 5 ans restent 2,000", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Saisie vide : la case du montant de départ laissée vide", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "empty", "expect_text": "État : vide"}, {"label": "Valeur très élevée : 999,999,999,999 à 5 % pendant 10 ans, mensuel", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["principal", "rate", "years", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

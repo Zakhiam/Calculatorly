@@ -43,7 +43,7 @@ var withWaste = vol * (1 + v.waste / 100);
 return { state: "ok", vol: vol, withWaste: withWaste,
 bags: Math.ceil(withWaste / 0.0125 - 1e-9), weight: withWaste * 2400 };
 },
-format: function (r) { return fmtNum(r.withWaste, 2) + " ลบ.ม. ของคอนกรีตพร้อมส่วนเสีย ซึ่งคือ "; },
+format: function (r) { return fmtNum(r.withWaste, 2) + " ลบ.ม."; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -51,12 +51,12 @@ valid: true, resultText: this.format(r),
 sentenceText: "แผ่นพื้นต้องการ " + fmtNum(r.withWaste, 2) + " ไม่เปลี่ยนแปลง" + r.bags + " ถุง 25 กก. และหนัก " + fmtNum(r.weight, 2) + " กก."
 });
 renderBar(ctx.bar, Math.min(100, r.withWaste / 5 * 100));
-ctx.legendA.textContent = "ปริมาตรที่ต้องสั่ง: " + fmtNum(r.withWaste, 2) + " ลบ.ม. ของคอนกรีตพร้อมส่วนเสีย ซึ่งคือ ";
-ctx.legendB.textContent = "ปริมาตรไม่รวมเศษ: " + fmtNum(r.vol, 2) + " ลบ.ม. ของคอนกรีตพร้อมส่วนเสีย ซึ่งคือ ";
+ctx.legendA.textContent = "ปริมาตรที่ต้องสั่ง: " + fmtNum(r.withWaste, 2) + " ลบ.ม.";
+ctx.legendB.textContent = "ปริมาตรไม่รวมเศษ: " + fmtNum(r.vol, 2) + " ลบ.ม.";
 ctx.bar.setAttribute("aria-label", "แถบแสดงปริมาตรที่ต้องสั่งจาก 5 ลูกบาศก์เมตร");
 renderTable(ctx.breakBody, [
-["ปริมาตรไม่รวมเศษ", fmtNum(r.vol, 2) + " ลบ.ม. ของคอนกรีตพร้อมส่วนเสีย ซึ่งคือ "],
-["ปริมาตรรวมเศษ (ผลลัพธ์ของคุณ)", fmtNum(r.withWaste, 2) + " ลบ.ม. ของคอนกรีตพร้อมส่วนเสีย ซึ่งคือ "],
+["ปริมาตรไม่รวมเศษ", fmtNum(r.vol, 2) + " ลบ.ม."],
+["ปริมาตรรวมเศษ (ผลลัพธ์ของคุณ)", fmtNum(r.withWaste, 2) + " ลบ.ม."],
 ["ถุง 25 กก. ที่ต้องการ", "" + r.bags],
 ["น้ำหนักของคอนกรีต", fmtNum(r.weight, 2) + " กก."]
 ]);
@@ -90,7 +90,7 @@ return { state: "ok", target: target, days: days, hours: hours,
 minutes: minutes, seconds: seconds, fromMidnight: fromMidnight };
 },
 format: function (r) {
-return r.days + " วัน " + r.hours + " ชั่วโมง " + r.minutes + " นาที " + r.seconds + " วินาทีที่เหลือ รีเฟรชหน้าเพื่ออัปเดตการนับ";
+return r.days + " วัน " + r.hours + " ชั่วโมง " + r.minutes + " นาที " + r.seconds + " วินาที";
 },
 render: function (ctx, r) {
 setResult({
@@ -127,7 +127,7 @@ fixedPay: fPay, varPay: vPay,
 fixedTotal: fPay * months, varTotal: vPay * months };
 },
 format: function (r) {
-if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "เงินกู้ทั้งสองมีค่าใช้จ่ายเท่ากัน: $" + fmtNum(r.fixedTotal, 2) + " รวมกัน";
+if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "เงินกู้ทั้งสองมีค่าใช้จ่ายเท่ากัน: รวม $" + fmtNum(r.fixedTotal, 2);
 if (r.fixedTotal < r.varTotal) return "อัตราคงที่ถูกกว่า $" + fmtNum(r.varTotal - r.fixedTotal, 2);
 return "อัตราผันแปรถูกกว่า $" + fmtNum(r.fixedTotal - r.varTotal, 2);
 },
@@ -164,7 +164,7 @@ var total = v.salary + v.costs;
 return { state: "ok", salary: v.salary, costs: v.costs, hours: v.hours,
 total: total, rate: total / v.hours };
 },
-format: function (r) { return fmtMoney("USD", r.rate) + " ต่อไมล์"; },
+format: function (r) { return fmtMoney("USD", r.rate) + " ต่อชั่วโมง"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -232,7 +232,7 @@ var bt = v.b_salary + v.b_bonus + v.b_benefits;
 return { state: "ok", aTotal: at, bTotal: bt, a: v, b: v };
 },
 format: function (r) {
-if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "ข้อเสนอทั้งสองเท่ากัน: $" + fmtNum(r.aTotal, 2) + " แต่ละรายการ";
+if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "ข้อเสนอทั้งสองเท่ากัน: $" + fmtNum(r.aTotal, 2) + " แต่ละข้อ";
 if (r.aTotal > r.bTotal) return "ข้อเสนอ A ดีกว่า $" + fmtNum(r.aTotal - r.bTotal, 2);
 return "ข้อเสนอ B ดีกว่า $" + fmtNum(r.bTotal - r.aTotal, 2);
 },
@@ -368,7 +368,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "สำหรับ " + fmtNum(r.area, 2) + " ตร.ม. คุณต้องการ " + fmtNum(r.coats, 2) + " เที่ยวที่คุณต้องการ " + fmtNum(r.litres, 2) + " ลิตรของสี ซึ่งคือ " + r.tins + " ทิป ยอดรวมคือ "
+sentenceText: "สำหรับ " + fmtNum(r.area, 2) + " ตร.ม. คุณต้องการ " + fmtNum(r.coats, 2) + " เที่ยวที่คุณต้องการ " + fmtNum(r.litres, 2) + " ลิตรของสี ซึ่งคือ " + r.tins + " ทิป ยอดรวมคือ"
 });
 renderBar(ctx.bar, Math.min(100, r.litres / 20 * 100));
 ctx.legendA.textContent = "สีที่ต้องการ: " + fmtNum(r.litres, 2) + " ลิตร";
@@ -427,7 +427,7 @@ if (/[0-9]/.test(pw)) { pool += 10; hasDigit = true; }
 if (/[^a-zA-Z0-9]/.test(pw)) { pool += 33; hasSymbol = true; }
 var entropy = pw.length * Math.log(pool) / Math.log(2);
 var bits = wholeHalfUp(entropy);
-var band = entropy < 28 ? "อ่อนมาก" : (entropy < 36 ? "Weak" : (entropy < 60 ? "Fair" : (entropy < 80 ? "Strong" : "แข็งแรงมาก")));
+var band = entropy < 28 ? "อ่อนแอมาก" : (entropy < 36 ? "อ่อนแอ" : (entropy < 60 ? "พอใช้" : (entropy < 80 ? "แข็งแกร่ง" : "แข็งแรงมาก")));
 var crackSec = Math.pow(2, entropy - 1) / 10000000000;
 return { state: "ok", length: pw.length, pool: pool, bits: bits, band: band,
 crackSec: crackSec, hasLower: hasLower, hasUpper: hasUpper,
@@ -577,7 +577,7 @@ var uk = s - ukTax(s) - ukNI(s);
 var us = s - usTax(s) - usFica(s).total;
 var au = s - auTax(s) - auLevy(s);
 var ca = s - caTax(s) - caCpp(s).total - caEi(s);
-var rows = [["UK", "£", uk], ["USA", "$", us], ["Australia", "A$", au], ["Canada", "C$", ca]];
+var rows = [["UK", "£", uk], ["USA", "$", us], ["ออสเตรเลีย", "A$", au], ["แคนาดา", "C$", ca]];
 var best = rows[0];
 for (var i = 1; i < rows.length; i++) if (rows[i][2] > best[2]) best = rows[i];
 return { state: "ok", salary: s, uk: uk, us: us, au: au, ca: ca, best: best };
@@ -717,7 +717,7 @@ loanSaved: loanSaved, savInt: savInt };
 },
 format: function (r) {
 if (Math.abs(r.loanSaved - r.savInt) < 0.005) return "ทั้งสองทางเลือกเท่ากัน: $" + fmtNum(r.loanSaved, 2) + " ได้ไม่ว่าทางใด";
-if (r.loanSaved > r.savInt) return "การจ่ายเงินกู้ชนะ $" + fmtNum(r.loanSaved - r.savInt, 2);
+if (r.loanSaved > r.savInt) return "การชำระเงินกู้ชนะ $" + fmtNum(r.loanSaved - r.savInt, 2);
 return "การออมชนะ $" + fmtNum(r.savInt - r.loanSaved, 2);
 },
 render: function (ctx, r) {
@@ -904,7 +904,7 @@ var tiles = Math.ceil(v.area / tileArea * (1 + v.waste / 100) - 1e-9);
 return { state: "ok", area: v.area, tileArea: tileArea, tiles: tiles,
 boxes: Math.ceil(tiles / 10 - 1e-9) };
 },
-format: function (r) { return r.tiles + " แผ่น ซึ่งคือ "; },
+format: function (r) { return "กระเบื้อง " + r.tiles + " แผ่น"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -968,7 +968,7 @@ if (hol > business) return { state: "range", message: "วันหยุดไ�
 return { state: "ok", start: s, end: e, total: total, business: business,
 weekend: total - business, holidays: hol, working: business - hol };
 },
-format: function (r) { return r.working + (r.working === 1 ? " วันทำงาน" : " วันทำงาน"); },
+format: function (r) { return r.working + " วันทำงาน"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -990,3 +990,90 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "อายุของสุนัข (ปี)", min: 0, allowZero: false, max: 30 }
+        ], "พิมพ์อายุของสุนัขเป็นปี แล้วค่าที่เทียบเท่าปีมนุษย์จะปรากฏที่นี่ — ไม่ต้องกดปุ่ม");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "ตามสูตรลอการิทึม สุนัขอายุ " + fmtSci(r.age) + " ปีมีอายุประมาณ " + fmtNum(r.log, 0) + " ปีในหน่วยปีมนุษย์ ตารางขนาดให้ " + fmtNum(r.table, 0) + " สำหรับสุนัขขนาด " + r.size + " กฎเก่า “คูณด้วย 7” จะบอกว่า " + fmtNum(r.myth, 0) + " — นั่นเป็นความเชื่อผิดๆ เพราะสุนัขผ่านสองปีแรกไปอย่างรวดเร็วแล้วแก่ช้าลงมากหลังจากนั้น"
+          : "ลูกสุนัขอายุ " + fmtSci(r.age) + " ปีมีอายุประมาณ " + fmtNum(r.table, 0) + " ปีมนุษย์ตามตารางขนาด (ปีแรกของชีวิตสุนัขเท่ากับประมาณ 15 ปีมนุษย์) สูตรลอการิทึมใช้ได้ตั้งแต่อายุ 1 ปีขึ้นไปเท่านั้น กฎเก่า “คูณด้วย 7” จะบอกว่า " + fmtNum(r.myth, 0) + " — นั่นเป็นความเชื่อผิดๆ เพราะสุนัขโตเร็วกว่านั้นมากในช่วงแรก";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + " ปีมนุษย์",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "ปีมนุษย์: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "ปีสุนัข: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "แถบแสดง " + fmtNum(r.value, 0) + " ปีมนุษย์ในมาตราส่วนถึง 100");
+        var rows = [
+          ["อายุของสุนัข", fmtSci(r.age) + pluralWord(r.age, " ปี", " ปี")],
+          ["ปีมนุษย์ สูตรลอการิทึม (ผลลัพธ์ของคุณ)", r.log !== null ? fmtNum(r.log, 0) : "ใช้ได้ตั้งแต่อายุ 1 ปีขึ้นไป"],
+          ["ปีมนุษย์ ตารางขนาด — สุนัขเล็ก", fmtNum(r.small, 0)],
+          ["ปีมนุษย์ ตารางขนาด — สุนัขขนาดกลาง", fmtNum(r.medium, 0)],
+          ["ปีมนุษย์ ตารางขนาด — สุนัขใหญ่", fmtNum(r.large, 0)],
+          ["กฎ 7 ปีเก่า (ความเชื่อผิดๆ)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "เลือกวันที่ด้านบน แล้วข้างขึ้นข้างแรมของคืนนั้นจะปรากฏที่นี่ — ไม่ต้องกดปุ่ม" };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "วันที่นั้นอ่านไม่ได้ โปรดเลือกวันที่อีกครั้ง" };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["จันทร์ดับ", "จันทร์เสี้ยวข้างขึ้น", "จันทร์ครึ่งดวงข้างขึ้น", "จันทร์นูนข้างขึ้น", "จันทร์เต็มดวง", "จันทร์นูนข้างแรม", "จันทร์ครึ่งดวงข้างแรม", "จันทร์เสี้ยวข้างแรม"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "ในวันที่ " + fmtDateLong(r.date) + " ดวงจันทร์เป็น " + r.name + " อายุ " + fmtNum(r.age, 1) + " วันในรอบ 29.53 วัน และสว่าง " + fmtNum(r.illum, 0) + "% จันทร์ดับครั้งถัดไปคือ " + fmtDateLong(r.nextNew) + " และจันทร์เต็มดวงครั้งถัดไปคือ " + fmtDateLong(r.nextFull) + "."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "สว่างจากดวงอาทิตย์: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "อายุจันทร์: " + fmtNum(r.age, 1) + " วัน";
+        ctx.bar.setAttribute("aria-label", "แถบแสดง " + fmtNum(r.illum, 0) + " เปอร์เซ็นต์ของดวงจันทร์ที่สว่าง");
+        renderTable(ctx.breakBody, [
+          ["ข้างขึ้นข้างแรม (ผลลัพธ์ของคุณ)", r.name],
+          ["ความสว่าง", fmtNum(r.illum, 1) + "%"],
+          ["อายุจันทร์", fmtNum(r.age, 1) + " วัน"],
+          ["จันทร์ดับครั้งถัดไป", fmtDateLong(r.nextNew)],
+          ["จันทร์เต็มดวงครั้งถัดไป", fmtDateLong(r.nextFull)],
+          ["วันที่ตรวจสอบ", fmtDateLong(r.date)]
+        ]);
+      }
+    };
+

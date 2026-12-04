@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Controllato ✓</div>
         <div class="result-label">Risultato</div>
-        <div class="result" id="result">5:00 min/km, 8:03 min/mile</div>
-        <div class="result-sentence" id="sentence">Velocità 12.00 km/h (7.46 mph) su 10.00 km in 50.00 minuti.</div>
+        <div class="result" id="result">5:00 min/km, 8:03 min/miglio</div>
+        <div class="result-sentence" id="sentence">Velocità 12.00 km/h (7.46 mph) in 10.00 km in 50.00 minuti.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,11 +142,11 @@
           <thead><tr><th scope="col">Parte del tuo calcolo</th><th scope="col" class="num">Valore</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Ritmo per chilometro</td><td class="num">5:00 min/km</td></tr>
-            <tr><td>Ritmo per miglio</td><td class="num">8:03 min/mile</td></tr>
-            <tr><td>Velocità</td><td class="num">12.00 km/h</td></tr>
-            <tr><td>Velocità</td><td class="num">7.46 mph</td></tr>
-            <tr><td>Distanza</td><td class="num">10.00 km</td></tr>
-            <tr><td>Tempo</td><td class="num">50.00 minuti</td></tr>
+            <tr><td>Ritmo per miglio</td><td class="num">8:03 min/miglio</td></tr>
+            <tr><td>Speed</td><td class="num">12.00 km/h</td></tr>
+            <tr><td>Speed</td><td class="num">7.46 mph</td></tr>
+            <tr><td>Distance</td><td class="num">10.00 km</td></tr>
+            <tr><td>Time</td><td class="num">50.00 minuti</td></tr>
           </tbody>
         </table>
       </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Piano per questo strumento:</strong> una pagina soltanto, nell'hub Salute e fitness, costruita dal modello condiviso senza librerie e senza server. Le voci di sicurezza che richiedono un server (accesso, database, regole per le password) sono N/D — questa è una pagina statica senza accesso e senza dati memorizzati.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ritmo", "chart": "barra", "tests": [{"label": "10 km in 50 minuti", "inputs": {"distance": "10", "time": "50"}, "expect": "5:00 min/km, 8:03 min/mile"}, {"label": "Maratona: 42.195 km in 240 minuti", "inputs": {"distance": "42.195", "time": "240"}, "expect": "5:41 min/km, 9:09 min/mile"}, {"label": "3 km in 18 minuti", "inputs": {"distance": "3", "time": "18"}, "expect": "6:00 min/km, 9:39 min/mile"}, {"label": "Dato vuoto: la casella della distanza lasciata vuota", "inputs": {"distance": "", "time": "50"}, "expect_state": "vuoto", "expect_text": "Messaggio di richiesta, nessun risultato, nessun NaN"}, {"label": "Distanza molto grande: 100,000 km in 500,000 minuti", "inputs": {"distance": "100000", "time": "500000"}, "expect": "5:00 min/km, 8:03 min/mile"}], "fields": ["distanza", "tempo"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pace", "chart": "barra", "tests": [{"label": "10 km in 50 minuti", "inputs": {"distance": "10", "time": "50"}, "expect": "5:00 min/km, 8:03 min/miglio"}, {"label": "Maratona: 42.195 km in 240 minuti", "inputs": {"distance": "42.195", "time": "240"}, "expect": "5:41 min/km, 9:09 min/miglio"}, {"label": "3 km in 18 minuti", "inputs": {"distance": "3", "time": "18"}, "expect": "6:00 min/km, 9:39 min/miglio"}, {"label": "Dato vuoto: la casella della distanza lasciata vuota", "inputs": {"distance": "", "time": "50"}, "expect_state": "empty", "expect_text": "Messaggio di richiesta, nessun risultato, nessun NaN"}, {"label": "Distanza molto grande: 100,000 km in 500,000 minuti", "inputs": {"distance": "100000", "time": "500000"}, "expect": "5:00 min/km, 8:03 min/miglio"}], "fields": ["distance", "time"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

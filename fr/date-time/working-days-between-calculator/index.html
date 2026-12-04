@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">4 jours ouvrés</div>
-        <div class="result-sentence" id="sentence">Du 2 novembre 2026 au 6 novembre 2026, il y a 5 jours ouvrables, et avec 1 jour férié retiré, il y a 4 jours ouvrés.</div>
+        <div class="result-sentence" id="sentence">De 2 November 2026 à 6 November 2026 il y a 5 jours ouvrés, et avec 1 jour férié retirés, il y a 4 jours ouvrés.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -138,20 +138,20 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Jours de travail : 4</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Jours ouvrables avant les jours fériés : 5</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Jours ouvrés : 4</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Jours ouvrés avant les jours fériés : 5</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Date de début</td><td class="num">2 novembre 2026</td></tr>
-            <tr><td>Date de fin</td><td class="num">6 novembre 2026</td></tr>
+            <tr><td>Date de début</td><td class="num">2 November 2026</td></tr>
+            <tr><td>Date de fin</td><td class="num">6 November 2026</td></tr>
             <tr><td>Jours totaux (les deux extrémités comptées)</td><td class="num">5</td></tr>
             <tr><td>Jours de week-end</td><td class="num">0</td></tr>
-            <tr><td>Jours ouvrables</td><td class="num">5</td></tr>
+            <tr><td>Jours ouvrés</td><td class="num">5</td></tr>
             <tr><td>Jours fériés</td><td class="num">1</td></tr>
-            <tr><td>Jours de travail (votre résultat)</td><td class="num">4</td></tr>
+            <tr><td>Jours ouvrés (votre résultat)</td><td class="num">4</td></tr>
           </tbody>
         </table>
       </div>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Date et heure, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "working-days-between", "chart": "bar-table", "tests": [{"label": "du 2 au 6 novembre 2026, 1 jour férié", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "1"}, "expect": "4 jours ouvrés"}, {"label": "du 2 au 6 novembre 2026, aucun jour férié", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "0"}, "expect": "5 jours ouvrés"}, {"label": "Samedi 7 au dimanche 8 novembre 2026, sans jours fériés", "inputs": {"start": "2026-11-07", "end": "2026-11-08", "holidays": "0"}, "expect": "0 jour ouvré"}, {"label": "Saisie vide : date de fin laissée vide", "inputs": {"start": "2026-11-02", "end": "", "holidays": "1"}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Plus de jours fériés que de jours ouvrables", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "9"}, "expect_state": "Plage", "expect_text": "Les jours fériés ne peuvent pas dépasser les jours ouvrables de la plage."}], "fields": ["start", "fin", "holidays"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "working-days-between", "chart": "bar-table", "tests": [{"label": "du 2 au 6 novembre 2026, 1 jour férié", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "1"}, "expect": "4 jours ouvrés"}, {"label": "du 2 au 6 novembre 2026, aucun jour férié", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "0"}, "expect": "5 jours ouvrés"}, {"label": "Samedi 7 au dimanche 8 novembre 2026, sans jours fériés", "inputs": {"start": "2026-11-07", "end": "2026-11-08", "holidays": "0"}, "expect": "0 jour ouvré"}, {"label": "Saisie vide : date de fin laissée vide", "inputs": {"start": "2026-11-02", "end": "", "holidays": "1"}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Plus de jours fériés que de jours ouvrables", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "9"}, "expect_state": "range", "expect_text": "Les jours fériés ne peuvent pas dépasser les jours ouvrables de la plage."}], "fields": ["start", "end", "holidays"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

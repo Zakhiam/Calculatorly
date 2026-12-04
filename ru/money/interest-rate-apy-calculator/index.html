@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">5.12%</div>
-        <div class="result-sentence" id="sentence">Годовая доходность (APY) равна 5.12% при номинальной ставке 5.00% в год, начисляемой 12 раз в год.</div>
+        <div class="result-sentence" id="sentence">Годовая доходность (APY) — 5.12% при номинальной ставке 5.00 % в год с начислением сложных процентов 12 раз в год.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,9 +142,9 @@
           <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Номинальная годовая ставка</td><td class="num">5.00%</td></tr>
-            <tr><td>Раз, начисленных в год</td><td class="num">12</td></tr>
+            <tr><td>Раз начисляется в год</td><td class="num">12</td></tr>
             <tr><td>Годовая доходность, APY (ваш результат)</td><td class="num">5.12%</td></tr>
-            <tr><td>До чего вырастут 100 за один год</td><td class="num">105.12</td></tr>
+            <tr><td>Во что 100 вырастут за один год</td><td class="num">105.12</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Деньги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "interest-rate-apy", "chart": "bar-table", "tests": [{"label": "APY при номинальной ставке 5% с ежемесячным начислением", "inputs": {"rate": "5", "times": "12"}, "expect": "5.12%"}, {"label": "APY при номинальной ставке 6% с начислением четыре раза в год", "inputs": {"rate": "6", "times": "4"}, "expect": "6.14%"}, {"label": "APY при номинальной ставке 10% с начислением раз в год — 10%", "inputs": {"rate": "10", "times": "1"}, "expect": "10.00%"}, {"label": "Пустой ввод: поле ставки не заполнено", "inputs": {"rate": "", "times": "12"}, "expect_state": "пусто", "expect_text": "Штат: пусто"}, {"label": "Очень большая сумма: APY при номинальной ставке 100%, начисляемой ежемесячно", "inputs": {"rate": "100", "times": "12"}, "expect": "161.30%"}], "fields": ["rate", "times"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "interest-rate-apy", "chart": "bar-table", "tests": [{"label": "APY при номинальной ставке 5% с ежемесячным начислением", "inputs": {"rate": "5", "times": "12"}, "expect": "5.12%"}, {"label": "APY при номинальной ставке 6% с начислением четыре раза в год", "inputs": {"rate": "6", "times": "4"}, "expect": "6.14%"}, {"label": "APY при номинальной ставке 10% с начислением раз в год — 10%", "inputs": {"rate": "10", "times": "1"}, "expect": "10.00%"}, {"label": "Пустой ввод: поле ставки не заполнено", "inputs": {"rate": "", "times": "12"}, "expect_state": "empty", "expect_text": "Штат: пусто"}, {"label": "Очень большая сумма: APY при номинальной ставке 100%, начисляемой ежемесячно", "inputs": {"rate": "100", "times": "12"}, "expect": "161.30%"}], "fields": ["rate", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

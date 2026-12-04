@@ -105,7 +105,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">Erbjudande B är bättre med $3,000.00</div>
-        <div class="result-sentence" id="sentence">Erbjudande A är värt $68,000.00 om året och erbjudande B är värt $71,000.00 om året.</div>
+        <div class="result-sentence" id="sentence">Erbjudande A är värt $68,000.00 om året och Erbjudande B är värt $71,000.00 om året.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -145,7 +145,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ditt resultat, ritat</h2>
       <p>Den här stapeln och tabellen ritas från talen du skrev in ovan. Ändra ett tal så ändras de med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Stapel som visar det bättre erbjudandet av de två totalbeloppen">
+      <div class="bar" role="img" id="bar" aria-label="Stapel som visar det bättre erbjudandet av de två totalerna">
         <div class="seg-a" style="width:51.08%"></div>
         <div class="seg-b"></div>
       </div>
@@ -163,7 +163,7 @@
             <tr><td>Erbjudande B: lön</td><td class="num">$58,000.00</td></tr>
             <tr><td>Erbjudande B: bonus + förmåner</td><td class="num">$13,000.00</td></tr>
             <tr><td>Erbjudande B totalt</td><td class="num">$71,000.00</td></tr>
-            <tr><td>Skillnad</td><td class="num">$3,000.00</td></tr>
+            <tr><td>Difference</td><td class="num">$3,000.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -245,7 +245,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i löne- och skattehubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "job-offer-comparison", "chart": "bar-table", "tests": [{"label": "Erbjudande A $68,000 mot erbjudande B $71,000", "inputs": {"a_salary": "60000", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect": "Erbjudande B är bättre med $3,000.00"}, {"label": "Erbjudande A vinner: $70,000 mot $60,000", "inputs": {"a_salary": "70000", "a_bonus": "0", "a_benefits": "0", "b_salary": "60000", "b_bonus": "0", "b_benefits": "0"}, "expect": "Erbjudande A är bättre med $10,000.00"}, {"label": "Båda erbjudandena lika vid $50,000", "inputs": {"a_salary": "50000", "a_bonus": "0", "a_benefits": "0", "b_salary": "45000", "b_bonus": "5000", "b_benefits": "0"}, "expect": "Båda erbjudandena är lika: $50,000.00 vardera."}, {"label": "Tom inmatning: Erbjudande A-lönen lämnas tom", "inputs": {"a_salary": "", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stort värde: båda erbjudandena nära en biljon", "inputs": {"a_salary": "999999999999", "a_bonus": "0", "a_benefits": "0", "b_salary": "999999999998", "b_bonus": "0", "b_benefits": "0"}, "expect": "Erbjudande A är bättre med $1.00"}], "fields": ["a_salary", "a_bonus", "a_benefits", "b_salary", "b_bonus", "b_benefits"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "job-offer-comparison", "chart": "bar-table", "tests": [{"label": "Erbjudande A $68,000 mot erbjudande B $71,000", "inputs": {"a_salary": "60000", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect": "Erbjudande B är bättre med $3,000.00"}, {"label": "Erbjudande A vinner: $70,000 mot $60,000", "inputs": {"a_salary": "70000", "a_bonus": "0", "a_benefits": "0", "b_salary": "60000", "b_bonus": "0", "b_benefits": "0"}, "expect": "Erbjudande A är bättre med $10,000.00"}, {"label": "Båda erbjudandena lika vid $50,000", "inputs": {"a_salary": "50000", "a_bonus": "0", "a_benefits": "0", "b_salary": "45000", "b_bonus": "5000", "b_benefits": "0"}, "expect": "Båda erbjudandena är lika: $50,000.00 vardera."}, {"label": "Tom inmatning: Erbjudande A-lönen lämnas tom", "inputs": {"a_salary": "", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect_state": "empty", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stort värde: båda erbjudandena nära en biljon", "inputs": {"a_salary": "999999999999", "a_bonus": "0", "a_benefits": "0", "b_salary": "999999999998", "b_bonus": "0", "b_benefits": "0"}, "expect": "Erbjudande A är bättre med $1.00"}], "fields": ["a_salary", "a_bonus", "a_benefits", "b_salary", "b_bonus", "b_benefits"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

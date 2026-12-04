@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">25.00</div>
-        <div class="result-sentence" id="sentence">Ihr Stundensatz beträgt 25.00 für ein Jahresgehalt von 52,000.00 bei 40 Stunden pro Woche über 52 Wochen pro Jahr, in Ihrer eigenen Währung.</div>
+        <div class="result-sentence" id="sentence">Ihr Stundensatz beträgt 25.00 für ein Jahresgehalt von 52,000.00 zu 40 Stunden pro Woche für 52 Wochen pro Jahr, in Ihrer eigenen Währung.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Gehalt und Steuern“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "bar-table", "tests": [{"label": "Stundensatz: 52,000 pro Jahr, 40 Stunden pro Woche, 52 Wochen", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "Stundensatz: 60,000 pro Jahr, 37.5 Stunden pro Woche, 52 Wochen", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "Stundensatz: 30,000 pro Jahr, 20 Stunden pro Woche, 48 Wochen", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "Leere Eingabe: das Gehalts-Feld leer gelassen", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "leer", "expect_text": "Bundesstaat: leer"}, {"label": "Null Stunden: 52,000 pro Jahr bei 0 Stunden pro Woche", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "invalid", "expect_text": "Stunden dürfen nicht null sein, kein Ergebnis"}], "fields": ["salary", "hours", "Wochen"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "bar-table", "tests": [{"label": "Stundensatz: 52,000 pro Jahr, 40 Stunden pro Woche, 52 Wochen", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "Stundensatz: 60,000 pro Jahr, 37.5 Stunden pro Woche, 52 Wochen", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "Stundensatz: 30,000 pro Jahr, 20 Stunden pro Woche, 48 Wochen", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "Leere Eingabe: das Gehalts-Feld leer gelassen", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "empty", "expect_text": "Bundesstaat: leer"}, {"label": "Null Stunden: 52,000 pro Jahr bei 0 Stunden pro Woche", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "invalid", "expect_text": "Stunden dürfen nicht null sein, kein Ergebnis"}], "fields": ["salary", "hours", "weeks"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

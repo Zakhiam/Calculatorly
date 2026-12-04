@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">$64,000.00</div>
-        <div class="result-sentence" id="sentence">Studieavgift på $10,000.00 om året och levnadskostnader på $8,000.00 om året i 4 år, minus $2,000.00 om året i stöd, blir $64,000.00 totalt.</div>
+        <div class="result-sentence" id="sentence">Studieavgift på $10,000.00 om året och levnadskostnader på $8,000.00 om året för 4 år, minus $2,000.00 om året i stöd, blir $64,000.00 totalt.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,21 +137,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ditt resultat, ritat</h2>
       <p>Den här stapeln och tabellen ritas från talen du skrev in ovan. Ändra ett tal så ändras de med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Stapel som visar studieavgiften som andel av studieavgift plus levnadskostnader">
+      <div class="bar" role="img" id="bar" aria-label="Stapel som visar studieavgiften som en andel av studieavgift plus levnadskostnader">
         <div class="seg-a" style="width:55.56%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Studieavgift totalt: $40,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Total levnadskostnad: $32,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Levnadstotal: $32,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Del av din summa</th><th scope="col" class="num">Värde</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Studieavgift totalt</td><td class="num">$40,000.00</td></tr>
-            <tr><td>Totala levnadskostnader</td><td class="num">$32,000.00</td></tr>
-            <tr><td>Studiestöd totalt</td><td class="num">$8,000.00</td></tr>
+            <tr><td>Levnadskostnader totalt</td><td class="num">$32,000.00</td></tr>
+            <tr><td>Stöd totalt</td><td class="num">$8,000.00</td></tr>
             <tr><td>Total kostnad</td><td class="num">$64,000.00</td></tr>
           </tbody>
         </table>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i pengahubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "college-cost", "chart": "högskola", "tests": [{"label": "Studieavgift $10,000.00, levnadskostnader $8,000.00, 4 år, stöd $2,000.00", "inputs": {"t": "10000", "l": "8000", "y": "4", "a": "2000"}, "expect": "$64,000.00"}, {"label": "Studieavgift $20,000.00, levnadskostnader $12,000.00, 4 år, inget stöd", "inputs": {"t": "20000", "l": "12000", "y": "4", "a": "0"}, "expect": "$128,000.00"}, {"label": "Studieavgift $15,000.00, levnadskostnader $9,000.00, 3 år, stöd $5,000.00", "inputs": {"t": "15000", "l": "9000", "y": "3", "a": "5000"}, "expect": "$57,000.00"}, {"label": "Nollkostnadskontroll: alla siffror noll", "inputs": {"t": "0", "l": "0", "y": "4", "a": "0"}, "expect": "$0.00"}, {"label": "Tom inmatning: studieavgiftsrutan lämnas tom", "inputs": {"t": "", "l": "8000", "y": "4", "a": "2000"}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}], "fields": ["t", "l", "y", "a"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "college-cost", "chart": "högskola", "tests": [{"label": "Studieavgift $10,000.00, levnadskostnader $8,000.00, 4 år, stöd $2,000.00", "inputs": {"t": "10000", "l": "8000", "y": "4", "a": "2000"}, "expect": "$64,000.00"}, {"label": "Studieavgift $20,000.00, levnadskostnader $12,000.00, 4 år, inget stöd", "inputs": {"t": "20000", "l": "12000", "y": "4", "a": "0"}, "expect": "$128,000.00"}, {"label": "Studieavgift $15,000.00, levnadskostnader $9,000.00, 3 år, stöd $5,000.00", "inputs": {"t": "15000", "l": "9000", "y": "3", "a": "5000"}, "expect": "$57,000.00"}, {"label": "Nollkostnadskontroll: alla siffror noll", "inputs": {"t": "0", "l": "0", "y": "4", "a": "0"}, "expect": "$0.00"}, {"label": "Tom inmatning: studieavgiftsrutan lämnas tom", "inputs": {"t": "", "l": "8000", "y": "4", "a": "2000"}, "expect_state": "empty", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}], "fields": ["t", "l", "y", "a"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

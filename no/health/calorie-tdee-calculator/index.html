@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">2,556</div>
-        <div class="result-sentence" id="sentence">Ditt daglige kaloribehov (TDEE) er omtrent 2,556 kalorier om dagen. Det er din hvileforbrenning av 1,649 kalorier ganger en aktivitetsfaktor på 1.55. Det er kun en veiledning, ikke en diettplan.</div>
+        <div class="result-sentence" id="sentence">Ditt daglige kaloribehov (TDEE) handler om 2,556 kalorier om dagen. Det er din hvileforbrenning 1,649 kalorier ganger en aktivitetsfaktor på 1.55. Det er kun en veiledning, ikke en diettplan.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser daglige kalorier 2,556 på en skala til 4,000">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser daglige kalorier 2,556 på en skala til 4,000">
         <div class="seg-a" style="width:63.9%"></div>
         <div class="seg-b"></div>
       </div>
@@ -157,7 +157,7 @@
             <tr><td>Aktivitetsfaktor</td><td class="num">1.55</td></tr>
             <tr><td>Daglige kalorier, TDEE (resultatet ditt)</td><td class="num">2,556 kalorier om dagen</td></tr>
             <tr><td>Å gå ned omtrent et halvt kilo i uken</td><td class="num">2,056 kalorier om dagen</td></tr>
-            <tr><td>Å gå opp i vekt sakte</td><td class="num">3,056 kalorier om dagen</td></tr>
+            <tr><td>Å gå sakte opp i vekt</td><td class="num">3,056 kalorier om dagen</td></tr>
           </tbody>
         </table>
       </div>
@@ -198,6 +198,7 @@
         <li><a href="../../guides/bmr-tdee-guide/">Lær hvordan: BMR- og TDEE-veiledning: Hvileforbrenning og daglige kalorier<span class="d">Lær hvordan hvileforbrenning og daglig kaloribehov beregnes, og hvordan aktivitet endrer svaret.</span><span class="u mono">calculatorly.online/guides/bmr-tdee-guide/</span></a></li>
         <li><a href="/no/health/bmr-calculator/">BMR kalkulator<span class="d">Tren basalstoffskiftet ditt, kaloriene du forbrenner i hvile.</span><span class="u mono">calculatorly.online/health/bmr-calculator/</span></a></li>
         <li><a href="/no/health/bmi-calculator/">BMI kalkulator<span class="d">Tren kroppsmasseindeksen din ut fra høyde og vekt.</span><span class="u mono">calculatorly.online/health/bmi-calculator/</span></a></li>
+        <li><a href="/no/health/metabolic-age-calculator/">Metabolsk Alderskalkulator<span class="d">Alderen hvileforbrenningen din samsvarer med, med eller uten kroppsfett.</span><span class="u mono">calculatorly.online/health/metabolic-age-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -238,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Health and Fitness-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "kalori-tdee", "chart": "bar-bord", "tests": [{"label": "TDEE: mann, 30 år, 70 kg, 175 cm, moderat aktiv", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "mann", "activity": "1.55"}, "expect": "2,556"}, {"label": "TDEE: kvinne, 25 år, 60 kg, 165 cm, lett aktiv", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "kvinne", "activity": "1.375"}, "expect": "1,850"}, {"label": "TDEE: mann, 45 år, 90 kg, 180 cm, stillesittende", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "mann", "activity": "1.2"}, "expect": "2,166"}, {"label": "Tom inntasting: vektboksen er tom", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "mann", "activity": "1.55"}, "expect_state": "tømme", "expect_text": "Tilstand: tom"}, {"label": "Utenfor rekkevidde: alder på 5 år", "inputs": {"weight": "70", "height": "175", "age": "5", "sex": "mann", "activity": "1.55"}, "expect_state": "ugyldig", "expect_text": "Alder utenfor rekkevidde, ingen resultat"}], "fields": ["vekt", "høyde", "alder", "kjønn", "aktivitet"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "calorie-tdee", "chart": "bar-bord", "tests": [{"label": "TDEE: mann, 30 år, 70 kg, 175 cm, moderat aktiv", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect": "2,556"}, {"label": "TDEE: kvinne, 25 år, 60 kg, 165 cm, lett aktiv", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "female", "activity": "1.375"}, "expect": "1,850"}, {"label": "TDEE: mann, 45 år, 90 kg, 180 cm, stillesittende", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "male", "activity": "1.2"}, "expect": "2,166"}, {"label": "Tom inntasting: vektboksen er tom", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect_state": "empty", "expect_text": "Tilstand: tom"}, {"label": "Utenfor rekkevidde: alder på 5 år", "inputs": {"weight": "70", "height": "175", "age": "5", "sex": "male", "activity": "1.55"}, "expect_state": "invalid", "expect_text": "Alder utenfor rekkevidde, ingen resultat"}], "fields": ["weight", "height", "age", "sex", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

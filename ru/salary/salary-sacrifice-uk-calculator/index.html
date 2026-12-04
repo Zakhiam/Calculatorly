@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">£2,100.00</div>
-        <div class="result-sentence" id="sentence">Отказ от £5,000.00 экономит £2,100.00 налога и национального страхования; зарплата на руки падает до £42,457.40, а £5,000.00 идёт в вашу пенсию.</div>
+        <div class="result-sentence" id="sentence">Отказ £5,000.00 экономит £2,100.00 налога и национального страхования; зарплата на руки падает до £42,457.40 и £5,000.00 идёт в вашу пенсию.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,7 +134,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ваш результат, нарисованный</h2>
       <p>Эта полоса и таблица нарисованы из введённых вами чисел выше. Измените число, и они изменятся вместе с ним.</p>
-      <div class="bar" role="img" id="bar" aria-label="Полоса показывает экономию из суммы отказа">
+      <div class="bar" role="img" id="bar" aria-label="Полоса показывает сбережение из отказанной суммы">
         <div class="seg-a" style="width:42%"></div>
         <div class="seg-b"></div>
       </div>
@@ -152,7 +152,7 @@
             <tr><td>Национальное страхование после</td><td class="num">£3,110.60</td></tr>
             <tr><td>Всего сэкономлено (ваш результат)</td><td class="num">£2,100.00</td></tr>
             <tr><td>Зарплата на руки после</td><td class="num">£42,457.40</td></tr>
-            <tr><td>Сумма в пенсионный фонд</td><td class="num">£5,000.00</td></tr>
+            <tr><td>Сумма в пенсию</td><td class="num">£5,000.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Зарплата и налоги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-uk", "chart": "bar-table", "tests": [{"label": "Зарплата £60,000, отказано £5,000", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "Зарплата £40,000, отказано £4,000", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "Зарплата £30,000, отказано £2,000", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "Пустой ввод: зарплата не заполнена", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большая сумма: зарплата £999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-uk", "chart": "bar-table", "tests": [{"label": "Зарплата £60,000, отказано £5,000", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "Зарплата £40,000, отказано £4,000", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "Зарплата £30,000, отказано £2,000", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "Пустой ввод: зарплата не заполнена", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большая сумма: зарплата £999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

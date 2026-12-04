@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">ABD: $50,390.00</div>
-        <div class="result-sentence" id="sentence">Her para biriminde 60,000.00 üzerinden Birleşik Krallık £45,357.40, ABD $50,390.00, Avustralya A$50,280.00 ve Kanada C$49,467.52 bırakır. Bu yalnızca bir tahmindir, profesyonel tavsiye değildir.</div>
+        <div class="result-sentence" id="sentence"> 60,000.00 her para biriminde, BK £ bırakır45,357.40, ABD $ bırakır50,390.00, Avustralya A$ bırakır50,280.00 ve Kanada C$ bırakır49,467.52. Bu yalnızca bir tahmindir, profesyonel tavsiye değildir.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -126,13 +126,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: brüt maaştan en iyi ele geçen ücret">
+      <div class="bar" role="img" id="bar" aria-label="Brüt maaş üzerinden en iyi eve götürülen ücreti gösteren çubuk">
         <div class="seg-a" style="width:83.98%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">En iyi ele geçen ücret: ABD $50,390.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Brüt maaş: her para biriminde 60,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">En iyi eve götürülen: ABD $50,390.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Brüt maaş: 60,000.00 her para biriminde</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -140,9 +140,9 @@
           <tbody id="break-body">
             <tr><td>BK eve götürülen ücret</td><td class="num">£45,357.40</td></tr>
             <tr><td>ABD eve götürülen ücret</td><td class="num">$50,390.00</td></tr>
-            <tr><td>Avustralya ele geçen ücret</td><td class="num">A$50,280.00</td></tr>
-            <tr><td>Kanada ele geçen ücret</td><td class="num">C$49,467.52</td></tr>
-            <tr><td>En yüksek ele geçen ücret (sonucunuz)</td><td class="num">ABD: $50,390.00</td></tr>
+            <tr><td>Avustralya eve götürülen ücret</td><td class="num">A$50,280.00</td></tr>
+            <tr><td>Kanada eve götürülen ücret</td><td class="num">C$49,467.52</td></tr>
+            <tr><td>En yüksek eve götürülen (sonucunuz)</td><td class="num">ABD: $50,390.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -224,7 +224,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Maaş ve Vergi merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-country-comparison", "chart": "bar-table", "tests": [{"label": "Maaş 60,000", "inputs": {"salary": "60000"}, "expect": "ABD: $50,390.00"}, {"label": "Maaş 30,000", "inputs": {"salary": "30000"}, "expect": "Avustralya: A$28,031.10"}, {"label": "Maaş 120,000", "inputs": {"salary": "120000"}, "expect": "Canada: C$95,575.23"}, {"label": "Boş girdi: maaş boş bırakıldı", "inputs": {"salary": ""}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük değer: maaş 999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "Canada: C$670,000,022,329.82"}], "fields": ["maaş"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-country-comparison", "chart": "bar-table", "tests": [{"label": "Maaş 60,000", "inputs": {"salary": "60000"}, "expect": "ABD: $50,390.00"}, {"label": "Maaş 30,000", "inputs": {"salary": "30000"}, "expect": "Avustralya: A$28,031.10"}, {"label": "Maaş 120,000", "inputs": {"salary": "120000"}, "expect": "Kanada: C$95,575.23"}, {"label": "Boş girdi: maaş boş bırakıldı", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük değer: maaş 999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "Kanada: C$670,000,022,329.82"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

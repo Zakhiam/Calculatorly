@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">23.00</div>
-        <div class="result-sentence" id="sentence">Jokainen 3 henkilöstä maksaa 23.00: 60.00 lasku plus 9.00 tippi (15.00%) on yhteensä 69.00, omassa valuutassasi.</div>
+        <div class="result-sentence" id="sentence">Jokainen 3 henkilöä maksaa 23.00: lasku 60.00 plus tippi 9.00 (15.00%) on 69.00 yhteensä, omassa valuutassasi.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -138,18 +138,18 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Jokainen maksaa: 23.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Jokainen henkilö maksaa: 23.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Tippi: 9.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Osa laskustasi</th><th scope="col" class="num">Arvo</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Lasku</td><td class="num">60.00</td></tr>
+            <tr><td>Bill</td><td class="num">60.00</td></tr>
             <tr><td>Tippi (15.00%)</td><td class="num">9.00</td></tr>
             <tr><td>Maksettava kokonaissumma</td><td class="num">69.00</td></tr>
-            <tr><td>Ihmisten määrä</td><td class="num">3</td></tr>
-            <tr><td>Jokainen maksaa (tuloksesi)</td><td class="num">23.00</td></tr>
+            <tr><td>Henkilöiden määrä</td><td class="num">3</td></tr>
+            <tr><td>Jokainen henkilö maksaa (tuloksesi)</td><td class="num">23.00</td></tr>
             <tr><td>Tippi henkilöä kohden</td><td class="num">3.00</td></tr>
           </tbody>
         </table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Arkipäivä-keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "60:n lasku, 15%:n tippi, 3 henkilöä", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "100:n lasku, 20%:n tippi, 4 henkilöä", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "45:n lasku, ei tippiä, 1 henkilö", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Tyhjä syöte: laskulaatikko jätetty tyhjäksi", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "tyhjä", "expect_text": "Osavaltio: tyhjä"}, {"label": "Nolla henkilöä: 60:n lasku, 15%:n tippi, 0 henkilöä", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "virheellinen", "expect_text": "Ihmiset eivät voi olla nolla, ei tulosta"}], "fields": ["lasku", "tip", "ihmiset"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "60:n lasku, 15%:n tippi, 3 henkilöä", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "100:n lasku, 20%:n tippi, 4 henkilöä", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "45:n lasku, ei tippiä, 1 henkilö", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Tyhjä syöte: laskulaatikko jätetty tyhjäksi", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "empty", "expect_text": "Osavaltio: tyhjä"}, {"label": "Nolla henkilöä: 60:n lasku, 15%:n tippi, 0 henkilöä", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "Ihmiset eivät voi olla nolla, ei tulosta"}], "fields": ["bill", "tip", "people"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

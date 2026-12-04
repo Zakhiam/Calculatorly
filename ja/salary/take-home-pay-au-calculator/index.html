@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">A$63,880.00</div>
-        <div class="result-sentence" id="sentence">手取りは、年収A$80,000.00から所得税とメディケア負担金を引いた年A$63,880.00（月A$5,323.33）です。雇用主は、給与に加えて年A$9,600.00のスーパーも支払います。給与から差し引かれるわけではありません。</div>
+        <div class="result-sentence" id="sentence">手取りは A$63,880.00 年間（A$5,323.33 か月） 給与 A$80,000.00 所得税とメディケア負担金の後。雇用主はさらに A$9,600.00 of super on top of your salary — it is not taken out of your pay.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,23 +130,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：給与A$80,000.00のうち手取りA$63,880.00">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：手取り A$63,880.00 給与から A$80,000.00">
         <div class="seg-a" style="width:79.85%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">手取り：A$63,880.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">差し引いた税金と負担金：A$16,120.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">手取り： A$63,880.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">税金と負担金の差し引き： A$16,120.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>総支給額</td><td class="num">A$80,000.00</td></tr>
+            <tr><td>総給与</td><td class="num">A$80,000.00</td></tr>
             <tr><td>所得税</td><td class="num">−A$14,520.00</td></tr>
             <tr><td>メディケア負担金（2%）</td><td class="num">−A$1,600.00</td></tr>
-            <tr><td>年間の手取り（あなたの結果）</td><td class="num">A$63,880.00</td></tr>
-            <tr><td>月々の手取り</td><td class="num">A$5,323.33</td></tr>
+            <tr><td>年あたりの手取り（あなたの結果）</td><td class="num">A$63,880.00</td></tr>
+            <tr><td>月あたりの手取り</td><td class="num">A$5,323.33</td></tr>
             <tr><td>雇用主が支払うスーパー（12%、上乗せ）</td><td class="num">A$9,600.00</td></tr>
           </tbody>
         </table>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 給与と税金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "take-home-pay-au", "chart": "bar-table", "tests": [{"label": "手取り：A$80,000（2026-27年度）", "inputs": {"salary": "80000"}, "expect": "A$63,880.00"}, {"label": "手取り：A$50,000（2026-27年度）", "inputs": {"salary": "50000"}, "expect": "A$43,480.00"}, {"label": "手取り：A$30,000（2026-27年度、メディケア負担金の減額）", "inputs": {"salary": "30000"}, "expect": "A$28,031.10"}, {"label": "空の入力：給与の欄が空欄です", "inputs": {"salary": ""}, "expect_state": "空", "expect_text": "州：空欄"}, {"label": "非常に大きな値：2026-27年度のA$999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "A$530,000,034,129.47"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-au", "chart": "bar-table", "tests": [{"label": "手取り：A$80,000（2026-27年度）", "inputs": {"salary": "80000"}, "expect": "A$63,880.00"}, {"label": "手取り：A$50,000（2026-27年度）", "inputs": {"salary": "50000"}, "expect": "A$43,480.00"}, {"label": "手取り：A$30,000（2026-27年度、メディケア負担金の減額）", "inputs": {"salary": "30000"}, "expect": "A$28,031.10"}, {"label": "空の入力：給与の欄が空欄です", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "州：空欄"}, {"label": "非常に大きな値：2026-27年度のA$999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "A$530,000,034,129.47"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

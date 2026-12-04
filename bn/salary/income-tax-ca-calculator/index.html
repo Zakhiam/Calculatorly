@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
         <div class="result" id="result">C$8,242.73</div>
-        <div class="result-sentence" id="sentence">আপনার ফেডারেল আয়কর হলো C$70,000.00 বেতনে বছরে C$8,242.73, C$2,303.28 মূল ব্যক্তিগত পরিমাণের ক্রেডিটের পর। প্রদেশের কর অন্তর্ভুক্ত নয়।</div>
+        <div class="result-sentence" id="sentence">আপনার ফেডারেল আয়কর C$8,242.73 প্রতি বছর বেতন C$70,000.00, মৌলিক ব্যক্তিগত পরিমাণ ক্রেডিটের পর C$2,303.28। প্রাদেশিক কর অন্তর্ভুক্ত নয়।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,24 +130,24 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: C$70,000.00 বেতনের মধ্যে ফেডারেল আয়কর C$8,242.73">
+      <div class="bar" role="img" id="bar" aria-label="ফেডারেল আয়করের বার C$8,242.73 বেতনের মধ্যে C$70,000.00">
         <div class="seg-a" style="width:11.78%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">ফেডারেল আয়কর: C$8,242.73</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">মূল ব্যক্তিগত পরিমাণ: C$16,452.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">মৌলিক ব্যক্তিগত পরিমাণ: C$16,452.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">আপনার হিসাবের অংশ</th><th scope="col" class="num">মান</th></tr></thead>
           <tbody id="break-body">
             <tr><td>মোট বেতন</td><td class="num">C$70,000.00</td></tr>
-            <tr><td>ব্র্যাকেটের ওপর কর, ক্রেডিটের আগে</td><td class="num">C$10,546.01</td></tr>
-            <tr><td>মূল ব্যক্তিগত পরিমাণ</td><td class="num">C$16,452.00</td></tr>
-            <tr><td>14% হারে ক্রেডিট (মূল ব্যক্তিগত পরিমাণ × 14%)</td><td class="num">−C$2,303.28</td></tr>
+            <tr><td>ক্রেডিটের আগে ব্র্যাকেটের উপর কর</td><td class="num">C$10,546.01</td></tr>
+            <tr><td>মৌলিক ব্যক্তিগত পরিমাণ</td><td class="num">C$16,452.00</td></tr>
+            <tr><td>Credit at 14% (basic personal amount × 14%)</td><td class="num">−C$2,303.28</td></tr>
             <tr><td>ফেডারেল আয়কর (আপনার ফলাফল)</td><td class="num">C$8,242.73</td></tr>
-            <tr><td>মাসে ফেডারেল কর</td><td class="num">C$686.89</td></tr>
+            <tr><td>মাসিক ফেডারেল কর</td><td class="num">C$686.89</td></tr>
             <tr><td>কার্যকর করের হার</td><td class="num">11.78%</td></tr>
           </tbody>
         </table>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, বেতন আর কর হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-ca", "chart": "bar-table", "tests": [{"label": "ফেডারেল কর: 2026-এ C$70,000", "inputs": {"salary": "70000"}, "expect": "C$8,242.73"}, {"label": "ফেডারেল কর: 2026-এ C$40,000", "inputs": {"salary": "40000"}, "expect": "C$3,296.72"}, {"label": "ফেডারেল কর: 2026-এ C$150,000", "inputs": {"salary": "150000"}, "expect": "C$26,455.25"}, {"label": "খালি লেখা: বেতনের ঘর খালি রাখা হয়েছে", "inputs": {"salary": ""}, "expect_state": "খালি", "expect_text": "অবস্থা: খালি"}, {"label": "খুব বড় মান: 2026-এ C$999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "C$329,999,971,899.66"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-ca", "chart": "bar-table", "tests": [{"label": "ফেডারেল কর: 2026-এ C$70,000", "inputs": {"salary": "70000"}, "expect": "C$8,242.73"}, {"label": "ফেডারেল কর: 2026-এ C$40,000", "inputs": {"salary": "40000"}, "expect": "C$3,296.72"}, {"label": "ফেডারেল কর: 2026-এ C$150,000", "inputs": {"salary": "150000"}, "expect": "C$26,455.25"}, {"label": "খালি লেখা: বেতনের ঘর খালি রাখা হয়েছে", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "অবস্থা: খালি"}, {"label": "খুব বড় মান: 2026-এ C$999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "C$329,999,971,899.66"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

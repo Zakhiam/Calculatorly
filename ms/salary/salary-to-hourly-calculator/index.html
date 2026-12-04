@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Disemak ✓</div>
         <div class="result-label">Keputusan</div>
         <div class="result" id="result">25.00</div>
-        <div class="result-sentence" id="sentence">Kadar sejam anda ialah 25.00 bagi gaji tahunan 52,000.00 pada 40 jam seminggu selama 52 minggu setahun, dalam mata wang anda sendiri.</div>
+        <div class="result-sentence" id="sentence">Kadar sejam anda ialah 25.00 bagi gaji tahunan sebanyak 52,000.00 pada 40 jam seminggu selama 52 minggu setahun, dalam mata wang anda sendiri.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Gaji dan Cukai, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "bar-table", "tests": [{"label": "Kadar sejam: 52,000 setahun, 40 jam seminggu, 52 minggu", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "Kadar sejam: 60,000 setahun, 37.5 jam seminggu, 52 minggu", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "Kadar sejam: 30,000 setahun, 20 jam seminggu, 48 minggu", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "Input kosong: kotak gaji dibiarkan kosong", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "kosong", "expect_text": "Negeri: kosong"}, {"label": "Sifar jam: 52,000 setahun pada 0 jam seminggu", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "tidak sah", "expect_text": "Jam tidak boleh sifar, tiada keputusan"}], "fields": ["gaji", "jam", "minggu"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "bar-table", "tests": [{"label": "Kadar sejam: 52,000 setahun, 40 jam seminggu, 52 minggu", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "Kadar sejam: 60,000 setahun, 37.5 jam seminggu, 52 minggu", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "Kadar sejam: 30,000 setahun, 20 jam seminggu, 48 minggu", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "Input kosong: kotak gaji dibiarkan kosong", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "empty", "expect_text": "Negeri: kosong"}, {"label": "Sifar jam: 52,000 setahun pada 0 jam seminggu", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "invalid", "expect_text": "Jam tidak boleh sifar, tiada keputusan"}], "fields": ["salary", "hours", "weeks"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

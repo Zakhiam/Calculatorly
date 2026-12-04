@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">25.00</div>
-        <div class="result-sentence" id="sentence">Uw uurtarief is 25.00 voor een jaarsalaris van 52,000.00 bij 40 uur per week gedurende 52 weken per jaar, in uw eigen valuta.</div>
+        <div class="result-sentence" id="sentence">Uw uurtarief is 25.00 voor een jaarsalaris van 52,000.00 tegen 40 uur per week gedurende 52 weken per jaar, in uw eigen valuta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Salaris en Belastingen, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "bar-tafel", "tests": [{"label": "Uurtarief: 52,000 per jaar, 40 uren per week, 52 weken", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "Uurtarief: 60,000 per jaar, 37.5 uren per week, 52 weken", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "Uurtarief: 30,000 per jaar, 20 uren per week, 48 weken", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "Lege invoer: het salarisvak is leeg gelaten", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "leeg", "expect_text": "Staat: leeg"}, {"label": "Nul uren: 52,000 per jaar bij 0 uur per week", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "ongeldig", "expect_text": "Uren kunnen niet nul zijn, geen resultaat"}], "fields": ["salaris", "uur", "weeks"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "bar-tafel", "tests": [{"label": "Uurtarief: 52,000 per jaar, 40 uren per week, 52 weken", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "Uurtarief: 60,000 per jaar, 37.5 uren per week, 52 weken", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "Uurtarief: 30,000 per jaar, 20 uren per week, 48 weken", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "Lege invoer: het salarisvak is leeg gelaten", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "empty", "expect_text": "Staat: leeg"}, {"label": "Nul uren: 52,000 per jaar bij 0 uur per week", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "invalid", "expect_text": "Uren kunnen niet nul zijn, geen resultaat"}], "fields": ["salary", "hours", "weeks"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

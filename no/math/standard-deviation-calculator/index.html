@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">2.0000</div>
-        <div class="result-sentence" id="sentence">Standardavviket for de 8 tallene dine er 2.0000 (populasjonsstandardavvik, regnet ut fra gjennomsnittet av 5.0000).</div>
+        <div class="result-sentence" id="sentence">Standardavviket til din 8 tall er 2.0000 (populasjonsstandardavvik, regnet ut fra gjennomsnittet av 5.0000).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -125,21 +125,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser standardavviket 2.0000">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser standardavviket 2.0000">
         <div class="seg-a" style="width:2%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Standardavvik: 2.0000</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Gjennomsnitt: 5.0000</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Betyr: 5.0000</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">En del av summen din</th><th scope="col" class="num">Verdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Hvor mange tall</td><td class="num">8</td></tr>
-            <tr><td>gjennomsnittlig</td><td class="num">5.0000</td></tr>
-            <tr><td>Varians</td><td class="num">4.0000</td></tr>
+            <tr><td>Mean</td><td class="num">5.0000</td></tr>
+            <tr><td>Variance</td><td class="num">4.0000</td></tr>
             <tr><td>Standardavvik (resultatet ditt)</td><td class="num">2.0000</td></tr>
           </tbody>
         </table>
@@ -222,7 +222,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Math-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "standardavvik", "chart": "bar-bord", "tests": [{"label": "Standardavvik på 2, 4, 4, 4, 5, 5, 7, 9", "inputs": {"list": "2, 4, 4, 4, 5, 5, 7, 9"}, "expect": "2.0000"}, {"label": "Standardavvik på 10, 20, 30", "inputs": {"list": "10, 20, 30"}, "expect": "8.1650"}, {"label": "Standardavvik på 5, 5, 5, 5 (ingen spredning)", "inputs": {"list": "5, 5, 5, 5"}, "expect": "0.0000"}, {"label": "Tom inntasting: tallboksen er tom", "inputs": {"list": ""}, "expect_state": "tømme", "expect_text": "Tilstand: tom"}, {"label": "Bare ett tall: 7", "inputs": {"list": "7"}, "expect_state": "ugyldig", "expect_text": "Minst to tall trengs, ingen resultat"}], "fields": ["liste"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "standard-deviation", "chart": "bar-bord", "tests": [{"label": "Standardavvik på 2, 4, 4, 4, 5, 5, 7, 9", "inputs": {"list": "2, 4, 4, 4, 5, 5, 7, 9"}, "expect": "2.0000"}, {"label": "Standardavvik på 10, 20, 30", "inputs": {"list": "10, 20, 30"}, "expect": "8.1650"}, {"label": "Standardavvik på 5, 5, 5, 5 (ingen spredning)", "inputs": {"list": "5, 5, 5, 5"}, "expect": "0.0000"}, {"label": "Tom inntasting: tallboksen er tom", "inputs": {"list": ""}, "expect_state": "empty", "expect_text": "Tilstand: tom"}, {"label": "Bare ett tall: 7", "inputs": {"list": "7"}, "expect_state": "invalid", "expect_text": "Minst to tall trengs, ingen resultat"}], "fields": ["list"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

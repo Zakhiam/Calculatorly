@@ -141,19 +141,19 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Hasil Anda, digambarkan</h2>
       <p>Diagram batang dan tabel ini digambar dari angka-angka yang Anda ketik di atas. Ubah suatu bilangan dan keduanya berubah bersamanya.</p>
-      <div class="bar" role="img" id="bar" aria-label="Diagram batang menunjukkan 8 jam 15 menit dari satu hari penuh">
+      <div class="bar" role="img" id="bar" aria-label="Diagram batang menunjukkan 8 jam 15 menit dari sehari penuh">
         <div class="seg-a" style="width:34.38%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Waktu antara dua waktu: 8 jam 15 menit</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Waktu antara kedua waktu: 8 jam 15 menit</span></span>
         <span><span class="swatch b"></span><span id="legend-b">09:30 ditambah 2 jam 30 menit: 12:00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Bagian dari jumlah Anda</th><th scope="col" class="num">Nilai</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Waktu antara dua waktu (hasil Anda)</td><td class="num">8 jam 15 menit</td></tr>
+            <tr><td>Waktu antara kedua waktu (hasil Anda)</td><td class="num">8 jam 15 menit</td></tr>
             <tr><td>09:30 ditambah 2 jam 30 menit</td><td class="num">12:00</td></tr>
             <tr><td>09:30 dikurangi 2 jam 30 menit</td><td class="num">07:00</td></tr>
           </tbody>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rencana untuk alat ini:</strong> satu halaman saja, di hub Tanggal dan Waktu, dibangun dari templat bersama tanpa pustaka dan tanpa server. Item keamanan yang membutuhkan server (login, basis data, aturan kata sandi) adalah N/A — ini adalah halaman statis tanpa login dan tanpa data yang disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "Waktu antara 09:30 dan 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "tambah"}, "expect": "8 jam 15 menit"}, {"label": "Shift malam: waktu antara 22:00 dan 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "tambah"}, "expect": "8 jam 30 menit"}, {"label": "Waktu yang sama dua kali: 12:00 ke 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 jam 0 menit"}, {"label": "Masukan kosong: kotak waktu mulai dibiarkan kosong", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "tambah"}, "expect_state": "empty", "expect_text": "Negara bagian: kosong"}, {"label": "Di luar rentang: 75 menit untuk ditambah", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "tambah"}, "expect_state": "invalid", "expect_text": "Menit di atas 59, tanpa hasil"}], "fields": ["start", "end", "hours", "menit", "direction"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "Waktu antara 09:30 dan 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect": "8 jam 15 menit"}, {"label": "Shift malam: waktu antara 22:00 dan 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "add"}, "expect": "8 jam 30 menit"}, {"label": "Waktu yang sama dua kali: 12:00 ke 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 jam 0 menit"}, {"label": "Masukan kosong: kotak waktu mulai dibiarkan kosong", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect_state": "empty", "expect_text": "Negara bagian: kosong"}, {"label": "Di luar rentang: 75 menit untuk ditambah", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "add"}, "expect_state": "invalid", "expect_text": "Menit di atas 59, tanpa hasil"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

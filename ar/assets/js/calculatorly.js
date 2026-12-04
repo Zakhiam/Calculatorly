@@ -286,7 +286,7 @@ function fmtDuration(mins) {
 var neg = mins < 0;
 var a = Math.abs(mins);
 var h = Math.floor(a / 60), mi = a % 60;
-var s = h + (h === 1 ? " ساعة " : " ساعات ") + mi + (mi === 1 ? " دقيقة" : " دقائق");
+var s = h + " " + arQtyWord(h, "ساعة", "ساعات", "ساعة") + ((h > 0 && mi > 0) ? " و" : " ") + mi + " " + arQtyWord(mi, "دقيقة", "دقائق", "دقيقة");
 return (neg ? "ناقص " : "") + s;
 }
 
@@ -598,6 +598,7 @@ return { state: "ok", vals: vals };
 }
 
 function pluralWord(n, one, many) { return n === 1 ? one : many; }
+function arQtyWord(n, sing, plural, acc) { if (n % 1 !== 0) return acc; if (n === 0 || n === 1) return sing; if (n >= 3 && n <= 10) return plural; return acc; }
 
 function tzParts(tz, ms) {
 var dtf = new Intl.DateTimeFormat("en-US", {

@@ -63,7 +63,7 @@ resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.sta
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Din månedlige ydelse er " + fmtNum(r.value, 2) + " for at låne " + fmtNum(r.borrowed, 2) +
 " (en bil til " + fmtNum(r.price, 2) + " minus en udbetaling på " + fmtNum(r.deposit, 2) + ") over " +
-fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " til " + fmtNum(r.rate, 2) + "% om året, i din egen valuta."
+fmtNum(r.years, 0) + " " + pluralWord(r.years, "år", "år") + " til " + fmtNum(r.rate, 2) + "% om året, i din egen valuta."
 });
 renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
 ctx.legendA.textContent = "Samlede renter: " + fmtNum(r.interest, 2);
@@ -199,7 +199,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
-sentenceText: fmtNum(r.principal, 2) + " vokser til " + fmtNum(r.value, 2) + " i " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+sentenceText: fmtNum(r.principal, 2) + " vokser til " + fmtNum(r.value, 2) + " i " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "år", "år") +
 " til " + fmtNum(r.rate, 2) + "% om året, med rentetilskrivning " + (r.n === 1 ? "én gang om året" : r.n + " gange om året") + ", i din egen valuta."
 });
 renderBar(ctx.bar, r.value > 0 ? r.interest / r.value * 100 : 0);
@@ -512,7 +512,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Din månedlige ydelse er " + fmtNum(r.value, 2) + " for et lån på " + fmtNum(r.loan, 2) +
-" over " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " til " + fmtNum(r.rate, 2) + "% om året, i din egen valuta."
+" over " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "år", "år") + " til " + fmtNum(r.rate, 2) + "% om året, i din egen valuta."
 });
 renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
 ctx.legendA.textContent = "Samlede renter: " + fmtNum(r.interest, 2);
@@ -553,7 +553,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney(cur, r.value),
 sentenceText: "Din månedlige ydelse er " + fmtMoney(cur, r.value) + " for et lån på " + fmtMoney(cur, r.loan) +
-" over " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " til " + fmtNum(r.rate, 2) + "% om året."
+" over " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "år", "år") + " til " + fmtNum(r.rate, 2) + "% om året."
 });
 renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
 ctx.legendA.textContent = "Samlede renter: " + fmtMoney(cur, r.interest);
@@ -644,7 +644,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
-sentenceText: "Din opsparing kunne være værd " + fmtNum(r.value, 2) + " i " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+sentenceText: "Din opsparing kunne være værd " + fmtNum(r.value, 2) + " i " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "år", "år") +
 " hvis de vokser med " + fmtNum(r.rate, 2) + "% om året, og du sparer " + fmtNum(r.monthly, 2) +
 " om måneden, i din egen valuta. Vækstraten er din egen antagelse, ikke et løfte."
 });
@@ -737,7 +737,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Spar " + fmtNum(r.value, 2) + " om måneden i " + fmtNum(r.months, 0) + " måneder for at nå " +
-fmtNum(r.target, 2) + " i " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " til " + fmtNum(r.rate, 2) + "% om året, i din egen valuta."
+fmtNum(r.target, 2) + " i " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "år", "år") + " til " + fmtNum(r.rate, 2) + "% om året, i din egen valuta."
 });
 renderBar(ctx.bar, r.target > 0 ? r.paid / r.target * 100 : 0);
 ctx.legendA.textContent = "Du indbetaler: " + fmtNum(r.paid, 2);
@@ -799,7 +799,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Totalen er " + fmtNum(r.value, 2) + ": " + fmtNum(r.principal, 2) + " plus " + fmtNum(r.interest, 2) +
-" i simpel rente til " + fmtNum(r.rate, 2) + "% om året i " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + ", i din egen valuta."
+" i simpel rente til " + fmtNum(r.rate, 2) + "% om året i " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "år", "år") + ", i din egen valuta."
 });
 renderBar(ctx.bar, r.value > 0 ? r.interest / r.value * 100 : 0);
 ctx.legendA.textContent = "Optjente renter: " + fmtNum(r.interest, 2);
@@ -1125,3 +1125,668 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+ENGINES["dividend"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "shares", label: "Antal aktier", min: 0, allowZero: false }, { id: "price", label: "Aktiekurs", min: 0, allowZero: false }, { id: "div", label: "Årligt udbytte pr. aktie", min: 0 }, { id: "divgrowth", label: "Udbyttevækst om året", min: -90, max: 100 }, { id: "pricegrowth", label: "Kursvækst om året", min: -90, max: 100 }, { id: "years", label: "År", min: 0, allowZero: false, max: 50 }, { id: "tax", label: "Udbytteskatteprocent", min: 0, max: 100 }],
+          "Skriv aktierne, kursen, udbyttet og årene, og fremskrivningen vises her — ingen knap at trykke på.");
+        if (!g.ok) return g;
+        var shares = g.values.shares, price = g.values.price, div = g.values.div;
+        var dg = g.values.divgrowth, pg = g.values.pricegrowth, years = g.values.years, tax = g.values.tax;
+        if (years !== Math.floor(years)) {
+          return { state: "invalid", message: "\"År\" skal være et helt antal år, fordi udbytter udbetales én gang om året her. Skriv et helt tal." };
+        }
+        var reinvest = (v.reinvest || "reinvest") !== "cash";
+        var startShares = shares, startPrice = price, startValue = shares * price;
+        var totalDiv = 0, finalYearDiv = 0, rows = [];
+        for (var y = 1; y <= years; y++) {
+          var gross = shares * div;
+          var net = gross * (1 - tax / 100);
+          totalDiv += net;
+          finalYearDiv = gross;
+          if (reinvest) shares += net / price;
+          rows.push({ year: y, gross: gross, net: net, sharesEnd: shares });
+          div *= (1 + dg / 100);
+          price *= (1 + pg / 100);
+        }
+        var endValue = shares * price;
+        var yoc = startValue > 0 ? finalYearDiv / startValue * 100 : 0;
+        return { state: "ok", value: endValue, startShares: startShares, startPrice: startPrice, startValue: startValue,
+                 endShares: shares, endPrice: price, totalDiv: totalDiv, finalYearDiv: finalYearDiv, yoc: yoc,
+                 years: years, reinvest: reinvest, tax: tax, rows: rows };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: fmtNum(r.startShares, 2) + " aktier købt for " + fmtNum(r.startValue, 2) + " kan være " + fmtNum(r.value, 2) +
+            " værd efter " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "år", "år") + ", med " + fmtNum(r.totalDiv, 2) +
+            " i udbytter efter skat undervejs, i din egen valuta. Udbytter og kurser er dine egne antagelser, ikke et løfte."
+        });
+        var growth = r.value - r.startValue;
+        renderBar(ctx.bar, r.value > 0 ? Math.max(0, growth) / r.value * 100 : 0);
+        ctx.legendA.textContent = "Værdistigning: " + fmtNum(growth, 2);
+        ctx.legendB.textContent = "Startværdi: " + fmtNum(r.startValue, 2);
+        ctx.bar.setAttribute("aria-label", "Søjle, der viser en værdistigning på " + fmtNum(growth, 2) + " af slutværdien " + fmtNum(r.value, 2));
+        var rows = [
+          ["Startværdi (" + fmtNum(r.startShares, 2) + " aktier til " + fmtNum(r.startPrice, 2) + ")", fmtNum(r.startValue, 2)],
+          ["Samlede udbytter modtaget (efter skat)", fmtNum(r.totalDiv, 2)],
+          ["Aktier ved slutningen", fmtNum(r.endShares, 2)],
+          ["Aktiekurs ved slutningen", fmtNum(r.endPrice, 2)],
+          ["Porteføljens slutværdi (dit resultat)", fmtNum(r.value, 2)],
+          ["Udbytteindkomst det sidste år (før skat)", fmtNum(r.finalYearDiv, 2)],
+          ["Afkast af omkostningen (udbytte det sidste år ÷ startværdi)", fmtPct(r.yoc)]
+        ];
+        r.rows.forEach(function (row) {
+          rows.push(["År " + row.year + " udbytte (efter skat)", fmtNum(row.net, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-yield"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "div", label: "Årligt udbytte pr. aktie", min: 0 }, { id: "price", label: "Aktiekurs", min: 0, allowZero: false }],
+          "Skriv det årlige udbytte pr. aktie og aktiekursen, og procenten vises her — ingen knap at trykke på.");
+        if (!g.ok) return g;
+        var div = g.values.div, price = g.values.price;
+        var y = div / price * 100;
+        return { state: "ok", value: y, div: div, price: price, yearly100: div * 100, monthly100: div * 100 / 12 };
+      },
+      format: function (r) { return fmtPct(r.value); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtPct(r.value),
+          sentenceText: "Et udbytte på " + fmtNum(r.div, 2) + " om året på en aktie til " + fmtNum(r.price, 2) +
+            " er en udbytteprocent på " + fmtPct(r.value) + ". Hundrede aktier ville udbetale " + fmtNum(r.yearly100, 2) +
+            " om året, omkring " + fmtNum(r.monthly100, 2) + " om måneden, i din egen valuta."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 10 * 100)));
+        ctx.legendA.textContent = "Udbytteprocent: " + fmtPct(r.value);
+        ctx.legendB.textContent = "Aktiekurs: " + fmtNum(r.price, 2);
+        ctx.bar.setAttribute("aria-label", "Søjle, der viser en udbytteprocent på " + fmtPct(r.value) + " på en skala til 10%");
+        var rows = [
+          ["Årligt udbytte pr. aktie", fmtNum(r.div, 2)],
+          ["Aktiekurs", fmtNum(r.price, 2)],
+          ["Udbytteprocent (dit resultat)", fmtPct(r.value)],
+          ["Årligt udbytte fra 100 aktier", fmtNum(r.yearly100, 2)],
+          ["Gennemsnitlig månedlig indkomst fra 100 aktier", fmtNum(r.monthly100, 2)]
+        ];
+        [2, 4, 6, 8, 10].forEach(function (target) {
+          rows.push(["Udbytte pr. aktie, der skal til for en procent på " + target + "% til denne kurs", fmtNum(r.price * target / 100, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-tax"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "amount", label: "Udbyttebeløb", min: 0, allowZero: false }],
+          "Skriv udbyttebeløbet og vælg landet og satserne, og skatten vises her — ingen knap at trykke på.");
+        if (!g.ok) return g;
+        var amount = g.values.amount;
+        var country = (v.country || "us") === "ca" ? "ca" : "us";
+        if (country === "us") {
+          var rate = Number(v.usrate) || 0;
+          var qualified = (v.ustype || "qualified") !== "nonqualified";
+          var base = amount * rate / 100;
+          var niit = (v.niit || "no") === "yes" ? amount * 0.038 : 0;
+          var tax = base + niit;
+          return { state: "ok", value: tax, country: country, amount: amount, tax: tax, after: amount - tax,
+                   rate: rate, qualified: qualified, niit: niit };
+        }
+        var eligible = String(v.catype || "eligible") !== "noneligible";
+        var crate = Number(v.carate) || 0;
+        var factor = eligible ? 1.38 : 1.15;
+        var taxable = amount * factor;
+        var fed = taxable * crate / 100;
+        var credit = taxable * (eligible ? 0.150198 : 0.090301);
+        var net = Math.max(0, fed - credit);
+        return { state: "ok", value: net, country: country, amount: amount, tax: net, after: amount - net,
+                 eligible: eligible, crate: crate, taxable: taxable, fed: fed, credit: credit };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var rows;
+        if (r.country === "us") {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "Den amerikanske føderale skat på et " + fmtNum(r.amount, 2) + " " + (r.qualified ? "qualified" : "ikke-kvalificeret") +
+              " udbytte ved " + fmtNum(r.rate, 2) + "%" + (r.niit > 0 ? ", plus nettoskatten på investeringsindkomst på 3,8%," : "") +
+              " er " + fmtNum(r.tax, 2) + ", hvilket efterlader " + fmtNum(r.after, 2) + " efter skat, i amerikanske dollars. Delstatsskat er ikke medregnet."
+          });
+          rows = [
+            ["Udbyttebeløb", fmtNum(r.amount, 2)],
+            ["Udbyttetype", r.qualified ? "Kvalificeret" : "Ikke-kvalificeret"],
+            ["Føderal sats, du valgte", fmtPct(r.rate)],
+            ["Føderal skat ved den sats", fmtNum(r.amount * r.rate / 100, 2)],
+            ["Nettoskat på investeringsindkomst (3,8%)", fmtNum(r.niit, 2)],
+            ["Samlet føderal skat (dit resultat)", fmtNum(r.tax, 2)],
+            ["Udbytte tilbage efter skat", fmtNum(r.after, 2)]
+          ];
+        } else {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "Den canadiske føderale skat på et " + fmtNum(r.amount, 2) + " " + (r.eligible ? "eligible" : "ikke-kvalificeret") +
+              " udbytte ved en føderal marginalskattesats på " + fmtNum(r.crate, 2) + "% er " + fmtNum(r.tax, 2) +
+              " efter den føderale udbytteskattekredit, hvilket efterlader " + fmtNum(r.after, 2) + " efter føderal skat, i canadiske dollars. Provinsskat og den provinsielle kredit er ikke medregnet."
+          });
+          rows = [
+            ["Udbyttebeløb", fmtNum(r.amount, 2)],
+            ["Udbyttetype", r.eligible ? "Kvalificeret" : "Ikke-kvalificeret"],
+            ["Opgrosset (skattepligtigt) beløb", fmtNum(r.taxable, 2)],
+            ["Føderal skat før kreditten", fmtNum(r.fed, 2)],
+            ["Føderal udbytteskattekredit", "\u2212" + fmtNum(r.credit, 2)],
+            ["Føderal nettoskat (dit resultat)", fmtNum(r.tax, 2)],
+            ["Udbytte tilbage efter føderal skat", fmtNum(r.after, 2)]
+          ];
+        }
+        renderBar(ctx.bar, r.amount > 0 ? r.tax / r.amount * 100 : 0);
+        ctx.legendA.textContent = "Skat: " + fmtNum(r.tax, 2);
+        ctx.legendB.textContent = "Du beholder: " + fmtNum(r.after, 2);
+        ctx.bar.setAttribute("aria-label", "Søjle, der viser skat på " + fmtNum(r.tax, 2) + " af udbyttet på " + fmtNum(r.amount, 2));
+        renderTable(ctx.breakBody, rows);
+      },
+      init: function (ctx) {
+        var countryEl = ctx.inputs.country;
+        if (!countryEl) return;
+        var groups = { us: ["ustype", "usrate", "niit"], ca: ["catype", "carate"] };
+        var sync = function () {
+          var c = countryEl.value === "ca" ? "ca" : "us";
+          ["us", "ca"].forEach(function (k) {
+            groups[k].forEach(function (id) {
+              var el = ctx.inputs[id];
+              if (!el) return;
+              var wrap = el.closest ? el.closest(".field") : null;
+              if (wrap) wrap.style.display = (k === c) ? "" : "none";
+            });
+          });
+        };
+        countryEl.addEventListener("change", function () { sync(); if (ctx.rerender) ctx.rerender(); });
+        sync();
+      }
+    };
+    ENGINES["boat-loan"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "Bådens pris", min: 0, allowZero: false },
+          { id: "down", label: "Udbetaling", min: 0 },
+          { id: "years", label: "Låneløbetid (år)", min: 0, allowZero: false, max: 30 },
+          { id: "apr", label: "Rentesats (ÅOP)", min: 0, max: 40 }
+        ], "Skriv b\u00E5dens pris, udbetaling, l\u00F8betid og rente, og den m\u00E5nedlige betaling vises her \u2014 ingen knap at trykke p\u00E5.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, years = g.values.years, apr = g.values.apr;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "\u201DL\u00E5nel\u00F8betid (\u00E5r)\u201D skal v\u00E6re et helt antal \u00E5r, som 5 eller 10. Indtast venligst et heltal." };
+        if (down >= price) return { state: "invalid", message: "Udbetalingen skal være mindre end bådens pris, ellers er der intet tilbage at låne. Indtast venligst en mindre udbetaling." };
+        if (price > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var s = amortSchedule(loan, apr, years);
+        var totalPayments = s.payment * years * 12;
+        return { state: "ok", value: s.payment, price: price, down: down, loan: loan, years: years, apr: apr,
+                 totalInterest: s.totalInterest, totalPayments: totalPayments, totalCost: down + totalPayments, yearly: s.yearly };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Låner " + fmtNum(r.loan, 2) + " over " + r.years + pluralWord(r.years, " år", " år") + " ved " + fmtNum(r.apr, 2) + "% koster " + fmtNum(r.value, 2) + " om måneden. Renten alene løber op i " + fmtNum(r.totalInterest, 2) + ", så båden koster " + fmtNum(r.totalCost, 2) + " alt inklusive din udbetaling."
+        });
+        var ipct = r.totalPayments > 0 ? r.totalInterest / r.totalPayments * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "Rente: " + fmtNum(r.totalInterest, 2);
+        ctx.legendB.textContent = "Lån tilbagebetalt: " + fmtNum(r.loan, 2);
+        ctx.bar.setAttribute("aria-label", "Søjle der viser, at renten er " + fmtNum(ipct, 1) + " procent af alt, hvad du betaler långiveren");
+        var rows = [
+          ["Bådens pris", fmtNum(r.price, 2)],
+          ["Udbetaling", fmtNum(r.down, 2)],
+          ["Lånebeløb", fmtNum(r.loan, 2)],
+          ["Månedlig betaling (dit resultat)", fmtNum(r.value, 2)],
+          ["Samlet rente over lånet", fmtNum(r.totalInterest, 2)],
+          ["Sum af alle betalinger", fmtNum(r.totalPayments, 2)],
+          ["Samlet pris inklusive udbetaling", fmtNum(r.totalCost, 2)]
+        ];
+        r.yearly.forEach(function (y) { rows.push(["Restgæld efter år " + y.year, fmtNum(y.balance, 2)]); });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["savings-bond"] = {
+      compute: function (v) {
+        var series = (v.series || "i") === "ee" ? "ee" : "i";
+        var g = readNums(v, [
+          { id: "amount", label: "Købsbeløb", min: 0, allowZero: false },
+          { id: "rate", label: "Rentesats", min: 0, max: 20 },
+          { id: "years", label: "År holdt", min: 0, allowZero: false, max: 30 }
+        ], "V\u00E6lg en serie, skriv bel\u00F8bet, renten og hvor l\u00E6nge obligationen holdes, og v\u00E6rdien vises her \u2014 ingen knap at trykke p\u00E5.");
+        if (!g.ok) return g;
+        var amount = g.values.amount, rate = g.values.rate, years = g.values.years;
+        var per = years * 2;
+        if (Math.abs(per - Math.round(per)) > 1e-9) return { state: "invalid", message: "\u201D\u00C5r holdt\u201D skal v\u00E6re i hele halve \u00E5r (0.5, 1, 1.5, 2 \u2026), fordi spareobligationsrente l\u00E6gges til hver sjette m\u00E5ned. Juster det venligst." };
+        if (amount > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var value = amount * Math.pow(1 + rate / 200, per);
+        var guaranteed = false;
+        if (series === "ee" && years >= 20 && value < amount * 2) { value = amount * 2; guaranteed = true; }
+        var redeem = value, penalty = 0;
+        if (years < 5) {
+          redeem = amount * Math.pow(1 + rate / 200, Math.max(0, per - 0.5));
+          if (series === "ee" && years >= 20) redeem = value;
+          penalty = value - redeem;
+        }
+        return { state: "ok", value: value, amount: amount, rate: rate, years: years, series: series,
+                 interest: value - amount, redeem: redeem, penalty: penalty, guaranteed: guaranteed };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var name = r.series === "ee" ? "Series EE" : "Series I";
+        var sentence = "A " + fmtNum(r.amount, 2) + " " + name + " obligation, der tjener " + fmtNum(r.rate, 2) + "% ville være værd " + fmtNum(r.value, 2) + " efter " + fmtSci(r.years) + pluralWord(r.years, " år", " år") + " \u2014 " + fmtNum(r.interest, 2) + " af det er rente.";
+        if (r.guaranteed) sentence += " Tallet bruger statskassens garanti for, at en Series EE-obligation er mindst det dobbelte af k\u00F8bsprisen v\u00E6rd ved 20 \u00E5r, fordi renten alene ikke f\u00E5r den derhen.";
+        if (r.penalty > 0) sentence += " Indløsning før 5 år ville fortabte de sidste 3 måneders rente, hvilket giver " + fmtNum(r.redeem, 2) + " i stedet.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2), sentenceText: sentence
+        });
+        var ipct = r.value > 0 ? r.interest / r.value * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "Tjent rente: " + fmtNum(r.interest, 2);
+        ctx.legendB.textContent = "Du satte ind: " + fmtNum(r.amount, 2);
+        ctx.bar.setAttribute("aria-label", "Søjle der viser, at renten er " + fmtNum(ipct, 1) + " procent af obligationens v\u00E6rdi");
+        var rows = [
+          ["Obligationsserie", name],
+          ["Købsbeløb", fmtNum(r.amount, 2)],
+          ["Anvendt rentesats", fmtNum(r.rate, 2) + "%"],
+          ["År holdt", fmtSci(r.years)],
+          ["Tjent rente", fmtNum(r.interest, 2)],
+          ["Nuværende værdi (dit resultat)", fmtNum(r.value, 2)]
+        ];
+        if (r.guaranteed) rows.push(["20-års fordoblingsgaranti anvendt", "Ja \u2014 v\u00E6rdi l\u00F8ftet til " + fmtNum(r.amount * 2, 2)]);
+        if (r.penalty > 0) rows.push(["V\u00E6rdi ved indl\u00F8sning i dag (3 m\u00E5neders rente fortabt)", fmtNum(r.redeem, 2)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["self-employed-mortgage"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "Boligpris", min: 0, allowZero: false },
+          { id: "down", label: "Udbetaling", min: 0 },
+          { id: "income", label: "Indkomst fra selvstændig virksomhed (2-års gennemsnit)", min: 0, allowZero: false },
+          { id: "debts", label: "Månedlig gæld", min: 0 },
+          { id: "rate", label: "Rentesats", min: 0, max: 30 },
+          { id: "years", label: "Låneløbetid (år)", min: 0, allowZero: false, max: 40 }
+        ], "Skriv boligprisen, udbetalingen, din gennemsnitlige indkomst fra selvst\u00E6ndig virksomhed, g\u00E6ld, rente og l\u00F8betid, og betalingen og forholdene vises her \u2014 ingen knap at trykke p\u00E5.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, income = g.values.income, debts = g.values.debts, rate = g.values.rate, years = g.values.years;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "\u201DL\u00E5nel\u00F8betid (\u00E5r)\u201D skal v\u00E6re et helt antal \u00E5r, som 15 eller 30. Indtast venligst et heltal." };
+        if (down >= price) return { state: "invalid", message: "Udbetalingen skal være mindre end boligprisen, ellers er der intet tilbage at låne. Indtast venligst en mindre udbetaling." };
+        if (price > LIMIT || income > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var pmt = monthlyPayment(loan, rate, years);
+        var mi = income / 12;
+        var front = pmt / mi * 100, back = (pmt + debts) / mi * 100;
+        var maxPmt = Math.min(0.28 * mi, 0.43 * mi - debts);
+        if (maxPmt < 0) maxPmt = 0;
+        var maxLoan = 0;
+        if (maxPmt > 0) {
+          if (rate === 0) maxLoan = maxPmt * years * 12;
+          else { var mr = rate / 100 / 12, n = years * 12; maxLoan = maxPmt * (1 - Math.pow(1 + mr, -n)) / mr; }
+        }
+        return { state: "ok", value: pmt, price: price, down: down, loan: loan, income: income, debts: debts,
+                 rate: rate, years: years, mi: mi, front: front, back: back, maxPmt: maxPmt,
+                 maxLoan: maxLoan, maxPrice: maxLoan + down, within: pmt <= maxPmt + 1e-9 };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var verdict = r.within
+          ? "Den betaling ligger inden for 28/43-vejledningen, långivere almindeligvis bruger."
+          : "Den betaling er over 28/43-vejledningen, l\u00E5ngivere almindeligvis bruger \u2014 p\u00E5 disse tal er den st\u00F8rste betaling inden for vejledningen " + fmtNum(r.maxPmt, 2) + ", hvilket understøtter en bolig omkring " + fmtNum(r.maxPrice, 2) + " med din udbetaling.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Betalingen på " + fmtNum(r.loan, 2) + " ved " + fmtNum(r.rate, 2) + "% over " + r.years + " år er " + fmtNum(r.value, 2) + " om måneden. Mod en gennemsnitlig månedlig indkomst på " + fmtNum(r.mi, 2) + " det er et forende-forhold på " + fmtNum(r.front, 2) + "% og et bagende-forhold på " + fmtNum(r.back, 2) + "%. " + verdict
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.back / 43 * 100)));
+        ctx.legendA.textContent = "Bagende-forhold: " + fmtNum(r.back, 2) + "%";
+        ctx.legendB.textContent = "Almindelig vejledningsgrænse: 43%";
+        ctx.bar.setAttribute("aria-label", "Søjle der viser bagende-forholdet " + fmtNum(r.back, 2) + " procent mod vejledningsgrænsen på 43 procent");
+        renderTable(ctx.breakBody, [
+          ["Boligpris", fmtNum(r.price, 2)],
+          ["Udbetaling", fmtNum(r.down, 2)],
+          ["Lånebeløb", fmtNum(r.loan, 2)],
+          ["Månedlig betaling (dit resultat)", fmtNum(r.value, 2)],
+          ["Gennemsnitlig m\u00E5nedlig indkomst (2-\u00E5rs gennemsnit \u00F7 12)", fmtNum(r.mi, 2)],
+          ["Forende-forhold (kun betaling)", fmtNum(r.front, 2) + "%"],
+          ["Bagende-forhold (betaling + gæld)", fmtNum(r.back, 2) + "%"],
+          ["Største betaling inden for 28/43-vejledningen", fmtNum(r.maxPmt, 2)],
+          ["Dyreste bolig inden for vejledningen (med din udbetaling)", fmtNum(r.maxPrice, 2)],
+          ["Inden for 28/43-vejledningen?", r.within ? "Ja" : "Nej"]
+        ]);
+      }
+    };
+
+    ENGINES["simplify"] = {
+      compute: function (v) {
+        var mode = v.mode || "fraction";
+        var raw = (v.expr == null ? "" : String(v.expr)).trim();
+        if (raw === "") return { state: "empty", message: "Skriv et udtryk ovenfor \u2014 for eksempel 36/48, 7/4, 12:18 eller 2x+3x \u2014 og den forenklede form vises her. V\u00E6lg f\u00F8rst, hvilken slags udtryk det er." };
+        function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+        var result = null, steps = [], barPct = 100, kindLabel = "";
+        var i, m;
+        if (mode === "fraction" || mode === "mixed") {
+          m = raw.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+          var single = raw.match(/^(-?\d+)$/);
+          if (!m && !single) return { state: "invalid", message: "\u201C" + raw + "\u201D er ikke en br\u00F8k, dette v\u00E6rkt\u00F8j kan l\u00E6se. Brug formen top/bund med heltal, som 36/48." };
+          var num = single ? parseInt(single[1], 10) : parseInt(m[1], 10);
+          var den = single ? 1 : parseInt(m[2], 10);
+          if (den === 0) return { state: "invalid", message: "Bunden af en br\u00F8k kan ikke v\u00E6re 0 \u2014 division med nul har intet svar. \u00C6ndr venligst bundtallet." };
+          var d = gcd(num, den);
+          var rn = num / d, rd = den / d;
+          steps.push("Den største fælles divisor af " + Math.abs(num) + " og " + den + " er " + d + ".");
+          if (d > 1) steps.push("Divider top og bund med " + d + ": " + num + " \u00F7 " + d + " = " + rn + " og " + den + " \u00F7 " + d + " = " + rd + ".");
+          else steps.push("Top og bund deler ingen fælles faktor større end 1, så brøken er allerede i laveste led.");
+          if (mode === "fraction") {
+            result = rd === 1 ? String(rn) : rn + "/" + rd;
+            barPct = rd !== 0 ? Math.max(0, Math.min(100, rn / rd * 100)) : 100;
+            kindLabel = "Brøk";
+          } else {
+            kindLabel = "Blandet tal";
+            if (rd === 1) { result = String(rn); steps.push("Bunden dividerer toppen præcist, så svaret er heltallet " + rn + "."); }
+            else if (Math.abs(rn) < rd) { result = rn + "/" + rd; steps.push("Toppen er mindre end bunden, så den forbliver en ægte brøk: " + result + "."); }
+            else {
+              var whole = Math.trunc(rn / rd), rem = Math.abs(rn) % rd;
+              result = whole + " " + rem + "/" + rd;
+              steps.push("Divider " + rn + " af " + rd + ": det er " + whole + " helt med " + rem + " til overs, hvilket giver det blandede tal " + result + ".");
+              barPct = Math.max(0, Math.min(100, (rn / rd - Math.floor(rn / rd)) * 100));
+            }
+            if (mode === "mixed" && rd !== 1 && Math.abs(rn) >= rd) { /* bar set above */ }
+            else if (mode === "mixed") barPct = Math.max(0, Math.min(100, rn / rd * 100));
+          }
+        } else if (mode === "ratio") {
+          var parts = raw.split(":");
+          if (parts.length !== 2) return { state: "invalid", message: "\u201C" + raw + "\u201D er ikke et forhold, dette v\u00E6rkt\u00F8j kan l\u00E6se. Brug formen a:b, som 12:18." };
+          var a = parseFloat(parts[0]), b = parseFloat(parts[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(parts[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(parts[1]).trim()) || !isFinite(a) || !isFinite(b)) return { state: "invalid", message: "\u201C" + raw + "\u201D er ikke et forhold, dette v\u00E6rkt\u00F8j kan l\u00E6se. Begge sider af a:b skal v\u00E6re tal, som 12:18." };
+          if (b === 0) return { state: "invalid", message: "Det andet tal i et forhold kan ikke være 0. Ændr det venligst." };
+          if (a < 0 || b < 0) return { state: "invalid", message: "Dette forholdsværktøj virker med positive tal. Fjern venligst minustegnet." };
+          var scale = 1;
+          while ((Math.abs(a * scale - Math.round(a * scale)) > 1e-9 || Math.abs(b * scale - Math.round(b * scale)) > 1e-9) && scale < 1e6) scale *= 10;
+          var ai = Math.round(a * scale), bi = Math.round(b * scale);
+          var g2 = gcd(ai, bi);
+          if (scale > 1) steps.push("Gang begge sider med " + scale + " for at rydde decimalerne: " + ai + ":" + bi + ".");
+          steps.push("Den største fælles divisor af " + ai + " og " + bi + " er " + g2 + ".");
+          if (g2 > 1) steps.push("Divider begge sider med " + g2 + ": " + ai + " \u00F7 " + g2 + " = " + (ai / g2) + " og " + bi + " \u00F7 " + g2 + " = " + (bi / g2) + ".");
+          result = (ai / g2) + ":" + (bi / g2);
+          barPct = (ai + bi) > 0 ? ai / (ai + bi) * 100 : 100;
+          kindLabel = "Forhold";
+        } else {
+          kindLabel = "Algebra";
+          var slash = raw.match(/^([+-]?[^\/]+)\/(\d+)$/);
+          if (slash) {
+            var tm = slash[1].trim().match(/^(\d+(?:\.\d+)?)?([a-zA-Z]+)$/);
+            if (!tm) return { state: "invalid", message: "\u201C" + raw + "\u201D er ikke en algebraisk br\u00F8k, dette v\u00E6rkt\u00F8j kan l\u00E6se. Brug formen 6x/9 \u2014 et led over et heltal." };
+            var coef = tm[1] === undefined || tm[1] === "" ? 1 : parseFloat(tm[1]);
+            var vars = tm[2], dn = parseInt(slash[2], 10);
+            if (dn === 0) return { state: "invalid", message: "Bunden af en brøk kan ikke være 0. Ændr den venligst." };
+            if (Math.abs(coef - Math.round(coef)) > 1e-9) return { state: "invalid", message: "Dette værktøj forenkler heltal koefficienter. Brug venligst et heltal foran variablen." };
+            var ci = Math.round(coef), gg = gcd(ci, dn);
+            steps.push("Den største fælles divisor af " + ci + " og " + dn + " er " + gg + ".");
+            if (gg > 1) steps.push("Divider koefficienten og bunden med " + gg + ": " + ci + " \u00F7 " + gg + " = " + (ci / gg) + " og " + dn + " \u00F7 " + gg + " = " + (dn / gg) + ".");
+            result = (dn / gg) === 1 ? (ci / gg) + vars : (ci / gg) + vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) !== 1) result = vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) === 1) result = vars;
+          } else {
+            var tokens = raw.replace(/\s+/g, "").match(/[+-]?[^+-]+/g);
+            if (!tokens) return { state: "invalid", message: "\u201C" + raw + "\u201D er ikke et udtryk, dette v\u00E6rkt\u00F8j kan l\u00E6se. Brug led som 2x+3x eller 10x-4x." };
+            var groups = {}, order = [], bad = null;
+            for (i = 0; i < tokens.length; i++) {
+              var tk = tokens[i], sign = 1;
+              if (tk.charAt(0) === "+") tk = tk.slice(1);
+              else if (tk.charAt(0) === "-") { sign = -1; tk = tk.slice(1); }
+              var mm = tk.match(/^(\d+(?:\.\d+)?)?([a-zA-Z]*)$/);
+              if (!mm || (mm[1] === undefined && mm[2] === "")) { bad = tokens[i]; break; }
+              var cf = mm[1] === undefined || mm[1] === "" ? 1 : parseFloat(mm[1]);
+              var key = mm[2] || "";
+              if (!(key in groups)) { groups[key] = 0; order.push(key); }
+              groups[key] += sign * cf;
+            }
+            if (bad !== null) return { state: "invalid", message: "\u201C" + raw + "\u201D er ikke et udtryk, dette v\u00E6rkt\u00F8j kan l\u00E6se. Brug enkle led som 2x+3x, 10x-4x eller 3x+2y \u2014 \u00E9n variabel pr. led, ingen parenteser eller potenser." };
+            var keys = order.filter(function (k) { return Math.abs(groups[k]) > 1e-12; });
+            keys.sort(function (x, y) { if (x === "") return 1; if (y === "") return -1; return x < y ? -1 : 1; });
+            if (!keys.length) result = "0";
+            else {
+              result = keys.map(function (k, ix) {
+                var c = groups[k], ac = Math.abs(c);
+                var term = k === "" ? fmtSci(ac) : (ac === 1 ? k : fmtSci(ac) + k);
+                if (ix === 0) return (c < 0 ? "-" : "") + term;
+                return (c < 0 ? " - " : " + ") + term;
+              }).join("");
+            }
+            var combined = order.filter(function (k) { return true; }).length;
+            steps.push("Grupper de ens led \u2014 led med pr\u00E6cis den samme variabeldel.");
+            steps.push("Læg koefficienterne sammen inde i hver gruppe og behold variabeldelen uændret.");
+            if (keys.length < combined) steps.push("Grupper, der lægger sig til nul, falder helt ud.");
+          }
+          barPct = 100;
+        }
+        return { state: "ok", value: result, result: result, steps: steps, barPct: barPct, kindLabel: kindLabel, typed: raw };
+      },
+      format: function (r) { return r.result; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.result,
+          sentenceText: r.typed + " forenkles til " + r.result + ". Trinene nedenfor viser pr\u00E6cis, hvordan den kommer derhen \u2014 intet afrundes eller skjules."
+        });
+        renderBar(ctx.bar, r.barPct);
+        ctx.legendA.textContent = "Forenklet: " + r.result;
+        ctx.legendB.textContent = "Du skrev: " + r.typed;
+        ctx.bar.setAttribute("aria-label", "Søjle for det forenklede resultat " + r.result);
+        var rows = r.steps.map(function (s, ix) { return ["Trin " + (ix + 1), s]; });
+        rows.push([r.kindLabel + " i laveste led (dit resultat)", r.result]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+ENGINES["iul-compound-interest"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "Startbeløb", min: 0 }, { id: "contribution", label: "Årligt bidrag", min: 0 }, { id: "years", label: "År", min: 0, allowZero: false, max: 100 }, { id: "index", label: "Antaget årligt indeksafkast", min: -100, max: 100 }, { id: "cap", label: "Loft", min: 0, max: 100 }, { id: "floor", label: "Gulv", min: 0, max: 100 }, { id: "participation", label: "Deltagelsesgrad", min: 0, max: 1000 }],
+          "Skriv startbeløbet, det årlige bidrag, årene og krediteringsreglerne, og den illustrerede værdi vises her \u2014 ingen knap at trykke på.");
+        if (!g.ok) return g;
+        var p = g.values.principal, contrib = g.values.contribution, years = g.values.years;
+        var idx = g.values.index, cap = g.values.cap, floor = g.values.floor, part = g.values.participation;
+        if (floor > cap) return { state: "invalid", message: "Gulvet kan ikke ligge over loftet. Sænk gulvet eller hæv loftet, og illustrationen vises her." };
+        var credited = Math.min(cap, Math.max(floor, idx * part / 100));
+        var fullYears = Math.floor(years), frac = years - fullYears;
+        var bal = p, paidIn = p, y;
+        for (y = 0; y < fullYears; y++) { bal = bal * (1 + credited / 100) + contrib; paidIn += contrib; }
+        if (frac > 0) { bal = bal * (1 + credited / 100 * frac) + contrib * frac; paidIn += contrib * frac; }
+        return { state: "ok", value: bal, principal: p, contrib: contrib, years: years, credited: credited, paidIn: paidIn, growth: bal - paidIn };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Med en krediteret sats på " + fmtPct(r.credited) + " om året, " + fmtNum(r.principal, 2) + " plus " + fmtNum(r.contrib, 2) +
+            " om året vokser til " + fmtNum(r.value, 2) + " i " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "år", "år") +
+            ". Dette er en illustration af, hvordan indekskreditering fungerer \u2014 ikke et policetilbud og ikke forsikringsrådgivning."
+        });
+        renderBar(ctx.bar, r.value > 0 ? r.growth / r.value * 100 : 0);
+        ctx.legendA.textContent = "Krediteret vækst: " + fmtNum(r.growth, 2);
+        ctx.legendB.textContent = "Penge, du har sat ind: " + fmtNum(r.paidIn, 2);
+        ctx.bar.setAttribute("aria-label", "Søjle, der viser krediteret vækst " + fmtNum(r.growth, 2) + " ud af den endelige værdi " + fmtNum(r.value, 2));
+        renderTable(ctx.breakBody, [
+          ["Startbeløb", fmtNum(r.principal, 2)],
+          ["Tilføjede bidrag", fmtNum(r.paidIn - r.principal, 2)],
+          ["I alt har du sat ind", fmtNum(r.paidIn, 2)],
+          ["Krediteret vækst", fmtNum(r.growth, 2)],
+          ["Krediteret sats hvert år", fmtPct(r.credited)],
+          ["Endelig værdi (dit resultat)", fmtNum(r.value, 2)]
+        ]);
+      }
+    };
+ENGINES["reverse-compound-interest"] = {
+      compute: function (v) {
+        var mode = v.solve || "principal";
+        var emptyMsg = "Skriv målbeløbet og de tal, du kender, vælg hvad der skal løses for, og det manglende tal vises her \u2014 ingen knap at trykke på.";
+        var gF = readNums(v, [{ id: "futureValue", label: "Målfremtidsværdi", min: 0, allowZero: false }], emptyMsg);
+        if (!gF.ok) return gF;
+        var fv = gF.values.futureValue;
+        var n = Number(v.times) || 12;
+        var p, rate, years, g;
+        if (mode === "principal") {
+          g = readNums(v, [{ id: "rate", label: "Årlig rentesats", min: 0, max: 100 }, { id: "years", label: "År", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          rate = g.values.rate; years = g.values.years;
+          p = fv / Math.pow(1 + rate / 100 / n, n * years);
+          return { state: "ok", mode: mode, value: p, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        if (mode === "rate") {
+          g = readNums(v, [{ id: "principal", label: "Startbeløb", min: 0, allowZero: false }, { id: "years", label: "År", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          p = g.values.principal; years = g.values.years;
+          rate = n * (Math.pow(fv / p, 1 / (n * years)) - 1) * 100;
+          return { state: "ok", mode: mode, value: rate, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        g = readNums(v, [{ id: "principal", label: "Startbeløb", min: 0, allowZero: false }, { id: "rate", label: "Årlig rentesats", min: 0, max: 100 }], emptyMsg);
+        if (!g.ok) return g;
+        p = g.values.principal; rate = g.values.rate;
+        if (rate <= 0) return { state: "invalid", message: "Med en sats på nul vokser pengene aldrig, så tiden kan ikke regnes ud. Indtast en sats over nul." };
+        if (fv <= p) return { state: "invalid", message: "Målet ligger ikke over startbeløbet, så der er ingen væksttid at regne ud. Indtast et mål over startbeløbet." };
+        years = Math.log(fv / p) / (n * Math.log(1 + rate / 100 / n));
+        return { state: "ok", mode: mode, value: years, principal: p, rate: rate, years: years, fv: fv, n: n };
+      },
+      format: function (r) { return r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var nText = r.n === 1 ? "én gang om året" : r.n + " gange om året";
+        var sentence;
+        if (r.mode === "principal") {
+          sentence = "For at nå " + fmtNum(r.fv, 2) + " i " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "år", "år") + " til " + fmtPct(r.rate) +
+            " om året, med rentetilskrivning " + nText + ", skal du starte med " + fmtNum(r.principal, 2) + ".";
+        } else if (r.mode === "rate") {
+          sentence = fmtNum(r.principal, 2) + " vokser til " + fmtNum(r.fv, 2) + " i " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "år", "år") +
+            " kun hvis den årlige sats er " + fmtPct(r.rate) + ", med rentetilskrivning " + nText + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " skal bruge " + fmtNum(r.years, 2) + " år til at vokse til " + fmtNum(r.fv, 2) + " til " + fmtPct(r.rate) +
+            " om året, med rentetilskrivning " + nText + ".";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        if (r.mode === "principal") {
+          renderBar(ctx.bar, r.fv > 0 ? r.principal / r.fv * 100 : 0);
+          ctx.legendA.textContent = "Startbeløb (dit resultat): " + fmtNum(r.principal, 2);
+          ctx.legendB.textContent = "Målfremtidsværdi: " + fmtNum(r.fv, 2);
+          ctx.bar.setAttribute("aria-label", "Søjle, der viser startbeløbet " + fmtNum(r.principal, 2) + " ud af målfremtidsværdien " + fmtNum(r.fv, 2));
+        } else {
+          renderBar(ctx.bar, r.fv > 0 ? (r.fv - r.principal) / r.fv * 100 : 0);
+          ctx.legendA.textContent = "Vækst, der er brug for: " + fmtNum(r.fv - r.principal, 2);
+          ctx.legendB.textContent = "Startbeløb: " + fmtNum(r.principal, 2);
+          ctx.bar.setAttribute("aria-label", "Søjle, der viser vækst, der er brug for " + fmtNum(r.fv - r.principal, 2) + " ud af målfremtidsværdien " + fmtNum(r.fv, 2));
+        }
+        renderTable(ctx.breakBody, [
+          ["Målfremtidsværdi", fmtNum(r.fv, 2)],
+          ["Startbeløb" + (r.mode === "principal" ? " (dit resultat)" : ""), fmtNum(r.principal, 2)],
+          ["Årlig sats" + (r.mode === "rate" ? " (dit resultat)" : ""), fmtPct(r.rate)],
+          ["År" + (r.mode === "years" ? " (dit resultat)" : ""), fmtNum(r.years, 2)],
+          ["Rentetilskrivning", r.n === 1 ? "Én gang om året" : r.n + " gange om året"]
+        ]);
+      }
+    };
+ENGINES["compound-withdrawals"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "Startbeløb", min: 0 }, { id: "rate", label: "Årlig rentesats", min: 0, max: 100 }, { id: "years", label: "År", min: 0, allowZero: false, max: 100 }, { id: "withdrawal", label: "Beløb, der tages ud hver periode", min: 0 }],
+          "Skriv startbeløbet, den årlige sats, årene og beløbet, du tager ud, og saldoen, der er tilbage, vises her \u2014 ingen knap at trykke på.");
+        if (!g.ok) return g;
+        var p = g.values.principal, rate = g.values.rate, years = g.values.years, w = g.values.withdrawal;
+        var n = Number(v.times) || 12;
+        var i = rate / 100 / n, periods = Math.round(n * years);
+        var bal = p, totW = 0, totI = 0, depPeriod = 0, k, interest, taken;
+        for (k = 1; k <= periods; k++) {
+          interest = bal * i; bal += interest; totI += interest;
+          taken = Math.min(w, bal); bal -= taken; totW += taken;
+          if (bal <= 0) { bal = 0; depPeriod = k; break; }
+        }
+        return { state: "ok", value: bal, principal: p, rate: rate, years: years, n: n, withdrawal: w, totW: totW, totI: totI, depPeriod: depPeriod, periods: periods };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var freq = r.n === 1 ? "hvert år" : r.n === 2 ? "hvert halvår" : r.n === 4 ? "hvert kvartal" : r.n === 12 ? "hver måned" : "hver periode";
+        var sentence;
+        if (r.depPeriod > 0) {
+          sentence = fmtNum(r.principal, 2) + " til " + fmtPct(r.rate) + " om året, med udtag på " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", løber tør i år " + Math.ceil(r.depPeriod / r.n) + " \u2014 efter det er der intet tilbage at tage ud. I alt tog du ud " + fmtNum(r.totW, 2) + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " til " + fmtPct(r.rate) + " om året, med udtag på " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", efterlader " + fmtNum(r.value, 2) + " efter " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "år", "år") +
+            ". Du tog ud " + fmtNum(r.totW, 2) + " undervejs.";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, (r.totI + r.principal) > 0 ? r.totI / (r.totI + r.principal) * 100 : 0);
+        ctx.legendA.textContent = "Optjente renter: " + fmtNum(r.totI, 2);
+        ctx.legendB.textContent = "Startbeløb: " + fmtNum(r.principal, 2);
+        ctx.bar.setAttribute("aria-label", "Søjle, der viser optjente renter " + fmtNum(r.totI, 2) + " mod et startbeløb på " + fmtNum(r.principal, 2));
+        var rows = [
+          ["Startbeløb", fmtNum(r.principal, 2)],
+          ["Optjente renter", fmtNum(r.totI, 2)],
+          ["I alt taget ud", fmtNum(r.totW, 2)],
+          ["Endelig saldo (dit resultat)", fmtNum(r.value, 2)]
+        ];
+        if (r.depPeriod > 0) rows.push(["Pengene løber tør", "År " + Math.ceil(r.depPeriod / r.n)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["metabolic-age"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "age", label: "Alder i år", min: 10, max: 100 }, { id: "weight", label: "Vægt i kilogram", min: 30, max: 300 }, { id: "height", label: "Højde i centimeter", min: 100, max: 250 }],
+          "Skriv din alder, vægt og højde, og din metaboliske alder vises her \u2014 ingen knap at trykke på.");
+        if (!g.ok) return g;
+        var age = g.values.age, w = g.values.weight, h = g.values.height;
+        var sex = v.sex || "male";
+        var bfRaw = (v.bodyfat === undefined || v.bodyfat === null) ? "" : String(v.bodyfat).trim();
+        var bf = null;
+        if (bfRaw !== "") {
+          bf = Number(bfRaw);
+          if (!isFinite(bf) || bf < 1 || bf > 70) return { state: "invalid", message: "\u201CKropsfedt\u201D skal være en procentdel mellem 1 og 70, eller feltet skal stå tomt. Tjek tallet og prøv igen." };
+        }
+        var c = 10 * w + 6.25 * h + (sex === "female" ? -161 : 5);
+        var bmr, method;
+        if (bf !== null) { bmr = 370 + 21.6 * (w * (1 - bf / 100)); method = "katch"; }
+        else { bmr = c - 5 * age; method = "msj"; }
+        var rawAge = (c - bmr) / 5;
+        var met = roundHalfUp(Math.max(10, Math.min(90, rawAge)), 0);
+        return { state: "ok", value: met, bmr: bmr, age: age, sex: sex, bf: bf, method: method, weight: w, height: h };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var diff = r.value - r.age;
+        var diffText = diff === 0 ? "det samme som din rigtige alder" :
+          Math.abs(diff) + (Math.abs(diff) === 1 ? " år " : " år ") + (diff > 0 ? "ældre end din rigtige alder" : "yngre end din rigtige alder");
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0),
+          sentenceText: "Din hvileforbrænding (BMR) er cirka " + fmtNum(r.bmr, 0) + " kalorier om dagen. På Mifflin-St Jeor-alderskurven er det forbrændingen hos en " +
+            fmtNum(r.value, 0) + "-årig med din kropsbygning, så din metaboliske alder er cirka " + fmtNum(r.value, 0) + " \u2014 " + diffText +
+            ". Det er kun et skøn, ikke en medicinsk måling."
+        });
+        renderBar(ctx.bar, r.value / 90 * 100);
+        ctx.legendA.textContent = "Metabolisk alder: " + fmtNum(r.value, 0) + " år";
+        ctx.legendB.textContent = "Din rigtige alder: " + fmtNum(r.age, 0) + " år";
+        ctx.bar.setAttribute("aria-label", "Søjle, der viser metabolisk alder " + fmtNum(r.value, 0) + " på en skala til 90 år");
+        renderTable(ctx.breakBody, [
+          ["Din rigtige alder", fmtNum(r.age, 0) + " år"],
+          ["Hvileforbrænding (BMR)", fmtNum(r.bmr, 0) + " kalorier om dagen"],
+          ["BMR-metode", r.method === "katch" ? "Katch-McArdle (bruger dit kropsfedt)" : "Mifflin-St Jeor-ligningen"],
+          ["Metabolisk alder (dit resultat)", fmtNum(r.value, 0) + " år"],
+          ["Sammenlignet med din rigtige alder", diff === 0 ? "Det samme" : Math.abs(diff) + (Math.abs(diff) === 1 ? " år " : " år ") + (diff > 0 ? "ældre" : "yngre")]
+        ]);
+      }
+    };
+

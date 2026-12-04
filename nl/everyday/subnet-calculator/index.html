@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">192.168.1.0/24</div>
-        <div class="result-sentence" id="sentence">Netwerk 192.168.1.0, zendt 192.168.1.255, 254 bruikbare hosts uit.</div>
+        <div class="result-sentence" id="sentence">Netwerk 192.168.1.0, broadcast 192.168.1.255, 254 bruikbare hosts.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,13 +129,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk die de prefixlengte uit 32-bits weergeeft">
+      <div class="bar" role="img" id="bar" aria-label="Balk met de prefixlengte van 32 bits">
         <div class="seg-a" style="width:75%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Netwerk: 192.168.1.0</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Uitzending: 192.168.1.255</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Broadcast: 192.168.1.255</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -144,7 +144,7 @@
             <tr><td>Adres opgegeven</td><td class="num">192.168.1.10</td></tr>
             <tr><td>Subnetmasker</td><td class="num">255.255.255.0</td></tr>
             <tr><td>Netwerkadres (uw resultaat)</td><td class="num">192.168.1.0/24</td></tr>
-            <tr><td>Broadcast-adres</td><td class="num">192.168.1.255</td></tr>
+            <tr><td>Broadcastadres</td><td class="num">192.168.1.255</td></tr>
             <tr><td>Eerste bruikbare host</td><td class="num">192.168.1.1</td></tr>
             <tr><td>Laatste bruikbare host</td><td class="num">192.168.1.254</td></tr>
             <tr><td>Bruikbare hosts</td><td class="num">254</td></tr>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Elke dag, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "subnet", "chart": "bar-tafel", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "Lege invoer: adres blanco gelaten", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Geen geldig adres: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "ongeldig", "expect_text": "Dat is geen geldig IPv4-adres."}], "fields": ["ip", "prefix"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "subnet", "chart": "bar-tafel", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "Lege invoer: adres blanco gelaten", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Geen geldig adres: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "invalid", "expect_text": "Dat is geen geldig IPv4-adres."}], "fields": ["ip", "prefix"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

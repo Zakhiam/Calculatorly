@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">Mas mura ang Variable ng $25,196.07</div>
-        <div class="result-sentence" id="sentence">Ang fixed ay nagkakahalaga ng $500,249.23 sa kabuuan at ang variable ay nagkakahalaga ng $475,053.16 sa kabuuan sa loob ng 300 buwan, kung hindi kailanman gagalaw ang variable rate.</div>
+        <div class="result-sentence" id="sentence">Mga fixed costs $500,249.23 sa kabuuan at variable costs $475,053.16 sa kabuuan sa loob ng 300 buwan, kung hindi kailanman gumalaw ang variable rate.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,22 +137,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng mas murang kabuuan sa mas mahal na kabuuan">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng mas murang kabuuan mula sa mas mahal na kabuuan">
         <div class="seg-a" style="width:94.96%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Fixed na kabuuan: $500,249.23</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Kabuuang Variable: $475,053.16</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Fixed total: $500,249.23</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Variable total: $475,053.16</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Fixed na buwanang bayad</td><td class="num">$1,667.50</td></tr>
-            <tr><td>Variable na buwanang bayad</td><td class="num">$1,583.51</td></tr>
-            <tr><td>Fixed na kabuuang gastos</td><td class="num">$500,249.23</td></tr>
-            <tr><td>Kabuuang gastos ng Variable</td><td class="num">$475,053.16</td></tr>
+            <tr><td>Fixed monthly payment</td><td class="num">$1,667.50</td></tr>
+            <tr><td>Variable monthly payment</td><td class="num">$1,583.51</td></tr>
+            <tr><td>Fixed total cost</td><td class="num">$500,249.23</td></tr>
+            <tr><td>Variable total cost</td><td class="num">$475,053.16</td></tr>
             <tr><td>Pagkakaiba (ang iyong resulta)</td><td class="num">$25,196.07</td></tr>
           </tbody>
         </table>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Money hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, fixed 4.5%, variable 4%, 25 taon", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Mas mura ang Variable ng $25,196.07"}, {"label": "$200,000, fixed 3%, variable 5%, 20 taon", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "Mas mura ang Fixed ng $50,571.91"}, {"label": "Parehong rate sa parehong direksyon: $100,000 sa 4%, 10 taon", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "Pareho ang gastos ng parehong pautang: $121,494.17 sa kabuuan."}, {"label": "Bakanteng input: blangko ang pautang", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "bakante", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking halaga: $999,999,999,999 loan", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Mas mura ang Variable ng $83,986,912,992.59"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, fixed 4.5%, variable 4%, 25 taon", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Mas mura ang Variable ng $25,196.07"}, {"label": "$200,000, fixed 3%, variable 5%, 20 taon", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "Mas mura ang Fixed ng $50,571.91"}, {"label": "Parehong rate sa parehong direksyon: $100,000 sa 4%, 10 taon", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "Pareho ang gastos ng parehong pautang: $121,494.17 sa kabuuan."}, {"label": "Bakanteng input: blangko ang pautang", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "empty", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking halaga: $999,999,999,999 loan", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Mas mura ang Variable ng $83,986,912,992.59"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

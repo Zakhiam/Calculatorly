@@ -63,7 +63,7 @@ resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.sta
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Σας μηνιαία δόση είναι " + fmtNum(r.value, 2) + " για δανεισμός " + fmtNum(r.borrowed, 2) +
 " ( αυτοκίνητο priced σε " + fmtNum(r.price, 2) + " λιγότερο προκαταβολή του " + fmtNum(r.deposit, 2) + ") για " +
-fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " σε " + fmtNum(r.rate, 2) + "% τον χρόνο, στο δικό σας νόμισμα."
+fmtNum(r.years, 0) + " " + pluralWord(r.years, "χρόνο", "χρόνια") + " σε " + fmtNum(r.rate, 2) + "% τον χρόνο, στο δικό σας νόμισμα."
 });
 renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
 ctx.legendA.textContent = "Συνολικοί τόκοι: " + fmtNum(r.interest, 2);
@@ -199,7 +199,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
-sentenceText: fmtNum(r.principal, 2) + " αυξάνεται σε " + fmtNum(r.value, 2) + " σε " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+sentenceText: fmtNum(r.principal, 2) + " αυξάνεται σε " + fmtNum(r.value, 2) + " σε " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "χρόνο", "χρόνια") +
 " σε " + fmtNum(r.rate, 2) + "% τον χρόνο, ανατοκιζόμενο " + (r.n === 1 ? "μία φορά τον χρόνο" : r.n + " ώρες τον χρόνο") + ", στο δικό σας νόμισμα."
 });
 renderBar(ctx.bar, r.value > 0 ? r.interest / r.value * 100 : 0);
@@ -512,7 +512,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Σας μηνιαία δόση είναι " + fmtNum(r.value, 2) + " για δάνειο του " + fmtNum(r.loan, 2) +
-" για " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " σε " + fmtNum(r.rate, 2) + "% τον χρόνο, στο δικό σας νόμισμα."
+" για " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "χρόνο", "χρόνια") + " σε " + fmtNum(r.rate, 2) + "% τον χρόνο, στο δικό σας νόμισμα."
 });
 renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
 ctx.legendA.textContent = "Συνολικοί τόκοι: " + fmtNum(r.interest, 2);
@@ -553,7 +553,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney(cur, r.value),
 sentenceText: "Σας μηνιαία δόση είναι " + fmtMoney(cur, r.value) + " για δάνειο του " + fmtMoney(cur, r.loan) +
-" για " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " σε " + fmtNum(r.rate, 2) + "% τον χρόνο."
+" για " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "χρόνο", "χρόνια") + " σε " + fmtNum(r.rate, 2) + "% τον χρόνο."
 });
 renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
 ctx.legendA.textContent = "Συνολικοί τόκοι: " + fmtMoney(cur, r.interest);
@@ -644,7 +644,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
-sentenceText: "Σας αποταμίευση θα μπορούσε είναι αξίζει " + fmtNum(r.value, 2) + " σε " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+sentenceText: "Σας αποταμίευση θα μπορούσε είναι αξίζει " + fmtNum(r.value, 2) + " σε " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "χρόνο", "χρόνια") +
 " αν αυτοί αυξάνονται σε " + fmtNum(r.rate, 2) + "% τον χρόνο και εξοικονομείτε " + fmtNum(r.monthly, 2) +
 " τον μήνα, στο δικό σας νόμισμα. Ρυθμός ανάπτυξης είναι δική σας υπόθεση, δεν υπόσχεση."
 });
@@ -737,7 +737,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Αποταμιεύστε " + fmtNum(r.value, 2) + " τον μήνα για " + fmtNum(r.months, 0) + " μήνες σε φτάνουν " +
-fmtNum(r.target, 2) + " σε " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " σε " + fmtNum(r.rate, 2) + "% τον χρόνο, στο δικό σας νόμισμα."
+fmtNum(r.target, 2) + " σε " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "χρόνο", "χρόνια") + " σε " + fmtNum(r.rate, 2) + "% τον χρόνο, στο δικό σας νόμισμα."
 });
 renderBar(ctx.bar, r.target > 0 ? r.paid / r.target * 100 : 0);
 ctx.legendA.textContent = "Πληρώνετε σε: " + fmtNum(r.paid, 2);
@@ -799,7 +799,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Το σύνολο είναι " + fmtNum(r.value, 2) + ": " + fmtNum(r.principal, 2) + " συν " + fmtNum(r.interest, 2) +
-" του απλός τόκος σε " + fmtNum(r.rate, 2) + "% τον χρόνο για " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + ", στο δικό σας νόμισμα."
+" του απλός τόκος σε " + fmtNum(r.rate, 2) + "% τον χρόνο για " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "χρόνο", "χρόνια") + ", στο δικό σας νόμισμα."
 });
 renderBar(ctx.bar, r.value > 0 ? r.interest / r.value * 100 : 0);
 ctx.legendA.textContent = "Τόκος κερδήθηκε: " + fmtNum(r.interest, 2);
@@ -1125,3 +1125,670 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+
+ENGINES["dividend"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "shares", label: "Αριθμός μετοχών", min: 0, allowZero: false }, { id: "price", label: "Τιμή μετοχής", min: 0, allowZero: false }, { id: "div", label: "Ετήσιο μέρισμα ανά μετοχή", min: 0 }, { id: "divgrowth", label: "Αύξηση μερίσματος τον χρόνο", min: -90, max: 100 }, { id: "pricegrowth", label: "Αύξηση τιμής μετοχής τον χρόνο", min: -90, max: 100 }, { id: "years", label: "Έτη", min: 0, allowZero: false, max: 50 }, { id: "tax", label: "Συντελεστής φόρου μερίσματος", min: 0, max: 100 }],
+          "Πληκτρολογήστε τις μετοχές, την τιμή, το μέρισμα και τα έτη και η προβολή εμφανίζεται εδώ — χωρίς κουμπί για πάτημα.");
+        if (!g.ok) return g;
+        var shares = g.values.shares, price = g.values.price, div = g.values.div;
+        var dg = g.values.divgrowth, pg = g.values.pricegrowth, years = g.values.years, tax = g.values.tax;
+        if (years !== Math.floor(years)) {
+          return { state: "invalid", message: "Τα «Έτη» πρέπει να είναι ακέραιος αριθμός ετών, επειδή τα μερίσματα εδώ πληρώνονται μία φορά τον χρόνο. Εισαγάγετε ακέραιο αριθμό." };
+        }
+        var reinvest = (v.reinvest || "reinvest") !== "cash";
+        var startShares = shares, startPrice = price, startValue = shares * price;
+        var totalDiv = 0, finalYearDiv = 0, rows = [];
+        for (var y = 1; y <= years; y++) {
+          var gross = shares * div;
+          var net = gross * (1 - tax / 100);
+          totalDiv += net;
+          finalYearDiv = gross;
+          if (reinvest) shares += net / price;
+          rows.push({ year: y, gross: gross, net: net, sharesEnd: shares });
+          div *= (1 + dg / 100);
+          price *= (1 + pg / 100);
+        }
+        var endValue = shares * price;
+        var yoc = startValue > 0 ? finalYearDiv / startValue * 100 : 0;
+        return { state: "ok", value: endValue, startShares: startShares, startPrice: startPrice, startValue: startValue,
+                 endShares: shares, endPrice: price, totalDiv: totalDiv, finalYearDiv: finalYearDiv, yoc: yoc,
+                 years: years, reinvest: reinvest, tax: tax, rows: rows };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: fmtNum(r.startShares, 2) + " μετοχές που αγοράστηκαν για " + fmtNum(r.startValue, 2) + " θα μπορούσαν να αξίζουν " + fmtNum(r.value, 2) +
+            " σε " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "χρόνο", "χρόνια") + ", πληρώνοντας " + fmtNum(r.totalDiv, 2) +
+            " σε μερίσματα μετά τον φόρο στην πορεία, στο δικό σας νόμισμα. Τα μερίσματα και οι τιμές είναι δικές σας υποθέσεις, όχι υπόσχεση."
+        });
+        var growth = r.value - r.startValue;
+        renderBar(ctx.bar, r.value > 0 ? Math.max(0, growth) / r.value * 100 : 0);
+        ctx.legendA.textContent = "Αύξηση αξίας: " + fmtNum(growth, 2);
+        ctx.legendB.textContent = "Αρχική αξία: " + fmtNum(r.startValue, 2);
+        ctx.bar.setAttribute("aria-label", "Μπάρα που δείχνει αύξηση αξίας " + fmtNum(growth, 2) + " από την τελική αξία " + fmtNum(r.value, 2));
+        var rows = [
+          ["Αρχική αξία (" + fmtNum(r.startShares, 2) + " μετοχές στα " + fmtNum(r.startPrice, 2) + ")", fmtNum(r.startValue, 2)],
+          ["Συνολικά μερίσματα που ελήφθησαν (μετά τον φόρο)", fmtNum(r.totalDiv, 2)],
+          ["Μετοχές στο τέλος", fmtNum(r.endShares, 2)],
+          ["Τιμή μετοχής στο τέλος", fmtNum(r.endPrice, 2)],
+          ["Τελική αξία χαρτοφυλακίου (το αποτέλεσμά σας)", fmtNum(r.value, 2)],
+          ["Εισόδημα από μερίσματα στο τελευταίο έτος (πριν τον φόρο)", fmtNum(r.finalYearDiv, 2)],
+          ["Απόδοση επί του κόστους (μέρισμα τελευταίου έτους ÷ αρχική αξία)", fmtPct(r.yoc)]
+        ];
+        r.rows.forEach(function (row) {
+          rows.push(["Μέρισμα έτους " + row.year + " (μετά τον φόρο)", fmtNum(row.net, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-yield"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "div", label: "Ετήσιο μέρισμα ανά μετοχή", min: 0 }, { id: "price", label: "Τιμή μετοχής", min: 0, allowZero: false }],
+          "Πληκτρολογήστε το ετήσιο μέρισμα ανά μετοχή και την τιμή της μετοχής και η απόδοση εμφανίζεται εδώ — χωρίς κουμπί για πάτημα.");
+        if (!g.ok) return g;
+        var div = g.values.div, price = g.values.price;
+        var y = div / price * 100;
+        return { state: "ok", value: y, div: div, price: price, yearly100: div * 100, monthly100: div * 100 / 12 };
+      },
+      format: function (r) { return fmtPct(r.value); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtPct(r.value),
+          sentenceText: "Ένα μέρισμα " + fmtNum(r.div, 2) + " τον χρόνο σε μια μετοχή με τιμή " + fmtNum(r.price, 2) +
+            " είναι απόδοση μερίσματος " + fmtPct(r.value) + ". Εκατό μετοχές θα πλήρωναν " + fmtNum(r.yearly100, 2) +
+            " τον χρόνο, περίπου " + fmtNum(r.monthly100, 2) + " τον μήνα, στο δικό σας νόμισμα."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 10 * 100)));
+        ctx.legendA.textContent = "Απόδοση μερίσματος: " + fmtPct(r.value);
+        ctx.legendB.textContent = "Τιμή μετοχής: " + fmtNum(r.price, 2);
+        ctx.bar.setAttribute("aria-label", "Μπάρα που δείχνει απόδοση μερίσματος " + fmtPct(r.value) + " σε κλίμακα έως 10%");
+        var rows = [
+          ["Ετήσιο μέρισμα ανά μετοχή", fmtNum(r.div, 2)],
+          ["Τιμή μετοχής", fmtNum(r.price, 2)],
+          ["Απόδοση μερίσματος (το αποτέλεσμά σας)", fmtPct(r.value)],
+          ["Ετήσιο μέρισμα από 100 μετοχές", fmtNum(r.yearly100, 2)],
+          ["Μέσο μηνιαίο εισόδημα από 100 μετοχές", fmtNum(r.monthly100, 2)]
+        ];
+        [2, 4, 6, 8, 10].forEach(function (target) {
+          rows.push(["Μέρισμα ανά μετοχή που χρειάζεται για απόδοση " + target + "% σε αυτή την τιμή", fmtNum(r.price * target / 100, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-tax"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "amount", label: "Ποσό μερίσματος", min: 0, allowZero: false }],
+          "Πληκτρολογήστε το ποσό του μερίσματος και επιλέξτε τη χώρα και τους συντελεστές, και ο φόρος εμφανίζεται εδώ — χωρίς κουμπί για πάτημα.");
+        if (!g.ok) return g;
+        var amount = g.values.amount;
+        var country = (v.country || "us") === "ca" ? "ca" : "us";
+        if (country === "us") {
+          var rate = Number(v.usrate) || 0;
+          var qualified = (v.ustype || "qualified") !== "nonqualified";
+          var base = amount * rate / 100;
+          var niit = (v.niit || "no") === "yes" ? amount * 0.038 : 0;
+          var tax = base + niit;
+          return { state: "ok", value: tax, country: country, amount: amount, tax: tax, after: amount - tax,
+                   rate: rate, qualified: qualified, niit: niit };
+        }
+        var eligible = String(v.catype || "eligible") !== "noneligible";
+        var crate = Number(v.carate) || 0;
+        var factor = eligible ? 1.38 : 1.15;
+        var taxable = amount * factor;
+        var fed = taxable * crate / 100;
+        var credit = taxable * (eligible ? 0.150198 : 0.090301);
+        var net = Math.max(0, fed - credit);
+        return { state: "ok", value: net, country: country, amount: amount, tax: net, after: amount - net,
+                 eligible: eligible, crate: crate, taxable: taxable, fed: fed, credit: credit };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var rows;
+        if (r.country === "us") {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "Ο ομοσπονδιακός φόρος των ΗΠΑ σε μέρισμα " + fmtNum(r.amount, 2) + " " + (r.qualified ? "επιλέξιμο" : "μη επιλέξιμο") +
+              " με συντελεστή " + fmtNum(r.rate, 2) + "%" + (r.niit > 0 ? ", συν τον φόρο εισοδήματος από επενδύσεις (NIIT) 3,8%," : "") +
+              " είναι " + fmtNum(r.tax, 2) + ", αφήνοντας " + fmtNum(r.after, 2) + " μετά τον φόρο, σε δολάρια ΗΠΑ. Ο φόρος πολιτείας δεν περιλαμβάνεται."
+          });
+          rows = [
+            ["Ποσό μερίσματος", fmtNum(r.amount, 2)],
+            ["Τύπος μερίσματος", r.qualified ? "Επιλέξιμο" : "Μη επιλέξιμο"],
+            ["Ομοσπονδιακός συντελεστής που επιλέξατε", fmtPct(r.rate)],
+            ["Ομοσπονδιακός φόρος με αυτόν τον συντελεστή", fmtNum(r.amount * r.rate / 100, 2)],
+            ["Φόρος εισοδήματος από επενδύσεις (NIIT) (3,8%)", fmtNum(r.niit, 2)],
+            ["Συνολικός ομοσπονδιακός φόρος (το αποτέλεσμά σας)", fmtNum(r.tax, 2)],
+            ["Μέρισμα που απομένει μετά τον φόρο", fmtNum(r.after, 2)]
+          ];
+        } else {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "Ο καναδικός ομοσπονδιακός φόρος σε μέρισμα " + fmtNum(r.amount, 2) + " " + (r.eligible ? "επιλέξιμο" : "μη επιλέξιμο") +
+              " με ομοσπονδιακό οριακό συντελεστή " + fmtNum(r.crate, 2) + "% είναι " + fmtNum(r.tax, 2) +
+              " μετά την ομοσπονδιακή έκπτωση φόρου μερισμάτων, αφήνοντας " + fmtNum(r.after, 2) + " μετά τον ομοσπονδιακό φόρο, σε καναδικά δολάρια. Ο επαρχιακός φόρος και η επαρχιακή έκπτωση δεν περιλαμβάνονται."
+          });
+          rows = [
+            ["Ποσό μερίσματος", fmtNum(r.amount, 2)],
+            ["Τύπος μερίσματος", r.eligible ? "Επιλέξιμο" : "Μη επιλέξιμο"],
+            ["Ποσό μετά την προσαύξηση (φορολογητέο)", fmtNum(r.taxable, 2)],
+            ["Ομοσπονδιακός φόρος πριν την έκπτωση", fmtNum(r.fed, 2)],
+            ["Ομοσπονδιακή έκπτωση φόρου μερισμάτων", "−" + fmtNum(r.credit, 2)],
+            ["Καθαρός ομοσπονδιακός φόρος (το αποτέλεσμά σας)", fmtNum(r.tax, 2)],
+            ["Μέρισμα που απομένει μετά τον ομοσπονδιακό φόρο", fmtNum(r.after, 2)]
+          ];
+        }
+        renderBar(ctx.bar, r.amount > 0 ? r.tax / r.amount * 100 : 0);
+        ctx.legendA.textContent = "Φόρος: " + fmtNum(r.tax, 2);
+        ctx.legendB.textContent = "Σας απομένουν: " + fmtNum(r.after, 2);
+        ctx.bar.setAttribute("aria-label", "Μπάρα που δείχνει φόρο " + fmtNum(r.tax, 2) + " από το μέρισμα " + fmtNum(r.amount, 2));
+        renderTable(ctx.breakBody, rows);
+      },
+      init: function (ctx) {
+        var countryEl = ctx.inputs.country;
+        if (!countryEl) return;
+        var groups = { us: ["ustype", "usrate", "niit"], ca: ["catype", "carate"] };
+        var sync = function () {
+          var c = countryEl.value === "ca" ? "ca" : "us";
+          ["us", "ca"].forEach(function (k) {
+            groups[k].forEach(function (id) {
+              var el = ctx.inputs[id];
+              if (!el) return;
+              var wrap = el.closest ? el.closest(".field") : null;
+              if (wrap) wrap.style.display = (k === c) ? "" : "none";
+            });
+          });
+        };
+        countryEl.addEventListener("change", function () { sync(); if (ctx.rerender) ctx.rerender(); });
+        sync();
+      }
+    };
+
+
+    ENGINES["boat-loan"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "Τιμή σκάφους", min: 0, allowZero: false },
+          { id: "down", label: "Προκαταβολή", min: 0 },
+          { id: "years", label: "Διάρκεια δανείου (έτη)", min: 0, allowZero: false, max: 30 },
+          { id: "apr", label: "Επιτόκιο (APR)", min: 0, max: 40 }
+        ], "Πληκτρολογήστε την τιμή του σκάφους, την προκαταβολή, τη διάρκεια και το επιτόκιο και η μηνιαία δόση εμφανίζεται εδώ — χωρίς κουμπί για πάτημα.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, years = g.values.years, apr = g.values.apr;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "Η «Διάρκεια δανείου (έτη)» πρέπει να είναι ακέραιος αριθμός ετών, όπως 5 ή 10. Εισαγάγετε ακέραιο αριθμό." };
+        if (down >= price) return { state: "invalid", message: "Η προκαταβολή πρέπει να είναι μικρότερη από την τιμή του σκάφους, αλλιώς δεν μένει τίποτα για δανεισμό. Εισαγάγετε μικρότερη προκαταβολή." };
+        if (price > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var s = amortSchedule(loan, apr, years);
+        var totalPayments = s.payment * years * 12;
+        return { state: "ok", value: s.payment, price: price, down: down, loan: loan, years: years, apr: apr,
+                 totalInterest: s.totalInterest, totalPayments: totalPayments, totalCost: down + totalPayments, yearly: s.yearly };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Ο δανεισμός " + fmtNum(r.loan, 2) + " για " + r.years + pluralWord(r.years, " έτος", " έτη") + " με " + fmtNum(r.apr, 2) + "% κοστίζει " + fmtNum(r.value, 2) + " τον μήνα. Μόνο ο τόκος φτάνει τα " + fmtNum(r.totalInterest, 2) + ", οπότε το σκάφος κοστίζει " + fmtNum(r.totalCost, 2) + " συνολικά, συμπεριλαμβανομένης της προκαταβολής σας."
+        });
+        var ipct = r.totalPayments > 0 ? r.totalInterest / r.totalPayments * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "Τόκος: " + fmtNum(r.totalInterest, 2);
+        ctx.legendB.textContent = "Δάνειο που αποπληρώνεται: " + fmtNum(r.loan, 2);
+        ctx.bar.setAttribute("aria-label", "Μπάρα που δείχνει ότι ο τόκος είναι το " + fmtNum(ipct, 1) + " τοις εκατό όσων πληρώνετε στον δανειστή");
+        var rows = [
+          ["Τιμή σκάφους", fmtNum(r.price, 2)],
+          ["Προκαταβολή", fmtNum(r.down, 2)],
+          ["Ποσό δανεισμού", fmtNum(r.loan, 2)],
+          ["Μηνιαία δόση (το αποτέλεσμά σας)", fmtNum(r.value, 2)],
+          ["Συνολικός τόκος στο δάνειο", fmtNum(r.totalInterest, 2)],
+          ["Σύνολο όλων των δόσεων", fmtNum(r.totalPayments, 2)],
+          ["Συνολικό κόστος με την προκαταβολή", fmtNum(r.totalCost, 2)]
+        ];
+        r.yearly.forEach(function (y) { rows.push(["Υπόλοιπο μετά το έτος " + y.year, fmtNum(y.balance, 2)]); });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["savings-bond"] = {
+      compute: function (v) {
+        var series = (v.series || "i") === "ee" ? "ee" : "i";
+        var g = readNums(v, [
+          { id: "amount", label: "Ποσό αγοράς", min: 0, allowZero: false },
+          { id: "rate", label: "Επιτόκιο", min: 0, max: 20 },
+          { id: "years", label: "Έτη διακράτησης", min: 0, allowZero: false, max: 30 }
+        ], "Διαλέξτε σειρά, πληκτρολογήστε το ποσό, το επιτόκιο και πόσο διακρατείται το ομόλογο και η αξία εμφανίζεται εδώ — χωρίς κουμπί για πάτημα.");
+        if (!g.ok) return g;
+        var amount = g.values.amount, rate = g.values.rate, years = g.values.years;
+        var per = years * 2;
+        if (Math.abs(per - Math.round(per)) > 1e-9) return { state: "invalid", message: "Τα «Έτη διακράτησης» πρέπει να είναι σε ακέραια εξάμηνα (0,5, 1, 1,5, 2 …) επειδή ο τόκος των αποταμιευτικών ομολόγων προστίθεται κάθε έξι μήνες. Προσαρμόστε τα." };
+        if (amount > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var value = amount * Math.pow(1 + rate / 200, per);
+        var guaranteed = false;
+        if (series === "ee" && years >= 20 && value < amount * 2) { value = amount * 2; guaranteed = true; }
+        var redeem = value, penalty = 0;
+        if (years < 5) {
+          redeem = amount * Math.pow(1 + rate / 200, Math.max(0, per - 0.5));
+          if (series === "ee" && years >= 20) redeem = value;
+          penalty = value - redeem;
+        }
+        return { state: "ok", value: value, amount: amount, rate: rate, years: years, series: series,
+                 interest: value - amount, redeem: redeem, penalty: penalty, guaranteed: guaranteed };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var name = r.series === "ee" ? "Series EE" : "Series I";
+        var sentence = "Ένα ομόλογο " + name + " αξίας " + fmtNum(r.amount, 2) + " με απόδοση " + fmtNum(r.rate, 2) + "% θα άξιζε " + fmtNum(r.value, 2) + " μετά από " + fmtSci(r.years) + pluralWord(r.years, " έτος", " έτη") + " — " + fmtNum(r.interest, 2) + " από αυτό είναι τόκος.";
+        if (r.guaranteed) sentence += " Το ποσό χρησιμοποιεί την εγγύηση του Υπουργείου Οικονομικών ότι ένα ομόλογο Series EE αξίζει τουλάχιστον το διπλάσιο της τιμής αγοράς του στα 20 έτη, επειδή το επιτόκιο από μόνο του δεν φτάνει εκεί.";
+        if (r.penalty > 0) sentence += " Η εξαργύρωση πριν τα 5 έτη θα έχανε τον τόκο των τελευταίων 3 μηνών, δίνοντας " + fmtNum(r.redeem, 2) + " αντί γι' αυτό.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2), sentenceText: sentence
+        });
+        var ipct = r.value > 0 ? r.interest / r.value * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "Τόκος που κερδήθηκε: " + fmtNum(r.interest, 2);
+        ctx.legendB.textContent = "Βάλατε: " + fmtNum(r.amount, 2);
+        ctx.bar.setAttribute("aria-label", "Μπάρα που δείχνει ότι ο τόκος είναι το " + fmtNum(ipct, 1) + " τοις εκατό της αξίας του ομολόγου");
+        var rows = [
+          ["Σειρά ομολόγου", name],
+          ["Ποσό αγοράς", fmtNum(r.amount, 2)],
+          ["Επιτόκιο που χρησιμοποιήθηκε", fmtNum(r.rate, 2) + "%"],
+          ["Έτη διακράτησης", fmtSci(r.years)],
+          ["Τόκος που κερδήθηκε", fmtNum(r.interest, 2)],
+          ["Τρέχουσα αξία (το αποτέλεσμά σας)", fmtNum(r.value, 2)]
+        ];
+        if (r.guaranteed) rows.push(["Εφαρμόστηκε η εγγύηση διπλασιασμού στα 20 έτη", "Ναι — η αξία ανυψώθηκε σε " + fmtNum(r.amount * 2, 2)]);
+        if (r.penalty > 0) rows.push(["Αξία αν εξαργυρωθεί σήμερα (χάνεται τόκος 3 μηνών)", fmtNum(r.redeem, 2)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["self-employed-mortgage"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "Τιμή κατοικίας", min: 0, allowZero: false },
+          { id: "down", label: "Προκαταβολή", min: 0 },
+          { id: "income", label: "Εισόδημα αυτοαπασχόλησης (μέσος όρος 2 ετών)", min: 0, allowZero: false },
+          { id: "debts", label: "Μηνιαία χρέη", min: 0 },
+          { id: "rate", label: "Επιτόκιο", min: 0, max: 30 },
+          { id: "years", label: "Διάρκεια δανείου (έτη)", min: 0, allowZero: false, max: 40 }
+        ], "Πληκτρολογήστε την τιμή κατοικίας, την προκαταβολή, το μέσο εισόδημα αυτοαπασχόλησής σας, τα χρέη, το επιτόκιο και τη διάρκεια και η δόση και οι αναλογίες εμφανίζονται εδώ — χωρίς κουμπί για πάτημα.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, income = g.values.income, debts = g.values.debts, rate = g.values.rate, years = g.values.years;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "Η «Διάρκεια δανείου (έτη)» πρέπει να είναι ακέραιος αριθμός ετών, όπως 15 ή 30. Εισαγάγετε ακέραιο αριθμό." };
+        if (down >= price) return { state: "invalid", message: "Η προκαταβολή πρέπει να είναι μικρότερη από την τιμή κατοικίας, αλλιώς δεν μένει τίποτα για δανεισμό. Εισαγάγετε μικρότερη προκαταβολή." };
+        if (price > LIMIT || income > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var pmt = monthlyPayment(loan, rate, years);
+        var mi = income / 12;
+        var front = pmt / mi * 100, back = (pmt + debts) / mi * 100;
+        var maxPmt = Math.min(0.28 * mi, 0.43 * mi - debts);
+        if (maxPmt < 0) maxPmt = 0;
+        var maxLoan = 0;
+        if (maxPmt > 0) {
+          if (rate === 0) maxLoan = maxPmt * years * 12;
+          else { var mr = rate / 100 / 12, n = years * 12; maxLoan = maxPmt * (1 - Math.pow(1 + mr, -n)) / mr; }
+        }
+        return { state: "ok", value: pmt, price: price, down: down, loan: loan, income: income, debts: debts,
+                 rate: rate, years: years, mi: mi, front: front, back: back, maxPmt: maxPmt,
+                 maxLoan: maxLoan, maxPrice: maxLoan + down, within: pmt <= maxPmt + 1e-9 };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var verdict = r.within
+          ? "Αυτή η δόση βρίσκεται εντός της καθοδήγησης 28/43 που χρησιμοποιούν συνήθως οι δανειστές."
+          : "Αυτή η δόση είναι πάνω από την καθοδήγηση 28/43 που χρησιμοποιούν συνήθως οι δανειστές — με αυτά τα νούμερα η μεγαλύτερη δόση εντός της καθοδήγησης είναι " + fmtNum(r.maxPmt, 2) + ", που στηρίζει κατοικία γύρω στα " + fmtNum(r.maxPrice, 2) + " με την προκαταβολή σας.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Η δόση για " + fmtNum(r.loan, 2) + " με " + fmtNum(r.rate, 2) + "% για " + r.years + " έτη είναι " + fmtNum(r.value, 2) + " τον μήνα. Έναντι μέσου μηνιαίου εισοδήματος " + fmtNum(r.mi, 2) + " αυτό είναι μπροστινή αναλογία " + fmtNum(r.front, 2) + "% και πίσω αναλογία " + fmtNum(r.back, 2) + "%. " + verdict
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.back / 43 * 100)));
+        ctx.legendA.textContent = "Πίσω αναλογία: " + fmtNum(r.back, 2) + "%";
+        ctx.legendB.textContent = "Συνήθες όριο καθοδήγησης: 43%";
+        ctx.bar.setAttribute("aria-label", "Μπάρα που δείχνει την πίσω αναλογία " + fmtNum(r.back, 2) + " τοις εκατό έναντι του ορίου καθοδήγησης 43 τοις εκατό");
+        renderTable(ctx.breakBody, [
+          ["Τιμή κατοικίας", fmtNum(r.price, 2)],
+          ["Προκαταβολή", fmtNum(r.down, 2)],
+          ["Ποσό δανεισμού", fmtNum(r.loan, 2)],
+          ["Μηνιαία δόση (το αποτέλεσμά σας)", fmtNum(r.value, 2)],
+          ["Μέσο μηνιαίο εισόδημα (μέσος όρος 2 ετών \u00F7 12)", fmtNum(r.mi, 2)],
+          ["Μπροστινή αναλογία (μόνο η δόση)", fmtNum(r.front, 2) + "%"],
+          ["Πίσω αναλογία (δόση + χρέη)", fmtNum(r.back, 2) + "%"],
+          ["Μεγαλύτερη δόση εντός της καθοδήγησης 28/43", fmtNum(r.maxPmt, 2)],
+          ["Ακριβότερη κατοικία εντός της καθοδήγησης (με την προκαταβολή σας)", fmtNum(r.maxPrice, 2)],
+          ["Εντός της καθοδήγησης 28/43;", r.within ? "Ναι" : "Όχι"]
+        ]);
+      }
+    };
+
+    ENGINES["simplify"] = {
+      compute: function (v) {
+        var mode = v.mode || "fraction";
+        var raw = (v.expr == null ? "" : String(v.expr)).trim();
+        if (raw === "") return { state: "empty", message: "Πληκτρολογήστε μια παράσταση παραπάνω — για παράδειγμα 36/48, 7/4, 12:18 ή 2x+3x — και η απλοποιημένη μορφή εμφανίζεται εδώ. Διαλέξτε πρώτα τι είδους παράσταση είναι." };
+        function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+        var result = null, steps = [], barPct = 100, kindLabel = "";
+        var i, m;
+        if (mode === "fraction" || mode === "mixed") {
+          m = raw.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+          var single = raw.match(/^(-?\d+)$/);
+          if (!m && !single) return { state: "invalid", message: "\u201C" + raw + "\u201D δεν είναι κλάσμα που μπορεί να διαβάσει αυτό το εργαλείο. Χρησιμοποιήστε τη μορφή πάνω/κάτω με ακέραιους αριθμούς, όπως 36/48." };
+          var num = single ? parseInt(single[1], 10) : parseInt(m[1], 10);
+          var den = single ? 1 : parseInt(m[2], 10);
+          if (den === 0) return { state: "invalid", message: "Το κάτω μέρος ενός κλάσματος δεν μπορεί να είναι 0 — η διαίρεση με το μηδέν δεν έχει απάντηση. Αλλάξτε τον κάτω αριθμό." };
+          var d = gcd(num, den);
+          var rn = num / d, rd = den / d;
+          steps.push("Ο μέγιστος κοινός διαιρέτης του " + Math.abs(num) + " και του " + den + " είναι " + d + ".");
+          if (d > 1) steps.push("Διαιρέστε πάνω και κάτω με " + d + ": " + num + " \u00F7 " + d + " = " + rn + " και " + den + " \u00F7 " + d + " = " + rd + ".");
+          else steps.push("Πάνω και κάτω δεν μοιράζονται κοινό παράγοντα μεγαλύτερο του 1, οπότε το κλάσμα είναι ήδη στους χαμηλότερους όρους.");
+          if (mode === "fraction") {
+            result = rd === 1 ? String(rn) : rn + "/" + rd;
+            barPct = rd !== 0 ? Math.max(0, Math.min(100, rn / rd * 100)) : 100;
+            kindLabel = "Κλάσμα";
+          } else {
+            kindLabel = "Μικτός αριθμός";
+            if (rd === 1) { result = String(rn); steps.push("Το κάτω μέρος διαιρεί το πάνω ακριβώς, οπότε η απάντηση είναι ο ακέραιος αριθμός " + rn + "."); }
+            else if (Math.abs(rn) < rd) { result = rn + "/" + rd; steps.push("Το πάνω μέρος είναι μικρότερο από το κάτω, οπότε μένει γνήσιο κλάσμα: " + result + "."); }
+            else {
+              var whole = Math.trunc(rn / rd), rem = Math.abs(rn) % rd;
+              result = whole + " " + rem + "/" + rd;
+              steps.push("Διαιρέστε το " + rn + " με το " + rd + ": αυτό είναι " + whole + " ακέραιο με υπόλοιπο " + rem + ", δίνοντας τον μικτό αριθμό " + result + ".");
+              barPct = Math.max(0, Math.min(100, (rn / rd - Math.floor(rn / rd)) * 100));
+            }
+            if (mode === "mixed" && rd !== 1 && Math.abs(rn) >= rd) { /* bar set above */ }
+            else if (mode === "mixed") barPct = Math.max(0, Math.min(100, rn / rd * 100));
+          }
+        } else if (mode === "ratio") {
+          var parts = raw.split(":");
+          if (parts.length !== 2) return { state: "invalid", message: "\u201C" + raw + "\u201D δεν είναι αναλογία που μπορεί να διαβάσει αυτό το εργαλείο. Χρησιμοποιήστε τη μορφή a:b, όπως 12:18." };
+          var a = parseFloat(parts[0]), b = parseFloat(parts[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(parts[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(parts[1]).trim()) || !isFinite(a) || !isFinite(b)) return { state: "invalid", message: "\u201C" + raw + "\u201D δεν είναι αναλογία που μπορεί να διαβάσει αυτό το εργαλείο. Και οι δύο πλευρές του a:b πρέπει να είναι αριθμοί, όπως 12:18." };
+          if (b === 0) return { state: "invalid", message: "Ο δεύτερος αριθμός μιας αναλογίας δεν μπορεί να είναι 0. Αλλάξτε τον." };
+          if (a < 0 || b < 0) return { state: "invalid", message: "Αυτό το εργαλείο αναλογίας δουλεύει με θετικούς αριθμούς. Αφαιρέστε το πρόσημο πλην." };
+          var scale = 1;
+          while ((Math.abs(a * scale - Math.round(a * scale)) > 1e-9 || Math.abs(b * scale - Math.round(b * scale)) > 1e-9) && scale < 1e6) scale *= 10;
+          var ai = Math.round(a * scale), bi = Math.round(b * scale);
+          var g2 = gcd(ai, bi);
+          if (scale > 1) steps.push("Πολλαπλασιάστε και τις δύο πλευρές με " + scale + " για να φύγουν τα δεκαδικά: " + ai + ":" + bi + ".");
+          steps.push("Ο μέγιστος κοινός διαιρέτης του " + ai + " και του " + bi + " είναι " + g2 + ".");
+          if (g2 > 1) steps.push("Διαιρέστε και τις δύο πλευρές με " + g2 + ": " + ai + " \u00F7 " + g2 + " = " + (ai / g2) + " και " + bi + " \u00F7 " + g2 + " = " + (bi / g2) + ".");
+          result = (ai / g2) + ":" + (bi / g2);
+          barPct = (ai + bi) > 0 ? ai / (ai + bi) * 100 : 100;
+          kindLabel = "Αναλογία";
+        } else {
+          kindLabel = "Άλγεβρα";
+          var slash = raw.match(/^([+-]?[^\/]+)\/(\d+)$/);
+          if (slash) {
+            var tm = slash[1].trim().match(/^(\d+(?:\.\d+)?)?([a-zA-Z]+)$/);
+            if (!tm) return { state: "invalid", message: "\u201C" + raw + "\u201D δεν είναι αλγεβρικό κλάσμα που μπορεί να διαβάσει αυτό το εργαλείο. Χρησιμοποιήστε τη μορφή 6x/9 — ένας όρος πάνω από ακέραιο αριθμό." };
+            var coef = tm[1] === undefined || tm[1] === "" ? 1 : parseFloat(tm[1]);
+            var vars = tm[2], dn = parseInt(slash[2], 10);
+            if (dn === 0) return { state: "invalid", message: "Το κάτω μέρος ενός κλάσματος δεν μπορεί να είναι 0. Αλλάξτε το." };
+            if (Math.abs(coef - Math.round(coef)) > 1e-9) return { state: "invalid", message: "Αυτό το εργαλείο απλοποιεί συντελεστές ακέραιων αριθμών. Χρησιμοποιήστε ακέραιο αριθμό μπροστά από τη μεταβλητή." };
+            var ci = Math.round(coef), gg = gcd(ci, dn);
+            steps.push("Ο μέγιστος κοινός διαιρέτης του " + ci + " και του " + dn + " είναι " + gg + ".");
+            if (gg > 1) steps.push("Διαιρέστε τον συντελεστή και το κάτω μέρος με " + gg + ": " + ci + " \u00F7 " + gg + " = " + (ci / gg) + " και " + dn + " \u00F7 " + gg + " = " + (dn / gg) + ".");
+            result = (dn / gg) === 1 ? (ci / gg) + vars : (ci / gg) + vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) !== 1) result = vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) === 1) result = vars;
+          } else {
+            var tokens = raw.replace(/\s+/g, "").match(/[+-]?[^+-]+/g);
+            if (!tokens) return { state: "invalid", message: "\u201C" + raw + "\u201D δεν είναι παράσταση που μπορεί να διαβάσει αυτό το εργαλείο. Χρησιμοποιήστε όρους όπως 2x+3x ή 10x-4x." };
+            var groups = {}, order = [], bad = null;
+            for (i = 0; i < tokens.length; i++) {
+              var tk = tokens[i], sign = 1;
+              if (tk.charAt(0) === "+") tk = tk.slice(1);
+              else if (tk.charAt(0) === "-") { sign = -1; tk = tk.slice(1); }
+              var mm = tk.match(/^(\d+(?:\.\d+)?)?([a-zA-Z]*)$/);
+              if (!mm || (mm[1] === undefined && mm[2] === "")) { bad = tokens[i]; break; }
+              var cf = mm[1] === undefined || mm[1] === "" ? 1 : parseFloat(mm[1]);
+              var key = mm[2] || "";
+              if (!(key in groups)) { groups[key] = 0; order.push(key); }
+              groups[key] += sign * cf;
+            }
+            if (bad !== null) return { state: "invalid", message: "\u201C" + raw + "\u201D δεν είναι παράσταση που μπορεί να διαβάσει αυτό το εργαλείο. Χρησιμοποιήστε απλούς όρους όπως 2x+3x, 10x-4x ή 3x+2y — μία μεταβλητή ανά όρο, χωρίς παρενθέσεις ή δυνάμεις." };
+            var keys = order.filter(function (k) { return Math.abs(groups[k]) > 1e-12; });
+            keys.sort(function (x, y) { if (x === "") return 1; if (y === "") return -1; return x < y ? -1 : 1; });
+            if (!keys.length) result = "0";
+            else {
+              result = keys.map(function (k, ix) {
+                var c = groups[k], ac = Math.abs(c);
+                var term = k === "" ? fmtSci(ac) : (ac === 1 ? k : fmtSci(ac) + k);
+                if (ix === 0) return (c < 0 ? "-" : "") + term;
+                return (c < 0 ? " - " : " + ") + term;
+              }).join("");
+            }
+            var combined = order.filter(function (k) { return true; }).length;
+            steps.push("Ομαδοποιήστε τους όμοιους όρους — όρους με ακριβώς το ίδιο μεταβλητό μέρος.");
+            steps.push("Προσθέστε τους συντελεστές μέσα σε κάθε ομάδα και κρατήστε το μεταβλητό μέρος αμετάβλητο.");
+            if (keys.length < combined) steps.push("Οι ομάδες που αθροίζονται στο μηδέν εξαφανίζονται εντελώς.");
+          }
+          barPct = 100;
+        }
+        return { state: "ok", value: result, result: result, steps: steps, barPct: barPct, kindLabel: kindLabel, typed: raw };
+      },
+      format: function (r) { return r.result; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.result,
+          sentenceText: "Το " + r.typed + " απλοποιείται σε " + r.result + ". Τα βήματα παρακάτω δείχνουν ακριβώς πώς φτάνει εκεί — τίποτα δεν στρογγυλοποιείται ή κρύβεται."
+        });
+        renderBar(ctx.bar, r.barPct);
+        ctx.legendA.textContent = "Απλοποιημένο: " + r.result;
+        ctx.legendB.textContent = "Πληκτρολογήσατε: " + r.typed;
+        ctx.bar.setAttribute("aria-label", "Μπάρα για το απλοποιημένο αποτέλεσμα " + r.result);
+        var rows = r.steps.map(function (s, ix) { return ["Βήμα " + (ix + 1), s]; });
+        rows.push([r.kindLabel + " στους χαμηλότερους όρους (το αποτέλεσμά σας)", r.result]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["iul-compound-interest"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "Αρχικό ποσό", min: 0 }, { id: "contribution", label: "Ετήσια εισφορά", min: 0 }, { id: "years", label: "Χρόνια", min: 0, allowZero: false, max: 100 }, { id: "index", label: "Υποτιθέμενη ετήσια απόδοση δείκτη", min: -100, max: 100 }, { id: "cap", label: "Ανώτατο όριο", min: 0, max: 100 }, { id: "floor", label: "Κατώτατο όριο", min: 0, max: 100 }, { id: "participation", label: "Ποσοστό συμμετοχής", min: 0, max: 1000 }],
+          "Πληκτρολογήστε το αρχικό ποσό, την ετήσια εισφορά, τα χρόνια και τους κανόνες πίστωσης και η ενδεικτική αξία εμφανίζεται εδώ \u2014 χωρίς κουμπί.");
+        if (!g.ok) return g;
+        var p = g.values.principal, contrib = g.values.contribution, years = g.values.years;
+        var idx = g.values.index, cap = g.values.cap, floor = g.values.floor, part = g.values.participation;
+        if (floor > cap) return { state: "invalid", message: "Το κατώτατο όριο δεν μπορεί να είναι πάνω από το ανώτατο όριο. Χαμηλώστε το κατώτατο όριο ή αυξήστε το ανώτατο όριο και η απεικόνιση εμφανίζεται εδώ." };
+        var credited = Math.min(cap, Math.max(floor, idx * part / 100));
+        var fullYears = Math.floor(years), frac = years - fullYears;
+        var bal = p, paidIn = p, y;
+        for (y = 0; y < fullYears; y++) { bal = bal * (1 + credited / 100) + contrib; paidIn += contrib; }
+        if (frac > 0) { bal = bal * (1 + credited / 100 * frac) + contrib * frac; paidIn += contrib * frac; }
+        return { state: "ok", value: bal, principal: p, contrib: contrib, years: years, credited: credited, paidIn: paidIn, growth: bal - paidIn };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Με πιστωμένο επιτόκιο " + fmtPct(r.credited) + " τον χρόνο, " + fmtNum(r.principal, 2) + " συν " + fmtNum(r.contrib, 2) +
+            " τον χρόνο αυξάνεται σε " + fmtNum(r.value, 2) + " σε " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "χρόνος", "χρόνια") +
+            ". Αυτή είναι μια απεικόνιση του πώς λειτουργεί η πίστωση δείκτη \u2014 όχι προσφορά συμβολαίου και όχι ασφαλιστική συμβουλή."
+        });
+        renderBar(ctx.bar, r.value > 0 ? r.growth / r.value * 100 : 0);
+        ctx.legendA.textContent = "Πιστωμένη ανάπτυξη: " + fmtNum(r.growth, 2);
+        ctx.legendB.textContent = "Χρήματα που βάλατε: " + fmtNum(r.paidIn, 2);
+        ctx.bar.setAttribute("aria-label", "Η μπάρα δείχνει πιστωμένη ανάπτυξη " + fmtNum(r.growth, 2) + " από την τελική αξία " + fmtNum(r.value, 2));
+        renderTable(ctx.breakBody, [
+          ["Αρχικό ποσό", fmtNum(r.principal, 2)],
+          ["Εισφορές που προστέθηκαν", fmtNum(r.paidIn - r.principal, 2)],
+          ["Σύνολο που βάλατε", fmtNum(r.paidIn, 2)],
+          ["Πιστωμένη ανάπτυξη", fmtNum(r.growth, 2)],
+          ["Πιστωμένο επιτόκιο κάθε χρόνο", fmtPct(r.credited)],
+          ["Τελική αξία (το αποτέλεσμά σας)", fmtNum(r.value, 2)]
+        ]);
+      }
+    };
+ENGINES["reverse-compound-interest"] = {
+      compute: function (v) {
+        var mode = v.solve || "principal";
+        var emptyMsg = "Πληκτρολογήστε το ποσό-στόχο και τα στοιχεία που γνωρίζετε, επιλέξτε τι θα λυθεί και το στοιχείο που λείπει εμφανίζεται εδώ \u2014 χωρίς κουμπί.";
+        var gF = readNums(v, [{ id: "futureValue", label: "Μελλοντική αξία-στόχος", min: 0, allowZero: false }], emptyMsg);
+        if (!gF.ok) return gF;
+        var fv = gF.values.futureValue;
+        var n = Number(v.times) || 12;
+        var p, rate, years, g;
+        if (mode === "principal") {
+          g = readNums(v, [{ id: "rate", label: "Ετήσιο επιτόκιο", min: 0, max: 100 }, { id: "years", label: "Χρόνια", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          rate = g.values.rate; years = g.values.years;
+          p = fv / Math.pow(1 + rate / 100 / n, n * years);
+          return { state: "ok", mode: mode, value: p, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        if (mode === "rate") {
+          g = readNums(v, [{ id: "principal", label: "Αρχικό ποσό", min: 0, allowZero: false }, { id: "years", label: "Χρόνια", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          p = g.values.principal; years = g.values.years;
+          rate = n * (Math.pow(fv / p, 1 / (n * years)) - 1) * 100;
+          return { state: "ok", mode: mode, value: rate, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        g = readNums(v, [{ id: "principal", label: "Αρχικό ποσό", min: 0, allowZero: false }, { id: "rate", label: "Ετήσιο επιτόκιο", min: 0, max: 100 }], emptyMsg);
+        if (!g.ok) return g;
+        p = g.values.principal; rate = g.values.rate;
+        if (rate <= 0) return { state: "invalid", message: "Με μηδενικό επιτόκιο τα χρήματα δεν αυξάνονται ποτέ, οπότε ο χρόνος δεν μπορεί να υπολογιστεί. Εισαγάγετε επιτόκιο πάνω από το μηδέν." };
+        if (fv <= p) return { state: "invalid", message: "Ο στόχος δεν είναι πάνω από το αρχικό ποσό, οπότε δεν υπάρχει χρόνος ανάπτυξης για υπολογισμό. Εισαγάγετε στόχο πάνω από το αρχικό ποσό." };
+        years = Math.log(fv / p) / (n * Math.log(1 + rate / 100 / n));
+        return { state: "ok", mode: mode, value: years, principal: p, rate: rate, years: years, fv: fv, n: n };
+      },
+      format: function (r) { return r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var nText = r.n === 1 ? "μία φορά τον χρόνο" : r.n + " φορές τον χρόνο";
+        var sentence;
+        if (r.mode === "principal") {
+          sentence = "Για να φτάσετε " + fmtNum(r.fv, 2) + " σε " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "χρόνος", "χρόνια") + " με " + fmtPct(r.rate) +
+            " a year,, ανατοκιζόμενο " + nText + ", πρέπει να ξεκινήσετε με " + fmtNum(r.principal, 2) + ".";
+        } else if (r.mode === "rate") {
+          sentence = fmtNum(r.principal, 2) + " αυξάνεται σε " + fmtNum(r.fv, 2) + " σε " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "χρόνος", "χρόνια") +
+            " μόνο αν το ετήσιο επιτόκιο είναι " + fmtPct(r.rate) + ",, ανατοκιζόμενο " + nText + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " χρειάζεται " + fmtNum(r.years, 2) + " χρόνια για να αυξηθεί σε " + fmtNum(r.fv, 2) + " με " + fmtPct(r.rate) +
+            " a year,, ανατοκιζόμενο " + nText + ".";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        if (r.mode === "principal") {
+          renderBar(ctx.bar, r.fv > 0 ? r.principal / r.fv * 100 : 0);
+          ctx.legendA.textContent = "Αρχικό ποσό (το αποτέλεσμά σας): " + fmtNum(r.principal, 2);
+          ctx.legendB.textContent = "Μελλοντική αξία-στόχος: " + fmtNum(r.fv, 2);
+          ctx.bar.setAttribute("aria-label", "Η μπάρα δείχνει το αρχικό ποσό " + fmtNum(r.principal, 2) + " από τη μελλοντική αξία-στόχο " + fmtNum(r.fv, 2));
+        } else {
+          renderBar(ctx.bar, r.fv > 0 ? (r.fv - r.principal) / r.fv * 100 : 0);
+          ctx.legendA.textContent = "Απαιτούμενη ανάπτυξη: " + fmtNum(r.fv - r.principal, 2);
+          ctx.legendB.textContent = "Αρχικό ποσό: " + fmtNum(r.principal, 2);
+          ctx.bar.setAttribute("aria-label", "Η μπάρα δείχνει την απαιτούμενη ανάπτυξη " + fmtNum(r.fv - r.principal, 2) + " από τη μελλοντική αξία-στόχο " + fmtNum(r.fv, 2));
+        }
+        renderTable(ctx.breakBody, [
+          ["Μελλοντική αξία-στόχος", fmtNum(r.fv, 2)],
+          ["Αρχικό ποσό" + (r.mode === "principal" ? " (your result)" : ""), fmtNum(r.principal, 2)],
+          ["Ετήσιο επιτόκιο" + (r.mode === "rate" ? " (your result)" : ""), fmtPct(r.rate)],
+          ["Χρόνια" + (r.mode === "years" ? " (your result)" : ""), fmtNum(r.years, 2)],
+          ["Ανατοκισμός", r.n === 1 ? "Μία φορά τον χρόνο" : r.n + " φορές τον χρόνο"]
+        ]);
+      }
+    };
+ENGINES["compound-withdrawals"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "Αρχικό ποσό", min: 0 }, { id: "rate", label: "Ετήσιο επιτόκιο", min: 0, max: 100 }, { id: "years", label: "Χρόνια", min: 0, allowZero: false, max: 100 }, { id: "withdrawal", label: "Ποσό που βγαίνει κάθε περίοδο", min: 0 }],
+          "Πληκτρολογήστε το αρχικό ποσό, το ετήσιο επιτόκιο, τα χρόνια και το ποσό που βγάζετε και το υπόλοιπο που απομένει εμφανίζεται εδώ \u2014 χωρίς κουμπί.");
+        if (!g.ok) return g;
+        var p = g.values.principal, rate = g.values.rate, years = g.values.years, w = g.values.withdrawal;
+        var n = Number(v.times) || 12;
+        var i = rate / 100 / n, periods = Math.round(n * years);
+        var bal = p, totW = 0, totI = 0, depPeriod = 0, k, interest, taken;
+        for (k = 1; k <= periods; k++) {
+          interest = bal * i; bal += interest; totI += interest;
+          taken = Math.min(w, bal); bal -= taken; totW += taken;
+          if (bal <= 0) { bal = 0; depPeriod = k; break; }
+        }
+        return { state: "ok", value: bal, principal: p, rate: rate, years: years, n: n, withdrawal: w, totW: totW, totI: totI, depPeriod: depPeriod, periods: periods };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var freq = r.n === 1 ? "κάθε χρόνο" : r.n === 2 ? "κάθε εξάμηνο" : r.n === 4 ? "κάθε τρίμηνο" : r.n === 12 ? "κάθε μήνα" : "κάθε περίοδο";
+        var sentence;
+        if (r.depPeriod > 0) {
+          sentence = fmtNum(r.principal, 2) + " με " + fmtPct(r.rate) + " τον χρόνο, βγάζοντας " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", εξαντλείται το έτος " + Math.ceil(r.depPeriod / r.n) + " \u2014 μετά από αυτό δεν μένει τίποτα για ανάληψη. Συνολικά βγάλατε " + fmtNum(r.totW, 2) + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " με " + fmtPct(r.rate) + " τον χρόνο, βγάζοντας " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", απομένουν " + fmtNum(r.value, 2) + " μετά από " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "χρόνος", "χρόνια") +
+            ". Βγάλατε " + fmtNum(r.totW, 2) + " στην πορεία.";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, (r.totI + r.principal) > 0 ? r.totI / (r.totI + r.principal) * 100 : 0);
+        ctx.legendA.textContent = "Τόκος που κερδήθηκε: " + fmtNum(r.totI, 2);
+        ctx.legendB.textContent = "Αρχικό ποσό: " + fmtNum(r.principal, 2);
+        ctx.bar.setAttribute("aria-label", "Η μπάρα δείχνει τον τόκο που κερδήθηκε " + fmtNum(r.totI, 2) + " έναντι αρχικού ποσού " + fmtNum(r.principal, 2));
+        var rows = [
+          ["Αρχικό ποσό", fmtNum(r.principal, 2)],
+          ["Τόκος που κερδήθηκε", fmtNum(r.totI, 2)],
+          ["Σύνολο που βγήκε", fmtNum(r.totW, 2)],
+          ["Τελικό υπόλοιπο (το αποτέλεσμά σας)", fmtNum(r.value, 2)]
+        ];
+        if (r.depPeriod > 0) rows.push(["Τα χρήματα εξαντλούνται", "Έτος " + Math.ceil(r.depPeriod / r.n)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["metabolic-age"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "age", label: "Ηλικία σε χρόνια", min: 10, max: 100 }, { id: "weight", label: "Βάρος σε κιλά", min: 30, max: 300 }, { id: "height", label: "Ύψος σε εκατοστά", min: 100, max: 250 }],
+          "Πληκτρολογήστε την ηλικία, το βάρος και το ύψος σας και η μεταβολική σας ηλικία εμφανίζεται εδώ \u2014 χωρίς κουμπί.");
+        if (!g.ok) return g;
+        var age = g.values.age, w = g.values.weight, h = g.values.height;
+        var sex = v.sex || "male";
+        var bfRaw = (v.bodyfat === undefined || v.bodyfat === null) ? "" : String(v.bodyfat).trim();
+        var bf = null;
+        if (bfRaw !== "") {
+          bf = Number(bfRaw);
+          if (!isFinite(bf) || bf < 1 || bf > 70) return { state: "invalid", message: "Το \u201Cσωματικό λίπος\u201D πρέπει να είναι ποσοστό μεταξύ 1 και 70, ή το πλαίσιο να μείνει κενό. Ελέγξτε το στοιχείο και δοκιμάστε ξανά." };
+        }
+        var c = 10 * w + 6.25 * h + (sex === "female" ? -161 : 5);
+        var bmr, method;
+        if (bf !== null) { bmr = 370 + 21.6 * (w * (1 - bf / 100)); method = "katch"; }
+        else { bmr = c - 5 * age; method = "msj"; }
+        var rawAge = (c - bmr) / 5;
+        var met = roundHalfUp(Math.max(10, Math.min(90, rawAge)), 0);
+        return { state: "ok", value: met, bmr: bmr, age: age, sex: sex, bf: bf, method: method, weight: w, height: h };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var diff = r.value - r.age;
+        var diffText = diff === 0 ? "ίδια με την πραγματική σας ηλικία" :
+          Math.abs(diff) + (Math.abs(diff) === 1 ? " χρόνο " : " χρόνια ") + (diff > 0 ? "μεγαλύτερη από την πραγματική σας ηλικία" : "μικρότερη από την πραγματική σας ηλικία");
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0),
+          sentenceText: "Η καύση ηρεμίας σας (BMR) είναι περίπου " + fmtNum(r.bmr, 0) + " θερμίδες την ημέρα. Στην καμπύλη ηλικίας Mifflin-St Jeor αυτή είναι η καύση ενός ατόμου " +
+            fmtNum(r.value, 0) + " ετών με τη δική σας σωματική διάπλαση, οπότε η μεταβολική σας ηλικία είναι περίπου " + fmtNum(r.value, 0) + " \u2014 " + diffText +
+            ". Είναι μόνο εκτίμηση, όχι ιατρική μέτρηση."
+        });
+        renderBar(ctx.bar, r.value / 90 * 100);
+        ctx.legendA.textContent = "Μεταβολική ηλικία: " + fmtNum(r.value, 0) + " χρόνια";
+        ctx.legendB.textContent = "Η πραγματική σας ηλικία: " + fmtNum(r.age, 0) + " χρόνια";
+        ctx.bar.setAttribute("aria-label", "Η μπάρα δείχνει μεταβολική ηλικία " + fmtNum(r.value, 0) + " σε κλίμακα έως 90 χρόνια");
+        renderTable(ctx.breakBody, [
+          ["Η πραγματική σας ηλικία", fmtNum(r.age, 0) + " χρόνια"],
+          ["Καύση ηρεμίας (BMR)", fmtNum(r.bmr, 0) + " θερμίδες την ημέρα"],
+          ["Μέθοδος BMR", r.method === "katch" ? "Katch-McArdle (χρησιμοποιεί το σωματικό σας λίπος)" : "Εξίσωση Mifflin-St Jeor"],
+          ["Μεταβολική ηλικία (το αποτέλεσμά σας)", fmtNum(r.value, 0) + " χρόνια"],
+          ["Σε σύγκριση με την πραγματική σας ηλικία", diff === 0 ? "Ίδια" : Math.abs(diff) + (Math.abs(diff) === 1 ? " χρόνο " : " χρόνια ") + (diff > 0 ? "older" : "younger")]
+        ]);
+      }
+    };
+

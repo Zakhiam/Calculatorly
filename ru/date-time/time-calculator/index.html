@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">8 часов 15 минут</div>
-        <div class="result-sentence" id="sentence">Время между 09:30 и 17:45 равно 8 часов 15 минут. 09:30 плюс 2 часа 30 минут — это 12:00.</div>
+        <div class="result-sentence" id="sentence">Время между 09:30 и 17:45 — 8 часов 15 минут. 09:30 плюс 2 часов 30 минут — 12:00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,21 +141,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ваш результат, нарисованный</h2>
       <p>Эта полоса и таблица нарисованы из введённых вами чисел выше. Измените число, и они изменятся вместе с ним.</p>
-      <div class="bar" role="img" id="bar" aria-label="Полоса показывает 8 часов 15 минут из полных суток">
+      <div class="bar" role="img" id="bar" aria-label="Полоса показывает 8 часов 15 минут из полного дня">
         <div class="seg-a" style="width:34.38%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Время между двумя моментами: 8 часов 15 минут</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">09:30 плюс 2 часа 30 минут: 12:00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">09:30 плюс 2 часов 30 минут: 12:00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Время между двумя моментами (ваш результат)</td><td class="num">8 часов 15 минут</td></tr>
-            <tr><td>09:30 плюс 2 часа 30 минут</td><td class="num">12:00</td></tr>
-            <tr><td>09:30 минус 2 часа 30 минут</td><td class="num">07:00</td></tr>
+            <tr><td>09:30 плюс 2 часов 30 минут</td><td class="num">12:00</td></tr>
+            <tr><td>09:30 минус 2 часов 30 минут</td><td class="num">07:00</td></tr>
           </tbody>
         </table>
       </div>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Дата и время», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "Время между 09:30 и 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "Добавить"}, "expect": "8 часов 15 минут"}, {"label": "Ночная смена: время между 22:00 и 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "Добавить"}, "expect": "8 часов 30 минут"}, {"label": "То же время дважды: с 12:00 до 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 часов 0 минут"}, {"label": "Пустой ввод: поле времени начала не заполнено", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "Добавить"}, "expect_state": "пусто", "expect_text": "Штат: пусто"}, {"label": "Вне диапазона: 75 минут для добавления", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "Добавить"}, "expect_state": "invalid", "expect_text": "Минут больше 59, нет результата"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "Время между 09:30 и 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect": "8 часов 15 минут"}, {"label": "Ночная смена: время между 22:00 и 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "add"}, "expect": "8 часов 30 минут"}, {"label": "То же время дважды: с 12:00 до 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 часов 0 минут"}, {"label": "Пустой ввод: поле времени начала не заполнено", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect_state": "empty", "expect_text": "Штат: пусто"}, {"label": "Вне диапазона: 75 минут для добавления", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "add"}, "expect_state": "invalid", "expect_text": "Минут больше 59, нет результата"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

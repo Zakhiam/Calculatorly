@@ -100,8 +100,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
-        <div class="result" id="result">ভাড়া নেওয়া $34,604.63 সস্তা</div>
-        <div class="result-sentence" id="sentence">10 বছরে কেনায় খরচ $214,604.63; ভাড়ায় খরচ $180,000.00। দুটি মোট প্রায় 23.63 বছর পর মেলে।</div>
+        <div class="result" id="result">ভাড়া সস্তা $34,604.63</div>
+        <div class="result-sentence" id="sentence">কেনার খরচ $214,604.63 ধরে 10 বছর; ভাড়া খরচ $180,000.00. দুটি মোট প্রায় পরে মিলবে 23.63 বছর।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,23 +141,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: সবচেয়ে দামি মোট $214,604.63-এর সাথে সস্তা মোট $180,000.00">
+      <div class="bar" role="img" id="bar" aria-label="সস্তা মোটের বার $180,000.00 সবচেয়ে দামি মোটের বিপরীতে $214,604.63">
         <div class="seg-a" style="width:83.88%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">সস্তা পছন্দের মোট: $180,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">সবচেয়ে দামি পছন্দের মোট: $214,604.63</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">দামি পছন্দের মোট: $214,604.63</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">আপনার হিসাবের অংশ</th><th scope="col" class="num">মান</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>মাসিক বন্ধক কিস্তি (30 বছরের মেয়াদ)</td><td class="num">$1,288.37</td></tr>
-            <tr><td>10 বছরে কেনার মোট খরচ</td><td class="num">$214,604.63</td></tr>
-            <tr><td>10 বছরে ভাড়ার মোট খরচ</td><td class="num">$180,000.00</td></tr>
-            <tr><td>পার্থক্য</td><td class="num">$34,604.63</td></tr>
-            <tr><td>সমান হওয়ার বছর</td><td class="num">প্রায় 23.63 বছর</td></tr>
+            <tr><td>মাসিক মর্টগেজ পেমেন্ট (30 বছরের মেয়াদ)</td><td class="num">$1,288.37</td></tr>
+            <tr><td>মোট কেনার খরচ 10 বছর</td><td class="num">$214,604.63</td></tr>
+            <tr><td>মোট ভাড়ার খরচ 10 বছর</td><td class="num">$180,000.00</td></tr>
+            <tr><td>Difference</td><td class="num">$34,604.63</td></tr>
+            <tr><td>ব্রেক-ইভেন বছর</td><td class="num">প্রায় 23.63 বছর</td></tr>
           </tbody>
         </table>
       </div>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, টাকা হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "বার", "tests": [{"label": "ভাড়া $1,500, বাড়ি $300,000, জমা $60,000, 5%, 10 বছর", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "ভাড়া নেওয়া $34,604.63 সস্তা"}, {"label": "ভাড়া $2,500, বাড়ি $200,000, জমা $40,000, 4%, 20 বছর", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "কেনা $376,672.53 সস্তা"}, {"label": "ভাড়া $1,200, বাড়ি $150,000, জমা $30,000, 6%, 5 বছর", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "ভাড়া নেওয়া $1,167.64 সস্তা"}, {"label": "খালি লেখা: ভাড়ার ঘর খালি রাখা হয়েছে", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "খালি", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় মান: ভাড়া $50,000, বাড়ি $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "ভাড়া নেওয়া $71,528,875,809.17 সস্তা"}], "fields": ["rent", "price", "জমা", "rate", "years"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "বার", "tests": [{"label": "ভাড়া $1,500, বাড়ি $300,000, জমা $60,000, 5%, 10 বছর", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "ভাড়া সস্তা $34,604.63"}, {"label": "ভাড়া $2,500, বাড়ি $200,000, জমা $40,000, 4%, 20 বছর", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "কেনা সস্তা $376,672.53"}, {"label": "ভাড়া $1,200, বাড়ি $150,000, জমা $30,000, 6%, 5 বছর", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "ভাড়া সস্তা $1,167.64"}, {"label": "খালি লেখা: ভাড়ার ঘর খালি রাখা হয়েছে", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "empty", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় মান: ভাড়া $50,000, বাড়ি $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "ভাড়া সস্তা $71,528,875,809.17"}], "fields": ["rent", "price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

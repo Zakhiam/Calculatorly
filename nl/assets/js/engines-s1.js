@@ -21,10 +21,10 @@ var totalDays = Math.round((asof - dob) / 86400000);
 return { state: "ok", value: y, years: y, months: m, days: d, totalDays: totalDays, totalMonths: y * 12 + m, totalWeeks: Math.floor(totalDays / 7) };
 },
 format: function (r) {
-return r.years + (r.years === 1 ? " jaar, " : " jaren, ") + r.months + (r.months === 1 ? " maand, " : " maanden, ") + r.days + (r.days === 1 ? " dag" : " dagen");
+return r.years + (r.years === 1 ? " jaar, " : " jaar, ") + r.months + (r.months === 1 ? " maand, " : " maanden, ") + r.days + (r.days === 1 ? " dag" : " dagen");
 },
 render: function (ctx, r) {
-var text = r.years + (r.years === 1 ? " jaar, " : " jaren, ") + r.months + (r.months === 1 ? " maand, " : " maanden, ") + r.days + (r.days === 1 ? " dag" : " dagen");
+var text = r.years + (r.years === 1 ? " jaar, " : " jaar, ") + r.months + (r.months === 1 ? " maand, " : " maanden, ") + r.days + (r.days === 1 ? " dag" : " dagen");
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: text,
@@ -63,7 +63,7 @@ resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.sta
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Uw maandelijkse betaling is " + fmtNum(r.value, 2) + " voor het lenen van " + fmtNum(r.borrowed, 2) +
 " (een auto met een prijs van " + fmtNum(r.price, 2) + " min een aanbetaling van " + fmtNum(r.deposit, 2) + ") over " +
-fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " tegen " + fmtNum(r.rate, 2) + "% per jaar, in uw eigen valuta."
+fmtNum(r.years, 0) + " " + pluralWord(r.years, "jaar", "jaren") + " tegen " + fmtNum(r.rate, 2) + "% per jaar, in uw eigen valuta."
 });
 renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
 ctx.legendA.textContent = "Totale rente: " + fmtNum(r.interest, 2);
@@ -199,7 +199,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
-sentenceText: fmtNum(r.principal, 2) + " groeit naar " + fmtNum(r.value, 2) + " in " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+sentenceText: fmtNum(r.principal, 2) + " groeit naar " + fmtNum(r.value, 2) + " in " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "jaar", "jaren") +
 " tegen " + fmtNum(r.rate, 2) + "% per jaar, samengesteld " + (r.n === 1 ? "eenmaal per jaar" : r.n + " keer per jaar") + ", in uw eigen valuta."
 });
 renderBar(ctx.bar, r.value > 0 ? r.interest / r.value * 100 : 0);
@@ -512,7 +512,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Uw maandelijkse betaling is " + fmtNum(r.value, 2) + " voor een lening van " + fmtNum(r.loan, 2) +
-" over " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " tegen " + fmtNum(r.rate, 2) + "% per jaar, in uw eigen valuta."
+" over " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "jaar", "jaren") + " tegen " + fmtNum(r.rate, 2) + "% per jaar, in uw eigen valuta."
 });
 renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
 ctx.legendA.textContent = "Totale rente: " + fmtNum(r.interest, 2);
@@ -553,7 +553,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney(cur, r.value),
 sentenceText: "Uw maandelijkse betaling is " + fmtMoney(cur, r.value) + " voor een lening van " + fmtMoney(cur, r.loan) +
-" over " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " tegen " + fmtNum(r.rate, 2) + "% per jaar."
+" over " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "jaar", "jaren") + " tegen " + fmtNum(r.rate, 2) + "% per jaar."
 });
 renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
 ctx.legendA.textContent = "Totale rente: " + fmtMoney(cur, r.interest);
@@ -644,7 +644,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
-sentenceText: "Uw spaargeld zou waard kunnen zijn " + fmtNum(r.value, 2) + " in " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+sentenceText: "Uw spaargeld zou waard kunnen zijn " + fmtNum(r.value, 2) + " in " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "jaar", "jaren") +
 " als ze groeien met " + fmtNum(r.rate, 2) + "% per jaar en u spaart " + fmtNum(r.monthly, 2) +
 " per maand, in uw eigen valuta. Het groeipercentage is uw eigen aanname, geen belofte."
 });
@@ -737,7 +737,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Bespaar " + fmtNum(r.value, 2) + " per maand voor " + fmtNum(r.months, 0) + " maanden om te bereiken " +
-fmtNum(r.target, 2) + " in " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " tegen " + fmtNum(r.rate, 2) + "% per jaar, in uw eigen valuta."
+fmtNum(r.target, 2) + " in " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "jaar", "jaren") + " tegen " + fmtNum(r.rate, 2) + "% per jaar, in uw eigen valuta."
 });
 renderBar(ctx.bar, r.target > 0 ? r.paid / r.target * 100 : 0);
 ctx.legendA.textContent = "U betaalt in: " + fmtNum(r.paid, 2);
@@ -799,7 +799,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Het totaal is " + fmtNum(r.value, 2) + ": " + fmtNum(r.principal, 2) + " plus " + fmtNum(r.interest, 2) +
-" aan enkelvoudige rente tegen " + fmtNum(r.rate, 2) + "% per jaar gedurende " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + ", in uw eigen valuta."
+" aan enkelvoudige rente tegen " + fmtNum(r.rate, 2) + "% per jaar gedurende " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "jaar", "jaren") + ", in uw eigen valuta."
 });
 renderBar(ctx.bar, r.value > 0 ? r.interest / r.value * 100 : 0);
 ctx.legendA.textContent = "Verdiende rente: " + fmtNum(r.interest, 2);
@@ -1125,3 +1125,668 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+ENGINES["dividend"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "shares", label: "Aantal aandelen", min: 0, allowZero: false }, { id: "price", label: "Aandelenkoers", min: 0, allowZero: false }, { id: "div", label: "Jaarlijks dividend per aandeel", min: 0 }, { id: "divgrowth", label: "Dividendgroei per jaar", min: -90, max: 100 }, { id: "pricegrowth", label: "Koersgroei per jaar", min: -90, max: 100 }, { id: "years", label: "Jaren", min: 0, allowZero: false, max: 50 }, { id: "tax", label: "Dividendbelastingtarief", min: 0, max: 100 }],
+          "Typ de aandelen, de koers, het dividend en de jaren en de projectie verschijnt hier — geen knop om in te drukken.");
+        if (!g.ok) return g;
+        var shares = g.values.shares, price = g.values.price, div = g.values.div;
+        var dg = g.values.divgrowth, pg = g.values.pricegrowth, years = g.values.years, tax = g.values.tax;
+        if (years !== Math.floor(years)) {
+          return { state: "invalid", message: "\"Jaren\" moet een heel aantal jaren zijn, omdat dividenden hier één keer per jaar worden uitgekeerd. Voer een heel getal in." };
+        }
+        var reinvest = (v.reinvest || "reinvest") !== "cash";
+        var startShares = shares, startPrice = price, startValue = shares * price;
+        var totalDiv = 0, finalYearDiv = 0, rows = [];
+        for (var y = 1; y <= years; y++) {
+          var gross = shares * div;
+          var net = gross * (1 - tax / 100);
+          totalDiv += net;
+          finalYearDiv = gross;
+          if (reinvest) shares += net / price;
+          rows.push({ year: y, gross: gross, net: net, sharesEnd: shares });
+          div *= (1 + dg / 100);
+          price *= (1 + pg / 100);
+        }
+        var endValue = shares * price;
+        var yoc = startValue > 0 ? finalYearDiv / startValue * 100 : 0;
+        return { state: "ok", value: endValue, startShares: startShares, startPrice: startPrice, startValue: startValue,
+                 endShares: shares, endPrice: price, totalDiv: totalDiv, finalYearDiv: finalYearDiv, yoc: yoc,
+                 years: years, reinvest: reinvest, tax: tax, rows: rows };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: fmtNum(r.startShares, 2) + " aandelen gekocht voor " + fmtNum(r.startValue, 2) + " zou " + fmtNum(r.value, 2) +
+            " waard kunnen zijn in " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "jaar", "jaren") + ", met onderweg " + fmtNum(r.totalDiv, 2) +
+            " aan dividenden na belasting, in uw eigen valuta. Dividenden en koersen zijn uw eigen aannames, geen belofte."
+        });
+        var growth = r.value - r.startValue;
+        renderBar(ctx.bar, r.value > 0 ? Math.max(0, growth) / r.value * 100 : 0);
+        ctx.legendA.textContent = "Waardegroei: " + fmtNum(growth, 2);
+        ctx.legendB.textContent = "Startwaarde: " + fmtNum(r.startValue, 2);
+        ctx.bar.setAttribute("aria-label", "Balk met een waardegroei van " + fmtNum(growth, 2) + " van de eindwaarde " + fmtNum(r.value, 2));
+        var rows = [
+          ["Startwaarde (" + fmtNum(r.startShares, 2) + " aandelen tegen " + fmtNum(r.startPrice, 2) + ")", fmtNum(r.startValue, 2)],
+          ["Totaal ontvangen dividenden (na belasting)", fmtNum(r.totalDiv, 2)],
+          ["Aandelen aan het einde", fmtNum(r.endShares, 2)],
+          ["Aandelenkoers aan het einde", fmtNum(r.endPrice, 2)],
+          ["Eindwaarde van de portefeuille (uw resultaat)", fmtNum(r.value, 2)],
+          ["Dividendinkomen in het laatste jaar (vóór belasting)", fmtNum(r.finalYearDiv, 2)],
+          ["Rendement op kosten (dividend van het laatste jaar ÷ startwaarde)", fmtPct(r.yoc)]
+        ];
+        r.rows.forEach(function (row) {
+          rows.push(["Jaar " + row.year + " dividend (na belasting)", fmtNum(row.net, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-yield"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "div", label: "Jaarlijks dividend per aandeel", min: 0 }, { id: "price", label: "Aandelenkoers", min: 0, allowZero: false }],
+          "Typ het jaarlijkse dividend per aandeel en de aandelenkoers en het rendement verschijnt hier — geen knop om in te drukken.");
+        if (!g.ok) return g;
+        var div = g.values.div, price = g.values.price;
+        var y = div / price * 100;
+        return { state: "ok", value: y, div: div, price: price, yearly100: div * 100, monthly100: div * 100 / 12 };
+      },
+      format: function (r) { return fmtPct(r.value); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtPct(r.value),
+          sentenceText: "Een dividend van " + fmtNum(r.div, 2) + " per jaar op een aandeel met een koers van " + fmtNum(r.price, 2) +
+            " is een dividendrendement van " + fmtPct(r.value) + ". Honderd aandelen zouden " + fmtNum(r.yearly100, 2) +
+            " per jaar uitkeren, ongeveer " + fmtNum(r.monthly100, 2) + " per maand, in uw eigen valuta."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 10 * 100)));
+        ctx.legendA.textContent = "Dividendrendement: " + fmtPct(r.value);
+        ctx.legendB.textContent = "Aandelenkoers: " + fmtNum(r.price, 2);
+        ctx.bar.setAttribute("aria-label", "Balk met een dividendrendement van " + fmtPct(r.value) + " op een schaal tot 10%");
+        var rows = [
+          ["Jaarlijks dividend per aandeel", fmtNum(r.div, 2)],
+          ["Aandelenkoers", fmtNum(r.price, 2)],
+          ["Dividendrendement (uw resultaat)", fmtPct(r.value)],
+          ["Jaarlijks dividend uit 100 aandelen", fmtNum(r.yearly100, 2)],
+          ["Gemiddeld maandelijks inkomen uit 100 aandelen", fmtNum(r.monthly100, 2)]
+        ];
+        [2, 4, 6, 8, 10].forEach(function (target) {
+          rows.push(["Dividend per aandeel dat nodig is voor een rendement van " + target + "% bij deze koers", fmtNum(r.price * target / 100, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-tax"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "amount", label: "Dividendbedrag", min: 0, allowZero: false }],
+          "Typ het dividendbedrag en kies het land en de tarieven, en de belasting verschijnt hier — geen knop om in te drukken.");
+        if (!g.ok) return g;
+        var amount = g.values.amount;
+        var country = (v.country || "us") === "ca" ? "ca" : "us";
+        if (country === "us") {
+          var rate = Number(v.usrate) || 0;
+          var qualified = (v.ustype || "qualified") !== "nonqualified";
+          var base = amount * rate / 100;
+          var niit = (v.niit || "no") === "yes" ? amount * 0.038 : 0;
+          var tax = base + niit;
+          return { state: "ok", value: tax, country: country, amount: amount, tax: tax, after: amount - tax,
+                   rate: rate, qualified: qualified, niit: niit };
+        }
+        var eligible = String(v.catype || "eligible") !== "noneligible";
+        var crate = Number(v.carate) || 0;
+        var factor = eligible ? 1.38 : 1.15;
+        var taxable = amount * factor;
+        var fed = taxable * crate / 100;
+        var credit = taxable * (eligible ? 0.150198 : 0.090301);
+        var net = Math.max(0, fed - credit);
+        return { state: "ok", value: net, country: country, amount: amount, tax: net, after: amount - net,
+                 eligible: eligible, crate: crate, taxable: taxable, fed: fed, credit: credit };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var rows;
+        if (r.country === "us") {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "De Amerikaanse federale belasting over een " + fmtNum(r.amount, 2) + " " + (r.qualified ? "qualified" : "niet-gekwalificeerd") +
+              " dividend tegen " + fmtNum(r.rate, 2) + "%" + (r.niit > 0 ? ", plus de netto belasting op beleggingsinkomsten van 3.8%," : "") +
+              " is " + fmtNum(r.tax, 2) + ", zodat er " + fmtNum(r.after, 2) + " na belasting overblijft, in Amerikaanse dollars. Staatsbelasting is niet inbegrepen."
+          });
+          rows = [
+            ["Dividendbedrag", fmtNum(r.amount, 2)],
+            ["Dividendtype", r.qualified ? "Gekwalificeerd" : "Niet-gekwalificeerd"],
+            ["Door u gekozen federaal tarief", fmtPct(r.rate)],
+            ["Federale belasting tegen dat tarief", fmtNum(r.amount * r.rate / 100, 2)],
+            ["Netto belasting op beleggingsinkomsten (3.8%)", fmtNum(r.niit, 2)],
+            ["Totale federale belasting (uw resultaat)", fmtNum(r.tax, 2)],
+            ["Dividend dat na belasting overblijft", fmtNum(r.after, 2)]
+          ];
+        } else {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "De Canadese federale belasting over een " + fmtNum(r.amount, 2) + " " + (r.eligible ? "eligible" : "niet in aanmerking komend") +
+              " dividend tegen een federaal marginaal tarief van " + fmtNum(r.crate, 2) + "% is " + fmtNum(r.tax, 2) +
+              " na de federale dividendbelastingkorting, zodat er " + fmtNum(r.after, 2) + " na federale belasting overblijft, in Canadese dollars. Provinciale belasting en de provinciale korting zijn niet inbegrepen."
+          });
+          rows = [
+            ["Dividendbedrag", fmtNum(r.amount, 2)],
+            ["Dividendtype", r.eligible ? "In aanmerking komend" : "Niet in aanmerking komend"],
+            ["Verhoogd (belastbaar) bedrag", fmtNum(r.taxable, 2)],
+            ["Federale belasting vóór de korting", fmtNum(r.fed, 2)],
+            ["Federale dividendbelastingkorting", "\u2212" + fmtNum(r.credit, 2)],
+            ["Netto federale belasting (uw resultaat)", fmtNum(r.tax, 2)],
+            ["Dividend dat na federale belasting overblijft", fmtNum(r.after, 2)]
+          ];
+        }
+        renderBar(ctx.bar, r.amount > 0 ? r.tax / r.amount * 100 : 0);
+        ctx.legendA.textContent = "Belasting: " + fmtNum(r.tax, 2);
+        ctx.legendB.textContent = "U houdt: " + fmtNum(r.after, 2);
+        ctx.bar.setAttribute("aria-label", "Balk met een belasting van " + fmtNum(r.tax, 2) + " van het dividend van " + fmtNum(r.amount, 2));
+        renderTable(ctx.breakBody, rows);
+      },
+      init: function (ctx) {
+        var countryEl = ctx.inputs.country;
+        if (!countryEl) return;
+        var groups = { us: ["ustype", "usrate", "niit"], ca: ["catype", "carate"] };
+        var sync = function () {
+          var c = countryEl.value === "ca" ? "ca" : "us";
+          ["us", "ca"].forEach(function (k) {
+            groups[k].forEach(function (id) {
+              var el = ctx.inputs[id];
+              if (!el) return;
+              var wrap = el.closest ? el.closest(".field") : null;
+              if (wrap) wrap.style.display = (k === c) ? "" : "none";
+            });
+          });
+        };
+        countryEl.addEventListener("change", function () { sync(); if (ctx.rerender) ctx.rerender(); });
+        sync();
+      }
+    };
+    ENGINES["boat-loan"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "Bootprijs", min: 0, allowZero: false },
+          { id: "down", label: "Aanbetaling", min: 0 },
+          { id: "years", label: "Looptijd van de lening (jaren)", min: 0, allowZero: false, max: 30 },
+          { id: "apr", label: "Rentepercentage (JKP)", min: 0, max: 40 }
+        ], "Typ de bootprijs, aanbetaling, looptijd en percentage en het maandbedrag verschijnt hier \u2014 geen knop om in te drukken.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, years = g.values.years, apr = g.values.apr;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "\u201CLooptijd van de lening (jaren)\u201D moet een heel aantal jaren zijn, zoals 5 of 10. Voer een heel getal in." };
+        if (down >= price) return { state: "invalid", message: "De aanbetaling moet lager zijn dan de bootprijs, anders blijft er niets te lenen over. Voer een kleinere aanbetaling in." };
+        if (price > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var s = amortSchedule(loan, apr, years);
+        var totalPayments = s.payment * years * 12;
+        return { state: "ok", value: s.payment, price: price, down: down, loan: loan, years: years, apr: apr,
+                 totalInterest: s.totalInterest, totalPayments: totalPayments, totalCost: down + totalPayments, yearly: s.yearly };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Lenen " + fmtNum(r.loan, 2) + " over " + r.years + pluralWord(r.years, " jaar", " jaren") + " om " + fmtNum(r.apr, 2) + "% kost " + fmtNum(r.value, 2) + " per maand. De rente alleen komt op " + fmtNum(r.totalInterest, 2) + ", dus de boot kost " + fmtNum(r.totalCost, 2) + " alles bij elkaar, inclusief uw aanbetaling."
+        });
+        var ipct = r.totalPayments > 0 ? r.totalInterest / r.totalPayments * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "Rente: " + fmtNum(r.totalInterest, 2);
+        ctx.legendB.textContent = "Lening afgelost: " + fmtNum(r.loan, 2);
+        ctx.bar.setAttribute("aria-label", "Balk die toont dat rente is " + fmtNum(ipct, 1) + " procent van alles wat u aan de kredietverstrekker betaalt");
+        var rows = [
+          ["Bootprijs", fmtNum(r.price, 2)],
+          ["Aanbetaling", fmtNum(r.down, 2)],
+          ["Geleend bedrag", fmtNum(r.loan, 2)],
+          ["Maandbedrag (uw resultaat)", fmtNum(r.value, 2)],
+          ["Totale rente over de lening", fmtNum(r.totalInterest, 2)],
+          ["Totaal van alle betalingen", fmtNum(r.totalPayments, 2)],
+          ["Totale kosten inclusief aanbetaling", fmtNum(r.totalCost, 2)]
+        ];
+        r.yearly.forEach(function (y) { rows.push(["Saldo na jaar " + y.year, fmtNum(y.balance, 2)]); });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["savings-bond"] = {
+      compute: function (v) {
+        var series = (v.series || "i") === "ee" ? "ee" : "i";
+        var g = readNums(v, [
+          { id: "amount", label: "Aankoopbedrag", min: 0, allowZero: false },
+          { id: "rate", label: "Rentepercentage", min: 0, max: 20 },
+          { id: "years", label: "Jaren in bezit", min: 0, allowZero: false, max: 30 }
+        ], "Kies een serie, typ het bedrag, het percentage en hoe lang de obligatie wordt aangehouden en de waarde verschijnt hier \u2014 geen knop om in te drukken.");
+        if (!g.ok) return g;
+        var amount = g.values.amount, rate = g.values.rate, years = g.values.years;
+        var per = years * 2;
+        if (Math.abs(per - Math.round(per)) > 1e-9) return { state: "invalid", message: "\u201CJaren in bezit\u201D moet in hele halve jaren zijn (0.5, 1, 1.5, 2 \u2026) omdat rente op spaarobligaties elke zes maanden wordt toegevoegd. Pas het aan." };
+        if (amount > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var value = amount * Math.pow(1 + rate / 200, per);
+        var guaranteed = false;
+        if (series === "ee" && years >= 20 && value < amount * 2) { value = amount * 2; guaranteed = true; }
+        var redeem = value, penalty = 0;
+        if (years < 5) {
+          redeem = amount * Math.pow(1 + rate / 200, Math.max(0, per - 0.5));
+          if (series === "ee" && years >= 20) redeem = value;
+          penalty = value - redeem;
+        }
+        return { state: "ok", value: value, amount: amount, rate: rate, years: years, series: series,
+                 interest: value - amount, redeem: redeem, penalty: penalty, guaranteed: guaranteed };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var name = r.series === "ee" ? "Series EE" : "Series I";
+        var sentence = "A " + fmtNum(r.amount, 2) + " " + name + " obligatie die verdient " + fmtNum(r.rate, 2) + "% zou waard zijn " + fmtNum(r.value, 2) + " na " + fmtSci(r.years) + pluralWord(r.years, " jaar", " jaren") + " \u2014 " + fmtNum(r.interest, 2) + " daarvan is rente.";
+        if (r.guaranteed) sentence += " Het cijfer gebruikt de garantie van de schatkist dat een Series EE-obligatie na 20 jaar minstens het dubbele van zijn aankoopprijs waard is, omdat het percentage alleen dat niet haalt.";
+        if (r.penalty > 0) sentence += " Eerder verzilveren dan 5 jaar zou de laatste 3 maanden rente kosten, wat " + fmtNum(r.redeem, 2) + " in plaats daarvan.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2), sentenceText: sentence
+        });
+        var ipct = r.value > 0 ? r.interest / r.value * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "Verdiende rente: " + fmtNum(r.interest, 2);
+        ctx.legendB.textContent = "U hebt ingelegd: " + fmtNum(r.amount, 2);
+        ctx.bar.setAttribute("aria-label", "Balk die toont dat rente is " + fmtNum(ipct, 1) + " procent van de waarde van de obligatie");
+        var rows = [
+          ["Obligatieserie", name],
+          ["Aankoopbedrag", fmtNum(r.amount, 2)],
+          ["Gebruikt rentepercentage", fmtNum(r.rate, 2) + "%"],
+          ["Jaren in bezit", fmtSci(r.years)],
+          ["Verdiende rente", fmtNum(r.interest, 2)],
+          ["Huidige waarde (uw resultaat)", fmtNum(r.value, 2)]
+        ];
+        if (r.guaranteed) rows.push(["Verdubbelingsgarantie van 20 jaar toegepast", "Ja \u2014 waarde getild naar " + fmtNum(r.amount * 2, 2)]);
+        if (r.penalty > 0) rows.push(["Waarde bij verzilvering vandaag (3 maanden rente verbeurd)", fmtNum(r.redeem, 2)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["self-employed-mortgage"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "Woningprijs", min: 0, allowZero: false },
+          { id: "down", label: "Aanbetaling", min: 0 },
+          { id: "income", label: "Inkomen uit zelfstandige arbeid (2-jaars gemiddelde)", min: 0, allowZero: false },
+          { id: "debts", label: "Maandelijkse schulden", min: 0 },
+          { id: "rate", label: "Rentepercentage", min: 0, max: 30 },
+          { id: "years", label: "Looptijd van de lening (jaren)", min: 0, allowZero: false, max: 40 }
+        ], "Typ de woningprijs, aanbetaling, uw gemiddelde inkomen uit zelfstandige arbeid, schulden, percentage en looptijd en de betaling en ratio's verschijnen hier \u2014 geen knop om in te drukken.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, income = g.values.income, debts = g.values.debts, rate = g.values.rate, years = g.values.years;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "\u201CLooptijd van de lening (jaren)\u201D moet een heel aantal jaren zijn, zoals 15 of 30. Voer een heel getal in." };
+        if (down >= price) return { state: "invalid", message: "De aanbetaling moet lager zijn dan de woningprijs, anders blijft er niets te lenen over. Voer een kleinere aanbetaling in." };
+        if (price > LIMIT || income > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var pmt = monthlyPayment(loan, rate, years);
+        var mi = income / 12;
+        var front = pmt / mi * 100, back = (pmt + debts) / mi * 100;
+        var maxPmt = Math.min(0.28 * mi, 0.43 * mi - debts);
+        if (maxPmt < 0) maxPmt = 0;
+        var maxLoan = 0;
+        if (maxPmt > 0) {
+          if (rate === 0) maxLoan = maxPmt * years * 12;
+          else { var mr = rate / 100 / 12, n = years * 12; maxLoan = maxPmt * (1 - Math.pow(1 + mr, -n)) / mr; }
+        }
+        return { state: "ok", value: pmt, price: price, down: down, loan: loan, income: income, debts: debts,
+                 rate: rate, years: years, mi: mi, front: front, back: back, maxPmt: maxPmt,
+                 maxLoan: maxLoan, maxPrice: maxLoan + down, within: pmt <= maxPmt + 1e-9 };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var verdict = r.within
+          ? "Die betaling valt binnen de 28/43-richtlijn die kredietverstrekkers algemeen gebruiken."
+          : "Die betaling ligt boven de 28/43-richtlijn die kredietverstrekkers algemeen gebruiken \u2014 op deze cijfers is de grootste betaling binnen de richtlijn " + fmtNum(r.maxPmt, 2) + ", wat een woning rond ondersteunt " + fmtNum(r.maxPrice, 2) + " met uw aanbetaling.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "De betaling over " + fmtNum(r.loan, 2) + " om " + fmtNum(r.rate, 2) + "% over " + r.years + " jaren is " + fmtNum(r.value, 2) + " per maand. Tegenover een gemiddeld maandinkomen van " + fmtNum(r.mi, 2) + " dat is een vooraanratio van " + fmtNum(r.front, 2) + "% en een achteraanratio van " + fmtNum(r.back, 2) + "%. " + verdict
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.back / 43 * 100)));
+        ctx.legendA.textContent = "Achteraanratio: " + fmtNum(r.back, 2) + "%";
+        ctx.legendB.textContent = "Algemene richtlijnlimiet: 43%";
+        ctx.bar.setAttribute("aria-label", "Balk die de achteraanratio toont " + fmtNum(r.back, 2) + " procent tegenover de richtlijnlimiet van 43 procent");
+        renderTable(ctx.breakBody, [
+          ["Woningprijs", fmtNum(r.price, 2)],
+          ["Aanbetaling", fmtNum(r.down, 2)],
+          ["Geleend bedrag", fmtNum(r.loan, 2)],
+          ["Maandbedrag (uw resultaat)", fmtNum(r.value, 2)],
+          ["Gemiddeld maandinkomen (2-jaars gemiddelde \u00F7 12)", fmtNum(r.mi, 2)],
+          ["Vooraanratio (alleen betaling)", fmtNum(r.front, 2) + "%"],
+          ["Achteraanratio (betaling + schulden)", fmtNum(r.back, 2) + "%"],
+          ["Grootste betaling binnen de 28/43-richtlijn", fmtNum(r.maxPmt, 2)],
+          ["Duurste woning binnen de richtlijn (met uw aanbetaling)", fmtNum(r.maxPrice, 2)],
+          ["Binnen de 28/43-richtlijn?", r.within ? "Ja" : "Nee"]
+        ]);
+      }
+    };
+
+    ENGINES["simplify"] = {
+      compute: function (v) {
+        var mode = v.mode || "fraction";
+        var raw = (v.expr == null ? "" : String(v.expr)).trim();
+        if (raw === "") return { state: "empty", message: "Typ hierboven een uitdrukking \u2014 bijvoorbeeld 36/48, 7/4, 12:18 of 2x+3x \u2014 en de vereenvoudigde vorm verschijnt hier. Kies eerst wat voor uitdrukking het is." };
+        function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+        var result = null, steps = [], barPct = 100, kindLabel = "";
+        var i, m;
+        if (mode === "fraction" || mode === "mixed") {
+          m = raw.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+          var single = raw.match(/^(-?\d+)$/);
+          if (!m && !single) return { state: "invalid", message: "\u201C" + raw + "\u201D is geen breuk die deze tool kan lezen. Gebruik de vorm teller/noemer met hele getallen, zoals 36/48." };
+          var num = single ? parseInt(single[1], 10) : parseInt(m[1], 10);
+          var den = single ? 1 : parseInt(m[2], 10);
+          if (den === 0) return { state: "invalid", message: "De noemer van een breuk kan geen 0 zijn \u2014 delen door nul heeft geen antwoord. Verander het noemergetal." };
+          var d = gcd(num, den);
+          var rn = num / d, rd = den / d;
+          steps.push("De grootste gemene deler van " + Math.abs(num) + " en " + den + " is " + d + ".");
+          if (d > 1) steps.push("Deel teller en noemer door " + d + ": " + num + " \u00F7 " + d + " = " + rn + " en " + den + " \u00F7 " + d + " = " + rd + ".");
+          else steps.push("Teller en noemer delen geen gemeenschappelijke factor groter dan 1, dus de breuk staat al in zijn kleinste termen.");
+          if (mode === "fraction") {
+            result = rd === 1 ? String(rn) : rn + "/" + rd;
+            barPct = rd !== 0 ? Math.max(0, Math.min(100, rn / rd * 100)) : 100;
+            kindLabel = "Breuk";
+          } else {
+            kindLabel = "Gemengd getal";
+            if (rd === 1) { result = String(rn); steps.push("De noemer deelt de teller exact, dus het antwoord is het hele getal " + rn + "."); }
+            else if (Math.abs(rn) < rd) { result = rn + "/" + rd; steps.push("De teller is kleiner dan de noemer, dus het blijft een echte breuk: " + result + "."); }
+            else {
+              var whole = Math.trunc(rn / rd), rem = Math.abs(rn) % rd;
+              result = whole + " " + rem + "/" + rd;
+              steps.push("Deel " + rn + " door " + rd + ": dat is " + whole + " geheel met " + rem + " over, wat het gemengde getal geeft " + result + ".");
+              barPct = Math.max(0, Math.min(100, (rn / rd - Math.floor(rn / rd)) * 100));
+            }
+            if (mode === "mixed" && rd !== 1 && Math.abs(rn) >= rd) { /* bar set above */ }
+            else if (mode === "mixed") barPct = Math.max(0, Math.min(100, rn / rd * 100));
+          }
+        } else if (mode === "ratio") {
+          var parts = raw.split(":");
+          if (parts.length !== 2) return { state: "invalid", message: "\u201C" + raw + "\u201D is geen verhouding die deze tool kan lezen. Gebruik de vorm a:b, zoals 12:18." };
+          var a = parseFloat(parts[0]), b = parseFloat(parts[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(parts[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(parts[1]).trim()) || !isFinite(a) || !isFinite(b)) return { state: "invalid", message: "\u201C" + raw + "\u201D is geen verhouding die deze tool kan lezen. Beide kanten van a:b moeten getallen zijn, zoals 12:18." };
+          if (b === 0) return { state: "invalid", message: "Het tweede getal van een verhouding kan geen 0 zijn. Verander het." };
+          if (a < 0 || b < 0) return { state: "invalid", message: "Deze verhoudingstool werkt met positieve getallen. Verwijder het minteken." };
+          var scale = 1;
+          while ((Math.abs(a * scale - Math.round(a * scale)) > 1e-9 || Math.abs(b * scale - Math.round(b * scale)) > 1e-9) && scale < 1e6) scale *= 10;
+          var ai = Math.round(a * scale), bi = Math.round(b * scale);
+          var g2 = gcd(ai, bi);
+          if (scale > 1) steps.push("Vermenigvuldig beide kanten met " + scale + " om de decimalen weg te werken: " + ai + ":" + bi + ".");
+          steps.push("De grootste gemene deler van " + ai + " en " + bi + " is " + g2 + ".");
+          if (g2 > 1) steps.push("Deel beide kanten door " + g2 + ": " + ai + " \u00F7 " + g2 + " = " + (ai / g2) + " en " + bi + " \u00F7 " + g2 + " = " + (bi / g2) + ".");
+          result = (ai / g2) + ":" + (bi / g2);
+          barPct = (ai + bi) > 0 ? ai / (ai + bi) * 100 : 100;
+          kindLabel = "Verhouding";
+        } else {
+          kindLabel = "Algebra";
+          var slash = raw.match(/^([+-]?[^\/]+)\/(\d+)$/);
+          if (slash) {
+            var tm = slash[1].trim().match(/^(\d+(?:\.\d+)?)?([a-zA-Z]+)$/);
+            if (!tm) return { state: "invalid", message: "\u201C" + raw + "\u201D is geen algebra\u00EFsche breuk die deze tool kan lezen. Gebruik de vorm 6x/9 \u2014 een term over een heel getal." };
+            var coef = tm[1] === undefined || tm[1] === "" ? 1 : parseFloat(tm[1]);
+            var vars = tm[2], dn = parseInt(slash[2], 10);
+            if (dn === 0) return { state: "invalid", message: "De noemer van een breuk kan geen 0 zijn. Verander hem." };
+            if (Math.abs(coef - Math.round(coef)) > 1e-9) return { state: "invalid", message: "Deze tool vereenvoudigt coëfficiënten met hele getallen. Gebruik een heel getal vóór de variabele." };
+            var ci = Math.round(coef), gg = gcd(ci, dn);
+            steps.push("De grootste gemene deler van " + ci + " en " + dn + " is " + gg + ".");
+            if (gg > 1) steps.push("Deel de coëfficiënt en de noemer door " + gg + ": " + ci + " \u00F7 " + gg + " = " + (ci / gg) + " en " + dn + " \u00F7 " + gg + " = " + (dn / gg) + ".");
+            result = (dn / gg) === 1 ? (ci / gg) + vars : (ci / gg) + vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) !== 1) result = vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) === 1) result = vars;
+          } else {
+            var tokens = raw.replace(/\s+/g, "").match(/[+-]?[^+-]+/g);
+            if (!tokens) return { state: "invalid", message: "\u201C" + raw + "\u201D is geen uitdrukking die deze tool kan lezen. Gebruik termen zoals 2x+3x of 10x-4x." };
+            var groups = {}, order = [], bad = null;
+            for (i = 0; i < tokens.length; i++) {
+              var tk = tokens[i], sign = 1;
+              if (tk.charAt(0) === "+") tk = tk.slice(1);
+              else if (tk.charAt(0) === "-") { sign = -1; tk = tk.slice(1); }
+              var mm = tk.match(/^(\d+(?:\.\d+)?)?([a-zA-Z]*)$/);
+              if (!mm || (mm[1] === undefined && mm[2] === "")) { bad = tokens[i]; break; }
+              var cf = mm[1] === undefined || mm[1] === "" ? 1 : parseFloat(mm[1]);
+              var key = mm[2] || "";
+              if (!(key in groups)) { groups[key] = 0; order.push(key); }
+              groups[key] += sign * cf;
+            }
+            if (bad !== null) return { state: "invalid", message: "\u201C" + raw + "\u201D is geen uitdrukking die deze tool kan lezen. Gebruik eenvoudige termen zoals 2x+3x, 10x-4x of 3x+2y \u2014 \u00E9\u00E9n variabele per term, geen haakjes of machten." };
+            var keys = order.filter(function (k) { return Math.abs(groups[k]) > 1e-12; });
+            keys.sort(function (x, y) { if (x === "") return 1; if (y === "") return -1; return x < y ? -1 : 1; });
+            if (!keys.length) result = "0";
+            else {
+              result = keys.map(function (k, ix) {
+                var c = groups[k], ac = Math.abs(c);
+                var term = k === "" ? fmtSci(ac) : (ac === 1 ? k : fmtSci(ac) + k);
+                if (ix === 0) return (c < 0 ? "-" : "") + term;
+                return (c < 0 ? " - " : " + ") + term;
+              }).join("");
+            }
+            var combined = order.filter(function (k) { return true; }).length;
+            steps.push("Groepeer de gelijke termen \u2014 termen met exact hetzelfde variabeledeel.");
+            steps.push("Tel de coëfficiënten binnen elke groep op en behoud het variabeledeel ongewijzigd.");
+            if (keys.length < combined) steps.push("Groepen die tot nul optellen, vallen volledig weg.");
+          }
+          barPct = 100;
+        }
+        return { state: "ok", value: result, result: result, steps: steps, barPct: barPct, kindLabel: kindLabel, typed: raw };
+      },
+      format: function (r) { return r.result; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.result,
+          sentenceText: r.typed + " vereenvoudigt naar " + r.result + ". De stappen hieronder tonen precies hoe hij daar komt \u2014 niets wordt afgerond of verborgen."
+        });
+        renderBar(ctx.bar, r.barPct);
+        ctx.legendA.textContent = "Vereenvoudigd: " + r.result;
+        ctx.legendB.textContent = "U typte: " + r.typed;
+        ctx.bar.setAttribute("aria-label", "Balk voor het vereenvoudigde resultaat " + r.result);
+        var rows = r.steps.map(function (s, ix) { return ["Stap " + (ix + 1), s]; });
+        rows.push([r.kindLabel + " in kleinste termen (uw resultaat)", r.result]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+ENGINES["iul-compound-interest"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "Startbedrag", min: 0 }, { id: "contribution", label: "Jaarlijkse bijdrage", min: 0 }, { id: "years", label: "Jaren", min: 0, allowZero: false, max: 100 }, { id: "index", label: "Verondersteld jaarlijks indexrendement", min: -100, max: 100 }, { id: "cap", label: "Maximum", min: 0, max: 100 }, { id: "floor", label: "Bodem", min: 0, max: 100 }, { id: "participation", label: "Deelnamepercentage", min: 0, max: 1000 }],
+          "Typ het startbedrag, de jaarlijkse bijdrage, de jaren en de bijschrijvingsregels en de geïllustreerde waarde verschijnt hier \u2014 geen knop om in te drukken.");
+        if (!g.ok) return g;
+        var p = g.values.principal, contrib = g.values.contribution, years = g.values.years;
+        var idx = g.values.index, cap = g.values.cap, floor = g.values.floor, part = g.values.participation;
+        if (floor > cap) return { state: "invalid", message: "De bodem kan niet boven het maximum liggen. Verlaag de bodem of verhoog het maximum en de illustratie verschijnt hier." };
+        var credited = Math.min(cap, Math.max(floor, idx * part / 100));
+        var fullYears = Math.floor(years), frac = years - fullYears;
+        var bal = p, paidIn = p, y;
+        for (y = 0; y < fullYears; y++) { bal = bal * (1 + credited / 100) + contrib; paidIn += contrib; }
+        if (frac > 0) { bal = bal * (1 + credited / 100 * frac) + contrib * frac; paidIn += contrib * frac; }
+        return { state: "ok", value: bal, principal: p, contrib: contrib, years: years, credited: credited, paidIn: paidIn, growth: bal - paidIn };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Met een bijgeschreven rente van " + fmtPct(r.credited) + " per jaar, " + fmtNum(r.principal, 2) + " plus " + fmtNum(r.contrib, 2) +
+            " per jaar groeit naar " + fmtNum(r.value, 2) + " in " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "jaar", "jaren") +
+            ". Dit is een illustratie van hoe indexbijschrijving werkt \u2014 geen polisofferte en geen verzekeringsadvies."
+        });
+        renderBar(ctx.bar, r.value > 0 ? r.growth / r.value * 100 : 0);
+        ctx.legendA.textContent = "Bijgeschreven groei: " + fmtNum(r.growth, 2);
+        ctx.legendB.textContent = "Geld dat u hebt ingelegd: " + fmtNum(r.paidIn, 2);
+        ctx.bar.setAttribute("aria-label", "Balk met bijgeschreven groei " + fmtNum(r.growth, 2) + " van de eindwaarde " + fmtNum(r.value, 2));
+        renderTable(ctx.breakBody, [
+          ["Startbedrag", fmtNum(r.principal, 2)],
+          ["Toegevoegde bijdragen", fmtNum(r.paidIn - r.principal, 2)],
+          ["Totaal dat u hebt ingelegd", fmtNum(r.paidIn, 2)],
+          ["Bijgeschreven groei", fmtNum(r.growth, 2)],
+          ["Bijgeschreven rente per jaar", fmtPct(r.credited)],
+          ["Eindwaarde (uw resultaat)", fmtNum(r.value, 2)]
+        ]);
+      }
+    };
+ENGINES["reverse-compound-interest"] = {
+      compute: function (v) {
+        var mode = v.solve || "principal";
+        var emptyMsg = "Typ het doelbedrag en de cijfers die u kent, kies wat u wilt oplossen, en het ontbrekende cijfer verschijnt hier \u2014 geen knop om in te drukken.";
+        var gF = readNums(v, [{ id: "futureValue", label: "Toekomstige doelwaarde", min: 0, allowZero: false }], emptyMsg);
+        if (!gF.ok) return gF;
+        var fv = gF.values.futureValue;
+        var n = Number(v.times) || 12;
+        var p, rate, years, g;
+        if (mode === "principal") {
+          g = readNums(v, [{ id: "rate", label: "Jaarlijkse rente", min: 0, max: 100 }, { id: "years", label: "Jaren", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          rate = g.values.rate; years = g.values.years;
+          p = fv / Math.pow(1 + rate / 100 / n, n * years);
+          return { state: "ok", mode: mode, value: p, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        if (mode === "rate") {
+          g = readNums(v, [{ id: "principal", label: "Startbedrag", min: 0, allowZero: false }, { id: "years", label: "Jaren", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          p = g.values.principal; years = g.values.years;
+          rate = n * (Math.pow(fv / p, 1 / (n * years)) - 1) * 100;
+          return { state: "ok", mode: mode, value: rate, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        g = readNums(v, [{ id: "principal", label: "Startbedrag", min: 0, allowZero: false }, { id: "rate", label: "Jaarlijkse rente", min: 0, max: 100 }], emptyMsg);
+        if (!g.ok) return g;
+        p = g.values.principal; rate = g.values.rate;
+        if (rate <= 0) return { state: "invalid", message: "Met een rente van nul groeit het geld nooit, dus de tijd kan niet worden berekend. Voer een rente boven nul in." };
+        if (fv <= p) return { state: "invalid", message: "Het doel ligt niet boven het startbedrag, dus er is geen groeitijd om te berekenen. Voer een doel boven het startbedrag in." };
+        years = Math.log(fv / p) / (n * Math.log(1 + rate / 100 / n));
+        return { state: "ok", mode: mode, value: years, principal: p, rate: rate, years: years, fv: fv, n: n };
+      },
+      format: function (r) { return r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var nText = r.n === 1 ? "eenmaal per jaar" : r.n + " keer per jaar";
+        var sentence;
+        if (r.mode === "principal") {
+          sentence = "Om " + fmtNum(r.fv, 2) + " in " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "jaar", "jaren") + " tegen " + fmtPct(r.rate) +
+            " per jaar, samengesteld " + nText + ", moet u beginnen met " + fmtNum(r.principal, 2) + ".";
+        } else if (r.mode === "rate") {
+          sentence = fmtNum(r.principal, 2) + " groeit naar " + fmtNum(r.fv, 2) + " in " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "jaar", "jaren") +
+            " alleen als de jaarlijkse rente gelijk is aan " + fmtPct(r.rate) + ", samengesteld " + nText + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " heeft " + fmtNum(r.years, 2) + " jaren om te groeien naar " + fmtNum(r.fv, 2) + " tegen " + fmtPct(r.rate) +
+            " per jaar, samengesteld " + nText + ".";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        if (r.mode === "principal") {
+          renderBar(ctx.bar, r.fv > 0 ? r.principal / r.fv * 100 : 0);
+          ctx.legendA.textContent = "Startbedrag (uw resultaat): " + fmtNum(r.principal, 2);
+          ctx.legendB.textContent = "Toekomstige doelwaarde: " + fmtNum(r.fv, 2);
+          ctx.bar.setAttribute("aria-label", "Balk met het startbedrag " + fmtNum(r.principal, 2) + " van de toekomstige doelwaarde " + fmtNum(r.fv, 2));
+        } else {
+          renderBar(ctx.bar, r.fv > 0 ? (r.fv - r.principal) / r.fv * 100 : 0);
+          ctx.legendA.textContent = "Benodigde groei: " + fmtNum(r.fv - r.principal, 2);
+          ctx.legendB.textContent = "Startbedrag: " + fmtNum(r.principal, 2);
+          ctx.bar.setAttribute("aria-label", "Balk met benodigde groei " + fmtNum(r.fv - r.principal, 2) + " van de toekomstige doelwaarde " + fmtNum(r.fv, 2));
+        }
+        renderTable(ctx.breakBody, [
+          ["Toekomstige doelwaarde", fmtNum(r.fv, 2)],
+          ["Startbedrag" + (r.mode === "principal" ? " (uw resultaat)" : ""), fmtNum(r.principal, 2)],
+          ["Jaarlijkse rente" + (r.mode === "rate" ? " (uw resultaat)" : ""), fmtPct(r.rate)],
+          ["Jaren" + (r.mode === "years" ? " (uw resultaat)" : ""), fmtNum(r.years, 2)],
+          ["Samengestelde rente", r.n === 1 ? "Eenmaal per jaar" : r.n + " keer per jaar"]
+        ]);
+      }
+    };
+ENGINES["compound-withdrawals"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "Startbedrag", min: 0 }, { id: "rate", label: "Jaarlijkse rente", min: 0, max: 100 }, { id: "years", label: "Jaren", min: 0, allowZero: false, max: 100 }, { id: "withdrawal", label: "Bedrag dat elke periode wordt opgenomen", min: 0 }],
+          "Typ het startbedrag, de jaarlijkse rente, de jaren en het bedrag dat u opneemt en het resterende saldo verschijnt hier \u2014 geen knop om in te drukken.");
+        if (!g.ok) return g;
+        var p = g.values.principal, rate = g.values.rate, years = g.values.years, w = g.values.withdrawal;
+        var n = Number(v.times) || 12;
+        var i = rate / 100 / n, periods = Math.round(n * years);
+        var bal = p, totW = 0, totI = 0, depPeriod = 0, k, interest, taken;
+        for (k = 1; k <= periods; k++) {
+          interest = bal * i; bal += interest; totI += interest;
+          taken = Math.min(w, bal); bal -= taken; totW += taken;
+          if (bal <= 0) { bal = 0; depPeriod = k; break; }
+        }
+        return { state: "ok", value: bal, principal: p, rate: rate, years: years, n: n, withdrawal: w, totW: totW, totI: totI, depPeriod: depPeriod, periods: periods };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var freq = r.n === 1 ? "elk jaar" : r.n === 2 ? "elk halfjaar" : r.n === 4 ? "elk kwartaal" : r.n === 12 ? "elke maand" : "elke periode";
+        var sentence;
+        if (r.depPeriod > 0) {
+          sentence = fmtNum(r.principal, 2) + " tegen " + fmtPct(r.rate) + " per jaar, met opname van " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", is op in jaar " + Math.ceil(r.depPeriod / r.n) + " \u2014 daarna is er niets meer om op te nemen. In totaal hebt u opgenomen " + fmtNum(r.totW, 2) + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " tegen " + fmtPct(r.rate) + " per jaar, met opname van " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", laat " + fmtNum(r.value, 2) + " na " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "jaar", "jaren") +
+            ". U hebt opgenomen " + fmtNum(r.totW, 2) + " onderweg.";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, (r.totI + r.principal) > 0 ? r.totI / (r.totI + r.principal) * 100 : 0);
+        ctx.legendA.textContent = "Verdiende rente: " + fmtNum(r.totI, 2);
+        ctx.legendB.textContent = "Startbedrag: " + fmtNum(r.principal, 2);
+        ctx.bar.setAttribute("aria-label", "Balk met verdiende rente " + fmtNum(r.totI, 2) + " tegen een startbedrag van " + fmtNum(r.principal, 2));
+        var rows = [
+          ["Startbedrag", fmtNum(r.principal, 2)],
+          ["Verdiende rente", fmtNum(r.totI, 2)],
+          ["Totaal opgenomen", fmtNum(r.totW, 2)],
+          ["Eindsaldo (uw resultaat)", fmtNum(r.value, 2)]
+        ];
+        if (r.depPeriod > 0) rows.push(["Geld raakt op", "Jaar " + Math.ceil(r.depPeriod / r.n)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["metabolic-age"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "age", label: "Leeftijd in jaren", min: 10, max: 100 }, { id: "weight", label: "Gewicht in kilogrammen", min: 30, max: 300 }, { id: "height", label: "Lengte in centimeters", min: 100, max: 250 }],
+          "Typ uw leeftijd, gewicht en lengte en uw metabole leeftijd verschijnt hier \u2014 geen knop om in te drukken.");
+        if (!g.ok) return g;
+        var age = g.values.age, w = g.values.weight, h = g.values.height;
+        var sex = v.sex || "male";
+        var bfRaw = (v.bodyfat === undefined || v.bodyfat === null) ? "" : String(v.bodyfat).trim();
+        var bf = null;
+        if (bfRaw !== "") {
+          bf = Number(bfRaw);
+          if (!isFinite(bf) || bf < 1 || bf > 70) return { state: "invalid", message: "\u201CLichaamsvet\u201D moet een percentage tussen 1 en 70 zijn, of het vak leeg gelaten. Controleer het cijfer en probeer het opnieuw." };
+        }
+        var c = 10 * w + 6.25 * h + (sex === "female" ? -161 : 5);
+        var bmr, method;
+        if (bf !== null) { bmr = 370 + 21.6 * (w * (1 - bf / 100)); method = "katch"; }
+        else { bmr = c - 5 * age; method = "msj"; }
+        var rawAge = (c - bmr) / 5;
+        var met = roundHalfUp(Math.max(10, Math.min(90, rawAge)), 0);
+        return { state: "ok", value: met, bmr: bmr, age: age, sex: sex, bf: bf, method: method, weight: w, height: h };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var diff = r.value - r.age;
+        var diffText = diff === 0 ? "hetzelfde als uw echte leeftijd" :
+          Math.abs(diff) + (Math.abs(diff) === 1 ? " jaar " : " jaren ") + (diff > 0 ? "ouder dan uw echte leeftijd" : "jonger dan uw echte leeftijd");
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0),
+          sentenceText: "Uw rustverbranding (BMR) is ongeveer " + fmtNum(r.bmr, 0) + " calorieën per dag. Op de leeftijdscurve van Mifflin-St Jeor is dat de verbranding van een " +
+            fmtNum(r.value, 0) + "-jarige met uw bouw, dus uw metabole leeftijd is ongeveer " + fmtNum(r.value, 0) + " \u2014 " + diffText +
+            ". Het is slechts een schatting, geen medische meting."
+        });
+        renderBar(ctx.bar, r.value / 90 * 100);
+        ctx.legendA.textContent = "Metabole leeftijd: " + fmtNum(r.value, 0) + " jaren";
+        ctx.legendB.textContent = "Uw echte leeftijd: " + fmtNum(r.age, 0) + " jaren";
+        ctx.bar.setAttribute("aria-label", "Balk met metabole leeftijd " + fmtNum(r.value, 0) + " op een schaal tot 90 jaar");
+        renderTable(ctx.breakBody, [
+          ["Uw echte leeftijd", fmtNum(r.age, 0) + " jaren"],
+          ["Rustverbranding (BMR)", fmtNum(r.bmr, 0) + " calorieën per dag"],
+          ["BMR-methode", r.method === "katch" ? "Katch-McArdle (gebruikt uw lichaamsvet)" : "Mifflin-St Jeor-vergelijking"],
+          ["Metabole leeftijd (uw resultaat)", fmtNum(r.value, 0) + " jaren"],
+          ["Vergeleken met uw echte leeftijd", diff === 0 ? "Hetzelfde" : Math.abs(diff) + (Math.abs(diff) === 1 ? " jaar " : " jaren ") + (diff > 0 ? "ouder" : "jonger")]
+        ]);
+      }
+    };
+

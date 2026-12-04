@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">$7.25</div>
-        <div class="result-sentence" id="sentence">Bij een aankoop van $100.00 in Californië bedraagt ​​de basisbelasting $7.25,, dus het totaal is $107.25.. De provinciale en toeristenbelasting kan hoger oplopen.</div>
+        <div class="result-sentence" id="sentence">Op een $100.00 aankoop in California de basisomzetbelasting is $7.25, dus het totaal is $107.25. County- en stadsbelasting kunnen meer toevoegen.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,12 +129,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk die de basisbelasting weergeeft van het totaal te betalen bedrag">
+      <div class="bar" role="img" id="bar" aria-label="Balk met de basisomzetbelasting van het totaal te betalen bedrag">
         <div class="seg-a" style="width:6.76%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Basisbelasting: $7.25</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Basisomzetbelasting: $7.25</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Prijs vóór belasting: $100.00</span></span>
       </div>
       <div class="table-scroll">
@@ -142,8 +142,8 @@
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Prijs vóór belasting</td><td class="num">$100.00</td></tr>
-            <tr><td>Basistarief in Californië</td><td class="num">7.250%</td></tr>
-            <tr><td>Basis omzetbelasting (uw resultaat)</td><td class="num">$7.25</td></tr>
+            <tr><td>Basistarief in California</td><td class="num">7.250%</td></tr>
+            <tr><td>Basisomzetbelasting (uw resultaat)</td><td class="num">$7.25</td></tr>
             <tr><td>Totaal te betalen</td><td class="num">$107.25</td></tr>
           </tbody>
         </table>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Geld, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-tafel", "tests": [{"label": "$100 in Californië (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 in Texas (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 in Oregon (geen omzetbelasting)", "inputs": {"price": "100", "state": "of"}, "expect": "$0.00"}, {"label": "$100 in Ontario, Canada (13%)", "inputs": {"price": "100", "state": "op"}, "expect": "$13.00"}, {"label": "Lege invoer: prijs leeg gelaten", "inputs": {"price": "", "state": "ca"}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}], "fields": ["prijs", "state"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-tafel", "tests": [{"label": "$100 in Californië (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 in Texas (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 in Oregon (geen omzetbelasting)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "$100 in Ontario, Canada (13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "Lege invoer: prijs leeg gelaten", "inputs": {"price": "", "state": "ca"}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}], "fields": ["price", "state"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificat ✓</div>
         <div class="result-label">Rezultat</div>
         <div class="result" id="result">8 ore 15 minute</div>
-        <div class="result-sentence" id="sentence">Timpul dintre 09:30 și 17:45 este 8 ore 15 minute. 09:30 plus 2 ore 30 minute este 12:00.</div>
+        <div class="result-sentence" id="sentence">Timpul dintre 09:30 și 17:45 este 8 ore 15 minute. 09:30 plus 2 ore 30 de minute este 12:00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -146,14 +146,14 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Timp între cele două ore: 8 ore 15 minute</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Timpul dintre cele două ore: 8 ore 15 minute</span></span>
         <span><span class="swatch b"></span><span id="legend-b">09:30 plus 2 ore 30 de minute: 12:00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partea din suma ta</th><th scope="col" class="num">Valoare</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Timp între cele două ore (rezultatul tău)</td><td class="num">8 ore 15 minute</td></tr>
+            <tr><td>Timpul dintre cele două ore (rezultatul tău)</td><td class="num">8 ore 15 minute</td></tr>
             <tr><td>09:30 plus 2 ore 30 de minute</td><td class="num">12:00</td></tr>
             <tr><td>09:30 minus 2 ore 30 de minute</td><td class="num">07:00</td></tr>
           </tbody>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Dată și oră, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "Timp între 09:30 și 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "adaugă"}, "expect": "8 ore 15 minute"}, {"label": "Tura de noapte: timpul între 22:00 și 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "adaugă"}, "expect": "8 ore 30 de minute"}, {"label": "Același timp de două ori: 12:00 la 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "scade"}, "expect": "0 ore 0 minute"}, {"label": "Intrare goală: caseta orei de început lăsată goală", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "adaugă"}, "expect_state": "gol", "expect_text": "Statul: gol"}, {"label": "În afara intervalului: 75 de minute de adăugat", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "adaugă"}, "expect_state": "nevalid", "expect_text": "Minute peste 59, fără rezultat"}], "fields": ["start", "sfârșit", "ore", "minute", "direcție"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "Timp între 09:30 și 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect": "8 ore 15 minute"}, {"label": "Tura de noapte: timpul între 22:00 și 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "add"}, "expect": "8 ore 30 de minute"}, {"label": "Același timp de două ori: 12:00 la 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 ore 0 minute"}, {"label": "Intrare goală: caseta orei de început lăsată goală", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect_state": "empty", "expect_text": "Statul: gol"}, {"label": "În afara intervalului: 75 de minute de adăugat", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "add"}, "expect_state": "invalid", "expect_text": "Minute peste 59, fără rezultat"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

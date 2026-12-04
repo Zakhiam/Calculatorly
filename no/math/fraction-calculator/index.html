@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">5/6</div>
-        <div class="result-sentence" id="sentence">1/2 + 1/3 = 5/6 (omtrent 0.83 som en desimal).</div>
+        <div class="result-sentence" id="sentence">1/2 + 1/3 = 5/6 (ca 0.83 som en desimal).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Søyle som viser svaret 5/6 som en andel av 1">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser svaret 5/6 som andel av 1">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
@@ -198,6 +198,7 @@
         <li><a href="/no/math/scientific-calculator/">Vitenskapelig kalkulator<span class="d">Tren krefter, røtter, logger og trig i én kalkulator.</span><span class="u mono">calculatorly.online/math/scientific-calculator/</span></a></li>
         <li><a href="/no/math/standard-deviation-calculator/">Standardavvikskalkulator<span class="d">Regn ut standardavviket til et sett med tall.</span><span class="u mono">calculatorly.online/math/standard-deviation-calculator/</span></a></li>
         <li><a href="/no/math/percentage-increase-decrease-calculator/">Kalkulator for prosentvis økning/redusering<span class="d">Regn ut prosentvis økning eller reduksjon mellom to verdier.</span><span class="u mono">calculatorly.online/math/percentage-increase-decrease-calculator/</span></a></li>
+        <li><a href="/no/math/simplify-calculator/">Forenklingskalkulator<span class="d">Forenkle brøker, forhold og enkle algebrauttrykk.</span><span class="u mono">calculatorly.online/math/simplify-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -238,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Math-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "brøkdel", "chart": "bar-bord", "tests": [{"label": "1/2 + 1/3", "inputs": {"n1": "1", "d1": "2", "op": "legge til", "n2": "1", "d2": "3"}, "expect": "5/6"}, {"label": "3/4 - 1/4", "inputs": {"n1": "3", "d1": "4", "op": "trekke fra", "n2": "1", "d2": "4"}, "expect": "1/2"}, {"label": "2/3 x 3/4", "inputs": {"n1": "2", "d1": "3", "op": "multiplisere", "n2": "3", "d2": "4"}, "expect": "1/2"}, {"label": "1/2 delt på 1/4", "inputs": {"n1": "1", "d1": "2", "op": "dele", "n2": "1", "d2": "4"}, "expect": "2"}, {"label": "Tom inntasting: den første øverste nummerboksen er tom", "inputs": {"n1": "", "d1": "2", "op": "legge til", "n2": "1", "d2": "3"}, "expect_state": "tømme", "expect_text": "Tilstand: tom"}], "fields": ["n1", "d1", "op", "n2", "d2"]}</script>
+    <script type="application/json" id="tool-config">{"tool":"fraction","chart":"bar-bord","tests":[{"label":"1/2 + 1/3","inputs":{"n1":"1","d1":"2","op":"add","n2":"1","d2":"3"},"expect":"5/6"},{"label":"3/4 - 1/4","inputs":{"n1":"3","d1":"4","op":"subtract","n2":"1","d2":"4"},"expect":"1/2"},{"label":"2/3 x 3/4","inputs":{"n1":"2","d1":"3","op":"multiply","n2":"3","d2":"4"},"expect":"1/2"},{"label":"1/2 delt på 1/4","inputs":{"n1":"1","d1":"2","op":"divide","n2":"1","d2":"4"},"expect":"2"},{"label":"Tom inntasting: den første øverste nummerboksen er tom","inputs":{"n1":"","d1":"2","op":"add","n2":"1","d2":"3"},"expect_state":"empty","expect_text":"Tilstand: tom"}],"fields":["n1","d1","op","n2","d2"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

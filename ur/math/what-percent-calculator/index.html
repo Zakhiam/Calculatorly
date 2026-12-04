@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">25.00%</div>
-        <div class="result-sentence" id="sentence">45.00 180.00 کا 25.00% ہے۔</div>
+        <div class="result-sentence" id="sentence">45.00 ہے 25.00% کی 180.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,22 +129,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>آپ کا نتیجہ، خاکے میں</h2>
       <p>یہ بار اور ٹیبل آپ کے اوپر ٹائپ کردہ نمبروں سے تیار کیے گئے ہیں۔ ایک نمبر تبدیل کریں اور وہ اس کے ساتھ بدل جاتے ہیں۔</p>
-      <div class="bar" role="img" id="bar" aria-label="بار 45.00 کو 180.00 کے 25.00% کے طور پر دکھا رہا ہے">
+      <div class="bar" role="img" id="bar" aria-label="بار دکھا رہا ہے۔ 45.00 کے طور پر 25.00% کی 180.00">
         <div class="seg-a" style="width:25%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">حصہ: 45.00 (25.00%)</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">باقی سارا: 135.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">باقی تمام: 135.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">آپ کی رقم کا حصہ</th><th scope="col" class="num">قدر</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>حصہ</td><td class="num">45.00</td></tr>
+            <tr><td>Part</td><td class="num">45.00</td></tr>
             <tr><td>پورا نمبر</td><td class="num">180.00</td></tr>
             <tr><td>شیئر کریں (آپ کا نتیجہ)</td><td class="num">25.00%</td></tr>
-            <tr><td>باقی پورا (180.00 − 45.00)</td><td class="num">135.00</td></tr>
+            <tr><td>باقی سارا (180.00 − 45.00)</td><td class="num">135.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -221,7 +221,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، ریاضی کے مرکز میں، مشترکہ ٹیمپلیٹ سے بنایا گیا جس میں کوئی لائبریری اور کوئی سرور نہیں ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "کیا فیصد", "chart": "کیا فیصد", "tests": [{"label": "45 180 کا کتنا فیصد ہے؟", "a": "45", "b": "180", "expect": "25.00%"}, {"label": "12 50 کا کتنا فیصد ہے؟", "a": "12", "b": "50", "expect": "24.00%"}, {"label": "100% سے زیادہ چیک: 150 100 کا کتنا فیصد ہے؟", "a": "150", "b": "100", "expect": "150.00%"}, {"label": "صفر چیک: 0 کا 10 کتنے فیصد ہے؟", "a": "10", "b": "0", "expect_state": "صفر", "expect_text": "\"صفر سے تقسیم نہیں کیا جا سکتا\" پیغام کو صاف کریں۔"}, {"label": "خالی ان پٹ: حصہ خانہ خالی چھوڑ دیا گیا۔", "a": "", "b": "180", "expect_state": "خالی", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}], "fields": ["a", "b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "what-percent", "chart": "کیا فیصد", "tests": [{"label": "45 180 کا کتنا فیصد ہے؟", "a": "45", "b": "180", "expect": "25.00%"}, {"label": "12 50 کا کتنا فیصد ہے؟", "a": "12", "b": "50", "expect": "24.00%"}, {"label": "100% سے زیادہ چیک: 150 100 کا کتنا فیصد ہے؟", "a": "150", "b": "100", "expect": "150.00%"}, {"label": "صفر چیک: 0 کا 10 کتنے فیصد ہے؟", "a": "10", "b": "0", "expect_state": "zero", "expect_text": "\"صفر سے تقسیم نہیں کیا جا سکتا\" پیغام کو صاف کریں۔"}, {"label": "خالی ان پٹ: حصہ خانہ خالی چھوڑ دیا گیا۔", "a": "", "b": "180", "expect_state": "empty", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}], "fields": ["a", "b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

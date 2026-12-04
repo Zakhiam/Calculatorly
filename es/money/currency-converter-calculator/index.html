@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">127.00</div>
-        <div class="result-sentence" id="sentence">100.00 a un tipo de 1.27 se convierte en 127.00. Este sitio no consulta tipos en directo: el tipo es el que tú escribiste.</div>
+        <div class="result-sentence" id="sentence">100.00 a una tasa de 1.27 se convierte en 127.00. This site does not fetch live rates — the rate is the one you typed.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tu resultado, dibujado</h2>
       <p>Esta barra y esta tabla se dibujan a partir de los números que escribiste arriba. Cambia un número y cambian con él.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra que muestra la cantidad 100.00 frente a la cantidad convertida 127.00">
+      <div class="bar" role="img" id="bar" aria-label="Barra que muestra la cantidad 100.00 sobre el importe convertido 127.00">
         <div class="seg-a" style="width:78.74%"></div>
         <div class="seg-b"></div>
       </div>
@@ -144,8 +144,8 @@
             <tr><td>Cantidad a convertir</td><td class="num">100.00</td></tr>
             <tr><td>Tipo de cambio (escrito por ti)</td><td class="num">1.27</td></tr>
             <tr><td>Cantidad convertida (tu resultado)</td><td class="num">127.00</td></tr>
-            <tr><td>Tipo inverso</td><td class="num">0.7874</td></tr>
-            <tr><td>La misma cantidad con un tipo de 1.00</td><td class="num">100.00</td></tr>
+            <tr><td>Tasa inversa</td><td class="num">0.7874</td></tr>
+            <tr><td>La misma cantidad a una tasa de 1.00</td><td class="num">100.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de dinero, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "currency-converter", "chart": "barra", "tests": [{"label": "100 a un tipo de 1.27", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "250 a un tipo de 0.85", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "1,000 a un tipo de 110", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "Entrada vacía: la casilla de cantidad en blanco", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "vacío", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Cantidad muy grande: 999,999,999,999 a un tipo de 1.5", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["cantidad", "rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "currency-converter", "chart": "barra", "tests": [{"label": "100 a un tipo de 1.27", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "250 a un tipo de 0.85", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "1,000 a un tipo de 110", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "Entrada vacía: la casilla de cantidad en blanco", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "empty", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Cantidad muy grande: 999,999,999,999 a un tipo de 1.5", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["amount", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

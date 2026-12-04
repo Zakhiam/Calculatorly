@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">25.00</div>
-        <div class="result-sentence" id="sentence">귀하의 시급은 25.00이며 연간 급여는 52,000.00이며 주 40시간, 1년 52주를 자국 통화로 계산합니다.</div>
+        <div class="result-sentence" id="sentence">귀하의 시간당 요금은 25.00 연봉의 경우 52,000.00 ~에 40 일주일에 몇 시간 동안 52 1년에 몇 주씩, 자국 통화로.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="시간당 요금 25.00을 표시하는 막대">
+      <div class="bar" role="img" id="bar" aria-label="시간당 요금을 표시하는 막대 25.00">
         <div class="seg-a" style="width:25%"></div>
         <div class="seg-b"></div>
       </div>
@@ -149,7 +149,7 @@
             <tr><td>주당 시간</td><td class="num">40</td></tr>
             <tr><td>연간 주</td><td class="num">52</td></tr>
             <tr><td>연간 시간</td><td class="num">2,080</td></tr>
-            <tr><td>시간당 요금(결과)</td><td class="num">25.00</td></tr>
+            <tr><td>시간당 요율(결과)</td><td class="num">25.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 급여 및 세금 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "시간당 급여", "chart": "바 테이블", "tests": [{"label": "시급 : 연 52,000, 주 40시간, 52주", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "시급 : 연 60,000, 주 37.5시간, 52주", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "시급 : 연 30,000, 주 20시간, 48주", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "빈 입력: 급여 상자가 비어 있습니다.", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "비어 있음", "expect_text": "상태: 비어 있음"}, {"label": "제로 시간: 주 0시간 기준 연간 52,000", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "유효하지 않은", "expect_text": "시간은 0일 수 없습니다. 결과가 없습니다."}], "fields": ["급여", "시간", "주"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "바 테이블", "tests": [{"label": "시급 : 연 52,000, 주 40시간, 52주", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "시급 : 연 60,000, 주 37.5시간, 52주", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "시급 : 연 30,000, 주 20시간, 48주", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "빈 입력: 급여 상자가 비어 있습니다.", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "empty", "expect_text": "상태: 비어 있음"}, {"label": "제로 시간: 주 0시간 기준 연간 52,000", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "invalid", "expect_text": "시간은 0일 수 없습니다. 결과가 없습니다."}], "fields": ["salary", "hours", "weeks"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

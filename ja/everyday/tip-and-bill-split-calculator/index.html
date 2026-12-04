@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">23.00</div>
-        <div class="result-sentence" id="sentence">3人それぞれが23.00を払います。請求額60.00にチップ9.00（15.00%）を加えた合計69.00で、お使いの通貨です。</div>
+        <div class="result-sentence" id="sentence">各 3 人が支払う 23.00：請求書は 60.00 プラス、チップ 9.00 (15.00%）は 69.00 の合計、自分の通貨で計算します。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：合計69.00のうちチップ9.00">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：チップ 9.00 合計から 69.00">
         <div class="seg-a" style="width:13.04%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">1人あたりの支払い：23.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">チップ：9.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">各人が支払う額： 23.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">チップ： 9.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>請求額</td><td class="num">60.00</td></tr>
-            <tr><td>チップ（15.00%）</td><td class="num">9.00</td></tr>
+            <tr><td>Bill</td><td class="num">60.00</td></tr>
+            <tr><td>チップ（15.00%)</td><td class="num">9.00</td></tr>
             <tr><td>支払う合計</td><td class="num">69.00</td></tr>
             <tr><td>人数</td><td class="num">3</td></tr>
-            <tr><td>1人あたりの支払い（あなたの結果）</td><td class="num">23.00</td></tr>
+            <tr><td>各人が支払う額（あなたの結果）</td><td class="num">23.00</td></tr>
             <tr><td>1人あたりのチップ</td><td class="num">3.00</td></tr>
           </tbody>
         </table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 日常のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "請求額60、チップ15%、3人", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "請求額100、チップ20%、4人", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "請求額45、チップなし、1人", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "空の入力：請求額の欄が空欄です", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "空", "expect_text": "州：空欄"}, {"label": "人数が0：60の請求書、15%のチップ、0人", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "人数が0では、結果はありません"}], "fields": ["請求額", "tip", "people"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "請求額60、チップ15%、3人", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "請求額100、チップ20%、4人", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "請求額45、チップなし、1人", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "空の入力：請求額の欄が空欄です", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "empty", "expect_text": "州：空欄"}, {"label": "人数が0：60の請求書、15%のチップ、0人", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "人数が0では、結果はありません"}], "fields": ["bill", "tip", "people"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

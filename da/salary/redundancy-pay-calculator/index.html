@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">£7,200.00</div>
-        <div class="result-sentence" id="sentence">12.00 ugers løn til £600.00 om ugen giver en lovbestemt fratrædelsesgodtgørelse på £7,200.00.</div>
+        <div class="result-sentence" id="sentence">12.00 ugers løn til £600.00 om ugen giver lovbestemt fratrædelsesgodtgørelse på £7,200.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,13 +133,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Dit resultat, tegnet</h2>
       <p>Denne søjle og tabel er tegnet ud fra de tal, du skrev ovenfor. Ændr et tal, og de ændrer sig med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Søjle, der viser ugerne med løn ud af det maksimale 30 uger">
+      <div class="bar" role="img" id="bar" aria-label="Søjle, der viser lønugerne ud af det maksimale 30 uger">
         <div class="seg-a" style="width:40%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Uger med løn: 12.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Mest nogen kan få: 30 uger</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Lønuger: 12.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Det meste, nogen kan få: 30 uger</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -147,9 +147,9 @@
           <tbody id="break-body">
             <tr><td>År under 22 (0.5 uge hver)</td><td class="num">0</td></tr>
             <tr><td>År i alderen 22 til 40 (1 uge hver)</td><td class="num">6</td></tr>
-            <tr><td>År i alderen 41 eller derover (1.5 uger hver)</td><td class="num">4</td></tr>
-            <tr><td>Uger med løn i alt</td><td class="num">12.00</td></tr>
-            <tr><td>Ugeløn brugt (loft på £751.00)</td><td class="num">£600.00</td></tr>
+            <tr><td>År i alderen 41 eller derover (1.5 uge hver)</td><td class="num">4</td></tr>
+            <tr><td>Samlede lønuger</td><td class="num">12.00</td></tr>
+            <tr><td>Ugeløn brugt (begrænset til £751.00)</td><td class="num">£600.00</td></tr>
             <tr><td>Lovbestemt fratrædelsesgodtgørelse (dit resultat)</td><td class="num">£7,200.00</td></tr>
           </tbody>
         </table>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Løn og skat-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "bar-table", "tests": [{"label": "Alder 45, 10 år, £600 om ugen", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "Alder 30, 8 år, £800 om ugen (begrænset til £751)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "Alder 20, 2 år, £400 om ugen", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "Tomt input: år efterladt tomme", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Mindre end 2 års ansættelse", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "interval", "expect_text": "Lovbestemt fratrædelsesgodtgørelse kræver mindst 2 hele års ansættelse."}], "fields": ["alder", "år", "weekly_pay"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "bar-table", "tests": [{"label": "Alder 45, 10 år, £600 om ugen", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "Alder 30, 8 år, £800 om ugen (begrænset til £751)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "Alder 20, 2 år, £400 om ugen", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "Tomt input: år efterladt tomme", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Mindre end 2 års ansættelse", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "range", "expect_text": "Lovbestemt fratrædelsesgodtgørelse kræver mindst 2 hele års ansættelse."}], "fields": ["age", "years", "weekly_pay"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

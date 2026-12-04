@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">120.00</div>
-        <div class="result-sentence" id="sentence">Prisen med moms er 120.00: moms på 20.00 ved 20.00% på 100.00.</div>
+        <div class="result-sentence" id="sentence">Prisen med moms er 120.00: moms på 20.00 til 20.00% på 100.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Penge-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-table", "tests": [{"label": "Læg 20 % moms til 100", "inputs": {"price": "100", "rate": "20", "mode": "læg til"}, "expect": "120.00"}, {"label": "Tag 20% moms ud af 120", "inputs": {"price": "120", "rate": "20", "mode": "fjern"}, "expect": "100.00"}, {"label": "Læg 5 % moms til 50", "inputs": {"price": "50", "rate": "5", "mode": "læg til"}, "expect": "52.50"}, {"label": "Tomt input: prisfeltet efterladt tomt", "inputs": {"price": "", "rate": "20", "mode": "læg til"}, "expect_state": "tom", "expect_text": "Stat: tom"}, {"label": "Meget stor værdi: læg 20% moms til 999,999,999,999", "inputs": {"price": "999999999999", "rate": "20", "mode": "læg til"}, "expect": "1,199,999,999,998.80"}], "fields": ["pris", "sats", "typetal"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-table", "tests": [{"label": "Læg 20 % moms til 100", "inputs": {"price": "100", "rate": "20", "mode": "add"}, "expect": "120.00"}, {"label": "Tag 20% moms ud af 120", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "Læg 5 % moms til 50", "inputs": {"price": "50", "rate": "5", "mode": "add"}, "expect": "52.50"}, {"label": "Tomt input: prisfeltet efterladt tomt", "inputs": {"price": "", "rate": "20", "mode": "add"}, "expect_state": "empty", "expect_text": "Stat: tom"}, {"label": "Meget stor værdi: læg 20% moms til 999,999,999,999", "inputs": {"price": "999999999999", "rate": "20", "mode": "add"}, "expect": "1,199,999,999,998.80"}], "fields": ["price", "rate", "mode"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

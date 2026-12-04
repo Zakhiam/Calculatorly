@@ -96,7 +96,7 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
-        <div class="result" id="result">Bílkoviny 150 g, Sacharidy 200 g, Tuk 67 g</div>
+        <div class="result" id="result">Bílkoviny 150 g, sacharidy 200 g, tuky 67 g</div>
         <div class="result-sentence" id="sentence">Bílkoviny dávají 600 kalorií, sacharidy 800 a tuk 603, ze zaokrouhlených gramů.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující kalorie z bílkovin z celku">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující kalorie z bílkovin z celku">
         <div class="seg-a" style="width:29.96%"></div>
         <div class="seg-b"></div>
       </div>
@@ -149,10 +149,10 @@
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Bílkoviny</td><td class="num">150 g (600 kalorií)</td></tr>
-            <tr><td>Sacharidy</td><td class="num">200 g (800 kalorií)</td></tr>
-            <tr><td>Tuk</td><td class="num">67 g (603 kalorií)</td></tr>
-            <tr><td>Součet ze zaokrouhlených gramů</td><td class="num">2003 kalorií</td></tr>
+            <tr><td>Protein</td><td class="num">150 g (600 kalorií)</td></tr>
+            <tr><td>Carbs</td><td class="num">200 g (800 kalorií)</td></tr>
+            <tr><td>Fat</td><td class="num">67 g (603 kalorií)</td></tr>
+            <tr><td>Celkem ze zaokrouhlených gramů</td><td class="num">2003 kalorií</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Zdraví a fitness, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "pruh", "tests": [{"label": "2,000 kalorií, 30% bílkovin, 40% sacharidů, 30% tuků", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Bílkoviny 150 g, Sacharidy 200 g, Tuk 67 g"}, {"label": "2,500 kalorií, 25% bílkovin, 50% sacharidů, 25% tuků", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Bílkoviny 156 g, Sacharidy 313 g, Tuk 69 g"}, {"label": "Dělení se sčítá na 90, ne 100", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "neplatný", "expect_text": "Bílkoviny, sacharidy a tuky se musí sečíst na 100%"}, {"label": "Prázdný vstup: políčko s kaloriemi nevyplněno", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velké kalorie: 100,000 denně, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Bílkoviny 7500 g, Sacharidy 10000 g, Tuk 3333 g"}], "fields": ["kalorie", "protein", "sacharidy", "tuk"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "pruh", "tests": [{"label": "2,000 kalorií, 30% bílkovin, 40% sacharidů, 30% tuků", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Bílkoviny 150 g, sacharidy 200 g, tuky 67 g"}, {"label": "2,500 kalorií, 25% bílkovin, 50% sacharidů, 25% tuků", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Bílkoviny 156 g, sacharidy 313 g, tuky 69 g"}, {"label": "Dělení se sčítá na 90, ne 100", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "invalid", "expect_text": "Bílkoviny, sacharidy a tuky se musí sečíst na 100%"}, {"label": "Prázdný vstup: políčko s kaloriemi nevyplněno", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velké kalorie: 100,000 denně, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Bílkoviny 7500 g, sacharidy 10000 g, tuky 3333 g"}], "fields": ["calories", "protein", "carbs", "fat"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

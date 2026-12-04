@@ -128,7 +128,7 @@ fixedTotal: fPay * months, varTotal: vPay * months };
 },
 format: function (r) {
 if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "Ambos os empréstimos custam o mesmo: $" + fmtNum(r.fixedTotal, 2) + " no total.";
-if (r.fixedTotal < r.varTotal) return "O fixo é mais barato por $" + fmtNum(r.varTotal - r.fixedTotal, 2);
+if (r.fixedTotal < r.varTotal) return "A fixa é mais barata por $" + fmtNum(r.varTotal - r.fixedTotal, 2);
 return "A variável é mais barata por $" + fmtNum(r.fixedTotal - r.varTotal, 2);
 },
 render: function (ctx, r) {
@@ -427,7 +427,7 @@ if (/[0-9]/.test(pw)) { pool += 10; hasDigit = true; }
 if (/[^a-zA-Z0-9]/.test(pw)) { pool += 33; hasSymbol = true; }
 var entropy = pw.length * Math.log(pool) / Math.log(2);
 var bits = wholeHalfUp(entropy);
-var band = entropy < 28 ? "Muito fraca" : (entropy < 36 ? "Weak" : (entropy < 60 ? "Fair" : (entropy < 80 ? "Strong" : "Muito forte")));
+var band = entropy < 28 ? "Muito fraca" : (entropy < 36 ? "Fraca" : (entropy < 60 ? "Razoável" : (entropy < 80 ? "Forte" : "Muito forte")));
 var crackSec = Math.pow(2, entropy - 1) / 10000000000;
 return { state: "ok", length: pw.length, pool: pool, bits: bits, band: band,
 crackSec: crackSec, hasLower: hasLower, hasUpper: hasUpper,
@@ -577,7 +577,7 @@ var uk = s - ukTax(s) - ukNI(s);
 var us = s - usTax(s) - usFica(s).total;
 var au = s - auTax(s) - auLevy(s);
 var ca = s - caTax(s) - caCpp(s).total - caEi(s);
-var rows = [["UK", "£", uk], ["USA", "$", us], ["Australia", "A$", au], ["Canada", "C$", ca]];
+var rows = [["Reino Unido", "£", uk], ["EUA", "$", us], ["Austrália", "A$", au], ["Canadá", "C$", ca]];
 var best = rows[0];
 for (var i = 1; i < rows.length; i++) if (rows[i][2] > best[2]) best = rows[i];
 return { state: "ok", salary: s, uk: uk, us: us, au: au, ca: ca, best: best };
@@ -990,3 +990,96 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "Idade do cão (anos)", min: 0, allowZero: false, max: 30 }
+        ], "Escreva a idade do seu cão em anos e o equivalente em anos humanos aparece aqui \u2014 sem botão para premir.");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "Pela fórmula logarítmica, um cão de " + fmtSci(r.age) + " anos tem cerca de " + fmtNum(r.log, 0) + " em anos humanos. A tabela de tamanhos dá " + fmtNum(r.table, 0) + " para um cão " + ({small: "pequeno", medium: "médio", large: "grande"})[r.size] + ". A velha regra de \u201Cmultiplicar por 7\u201D diria " + fmtNum(r.myth, 0) + " \u2014 é um mito, porque os cães atravessam os dois primeiros anos muito depressa e depois envelhecem muito mais devagar."
+          : "Um cachorro de " + fmtSci(r.age) + " anos tem cerca de " + fmtNum(r.table, 0) + " em anos humanos segundo a tabela de tamanhos (o primeiro ano de vida de um cão equivale a cerca de 15 anos humanos). A fórmula logarítmica só se aplica a partir do ano 1. A velha regra de \u201Cmultiplicar por 7\u201D diria " + fmtNum(r.myth, 0) + " \u2014 é um mito, porque os cães amadurecem muito mais depressa no início.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + " anos humanos",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "Anos humanos: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "Anos do cão: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "Barra que mostra " + fmtNum(r.value, 0) + " anos humanos numa escala até 100");
+        var rows = [
+          ["Idade do cão", fmtSci(r.age) + pluralWord(r.age, " ano", " anos")],
+          ["Anos humanos, fórmula logarítmica (o seu resultado)", r.log !== null ? fmtNum(r.log, 0) : "Aplica-se a partir do ano 1"],
+          ["Anos humanos, tabela de tamanhos \u2014 cão pequeno", fmtNum(r.small, 0)],
+          ["Anos humanos, tabela de tamanhos \u2014 cão médio", fmtNum(r.medium, 0)],
+          ["Anos humanos, tabela de tamanhos \u2014 cão grande", fmtNum(r.large, 0)],
+          ["A velha regra dos 7 anos (um mito)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "Escolha uma data acima e a fase da lua dessa noite aparece aqui \u2014 sem botão para premir." };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "Essa data não pôde ser lida. Escolha a data outra vez." };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["Lua nova", "Lua crescente", "Quarto crescente", "Gibosa crescente", "Lua cheia", "Gibosa minguante", "Quarto minguante", "Lua minguante"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "Em " + fmtDatePtMoon(r.date) + " a lua está em fase de " + r.name + ", com " + fmtNum(r.age, 1) + " dias dentro do seu ciclo de 29.53 dias e " + fmtNum(r.illum, 0) + "% de iluminação. A próxima lua nova é em " + fmtDatePtMoon(r.nextNew) + " e a próxima lua cheia é em " + fmtDatePtMoon(r.nextFull) + "."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "Iluminada pelo sol: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "Idade da lua: " + fmtNum(r.age, 1) + " dias";
+        ctx.bar.setAttribute("aria-label", "Barra que mostra " + fmtNum(r.illum, 0) + " por cento da lua iluminada");
+        renderTable(ctx.breakBody, [
+          ["Fase da lua (o seu resultado)", r.name],
+          ["Iluminação", fmtNum(r.illum, 1) + "%"],
+          ["Idade da lua", fmtNum(r.age, 1) + " dias"],
+          ["Próxima lua nova", fmtDatePtMoon(r.nextNew)],
+          ["Próxima lua cheia", fmtDatePtMoon(r.nextFull)],
+          ["Data consultada", fmtDatePtMoon(r.date)]
+        ]);
+      }
+    };
+
+
+function fmtDatePtMoon(d) {
+  var MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  return d.getUTCDate() + " de " + MESES[d.getUTCMonth()] + " de " + d.getUTCFullYear();
+}

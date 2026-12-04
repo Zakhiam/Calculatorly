@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">400칼로리</div>
-        <div class="result-sentence" id="sentence">70.00kg으로 10,000걸음을 걸으면 약 400칼로리가 소모됩니다. 이는 일반적인 지침일 뿐이며 의학적 조언은 아닙니다.</div>
+        <div class="result-sentence" id="sentence">10,000 단계 70.00 kg 연소 400 칼로리. 이는 일반적인 지침일 뿐이며 의학적 조언은 아닙니다.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,18 +135,18 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">소모된 칼로리: 400</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">걸음 수: 10,000</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">단계: 10,000</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>단계</td><td class="num">10,000</td></tr>
-            <tr><td>체중</td><td class="num">70.00kg</td></tr>
+            <tr><td>Steps</td><td class="num">10,000</td></tr>
+            <tr><td>체중</td><td class="num">70.00 kg</td></tr>
             <tr><td>5,000걸음 칼로리</td><td class="num">200</td></tr>
             <tr><td>10,000걸음 칼로리</td><td class="num">400</td></tr>
             <tr><td>15,000걸음 칼로리</td><td class="num">600</td></tr>
-            <tr><td>소모된 칼로리(결과)</td><td class="num">400칼로리</td></tr>
+            <tr><td>소모된 칼로리(결과)</td><td class="num">400 칼로리</td></tr>
           </tbody>
         </table>
       </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 건강 및 피트니스 허브의 한 페이지만 라이브러리나 서버 없이 공유 템플릿으로 구축되었습니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "칼로리별 단계", "chart": "바 테이블", "tests": [{"label": "70kg으로 10,000걸음", "inputs": {"steps": "10000", "weight": "70"}, "expect": "400칼로리"}, {"label": "70kg으로 5,000걸음", "inputs": {"steps": "5000", "weight": "70"}, "expect": "200칼로리"}, {"label": "84kg으로 10,000걸음", "inputs": {"steps": "10000", "weight": "84"}, "expect": "480칼로리"}, {"label": "빈 입력: 공백으로 남겨진 단계", "inputs": {"steps": "", "weight": "70"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "제한 초과 걸음 수: 150,000걸음", "inputs": {"steps": "150000", "weight": "70"}, "expect_state": "범위", "expect_text": "걸음 수는 하루에 0에서 100,000 사이여야 합니다."}], "fields": ["단계", "무게"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "steps-to-calories", "chart": "바 테이블", "tests": [{"label": "70kg으로 10,000걸음", "inputs": {"steps": "10000", "weight": "70"}, "expect": "400칼로리"}, {"label": "70kg으로 5,000걸음", "inputs": {"steps": "5000", "weight": "70"}, "expect": "200칼로리"}, {"label": "84kg으로 10,000걸음", "inputs": {"steps": "10000", "weight": "84"}, "expect": "480칼로리"}, {"label": "빈 입력: 공백으로 남겨진 단계", "inputs": {"steps": "", "weight": "70"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "제한 초과 걸음 수: 150,000걸음", "inputs": {"steps": "150000", "weight": "70"}, "expect_state": "range", "expect_text": "걸음 수는 하루에 0에서 100,000 사이여야 합니다."}], "fields": ["steps", "weight"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

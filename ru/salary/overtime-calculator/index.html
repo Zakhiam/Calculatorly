@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">$187.50</div>
-        <div class="result-sentence" id="sentence">В США 5.00 сверхурочных часов по $37.50 в час (1.5 × $25.00) оплачиваются $187.50.</div>
+        <div class="result-sentence" id="sentence">В США, 5.00 часов сверхурочных по $37.50 an hour (1.5 × $25.00 ) платят $187.50.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -146,7 +146,7 @@
           <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Почасовая ставка</td><td class="num">$25.00</td></tr>
-            <tr><td>Ставка сверхурочных</td><td class="num">$37.50 в час (1.5 × $25.00)</td></tr>
+            <tr><td>Ставка сверхурочных</td><td class="num">$37.50 an hour (1.5 × $25.00)</td></tr>
             <tr><td>Всего отработанных часов</td><td class="num">45.00</td></tr>
             <tr><td>Обычные часы</td><td class="num">40.00</td></tr>
             <tr><td>Сверхурочные часы</td><td class="num">5.00</td></tr>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Зарплата и налоги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "bar-table", "tests": [{"label": "США: $25 в час, 45 часов", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Австралия: $25 в час, 45 часов", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "США: $20 в час, 40 часов (без сверхурочных)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Пустой ввод: часовая ставка не заполнена", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большая сумма: $999,999,999,999 в час", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["country", "rate", "hours"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "bar-table", "tests": [{"label": "США: $25 в час, 45 часов", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Австралия: $25 в час, 45 часов", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "США: $20 в час, 40 часов (без сверхурочных)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Пустой ввод: часовая ставка не заполнена", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большая сумма: $999,999,999,999 в час", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["country", "rate", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">09:00</div>
-        <div class="result-sentence" id="sentence">11 Kas 2026'da Europe/London saat diliminde 14:00, America/New_York saat diliminde 11 Kas 2026 09:00'dır (5 saat geride).</div>
+        <div class="result-sentence" id="sentence">14:00 11 Nov 2026 Europe/London 09:00 11 Nov 2026 America/New_York (5 hours behind).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -138,22 +138,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: yeni dilimdeki günün saati">
+      <div class="bar" role="img" id="bar" aria-label="Yeni bölgedeki günün saatini gösteren çubuk">
         <div class="seg-a" style="width:37.5%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">America/New_York'ta saat: 09:00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Süre: America/New_York: 09:00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Yeni bölgedeki günün saati</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Tarih</td><td class="num">11 Kas 2026</td></tr>
-            <tr><td>Europe/London'da saat</td><td class="num">14:00</td></tr>
-            <tr><td>America/New_York'ta saat</td><td class="num">09:00</td></tr>
-            <tr><td>Fark</td><td class="num">5 saat geride</td></tr>
+            <tr><td>Date</td><td class="num">11 Nov 2026</td></tr>
+            <tr><td>Süre: Europe/London</td><td class="num">14:00</td></tr>
+            <tr><td>Süre: America/New_York</td><td class="num">09:00</td></tr>
+            <tr><td>Difference</td><td class="num">5 hours behind</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Tarih ve Saat merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time-zone", "chart": "time-zone", "tests": [{"label": "11 Kas 2026, Londra'da 14:00 → New York", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "11 Haz 2026, Londra'da 14:00 → New York", "inputs": {"date": "2026-06-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "11 Kas 2026, Tokyo'da 14:00 → Londra", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Asia/Tokyo", "to": "Europe/London"}, "expect": "05:00"}, {"label": "15 Oca 2026, Sidney'de 12:00 → Los Angeles", "inputs": {"date": "2026-01-15", "time": "12:00", "frm": "Australia/Sydney", "to": "America/Los_Angeles"}, "expect": "17:00"}, {"label": "Geçersiz saat: 25:00 bir saat değildir", "inputs": {"date": "2026-11-11", "time": "25:00", "frm": "Europe/London", "to": "America/New_York"}, "expect_state": "hata", "expect_text": "Açık mesaj: saat SS:DD biçiminde olmalı, saatler 00-23"}], "fields": ["tarih", "süre", "frm", "ila"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time-zone", "chart": "time-zone", "tests": [{"label": "11 Kas 2026, Londra'da 14:00 → New York", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "11 Haz 2026, Londra'da 14:00 → New York", "inputs": {"date": "2026-06-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "11 Kas 2026, Tokyo'da 14:00 → Londra", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Asia/Tokyo", "to": "Europe/London"}, "expect": "05:00"}, {"label": "15 Oca 2026, Sidney'de 12:00 → Los Angeles", "inputs": {"date": "2026-01-15", "time": "12:00", "frm": "Australia/Sydney", "to": "America/Los_Angeles"}, "expect": "17:00"}, {"label": "Geçersiz saat: 25:00 bir saat değildir", "inputs": {"date": "2026-11-11", "time": "25:00", "frm": "Europe/London", "to": "America/New_York"}, "expect_state": "error", "expect_text": "Açık mesaj: saat SS:DD biçiminde olmalı, saatler 00-23"}], "fields": ["date", "time", "frm", "to"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

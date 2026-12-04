@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Průvodce grafy nerovností: Přímky, stínování a testovací body | Calculatorly</title>
+<meta name="description" content="Naučte se, jak nakreslit graf lineární nerovnosti: nakreslete hraniční přímku (plnou nebo čárkovanou), otestujte bod a vybarvěte správnou stranu — s vypracovanými příklady." />
+<link rel="canonical" href="https://calculatorly.online/cs/guides/graphing-inequalities-guide/">
+<link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Domů","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Průvodci","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Jak nakreslit graf lineární nerovnosti?","item":"https://calculatorly.online/guides/graphing-inequalities-guide/"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Otázka","name":"Co když moje nerovnost není ve tvaru y = mx + b?","acceptedAnswer":{"@type":"Odpověď","text":"Rearrange it, keeping the balance rule: whatever you do to one side, do to the other, and flip the sign if you multiply or divide by a negative. Pro 2x + 3y < 6: subtract 2x to get 3y < −2x + 6, then divide by 3 to get y < −(2/3)x + 2. The slope is −2/3 ≈ −0.6667 and the intercept is 2."}},{"@type":"Otázka","name":"Proč při dělení záporným číslem obracet znaménko?","acceptedAnswer":{"@type":"Odpověď","text":"Because multiplying or dividing an inequality by a negative reverses the order: 2 > 1 is true, but −2 > −1 is false. So −2x > 6 becomes x < −3, with the sign flipped. Progetting the flip is the most common graphing mistake — the test point catches it, because the shading comes out on the wrong side and the spot-check fails."}},{"@type":"Otázka","name":"Lze dvě nerovnosti nakreslit společně?","acceptedAnswer":{"@type":"Odpověď","text":"Ano — to je soustava nerovností. Nakreslete každou a vybarvěte každou oblast; řešení soustavy jsou tam, kde se vybarvené oblasti překrývají. Je to standardní obrázek za lineárním programováním, kde oblast překryvu drží každou použitelnou kombinaci dvou veličin."}}]}
+</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Kalkulačka<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Každá kalkulačka, spočítaná v plném rozsahu.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/graphing-inequalities-guide/" hreflang="en">Angličtina</a> · <a href="../../../fr/guides/graphing-inequalities-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/graphing-inequalities-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/graphing-inequalities-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/graphing-inequalities-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/graphing-inequalities-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/graphing-inequalities-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/graphing-inequalities-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/graphing-inequalities-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/graphing-inequalities-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/graphing-inequalities-guide/" hreflang="it">Italštinao</a> · <a href="../../../ko/guides/graphing-inequalities-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/graphing-inequalities-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/graphing-inequalities-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/graphing-inequalities-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/graphing-inequalities-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/graphing-inequalities-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/graphing-inequalities-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/graphing-inequalities-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/graphing-inequalities-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/graphing-inequalities-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/graphing-inequalities-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/graphing-inequalities-guide/" hreflang="tr">Türkçe</a> · <a href="./" hreflang="cs" aria-current="true">Čeština</a> · <a href="../../../hu/guides/graphing-inequalities-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/graphing-inequalities-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/graphing-inequalities-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/graphing-inequalities-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/graphing-inequalities-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/graphing-inequalities-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/graphing-inequalities-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/graphing-inequalities-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Drobečková navigace">
+      <ol>
+        <li><a href="/cs/">Domů</a></li>
+        <li><a href="/cs/guides/">Průvodci</a></li>
+        <li aria-current="page">Jak nakreslit graf lineární nerovnosti?</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Centrum: Matematika</span>
+
+    <h1>Jak nakreslit graf lineární nerovnosti?</h1>
+    <p class="lede">Rovnice jako y = 2x + 1 má přímku řešení. Nerovnost jako y &gt; 2x + 1 jich má celou oblast: každý bod na jedné straně této přímky. Její nakreslení vyžaduje tři rozhodnutí — kam jde hraniční přímka, zda se přímka sama počítá (plná) nebo ne (čárkovaná), a kterou stranu vybarvit. Jedno dosazení, testovací bod, třetí rozhodnutí vyřeší nade vší pochybnost. Každý obrázek na této stránce lze ověřit v Kalkulačce stínování grafu: zadejte sklon a průsečík, vyberte znaménko a přímka, stínování i postup testovacího bodu se pro vás nakreslí.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Rychlá odpověď</h2>
+      <p>Přepište nerovnost do tvaru y (znaménko) mx + b. Nakreslete přímku y = mx + b — plnou, pokud je znaménko ≥ nebo ≤, čárkovanou, pokud je &gt; nebo &lt;. Pak dosaďte testovací bod, který na přímce neleží, obvykle (0, 0): pokud nerovnost vyjde pravdivá, vybarvěte stranu tohoto bodu; pokud nepravdivá, vybarvěte druhou stranu. Pro y &gt; 2x + 1 je přímka čárkovaná, (0, 0) dává 0 &gt; 1, což je nepravda, takže se vybarví strana odvrácená od počátku.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Krok 1: hraniční přímka, plná nebo čárkovaná</h2>
+      <p>Hranice je přímka, kterou dostanete nahrazením znaménka nerovnosti znaménkem rovnosti. Protíná osu y v bodě b a stoupá o m za každý krok doprava. Zda ji nakreslíte plnou nebo čárkovanou, nese význam: plná přímka říká, že body na přímce jsou také řešení, což platí přesně tehdy, když znaménko zahrnuje rovnost (≥, ≤). Čárkovaná přímka říká, že hranice je vyloučena — s ostrým znaménkem (&gt;, &lt;) body na přímce nerovnosti nevyhovují: na y &gt; 2x + 1 dává bod (0, 1) 1 &gt; 1, což je nepravda.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Krok 2: testovací bod rozhoduje stínování</h2>
+      <p>Každý bod na jedné straně přímky dává stejný verdikt — pravda — a každý bod na druhé straně dává nepravdu. Otestujte tedy jeden vhodný bod. Počátek (0, 0) je oblíbený, protože dosazení nul je bez námahy: pro y > 2x + 1 dává 0 > 1, nepravda, takže strana počátku je špatná strana a stínování jde na vzdálenou stranu. Pokud přímka prochází počátkem (to se stane, když b = 0), počátek nic nedokazuje — použijte místo toho (0, 1), (1, 0) nebo libovolný bod zřetelně mimo přímku. Kalkulačka stínování grafu platný testovací bod vybere a ukáže automaticky.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Zkratka: nad pro &gt;, pod pro &lt;</h2>
+      <p>Jakmile je nerovnost v tvaru y, existuje spolehlivá zkratka: &gt; a ≥ vybarvují stranu nad přímkou (body s větším y pro každé x) a &lt; a ≤ vybarvují pod ní. Funguje to, protože „y je větší než hodnota přímky“ je doslova definice bodů nad přímkou. Testovací bod stále stojí za to znát: funguje pro nerovnosti v jakémkoli tvaru — třeba 3x + 2y &lt; 6 — kde zkratku nelze odečíst, dokud nepřeuspořádáte, a zachytí chyby při přeuspřádání.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec3H">
+      <h2 id="sec3H"><span class="no">5</span>Vypracovaný příklad: graf y &gt; 2x + 1</h2>
+      <ol class="steps">
+        <li>Hranice: y = 2x + 1 protíná osu y v bodě 1 a stoupá o 2 za každou 1 napříč. Znaménko je ostré, takže ji nakreslete čárkovaně.</li>
+        <li>Testovací bod (0, 0): dosaďte do y > 2x + 1 a dostanete 0 > 2×0 + 1, tedy 0 > 1.</li>
+        <li>0 > 1 je nepravda, takže strana počátku není oblast řešení.</li>
+        <li class="ans">Odpověď: vybarvěte stranu čárkované přímky, která neobsahuje počátek — oblast nad přímkou. Zkontrolujte bodem (0, 2), který je ve vybarvené oblasti: 2 > 2×0 + 1 = 1 je pravda, jak musí být.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Často kladené otázky</h2>
+      <details>
+        <summary>Co když moje nerovnost není ve tvaru y = mx + b?</summary>
+        <p>Přeuspořádejte ji a dodržujte pravidlo rovnováhy: co uděláte s jednou stranou, udělejte i s druhou, a pokud násobíte nebo dělíte záporným číslem, obraťte znaménko. Pro 2x + 3y &lt; 6: odečtěte 2x, abyste dostali 3y &lt; −2x + 6, pak vydělte 3, abyste dostali y &lt; −(2/3)x + 2. Sklon je −2/3 ≈ −0.6667 a průsečík je 2.</p>
+      </details>
+      <details>
+        <summary>Proč při dělení záporným číslem obracet znaménko?</summary>
+        <p>Protože násobení nebo dělení nerovnosti záporným číslem obrací pořadí: 2 &gt; 1 je pravda, ale −2 &gt; −1 je nepravda. Takže −2x &gt; 6 se stane x &lt; −3, s obráceným znaménkem. Zapomenutí obrácení je nejčastější chyba při kreslení grafů — testovací bod ji zachytí, protože stínování vyjde na špatné straně a namátková kontrola selže.</p>
+      </details>
+      <details>
+        <summary>Lze dvě nerovnosti nakreslit společně?</summary>
+        <p>Ano — to je soustava nerovností. Nakreslete každou a vybarvěte každou oblast; řešení soustavy jsou tam, kde se vybarvené oblasti překrývají. Je to standardní obrázek za lineárním programováním, kde oblast překryvu drží každou použitelnou kombinaci dvou veličin.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Použijte kalkulačky</h2>
+      <p class="small">Spočítejte si to s vlastními čísly &mdash; zdarma, bez registrace:</p>
+      <ul class="related">
+        <li><a href="/cs/math/graph-shading-calculator/">Kalkulačka stínování grafu<span class="d">Graf lineární nerovnosti: hraniční přímka, vybarvená strana a testovací bod.</span><span class="u mono">calculatorly.online/math/graph-shading-calculator/</span></a></li>
+        <li><a href="/cs/math/x-axis-reflection-calculator/">Kalkulačka odrazu přes osu x<span class="d">Odraz bodů přes osu x, osu y nebo počátek, nakreslený na mřížce.</span><span class="u mono">calculatorly.online/math/x-axis-reflection-calculator/</span></a></li>
+        <li><a href="/cs/math/slope-calculator/">Kalkulačka sklonu<span class="d">Sklon přímky ze dvou bodů, s rovnicí.</span><span class="u mono">calculatorly.online/math/slope-calculator/</span></a></li>
+      </ul>
+    </section>
+
+    <p><a href="/cs/guides/">&larr; Všichni průvodci</a> &middot; <a href="/cs/math/">Další kalkulačky Matematika</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Zápatí">
+      <a href="../../about/">O nás</a>
+      <a href="../../contact/">Kontakt</a>
+      <a href="../../privacy/">Soukromí</a>
+      <a href="../../terms/">Podmínky</a>
+      <a href="../../disclaimer/">Prohlášení o odpovědnosti</a>
+    </nav>
+    <span>Calculatorly — bezplatné kalkulačky, bez registrace. Doména calculatorly.online je koupená; hosting je samostatný.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>

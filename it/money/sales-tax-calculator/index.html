@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Controllato ✓</div>
         <div class="result-label">Risultato</div>
         <div class="result" id="result">108.00</div>
-        <div class="result-sentence" id="sentence">Il totale da pagare è 108.00: il prezzo di 100.00 più l'imposta sulle vendite di 8.00 all'8.00%, nella tua valuta.</div>
+        <div class="result-sentence" id="sentence">Il totale da pagare è 108.00: il prezzo di 100.00 più imposta sulle vendite di 8.00 a 8.00%, nella tua valuta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Il tuo risultato, disegnato</h2>
       <p>Questa barra e tabella sono disegnate dai numeri che hai digitato qui sopra. Cambia un numero e cambiano con esso.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra che mostra l&amp;#x27;imposta sulle vendite 8.00 sul totale 108.00">
+      <div class="bar" role="img" id="bar" aria-label="Barra che mostra l'imposta sulle vendite 8.00 sul totale 108.00">
         <div class="seg-a" style="width:7.41%"></div>
         <div class="seg-b"></div>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Piano per questo strumento:</strong> una pagina soltanto, nell'hub Denaro, costruita dal modello condiviso senza librerie e senza server. Le voci di sicurezza che richiedono un server (accesso, database, regole per le password) sono N/D — questa è una pagina statica senza accesso e senza dati memorizzati.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Imposta sulle vendite: 8% su 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Imposta sulle vendite: 20% su 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Nessuna imposta: 0% su 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Dato vuoto: la casella del prezzo lasciata vuota", "inputs": {"price": "", "rate": "8"}, "expect_state": "vuoto", "expect_text": "Stato: vuoto"}, {"label": "Aliquota oltre il 100%: 150% su 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "non valido", "expect_text": "Aliquota oltre il 100%, nessun risultato"}], "fields": ["prezzo", "aliquota"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Imposta sulle vendite: 8% su 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Imposta sulle vendite: 20% su 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Nessuna imposta: 0% su 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Dato vuoto: la casella del prezzo lasciata vuota", "inputs": {"price": "", "rate": "8"}, "expect_state": "empty", "expect_text": "Stato: vuoto"}, {"label": "Aliquota oltre il 100%: 150% su 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "Aliquota oltre il 100%, nessun risultato"}], "fields": ["price", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ελέγχθηκε ✓</div>
         <div class="result-label">Αποτέλεσμα</div>
         <div class="result" id="result">$187.50</div>
-        <div class="result-sentence" id="sentence">Στις ΗΠΑ, 5.00 ώρες υπερωρίας σε $37.50 την ώρα (1.5 × $25.00) αμοιβή $187.50.</div>
+        <div class="result-sentence" id="sentence">Στις ΗΠΑ, 5.00 ώρες υπερωρίας σε $37.50 an hour (1.5 × $25.00) αμοιβή $187.50.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -146,7 +146,7 @@
           <thead><tr><th scope="col">Μέρος του σας άθροισμα</th><th scope="col" class="num">Τιμή</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Ωριαία αμοιβή</td><td class="num">$25.00</td></tr>
-            <tr><td>Υπερωρία επιτόκιο</td><td class="num">$37.50 Την ώρα (1.5 × $25.00)</td></tr>
+            <tr><td>Υπερωρία επιτόκιο</td><td class="num">$37.50 an hour (1.5 × $25.00)</td></tr>
             <tr><td>Σύνολο ώρες υπολογίστηκε</td><td class="num">45.00</td></tr>
             <tr><td>Συνηθισμένος ώρες</td><td class="num">40.00</td></tr>
             <tr><td>Ώρες υπερωρίας</td><td class="num">5.00</td></tr>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο μισθός και φόρος κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "Υπερωρία", "chart": "bar-table", "tests": [{"label": "ΗΠΑ: $25 την ώρα, 45 ώρες", "inputs": {"country": "ΗΠΑ", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Αυστραλία: $25 την ώρα, 45 ώρες", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "ΗΠΑ: $20 την ώρα, 40 ώρες (όχι υπερωρία)", "inputs": {"country": "ΗΠΑ", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Κενός είσοδος: ωριαία αμοιβή απομένει κενό", "inputs": {"country": "ΗΠΑ", "rate": "", "hours": "45"}, "expect_state": "Κενός", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Πολύ μεγάλο τιμή: $999,999,999,999 την ώρα", "inputs": {"country": "ΗΠΑ", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["Χώρα", "Επιτόκιο", "Ώρες"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "bar-table", "tests": [{"label": "ΗΠΑ: $25 την ώρα, 45 ώρες", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Αυστραλία: $25 την ώρα, 45 ώρες", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "ΗΠΑ: $20 την ώρα, 40 ώρες (όχι υπερωρία)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Κενός είσοδος: ωριαία αμοιβή απομένει κενό", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "empty", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Πολύ μεγάλο τιμή: $999,999,999,999 την ώρα", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["country", "rate", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

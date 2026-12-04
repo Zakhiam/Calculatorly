@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">30 päivää</div>
-        <div class="result-sentence" id="sentence">11. marraskuuta 2026 ja 11. joulukuuta 2026 välillä on 30 päivää. 30 päivää 11. marraskuuta 2026 jälkeen on 11. joulukuuta 2026.</div>
+        <div class="result-sentence" id="sentence"> 30 päivää välillä 11 November 2026 ja 11 December 2026. 30 päivää jälkeen 11 November 2026 11 December 2026.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -143,15 +143,15 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Päiviä päivämäärien välillä: 30 päivää</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">30 päivää 11. marraskuuta 2026 jälkeen: 11. joulukuuta 2026</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">30 päivää jälkeen 11 November 2026: 11 December 2026</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Osa laskustasi</th><th scope="col" class="num">Arvo</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Päivät kahden päivämäärän välillä (tuloksesi)</td><td class="num">30 päivää</td></tr>
-            <tr><td>30 päivää 11. marraskuuta 2026 jälkeen</td><td class="num">11. joulukuuta 2026</td></tr>
-            <tr><td>30 päivää ennen 11. marraskuuta 2026</td><td class="num">12. lokakuuta 2026</td></tr>
+            <tr><td>Päiviä kahden päivämäärän välillä (tuloksesi)</td><td class="num">30 päivää</td></tr>
+            <tr><td>30 päivää jälkeen 11 November 2026</td><td class="num">11 December 2026</td></tr>
+            <tr><td>30 päivää ennen 11 November 2026</td><td class="num">12 October 2026</td></tr>
           </tbody>
         </table>
       </div>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Päivämäärä ja aika -keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "päivämäärä", "chart": "bar-table", "tests": [{"label": "Päiviä 11. marraskuuta 2026 ja 11. joulukuuta 2026 välillä", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "30", "direction": "jälkeen"}, "expect": "30 päivää"}, {"label": "Päiviä 1. tammikuuta 2026 ja 31. tammikuuta 2026 välillä", "inputs": {"start": "2026-01-01", "second": "2026-01-31", "days": "30", "direction": "jälkeen"}, "expect": "30 päivää"}, {"label": "Karkausvuosi: päivät 28. helmikuuta 2024–1. maaliskuuta 2024 välillä", "inputs": {"start": "2024-02-28", "second": "2024-03-01", "days": "2", "direction": "jälkeen"}, "expect": "2 päivää"}, {"label": "Tyhjä syöte: ensimmäinen päivämäärälaatikko jätetty tyhjäksi", "inputs": {"start": "", "second": "2026-12-11", "days": "30", "direction": "jälkeen"}, "expect_state": "tyhjä", "expect_text": "Osavaltio: tyhjä"}, {"label": "Liian monta päivää: 40,000 päivää lisättäväksi", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "40000", "direction": "jälkeen"}, "expect_state": "virheellinen", "expect_text": "Päivät rajan yli, ei tulosta"}], "fields": ["start", "sekunti", "päivät", "suunta"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "date", "chart": "bar-table", "tests": [{"label": "Päiviä 11. marraskuuta 2026 ja 11. joulukuuta 2026 välillä", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "30", "direction": "after"}, "expect": "30 päivää"}, {"label": "Päiviä 1. tammikuuta 2026 ja 31. tammikuuta 2026 välillä", "inputs": {"start": "2026-01-01", "second": "2026-01-31", "days": "30", "direction": "after"}, "expect": "30 päivää"}, {"label": "Karkausvuosi: päivät 28. helmikuuta 2024–1. maaliskuuta 2024 välillä", "inputs": {"start": "2024-02-28", "second": "2024-03-01", "days": "2", "direction": "after"}, "expect": "2 päivää"}, {"label": "Tyhjä syöte: ensimmäinen päivämäärälaatikko jätetty tyhjäksi", "inputs": {"start": "", "second": "2026-12-11", "days": "30", "direction": "after"}, "expect_state": "empty", "expect_text": "Osavaltio: tyhjä"}, {"label": "Liian monta päivää: 40,000 päivää lisättäväksi", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "40000", "direction": "after"}, "expect_state": "invalid", "expect_text": "Päivät rajan yli, ei tulosta"}], "fields": ["start", "second", "days", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

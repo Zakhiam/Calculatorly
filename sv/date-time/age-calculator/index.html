@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">36 år, 4 månader, 27 dagar</div>
-        <div class="result-sentence" id="sentence">Din ålder är 36 år, 4 månader, 27 dagar – det är 13,298 dagar totalt.</div>
+        <div class="result-sentence" id="sentence">Din ålder är 36 år, 4 månader, 27 dagar — that is 13,298 dagar totalt.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -225,7 +225,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i datum- och tidshubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ålder", "chart": "bar-table", "tests": [{"label": "Ålder: född 15 juni 1990, mätt den 11 november 2026", "inputs": {"dob": "1990-06-15", "asof": "2026-11-11"}, "expect": "36 år, 4 månader, 27 dagar"}, {"label": "Ålder: född 1 januari 2000, mätt den 11 november 2026", "inputs": {"dob": "2000-01-01", "asof": "2026-11-11"}, "expect": "26 år, 10 månader, 10 dagar"}, {"label": "Ålder: född 15 juni 1990, mätt den 15 juni 2026 (exakt födelsedag)", "inputs": {"dob": "1990-06-15", "asof": "2026-06-15"}, "expect": "36 år, 0 månader, 0 dagar"}, {"label": "Tom inmatning: födelsedatumsrutan lämnas tom", "inputs": {"dob": "", "asof": "2026-11-11"}, "expect_state": "tom", "expect_text": "Delstat: tom"}, {"label": "Födelsedatum efter mätdatumet: född 2027, mätt 2026", "inputs": {"dob": "2027-01-01", "asof": "2026-11-11"}, "expect_state": "ogiltig", "expect_text": "Födelsedatum efter mätdatum, inget resultat"}], "fields": ["dob", "asof"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "age", "chart": "bar-table", "tests": [{"label": "Ålder: född 15 juni 1990, mätt den 11 november 2026", "inputs": {"dob": "1990-06-15", "asof": "2026-11-11"}, "expect": "36 år, 4 månader, 27 dagar"}, {"label": "Ålder: född 1 januari 2000, mätt den 11 november 2026", "inputs": {"dob": "2000-01-01", "asof": "2026-11-11"}, "expect": "26 år, 10 månader, 10 dagar"}, {"label": "Ålder: född 15 juni 1990, mätt den 15 juni 2026 (exakt födelsedag)", "inputs": {"dob": "1990-06-15", "asof": "2026-06-15"}, "expect": "36 år, 0 månader, 0 dagar"}, {"label": "Tom inmatning: födelsedatumsrutan lämnas tom", "inputs": {"dob": "", "asof": "2026-11-11"}, "expect_state": "empty", "expect_text": "Delstat: tom"}, {"label": "Födelsedatum efter mätdatumet: född 2027, mätt 2026", "inputs": {"dob": "2027-01-01", "asof": "2026-11-11"}, "expect_state": "invalid", "expect_text": "Födelsedatum efter mätdatum, inget resultat"}], "fields": ["dob", "asof"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

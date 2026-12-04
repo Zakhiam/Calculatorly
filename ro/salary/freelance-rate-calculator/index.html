@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificat ✓</div>
         <div class="result-label">Rezultat</div>
         <div class="result" id="result">$60.00 pe oră</div>
-        <div class="result-sentence" id="sentence">Pentru a acoperi $72,000.00 pe 1,200.00 ore facturabile, percepe $60.00 pe oră.</div>
+        <div class="result-sentence" id="sentence">Pentru a acoperi $72,000.00 peste 1,200.00 ore facturabile, taxează $60.00 pe oră.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -139,7 +139,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Venitul țintă: $60,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Costuri de afaceri: $12,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Costurile afacerii: $12,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Salariu și impozite, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "Venit $60,000, costuri $12,000, 1,200 de ore", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 pe oră"}, {"label": "Venit $80,000, costuri $10,000, 1,500 de ore", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 pe oră"}, {"label": "Venit $50,000, costuri $5,000, 1,000 de ore", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 pe oră"}, {"label": "Intrare goală: orele facturabile lăsate goale", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "gol", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Zero ore facturabile", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "zero", "expect_text": "Nu se poate împărți la zero."}], "fields": ["salariu", "costuri", "ore"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "Venit $60,000, costuri $12,000, 1,200 de ore", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 pe oră"}, {"label": "Venit $80,000, costuri $10,000, 1,500 de ore", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 pe oră"}, {"label": "Venit $50,000, costuri $5,000, 1,000 de ore", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 pe oră"}, {"label": "Intrare goală: orele facturabile lăsate goale", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "empty", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Zero ore facturabile", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "zero", "expect_text": "Nu se poate împărți la zero."}], "fields": ["salary", "costs", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

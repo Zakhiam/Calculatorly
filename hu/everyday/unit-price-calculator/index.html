@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ellenőrizve ✓</div>
         <div class="result-label">Eredmény</div>
         <div class="result" id="result">A B csomag a jobb érték</div>
-        <div class="result-sentence" id="sentence">A csomag: egységenként $0.0060. B csomag: egységenként $0.0050. A B csomag egységenként $0.0010-t takarít meg.</div>
+        <div class="result-sentence" id="sentence">A csomag: $0.0060 egységenként. B csomag: $0.0050 egységenként. A B csomag megtakarít $0.0010 egységenként.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Az Ön eredménye, lerajzolva</h2>
       <p>Ez a sáv és táblázat a fent beírt számokból készül. Változtasson meg egy számot, és velük együtt változnak.</p>
-      <div class="bar" role="img" id="bar" aria-label="Sáv: az olcsóbb egységár a legdrágábbal szemben">
+      <div class="bar" role="img" id="bar" aria-label="Sáv, amely az olcsóbb egységárat mutatja a legdrágábbhoz képest">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
@@ -149,8 +149,8 @@
         <table>
           <thead><tr><th scope="col">Az összeg része</th><th scope="col" class="num">Érték</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>A csomag egységára</td><td class="num">$0.0060 egységenként</td></tr>
-            <tr><td>B csomag egységára</td><td class="num">$0.0050 egységenként</td></tr>
+            <tr><td>Az A csomag egységára</td><td class="num">$0.0060 egységenként</td></tr>
+            <tr><td>A B csomag egységára</td><td class="num">$0.0050 egységenként</td></tr>
             <tr><td>Különbség egységenként</td><td class="num">$0.0010</td></tr>
             <tr><td>Jobb érték (az Ön eredménye)</td><td class="num">A B csomag a jobb érték</td></tr>
           </tbody>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Terv ehhez az eszközhöz:</strong> csak egy oldal, a Mindennapi központban, a megosztott sablonból építve, könyvtárak és szerver nélkül. A szervert igénylő biztonsági tételek (bejelentkezés, adatbázis, jelszószabályok) N/A — ez egy statikus oldal bejelentkezés és tárolt adatok nélkül.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "sáv", "tests": [{"label": "A csomag $3.00 500-ért, B csomag $5.00 1,000-ért", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "A B csomag a jobb érték"}, {"label": "A csomag $1.00 100-ért, B csomag $3.00 200-ért", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Az A csomag a jobb érték"}, {"label": "A csomag mérete nulla: az A csomag mérete 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "nulla", "expect_text": "A csomag mérete nem lehet nulla"}, {"label": "Üres bevitel: A csomag ára üresen maradt", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nagyon nagy csomagok: $999,999,999,999 1,000,000-ért vs $5 1,000-ért", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "A B csomag a jobb érték"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "sáv", "tests": [{"label": "A csomag $3.00 500-ért, B csomag $5.00 1,000-ért", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "A B csomag a jobb érték"}, {"label": "A csomag $1.00 100-ért, B csomag $3.00 200-ért", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Az A csomag a jobb érték"}, {"label": "A csomag mérete nulla: az A csomag mérete 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "A csomag mérete nem lehet nulla"}, {"label": "Üres bevitel: A csomag ára üresen maradt", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nagyon nagy csomagok: $999,999,999,999 1,000,000-ért vs $5 1,000-ért", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "A B csomag a jobb érték"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

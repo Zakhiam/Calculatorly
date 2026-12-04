@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">1.0000</div>
-        <div class="result-sentence" id="sentence">לערך של 85.00 עם ממוצע של 75.00 וסטיית תקן של 10.00 יש ציון z של 1.0000.</div>
+        <div class="result-sentence" id="sentence">ערך של 85.00 עם ממוצע של 75.00 וסטיית תקן של 10.00 יש ציון z של 1.0000.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את ציון ה-z בסולם מ-3 עד +3">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את ציון ה-z בסולם מ-3- עד 3+">
         <div class="seg-a" style="width:66.67%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">ציון z: 1.0000</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">מוצג בסולם שבין -3 ל-+3</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">מוצג בסולם מ-3- עד 3+</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>ערך</td><td class="num">85.00</td></tr>
-            <tr><td>ממוצע</td><td class="num">75.00</td></tr>
+            <tr><td>Value</td><td class="num">85.00</td></tr>
+            <tr><td>Mean</td><td class="num">75.00</td></tr>
             <tr><td>סטיית תקן</td><td class="num">10.00</td></tr>
-            <tr><td>הבדל מהממוצע</td><td class="num">10.00</td></tr>
-            <tr><td>ציון z</td><td class="num">1.0000</td></tr>
+            <tr><td>הפרש מהממוצע</td><td class="num">10.00</td></tr>
+            <tr><td>Z-score</td><td class="num">1.0000</td></tr>
           </tbody>
         </table>
       </div>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז Math, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ציון z", "chart": "ציון z", "tests": [{"label": "ערך 85, ממוצע 75, סטיית תקן 10", "inputs": {"v": "85", "m": "75", "s": "10"}, "expect": "1.0000"}, {"label": "מתחת לממוצע: ערך 70, ממוצע 75, סטיית תקן 10", "inputs": {"v": "70", "m": "75", "s": "10"}, "expect": "-0.5000"}, {"label": "בממוצע: ערך 75, ממוצע 75, סטיית תקן 10", "inputs": {"v": "75", "m": "75", "s": "10"}, "expect": "0.0000"}, {"label": "ערך 100, ממוצע 80, סטיית תקן 5", "inputs": {"v": "100", "m": "80", "s": "5"}, "expect": "4.0000"}, {"label": "בדיקת אפס: סטיית התקן היא אפס", "inputs": {"v": "50", "m": "50", "s": "0"}, "expect_state": "אפס", "expect_text": "הודעה ברורה: לא ניתן לחלק באפס"}], "fields": ["v", "מ", "ס"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "z-score", "chart": "ציון z", "tests": [{"label": "ערך 85, ממוצע 75, סטיית תקן 10", "inputs": {"v": "85", "m": "75", "s": "10"}, "expect": "1.0000"}, {"label": "מתחת לממוצע: ערך 70, ממוצע 75, סטיית תקן 10", "inputs": {"v": "70", "m": "75", "s": "10"}, "expect": "-0.5000"}, {"label": "בממוצע: ערך 75, ממוצע 75, סטיית תקן 10", "inputs": {"v": "75", "m": "75", "s": "10"}, "expect": "0.0000"}, {"label": "ערך 100, ממוצע 80, סטיית תקן 5", "inputs": {"v": "100", "m": "80", "s": "5"}, "expect": "4.0000"}, {"label": "בדיקת אפס: סטיית התקן היא אפס", "inputs": {"v": "50", "m": "50", "s": "0"}, "expect_state": "zero", "expect_text": "הודעה ברורה: לא ניתן לחלק באפס"}], "fields": ["v", "m", "s"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

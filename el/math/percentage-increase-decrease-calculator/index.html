@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ελέγχθηκε ✓</div>
         <div class="result-label">Αποτέλεσμα</div>
         <div class="result" id="result">+25.00%</div>
-        <div class="result-sentence" id="sentence">Από 80.00 σε 100.00 είναι ένα αύξηση του 25.00%.</div>
+        <div class="result-sentence" id="sentence">Από 80.00 σε 100.00 είναι αύξηση του 25.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο μαθηματικά κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "percentage-increase-decrease", "chart": "Αλλαγή", "tests": [{"label": "Αλλαγή από 80 σε 100", "a": "80", "b": "100", "expect": "+25.00% Αύξηση"}, {"label": "Αλλαγή από 100 σε 80", "a": "100", "b": "80", "expect": "-20.00% Μείωση"}, {"label": "Όχι-αλλαγή ελέγξτε: από 60 σε 60", "a": "60", "b": "60", "expect": "+0.00% Όχι αλλαγή"}, {"label": "Μηδέν ελέγξτε: αλλαγή από 0 σε 50", "a": "0", "b": "50", "expect_state": "Μηδέν", "expect_text": "Σαφής “δεν μπορεί διαιρέστε από μηδέν” μήνυμα"}, {"label": "Κενός είσοδος: παλιός τιμή κουτί απομένει κενό", "a": "", "b": "100", "expect_state": "Κενός", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}], "fields": ["a", "b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "percentage-increase-decrease", "chart": "Αλλαγή", "tests": [{"label": "Αλλαγή από 80 σε 100", "a": "80", "b": "100", "expect": "+25.00% αύξηση"}, {"label": "Αλλαγή από 100 σε 80", "a": "100", "b": "80", "expect": "-20.00% μείωση"}, {"label": "Όχι-αλλαγή ελέγξτε: από 60 σε 60", "a": "60", "b": "60", "expect": "+0.00% όχι αλλαγή"}, {"label": "Μηδέν ελέγξτε: αλλαγή από 0 σε 50", "a": "0", "b": "50", "expect_state": "zero", "expect_text": "Σαφής “δεν μπορεί διαιρέστε από μηδέν” μήνυμα"}, {"label": "Κενός είσοδος: παλιός τιμή κουτί απομένει κενό", "a": "", "b": "100", "expect_state": "empty", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}], "fields": ["a", "b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

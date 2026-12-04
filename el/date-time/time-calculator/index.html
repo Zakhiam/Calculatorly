@@ -100,7 +100,7 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ελέγχθηκε ✓</div>
         <div class="result-label">Αποτέλεσμα</div>
-        <div class="result" id="result">8 Ώρες 15 λεπτά</div>
+        <div class="result" id="result">8 ώρες 15 λεπτά</div>
         <div class="result-sentence" id="sentence">Η ώρα μεταξύ 09:30 και 17:45 είναι 8 ώρες 15 λεπτά. 09:30 συν 2 ώρες 30 λεπτά είναι 12:00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
@@ -147,15 +147,15 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Ώρα μεταξύ δύο ώρες: 8 ώρες 15 λεπτά</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">09:30 Συν 2 ώρες 30 λεπτά: 12:00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">09:30 συν 2 ώρες 30 λεπτά: 12:00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Μέρος του σας άθροισμα</th><th scope="col" class="num">Τιμή</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Ώρα μεταξύ δύο ώρες (το αποτέλεσμά σας)</td><td class="num">8 Ώρες 15 λεπτά</td></tr>
-            <tr><td>09:30 Συν 2 ώρες 30 λεπτά</td><td class="num">12:00</td></tr>
-            <tr><td>09:30 Μείον 2 ώρες 30 λεπτά</td><td class="num">07:00</td></tr>
+            <tr><td>Ώρα μεταξύ δύο ώρες (το αποτέλεσμά σας)</td><td class="num">8 ώρες 15 λεπτά</td></tr>
+            <tr><td>09:30 συν 2 ώρες 30 λεπτά</td><td class="num">12:00</td></tr>
+            <tr><td>09:30 μείον 2 ώρες 30 λεπτά</td><td class="num">07:00</td></tr>
           </tbody>
         </table>
       </div>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο ημερομηνία και ώρα κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "Ώρα", "chart": "bar-table", "tests": [{"label": "Ώρα μεταξύ 09:30 και 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "Προσθέστε"}, "expect": "8 Ώρες 15 λεπτά"}, {"label": "Νύχτα βάρδια: ώρα μεταξύ 22:00 και 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "Προσθέστε"}, "expect": "8 Ώρες 30 λεπτά"}, {"label": "Ίδιο ώρα δύο φορές: 12:00 σε 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "Αφαιρέστε"}, "expect": "0 Ώρες 0 λεπτά"}, {"label": "Κενός είσοδος: ώρα έναρξης κουτί απομένει κενό", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "Προσθέστε"}, "expect_state": "Κενός", "expect_text": "Πολιτεία: κενός"}, {"label": "Από εύρος: 75 λεπτά σε προσθέστε", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "Προσθέστε"}, "expect_state": "invalid", "expect_text": "Λεπτά για 59, όχι αποτέλεσμα"}], "fields": ["Ξεκινήστε", "Τέλος", "Ώρες", "Λεπτά", "Κατεύθυνση"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "Ώρα μεταξύ 09:30 και 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect": "8 ώρες 15 λεπτά"}, {"label": "Νύχτα βάρδια: ώρα μεταξύ 22:00 και 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "add"}, "expect": "8 ώρες 30 λεπτά"}, {"label": "Ίδιο ώρα δύο φορές: 12:00 σε 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 ώρες 0 λεπτά"}, {"label": "Κενός είσοδος: ώρα έναρξης κουτί απομένει κενό", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect_state": "empty", "expect_text": "Πολιτεία: κενός"}, {"label": "Από εύρος: 75 λεπτά σε προσθέστε", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "add"}, "expect_state": "invalid", "expect_text": "Λεπτά για 59, όχι αποτέλεσμα"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

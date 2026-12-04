@@ -105,7 +105,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">$280.00</div>
-        <div class="result-sentence" id="sentence">Pagamento de dia $160.00 + pagamento de noite $120.00 + pagamento de fim de semana $0.00 = $280.00 pelo turno.</div>
+        <div class="result-sentence" id="sentence">Pagamento diurno $160.00 + pagamento noturno $120.00 + pagamento de fim de semana $0.00 = $280.00 para o turno.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -150,14 +150,14 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Pagamento de dia: $160.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Pagamento noturno + fim de semana: $120.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Pagamento diurno: $160.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Pagamento noturno + de fim de semana: $120.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte da sua conta</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Pagamento de dia (8.00 horas)</td><td class="num">$160.00</td></tr>
+            <tr><td>Pagamento diurno (8.00 horas)</td><td class="num">$160.00</td></tr>
             <tr><td>Pagamento noturno (4.00 horas)</td><td class="num">$120.00</td></tr>
             <tr><td>Pagamento de fim de semana (0.00 horas)</td><td class="num">$0.00</td></tr>
             <tr><td>Pagamento total (o seu resultado)</td><td class="num">$280.00</td></tr>
@@ -242,7 +242,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Salário e Impostos, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "shift-pay", "chart": "bar-table", "tests": [{"label": "8 horas diurnas a $20, 4 horas noturnas a $30", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$280.00"}, {"label": "Apenas trabalho de dia: 8 horas a $20", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$160.00"}, {"label": "Só fim de semana: 5 horas a $40", "inputs": {"day_hours": "0", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "5", "weekend_rate": "40"}, "expect": "$200.00"}, {"label": "Entrada vazia: taxa de dia deixada em branco", "inputs": {"day_hours": "8", "day_rate": "", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect_state": "vazio", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Valor muito grande: 999,999,999,999 horas diurnas", "inputs": {"day_hours": "999999999999", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$19,999,999,999,980.00"}], "fields": ["day_hours", "day_rate", "night_hours", "night_rate", "weekend_hours", "weekend_rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "shift-pay", "chart": "bar-table", "tests": [{"label": "8 horas diurnas a $20, 4 horas noturnas a $30", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$280.00"}, {"label": "Apenas trabalho de dia: 8 horas a $20", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$160.00"}, {"label": "Só fim de semana: 5 horas a $40", "inputs": {"day_hours": "0", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "5", "weekend_rate": "40"}, "expect": "$200.00"}, {"label": "Entrada vazia: taxa de dia deixada em branco", "inputs": {"day_hours": "8", "day_rate": "", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect_state": "empty", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Valor muito grande: 999,999,999,999 horas diurnas", "inputs": {"day_hours": "999999999999", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$19,999,999,999,980.00"}], "fields": ["day_hours", "day_rate", "night_hours", "night_rate", "weekend_hours", "weekend_rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ελέγχθηκε ✓</div>
         <div class="result-label">Αποτέλεσμα</div>
         <div class="result" id="result">A$63,880.00</div>
-        <div class="result-sentence" id="sentence">Ο καθαρός μισθός σας είναι A$63,880.00 τον χρόνο (A$5,323.33 τον μήνα) από μισθός του A$80,000.00 μετά από φόρος εισοδήματος και το εισφορά Medicare. Σας εργοδότης επίσης πληρώνει A$9,600.00 του συνταξιοδοτικό σε κορυφαίος του μισθού σας — είναι δεν λαμβάνεται από σας αμοιβή.</div>
+        <div class="result-sentence" id="sentence">Ο καθαρός μισθός σας είναι A$63,880.00 τον χρόνο (A$5,323.33 τον μήνα) από μισθός του A$80,000.00 μετά από φόρος εισοδήματος και το εισφορά Medicare. Σας εργοδότης επίσης πληρώνει A$9,600.00 of super on top of your salary — it is not taken out of your pay.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο μισθός και φόρος κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "take-home-pay-au", "chart": "bar-table", "tests": [{"label": "Καθαρός μισθός: A$80,000 σε 2026-27", "inputs": {"salary": "80000"}, "expect": "A$63,880.00"}, {"label": "Καθαρός μισθός: A$50,000 σε 2026-27", "inputs": {"salary": "50000"}, "expect": "A$43,480.00"}, {"label": "Καθαρός μισθός: A$30,000 σε 2026-27 (reduced εισφορά Medicare)", "inputs": {"salary": "30000"}, "expect": "A$28,031.10"}, {"label": "Κενός είσοδος: ο μισθός κουτί απομένει κενό", "inputs": {"salary": ""}, "expect_state": "Κενός", "expect_text": "Πολιτεία: κενός"}, {"label": "Πολύ μεγάλο τιμή: A$999,999,999,999 σε 2026-27", "inputs": {"salary": "999999999999"}, "expect": "A$530,000,034,129.47"}], "fields": ["Μισθός"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-au", "chart": "bar-table", "tests": [{"label": "Καθαρός μισθός: A$80,000 σε 2026-27", "inputs": {"salary": "80000"}, "expect": "A$63,880.00"}, {"label": "Καθαρός μισθός: A$50,000 σε 2026-27", "inputs": {"salary": "50000"}, "expect": "A$43,480.00"}, {"label": "Καθαρός μισθός: A$30,000 σε 2026-27 (reduced εισφορά Medicare)", "inputs": {"salary": "30000"}, "expect": "A$28,031.10"}, {"label": "Κενός είσοδος: ο μισθός κουτί απομένει κενό", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Πολιτεία: κενός"}, {"label": "Πολύ μεγάλο τιμή: A$999,999,999,999 σε 2026-27", "inputs": {"salary": "999999999999"}, "expect": "A$530,000,034,129.47"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

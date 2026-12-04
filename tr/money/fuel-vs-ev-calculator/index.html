@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">Benzin: yılda $1,000.00, Elektrik: yılda $450.00</div>
-        <div class="result-sentence" id="sentence">Elektrik yılda $550.00 daha ucuzdur. Benzin mil başına $0.10; elektrik mil başına $0.05'tir.</div>
+        <div class="result-sentence" id="sentence">Elektrik maliyetleri $550.00 yıl daha az. Benzin $0.10 mil başına; elektrikli $0.05 mil başına.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,13 +141,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: en pahalıya karşı en ucuz yıllık maliyet">
+      <div class="bar" role="img" id="bar" aria-label="En pahalıya karşı daha ucuz yıllık maliyeti gösteren çubuk">
         <div class="seg-a" style="width:45%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Benzin: yılda $1,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Elektrik: yılda $450.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Benzin: $1,000.00 yılda</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Elektrikli: $450.00 yılda</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -155,7 +155,7 @@
           <tbody id="break-body">
             <tr><td>Yıllık benzin maliyeti</td><td class="num">$1,000.00</td></tr>
             <tr><td>Yıllık elektrik maliyeti</td><td class="num">$450.00</td></tr>
-            <tr><td>Yıl başına fark</td><td class="num">$550.00</td></tr>
+            <tr><td>Yıllık fark</td><td class="num">$550.00</td></tr>
             <tr><td>Mil başına benzin maliyeti</td><td class="num">$0.10</td></tr>
             <tr><td>Mil başına elektrik maliyeti</td><td class="num">$0.05</td></tr>
           </tbody>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Para merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fuel-vs-ev", "chart": "çubuk", "tests": [{"label": "10,000 mil, $3.50 ile 35 mpg, $0.15 ile 0.30 kWh/mil elektrikli araç", "inputs": {"miles": "10000", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "Benzin: yılda $1,000.00, Elektrik: yılda $450.00"}, {"label": "12,000 mil, $4.00 ile 25 mpg, $0.20 ile 0.35 kWh/mil elektrikli araç", "inputs": {"miles": "12000", "mpg": "25", "fuel_price": "4", "kwh_per_mile": "0.35", "elec_price": "0.2"}, "expect": "Benzin: yılda $1,920.00, Elektrik: yılda $840.00"}, {"label": "8,000 mil, $3.00 ile 50 mpg, $0.30 ile 0.40 kWh/mil elektrikli araç", "inputs": {"miles": "8000", "mpg": "50", "fuel_price": "3", "kwh_per_mile": "0.4", "elec_price": "0.3"}, "expect": "Benzin: yılda $480.00, Elektrik: yılda $960.00"}, {"label": "Boş girdi: miller kutusu boş bırakıldı", "inputs": {"miles": "", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük mil: yılda 1,000,000,000 mil", "inputs": {"miles": "1000000000", "mpg": "30", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "Benzin: yılda $116,666,666.67, Elektrik: yılda $45,000,000.00"}], "fields": ["mil", "mpg", "fuel_price", "kwh_per_mile", "elec_price"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fuel-vs-ev", "chart": "çubuk", "tests": [{"label": "10,000 mil, $3.50 ile 35 mpg, $0.15 ile 0.30 kWh/mil elektrikli araç", "inputs": {"miles": "10000", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "Benzin: yılda $1,000.00, Elektrik: yılda $450.00"}, {"label": "12,000 mil, $4.00 ile 25 mpg, $0.20 ile 0.35 kWh/mil elektrikli araç", "inputs": {"miles": "12000", "mpg": "25", "fuel_price": "4", "kwh_per_mile": "0.35", "elec_price": "0.2"}, "expect": "Benzin: yılda $1,920.00, Elektrik: yılda $840.00"}, {"label": "8,000 mil, $3.00 ile 50 mpg, $0.30 ile 0.40 kWh/mil elektrikli araç", "inputs": {"miles": "8000", "mpg": "50", "fuel_price": "3", "kwh_per_mile": "0.4", "elec_price": "0.3"}, "expect": "Benzin: yılda $480.00, Elektrik: yılda $960.00"}, {"label": "Boş girdi: miller kutusu boş bırakıldı", "inputs": {"miles": "", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük mil: yılda 1,000,000,000 mil", "inputs": {"miles": "1000000000", "mpg": "30", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "Benzin: yılda $116,666,666.67, Elektrik: yılda $45,000,000.00"}], "fields": ["miles", "mpg", "fuel_price", "kwh_per_mile", "elec_price"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

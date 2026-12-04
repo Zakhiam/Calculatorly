@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
-        <div class="result" id="result">255 in decimaal = 11111111 in binair getal, 377 in octaal, FF in hexadecimaal</div>
-        <div class="result-sentence" id="sentence">255 in decimaal getal is 11111111 in binair getal, 377 in octaal getal en FF in hexadecimaal getal.</div>
+        <div class="result" id="result">255 in decimaal = 11111111 in binair, 377 in octaal, FF in hexadecimaal</div>
+        <div class="result-sentence" id="sentence">255 in decimal is 11111111 in binair, 377 in octaal en FF in hexadecimaal.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,22 +130,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk die het aandeel 1-bits in binaire vorm weergeeft">
+      <div class="bar" role="img" id="bar" aria-label="Balk met het aandeel van 1-bits in de binaire vorm">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Enen in de binaire vorm: 8 van de 8 bits</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Aandeel enen in de binaire vorm</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Enen in de binaire vorm: 8 van 8 bits</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Aandeel van 1-bits in de binaire vorm</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Binair</td><td class="num">11111111</td></tr>
-            <tr><td>Octaal</td><td class="num">377</td></tr>
-            <tr><td>Decimale</td><td class="num">255</td></tr>
-            <tr><td>Hexadecimaal</td><td class="num">FF</td></tr>
+            <tr><td>Binary</td><td class="num">11111111</td></tr>
+            <tr><td>Octal</td><td class="num">377</td></tr>
+            <tr><td>Decimal</td><td class="num">255</td></tr>
+            <tr><td>Hexadecimal</td><td class="num">FF</td></tr>
             <tr><td>Aantal 1-bits</td><td class="num">8</td></tr>
           </tbody>
         </table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Wiskunde, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "binair-hex", "chart": "binair-hex", "tests": [{"label": "255 in decimalen", "inputs": {"val": "255", "frm": "10"}, "expect": "255 in decimaal = 11111111 in binair getal, 377 in octaal, FF in hexadecimaal"}, {"label": "1010 in binair getal", "inputs": {"val": "1010", "frm": "2"}, "expect": "10 in decimaal = 1010 in binair getal, 12 in octaal, A in hexadecimaal"}, {"label": "FF in hexadecimaal", "inputs": {"val": "FF", "frm": "16"}, "expect": "255 in decimaal = 11111111 in binair getal, 377 in octaal, FF in hexadecimaal"}, {"label": "17 in octaal", "inputs": {"val": "17", "frm": "8"}, "expect": "15 in decimaal = 1111 in binair getal, 17 in octaal, F in hexadecimaal"}, {"label": "Niet binair: 102 heeft een 2, die binair niet toestaat", "inputs": {"val": "102", "frm": "2"}, "expect_state": "fout", "expect_text": "Duidelijke boodschap: binaire cijfers zijn alleen 0 en 1"}], "fields": ["val", "vanaf"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binair-hex", "tests": [{"label": "255 in decimalen", "inputs": {"val": "255", "frm": "10"}, "expect": "255 in decimaal = 11111111 in binair, 377 in octaal, FF in hexadecimaal"}, {"label": "1010 in binair getal", "inputs": {"val": "1010", "frm": "2"}, "expect": "10 in decimaal = 1010 in binair, 12 in octaal, A in hexadecimaal"}, {"label": "FF in hexadecimaal", "inputs": {"val": "FF", "frm": "16"}, "expect": "255 in decimaal = 11111111 in binair, 377 in octaal, FF in hexadecimaal"}, {"label": "17 in octaal", "inputs": {"val": "17", "frm": "8"}, "expect": "15 in decimaal = 1111 in binair, 17 in octaal, F in hexadecimaal"}, {"label": "Niet binair: 102 heeft een 2, die binair niet toestaat", "inputs": {"val": "102", "frm": "2"}, "expect_state": "error", "expect_text": "Duidelijke boodschap: binaire cijfers zijn alleen 0 en 1"}], "fields": ["val", "frm"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

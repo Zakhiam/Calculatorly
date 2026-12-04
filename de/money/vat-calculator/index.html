@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">120.00</div>
-        <div class="result-sentence" id="sentence">Der Preis mit Mehrwertsteuer beträgt 120.00: Mehrwertsteuer von 20.00 bei 20.00% auf 100.00.</div>
+        <div class="result-sentence" id="sentence">Der Preis mit Mehrwertsteuer ist 120.00: Mehrwertsteuer von 20.00 zu 20.00% auf 100.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die MwSt. 20.00 vom Bruttopreis 120.00">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt Mehrwertsteuer 20.00 vom Bruttopreis 120.00">
         <div class="seg-a" style="width:16.67%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,9 +145,9 @@
         <table>
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Nettopreis (ohne MwSt.)</td><td class="num">100.00</td></tr>
-            <tr><td>Mehrwertsteuer zu 20.00%</td><td class="num">20.00</td></tr>
-            <tr><td>Bruttopreis (mit MwSt.)</td><td class="num">120.00</td></tr>
+            <tr><td>Nettopreis (ohne Mehrwertsteuer)</td><td class="num">100.00</td></tr>
+            <tr><td>Mehrwertsteuer bei 20.00%</td><td class="num">20.00</td></tr>
+            <tr><td>Bruttopreis (inkl. Mehrwertsteuer)</td><td class="num">120.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Geld“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-table", "tests": [{"label": "20% MwSt. zu 100 hinzufügen", "inputs": {"price": "100", "rate": "20", "mode": "addieren"}, "expect": "120.00"}, {"label": "Nehmen Sie 20 % MwSt. aus 120 heraus", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "5% MwSt. zu 50 hinzufügen", "inputs": {"price": "50", "rate": "5", "mode": "addieren"}, "expect": "52.50"}, {"label": "Leere Eingabe: das Preis-Feld leer gelassen", "inputs": {"price": "", "rate": "20", "mode": "addieren"}, "expect_state": "leer", "expect_text": "Bundesstaat: leer"}, {"label": "Sehr großer Wert: 20% Mehrwertsteuer auf 999,999,999,999 addieren", "inputs": {"price": "999999999999", "rate": "20", "mode": "addieren"}, "expect": "1,199,999,999,998.80"}], "fields": ["price", "rate", "mode"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-table", "tests": [{"label": "20% MwSt. zu 100 hinzufügen", "inputs": {"price": "100", "rate": "20", "mode": "add"}, "expect": "120.00"}, {"label": "Nehmen Sie 20 % MwSt. aus 120 heraus", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "5% MwSt. zu 50 hinzufügen", "inputs": {"price": "50", "rate": "5", "mode": "add"}, "expect": "52.50"}, {"label": "Leere Eingabe: das Preis-Feld leer gelassen", "inputs": {"price": "", "rate": "20", "mode": "add"}, "expect_state": "empty", "expect_text": "Bundesstaat: leer"}, {"label": "Sehr großer Wert: 20% Mehrwertsteuer auf 999,999,999,999 addieren", "inputs": {"price": "999999999999", "rate": "20", "mode": "add"}, "expect": "1,199,999,999,998.80"}], "fields": ["price", "rate", "mode"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

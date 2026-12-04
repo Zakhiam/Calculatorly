@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>சரிபார்க்கப்பட்டது ✓</div>
         <div class="result-label">முடிவு</div>
         <div class="result" id="result">108.00</div>
-        <div class="result-sentence" id="sentence">செலுத்த வேண்டிய மொத்தம் 108.00: 8.00%-இல் 8.00 விற்பனை வரியுடன் 100.00 விலை, உங்கள் சொந்த நாணயத்தில்.</div>
+        <div class="result-sentence" id="sentence">செலுத்த வேண்டிய மொத்தம் 108.00: விலை 100.00 கூட்டல் விற்பனை வரி 8.00 இல் 8.00%, உங்கள் சொந்த நாணயத்தில்.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>உங்கள் முடிவு, வரையப்பட்டது</h2>
       <p>இந்த பட்டை மற்றும் அட்டவணை மேலே நீங்கள் தட்டச்சு செய்த எண்களிலிருந்து வரையப்பட்டுள்ளன. ஒரு எண்ணை மாற்றுங்கள் மற்றும் அவை அதனுடன் மாறுகின்றன.</p>
-      <div class="bar" role="img" id="bar" aria-label="108.00 மொத்தத்தில் 8.00 விற்பனை வரியைக் காட்டும் பட்டை">
+      <div class="bar" role="img" id="bar" aria-label="விற்பனை வரியைக் காட்டும் பட்டை 8.00 மொத்தத்திலிருந்து 108.00">
         <div class="seg-a" style="width:7.41%"></div>
         <div class="seg-b"></div>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>இந்த கருவிக்கான திட்டம்:</strong> ஒரு பக்கம் மட்டும், பண மையத்தில், நூலகங்கள் இல்லாமல் மற்றும் சேவையகம் இல்லாமல் பகிரப்பட்ட வார்ப்புருவிலிருந்து கட்டப்பட்டது. சேவையகம் தேவைப்படும் பாதுகாப்பு உருப்படிகள் (உள்நுழைவு, தரவுத்தளம், கடவுச்சொல் விதிகள்) N/A — இது உள்நுழைவு இல்லாத மற்றும் சேமிக்கப்பட்ட தரவு இல்லாத நிலையான பக்கம்.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "விற்பனை வரி: 100-இல் 8%", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "விற்பனை வரி: 250-இல் 20%", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "வரி இல்லை: 49.99-இல் 0%", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "காலி உள்ளீடு: விலை பெட்டி காலியாக விடப்பட்டது", "inputs": {"price": "", "rate": "8"}, "expect_state": "காலி", "expect_text": "நிலை: காலி"}, {"label": "100%-க்கு மேல் விகிதம்: 100-இல் 150%", "inputs": {"price": "100", "rate": "150"}, "expect_state": "தவறானது", "expect_text": "100%-க்கு மேல் விகிதம், முடிவு இல்லை"}], "fields": ["விலை", "விகிதம்"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "விற்பனை வரி: 100-இல் 8%", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "விற்பனை வரி: 250-இல் 20%", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "வரி இல்லை: 49.99-இல் 0%", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "காலி உள்ளீடு: விலை பெட்டி காலியாக விடப்பட்டது", "inputs": {"price": "", "rate": "8"}, "expect_state": "empty", "expect_text": "நிலை: காலி"}, {"label": "100%-க்கு மேல் விகிதம்: 100-இல் 150%", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "100%-க்கு மேல் விகிதம், முடிவு இல்லை"}], "fields": ["price", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

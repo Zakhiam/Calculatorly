@@ -47,7 +47,7 @@ if (value > LIMIT) return { state: "limit" };
 return { state: "ok", value: value, frm: frm };
 },
 format: function (r) {
-return r.value.toString(10) + " ในเลขฐานสิบ = " + r.value.toString(2) + " ในเลขฐานสอง " + r.value.toString(8) + " ในเลขฐานแปด " + r.value.toString(16).toUpperCase() + " ในเลขฐานสิบหก";
+return r.value.toString(10) + " ในเลขฐานสิบ = " + r.value.toString(2) + " ในเลขฐานสอง, " + r.value.toString(8) + " ในเลขฐานแปด, " + r.value.toString(16).toUpperCase() + " ในเลขฐานสิบหก";
 },
 render: function (ctx, r) {
 var b = r.value.toString(2), o = r.value.toString(8),
@@ -58,8 +58,8 @@ var ones = 0;
 for (var i = 0; i < b.length; i++) if (b[i] === "1") ones++;
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
-valid: true, resultText: dd + " ในเลขฐานสิบ = " + b + " ในเลขฐานสอง " + o + " ในเลขฐานแปด " + h + " ในเลขฐานสิบหก",
-sentenceText: shown + " ใน " + names[r.frm] + " คือ " + b + " ในเลขฐานสอง " + o + " ในเลขฐานแปดและ " + h + " ในเลขฐานสิบหก"
+valid: true, resultText: dd + " ในเลขฐานสิบ = " + b + " ในเลขฐานสอง, " + o + " ในเลขฐานแปด, " + h + " ในเลขฐานสิบหก",
+sentenceText: shown + " ใน " + names[r.frm] + " คือ " + b + " ในเลขฐานสอง, " + o + " ในเลขฐานแปดและ " + h + " ในเลขฐานสิบหก"
 });
 renderBar(ctx.bar, b.length ? ones / b.length * 100 : 0);
 ctx.legendA.textContent = "เลข 1 ในรูปแบบเลขฐานสอง: " + ones + " ของดอกเบี้ยธรรมดาที่ " + b.length + " บิต";
@@ -149,11 +149,11 @@ var margin = z * se;
 return { state: "ok", value: margin, m: v.m, s: v.s, n: v.n, conf: conf,
 lo: v.m - margin, hi: v.m + margin, se: se, margin: margin };
 },
-format: function (r) { return fmtNum(r.lo, 4) + " เป็นฐาน " + fmtNum(r.hi, 4); },
+format: function (r) { return fmtNum(r.lo, 4) + " ถึง " + fmtNum(r.hi, 4); },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
-valid: true, resultText: fmtNum(r.lo, 4) + " เป็นฐาน " + fmtNum(r.hi, 4),
+valid: true, resultText: fmtNum(r.lo, 4) + " ถึง " + fmtNum(r.hi, 4),
 sentenceText: "ด้วย " + r.conf + "% ความเชื่อมั่น ค่าเฉลี่ยที่แท้จริงอยู่ระหว่าง " + fmtNum(r.lo, 4) + " และ " + fmtNum(r.hi, 4) + "."
 });
 renderBar(ctx.bar, r.m !== 0 ? Math.min(100, r.margin / Math.abs(r.m) * 100) : 0);
@@ -370,14 +370,14 @@ var profit = v.p - v.c;
 return { state: "ok", value: profit / v.p * 100, c: v.c, p: v.p, profit: profit,
 markup: (v.c !== 0) ? profit / v.c * 100 : null };
 },
-format: function (r) { return fmtNum(r.value, 2) + "% อัตรากำไรขั้นต้น"; },
+format: function (r) { return "อัตรากำไร " + fmtNum(r.value, 2) + "%"; },
 render: function (ctx, r) {
 var sent = "ต้นทุน " + fmtMoney("USD", r.c) + " และราคา " + fmtMoney("USD", r.p) + " ให้กำไร " + fmtMoney("USD", r.profit) + ": อัตรากำไรขั้นต้น " + fmtNum(r.value, 2) + "%";
 sent += (r.markup !== null) ? " และอัตราบวกเพิ่ม " + fmtNum(r.markup, 2) + "%."
 : " อัตราบวกเพิ่มไม่ได้ถูกนิยามเมื่อต้นทุนเป็นศูนย์";
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
-valid: true, resultText: fmtNum(r.value, 2) + "% อัตรากำไรขั้นต้น",
+valid: true, resultText: "อัตรากำไร " + fmtNum(r.value, 2) + "%",
 sentenceText: sent
 });
 renderBar(ctx.bar, r.p > 0 ? r.c / r.p * 100 : 0);
@@ -404,7 +404,7 @@ var yrs = v.i / v.c;
 var whole = Math.floor(yrs);
 var months = Math.round((yrs - whole) * 12);
 if (months === 12) { whole += 1; months = 0; }
-var text = whole + " " + pluralWord(whole, "year", "years") + ", " + months + " " + pluralWord(months, "month", "months");
+var text = whole + " " + pluralWord(whole, "ปี", "ปี") + " " + months + " " + pluralWord(months, "เดือน", "เดือน");
 return { state: "ok", value: yrs, i: v.i, c: v.c, whole: whole, months: months, text: text };
 },
 format: function (r) { return r.text; },
@@ -484,7 +484,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: fmtMoney("USD", r.f) + " ใน " + r.y + " " + pluralWord(r.y, "year", "years") + " ที่อัตราคิดลด " + fmtNum(r.r, 2) + "% ต่อปีมีมูลค่า " + fmtMoney("USD", r.value) + " เครื่องมือตรงกับ "
+sentenceText: fmtMoney("USD", r.f) + " ใน " + r.y + " " + pluralWord(r.y, "year", "years") + " ที่อัตราคิดลด " + fmtNum(r.r, 2) + "% ต่อปีมีมูลค่า " + fmtMoney("USD", r.value) + " เครื่องมือตรงกับ"
 });
 renderBar(ctx.bar, r.f > 0 ? r.value / r.f * 100 : 0);
 ctx.legendA.textContent = "มูลค่าปัจจุบัน: " + fmtMoney("USD", r.value);
@@ -650,7 +650,7 @@ valid: true, resultText: String(r.value),
 sentenceText: "แบบสำรวจ " + r.value + " " + pluralWord(r.value, "person", "people") + " จากที่เป็นไปได้ " + fmtNum(r.pop, 0) + " วันนี้ — เพิ่มขึ้น " + r.conf + "% ระดับความเชื่อมั่นพร้อม " + fmtNum(r.e, 2) + "% ค่าคลาดเคลื่อน"
 });
 renderBar(ctx.bar, Math.min(100, r.value / r.pop * 100));
-ctx.legendA.textContent = "ตัวอย่างที่ต้องการ: " + r.value + " คนจ่าย ";
+ctx.legendA.textContent = "ตัวอย่างที่ต้องการ: " + r.value + " คนจ่าย";
 ctx.legendB.textContent = "ตัวอย่างเป็นส่วนแบ่งของประชากร";
 ctx.bar.setAttribute("aria-label", "แถบแสดงตัวอย่างเป็นส่วนแบ่งของประชากร");
 renderTable(ctx.breakBody, [
@@ -875,3 +875,200 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+    ENGINES["graph-shading"] = {
+      compute: function (v) {
+        var op = v.op || "gt";
+        if (op !== "gt" && op !== "ge" && op !== "lt" && op !== "le") op = "gt";
+        var g = readNums(v, [
+          { id: "m", label: "ความชัน (m)", min: -50, max: 50 },
+          { id: "b", label: "จุดตัดแกน y (b)", min: -50, max: 50 }
+        ], "พิมพ์ความชันและจุดตัด เลือกเครื่องหมายอสมการ แล้วกราฟจะปรากฏที่นี่ — ไม่ต้องกดปุ่ม");
+        if (!g.ok) return g;
+        var m = g.values.m, b = g.values.b;
+        var strict = op === "gt" || op === "lt";
+        var above = op === "gt" || op === "ge";
+        var symbol = op === "gt" ? ">" : op === "ge" ? "\u2265" : op === "lt" ? "<" : "\u2264";
+        var slopePart = "";
+        if (m === 1) slopePart = "x";
+        else if (m === -1) slopePart = "-x";
+        else if (m !== 0) slopePart = fmtSci(m) + "x";
+        var rhs;
+        if (m === 0) rhs = fmtSci(b);
+        else if (b === 0) rhs = slopePart;
+        else rhs = slopePart + (b > 0 ? " + " + fmtSci(b) : " - " + fmtSci(-b));
+        var ineq = "y " + symbol + " " + rhs;
+        function side(x, y) { return (y - (m * x + b)) * (above ? 1 : -1); }
+        /* Boundary segment clipped to the [-10, 10] box. */
+        var cand = [];
+        function addCand(x, y) {
+          if (x < -10.000001 || x > 10.000001 || y < -10.000001 || y > 10.000001) return;
+          x = Math.max(-10, Math.min(10, x)); y = Math.max(-10, Math.min(10, y));
+          for (var i = 0; i < cand.length; i++) if (Math.abs(cand[i][0] - x) < 1e-9 && Math.abs(cand[i][1] - y) < 1e-9) return;
+          cand.push([x, y]);
+        }
+        addCand(-10, m * -10 + b); addCand(10, m * 10 + b);
+        if (m !== 0) { addCand((-10 - b) / m, -10); addCand((10 - b) / m, 10); }
+        var seg = cand.length >= 2 ? [cand[0], cand[1]] : null;
+        /* Shade polygon: Sutherland\u2013Hodgman clip of the box against the half-plane. */
+        var box = [[-10, -10], [10, -10], [10, 10], [-10, 10]];
+        var poly = [];
+        for (var i2 = 0; i2 < box.length; i2++) {
+          var cur = box[i2], nxt = box[(i2 + 1) % box.length];
+          var sc = side(cur[0], cur[1]), sn = side(nxt[0], nxt[1]);
+          if (sc >= 0) poly.push(cur);
+          if ((sc >= 0 && sn < 0) || (sc < 0 && sn >= 0)) {
+            var t = sc / (sc - sn);
+            poly.push([cur[0] + (nxt[0] - cur[0]) * t, cur[1] + (nxt[1] - cur[1]) * t]);
+          }
+        }
+        /* Test point: first candidate that is not on the line. */
+        var cands = [[0, 0], [0, 1], [1, 0], [0, -1], [-1, 0], [1, 1]];
+        var tp = null;
+        for (var i3 = 0; i3 < cands.length; i3++) {
+          var cx = cands[i3][0], cy = cands[i3][1];
+          if (Math.abs(cy - (m * cx + b)) > 1e-9) {
+            var lhs = cy, rv = m * cx + b;
+            var sat = op === "gt" ? lhs > rv : op === "ge" ? lhs >= rv : op === "lt" ? lhs < rv : lhs <= rv;
+            tp = { x: cx, y: cy, rhs: rv, sat: sat };
+            break;
+          }
+        }
+        return { state: "ok", value: ineq, ineq: ineq, m: m, b: b, op: op, symbol: symbol, strict: strict,
+                 above: above, seg: seg, poly: poly, tp: tp };
+      },
+      format: function (r) { return r.ineq; },
+      render: function (ctx, r) {
+        var sideWord = r.above ? "ด้านบนของเส้น" : "ด้านล่างของเส้น";
+        var tpText = r.tp
+          ? "ทดสอบจุด (" + r.tp.x + ", " + r.tp.y + "): จะได้ " + r.tp.y + " " + r.symbol + " " + fmtSci(r.tp.rhs) + " ซึ่งเป็น " + (r.tp.sat ? "จริง — ดังนั้นด้านที่มี (" + r.tp.x + ", " + r.tp.y + ") จะถูกแรเงา" : "เท็จ — ดังนั้นด้านที่ไม่มี (" + r.tp.x + ", " + r.tp.y + ") จะถูกแรเงา")
+          : "";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.ineq,
+          sentenceText: "แรเงา" + sideWord + " " + (r.strict ? "แบบเส้นประ" : "แบบเส้นทึบ") + " ของเส้นขอบ y = " + r.ineq.slice(4) + ". " + tpText
+        });
+        if (ctx.legendA) ctx.legendA.textContent = "ด้านที่แรเงา: " + sideWord + "";
+        if (ctx.legendB) ctx.legendB.textContent = "Boundary: " + (r.strict ? "เส้นประ (จุดบนเส้นไม่นับ)" : "เส้นทึบ (จุดบนเส้นนับ)");
+        renderTable(ctx.breakBody, [
+          ["อสมการ (ผลลัพธ์ของคุณ)", r.ineq],
+          ["เส้นขอบ", "y = " + r.ineq.slice(4) + " \u2014 " + (r.strict ? "เส้นประ เนื่องจากเครื่องหมายเป็นแบบเข้มงวด" : "เส้นทึบ เนื่องจากเครื่องหมายรวมเท่ากับ")],
+          ["ด้านที่แรเงา", sideWord.charAt(0).toUpperCase() + sideWord.slice(1) + ""],
+          ["จุดทดสอบ", r.tp ? "(" + r.tp.x + ", " + r.tp.y + ") \u2192 " + (r.tp.sat ? "จริง ดังนั้นด้านของมันถูกแรเงา" : "เท็จ ดังนั้นอีกด้านถูกแรเงา") : "\u2014"],
+          ["ความชัน (m)", fmtSci(r.m)],
+          ["จุดตัดแกน y (b)", fmtSci(r.b)]
+        ]);
+        var cv = document.getElementById("plot");
+        if (cv && cv.getContext) {
+          var g2 = cv.getContext("2d");
+          var W = cv.width, H = cv.height;
+          function px(x) { return (x + 10) / 20 * W; }
+          function py(y) { return (1 - (y + 10) / 20) * H; }
+          g2.clearRect(0, 0, W, H);
+          g2.strokeStyle = "#e3ddcb"; g2.lineWidth = 1;
+          for (var gx = -10; gx <= 10; gx += 2) { g2.beginPath(); g2.moveTo(px(gx), 0); g2.lineTo(px(gx), H); g2.stroke(); }
+          for (var gy = -10; gy <= 10; gy += 2) { g2.beginPath(); g2.moveTo(0, py(gy)); g2.lineTo(W, py(gy)); g2.stroke(); }
+          if (r.poly.length) {
+            g2.beginPath();
+            r.poly.forEach(function (p, ix) { if (ix === 0) g2.moveTo(px(p[0]), py(p[1])); else g2.lineTo(px(p[0]), py(p[1])); });
+            g2.closePath();
+            g2.fillStyle = "rgba(26, 110, 84, 0.28)";
+            g2.fill();
+          }
+          g2.strokeStyle = "#8a8266"; g2.lineWidth = 1.5;
+          g2.beginPath(); g2.moveTo(px(0), 0); g2.lineTo(px(0), H); g2.stroke();
+          g2.beginPath(); g2.moveTo(0, py(0)); g2.lineTo(W, py(0)); g2.stroke();
+          if (r.seg) {
+            g2.strokeStyle = "#0D352A"; g2.lineWidth = 2.5;
+            g2.setLineDash(r.strict ? [7, 5] : []);
+            g2.beginPath(); g2.moveTo(px(r.seg[0][0]), py(r.seg[0][1])); g2.lineTo(px(r.seg[1][0]), py(r.seg[1][1])); g2.stroke();
+            g2.setLineDash([]);
+          }
+          if (r.tp) {
+            g2.fillStyle = "#B8860B";
+            g2.beginPath(); g2.arc(px(r.tp.x), py(r.tp.y), 5, 0, 2 * Math.PI); g2.fill();
+          }
+          g2.fillStyle = "#0D352A";
+          g2.font = "12px sans-serif";
+          g2.fillText("x", W - 14, py(0) - 6);
+          g2.fillText("y", px(0) + 6, 14);
+        }
+      }
+    };
+
+    ENGINES["x-axis-reflection"] = {
+      compute: function (v) {
+        var mode = v.mode || "x";
+        if (mode !== "x" && mode !== "y" && mode !== "origin") mode = "x";
+        var raw = v.points == null ? "" : String(v.points).trim();
+        if (raw === "") return { state: "empty", message: "พิมพ์จุดหนึ่งจุดหรือมากกว่าด้านบน — เช่น 3,-2 หรือหลายจุดคั่นด้วยเซมิโคลอน เช่น 3,-2; 5,4 — แล้วการสะท้อนจะปรากฏที่นี่ ไม่ต้องกดปุ่ม" };
+        var parts = raw.split(/[;\n]+/).map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+        var orig = [], bad = null;
+        for (var i = 0; i < parts.length; i++) {
+          var xy = parts[i].split(",");
+          if (xy.length !== 2) { bad = parts[i]; break; }
+          var x = parseFloat(xy[0]), y = parseFloat(xy[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(xy[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(xy[1]).trim()) || !isFinite(x) || !isFinite(y)) { bad = parts[i]; break; }
+          if (Math.abs(x) > 1e6 || Math.abs(y) > 1e6) { bad = parts[i]; break; }
+          orig.push([x, y]);
+        }
+        if (bad !== null) return { state: "invalid", message: "\u201C" + bad + "” ไม่ใช่จุดที่เครื่องมือนี้อ่านได้ เขียนแต่ละจุดเป็น x,y ด้วยตัวเลข และคั่นหลายจุดด้วยเซมิโคลอน" };
+        if (!orig.length) return { state: "empty", message: "พิมพ์จุดหนึ่งจุดหรือมากกว่าด้านบน — เช่น 3,-2 — แล้วการสะท้อนจะปรากฏที่นี่" };
+        function refl(p) {
+          if (mode === "x") return [p[0], -p[1]];
+          if (mode === "y") return [-p[0], p[1]];
+          return [-p[0], -p[1]];
+        }
+        var reflPts = orig.map(refl);
+        var modeLabel = mode === "x" ? "x-axis" : mode === "y" ? "y-axis" : "origin";
+        var rule = mode === "x" ? "(x, y) → (x, −y): พิกัด x คงเดิม พิกัด y กลับเครื่องหมาย"
+          : mode === "y" ? "(x, y) → (−x, y): พิกัด y คงเดิม พิกัด x กลับเครื่องหมาย"
+          : "(x, y) → (−x, −y): ทั้งสองพิกัดกลับเครื่องหมาย";
+        var extent = 5;
+        orig.concat(reflPts).forEach(function (p) { extent = Math.max(extent, Math.ceil(Math.max(Math.abs(p[0]), Math.abs(p[1]))) + 1); });
+        return { state: "ok", value: reflPts.map(function (p) { return "(" + fmtSci(p[0]) + ", " + fmtSci(p[1]) + ")"; }).join("; "),
+                 orig: orig, refl: reflPts, mode: mode, modeLabel: modeLabel, rule: rule, extent: extent };
+      },
+      format: function (r) { return r.value; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.value,
+          sentenceText: "สะท้อนใน " + r.modeLabel + ": " + r.value + ". กฎคือ " + r.rule
+        });
+        if (ctx.legendA) ctx.legendA.textContent = "เส้นกระจก: " + r.modeLabel;
+        if (ctx.legendB) ctx.legendB.textContent = "จุด: " + r.orig.length;
+        var rows = r.orig.map(function (p, ix) {
+          return ["(" + fmtSci(p[0]) + ", " + fmtSci(p[1]) + ") สะท้อนใน " + r.modeLabel,
+                  "(" + fmtSci(r.refl[ix][0]) + ", " + fmtSci(r.refl[ix][1]) + ")"];
+        });
+        rows.push(["กฎ", r.rule]);
+        renderTable(ctx.breakBody, rows);
+        var cv = document.getElementById("plot");
+        if (cv && cv.getContext) {
+          var g2 = cv.getContext("2d");
+          var W = cv.width, H = cv.height, E = r.extent;
+          function px(x) { return (x + E) / (2 * E) * W; }
+          function py(y) { return (1 - (y + E) / (2 * E)) * H; }
+          g2.clearRect(0, 0, W, H);
+          g2.strokeStyle = "#e3ddcb"; g2.lineWidth = 1;
+          for (var gx = -E; gx <= E; gx++) { g2.beginPath(); g2.moveTo(px(gx), 0); g2.lineTo(px(gx), H); g2.stroke(); }
+          for (var gy = -E; gy <= E; gy++) { g2.beginPath(); g2.moveTo(0, py(gy)); g2.lineTo(W, py(gy)); g2.stroke(); }
+          g2.strokeStyle = "#8a8266"; g2.lineWidth = 1.5;
+          g2.beginPath(); g2.moveTo(px(0), 0); g2.lineTo(px(0), H); g2.stroke();
+          g2.beginPath(); g2.moveTo(0, py(0)); g2.lineTo(W, py(0)); g2.stroke();
+          g2.strokeStyle = "#B8860B"; g2.lineWidth = 2;
+          if (r.mode === "x") { g2.beginPath(); g2.moveTo(0, py(0)); g2.lineTo(W, py(0)); g2.stroke(); }
+          if (r.mode === "y") { g2.beginPath(); g2.moveTo(px(0), 0); g2.lineTo(px(0), H); g2.stroke(); }
+          g2.setLineDash([4, 4]); g2.strokeStyle = "#8a8266"; g2.lineWidth = 1;
+          r.orig.forEach(function (p, ix) {
+            g2.beginPath(); g2.moveTo(px(p[0]), py(p[1])); g2.lineTo(px(r.refl[ix][0]), py(r.refl[ix][1])); g2.stroke();
+          });
+          g2.setLineDash([]);
+          r.orig.forEach(function (p) { g2.fillStyle = "#8a8266"; g2.beginPath(); g2.arc(px(p[0]), py(p[1]), 5, 0, 2 * Math.PI); g2.fill(); });
+          r.refl.forEach(function (p) { g2.fillStyle = "#1A6E54"; g2.beginPath(); g2.arc(px(p[0]), py(p[1]), 5, 0, 2 * Math.PI); g2.fill(); });
+          g2.fillStyle = "#0D352A"; g2.font = "12px sans-serif";
+          g2.fillText("สีเทา = ต้นฉบับ สีเขียว = สะท้อน", 8, 16);
+        }
+      }
+    };
+

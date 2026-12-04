@@ -113,7 +113,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">3.70</div>
-        <div class="result-sentence" id="sentence">10학점 이상 총 평점 37.00.</div>
+        <div class="result-sentence" id="sentence">총 성적 포인트 37.00 이상 10 크레딧.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -153,7 +153,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="GPA 4.00 중 3.70을 보여주는 막대">
+      <div class="bar" role="img" id="bar" aria-label="GPA를 표시하는 막대 3.70 4.00 중에서">
         <div class="seg-a" style="width:92.5%"></div>
         <div class="seg-b"></div>
       </div>
@@ -168,9 +168,9 @@
             <tr><td>총 학점</td><td class="num">10</td></tr>
             <tr><td>총 성적 포인트</td><td class="num">37.00</td></tr>
             <tr><td>GPA(결과)</td><td class="num">3.70</td></tr>
-            <tr><td>1코스(A, 3학점)</td><td class="num">12.00포인트</td></tr>
-            <tr><td>2과목(B, 3학점)</td><td class="num">9.00포인트</td></tr>
-            <tr><td>3코스 (A, 4학점)</td><td class="num">16.00포인트</td></tr>
+            <tr><td>코스 1 (A, 3 크레딧)</td><td class="num">12.00 포인트</td></tr>
+            <tr><td>코스 2 (B, 3 크레딧)</td><td class="num">9.00 포인트</td></tr>
+            <tr><td>코스 3 (A, 4 크레딧)</td><td class="num">16.00 포인트</td></tr>
           </tbody>
         </table>
       </div>
@@ -252,7 +252,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 수학 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "GPA급", "chart": "바", "tests": [{"label": "A는 3학점, B는 3학점, A는 4학점", "inputs": {"grade1": "에이", "credits1": "3", "grade2": "비", "credits2": "3", "grade3": "에이", "credits3": "4", "grade4": "", "credits4": "0"}, "expect": "3.70"}, {"label": "B 3학점, C 3학점, D 2학점, F 3학점", "inputs": {"grade1": "비", "credits1": "3", "grade2": "C", "credits2": "3", "grade3": "디", "credits3": "2", "grade4": "에프", "credits4": "3"}, "expect": "1.55"}, {"label": "한 과목: 4학점에서 A", "inputs": {"grade1": "에이", "credits1": "4", "grade2": "", "credits2": "0", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect": "4.00"}, {"label": "강좌가 전혀 없습니다.", "inputs": {"grade1": "", "credits1": "0", "grade2": "", "credits2": "0", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect_state": "유효하지 않은", "expect_text": "성적 및 학점이 포함된 강좌를 하나 이상 추가하세요."}, {"label": "10학점은 A, 10학점은 B", "inputs": {"grade1": "에이", "credits1": "10", "grade2": "비", "credits2": "10", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect": "3.50"}], "fields": ["1학년", "1학점", "2학년", "2학점", "3학년", "학점3", "4학년", "4학점"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "gpa-grade", "chart": "바", "tests": [{"label": "A는 3학점, B는 3학점, A는 4학점", "inputs": {"grade1": "A", "credits1": "3", "grade2": "B", "credits2": "3", "grade3": "A", "credits3": "4", "grade4": "", "credits4": "0"}, "expect": "3.70"}, {"label": "B 3학점, C 3학점, D 2학점, F 3학점", "inputs": {"grade1": "B", "credits1": "3", "grade2": "C", "credits2": "3", "grade3": "D", "credits3": "2", "grade4": "F", "credits4": "3"}, "expect": "1.55"}, {"label": "한 과목: 4학점에서 A", "inputs": {"grade1": "A", "credits1": "4", "grade2": "", "credits2": "0", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect": "4.00"}, {"label": "강좌가 전혀 없습니다.", "inputs": {"grade1": "", "credits1": "0", "grade2": "", "credits2": "0", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect_state": "invalid", "expect_text": "성적 및 학점이 포함된 강좌를 하나 이상 추가하세요."}, {"label": "10학점은 A, 10학점은 B", "inputs": {"grade1": "A", "credits1": "10", "grade2": "B", "credits2": "10", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect": "3.50"}], "fields": ["grade1", "credits1", "grade2", "credits2", "grade3", "credits3", "grade4", "credits4"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

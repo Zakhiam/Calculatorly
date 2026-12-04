@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Disemak ✓</div>
         <div class="result-label">Keputusan</div>
         <div class="result" id="result">A$3,200.00</div>
-        <div class="result-sentence" id="sentence">Mengorbankan A$10,000.00 menjimatkan A$3,200.00 dalam cukai; gaji bersih jatuh kepada A$70,680.00 dan A$8,500.00 masuk ke dalam super.</div>
+        <div class="result-sentence" id="sentence">Mengorbankan A$10,000.00 menjimatkan A$3,200.00 dalam cukai; gaji bersih jatuh kepada A$70,680.00 dan A$8,500.00 masuk ke super.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,7 +134,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Keputusan anda, dilukis</h2>
       <p>Bar dan jadual ini dilukis daripada nombor yang anda taip di atas. Ubah nombor dan ia berubah bersamanya.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar menunjukkan cukai yang dijimatkan daripada jumlah yang dikorbankan">
+      <div class="bar" role="img" id="bar" aria-label="Bar menunjukkan cukai yang dijimatkan daripada amaun yang dikorbankan">
         <div class="seg-a" style="width:32%"></div>
         <div class="seg-b"></div>
       </div>
@@ -146,12 +146,12 @@
         <table>
           <thead><tr><th scope="col">Sebahagian daripada jumlah anda</th><th scope="col" class="num">Nilai</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Cukai atas gaji penuh</td><td class="num">A$22,520.00</td></tr>
+            <tr><td>Cukai ke atas gaji penuh</td><td class="num">A$22,520.00</td></tr>
             <tr><td>Cukai selepas pengorbanan</td><td class="num">A$19,320.00</td></tr>
             <tr><td>Cukai dijimatkan (keputusan anda)</td><td class="num">A$3,200.00</td></tr>
             <tr><td>Gaji bersih sebelum</td><td class="num">A$77,480.00</td></tr>
             <tr><td>Gaji bersih selepas</td><td class="num">A$70,680.00</td></tr>
-            <tr><td>Jumlah ke dalam super (selepas cukai dana 15%)</td><td class="num">A$8,500.00</td></tr>
+            <tr><td>Amaun ke dalam super (selepas cukai dana 15%)</td><td class="num">A$8,500.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Gaji dan Cukai, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-au", "chart": "bar-table", "tests": [{"label": "Gaji A$100,000, A$10,000 dikorbankan", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "Gaji A$60,000, A$5,000 dikorbankan", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "Gaji A$45,000, A$5,000 dikorbankan", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "Input kosong: pengorbanan dibiarkan kosong", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "kosong", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Nilai sangat besar: gaji A$999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["gaji", "pengorbanan"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-au", "chart": "bar-table", "tests": [{"label": "Gaji A$100,000, A$10,000 dikorbankan", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "Gaji A$60,000, A$5,000 dikorbankan", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "Gaji A$45,000, A$5,000 dikorbankan", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "Input kosong: pengorbanan dibiarkan kosong", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "empty", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Nilai sangat besar: gaji A$999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

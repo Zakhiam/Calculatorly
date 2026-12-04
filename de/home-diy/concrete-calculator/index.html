@@ -151,7 +151,7 @@
           <tbody id="break-body">
             <tr><td>Volumen ohne Verschnitt</td><td class="num">0.90 m³</td></tr>
             <tr><td>Volumen mit Verschnitt (Ihr Ergebnis)</td><td class="num">0.99 m³</td></tr>
-            <tr><td>25-kg-Säcke benötigt</td><td class="num">80</td></tr>
+            <tr><td>Benötigte 25-kg-Säcke</td><td class="num">80</td></tr>
             <tr><td>Gewicht des Betons</td><td class="num">2,376.00 kg</td></tr>
           </tbody>
         </table>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Haus und Heimwerken“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "concrete", "chart": "bar-table", "tests": [{"label": "3 m mal 2 m, 0.15 m tief, 10% Verschnitt", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m mal 1 m, 0.10 m tief, ohne Verschnitt", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m mal 4 m, 0.20 m tief, 5% Verschnitt", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "Leere Eingabe: Länge leer gelassen", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Verschnitt über 100%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "Der Verschnitt muss zwischen 0% und 100% liegen."}], "fields": ["length", "Breite", "depth", "Verschnitt"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "concrete", "chart": "bar-table", "tests": [{"label": "3 m mal 2 m, 0.15 m tief, 10% Verschnitt", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m mal 1 m, 0.10 m tief, ohne Verschnitt", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m mal 4 m, 0.20 m tief, 5% Verschnitt", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "Leere Eingabe: Länge leer gelassen", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Verschnitt über 100%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "Der Verschnitt muss zwischen 0% und 100% liegen."}], "fields": ["length", "width", "depth", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

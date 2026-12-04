@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">£28,719.60</div>
-        <div class="result-sentence" id="sentence">Eve götürülen ücretiniz, gelir vergisi ve Ulusal Sigorta sonrası 1,257L vergi kodunda £35,000.00 maaştan yılda £28,719.60'tır (ayda £2,393.30).</div>
+        <div class="result-sentence" id="sentence">Eve götürülen ücretiniz £28,719.60 yılda (£2,393.30 ay) maaşından £35,000.00 gelir vergisi ve Ulusal Sigorta sonrası, vergi kodu 1,257L.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,13 +134,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: £35,000.00 maaştan £28,719.60 ele geçen ücret">
+      <div class="bar" role="img" id="bar" aria-label="Eve götürülen ücreti gösteren çubuk £28,719.60 maaştan £35,000.00">
         <div class="seg-a" style="width:82.06%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Eve götürülen ücret: £28,719.60</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Alınan vergi ve Ulusal Sigorta: £6,280.40</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Vergi ve Ulusal Sigorta düşüldü: £6,280.40</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Maaş ve Vergi merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "take-home-pay-uk", "chart": "bar-table", "tests": [{"label": "Eve götürülen ücret: 2026/27'de £35,000, kod 1257L", "inputs": {"salary": "35000", "code": "1257"}, "expect": "£28,719.60"}, {"label": "Eve götürülen ücret: 2026/27'de £60,000, kod 1257L", "inputs": {"salary": "60000", "code": "1257"}, "expect": "£45,357.40"}, {"label": "Eve götürülen ücret: 2026/27'de £120,000, kod 1257L (ödenek azaltıldı)", "inputs": {"salary": "120000", "code": "1257"}, "expect": "£76,157.40"}, {"label": "Boş girdi: maaş kutusu boş bırakıldı", "inputs": {"salary": "", "code": "1257"}, "expect_state": "boş", "expect_text": "Eyalet: boş"}, {"label": "Çok büyük değer: 2026/27'de £999,999,999,999, kod 1257L", "inputs": {"salary": "999999999999", "code": "1257"}, "expect": "£530,000,011,785.87"}], "fields": ["maaş", "kod"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-uk", "chart": "bar-table", "tests": [{"label": "Eve götürülen ücret: 2026/27'de £35,000, kod 1257L", "inputs": {"salary": "35000", "code": "1257"}, "expect": "£28,719.60"}, {"label": "Eve götürülen ücret: 2026/27'de £60,000, kod 1257L", "inputs": {"salary": "60000", "code": "1257"}, "expect": "£45,357.40"}, {"label": "Eve götürülen ücret: 2026/27'de £120,000, kod 1257L (ödenek azaltıldı)", "inputs": {"salary": "120000", "code": "1257"}, "expect": "£76,157.40"}, {"label": "Boş girdi: maaş kutusu boş bırakıldı", "inputs": {"salary": "", "code": "1257"}, "expect_state": "empty", "expect_text": "Eyalet: boş"}, {"label": "Çok büyük değer: 2026/27'de £999,999,999,999, kod 1257L", "inputs": {"salary": "999999999999", "code": "1257"}, "expect": "£530,000,011,785.87"}], "fields": ["salary", "code"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

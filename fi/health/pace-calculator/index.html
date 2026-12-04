@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
-        <div class="result" id="result">5:00 min/km, 8:03 min/mile</div>
-        <div class="result-sentence" id="sentence">Nopeus 12.00 km/h (7.46 mph) 10.00 km:n matkalla 50.00 minuutissa.</div>
+        <div class="result" id="result">5:00 min/km, 8:03 min/maili</div>
+        <div class="result-sentence" id="sentence">Nopeus 12.00 km/h (7.46 mph) 10.00 km 50.00 minuuttia.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,19 +134,19 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Tahti km:ää kohden: 5:00 min/km</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Tahti mailia kohden: 8:03 min/mile</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Tahti per km: 5:00 min/km</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Tahti per maili: 8:03 min/maili</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Osa laskustasi</th><th scope="col" class="num">Arvo</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Tahti kilometriä kohden</td><td class="num">5:00 min/km</td></tr>
-            <tr><td>Tahti mailia kohden</td><td class="num">8:03 min/mile</td></tr>
-            <tr><td>Nopeus</td><td class="num">12.00 km/h</td></tr>
-            <tr><td>Nopeus</td><td class="num">7.46 mph</td></tr>
-            <tr><td>Etäisyys</td><td class="num">10.00 km</td></tr>
-            <tr><td>Aika</td><td class="num">50.00 minuuttia</td></tr>
+            <tr><td>Tahti mailia kohden</td><td class="num">8:03 min/maili</td></tr>
+            <tr><td>Speed</td><td class="num">12.00 km/h</td></tr>
+            <tr><td>Speed</td><td class="num">7.46 mph</td></tr>
+            <tr><td>Distance</td><td class="num">10.00 km</td></tr>
+            <tr><td>Time</td><td class="num">50.00 minuuttia</td></tr>
           </tbody>
         </table>
       </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Terveys ja kunto -keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tahti", "chart": "palkki", "tests": [{"label": "10 km 50 minuutissa", "inputs": {"distance": "10", "time": "50"}, "expect": "5:00 min/km, 8:03 min/mile"}, {"label": "Maraton: 42.195 km 240 minuutissa", "inputs": {"distance": "42.195", "time": "240"}, "expect": "5:41 min/km, 9:09 min/mile"}, {"label": "3 km 18 minuutissa", "inputs": {"distance": "3", "time": "18"}, "expect": "6:00 min/km, 9:39 min/mile"}, {"label": "Tyhjä syöte: etäisyyslaatikko jätetty tyhjäksi", "inputs": {"distance": "", "time": "50"}, "expect_state": "tyhjä", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Erittäin suuri matka: 100,000 km 500,000 minuutissa", "inputs": {"distance": "100000", "time": "500000"}, "expect": "5:00 min/km, 8:03 min/mile"}], "fields": ["etäisyys", "time"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pace", "chart": "palkki", "tests": [{"label": "10 km 50 minuutissa", "inputs": {"distance": "10", "time": "50"}, "expect": "5:00 min/km, 8:03 min/maili"}, {"label": "Maraton: 42.195 km 240 minuutissa", "inputs": {"distance": "42.195", "time": "240"}, "expect": "5:41 min/km, 9:09 min/maili"}, {"label": "3 km 18 minuutissa", "inputs": {"distance": "3", "time": "18"}, "expect": "6:00 min/km, 9:39 min/maili"}, {"label": "Tyhjä syöte: etäisyyslaatikko jätetty tyhjäksi", "inputs": {"distance": "", "time": "50"}, "expect_state": "empty", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Erittäin suuri matka: 100,000 km 500,000 minuutissa", "inputs": {"distance": "100000", "time": "500000"}, "expect": "5:00 min/km, 8:03 min/maili"}], "fields": ["distance", "time"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

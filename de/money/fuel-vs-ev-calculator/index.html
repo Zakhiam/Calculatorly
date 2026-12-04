@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">Benzin: $1,000.00 pro Jahr, Elektro: $450.00 pro Jahr</div>
-        <div class="result-sentence" id="sentence">Elektroauto kostet $550.00 weniger pro Jahr. Benzin kostet $0.10 pro Meile; Strom $0.05 pro Meile.</div>
+        <div class="result-sentence" id="sentence">Stromkosten $550.00 weniger pro Jahr. Benzin ist $0.10 pro Meile; Strom ist $0.05 pro Meile.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die günstigeren Jahreskosten im Vergleich zu den teuersten">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die günstigeren Jahreskosten gegenüber den teuersten">
         <div class="seg-a" style="width:45%"></div>
         <div class="seg-b"></div>
       </div>
@@ -155,7 +155,7 @@
           <tbody id="break-body">
             <tr><td>Benzinkosten pro Jahr</td><td class="num">$1,000.00</td></tr>
             <tr><td>Stromkosten pro Jahr</td><td class="num">$450.00</td></tr>
-            <tr><td>Unterschied pro Jahr</td><td class="num">$550.00</td></tr>
+            <tr><td>Differenz pro Jahr</td><td class="num">$550.00</td></tr>
             <tr><td>Benzinkosten pro Meile</td><td class="num">$0.10</td></tr>
             <tr><td>Stromkosten pro Meile</td><td class="num">$0.05</td></tr>
           </tbody>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Geld“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fuel-vs-ev", "chart": "Balken", "tests": [{"label": "10,000 Meilen, 35 mpg bei $3.50, E-Auto 0.30 kWh/Meile bei $0.15", "inputs": {"miles": "10000", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "Benzin: $1,000.00 pro Jahr, Elektro: $450.00 pro Jahr"}, {"label": "12,000 Meilen, 25 mpg bei $4.00, E-Auto 0.35 kWh/Meile bei $0.20", "inputs": {"miles": "12000", "mpg": "25", "fuel_price": "4", "kwh_per_mile": "0.35", "elec_price": "0.2"}, "expect": "Benzin: $1,920.00 pro Jahr, Elektro: $840.00 pro Jahr"}, {"label": "8,000 Meilen, 50 mpg bei $3.00, E-Auto 0.40 kWh/Meile bei $0.30", "inputs": {"miles": "8000", "mpg": "50", "fuel_price": "3", "kwh_per_mile": "0.4", "elec_price": "0.3"}, "expect": "Benzin: $480.00 pro Jahr, Elektro: $960.00 pro Jahr"}, {"label": "Leere Eingabe: das Meilen-Feld leer gelassen", "inputs": {"miles": "", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr viele Meilen: 1,000,000,000 Meilen pro Jahr", "inputs": {"miles": "1000000000", "mpg": "30", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "Benzin: $116,666,666.67 pro Jahr, Elektro: $45,000,000.00 pro Jahr"}], "fields": ["miles", "mpg", "fuel_price", "kwh_per_mile", "elec_price"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fuel-vs-ev", "chart": "Balken", "tests": [{"label": "10,000 Meilen, 35 mpg bei $3.50, E-Auto 0.30 kWh/Meile bei $0.15", "inputs": {"miles": "10000", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "Benzin: $1,000.00 pro Jahr, Elektro: $450.00 pro Jahr"}, {"label": "12,000 Meilen, 25 mpg bei $4.00, E-Auto 0.35 kWh/Meile bei $0.20", "inputs": {"miles": "12000", "mpg": "25", "fuel_price": "4", "kwh_per_mile": "0.35", "elec_price": "0.2"}, "expect": "Benzin: $1,920.00 pro Jahr, Elektro: $840.00 pro Jahr"}, {"label": "8,000 Meilen, 50 mpg bei $3.00, E-Auto 0.40 kWh/Meile bei $0.30", "inputs": {"miles": "8000", "mpg": "50", "fuel_price": "3", "kwh_per_mile": "0.4", "elec_price": "0.3"}, "expect": "Benzin: $480.00 pro Jahr, Elektro: $960.00 pro Jahr"}, {"label": "Leere Eingabe: das Meilen-Feld leer gelassen", "inputs": {"miles": "", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr viele Meilen: 1,000,000,000 Meilen pro Jahr", "inputs": {"miles": "1000000000", "mpg": "30", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "Benzin: $116,666,666.67 pro Jahr, Elektro: $45,000,000.00 pro Jahr"}], "fields": ["miles", "mpg", "fuel_price", "kwh_per_mile", "elec_price"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

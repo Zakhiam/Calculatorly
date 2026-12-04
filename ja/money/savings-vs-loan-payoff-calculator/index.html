@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">ローンを支払う方が$383.77お得</div>
-        <div class="result-sentence" id="sentence">12か月で、ローンを支払うと$495.00の利息が節約でき、貯蓄すると$111.23の利息が得られます。</div>
+        <div class="result-sentence" id="sentence">を超えて 12 か月間、ローンを支払うと節約できる額は $495.00 の利息で、貯蓄が得る額は $111.23 の利息。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,22 +137,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：2つの利益のうち勝った選択">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：2つの利益のうち勝つ選択">
         <div class="seg-a" style="width:81.65%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">節約したローンの利息：$495.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">得た貯蓄の利息：$111.23</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">節約されるローンの利息： $495.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">得られる貯蓄の利息： $111.23</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
             <tr><td>月額</td><td class="num">$500.00</td></tr>
-            <tr><td>比べる月数</td><td class="num">12</td></tr>
-            <tr><td>節約したローンの利息</td><td class="num">$495.00</td></tr>
-            <tr><td>得た貯蓄の利息</td><td class="num">$111.23</td></tr>
+            <tr><td>比べた月数</td><td class="num">12</td></tr>
+            <tr><td>節約されるローンの利息</td><td class="num">$495.00</td></tr>
+            <tr><td>得られる貯蓄の利息</td><td class="num">$111.23</td></tr>
             <tr><td>勝者（あなたの結果）</td><td class="num">ローンを支払う方が$383.77お得</td></tr>
           </tbody>
         </table>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> お金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "savings-vs-loan-payoff", "chart": "bar-table", "tests": [{"label": "月$500、ローン18%、貯蓄4%、12か月", "inputs": {"amount": "500", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "ローンを支払う方が$383.77お得"}, {"label": "月$500、ローン5%、貯蓄4%、12か月", "inputs": {"amount": "500", "loan_rate": "5", "savings_rate": "4", "months": "12"}, "expect": "ローンを支払う方が$26.27お得"}, {"label": "月$500、ローン3%、貯蓄5%、12か月", "inputs": {"amount": "500", "loan_rate": "3", "savings_rate": "5", "months": "12"}, "expect": "貯蓄の方が$56.93お得"}, {"label": "空の入力：月額が空欄です", "inputs": {"amount": "", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect_state": "空", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きな値：月$999,999,999,999", "inputs": {"amount": "999999999999", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "ローンを支払う方が$767,537,124,062.05お得"}], "fields": ["金額", "loan_rate", "savings_rate", "months"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "savings-vs-loan-payoff", "chart": "bar-table", "tests": [{"label": "月$500、ローン18%、貯蓄4%、12か月", "inputs": {"amount": "500", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "ローンを支払う方が$383.77お得"}, {"label": "月$500、ローン5%、貯蓄4%、12か月", "inputs": {"amount": "500", "loan_rate": "5", "savings_rate": "4", "months": "12"}, "expect": "ローンを支払う方が$26.27お得"}, {"label": "月$500、ローン3%、貯蓄5%、12か月", "inputs": {"amount": "500", "loan_rate": "3", "savings_rate": "5", "months": "12"}, "expect": "貯蓄の方が$56.93お得"}, {"label": "空の入力：月額が空欄です", "inputs": {"amount": "", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect_state": "empty", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きな値：月$999,999,999,999", "inputs": {"amount": "999999999999", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "ローンを支払う方が$767,537,124,062.05お得"}], "fields": ["amount", "loan_rate", "savings_rate", "months"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

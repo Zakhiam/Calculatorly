@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">1,649</div>
-        <div class="result-sentence" id="sentence">Vaše bazální metabolická rychlost (BMR) je asi 1,649 kalorií denně — to, co vaše tělo spálí v úplném klidu. Pohyb a cvičení spálí navíc ještě více.</div>
+        <div class="result-sentence" id="sentence">Váš bazální metabolismus (BMR) je asi 1,649 calories a day — what your body burns at complete rest. Moving around and exercise burn more on top of this.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující BMR 1,649 na stupnici do 3,000">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující BMR 1,649 na stupnici do 3,000">
         <div class="seg-a" style="width:54.97%"></div>
         <div class="seg-b"></div>
       </div>
@@ -150,9 +150,9 @@
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
             <tr><td>BMR v klidu (váš výsledek)</td><td class="num">1,649 kalorií denně</td></tr>
-            <tr><td>Denní potřeba, málo cvičení (BMR × 1.2)</td><td class="num">1,979 kalorií denně</td></tr>
-            <tr><td>Denní potřeba, lehké cvičení (BMR × 1.375)</td><td class="num">2,267 kalorií denně</td></tr>
-            <tr><td>Denní potřeba, střední cvičení (BMR × 1.55)</td><td class="num">2,556 kalorií denně</td></tr>
+            <tr><td>Daily need, little exercise (BMR × 1.2)</td><td class="num">1,979 kalorií denně</td></tr>
+            <tr><td>Daily need, light exercise (BMR × 1.375)</td><td class="num">2,267 kalorií denně</td></tr>
+            <tr><td>Daily need, moderate exercise (BMR × 1.55)</td><td class="num">2,556 kalorií denně</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Zdraví a fitness, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "bmr", "chart": "bar-table", "tests": [{"label": "BMR: muž, 30 let, 70 kg, 175 cm", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "male"}, "expect": "1,649"}, {"label": "BMR: žena, 25 let, 60 kg, 165 cm", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "žena"}, "expect": "1,345"}, {"label": "BMR: muž, 45 let, 90 kg, 180 cm", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "male"}, "expect": "1,805"}, {"label": "Prázdný vstup: políčko s váhou nevyplněno", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "male"}, "expect_state": "prázdné", "expect_text": "Stát: prázdný"}, {"label": "Mimo rozsah: váha 500 kg", "inputs": {"weight": "500", "height": "175", "age": "30", "sex": "male"}, "expect_state": "neplatný", "expect_text": "Váha mimo rozsah, žádný výsledek"}], "fields": ["weight", "výška", "věk", "sex"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "bmr", "chart": "bar-table", "tests": [{"label": "BMR: muž, 30 let, 70 kg, 175 cm", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "male"}, "expect": "1,649"}, {"label": "BMR: žena, 25 let, 60 kg, 165 cm", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "female"}, "expect": "1,345"}, {"label": "BMR: muž, 45 let, 90 kg, 180 cm", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "male"}, "expect": "1,805"}, {"label": "Prázdný vstup: políčko s váhou nevyplněno", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "male"}, "expect_state": "empty", "expect_text": "Stát: prázdný"}, {"label": "Mimo rozsah: váha 500 kg", "inputs": {"weight": "500", "height": "175", "age": "30", "sex": "male"}, "expect_state": "invalid", "expect_text": "Váha mimo rozsah, žádný výsledek"}], "fields": ["weight", "height", "age", "sex"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

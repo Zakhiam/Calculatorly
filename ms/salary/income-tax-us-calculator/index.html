@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Disemak ✓</div>
         <div class="result-label">Keputusan</div>
         <div class="result" id="result">$5,020.00</div>
-        <div class="result-sentence" id="sentence">Cukai pendapatan persekutuan anda ialah $5,020.00 setahun ke atas gaji $60,000.00, selepas potongan piawai $16,100.00. Cukai negeri dan FICA tidak termasuk.</div>
+        <div class="result-sentence" id="sentence">Cukai pendapatan persekutuan anda ialah $5,020.00 setahun ke atas gaji $60,000.00, selepas $16,100.00 potongan piawai. Cukai negeri dan FICA tidak termasuk.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Gaji dan Cukai, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "Cukai persekutuan: pemfail bujang atas $60,000 pada 2026", "inputs": {"salary": "60000", "status": "bujang"}, "expect": "$5,020.00"}, {"label": "Cukai persekutuan: pemfail bujang atas $30,000 pada 2026", "inputs": {"salary": "30000", "status": "bujang"}, "expect": "$1,420.00"}, {"label": "Cukai persekutuan: berkahwin memfail bersama atas $100,000 pada 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "Input kosong: kotak gaji dibiarkan kosong", "inputs": {"salary": "", "status": "bujang"}, "expect_state": "kosong", "expect_text": "Negeri: kosong"}, {"label": "Nilai sangat besar: pemfail bujang pada $999,999,999,999 pada 2026", "inputs": {"salary": "999999999999", "status": "bujang"}, "expect": "$369,999,949,999.88"}], "fields": ["gaji", "status"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "Cukai persekutuan: pemfail bujang atas $60,000 pada 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "Cukai persekutuan: pemfail bujang atas $30,000 pada 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "Cukai persekutuan: berkahwin memfail bersama atas $100,000 pada 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "Input kosong: kotak gaji dibiarkan kosong", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "Negeri: kosong"}, {"label": "Nilai sangat besar: pemfail bujang pada $999,999,999,999 pada 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

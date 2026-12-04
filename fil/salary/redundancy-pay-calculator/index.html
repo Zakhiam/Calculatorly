@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">£7,200.00</div>
-        <div class="result-sentence" id="sentence">Ang 12.00 linggo ng sahod sa £600.00 kada linggo ay nagbibigay ng statutory redundancy pay na £7,200.00.</div>
+        <div class="result-sentence" id="sentence">12.00 linggo ng sahod sa £600.00 sa isang linggo ay nagbibigay ng statutory redundancy pay na £7,200.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,13 +133,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng mga linggo ng sahod sa 30-linggong maximum">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng mga linggo ng sahod mula sa 30-week maximum">
         <div class="seg-a" style="width:40%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Mga linggo ng sahod: 12.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Pinakamaraming makukuha ng karamihan: 30 linggo</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Pinakamarami na makukuha ng sinuman: 30 linggo</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -147,9 +147,9 @@
           <tbody id="break-body">
             <tr><td>Mga taong wala pang 22 (0.5 linggo bawat isa)</td><td class="num">0</td></tr>
             <tr><td>Mga taong may edad 22 hanggang 40 (1 linggo bawat isa)</td><td class="num">6</td></tr>
-            <tr><td>Mga taong may edad 41 pataas (1.5 linggo bawat isa)</td><td class="num">4</td></tr>
-            <tr><td>Kabuuang mga linggo ng sahod</td><td class="num">12.00</td></tr>
-            <tr><td>Lingguhang sahod na ginamit (nilimitahan sa £751.00)</td><td class="num">£600.00</td></tr>
+            <tr><td>Mga taong may edad 41 o higit pa (1.5 linggo bawat isa)</td><td class="num">4</td></tr>
+            <tr><td>Kabuuang linggo ng sahod</td><td class="num">12.00</td></tr>
+            <tr><td>Lingguhang sahod na ginamit (nililimitahan sa £751.00)</td><td class="num">£600.00</td></tr>
             <tr><td>Statutory redundancy pay (ang iyong resulta)</td><td class="num">£7,200.00</td></tr>
           </tbody>
         </table>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Salary and Tax hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "bar-table", "tests": [{"label": "Edad 45, 10 taon, £600 kada linggo", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "Edad 30, 8 taon, £800 kada linggo (capped sa £751)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "Edad 20, 2 taon, £400 kada linggo", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "Bakanteng input: blangko ang mga taon", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "bakante", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Mas mababa sa 2 taon ng serbisyo", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "range", "expect_text": "Ang statutory redundancy pay ay nangangailangan ng hindi bababa sa 2 buong taon ng serbisyo."}], "fields": ["edad", "years", "weekly_pay"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "bar-table", "tests": [{"label": "Edad 45, 10 taon, £600 kada linggo", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "Edad 30, 8 taon, £800 kada linggo (capped sa £751)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "Edad 20, 2 taon, £400 kada linggo", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "Bakanteng input: blangko ang mga taon", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "empty", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Mas mababa sa 2 taon ng serbisyo", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "range", "expect_text": "Ang statutory redundancy pay ay nangangailangan ng hindi bababa sa 2 buong taon ng serbisyo."}], "fields": ["age", "years", "weekly_pay"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

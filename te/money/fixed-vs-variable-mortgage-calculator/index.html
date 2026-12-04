@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>తనిఖీ చేయబడింది ✓</div>
         <div class="result-label">ఫలితం</div>
         <div class="result" id="result">Variable $25,196.07 చౌక</div>
-        <div class="result-sentence" id="sentence">వేరియబుల్ రేటు ఎప్పుడూ కదలకపోతే, 300 నెలలపై స్థిర ఖర్చులు మొత్తం $500,249.23, వేరియబుల్ ఖర్చులు మొత్తం $475,053.16.</div>
+        <div class="result-sentence" id="sentence">Fixed ఖర్చులు $500,249.23 మొత్తం, variable ఖర్చులు $475,053.16 మొత్తం 300 నెలలు, variable రేటు ఎప్పుడూ కదలకపోతే.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,16 +142,16 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">స్థిర మొత్తం: $500,249.23</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Fixed మొత్తం: $500,249.23</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Variable మొత్తం: $475,053.16</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">మీ మొత్తంలో భాగం</th><th scope="col" class="num">విలువ</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>స్థిర నెలవారీ చెల్లింపు</td><td class="num">$1,667.50</td></tr>
+            <tr><td>Fixed నెలవారీ చెల్లింపు</td><td class="num">$1,667.50</td></tr>
             <tr><td>Variable నెలవారీ చెల్లింపు</td><td class="num">$1,583.51</td></tr>
-            <tr><td>స్థిర మొత్తం ఖర్చు</td><td class="num">$500,249.23</td></tr>
+            <tr><td>Fixed మొత్తం ఖర్చు</td><td class="num">$500,249.23</td></tr>
             <tr><td>Variable మొత్తం ఖర్చు</td><td class="num">$475,053.16</td></tr>
             <tr><td>తేడా (మీ ఫలితం)</td><td class="num">$25,196.07</td></tr>
           </tbody>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>ఈ టూల్ కోసం ప్రణాళిక:</strong> ఒక పేజీ మాత్రమే, Money hubలో, లైబ్రరీలు లేకుండా, సర్వర్ లేకుండా భాగస్వామ్య టెంప్లేట్ నుంచి నిర్మించబడింది. సర్వర్ అవసరమైన భద్రతా అంశాలు (login, database, password నియమాలు) N/A — ఇది లాగిన్ లేకుండా, నిల్వ చేసిన డేటా లేకుండా static పేజీ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, స్థిర 4.5%, వేరియబుల్ 4%, 25 సంవత్సరాలు", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Variable $25,196.07 చౌక"}, {"label": "$200,000, స్థిర 3%, వేరియబుల్ 5%, 20 సంవత్సరాలు", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "స్థిరమైనది $50,571.91 చౌకైనది"}, {"label": "రెండు విధాలుగా అదే రేటు: 4% వద్ద $100,000, 10 సంవత్సరాలు", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "రెండు రుణాలు ఒకే ఖర్చు: మొత్తం $121,494.17."}, {"label": "ఖాళీ ఇన్‌పుట్: రుణం ఖాళీగా వదిలేయబడింది", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "empty", "expect_text": "Prompt సందేశం, ఫలితం లేదు, NaN లేదు"}, {"label": "చాలా పెద్ద విలువ: $999,999,999,999 లోన్", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Variable $83,986,912,992.59 చౌక"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, స్థిర 4.5%, వేరియబుల్ 4%, 25 సంవత్సరాలు", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Variable $25,196.07 చౌక"}, {"label": "$200,000, స్థిర 3%, వేరియబుల్ 5%, 20 సంవత్సరాలు", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "స్థిరమైనది $50,571.91 చౌకైనది"}, {"label": "రెండు విధాలుగా అదే రేటు: 4% వద్ద $100,000, 10 సంవత్సరాలు", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "రెండు లోన్‌లకు ఒకే ఖర్చు: $121,494.17 మొత్తం."}, {"label": "ఖాళీ ఇన్‌పుట్: రుణం ఖాళీగా వదిలేయబడింది", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "empty", "expect_text": "Prompt సందేశం, ఫలితం లేదు, NaN లేదు"}, {"label": "చాలా పెద్ద విలువ: $999,999,999,999 లోన్", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Variable $83,986,912,992.59 చౌక"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

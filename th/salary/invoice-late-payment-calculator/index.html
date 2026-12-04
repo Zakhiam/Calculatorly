@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">$32.88</div>
-        <div class="result-sentence" id="sentence">ใบแจ้งหนี้ $5,000.00 ที่ 8.00% ต่อปี จ่ายล่าช้า 30 วัน ต้องเสียดอกเบี้ย $32.88</div>
+        <div class="result-sentence" id="sentence">A $5,000.00 ใบแจ้งหนี้ที่ 8.00% ต่อปี จ่าย 30 วันที่ล่าช้า เป็นหนี้ $32.88 เป็นดอกเบี้ย</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -150,7 +150,7 @@
           <thead><tr><th scope="col">ส่วนของผลรวมของคุณ</th><th scope="col" class="num">มูลค่า</th></tr></thead>
           <tbody id="break-body">
             <tr><td>จำนวนเงินในใบแจ้งหนี้</td><td class="num">$5,000.00</td></tr>
-            <tr><td>อัตราดอกเบี้ยต่อปี</td><td class="num">8.00%</td></tr>
+            <tr><td>อัตราดอกเบี้ยรายปี</td><td class="num">8.00%</td></tr>
             <tr><td>วันที่ล่าช้า</td><td class="num">30</td></tr>
             <tr><td>ดอกเบี้ยที่ค้างชำระ (ผลลัพธ์ของคุณ)</td><td class="num">$32.88</td></tr>
             <tr><td>ยอดรวมที่ต้องจ่าย (ใบแจ้งหนี้ + ดอกเบี้ย)</td><td class="num">$5,032.88</td></tr>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมเงินเดือนและภาษี สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 ที่ 8% ชำระล่าช้า 30 วัน", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 ที่ 10% ชำระล่าช้า 90 วัน", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "จ่ายในวันครบกำหนด: ไม่มีดอกเบี้ย", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "ข้อมูลว่าง: จำนวนเงินปล่อยว่างไว้", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "ว่างเปล่า", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "จ่ายก่อนวันครบกำหนด", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "ช่วง", "expect_text": "วันที่ชำระอยู่ก่อนวันครบกำหนด ดังนั้นจึงไม่มีดอกเบี้ยล่าช้าที่ต้องจ่าย"}], "fields": ["จำนวนเงิน", "อัตรา", "ครบกำหนด", "paid"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 ที่ 8% ชำระล่าช้า 30 วัน", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 ที่ 10% ชำระล่าช้า 90 วัน", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "จ่ายในวันครบกำหนด: ไม่มีดอกเบี้ย", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "ข้อมูลว่าง: จำนวนเงินปล่อยว่างไว้", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "จ่ายก่อนวันครบกำหนด", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "วันที่ชำระอยู่ก่อนวันครบกำหนด ดังนั้นจึงไม่มีดอกเบี้ยล่าช้าที่ต้องจ่าย"}], "fields": ["amount", "rate", "due", "paid"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">147 fliser</div>
-        <div class="result-sentence" id="sentence">For 12.00 m² skal du bruge 147 fliser, hvilket er 15 kasser med 10.</div>
+        <div class="result-sentence" id="sentence">For 12.00 m², du har brug for 147 fliser, hvilket er 15 kasser med 10.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Dit resultat, tegnet</h2>
       <p>Denne søjle og tabel er tegnet ud fra de tal, du skrev ovenfor. Ændr et tal, og de ændrer sig med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Søjle, der viser de nødvendige fliser ud af 500 fliser">
+      <div class="bar" role="img" id="bar" aria-label="Søjle, der viser de fliser, der skal bruges, ud af 500 fliser">
         <div class="seg-a" style="width:29.4%"></div>
         <div class="seg-b"></div>
       </div>
@@ -150,10 +150,10 @@
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Gulvareal</td><td class="num">12.00 m²</td></tr>
-            <tr><td>Arealet af én flise</td><td class="num">0.0900 m²</td></tr>
+            <tr><td>Areal af én flise</td><td class="num">0.0900 m²</td></tr>
             <tr><td>Fliser uden spild</td><td class="num">134</td></tr>
             <tr><td>Fliser, der skal bruges (dit resultat)</td><td class="num">147</td></tr>
-            <tr><td>Kasser med 10 nødvendige</td><td class="num">15</td></tr>
+            <tr><td>Kasser med 10, der skal bruges</td><td class="num">15</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Bolig og gør-det-selv-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "flise", "chart": "bar-table", "tests": [{"label": "12 m², 0.3 m gange 0.3 m fliser, 10 % spild", "inputs": {"area": "12", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect": "147 fliser"}, {"label": "10 m², 0.5 m gange 0.5 m fliser, intet spild", "inputs": {"area": "10", "tile_length": "0.5", "tile_width": "0.5", "waste": "0"}, "expect": "40 fliser"}, {"label": "20 m², 0.6 m gange 0.3 m fliser, 5 % spild", "inputs": {"area": "20", "tile_length": "0.6", "tile_width": "0.3", "waste": "5"}, "expect": "117 fliser"}, {"label": "Tomt input: areal efterladt tomt", "inputs": {"area": "", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Nul fliselængde", "inputs": {"area": "12", "tile_length": "0", "tile_width": "0.3", "waste": "10"}, "expect_state": "nul", "expect_text": "Kan ikke dividere med nul."}], "fields": ["areal", "tile_length", "tile_width", "spild"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tile", "chart": "bar-table", "tests": [{"label": "12 m², 0.3 m gange 0.3 m fliser, 10 % spild", "inputs": {"area": "12", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect": "147 fliser"}, {"label": "10 m², 0.5 m gange 0.5 m fliser, intet spild", "inputs": {"area": "10", "tile_length": "0.5", "tile_width": "0.5", "waste": "0"}, "expect": "40 fliser"}, {"label": "20 m², 0.6 m gange 0.3 m fliser, 5 % spild", "inputs": {"area": "20", "tile_length": "0.6", "tile_width": "0.3", "waste": "5"}, "expect": "117 fliser"}, {"label": "Tomt input: areal efterladt tomt", "inputs": {"area": "", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Nul fliselængde", "inputs": {"area": "12", "tile_length": "0", "tile_width": "0.3", "waste": "10"}, "expect_state": "zero", "expect_text": "Kan ikke dividere med nul."}], "fields": ["area", "tile_length", "tile_width", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

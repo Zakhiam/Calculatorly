@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">$5,020.00</div>
-        <div class="result-sentence" id="sentence">Din føderale inntektsskatt er $5,020.00 i året på en lønn på $60,000.00, etter $16,100.00 standardfradrag. Statsskatt og FICA er ikke inkludert.</div>
+        <div class="result-sentence" id="sentence">Din føderale inntektsskatt er $5,020.00 et år på en lønn på $60,000.00, etter $16,100.00 standard fradrag. Statsskatt og FICA er ikke inkludert.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,7 +134,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser føderal inntektsskatt $5,020.00 ut av lønnen $60,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser føderal inntektsskatt $5,020.00 ut av lønnen $60,000.00">
         <div class="seg-a" style="width:8.37%"></div>
         <div class="seg-b"></div>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i lønns- og skattehuben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "inntektsskatt-oss", "chart": "bar-bord", "tests": [{"label": "Føderal skatt: enkelt innkrever på $60,000 i 2026", "inputs": {"salary": "60000", "status": "enkelt"}, "expect": "$5,020.00"}, {"label": "Føderal skatt: enkelt innkrever på $30,000 i 2026", "inputs": {"salary": "30000", "status": "enkelt"}, "expect": "$1,420.00"}, {"label": "Føderal skatt: gift innlevering i fellesskap på $100,000 i 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "Tom input: lønnsboksen stå tom", "inputs": {"salary": "", "status": "enkelt"}, "expect_state": "tømme", "expect_text": "Tilstand: tom"}, {"label": "Veldig stor verdi: enkelt filer på $999,999,999,999 i 2026", "inputs": {"salary": "999999999999", "status": "enkelt"}, "expect": "$369,999,949,999.88"}], "fields": ["lønn", "status"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-bord", "tests": [{"label": "Føderal skatt: enkelt innkrever på $60,000 i 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "Føderal skatt: enkelt innkrever på $30,000 i 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "Føderal skatt: gift innlevering i fellesskap på $100,000 i 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "Tom input: lønnsboksen stå tom", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "Tilstand: tom"}, {"label": "Veldig stor verdi: enkelt filer på $999,999,999,999 i 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

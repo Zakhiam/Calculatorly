@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">150.83</div>
-        <div class="result-sentence" id="sentence">Sparen Sie 150.83 pro Monat für 60 Monate, um 10,000.00 in 5 Jahren bei 4.00 % pro Jahr zu erreichen, in Ihrer eigenen Währung.</div>
+        <div class="result-sentence" id="sentence">Sparen 150.83 pro Monat für 60 Monate, um zu erreichen 10,000.00 in 5 Jahre zu 4.00% pro Jahr, in Ihrer eigenen Währung.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -139,7 +139,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Sie zahlen ein: 9,049.91</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Zinsen dazu: 950.09</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Zinsen kommen dazu: 950.09</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -147,9 +147,9 @@
           <tbody id="break-body">
             <tr><td>Zielbetrag</td><td class="num">10,000.00</td></tr>
             <tr><td>Monatliche Ersparnis (Ihr Ergebnis)</td><td class="num">150.83</td></tr>
-            <tr><td>Monate des Sparens</td><td class="num">60</td></tr>
-            <tr><td>Summe, die Sie einzahlen</td><td class="num">9,049.91</td></tr>
-            <tr><td>Zinsen, die unterwegs verdient wurden</td><td class="num">950.09</td></tr>
+            <tr><td>Sparmonate</td><td class="num">60</td></tr>
+            <tr><td>Gesamt, was Sie einzahlen</td><td class="num">9,049.91</td></tr>
+            <tr><td>Unterwegs verdiente Zinsen</td><td class="num">950.09</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Geld“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "savings-goal", "chart": "bar-table", "tests": [{"label": "Sparen Sie für 10,000 in 5 Jahren bei 4 %", "inputs": {"target": "10000", "years": "5", "rate": "4"}, "expect": "150.83"}, {"label": "Null Zinsen: Für 5,000 in 3 Jahren sparen sind 5,000 / 36 Monate", "inputs": {"target": "5000", "years": "3", "rate": "0"}, "expect": "138.89"}, {"label": "Sparen Sie für 20,000 in 10 Jahren bei 6 %", "inputs": {"target": "20000", "years": "10", "rate": "6"}, "expect": "122.04"}, {"label": "Leere Eingabe: das Ziel-Feld leer gelassen", "inputs": {"target": "", "years": "5", "rate": "4"}, "expect_state": "leer", "expect_text": "Bundesstaat: leer"}, {"label": "Sehr großer Wert: für 999,999,999,999 in 5 Jahren zu 4% sparen", "inputs": {"target": "999999999999", "years": "5", "rate": "4"}, "expect": "15,083,188,721.92"}], "fields": ["Ziel", "Jahre", "rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "savings-goal", "chart": "bar-table", "tests": [{"label": "Sparen Sie für 10,000 in 5 Jahren bei 4 %", "inputs": {"target": "10000", "years": "5", "rate": "4"}, "expect": "150.83"}, {"label": "Null Zinsen: Für 5,000 in 3 Jahren sparen sind 5,000 / 36 Monate", "inputs": {"target": "5000", "years": "3", "rate": "0"}, "expect": "138.89"}, {"label": "Sparen Sie für 20,000 in 10 Jahren bei 6 %", "inputs": {"target": "20000", "years": "10", "rate": "6"}, "expect": "122.04"}, {"label": "Leere Eingabe: das Ziel-Feld leer gelassen", "inputs": {"target": "", "years": "5", "rate": "4"}, "expect_state": "empty", "expect_text": "Bundesstaat: leer"}, {"label": "Sehr großer Wert: für 999,999,999,999 in 5 Jahren zu 4% sparen", "inputs": {"target": "999999999999", "years": "5", "rate": "4"}, "expect": "15,083,188,721.92"}], "fields": ["target", "years", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

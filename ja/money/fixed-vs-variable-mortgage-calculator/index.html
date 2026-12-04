@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">変動の方が$25,196.07安い</div>
-        <div class="result-sentence" id="sentence">固定金利の総額は$500,249.23、変動金利の総額は$475,053.16で、300か月間です。変動金利が動かない場合に限ります。</div>
+        <div class="result-sentence" id="sentence">固定費 $500,249.23 の合計で、変動費は $475,053.16 の合計で 300 か月、変動金利が動かない場合。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,13 +137,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：より高い合計のうちより安い合計">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：高い方の合計に対する安い方の合計">
         <div class="seg-a" style="width:94.96%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">固定金利の合計：$500,249.23</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">変動の合計：$475,053.16</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">固定の合計： $500,249.23</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">変動の合計： $475,053.16</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -151,9 +151,9 @@
           <tbody id="break-body">
             <tr><td>固定の月々の支払い</td><td class="num">$1,667.50</td></tr>
             <tr><td>変動の月々の支払い</td><td class="num">$1,583.51</td></tr>
-            <tr><td>固定金利の総費用</td><td class="num">$500,249.23</td></tr>
+            <tr><td>固定の合計コスト</td><td class="num">$500,249.23</td></tr>
             <tr><td>変動の合計コスト</td><td class="num">$475,053.16</td></tr>
-            <tr><td>差（あなたの結果）</td><td class="num">$25,196.07</td></tr>
+            <tr><td>差額（あなたの結果）</td><td class="num">$25,196.07</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> お金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000、固定4.5%、変動4%、25年間", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "変動の方が$25,196.07安い"}, {"label": "$200,000、固定3%、変動5%、20年間", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "固定金利のほうが$50,571.91安い"}, {"label": "両方とも同じ金利：$100,000を4%、10年", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "両方のローンの総額は同じです。$121,494.17です。"}, {"label": "空の入力：ローンが空欄です", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "空", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きな値：$999,999,999,999のローン", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "変動の方が$83,986,912,992.59安い"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000、固定4.5%、変動4%、25年間", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "変動の方が$25,196.07安い"}, {"label": "$200,000、固定3%、変動5%、20年間", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "固定金利のほうが$50,571.91安い"}, {"label": "両方とも同じ金利：$100,000を4%、10年", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "両方のローンの総額は同じです。$121,494.17です。"}, {"label": "空の入力：ローンが空欄です", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "empty", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きな値：$999,999,999,999のローン", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "変動の方が$83,986,912,992.59安い"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

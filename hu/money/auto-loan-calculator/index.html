@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ellenőrizve ✓</div>
         <div class="result-label">Eredmény</div>
         <div class="result" id="result">469.70</div>
-        <div class="result-sentence" id="sentence">Az Ön havi törlesztése 469.70 egy 20,000.00 kölcsönzésre (egy 25,000.00 áru autó mínusz 5,000.00 önerő) 4 év alatt évi 6.00%-on, a saját pénznemében.</div>
+        <div class="result-sentence" id="sentence">Az Ön havi fizetése 469.70 ekkora összeg felvételéhez: 20,000.00 (egy autó, amelynek ára 25,000.00 kevesebb egy ekkora befizetéssel: 5,000.00) több mint 4 év ekkor 6.00% évente, saját pénznemben.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,24 +137,24 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Az Ön eredménye, lerajzolva</h2>
       <p>Ez a sáv és táblázat a fent beírt számokból készül. Változtasson meg egy számot, és velük együtt változnak.</p>
-      <div class="bar" role="img" id="bar" aria-label="Sáv: a teljes kamat 2,545.63 a teljes fizetett 22,545.63-ból">
+      <div class="bar" role="img" id="bar" aria-label="Sáv, amely az összes kamatot mutatja: 2,545.63 a befizetett összegből 22,545.63">
         <div class="seg-a" style="width:11.29%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Teljes kamat: 2,545.63</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Felvetett összeg: 20,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Összes kamat: 2,545.63</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Felvenni kívánt összeg: 20,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Az összeg része</th><th scope="col" class="num">Érték</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Autó ára</td><td class="num">25,000.00</td></tr>
-            <tr><td>Önerő</td><td class="num">−5,000.00</td></tr>
-            <tr><td>Felvetett összeg</td><td class="num">20,000.00</td></tr>
-            <tr><td>Havi törlesztés (az Ön eredménye)</td><td class="num">469.70</td></tr>
-            <tr><td>Kamat összesen</td><td class="num">2,545.63</td></tr>
-            <tr><td>Kifizetve összesen 4 év alatt</td><td class="num">22,545.63</td></tr>
+            <tr><td>Deposit</td><td class="num">−5,000.00</td></tr>
+            <tr><td>Felvenni kívánt összeg</td><td class="num">20,000.00</td></tr>
+            <tr><td>Havi fizetés (az Ön eredménye)</td><td class="num">469.70</td></tr>
+            <tr><td>Összes kamat</td><td class="num">2,545.63</td></tr>
+            <tr><td>Összes befizetés 4 év</td><td class="num">22,545.63</td></tr>
           </tbody>
         </table>
       </div>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Terv ehhez az eszközhöz:</strong> csak egy oldal, a Pénz központban, a megosztott sablonból építve, könyvtárak és szerver nélkül. A szervert igénylő biztonsági tételek (bejelentkezés, adatbázis, jelszószabályok) N/A — ez egy statikus oldal bejelentkezés és tárolt adatok nélkül.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "Havi törlesztés: 25,000-es autó, 5,000 önerő, 6% 4 évre", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "Havi törlesztés: 20,000-es autó, önerő nélkül, 5% 5 évre", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "Az önerő fedezi a teljes árat: 30,000-es autó, 30,000 önerő", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "Üres bevitel: az autó ára mező üresen maradt", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "empty", "expect_text": "Állam: üres"}, {"label": "Az árnál nagyobb önerő: 20,000-es autó, 25,000 önerő", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "invalid", "expect_text": "Az árnál nagyobb önerő, nincs eredmény"}], "fields": ["price", "deposit", "rate", "év"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "Havi törlesztés: 25,000-es autó, 5,000 önerő, 6% 4 évre", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "Havi törlesztés: 20,000-es autó, önerő nélkül, 5% 5 évre", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "Az önerő fedezi a teljes árat: 30,000-es autó, 30,000 önerő", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "Üres bevitel: az autó ára mező üresen maradt", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "empty", "expect_text": "Állam: üres"}, {"label": "Az árnál nagyobb önerő: 20,000-es autó, 25,000 önerő", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "invalid", "expect_text": "Az árnál nagyobb önerő, nincs eredmény"}], "fields": ["price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

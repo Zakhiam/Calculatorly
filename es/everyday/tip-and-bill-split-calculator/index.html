@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">23.00</div>
-        <div class="result-sentence" id="sentence">Cada una de las 3 personas paga 23.00: la factura de 60.00 más una propina de 9.00 (15.00%) son 69.00 en total, en tu propia moneda.</div>
+        <div class="result-sentence" id="sentence">Cada uno de los 3 personas pagan 23.00: la factura de 60.00 más una propina de 9.00 (15.00%) es 69.00 en total, en tu propia moneda.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -145,7 +145,7 @@
         <table>
           <thead><tr><th scope="col">Parte de tu suma</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Factura</td><td class="num">60.00</td></tr>
+            <tr><td>Bill</td><td class="num">60.00</td></tr>
             <tr><td>Propina (15.00%)</td><td class="num">9.00</td></tr>
             <tr><td>Total a pagar</td><td class="num">69.00</td></tr>
             <tr><td>Número de personas</td><td class="num">3</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de cada día, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Factura de 60, propina del 15%, 3 personas", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Factura de 100, propina del 20%, 4 personas", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Factura de 45, sin propina, 1 persona", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Entrada vacía: la casilla de factura en blanco", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "vacío", "expect_text": "Estado: vacío"}, {"label": "Cero personas: factura de 60, propina del 15%, 0 personas", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "Las personas no pueden ser cero, sin resultado"}], "fields": ["factura", "tip", "people"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Factura de 60, propina del 15%, 3 personas", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Factura de 100, propina del 20%, 4 personas", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Factura de 45, sin propina, 1 persona", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Entrada vacía: la casilla de factura en blanco", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "empty", "expect_text": "Estado: vacío"}, {"label": "Cero personas: factura de 60, propina del 15%, 0 personas", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "Las personas no pueden ser cero, sin resultado"}], "fields": ["bill", "tip", "people"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

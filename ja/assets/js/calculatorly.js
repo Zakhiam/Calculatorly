@@ -286,7 +286,7 @@ function fmtDuration(mins) {
 var neg = mins < 0;
 var a = Math.abs(mins);
 var h = Math.floor(a / 60), mi = a % 60;
-var s = h + (h === 1 ? " 時間 " : " 時間 ") + mi + (mi === 1 ? " 分" : " 分");
+var s = h + (h === 1 ? "時間" : "時間") + mi + (mi === 1 ? "分" : "分");
 return (neg ? "マイナス " : "") + s;
 }
 

@@ -84,8 +84,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
-        <div class="result" id="result">Fort (72 bits)</div>
-        <div class="result-sentence" id="sentence">Ce mot de passe est Fort avec 72 bits d'entropie. Il a été vérifié uniquement dans votre navigateur et n'a jamais été envoyé ailleurs.</div>
+        <div class="result" id="result">Très fort (99 bits)</div>
+        <div class="result-sentence" id="sentence">Ce mot de passe est Très fort avec 99 bits d'entropie. Il n'a été vérifié que dans votre navigateur et n'a jamais été envoyé ailleurs.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -125,26 +125,26 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Votre résultat, en graphique</h2>
       <p>Cette barre et ce tableau sont établis à partir des chiffres que vous avez saisis ci-dessus. Changez un chiffre et ils changent avec lui.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barre montrant l&amp;#x27;entropie sur 128 bits">
+      <div class="bar" role="img" id="bar" aria-label="Barre montrant l'entropie sur 128 bits">
         <div class="seg-a" style="width:56.25%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Robustesse : Fort (72 bits)</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Longueur : 11 caractères</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Force : Très fort (99 bits)</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Longueur : 15 caractères</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Longueur du mot de passe</td><td class="num">11 caractères</td></tr>
+            <tr><td>Longueur du mot de passe</td><td class="num">15 caractères</td></tr>
             <tr><td>Lettres minuscules (a-z)</td><td class="num">Oui (+26)</td></tr>
             <tr><td>Lettres majuscules (A-Z)</td><td class="num">Oui (+26)</td></tr>
             <tr><td>Chiffres (0-9)</td><td class="num">Oui (+10)</td></tr>
-            <tr><td>Symboles</td><td class="num">Oui (+33)</td></tr>
+            <tr><td>Symbols</td><td class="num">Oui (+33)</td></tr>
             <tr><td>Taille du jeu de caractères</td><td class="num">95</td></tr>
-            <tr><td>Entropie (votre résultat)</td><td class="num">72 bits</td></tr>
-            <tr><td>Temps estimé pour craquer</td><td class="num">Environ 9,012 ans</td></tr>
+            <tr><td>Entropie (votre résultat)</td><td class="num">99 bits</td></tr>
+            <tr><td>Temps estimé pour craquer</td><td class="num">Environ 734,040,659,239 ans</td></tr>
           </tbody>
         </table>
       </div>
@@ -224,7 +224,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Quotidien, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "password-strength", "chart": "bar-table", "tests": [{"label": "Exemple de mot de passe Tr0ub4dor&3", "inputs": {"password": "Tr0ub4dor&3"}, "expect": "Fort (72 bits)"}, {"label": "Mot courant : password", "inputs": {"password": "mot de passe"}, "expect": "Moyen (38 bits)"}, {"label": "Une lettre : a", "inputs": {"password": "a"}, "expect": "Très faible (5 bits)"}, {"label": "Longue phrase : CorrectHorseBatteryStaple", "inputs": {"password": "CorrectHorseBatteryStaple"}, "expect": "Très fort (143 bits)"}, {"label": "Saisie vide : aucun mot de passe tapé", "inputs": {"password": ""}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}], "fields": ["mot de passe"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "password-strength", "chart": "bar-table", "tests": [{"label": "Exemple de mot de passe Tr0ub4dor&3", "inputs": {"password": "Tr0ub4dor&3"}, "expect": "Fort (72 bits)"}, {"label": "Mot courant : password", "inputs": {"password": "password"}, "expect": "Moyen (38 bits)"}, {"label": "Une lettre : a", "inputs": {"password": "a"}, "expect": "Très faible (5 bits)"}, {"label": "Longue phrase : CorrectHorseBatteryStaple", "inputs": {"password": "CorrectHorseBatteryStaple"}, "expect": "Très fort (143 bits)"}, {"label": "Saisie vide : aucun mot de passe tapé", "inputs": {"password": ""}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}], "fields": ["password"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -139,7 +139,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Målindkomst: $60,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Forretningsomkostninger: $12,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Virksomhedsomkostninger: $12,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Løn og skat-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "$60,000 i indkomst, $12,000 i omkostninger, 1,200 timer", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 i timen"}, {"label": "$80,000 i indkomst, $10,000 i omkostninger, 1,500 timer", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 i timen"}, {"label": "$50,000 i indkomst, $5,000 i omkostninger, 1,000 timer", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 i timen"}, {"label": "Tomt input: fakturerbare timer efterladt tomme", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Nul fakturerbare timer", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "nul", "expect_text": "Kan ikke dividere med nul."}], "fields": ["løn", "omkostninger", "timer"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "$60,000 i indkomst, $12,000 i omkostninger, 1,200 timer", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 i timen"}, {"label": "$80,000 i indkomst, $10,000 i omkostninger, 1,500 timer", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 i timen"}, {"label": "$50,000 i indkomst, $5,000 i omkostninger, 1,000 timer", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 i timen"}, {"label": "Tomt input: fakturerbare timer efterladt tomme", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Nul fakturerbare timer", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "zero", "expect_text": "Kan ikke dividere med nul."}], "fields": ["salary", "costs", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

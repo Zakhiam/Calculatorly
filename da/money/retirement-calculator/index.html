@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">261,128.76</div>
-        <div class="result-sentence" id="sentence">Dine opsparinger kan være 261,128.76 værd om 30 år, hvis de vokser med 6.00% om året, og du sparer 200.00 om måneden, i din egen valuta. Vækstraten er din egen antagelse, ikke et løfte.</div>
+        <div class="result-sentence" id="sentence">Din opsparing kunne være værd 261,128.76 i 30 år hvis de vokser med 6.00% om året, og du sparer 200.00 om måneden, i din egen valuta. Vækstraten er din egen antagelse, ikke et løfte.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Dit resultat, tegnet</h2>
       <p>Denne søjle og tabel er tegnet ud fra de tal, du skrev ovenfor. Ændr et tal, og de ændrer sig med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Søjle, der viser vækst 179,128.76 ud af den forventede opsparing 261,128.76">
+      <div class="bar" role="img" id="bar" aria-label="Søjle, der viser vækst 179,128.76 ud af den forventede pulje 261,128.76">
         <div class="seg-a" style="width:68.6%"></div>
         <div class="seg-b"></div>
       </div>
@@ -150,9 +150,9 @@
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Nuværende opsparing</td><td class="num">10,000.00</td></tr>
-            <tr><td>Månedlig opsparing</td><td class="num">200.00</td></tr>
+            <tr><td>Månedlig besparelse</td><td class="num">200.00</td></tr>
             <tr><td>Total, du indbetaler</td><td class="num">82,000.00</td></tr>
-            <tr><td>Vækst til 6.00 % om året</td><td class="num">179,128.76</td></tr>
+            <tr><td>Vækst ved 6.00% om året</td><td class="num">179,128.76</td></tr>
             <tr><td>Forventet pulje (dit resultat)</td><td class="num">261,128.76</td></tr>
           </tbody>
         </table>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Penge-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pensionering", "chart": "bar-table", "tests": [{"label": "10,000 nu plus 200 om måneden til 6 % i 30 år", "inputs": {"current": "10000", "monthly": "200", "rate": "6", "years": "30"}, "expect": "261,128.76"}, {"label": "Ingen nuværende opsparing: 100 om måneden til 5% i 20 år", "inputs": {"current": "0", "monthly": "100", "rate": "5", "years": "20"}, "expect": "41,103.37"}, {"label": "Ingen månedlig opsparing: 50,000 til 4% i 10 år", "inputs": {"current": "50000", "monthly": "0", "rate": "4", "years": "10"}, "expect": "74,541.63"}, {"label": "Tomt input: feltet for nuværende opsparing efterladt tomt", "inputs": {"current": "", "monthly": "200", "rate": "6", "years": "30"}, "expect_state": "tom", "expect_text": "Stat: tom"}, {"label": "Meget stor værdi: 999,999,999,999 nu ved 6% i 30 år", "inputs": {"current": "999999999999", "monthly": "0", "rate": "6", "years": "30"}, "expect": "6,022,575,212,256.96"}], "fields": ["nuværende", "månedlig", "sats", "år"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "retirement", "chart": "bar-table", "tests": [{"label": "10,000 nu plus 200 om måneden til 6 % i 30 år", "inputs": {"current": "10000", "monthly": "200", "rate": "6", "years": "30"}, "expect": "261,128.76"}, {"label": "Ingen nuværende opsparing: 100 om måneden til 5% i 20 år", "inputs": {"current": "0", "monthly": "100", "rate": "5", "years": "20"}, "expect": "41,103.37"}, {"label": "Ingen månedlig opsparing: 50,000 til 4% i 10 år", "inputs": {"current": "50000", "monthly": "0", "rate": "4", "years": "10"}, "expect": "74,541.63"}, {"label": "Tomt input: feltet for nuværende opsparing efterladt tomt", "inputs": {"current": "", "monthly": "200", "rate": "6", "years": "30"}, "expect_state": "empty", "expect_text": "Stat: tom"}, {"label": "Meget stor værdi: 999,999,999,999 nu ved 6% i 30 år", "inputs": {"current": "999999999999", "monthly": "0", "rate": "6", "years": "30"}, "expect": "6,022,575,212,256.96"}], "fields": ["current", "monthly", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

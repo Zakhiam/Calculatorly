@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">$5,020.00</div>
-        <div class="result-sentence" id="sentence">O seu imposto federal sobre o rendimento é $5,020.00 por ano sobre um salário de $60,000.00, depois da dedução padrão de $16,100.00. O imposto estadual e o FICA não estão incluídos.</div>
+        <div class="result-sentence" id="sentence">O seu imposto federal sobre o rendimento é $5,020.00 por ano com um salário de $60,000.00, após o $16,100.00 dedução padrão. O imposto estadual e o FICA não estão incluídos.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Salário e Impostos, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "Imposto federal: declarante solteiro com $60,000 em 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "Imposto federal: declarante solteiro com $30,000 em 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "Imposto federal: casados que declaram em conjunto sobre $100,000 em 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "Entrada vazia: a caixa do salário deixada em branco", "inputs": {"salary": "", "status": "single"}, "expect_state": "vazio", "expect_text": "Estado: vazio"}, {"label": "Valor muito grande: declarante solteiro sobre $999,999,999,999 em 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["salary", "status"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "Imposto federal: declarante solteiro com $60,000 em 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "Imposto federal: declarante solteiro com $30,000 em 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "Imposto federal: casados que declaram em conjunto sobre $100,000 em 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "Entrada vazia: a caixa do salário deixada em branco", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "Estado: vazio"}, {"label": "Valor muito grande: declarante solteiro sobre $999,999,999,999 em 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

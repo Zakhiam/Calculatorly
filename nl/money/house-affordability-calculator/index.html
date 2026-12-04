@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">$341,841.20</div>
-        <div class="result-sentence" id="sentence">De grootste maandelijkse betaling $1,566.67 ondersteunt een lening van $291,841.20; met uw storting van $50,000.00 is de hoogste prijs $341,841.20.</div>
+        <div class="result-sentence" id="sentence">Grootste maandelijkse betaling $1,566.67 ondersteunt een lening van $291,841.20; met uw $50,000.00 aanbetaling is de hoogste prijs $341,841.20.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -147,18 +147,18 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Grootste lening: $291,841.20</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Borg: $50,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Aanbetaling: $50,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Maandelijks inkomen</td><td class="num">$6,666.67</td></tr>
-            <tr><td>28% van het maandinkomen</td><td class="num">$1,866.67</td></tr>
-            <tr><td>Grootste maandafbetaling (na schulden)</td><td class="num">$1,566.67</td></tr>
+            <tr><td>28% van het maandelijkse inkomen</td><td class="num">$1,866.67</td></tr>
+            <tr><td>Grootste maandelijkse betaling (na schulden)</td><td class="num">$1,566.67</td></tr>
             <tr><td>Grootste lening</td><td class="num">$291,841.20</td></tr>
-            <tr><td>Borg</td><td class="num">$50,000.00</td></tr>
-            <tr><td>Hoogste huizenprijs</td><td class="num">$341,841.20</td></tr>
+            <tr><td>Deposit</td><td class="num">$50,000.00</td></tr>
+            <tr><td>Hoogste woningprijs</td><td class="num">$341,841.20</td></tr>
           </tbody>
         </table>
       </div>
@@ -240,7 +240,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Geld, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "betaalbaarheid van woningen", "chart": "balk", "tests": [{"label": "Inkomen $80,000, storting $50,000, schulden $300, 5%, 30 jaren", "inputs": {"income": "80000", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect": "$341,841.20"}, {"label": "Inkomen $120,000, storting $20,000, geen schulden, 6%, 30 jaar", "inputs": {"income": "120000", "deposit": "20000", "debts": "0", "rate": "6", "years": "30"}, "expect": "$487,016.52"}, {"label": "Inkomen $60,000, storting $10,000, schulden $1,200, 5%, 30 jaren", "inputs": {"income": "60000", "deposit": "10000", "debts": "1200", "rate": "5", "years": "30"}, "expect": "$47,256.32"}, {"label": "Lege invoer: het inkomensvak is leeg gelaten", "inputs": {"income": "", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer groot inkomen: $1,000,000,000 per jaar", "inputs": {"income": "1000000000", "deposit": "50000000", "debts": "0", "rate": "5", "years": "30"}, "expect": "$4,396,571,064.41"}], "fields": ["inkomen", "borg", "schulden", "tarief", "years"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "house-affordability", "chart": "balk", "tests": [{"label": "Inkomen $80,000, storting $50,000, schulden $300, 5%, 30 jaren", "inputs": {"income": "80000", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect": "$341,841.20"}, {"label": "Inkomen $120,000, storting $20,000, geen schulden, 6%, 30 jaar", "inputs": {"income": "120000", "deposit": "20000", "debts": "0", "rate": "6", "years": "30"}, "expect": "$487,016.52"}, {"label": "Inkomen $60,000, storting $10,000, schulden $1,200, 5%, 30 jaren", "inputs": {"income": "60000", "deposit": "10000", "debts": "1200", "rate": "5", "years": "30"}, "expect": "$47,256.32"}, {"label": "Lege invoer: het inkomensvak is leeg gelaten", "inputs": {"income": "", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer groot inkomen: $1,000,000,000 per jaar", "inputs": {"income": "1000000000", "deposit": "50000000", "debts": "0", "rate": "5", "years": "30"}, "expect": "$4,396,571,064.41"}], "fields": ["income", "deposit", "debts", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -1125,3 +1125,670 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+
+ENGINES["dividend"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "shares", label: "பங்குகளின் எண்ணிக்கை", min: 0, allowZero: false }, { id: "price", label: "பங்கு விலை", min: 0, allowZero: false }, { id: "div", label: "ஒரு பங்குக்கான ஆண்டு ஈவுத்தொகை", min: 0 }, { id: "divgrowth", label: "ஆண்டுக்கு ஈவுத்தொகை வளர்ச்சி", min: -90, max: 100 }, { id: "pricegrowth", label: "ஆண்டுக்கு பங்கு விலை வளர்ச்சி", min: -90, max: 100 }, { id: "years", label: "ஆண்டுகள்", min: 0, allowZero: false, max: 50 }, { id: "tax", label: "ஈவுத்தொகை வரி விகிதம்", min: 0, max: 100 }],
+          "பங்குகள், விலை, ஈவுத்தொகை மற்றும் ஆண்டுகளைத் தட்டச்சு செய்யவும், மதிப்பீடு இங்கே தோன்றும் — பொத்தானை அழுத்த வேண்டியதில்லை.");
+        if (!g.ok) return g;
+        var shares = g.values.shares, price = g.values.price, div = g.values.div;
+        var dg = g.values.divgrowth, pg = g.values.pricegrowth, years = g.values.years, tax = g.values.tax;
+        if (years !== Math.floor(years)) {
+          return { state: "invalid", message: "“ஆண்டுகள்” முழு எண் ஆண்டுகளாக இருக்க வேண்டும், ஏனெனில் இங்கே ஈவுத்தொகைகள் ஆண்டுக்கு ஒருமுறை செலுத்தப்படுகின்றன. முழு எண்ணை உள்ளிடவும்." };
+        }
+        var reinvest = (v.reinvest || "reinvest") !== "cash";
+        var startShares = shares, startPrice = price, startValue = shares * price;
+        var totalDiv = 0, finalYearDiv = 0, rows = [];
+        for (var y = 1; y <= years; y++) {
+          var gross = shares * div;
+          var net = gross * (1 - tax / 100);
+          totalDiv += net;
+          finalYearDiv = gross;
+          if (reinvest) shares += net / price;
+          rows.push({ year: y, gross: gross, net: net, sharesEnd: shares });
+          div *= (1 + dg / 100);
+          price *= (1 + pg / 100);
+        }
+        var endValue = shares * price;
+        var yoc = startValue > 0 ? finalYearDiv / startValue * 100 : 0;
+        return { state: "ok", value: endValue, startShares: startShares, startPrice: startPrice, startValue: startValue,
+                 endShares: shares, endPrice: price, totalDiv: totalDiv, finalYearDiv: finalYearDiv, yoc: yoc,
+                 years: years, reinvest: reinvest, tax: tax, rows: rows };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: fmtNum(r.startShares, 2) + " க்கு வாங்கப்பட்ட பங்குகள் " + fmtNum(r.startValue, 2) + " மதிப்புடையதாக இருக்கலாம் " + fmtNum(r.value, 2) +
+            " இல் " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "ஆண்டு", "ஆண்டுகள்") + ", செலுத்தி " + fmtNum(r.totalDiv, 2) +
+            " வழியில் வரிக்குப் பிறகு ஈவுத்தொகைகளாக, உங்கள் சொந்த நாணயத்தில். ஈவுத்தொகைகளும் விலைகளும் உங்கள் சொந்த அனுமானங்கள், வாக்குறுதி அல்ல."
+        });
+        var growth = r.value - r.startValue;
+        renderBar(ctx.bar, r.value > 0 ? Math.max(0, growth) / r.value * 100 : 0);
+        ctx.legendA.textContent = "மதிப்பு வளர்ச்சி: " + fmtNum(growth, 2);
+        ctx.legendB.textContent = "தொடக்க மதிப்பு: " + fmtNum(r.startValue, 2);
+        ctx.bar.setAttribute("aria-label", "பட்டை மதிப்பு வளர்ச்சியைக் காட்டுகிறது " + fmtNum(growth, 2) + " இறுதி மதிப்பில் " + fmtNum(r.value, 2));
+        var rows = [
+          ["தொடக்க மதிப்பு (" + fmtNum(r.startShares, 2) + " விலையில் பங்குகள் " + fmtNum(r.startPrice, 2) + ")", fmtNum(r.startValue, 2)],
+          ["பெறப்பட்ட மொத்த ஈவுத்தொகைகள் (வரிக்குப் பிறகு)", fmtNum(r.totalDiv, 2)],
+          ["இறுதியில் உள்ள பங்குகள்", fmtNum(r.endShares, 2)],
+          ["இறுதியில் உள்ள பங்கு விலை", fmtNum(r.endPrice, 2)],
+          ["இறுதி போர்ட்ஃபோலியோ மதிப்பு (உங்கள் முடிவு)", fmtNum(r.value, 2)],
+          ["இறுதி ஆண்டில் ஈவுத்தொகை வருமானம் (வரிக்கு முன்)", fmtNum(r.finalYearDiv, 2)],
+          ["செலவின் மீதான வருவாய் (இறுதி ஆண்டு ஈவுத்தொகை ÷ தொடக்க மதிப்பு)", fmtPct(r.yoc)]
+        ];
+        r.rows.forEach(function (row) {
+          rows.push(["ஆண்டு " + row.year + " ஈவுத்தொகை (வரிக்குப் பிறகு)", fmtNum(row.net, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-yield"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "div", label: "ஒரு பங்குக்கான ஆண்டு ஈவுத்தொகை", min: 0 }, { id: "price", label: "பங்கு விலை", min: 0, allowZero: false }],
+          "ஒரு பங்குக்கான ஆண்டு ஈவுத்தொகை மற்றும் பங்கு விலையைத் தட்டச்சு செய்யவும், வருவாய் இங்கே தோன்றும் — பொத்தானை அழுத்த வேண்டியதில்லை.");
+        if (!g.ok) return g;
+        var div = g.values.div, price = g.values.price;
+        var y = div / price * 100;
+        return { state: "ok", value: y, div: div, price: price, yearly100: div * 100, monthly100: div * 100 / 12 };
+      },
+      format: function (r) { return fmtPct(r.value); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtPct(r.value),
+          sentenceText: "இன் ஈவுத்தொகை " + fmtNum(r.div, 2) + " விலையுள்ள பங்கில் ஆண்டுக்கு " + fmtNum(r.price, 2) +
+            " என்பது ஈவுத்தொகை வருவாய் " + fmtPct(r.value) + ". நூறு பங்குகள் செலுத்தும் " + fmtNum(r.yearly100, 2) +
+            " ஆண்டுக்கு, சுமார் " + fmtNum(r.monthly100, 2) + " மாதத்திற்கு, உங்கள் சொந்த நாணயத்தில்."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 10 * 100)));
+        ctx.legendA.textContent = "ஈவுத்தொகை வருவாய்: " + fmtPct(r.value);
+        ctx.legendB.textContent = "பங்கு விலை: " + fmtNum(r.price, 2);
+        ctx.bar.setAttribute("aria-label", "பட்டை ஈவுத்தொகை வருவாயைக் காட்டுகிறது " + fmtPct(r.value) + " 10% அளவில்");
+        var rows = [
+          ["ஒரு பங்குக்கான ஆண்டு ஈவுத்தொகை", fmtNum(r.div, 2)],
+          ["பங்கு விலை", fmtNum(r.price, 2)],
+          ["ஈவுத்தொகை வருவாய் (உங்கள் முடிவு)", fmtPct(r.value)],
+          ["100 பங்குகளிலிருந்து ஆண்டு ஈவுத்தொகை", fmtNum(r.yearly100, 2)],
+          ["100 பங்குகளிலிருந்து சராசரி மாத வருமானம்", fmtNum(r.monthly100, 2)]
+        ];
+        [2, 4, 6, 8, 10].forEach(function (target) {
+          rows.push(["இந்த விலையில் " + target + "% வருவாய்க்குத் தேவையான ஒரு பங்குக்கான ஈவுத்தொகை", fmtNum(r.price * target / 100, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-tax"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "amount", label: "ஈவுத்தொகை தொகை", min: 0, allowZero: false }],
+          "ஈவுத்தொகை தொகையைத் தட்டச்சு செய்து நாடு மற்றும் விகிதங்களைத் தேர்ந்தெடுக்கவும், வரி இங்கே தோன்றும் — பொத்தானை அழுத்த வேண்டியதில்லை.");
+        if (!g.ok) return g;
+        var amount = g.values.amount;
+        var country = (v.country || "us") === "ca" ? "ca" : "us";
+        if (country === "us") {
+          var rate = Number(v.usrate) || 0;
+          var qualified = (v.ustype || "qualified") !== "nonqualified";
+          var base = amount * rate / 100;
+          var niit = (v.niit || "no") === "yes" ? amount * 0.038 : 0;
+          var tax = base + niit;
+          return { state: "ok", value: tax, country: country, amount: amount, tax: tax, after: amount - tax,
+                   rate: rate, qualified: qualified, niit: niit };
+        }
+        var eligible = String(v.catype || "eligible") !== "noneligible";
+        var crate = Number(v.carate) || 0;
+        var factor = eligible ? 1.38 : 1.15;
+        var taxable = amount * factor;
+        var fed = taxable * crate / 100;
+        var credit = taxable * (eligible ? 0.150198 : 0.090301);
+        var net = Math.max(0, fed - credit);
+        return { state: "ok", value: net, country: country, amount: amount, tax: net, after: amount - net,
+                 eligible: eligible, crate: crate, taxable: taxable, fed: fed, credit: credit };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var rows;
+        if (r.country === "us") {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "இல் அமெரிக்க கூட்டாட்சி வரி " + fmtNum(r.amount, 2) + " " + (r.qualified ? "qualified" : "non-qualified") +
+              " ஈவுத்தொகையில் " + fmtNum(r.rate, 2) + "%" + (r.niit > 0 ? ", கூட்டல் 3.8% நிகர முதலீட்டு வருமான வரி," : "") +
+              " என்பது " + fmtNum(r.tax, 2) + ", விடுகிறது " + fmtNum(r.after, 2) + " வரிக்குப் பிறகு, அமெரிக்க டாலர்களில். மாநில வரி சேர்க்கப்படவில்லை."
+          });
+          rows = [
+            ["ஈவுத்தொகை தொகை", fmtNum(r.amount, 2)],
+            ["ஈவுத்தொகை வகை", r.qualified ? "தகுதியானது" : "தகுதியற்றது"],
+            ["நீங்கள் தேர்ந்தெடுத்த கூட்டாட்சி விகிதம்", fmtPct(r.rate)],
+            ["அந்த விகிதத்தில் கூட்டாட்சி வரி", fmtNum(r.amount * r.rate / 100, 2)],
+            ["நிகர முதலீட்டு வருமான வரி (3.8%)", fmtNum(r.niit, 2)],
+            ["மொத்த கூட்டாட்சி வரி (உங்கள் முடிவு)", fmtNum(r.tax, 2)],
+            ["வரிக்குப் பிறகு மீதமுள்ள ஈவுத்தொகை", fmtNum(r.after, 2)]
+          ];
+        } else {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "இல் கனடிய கூட்டாட்சி வரி " + fmtNum(r.amount, 2) + " " + (r.eligible ? "eligible" : "non-eligible") +
+              " ஈவுத்தொகையில் " + fmtNum(r.crate, 2) + "% கூட்டாட்சி விளிம்பு விகிதத்தில் என்பது " + fmtNum(r.tax, 2) +
+              " கூட்டாட்சி ஈவுத்தொகை வரிக் கடனுக்குப் பிறகு, விடுகிறது " + fmtNum(r.after, 2) + " கூட்டாட்சி வரிக்குப் பிறகு, கனடிய டாலர்களில். மாகாண வரி மற்றும் மாகாண கடன் சேர்க்கப்படவில்லை."
+          });
+          rows = [
+            ["ஈவுத்தொகை தொகை", fmtNum(r.amount, 2)],
+            ["ஈவுத்தொகை வகை", r.eligible ? "தகுதியானது" : "தகுதியற்றது"],
+            ["மொத்தமாக உயர்த்தப்பட்ட (வரி விதிக்கக்கூடிய) தொகை", fmtNum(r.taxable, 2)],
+            ["கடனுக்கு முன் கூட்டாட்சி வரி", fmtNum(r.fed, 2)],
+            ["கூட்டாட்சி ஈவுத்தொகை வரிக் கடன்", "\u2212" + fmtNum(r.credit, 2)],
+            ["நிகர கூட்டாட்சி வரி (உங்கள் முடிவு)", fmtNum(r.tax, 2)],
+            ["கூட்டாட்சி வரிக்குப் பிறகு மீதமுள்ள ஈவுத்தொகை", fmtNum(r.after, 2)]
+          ];
+        }
+        renderBar(ctx.bar, r.amount > 0 ? r.tax / r.amount * 100 : 0);
+        ctx.legendA.textContent = "வரி: " + fmtNum(r.tax, 2);
+        ctx.legendB.textContent = "நீங்கள் வைத்திருப்பது: " + fmtNum(r.after, 2);
+        ctx.bar.setAttribute("aria-label", "பட்டை வரியைக் காட்டுகிறது " + fmtNum(r.tax, 2) + " ஈவுத்தொகையில் " + fmtNum(r.amount, 2));
+        renderTable(ctx.breakBody, rows);
+      },
+      init: function (ctx) {
+        var countryEl = ctx.inputs.country;
+        if (!countryEl) return;
+        var groups = { us: ["ustype", "usrate", "niit"], ca: ["catype", "carate"] };
+        var sync = function () {
+          var c = countryEl.value === "ca" ? "ca" : "us";
+          ["us", "ca"].forEach(function (k) {
+            groups[k].forEach(function (id) {
+              var el = ctx.inputs[id];
+              if (!el) return;
+              var wrap = el.closest ? el.closest(".field") : null;
+              if (wrap) wrap.style.display = (k === c) ? "" : "none";
+            });
+          });
+        };
+        countryEl.addEventListener("change", function () { sync(); if (ctx.rerender) ctx.rerender(); });
+        sync();
+      }
+    };
+
+
+    ENGINES["boat-loan"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "படகு விலை", min: 0, allowZero: false },
+          { id: "down", label: "முன்பணம்", min: 0 },
+          { id: "years", label: "கடன் காலம் (ஆண்டுகள்)", min: 0, allowZero: false, max: 30 },
+          { id: "apr", label: "வட்டி விகிதம் (APR)", min: 0, max: 40 }
+        ], "படகு விலை, முன்பணம், காலம் மற்றும் விகிதத்தைத் தட்டச்சு செய்யவும், மாதாந்திரக் கட்டணம் இங்கே தோன்றும் — அழுத்த வேண்டிய பொத்தான் இல்லை.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, years = g.values.years, apr = g.values.apr;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "“கடன் காலம் (ஆண்டுகள்)” முழு எண் ஆண்டுகளாக இருக்க வேண்டும், 5 அல்லது 10 போல. முழு எண்ணை உள்ளிடவும்." };
+        if (down >= price) return { state: "invalid", message: "முன்பணம் படகு விலையை விடக் குறைவாக இருக்க வேண்டும், இல்லையெனில் கடன் வாங்க எதுவும் மீதமில்லை. சிறிய முன்பணத்தை உள்ளிடவும்." };
+        if (price > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var s = amortSchedule(loan, apr, years);
+        var totalPayments = s.payment * years * 12;
+        return { state: "ok", value: s.payment, price: price, down: down, loan: loan, years: years, apr: apr,
+                 totalInterest: s.totalInterest, totalPayments: totalPayments, totalCost: down + totalPayments, yearly: s.yearly };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "கடன் வாங்குதல் " + fmtNum(r.loan, 2) + " மீது " + r.years + pluralWord(r.years, " ஆண்டு", " ஆண்டுகள்") + " இல் " + fmtNum(r.apr, 2) + "% செலவு " + fmtNum(r.value, 2) + " மாதத்திற்கு. வட்டி மட்டும் " + fmtNum(r.totalInterest, 2) + ", எனவே படகு செலவாகும் " + fmtNum(r.totalCost, 2) + " உங்கள் முன்பணம் உட்பட மொத்தம்."
+        });
+        var ipct = r.totalPayments > 0 ? r.totalInterest / r.totalPayments * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "வட்டி: " + fmtNum(r.totalInterest, 2);
+        ctx.legendB.textContent = "கடன் திருப்பிச் செலுத்தப்பட்டது: " + fmtNum(r.loan, 2);
+        ctx.bar.setAttribute("aria-label", "வட்டியைக் காட்டும் பட்டை " + fmtNum(ipct, 1) + " சதவீதம் நீங்கள் கடன் வழங்குபவருக்குச் செலுத்தும் அனைத்திலும்");
+        var rows = [
+          ["படகு விலை", fmtNum(r.price, 2)],
+          ["முன்பணம்", fmtNum(r.down, 2)],
+          ["கடன் வாங்கிய தொகை", fmtNum(r.loan, 2)],
+          ["மாதாந்திரக் கட்டணம் (உங்கள் முடிவு)", fmtNum(r.value, 2)],
+          ["கடனில் மொத்த வட்டி", fmtNum(r.totalInterest, 2)],
+          ["அனைத்துக் கட்டணங்களின் மொத்தம்", fmtNum(r.totalPayments, 2)],
+          ["முன்பணம் உட்பட மொத்த செலவு", fmtNum(r.totalCost, 2)]
+        ];
+        r.yearly.forEach(function (y) { rows.push(["ஆண்டுக்குப் பிறகு மீதமுள்ள இருப்பு " + y.year, fmtNum(y.balance, 2)]); });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["savings-bond"] = {
+      compute: function (v) {
+        var series = (v.series || "i") === "ee" ? "ee" : "i";
+        var g = readNums(v, [
+          { id: "amount", label: "வாங்கிய தொகை", min: 0, allowZero: false },
+          { id: "rate", label: "வட்டி விகிதம்", min: 0, max: 20 },
+          { id: "years", label: "வைத்திருக்கும் ஆண்டுகள்", min: 0, allowZero: false, max: 30 }
+        ], "தொடரைத் தேர்ந்தெடுத்து, தொகை, விகிதம் மற்றும் பத்திரம் எவ்வளவு காலம் வைக்கப்படுகிறது என்பதைத் தட்டச்சு செய்யவும், மதிப்பு இங்கே தோன்றும் — அழுத்த வேண்டிய பொத்தான் இல்லை.");
+        if (!g.ok) return g;
+        var amount = g.values.amount, rate = g.values.rate, years = g.values.years;
+        var per = years * 2;
+        if (Math.abs(per - Math.round(per)) > 1e-9) return { state: "invalid", message: "“வைத்திருக்கும் ஆண்டுகள்” முழு அரை ஆண்டுகளில் இருக்க வேண்டும் (0.5, 1, 1.5, 2 …) ஏனெனில் சேமிப்புப் பத்திர வட்டி ஒவ்வொரு ஆறு மாதங்களுக்கும் சேர்க்கப்படுகிறது. அதைச் சரிசெய்யவும்." };
+        if (amount > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var value = amount * Math.pow(1 + rate / 200, per);
+        var guaranteed = false;
+        if (series === "ee" && years >= 20 && value < amount * 2) { value = amount * 2; guaranteed = true; }
+        var redeem = value, penalty = 0;
+        if (years < 5) {
+          redeem = amount * Math.pow(1 + rate / 200, Math.max(0, per - 0.5));
+          if (series === "ee" && years >= 20) redeem = value;
+          penalty = value - redeem;
+        }
+        return { state: "ok", value: value, amount: amount, rate: rate, years: years, series: series,
+                 interest: value - amount, redeem: redeem, penalty: penalty, guaranteed: guaranteed };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var name = r.series === "ee" ? "Series EE" : "Series I";
+        var sentence = "ஒரு " + fmtNum(r.amount, 2) + " " + name + " பத்திரம், ஈட்டும் " + fmtNum(r.rate, 2) + "% மதிப்புடையதாக இருக்கும் " + fmtNum(r.value, 2) + " க்குப் பிறகு " + fmtSci(r.years) + pluralWord(r.years, " ஆண்டு", " ஆண்டுகள்") + " \u2014 " + fmtNum(r.interest, 2) + " அதில் வட்டி.";
+        if (r.guaranteed) sentence += " இந்த எண் கருவூலத்தின் உத்தரவாதத்தைப் பயன்படுத்துகிறது, Series EE பத்திரம் 20 ஆண்டுகளில் வாங்கிய விலையில் குறைந்தது இரட்டிப்பு மதிப்புடையதாக இருக்கும், ஏனெனில் விகிதம் மட்டும் அங்கே கொண்டு செல்லாது.";
+        if (r.penalty > 0) sentence += " 5 ஆண்டுகளுக்கு முன் பணமாக்கினால் கடைசி 3 மாத வட்டியை இழப்பீர்கள், தருவது " + fmtNum(r.redeem, 2) + " அதற்குப் பதிலாக.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2), sentenceText: sentence
+        });
+        var ipct = r.value > 0 ? r.interest / r.value * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "ஈட்டிய வட்டி: " + fmtNum(r.interest, 2);
+        ctx.legendB.textContent = "நீங்கள் உள்ளிட்டது: " + fmtNum(r.amount, 2);
+        ctx.bar.setAttribute("aria-label", "வட்டியைக் காட்டும் பட்டை " + fmtNum(ipct, 1) + " சதவீதம் பத்திரத்தின் மதிப்பில்");
+        var rows = [
+          ["பத்திரத் தொடர்", name],
+          ["வாங்கிய தொகை", fmtNum(r.amount, 2)],
+          ["பயன்படுத்தப்பட்ட வட்டி விகிதம்", fmtNum(r.rate, 2) + "%"],
+          ["வைத்திருக்கும் ஆண்டுகள்", fmtSci(r.years)],
+          ["Interest earned", fmtNum(r.interest, 2)],
+          ["தற்போதைய மதிப்பு (உங்கள் முடிவு)", fmtNum(r.value, 2)]
+        ];
+        if (r.guaranteed) rows.push(["20-ஆண்டு இரட்டிப்பு உத்தரவாதம் பயன்படுத்தப்பட்டது", "ஆம் — மதிப்பு உயர்த்தப்பட்டது " + fmtNum(r.amount * 2, 2)]);
+        if (r.penalty > 0) rows.push(["இன்று பணமாக்கினால் மதிப்பு (3 மாத வட்டி இழக்கப்பட்டது)", fmtNum(r.redeem, 2)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["self-employed-mortgage"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "வீட்டு விலை", min: 0, allowZero: false },
+          { id: "down", label: "முன்பணம்", min: 0 },
+          { id: "income", label: "சுயதொழில் வருமானம் (2-ஆண்டு சராசரி)", min: 0, allowZero: false },
+          { id: "debts", label: "மாதாந்திரக் கடன்கள்", min: 0 },
+          { id: "rate", label: "வட்டி விகிதம்", min: 0, max: 30 },
+          { id: "years", label: "கடன் காலம் (ஆண்டுகள்)", min: 0, allowZero: false, max: 40 }
+        ], "வீட்டு விலை, முன்பணம், உங்கள் சராசரி சுயதொழில் வருமானம், கடன்கள், விகிதம் மற்றும் காலத்தைத் தட்டச்சு செய்யவும், கட்டணம் மற்றும் விகிதங்கள் இங்கே தோன்றும் — அழுத்த வேண்டிய பொத்தான் இல்லை.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, income = g.values.income, debts = g.values.debts, rate = g.values.rate, years = g.values.years;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "“கடன் காலம் (ஆண்டுகள்)” முழு எண் ஆண்டுகளாக இருக்க வேண்டும், 15 அல்லது 30 போல. முழு எண்ணை உள்ளிடவும்." };
+        if (down >= price) return { state: "invalid", message: "முன்பணம் வீட்டு விலையை விடக் குறைவாக இருக்க வேண்டும், இல்லையெனில் கடன் வாங்க எதுவும் மீதமில்லை. சிறிய முன்பணத்தை உள்ளிடவும்." };
+        if (price > LIMIT || income > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var pmt = monthlyPayment(loan, rate, years);
+        var mi = income / 12;
+        var front = pmt / mi * 100, back = (pmt + debts) / mi * 100;
+        var maxPmt = Math.min(0.28 * mi, 0.43 * mi - debts);
+        if (maxPmt < 0) maxPmt = 0;
+        var maxLoan = 0;
+        if (maxPmt > 0) {
+          if (rate === 0) maxLoan = maxPmt * years * 12;
+          else { var mr = rate / 100 / 12, n = years * 12; maxLoan = maxPmt * (1 - Math.pow(1 + mr, -n)) / mr; }
+        }
+        return { state: "ok", value: pmt, price: price, down: down, loan: loan, income: income, debts: debts,
+                 rate: rate, years: years, mi: mi, front: front, back: back, maxPmt: maxPmt,
+                 maxLoan: maxLoan, maxPrice: maxLoan + down, within: pmt <= maxPmt + 1e-9 };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var verdict = r.within
+          ? "அந்தக் கட்டணம் கடன் வழங்குபவர்கள் பொதுவாகப் பயன்படுத்தும் 28/43 வழிகாட்டுதலுக்குள் உள்ளது."
+          : "அந்தக் கட்டணம் கடன் வழங்குபவர்கள் பொதுவாகப் பயன்படுத்தும் 28/43 வழிகாட்டுதலுக்கு மேலே உள்ளது — இந்த எண்களில் வழிகாட்டுதலுக்குள் மிகப்பெரிய கட்டணம் " + fmtNum(r.maxPmt, 2) + ", இது சுமார் இந்த விலையில் வீட்டை ஆதரிக்கிறது " + fmtNum(r.maxPrice, 2) + " உங்கள் முன்பணத்துடன்.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "கட்டணம் " + fmtNum(r.loan, 2) + " இல் " + fmtNum(r.rate, 2) + "% மீது " + r.years + " ஆண்டுகள் என்பது " + fmtNum(r.value, 2) + " மாதத்திற்கு. சராசரி மாதாந்திர வருமானம் " + fmtNum(r.mi, 2) + " அது முன்-முனை விகிதம் " + fmtNum(r.front, 2) + "% மற்றும் பின்-முனை விகிதம் " + fmtNum(r.back, 2) + "%. " + verdict
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.back / 43 * 100)));
+        ctx.legendA.textContent = "பின்-முனை விகிதம்: " + fmtNum(r.back, 2) + "%";
+        ctx.legendB.textContent = "பொதுவான வழிகாட்டுதல் வரம்பு: 43%";
+        ctx.bar.setAttribute("aria-label", "பின்-முனை விகிதத்தைக் காட்டும் பட்டை " + fmtNum(r.back, 2) + " சதவீதம், 43 சதவீத வழிகாட்டுதல் வரம்புக்கு எதிராக");
+        renderTable(ctx.breakBody, [
+          ["வீட்டு விலை", fmtNum(r.price, 2)],
+          ["முன்பணம்", fmtNum(r.down, 2)],
+          ["கடன் வாங்கிய தொகை", fmtNum(r.loan, 2)],
+          ["மாதாந்திரக் கட்டணம் (உங்கள் முடிவு)", fmtNum(r.value, 2)],
+          ["சராசரி மாதாந்திர வருமானம் (2-ஆண்டு சராசரி ÷ 12)", fmtNum(r.mi, 2)],
+          ["முன்-முனை விகிதம் (கட்டணம் மட்டும்)", fmtNum(r.front, 2) + "%"],
+          ["பின்-முனை விகிதம் (கட்டணம் + கடன்கள்)", fmtNum(r.back, 2) + "%"],
+          ["28/43 வழிகாட்டுதலுக்குள் மிகப்பெரிய கட்டணம்", fmtNum(r.maxPmt, 2)],
+          ["வழிகாட்டுதலுக்குள் மிகவும் விலை உயர்ந்த வீடு (உங்கள் முன்பணத்துடன்)", fmtNum(r.maxPrice, 2)],
+          ["28/43 வழிகாட்டுதலுக்குள் உள்ளதா?", r.within ? "ஆம்" : "No"]
+        ]);
+      }
+    };
+
+    ENGINES["simplify"] = {
+      compute: function (v) {
+        var mode = v.mode || "fraction";
+        var raw = (v.expr == null ? "" : String(v.expr)).trim();
+        if (raw === "") return { state: "empty", message: "மேலே வெளிப்பாட்டைத் தட்டச்சு செய்யவும் — எடுத்துக்காட்டாக 36/48, 7/4, 12:18 அல்லது 2x+3x — எளிமையாக்கப்பட்ட வடிவம் இங்கே தோன்றும். அது என்ன வகையான வெளிப்பாடு என்பதை முதலில் தேர்ந்தெடுக்கவும்." };
+        function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+        var result = null, steps = [], barPct = 100, kindLabel = "";
+        var i, m;
+        if (mode === "fraction" || mode === "mixed") {
+          m = raw.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+          var single = raw.match(/^(-?\d+)$/);
+          if (!m && !single) return { state: "invalid", message: "\u201C" + raw + "” இந்தக் கருவி படிக்கக்கூடிய பின்னம் அல்ல. முழு எண்களுடன் மேல்/கீழ் வடிவத்தைப் பயன்படுத்தவும், 36/48 போல." };
+          var num = single ? parseInt(single[1], 10) : parseInt(m[1], 10);
+          var den = single ? 1 : parseInt(m[2], 10);
+          if (den === 0) return { state: "invalid", message: "பின்னத்தின் கீழ் 0 ஆக இருக்க முடியாது — பூஜ்ஜியத்தால் வகுப்பதற்குப் பதில் இல்லை. கீழ் எண்ணை மாற்றவும்." };
+          var d = gcd(num, den);
+          var rn = num / d, rd = den / d;
+          steps.push("மீப்பெரு பொது வகுத்தி " + Math.abs(num) + " மற்றும் " + den + " என்பது " + d + ".");
+          if (d > 1) steps.push("மேல் மற்றும் கீழை வகுக்கவும் " + d + ": " + num + " \u00F7 " + d + " = " + rn + " மற்றும் " + den + " \u00F7 " + d + " = " + rd + ".");
+          else steps.push("மேல் மற்றும் கீழ் 1 ஐ விடப் பெரிய பொதுக் காரணியைப் பகிர்ந்து கொள்ளாது, எனவே பின்னம் ஏற்கனவே மிகக் குறைந்த வடிவத்தில் உள்ளது.");
+          if (mode === "fraction") {
+            result = rd === 1 ? String(rn) : rn + "/" + rd;
+            barPct = rd !== 0 ? Math.max(0, Math.min(100, rn / rd * 100)) : 100;
+            kindLabel = "பின்னம்";
+          } else {
+            kindLabel = "கலப்பு எண்";
+            if (rd === 1) { result = String(rn); steps.push("கீழ் மேலைச் சரியாக வகுக்கிறது, எனவே பதில் முழு எண் " + rn + "."); }
+            else if (Math.abs(rn) < rd) { result = rn + "/" + rd; steps.push("மேல் கீழை விடச் சிறியது, எனவே அது முறையான பின்னமாகவே இருக்கும்: " + result + "."); }
+            else {
+              var whole = Math.trunc(rn / rd), rem = Math.abs(rn) % rd;
+              result = whole + " " + rem + "/" + rd;
+              steps.push("வகுக்கவும் " + rn + " ஆல் " + rd + ": அதாவது " + whole + " முழுமை, உடன் " + rem + " மீதமுள்ளது, கலப்பு எண்ணைத் தருகிறது " + result + ".");
+              barPct = Math.max(0, Math.min(100, (rn / rd - Math.floor(rn / rd)) * 100));
+            }
+            if (mode === "mixed" && rd !== 1 && Math.abs(rn) >= rd) { /* bar set above */ }
+            else if (mode === "mixed") barPct = Math.max(0, Math.min(100, rn / rd * 100));
+          }
+        } else if (mode === "ratio") {
+          var parts = raw.split(":");
+          if (parts.length !== 2) return { state: "invalid", message: "\u201C" + raw + "” இந்தக் கருவி படிக்கக்கூடிய விகிதம் அல்ல. a:b வடிவத்தைப் பயன்படுத்தவும், 12:18 போல." };
+          var a = parseFloat(parts[0]), b = parseFloat(parts[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(parts[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(parts[1]).trim()) || !isFinite(a) || !isFinite(b)) return { state: "invalid", message: "\u201C" + raw + "” இந்தக் கருவி படிக்கக்கூடிய விகிதம் அல்ல. a:b இன் இரண்டு பக்கங்களும் எண்களாக இருக்க வேண்டும், 12:18 போல." };
+          if (b === 0) return { state: "invalid", message: "விகிதத்தின் இரண்டாவது எண் 0 ஆக இருக்க முடியாது. அதை மாற்றவும்." };
+          if (a < 0 || b < 0) return { state: "invalid", message: "இந்த விகிதக் கருவி நேர்மறை எண்களுடன் செயல்படுகிறது. கழித்தல் குறியை நீக்கவும்." };
+          var scale = 1;
+          while ((Math.abs(a * scale - Math.round(a * scale)) > 1e-9 || Math.abs(b * scale - Math.round(b * scale)) > 1e-9) && scale < 1e6) scale *= 10;
+          var ai = Math.round(a * scale), bi = Math.round(b * scale);
+          var g2 = gcd(ai, bi);
+          if (scale > 1) steps.push("இரண்டு பக்கங்களையும் பெருக்கவும் " + scale + " தசமங்களை நீக்க: " + ai + ":" + bi + ".");
+          steps.push("மீப்பெரு பொது வகுத்தி " + ai + " மற்றும் " + bi + " என்பது " + g2 + ".");
+          if (g2 > 1) steps.push("இரண்டு பக்கங்களையும் வகுக்கவும் " + g2 + ": " + ai + " \u00F7 " + g2 + " = " + (ai / g2) + " மற்றும் " + bi + " \u00F7 " + g2 + " = " + (bi / g2) + ".");
+          result = (ai / g2) + ":" + (bi / g2);
+          barPct = (ai + bi) > 0 ? ai / (ai + bi) * 100 : 100;
+          kindLabel = "விகிதம்";
+        } else {
+          kindLabel = "இயற்கணிதம்";
+          var slash = raw.match(/^([+-]?[^\/]+)\/(\d+)$/);
+          if (slash) {
+            var tm = slash[1].trim().match(/^(\d+(?:\.\d+)?)?([a-zA-Z]+)$/);
+            if (!tm) return { state: "invalid", message: "\u201C" + raw + "” இந்தக் கருவி படிக்கக்கூடிய இயற்கணிதப் பின்னம் அல்ல. 6x/9 வடிவத்தைப் பயன்படுத்தவும் — முழு எண்ணின் மீது ஒரு உறுப்பு." };
+            var coef = tm[1] === undefined || tm[1] === "" ? 1 : parseFloat(tm[1]);
+            var vars = tm[2], dn = parseInt(slash[2], 10);
+            if (dn === 0) return { state: "invalid", message: "பின்னத்தின் கீழ் 0 ஆக இருக்க முடியாது. அதை மாற்றவும்." };
+            if (Math.abs(coef - Math.round(coef)) > 1e-9) return { state: "invalid", message: "இந்தக் கருவி முழு-எண் குணகங்களை எளிமையாக்குகிறது. மாறிக்கு முன் முழு எண்ணைப் பயன்படுத்தவும்." };
+            var ci = Math.round(coef), gg = gcd(ci, dn);
+            steps.push("மீப்பெரு பொது வகுத்தி " + ci + " மற்றும் " + dn + " என்பது " + gg + ".");
+            if (gg > 1) steps.push("குணகம் மற்றும் கீழை வகுக்கவும் " + gg + ": " + ci + " \u00F7 " + gg + " = " + (ci / gg) + " மற்றும் " + dn + " \u00F7 " + gg + " = " + (dn / gg) + ".");
+            result = (dn / gg) === 1 ? (ci / gg) + vars : (ci / gg) + vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) !== 1) result = vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) === 1) result = vars;
+          } else {
+            var tokens = raw.replace(/\s+/g, "").match(/[+-]?[^+-]+/g);
+            if (!tokens) return { state: "invalid", message: "\u201C" + raw + "” இந்தக் கருவி படிக்கக்கூடிய வெளிப்பாடு அல்ல. 2x+3x அல்லது 10x-4x போன்ற உறுப்புகளைப் பயன்படுத்தவும்." };
+            var groups = {}, order = [], bad = null;
+            for (i = 0; i < tokens.length; i++) {
+              var tk = tokens[i], sign = 1;
+              if (tk.charAt(0) === "+") tk = tk.slice(1);
+              else if (tk.charAt(0) === "-") { sign = -1; tk = tk.slice(1); }
+              var mm = tk.match(/^(\d+(?:\.\d+)?)?([a-zA-Z]*)$/);
+              if (!mm || (mm[1] === undefined && mm[2] === "")) { bad = tokens[i]; break; }
+              var cf = mm[1] === undefined || mm[1] === "" ? 1 : parseFloat(mm[1]);
+              var key = mm[2] || "";
+              if (!(key in groups)) { groups[key] = 0; order.push(key); }
+              groups[key] += sign * cf;
+            }
+            if (bad !== null) return { state: "invalid", message: "\u201C" + raw + "” இந்தக் கருவி படிக்கக்கூடிய வெளிப்பாடு அல்ல. 2x+3x, 10x-4x அல்லது 3x+2y போன்ற எளிய உறுப்புகளைப் பயன்படுத்தவும் — ஒரு உறுப்புக்கு ஒரு மாறி, அடைப்புக்குறிகள் அல்லது அடுக்குகள் இல்லை." };
+            var keys = order.filter(function (k) { return Math.abs(groups[k]) > 1e-12; });
+            keys.sort(function (x, y) { if (x === "") return 1; if (y === "") return -1; return x < y ? -1 : 1; });
+            if (!keys.length) result = "0";
+            else {
+              result = keys.map(function (k, ix) {
+                var c = groups[k], ac = Math.abs(c);
+                var term = k === "" ? fmtSci(ac) : (ac === 1 ? k : fmtSci(ac) + k);
+                if (ix === 0) return (c < 0 ? "-" : "") + term;
+                return (c < 0 ? " - " : " + ") + term;
+              }).join("");
+            }
+            var combined = order.filter(function (k) { return true; }).length;
+            steps.push("ஒத்த உறுப்புகளைக் குழுவாக்கவும் — சரியாக அதே மாறிப் பகுதியைக் கொண்ட உறுப்புகள்.");
+            steps.push("ஒவ்வொரு குழுவிற்குள்ளும் குணகங்களைக் கூட்டவும், மாறிப் பகுதியை மாற்றாமல் வைக்கவும்.");
+            if (keys.length < combined) steps.push("பூஜ்ஜியமாகக் கூடும் குழுக்கள் முற்றிலும் நீங்குகின்றன.");
+          }
+          barPct = 100;
+        }
+        return { state: "ok", value: result, result: result, steps: steps, barPct: barPct, kindLabel: kindLabel, typed: raw };
+      },
+      format: function (r) { return r.result; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.result,
+          sentenceText: r.typed + " எளிமையாகிறது " + r.result + ". கீழுள்ள படிகள் அது எப்படி அங்கே செல்கிறது என்பதைச் சரியாகக் காட்டுகின்றன — எதுவும் முழுமையாக்கப்படவோ மறைக்கப்படவோ இல்லை."
+        });
+        renderBar(ctx.bar, r.barPct);
+        ctx.legendA.textContent = "எளிமையாக்கப்பட்டது: " + r.result;
+        ctx.legendB.textContent = "நீங்கள் தட்டச்சு செய்தது: " + r.typed;
+        ctx.bar.setAttribute("aria-label", "எளிமையாக்கப்பட்ட முடிவுக்கான பட்டை " + r.result);
+        var rows = r.steps.map(function (s, ix) { return ["படி " + (ix + 1), s]; });
+        rows.push([r.kindLabel + " மிகக் குறைந்த வடிவத்தில் (உங்கள் முடிவு)", r.result]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+ENGINES["iul-compound-interest"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "தொடக்க தொகை", min: 0 }, { id: "contribution", label: "ஆண்டு பங்களிப்பு", min: 0 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }, { id: "index", label: "கருதப்படும் ஆண்டு குறியீட்டு வருவாய்", min: -100, max: 100 }, { id: "cap", label: "உச்சவரம்பு (cap)", min: 0, max: 100 }, { id: "floor", label: "கீழ்வரம்பு (floor)", min: 0, max: 100 }, { id: "participation", label: "பங்கேற்பு விகிதம்", min: 0, max: 1000 }],
+          "Type the starting amount, yearly contribution, years and the crediting rules and the illustrated value appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var p = g.values.principal, contrib = g.values.contribution, years = g.values.years;
+        var idx = g.values.index, cap = g.values.cap, floor = g.values.floor, part = g.values.participation;
+        if (floor > cap) return { state: "invalid", message: "கீழ்வரம்பு உச்சவரம்புக்கு மேல் இருக்க முடியாது. கீழ்வரம்பைக் குறைக்கவும் அல்லது உச்சவரம்பை உயர்த்தவும், விளக்கம் இங்கே தோன்றும்." };
+        var credited = Math.min(cap, Math.max(floor, idx * part / 100));
+        var fullYears = Math.floor(years), frac = years - fullYears;
+        var bal = p, paidIn = p, y;
+        for (y = 0; y < fullYears; y++) { bal = bal * (1 + credited / 100) + contrib; paidIn += contrib; }
+        if (frac > 0) { bal = bal * (1 + credited / 100 * frac) + contrib * frac; paidIn += contrib * frac; }
+        return { state: "ok", value: bal, principal: p, contrib: contrib, years: years, credited: credited, paidIn: paidIn, growth: bal - paidIn };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "வரவு வைக்கப்படும் விகிதம் " + fmtPct(r.credited) + " ஆண்டுக்கு எனில், " + fmtNum(r.principal, 2) + " மற்றும் கூடுதலாக " + fmtNum(r.contrib, 2) +
+            " ஆண்டுக்கு வளர்ந்து " + fmtNum(r.value, 2) + " இல் " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            ". இது குறியீட்டு வரவு எப்படி வேலை செய்கிறது என்பதற்கான விளக்கம் \u2014 பாலிசி மேற்கோள் அல்ல, காப்பீட்டு ஆலோசனையும் அல்ல."
+        });
+        renderBar(ctx.bar, r.value > 0 ? r.growth / r.value * 100 : 0);
+        ctx.legendA.textContent = "வரவு வைக்கப்பட்ட வளர்ச்சி: " + fmtNum(r.growth, 2);
+        ctx.legendB.textContent = "நீங்கள் போட்ட பணம்: " + fmtNum(r.paidIn, 2);
+        ctx.bar.setAttribute("aria-label", "வரவு வைக்கப்பட்ட வளர்ச்சியைக் காட்டும் பட்டை " + fmtNum(r.growth, 2) + " இறுதி மதிப்பிலிருந்து " + fmtNum(r.value, 2));
+        renderTable(ctx.breakBody, [
+          ["தொடக்க தொகை", fmtNum(r.principal, 2)],
+          ["சேர்க்கப்பட்ட பங்களிப்புகள்", fmtNum(r.paidIn - r.principal, 2)],
+          ["நீங்கள் போட்ட மொத்தம்", fmtNum(r.paidIn, 2)],
+          ["வரவு வைக்கப்பட்ட வளர்ச்சி", fmtNum(r.growth, 2)],
+          ["ஒவ்வொரு ஆண்டும் வரவு விகிதம்", fmtPct(r.credited)],
+          ["இறுதி மதிப்பு (உங்கள் முடிவு)", fmtNum(r.value, 2)]
+        ]);
+      }
+    };
+ENGINES["reverse-compound-interest"] = {
+      compute: function (v) {
+        var mode = v.solve || "principal";
+        var emptyMsg = "Type the target amount and the figures you know, pick what to solve for, and the missing figure appears here \u2014 no button to press.";
+        var gF = readNums(v, [{ id: "futureValue", label: "இலக்கு எதிர்கால மதிப்பு", min: 0, allowZero: false }], emptyMsg);
+        if (!gF.ok) return gF;
+        var fv = gF.values.futureValue;
+        var n = Number(v.times) || 12;
+        var p, rate, years, g;
+        if (mode === "principal") {
+          g = readNums(v, [{ id: "rate", label: "ஆண்டு வட்டி விகிதம்", min: 0, max: 100 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          rate = g.values.rate; years = g.values.years;
+          p = fv / Math.pow(1 + rate / 100 / n, n * years);
+          return { state: "ok", mode: mode, value: p, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        if (mode === "rate") {
+          g = readNums(v, [{ id: "principal", label: "தொடக்க தொகை", min: 0, allowZero: false }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          p = g.values.principal; years = g.values.years;
+          rate = n * (Math.pow(fv / p, 1 / (n * years)) - 1) * 100;
+          return { state: "ok", mode: mode, value: rate, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        g = readNums(v, [{ id: "principal", label: "தொடக்க தொகை", min: 0, allowZero: false }, { id: "rate", label: "ஆண்டு வட்டி விகிதம்", min: 0, max: 100 }], emptyMsg);
+        if (!g.ok) return g;
+        p = g.values.principal; rate = g.values.rate;
+        if (rate <= 0) return { state: "invalid", message: "விகிதம் பூஜ்ஜியமாக இருந்தால் பணம் ஒருபோதும் வளராது, எனவே நேரத்தைக் கணக்கிட முடியாது. பூஜ்ஜியத்திற்கு மேல் விகிதத்தை உள்ளிடவும்." };
+        if (fv <= p) return { state: "invalid", message: "இலக்கு தொடக்க தொகையை விட அதிகமாக இல்லை, எனவே கணக்கிட வளர்ச்சி நேரம் இல்லை. தொடக்க தொகையை விட அதிகமான இலக்கை உள்ளிடவும்." };
+        years = Math.log(fv / p) / (n * Math.log(1 + rate / 100 / n));
+        return { state: "ok", mode: mode, value: years, principal: p, rate: rate, years: years, fv: fv, n: n };
+      },
+      format: function (r) { return r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var nText = r.n === 1 ? "ஆண்டுக்கு ஒருமுறை" : r.n + " ஆண்டுக்கு முறை";
+        var sentence;
+        if (r.mode === "principal") {
+          sentence = "அடைய " + fmtNum(r.fv, 2) + " இல் " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " இல் " + fmtPct(r.rate) +
+            " ஆண்டுக்கு, கூட்டு " + nText + ", நீங்கள் தொடங்க வேண்டும் " + fmtNum(r.principal, 2) + ".";
+        } else if (r.mode === "rate") {
+          sentence = fmtNum(r.principal, 2) + " வளர்ந்து " + fmtNum(r.fv, 2) + " இல் " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            " ஆண்டு விகிதம் இருந்தால் மட்டுமே " + fmtPct(r.rate) + ", கூட்டு " + nText + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " க்கு தேவை " + fmtNum(r.years, 2) + " ஆண்டுகள் வளர்ந்து அடைய " + fmtNum(r.fv, 2) + " இல் " + fmtPct(r.rate) +
+            " ஆண்டுக்கு, கூட்டு " + nText + ".";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        if (r.mode === "principal") {
+          renderBar(ctx.bar, r.fv > 0 ? r.principal / r.fv * 100 : 0);
+          ctx.legendA.textContent = "தொடக்க தொகை (உங்கள் முடிவு): " + fmtNum(r.principal, 2);
+          ctx.legendB.textContent = "இலக்கு எதிர்கால மதிப்பு: " + fmtNum(r.fv, 2);
+          ctx.bar.setAttribute("aria-label", "தொடக்க தொகையைக் காட்டும் பட்டை " + fmtNum(r.principal, 2) + " இலக்கு எதிர்கால மதிப்பிலிருந்து " + fmtNum(r.fv, 2));
+        } else {
+          renderBar(ctx.bar, r.fv > 0 ? (r.fv - r.principal) / r.fv * 100 : 0);
+          ctx.legendA.textContent = "தேவையான வளர்ச்சி: " + fmtNum(r.fv - r.principal, 2);
+          ctx.legendB.textContent = "தொடக்க தொகை: " + fmtNum(r.principal, 2);
+          ctx.bar.setAttribute("aria-label", "தேவையான வளர்ச்சியைக் காட்டும் பட்டை " + fmtNum(r.fv - r.principal, 2) + " இலக்கு எதிர்கால மதிப்பிலிருந்து " + fmtNum(r.fv, 2));
+        }
+        renderTable(ctx.breakBody, [
+          ["இலக்கு எதிர்கால மதிப்பு", fmtNum(r.fv, 2)],
+          ["தொடக்க தொகை" + (r.mode === "principal" ? " (your result)" : ""), fmtNum(r.principal, 2)],
+          ["ஆண்டு விகிதம்" + (r.mode === "rate" ? " (your result)" : ""), fmtPct(r.rate)],
+          ["ஆண்டுகள்" + (r.mode === "years" ? " (your result)" : ""), fmtNum(r.years, 2)],
+          ["கூட்டு", r.n === 1 ? "ஆண்டுக்கு ஒருமுறை" : r.n + " ஆண்டுக்கு முறை"]
+        ]);
+      }
+    };
+ENGINES["compound-withdrawals"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "தொடக்க தொகை", min: 0 }, { id: "rate", label: "ஆண்டு வட்டி விகிதம்", min: 0, max: 100 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }, { id: "withdrawal", label: "ஒவ்வொரு காலத்திலும் எடுக்கப்படும் தொகை", min: 0 }],
+          "Type the starting amount, yearly rate, years and the amount you take out and the balance left appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var p = g.values.principal, rate = g.values.rate, years = g.values.years, w = g.values.withdrawal;
+        var n = Number(v.times) || 12;
+        var i = rate / 100 / n, periods = Math.round(n * years);
+        var bal = p, totW = 0, totI = 0, depPeriod = 0, k, interest, taken;
+        for (k = 1; k <= periods; k++) {
+          interest = bal * i; bal += interest; totI += interest;
+          taken = Math.min(w, bal); bal -= taken; totW += taken;
+          if (bal <= 0) { bal = 0; depPeriod = k; break; }
+        }
+        return { state: "ok", value: bal, principal: p, rate: rate, years: years, n: n, withdrawal: w, totW: totW, totI: totI, depPeriod: depPeriod, periods: periods };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var freq = r.n === 1 ? "ஒவ்வொரு ஆண்டும்" : r.n === 2 ? "ஒவ்வொரு அரை ஆண்டும்" : r.n === 4 ? "ஒவ்வொரு காலாண்டும்" : r.n === 12 ? "ஒவ்வொரு மாதமும்" : "ஒவ்வொரு காலமும்";
+        var sentence;
+        if (r.depPeriod > 0) {
+          sentence = fmtNum(r.principal, 2) + " இல் " + fmtPct(r.rate) + " ஆண்டுக்கு, எடுத்துக்கொண்டு " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", தீர்ந்துவிடும் ஆண்டில் " + Math.ceil(r.depPeriod / r.n) + " \u2014 அதன் பிறகு எடுக்க எதுவும் மீதமில்லை. மொத்தமாக நீங்கள் எடுத்தது " + fmtNum(r.totW, 2) + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " இல் " + fmtPct(r.rate) + " ஆண்டுக்கு, எடுத்துக்கொண்டு " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", மீதம் வைக்கிறது " + fmtNum(r.value, 2) + " க்குப் பிறகு " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            ". நீங்கள் எடுத்தது " + fmtNum(r.totW, 2) + " வழியில்.";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, (r.totI + r.principal) > 0 ? r.totI / (r.totI + r.principal) * 100 : 0);
+        ctx.legendA.textContent = "சம்பாதித்த வட்டி: " + fmtNum(r.totI, 2);
+        ctx.legendB.textContent = "தொடக்க தொகை: " + fmtNum(r.principal, 2);
+        ctx.bar.setAttribute("aria-label", "சம்பாதித்த வட்டியைக் காட்டும் பட்டை " + fmtNum(r.totI, 2) + " தொடக்க தொகைக்கு எதிராக " + fmtNum(r.principal, 2));
+        var rows = [
+          ["தொடக்க தொகை", fmtNum(r.principal, 2)],
+          ["சம்பாதித்த வட்டி", fmtNum(r.totI, 2)],
+          ["மொத்தம் எடுக்கப்பட்டது", fmtNum(r.totW, 2)],
+          ["இறுதி இருப்பு (உங்கள் முடிவு)", fmtNum(r.value, 2)]
+        ];
+        if (r.depPeriod > 0) rows.push(["பணம் தீர்ந்துவிடும்", "ஆண்டு " + Math.ceil(r.depPeriod / r.n)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["metabolic-age"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "age", label: "ஆண்டுகளில் வயது", min: 10, max: 100 }, { id: "weight", label: "கிலோகிராமில் எடை", min: 30, max: 300 }, { id: "height", label: "சென்டிமீட்டரில் உயரம்", min: 100, max: 250 }],
+          "Type your age, weight and height and your metabolic age appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var age = g.values.age, w = g.values.weight, h = g.values.height;
+        var sex = v.sex || "male";
+        var bfRaw = (v.bodyfat === undefined || v.bodyfat === null) ? "" : String(v.bodyfat).trim();
+        var bf = null;
+        if (bfRaw !== "") {
+          bf = Number(bfRaw);
+          if (!isFinite(bf) || bf < 1 || bf > 70) return { state: "invalid", message: "\u201Cஉடல் கொழுப்பு\u201D 1 முதல் 70 வரையிலான சதவீதமாக இருக்க வேண்டும், அல்லது பெட்டியை காலியாக விட வேண்டும். எண்ணைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்." };
+        }
+        var c = 10 * w + 6.25 * h + (sex === "female" ? -161 : 5);
+        var bmr, method;
+        if (bf !== null) { bmr = 370 + 21.6 * (w * (1 - bf / 100)); method = "katch"; }
+        else { bmr = c - 5 * age; method = "msj"; }
+        var rawAge = (c - bmr) / 5;
+        var met = roundHalfUp(Math.max(10, Math.min(90, rawAge)), 0);
+        return { state: "ok", value: met, bmr: bmr, age: age, sex: sex, bf: bf, method: method, weight: w, height: h };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var diff = r.value - r.age;
+        var diffText = diff === 0 ? "உங்கள் உண்மையான வயதுக்கு சமம்" :
+          Math.abs(diff) + (Math.abs(diff) === 1 ? " ஆண்டு " : " ஆண்டுகள் ") + (diff > 0 ? "உங்கள் உண்மையான வயதை விட அதிகம்" : "உங்கள் உண்மையான வயதை விட குறைவு");
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0),
+          sentenceText: "உங்கள் ஓய்வு எரிப்பு (BMR) சுமார் " + fmtNum(r.bmr, 0) + " கலோரிகள் ஒரு நாளைக்கு. Mifflin-St Jeor வயது வளைவில் அது ஒரு " +
+            fmtNum(r.value, 0) + " வயதுடையவரின் எரிப்பு, உங்கள் உடலமைப்புக்கு, எனவே உங்கள் வளர்சிதை வயது சுமார் " + fmtNum(r.value, 0) + " \u2014 " + diffText +
+            ". இது ஒரு மதிப்பீடு மட்டுமே, மருத்துவ அளவீடு அல்ல."
+        });
+        renderBar(ctx.bar, r.value / 90 * 100);
+        ctx.legendA.textContent = "வளர்சிதை வயது: " + fmtNum(r.value, 0) + " ஆண்டுகள்";
+        ctx.legendB.textContent = "உங்கள் உண்மையான வயது: " + fmtNum(r.age, 0) + " ஆண்டுகள்";
+        ctx.bar.setAttribute("aria-label", "வளர்சிதை வயதைக் காட்டும் பட்டை " + fmtNum(r.value, 0) + " 90 ஆண்டுகள் வரையிலான அளவில்");
+        renderTable(ctx.breakBody, [
+          ["உங்கள் உண்மையான வயது", fmtNum(r.age, 0) + " ஆண்டுகள்"],
+          ["ஓய்வு எரிப்பு (BMR)", fmtNum(r.bmr, 0) + " கலோரிகள் ஒரு நாளைக்கு"],
+          ["BMR முறை", r.method === "katch" ? "Katch-McArdle (உங்கள் உடல் கொழுப்பைப் பயன்படுத்துகிறது)" : "Mifflin-St Jeor சமன்பாடு"],
+          ["வளர்சிதை வயது (உங்கள் முடிவு)", fmtNum(r.value, 0) + " ஆண்டுகள்"],
+          ["உங்கள் உண்மையான வயதுடன் ஒப்பிடும்போது", diff === 0 ? "அதே" : Math.abs(diff) + (Math.abs(diff) === 1 ? " ஆண்டு " : " ஆண்டுகள் ") + (diff > 0 ? "அதிகம்" : "குறைவு")]
+        ]);
+      }
+    };

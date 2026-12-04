@@ -9,7 +9,7 @@ var business = businessDaysBetween(s, e);
 return { state: "ok", start: s, end: e, total: total,
 business: business, weekend: total - business };
 },
-format: function (r) { return r.business + (r.business === 1 ? " iş günü" : " iş günleri"); },
+format: function (r) { return r.business + " iş günü"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -164,7 +164,7 @@ var total = v.salary + v.costs;
 return { state: "ok", salary: v.salary, costs: v.costs, hours: v.hours,
 total: total, rate: total / v.hours };
 },
-format: function (r) { return fmtMoney("USD", r.rate) + " saatte"; },
+format: function (r) { return "Saatte " + fmtMoney("USD", r.rate); },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -232,9 +232,9 @@ var bt = v.b_salary + v.b_bonus + v.b_benefits;
 return { state: "ok", aTotal: at, bTotal: bt, a: v, b: v };
 },
 format: function (r) {
-if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "İki teklif de eşit: $" + fmtNum(r.aTotal, 2) + " her biri.";
-if (r.aTotal > r.bTotal) return "A teklifi daha iyi: $" + fmtNum(r.aTotal - r.bTotal, 2);
-return "B teklifi daha iyi: $" + fmtNum(r.bTotal - r.aTotal, 2);
+if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "Her iki teklif de eşittir: her biri $" + fmtNum(r.aTotal, 2) + ".";
+if (r.aTotal > r.bTotal) return "A Teklifi $" + fmtNum(r.aTotal - r.bTotal, 2) + " daha iyidir";
+return "B Teklifi $" + fmtNum(r.bTotal - r.aTotal, 2) + " daha iyidir";
 },
 render: function (ctx, r) {
 var better = Math.max(r.aTotal, r.bTotal);
@@ -427,7 +427,7 @@ if (/[0-9]/.test(pw)) { pool += 10; hasDigit = true; }
 if (/[^a-zA-Z0-9]/.test(pw)) { pool += 33; hasSymbol = true; }
 var entropy = pw.length * Math.log(pool) / Math.log(2);
 var bits = wholeHalfUp(entropy);
-var band = entropy < 28 ? "Çok zayıf" : (entropy < 36 ? "Weak" : (entropy < 60 ? "Fair" : (entropy < 80 ? "Strong" : "Çok güçlü")));
+var band = entropy < 28 ? "Çok zayıf" : (entropy < 36 ? "Zayıf" : (entropy < 60 ? "Orta" : (entropy < 80 ? "Güçlü" : "Çok güçlü")));
 var crackSec = Math.pow(2, entropy - 1) / 10000000000;
 return { state: "ok", length: pw.length, pool: pool, bits: bits, band: band,
 crackSec: crackSec, hasLower: hasLower, hasUpper: hasUpper,
@@ -511,7 +511,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: " " + fmtNum(r.worked, 2) + " " + fmtNum(r.yearDays, 2) + " iş günü tamamlandı; kazandınız: " + fmtNum(r.earned, 2) + " gün " + fmtNum(r.allowance, 2) + "-günlük ödenek."
+sentenceText: fmtNum(r.worked, 2) + " " + fmtNum(r.yearDays, 2) + " iş günü tamamlandı; kazandınız: " + fmtNum(r.earned, 2) + " gün " + fmtNum(r.allowance, 2) + "-günlük ödenek."
 });
 renderBar(ctx.bar, r.allowance > 0 ? r.earned / r.allowance * 100 : 0);
 ctx.legendA.textContent = "Kazanılan günler: " + fmtNum(r.earned, 2);
@@ -577,7 +577,7 @@ var uk = s - ukTax(s) - ukNI(s);
 var us = s - usTax(s) - usFica(s).total;
 var au = s - auTax(s) - auLevy(s);
 var ca = s - caTax(s) - caCpp(s).total - caEi(s);
-var rows = [["UK", "£", uk], ["USA", "$", us], ["Australia", "A$", au], ["Canada", "C$", ca]];
+var rows = [["Birleşik Krallık", "£", uk], ["ABD", "$", us], ["Avustralya", "A$", au], ["Kanada", "C$", ca]];
 var best = rows[0];
 for (var i = 1; i < rows.length; i++) if (rows[i][2] > best[2]) best = rows[i];
 return { state: "ok", salary: s, uk: uk, us: us, au: au, ca: ca, best: best };
@@ -587,7 +587,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: " " + fmtNum(r.salary, 2) + " her para biriminde, BK £ bırakır" + fmtNum(r.uk, 2) + ", ABD $ bırakır" + fmtNum(r.us, 2) + ", Avustralya A$ bırakır" + fmtNum(r.au, 2) + " ve Kanada C$ bırakır" + fmtNum(r.ca, 2) + ". Bu yalnızca bir tahmindir, profesyonel tavsiye değildir."
+sentenceText: fmtNum(r.salary, 2) + " her para biriminde, BK £ bırakır" + fmtNum(r.uk, 2) + ", ABD $ bırakır" + fmtNum(r.us, 2) + ", Avustralya A$ bırakır" + fmtNum(r.au, 2) + " ve Kanada C$ bırakır" + fmtNum(r.ca, 2) + ". Bu yalnızca bir tahmindir, profesyonel tavsiye değildir."
 });
 renderBar(ctx.bar, r.salary > 0 ? Math.min(100, r.best[2] / r.salary * 100) : 0);
 ctx.legendA.textContent = "En iyi eve götürülen: " + r.best[0] + " " + r.best[1] + fmtNum(r.best[2], 2);
@@ -686,7 +686,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: " " + fmtMoney("USD", r.price) + " satın alma: " + r.name + " temel satış vergisi " + fmtMoney("USD", r.tax) + ", bu yüzden toplam " + fmtMoney("USD", r.price + r.tax) + ". İlçe ve şehir vergisi daha fazlasını ekleyebilir."
+sentenceText: fmtMoney("USD", r.price) + " satın alma: " + r.name + " temel satış vergisi " + fmtMoney("USD", r.tax) + ", bu yüzden toplam " + fmtMoney("USD", r.price + r.tax) + ". İlçe ve şehir vergisi daha fazlasını ekleyebilir."
 });
 renderBar(ctx.bar, (r.price + r.tax) > 0 ? r.tax / (r.price + r.tax) * 100 : 0);
 ctx.legendA.textContent = "Temel satış vergisi: " + fmtMoney("USD", r.tax);
@@ -717,8 +717,8 @@ loanSaved: loanSaved, savInt: savInt };
 },
 format: function (r) {
 if (Math.abs(r.loanSaved - r.savInt) < 0.005) return "İki seçim de eşit: $" + fmtNum(r.loanSaved, 2) + " her halükarda kazanılır.";
-if (r.loanSaved > r.savInt) return "Krediyi ödemek kazanır: $" + fmtNum(r.loanSaved - r.savInt, 2);
-return "Birikim kazanır: $" + fmtNum(r.savInt - r.loanSaved, 2);
+if (r.loanSaved > r.savInt) return "Krediyi ödemek $" + fmtNum(r.loanSaved - r.savInt, 2) + " ile kazanır";
+return "Tasarruf $" + fmtNum(r.savInt - r.loanSaved, 2) + " ile kazanır";
 },
 render: function (ctx, r) {
 var winner = Math.max(r.loanSaved, r.savInt);
@@ -726,7 +726,7 @@ var total = r.loanSaved + r.savInt;
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: " " + r.months + " ay; krediyi ödemek tasarruf sağlar: " + fmtMoney("USD", r.loanSaved) + " faiz ve birikim kazandırır " + fmtMoney("USD", r.savInt) + " faiz."
+sentenceText: r.months + " ay; krediyi ödemek tasarruf sağlar: " + fmtMoney("USD", r.loanSaved) + " faiz ve birikim kazandırır " + fmtMoney("USD", r.savInt) + " faiz."
 });
 renderBar(ctx.bar, total > 0 ? winner / total * 100 : 0);
 ctx.legendA.textContent = "Tasarruf edilen kredi faizi: " + fmtMoney("USD", r.loanSaved);
@@ -968,7 +968,7 @@ if (hol > business) return { state: "range", message: "Tatiller, aralıktaki iş
 return { state: "ok", start: s, end: e, total: total, business: business,
 weekend: total - business, holidays: hol, working: business - hol };
 },
-format: function (r) { return r.working + (r.working === 1 ? " iş günü" : " iş günleri"); },
+format: function (r) { return r.working + " çalışma günü"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -990,3 +990,91 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "Köpeğin yaşı (yıllar)", min: 0, allowZero: false, max: 30 }
+        ], "Köpeğinizin yaşını yıllar halinde yazın; insan yılları eşdeğeri burada görünür — basılacak düğme yok.");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "Logaritmik formüle göre bir " + fmtSci(r.age) + "-yaşındaki köpek yaklaşık " + fmtNum(r.log, 0) + " insan yıllarında. Boyut tablosu şunu verir " + fmtNum(r.table, 0) + " için bir " + r.size + " köpek. Eski “7 ile çarp” kuralı şunu derdi " + fmtNum(r.myth, 0) + " — bu bir efsanedir, çünkü köpekler ilk iki yıllarını hızla geçer ve sonra çok daha yavaş yaşlanır."
+          : "Şu yaşta bir yavru " + fmtSci(r.age) + " yıl yaklaşık şudur " + fmtNum(r.table, 0) + " boyut tablosunda insan yıllarında (bir köpeğin hayatının ilk yılı kabaca 15 insan yılıdır). Logaritmik formül yalnızca 1 yaşından itibaren uygulanır. Eski “7 ile çarp” kuralı şunu derdi " + fmtNum(r.myth, 0) + " — bu bir efsanedir, çünkü köpekler erken dönemde ondan çok daha hızlı olgunlaşır.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + " insan yılları",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "İnsan yılları: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "Köpek yılları: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "Şunu gösteren çubuk " + fmtNum(r.value, 0) + " 100 ölçeğinde insan yılları");
+        var rows = [
+          ["Köpeğin yaşı", fmtSci(r.age) + pluralWord(r.age, " yıl", " years")],
+          ["İnsan yılları, logaritmik formül (sonucunuz)", r.log !== null ? fmtNum(r.log, 0) : "1 yaşından itibaren uygulanır"],
+          ["İnsan yılları, boyut tablosu — küçük köpek", fmtNum(r.small, 0)],
+          ["İnsan yılları, boyut tablosu — orta köpek", fmtNum(r.medium, 0)],
+          ["İnsan yılları, boyut tablosu — büyük köpek", fmtNum(r.large, 0)],
+          ["Eski 7 yıllık kural (bir efsane)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "Yukarıda bir tarih seçin; o gece için ay evresi burada görünür — basılacak düğme yok." };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "O tarih okunamadı. Lütfen tarihi yeniden seçin." };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["Yeni Ay", "Büyüyen Hilal", "İlk Dördün", "Büyüyen Şişkin Ay", "Dolunay", "Küçülen Şişkin Ay", "Son Dördün", "Küçülen Hilal"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "Tarihinde " + fmtDateLong(r.date) + " ay bir " + r.name + ", " + fmtNum(r.age, 1) + " 29,53 günlük döngüsünün gününde ve " + fmtNum(r.illum, 0) + "% aydınlık. Sonraki yeni ay şudur " + fmtDateLong(r.nextNew) + " ve sonraki dolunay şudur " + fmtDateLong(r.nextFull) + "."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "Güneş tarafından aydınlatılan: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "Ay yaşı: " + fmtNum(r.age, 1) + " gün";
+        ctx.bar.setAttribute("aria-label", "Şunu gösteren çubuk " + fmtNum(r.illum, 0) + " ayın aydınlık yüzdesi");
+        renderTable(ctx.breakBody, [
+          ["Ay evresi (sonucunuz)", r.name],
+          ["Aydınlanma", fmtNum(r.illum, 1) + "%"],
+          ["Ay yaşı", fmtNum(r.age, 1) + " gün"],
+          ["Sonraki yeni ay", fmtDateLong(r.nextNew)],
+          ["Sonraki dolunay", fmtDateLong(r.nextFull)],
+          ["Kontrol edilen tarih", fmtDateLong(r.date)]
+        ]);
+      }
+    };
+
+

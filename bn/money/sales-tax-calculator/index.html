@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
         <div class="result" id="result">108.00</div>
-        <div class="result-sentence" id="sentence">দিতে হবে মোট 108.00: 100.00 দাম প্লাস 8.00% হারে 8.00 বিক্রয় কর, আপনার নিজের মুদ্রায়।</div>
+        <div class="result-sentence" id="sentence">মোট প্রদেয় 108.00: দাম 100.00 প্লাস বিক্রয় কর 8.00 এ 8.00%, আপনার নিজের মুদ্রায়।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,22 +129,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: মোট 108.00-এর মধ্যে বিক্রয় কর 8.00">
+      <div class="bar" role="img" id="bar" aria-label="বিক্রয় করের বার 8.00 মোটের মধ্যে 108.00">
         <div class="seg-a" style="width:7.41%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">বিক্রয় কর: 8.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">করের আগের দাম: 100.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">করের আগে দাম: 100.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">আপনার হিসাবের অংশ</th><th scope="col" class="num">মান</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>করের আগের দাম</td><td class="num">100.00</td></tr>
+            <tr><td>করের আগে দাম</td><td class="num">100.00</td></tr>
             <tr><td>বিক্রয় করের হার</td><td class="num">8.00%</td></tr>
             <tr><td>বিক্রয় কর</td><td class="num">8.00</td></tr>
-            <tr><td>দিতে হবে মোট (আপনার ফলাফল)</td><td class="num">108.00</td></tr>
+            <tr><td>মোট প্রদেয় (আপনার ফলাফল)</td><td class="num">108.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, টাকা হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "বিক্রয় কর: 100-এ 8%", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "বিক্রয় কর: 250-এ 20%", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "কর নেই: 49.99-এ 0%", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "খালি লেখা: দামের ঘর খালি রাখা হয়েছে", "inputs": {"price": "", "rate": "8"}, "expect_state": "খালি", "expect_text": "অবস্থা: খালি"}, {"label": "100%-এর ওপরে হার: 100-এ 150%", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "100%-এর ওপরে হার, কোনো ফলাফল নেই"}], "fields": ["price", "rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "বিক্রয় কর: 100-এ 8%", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "বিক্রয় কর: 250-এ 20%", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "কর নেই: 49.99-এ 0%", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "খালি লেখা: দামের ঘর খালি রাখা হয়েছে", "inputs": {"price": "", "rate": "8"}, "expect_state": "empty", "expect_text": "অবস্থা: খালি"}, {"label": "100%-এর ওপরে হার: 100-এ 150%", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "100%-এর ওপরে হার, কোনো ফলাফল নেই"}], "fields": ["price", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

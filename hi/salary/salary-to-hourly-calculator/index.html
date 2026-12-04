@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>जाँचा गया ✓</div>
         <div class="result-label">परिणाम</div>
         <div class="result" id="result">25.00</div>
-        <div class="result-sentence" id="sentence">आपकी प्रति घंटा दर 52,000.00 के वार्षिक वेतन के लिए प्रति सप्ताह 40 घंटे, प्रति वर्ष 52 सप्ताह पर 25.00 है, आपकी अपनी मुद्रा में।</div>
+        <div class="result-sentence" id="sentence">आपकी प्रति घंटा दर है 25.00 वार्षिक वेतन के लिए 52,000.00 पर 40 घंटे प्रति सप्ताह, 52 सप्ताह प्रति वर्ष, आपकी अपनी मुद्रा में।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,13 +133,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>आपका परिणाम, चित्र में</h2>
       <p>यह बार और तालिका ऊपर डाली गई संख्याओं से बनाई गई हैं। कोई संख्या बदलें और वे उसके साथ बदल जाएँगी।</p>
-      <div class="bar" role="img" id="bar" aria-label="बार प्रति घंटा दर 25.00 दिखाता है">
+      <div class="bar" role="img" id="bar" aria-label="प्रति घंटा दर दिखाता बार 25.00">
         <div class="seg-a" style="width:25%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">प्रति घंटा दर: 25.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">साल में घंटे: 2,080</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">प्रति वर्ष घंटे: 2,080</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -147,8 +147,8 @@
           <tbody id="break-body">
             <tr><td>वार्षिक वेतन</td><td class="num">52,000.00</td></tr>
             <tr><td>प्रति सप्ताह घंटे</td><td class="num">40</td></tr>
-            <tr><td>साल में सप्ताह</td><td class="num">52</td></tr>
-            <tr><td>साल में घंटे</td><td class="num">2,080</td></tr>
+            <tr><td>प्रति वर्ष सप्ताह</td><td class="num">52</td></tr>
+            <tr><td>प्रति वर्ष घंटे</td><td class="num">2,080</td></tr>
             <tr><td>प्रति घंटा दर (आपका परिणाम)</td><td class="num">25.00</td></tr>
           </tbody>
         </table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>इस टूल की योजना:</strong> सिर्फ़ एक पेज, वेतन और टैक्स हब में, साझा टेम्पलेट से बनाया गया, बिना लाइब्रेरी और बिना सर्वर। सुरक्षा चीज़ें जिनके लिए सर्वर चाहिए (लॉगिन, डेटाबेस, पासवर्ड नियम) N/A हैं — यह बिना लॉगिन और बिना सहेजे डेटा वाला स्थिर पेज है।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "bar-table", "tests": [{"label": "प्रति घंटा दर: साल में 52,000, हफ़्ते में 40 घंटे, 52 हफ़्ते", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "प्रति घंटा दर: साल में 60,000, हफ़्ते में 37.5 घंटे, 52 हफ़्ते", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "प्रति घंटा दर: साल में 30,000, हफ़्ते में 20 घंटे, 48 हफ़्ते", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "खाली इनपुट: वेतन बॉक्स खाली छोड़ा गया", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "empty", "expect_text": "राज्य: खाली"}, {"label": "शून्य घंटे: प्रति सप्ताह 0 घंटे पर सालाना 52,000", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "invalid", "expect_text": "घंटे शून्य नहीं हो सकते, कोई परिणाम नहीं"}], "fields": ["salary", "hours", "सप्ताह"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "bar-table", "tests": [{"label": "प्रति घंटा दर: साल में 52,000, हफ़्ते में 40 घंटे, 52 हफ़्ते", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "प्रति घंटा दर: साल में 60,000, हफ़्ते में 37.5 घंटे, 52 हफ़्ते", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "प्रति घंटा दर: साल में 30,000, हफ़्ते में 20 घंटे, 48 हफ़्ते", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "खाली इनपुट: वेतन बॉक्स खाली छोड़ा गया", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "empty", "expect_text": "राज्य: खाली"}, {"label": "शून्य घंटे: प्रति सप्ताह 0 घंटे पर सालाना 52,000", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "invalid", "expect_text": "घंटे शून्य नहीं हो सकते, कोई परिणाम नहीं"}], "fields": ["salary", "hours", "weeks"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

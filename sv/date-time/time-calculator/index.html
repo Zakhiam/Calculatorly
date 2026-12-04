@@ -141,7 +141,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ditt resultat, ritat</h2>
       <p>Den här stapeln och tabellen ritas från talen du skrev in ovan. Ändra ett tal så ändras de med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Stapel som visar 8 timmar 15 minuter av ett helt dygn">
+      <div class="bar" role="img" id="bar" aria-label="Stapel som visar 8 timmar 15 minuter av en hel dag">
         <div class="seg-a" style="width:34.38%"></div>
         <div class="seg-b"></div>
       </div>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i datum- och tidshubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "Tid mellan 09:30 och 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "lägg till"}, "expect": "8 timmar 15 minuter"}, {"label": "Nattskift: tid mellan 22:00 och 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "lägg till"}, "expect": "8 timmar 30 minuter"}, {"label": "Samma tid två gånger: 12:00 till 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 timmar 0 minuter"}, {"label": "Tom inmatning: starttidsrutan lämnas tom", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "lägg till"}, "expect_state": "tom", "expect_text": "Delstat: tom"}, {"label": "Utanför intervallet: 75 minuter att lägga till", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "lägg till"}, "expect_state": "ogiltig", "expect_text": "Minuter över 59, inget resultat"}], "fields": ["start", "slut", "timmar", "minuter", "riktning"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "Tid mellan 09:30 och 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect": "8 timmar 15 minuter"}, {"label": "Nattskift: tid mellan 22:00 och 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "add"}, "expect": "8 timmar 30 minuter"}, {"label": "Samma tid två gånger: 12:00 till 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 timmar 0 minuter"}, {"label": "Tom inmatning: starttidsrutan lämnas tom", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect_state": "empty", "expect_text": "Delstat: tom"}, {"label": "Utanför intervallet: 75 minuter att lägga till", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "add"}, "expect_state": "invalid", "expect_text": "Minuter över 59, inget resultat"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

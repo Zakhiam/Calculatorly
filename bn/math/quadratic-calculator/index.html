@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
         <div class="result" id="result">x = 3.0000, x = 2.0000</div>
-        <div class="result-sentence" id="sentence">1.00x² − 5.00x + 6.00 = 0-এর জন্য মূল হলো x = 3.0000 আর x = 2.0000।</div>
+        <div class="result-sentence" id="sentence">জন্য 1.00x² − 5.00x + 6.00 = 0, মূলগুলো হল x = 3.0000 এবং x = 2.0000.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,13 +134,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: নিরূপক, সর্বোচ্চ 100">
+      <div class="bar" role="img" id="bar" aria-label="100-এ সীমাবদ্ধ বিভাজকের বার">
         <div class="seg-a" style="width:1%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">নিরূপক: 1.0000</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">100-এ সীমাবদ্ধ করে দেখানো হয়েছে</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">বিভাজক: 1.0000</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">100-এ সীমাবদ্ধ দেখানো</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -149,7 +149,7 @@
             <tr><td>a</td><td class="num">1.00</td></tr>
             <tr><td>b</td><td class="num">-5.00</td></tr>
             <tr><td>c</td><td class="num">6.00</td></tr>
-            <tr><td>নিরূপক</td><td class="num">1.0000</td></tr>
+            <tr><td>Discriminant</td><td class="num">1.0000</td></tr>
             <tr><td>মূল 1</td><td class="num">3.0000</td></tr>
             <tr><td>মূল 2</td><td class="num">2.0000</td></tr>
           </tbody>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, গণিত হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "quadratic", "chart": "quadratic", "tests": [{"label": "x² − 5x + 6 = 0", "inputs": {"a": "1", "b": "-5", "c": "6"}, "expect": "x = 3.0000, x = 2.0000"}, {"label": "পুনরাবৃত্ত মূল: x² + 2x + 1 = 0", "inputs": {"a": "1", "b": "2", "c": "1"}, "expect": "x = -1.0000 (পুনরাবৃত্ত মূল)"}, {"label": "2x² − 8 = 0", "inputs": {"a": "2", "b": "0", "c": "-8"}, "expect": "x = 2.0000, x = -2.0000"}, {"label": "x² − 4x + 4 = 0", "inputs": {"a": "1", "b": "-4", "c": "4"}, "expect": "x = 2.0000 (পুনরাবৃত্ত মূল)"}, {"label": "কোনো আসল মূল নেই: x² + 1 = 0", "inputs": {"a": "1", "b": "0", "c": "1"}, "expect_state": "ত্রুটি", "expect_text": "পরিষ্কার বার্তা: কোনো বাস্তব মূল নেই"}], "fields": ["a", "b", "c"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "quadratic", "chart": "quadratic", "tests": [{"label": "x² − 5x + 6 = 0", "inputs": {"a": "1", "b": "-5", "c": "6"}, "expect": "x = 3.0000, x = 2.0000"}, {"label": "পুনরাবৃত্ত মূল: x² + 2x + 1 = 0", "inputs": {"a": "1", "b": "2", "c": "1"}, "expect": "x = -1.0000 (পুনরাবৃত্ত মূল)"}, {"label": "2x² − 8 = 0", "inputs": {"a": "2", "b": "0", "c": "-8"}, "expect": "x = 2.0000, x = -2.0000"}, {"label": "x² − 4x + 4 = 0", "inputs": {"a": "1", "b": "-4", "c": "4"}, "expect": "x = 2.0000 (পুনরাবৃত্ত মূল)"}, {"label": "কোনো আসল মূল নেই: x² + 1 = 0", "inputs": {"a": "1", "b": "0", "c": "1"}, "expect_state": "error", "expect_text": "পরিষ্কার বার্তা: কোনো বাস্তব মূল নেই"}], "fields": ["a", "b", "c"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

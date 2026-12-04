@@ -129,7 +129,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
         <div class="result" id="result">37.50 ঘণ্টা</div>
-        <div class="result-sentence" id="sentence">এই সপ্তাহে: মোট 37.50 ঘণ্টা, 0.00 ঘণ্টা ওভারটাইমসহ, ঘণ্টায় $25.00 — বেতন $937.50।</div>
+        <div class="result-sentence" id="sentence">এই সপ্তাহ: 37.50 মোট ঘণ্টা, যার মধ্যে 0.00 ঘণ্টা ওভারটাইম, $25.00 an hour — pay $937.50.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -170,7 +170,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: 40 ঘণ্টার সপ্তাহের সাথে মোট ঘণ্টা">
+      <div class="bar" role="img" id="bar" aria-label="40 ঘণ্টার সপ্তাহের বিপরীতে মোট ঘণ্টার বার">
         <div class="seg-a" style="width:93.75%"></div>
         <div class="seg-b"></div>
       </div>
@@ -182,13 +182,13 @@
         <table>
           <thead><tr><th scope="col">আপনার হিসাবের অংশ</th><th scope="col" class="num">মান</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>সোমবার</td><td class="num">7.50</td></tr>
-            <tr><td>মঙ্গলবার</td><td class="num">7.50</td></tr>
-            <tr><td>বুধবার</td><td class="num">7.50</td></tr>
-            <tr><td>বৃহস্পতিবার</td><td class="num">7.50</td></tr>
-            <tr><td>শুক্রবার</td><td class="num">7.50</td></tr>
+            <tr><td>Monday</td><td class="num">7.50</td></tr>
+            <tr><td>Tuesday</td><td class="num">7.50</td></tr>
+            <tr><td>Wednesday</td><td class="num">7.50</td></tr>
+            <tr><td>Thursday</td><td class="num">7.50</td></tr>
+            <tr><td>Friday</td><td class="num">7.50</td></tr>
             <tr><td>মোট ঘণ্টা</td><td class="num">37.50</td></tr>
-            <tr><td>ওভারটাইমের ঘণ্টা</td><td class="num">0.00</td></tr>
+            <tr><td>ওভারটাইম ঘণ্টা</td><td class="num">0.00</td></tr>
             <tr><td>ঘণ্টাপ্রতি হার</td><td class="num">$25.00</td></tr>
             <tr><td>মোট বেতন</td><td class="num">$937.50</td></tr>
           </tbody>
@@ -270,7 +270,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, তারিখ আর সময় হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time-card", "chart": "time-card", "tests": [{"label": "09:00-17:00, 30 মিনিটের বিরতি, ঘণ্টায় $25.00", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect": "37.50 ঘণ্টা"}, {"label": "08:00-18:00, 60 মিনিটের বিরতি, ঘণ্টায় $20.00 (ওভারটাইম সপ্তাহ)", "inputs": {"mon_in": "08:00", "mon_out": "18:00", "tue_in": "08:00", "tue_out": "18:00", "wed_in": "08:00", "wed_out": "18:00", "thu_in": "08:00", "thu_out": "18:00", "fri_in": "08:00", "fri_out": "18:00", "brk": "60", "rate": "20"}, "expect": "45.00 ঘণ্টা"}, {"label": "ছোট দিন: 09:00-13:00, বিরতি নেই, ঘণ্টায় $15.00", "inputs": {"mon_in": "09:00", "mon_out": "13:00", "tue_in": "09:00", "tue_out": "13:00", "wed_in": "09:00", "wed_out": "13:00", "thu_in": "09:00", "thu_out": "13:00", "fri_in": "09:00", "fri_out": "13:00", "brk": "0", "rate": "15"}, "expect": "20.00 ঘণ্টা"}, {"label": "শূন্য বেতনের হার: 09:00-17:00, 30-মিনিটের বিরতি, ঘণ্টায় $0.00", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "0"}, "expect": "37.50 ঘণ্টা"}, {"label": "সোমবারে ক্লক-ইনের আগে ক্লক-আউট", "inputs": {"mon_in": "17:00", "mon_out": "09:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect_state": "ত্রুটি", "expect_text": "পরিষ্কার বার্তা: সোমবারে ক্লক-আউট ক্লক-ইনের পরে হতে হবে"}], "fields": ["mon_in", "mon_out", "tue_in", "tue_out", "wed_in", "wed_out", "thu_in", "thu_out", "fri_in", "fri_out", "brk", "rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time-card", "chart": "time-card", "tests": [{"label": "09:00-17:00, 30 মিনিটের বিরতি, ঘণ্টায় $25.00", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect": "37.50 ঘণ্টা"}, {"label": "08:00-18:00, 60 মিনিটের বিরতি, ঘণ্টায় $20.00 (ওভারটাইম সপ্তাহ)", "inputs": {"mon_in": "08:00", "mon_out": "18:00", "tue_in": "08:00", "tue_out": "18:00", "wed_in": "08:00", "wed_out": "18:00", "thu_in": "08:00", "thu_out": "18:00", "fri_in": "08:00", "fri_out": "18:00", "brk": "60", "rate": "20"}, "expect": "45.00 ঘণ্টা"}, {"label": "ছোট দিন: 09:00-13:00, বিরতি নেই, ঘণ্টায় $15.00", "inputs": {"mon_in": "09:00", "mon_out": "13:00", "tue_in": "09:00", "tue_out": "13:00", "wed_in": "09:00", "wed_out": "13:00", "thu_in": "09:00", "thu_out": "13:00", "fri_in": "09:00", "fri_out": "13:00", "brk": "0", "rate": "15"}, "expect": "20.00 ঘণ্টা"}, {"label": "শূন্য বেতনের হার: 09:00-17:00, 30-মিনিটের বিরতি, ঘণ্টায় $0.00", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "0"}, "expect": "37.50 ঘণ্টা"}, {"label": "সোমবারে ক্লক-ইনের আগে ক্লক-আউট", "inputs": {"mon_in": "17:00", "mon_out": "09:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect_state": "error", "expect_text": "পরিষ্কার বার্তা: সোমবারে ক্লক-আউট ক্লক-ইনের পরে হতে হবে"}], "fields": ["mon_in", "mon_out", "tue_in", "tue_out", "wed_in", "wed_out", "thu_in", "thu_out", "fri_in", "fri_out", "brk", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">30일</div>
-        <div class="result-sentence" id="sentence">2026년 11월 11일부터 2026년 12월 11일 사이에는 30일이 있습니다. 2026년 11월 11일 이후 30일은 2026년 12월 11일입니다.</div>
+        <div class="result-sentence" id="sentence">있다 30일 사이에 11 November 2026 그리고 11 December 2026. 30 일 후 11 November 2026 이다 11 December 2026.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,21 +137,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="30일을 1년 단위로 표시하는 막대">
+      <div class="bar" role="img" id="bar" aria-label="바 표시 30일 1년 단위로">
         <div class="seg-a" style="width:8.22%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">날짜 사이의 일수: 30일</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">2026년 11월 11일 이후 30일: 2026년 12월 11일</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">30 일 후 11 November 2026: 11 December 2026</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
             <tr><td>두 날짜 사이의 일수(결과)</td><td class="num">30일</td></tr>
-            <tr><td>2026년 11월 11일 이후 30일</td><td class="num">2026년 12월 11일</td></tr>
-            <tr><td>2026년 11월 11일 30일 전</td><td class="num">2026년 10월 12일</td></tr>
+            <tr><td>30 일 후 11 November 2026</td><td class="num">11 December 2026</td></tr>
+            <tr><td>30 일 전 11 November 2026</td><td class="num">12 October 2026</td></tr>
           </tbody>
         </table>
       </div>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 날짜 및 시간 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "날짜", "chart": "바 테이블", "tests": [{"label": "2026년 11월 11일부터 2026년 12월 11일 사이의 일수", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "30", "direction": "이후"}, "expect": "30일"}, {"label": "2026년 1월 1일부터 2026년 1월 31일 사이의 일수", "inputs": {"start": "2026-01-01", "second": "2026-01-31", "days": "30", "direction": "이후"}, "expect": "30일"}, {"label": "윤년: 2024년 2월 28일부터 2024년 3월 1일 사이의 일수", "inputs": {"start": "2024-02-28", "second": "2024-03-01", "days": "2", "direction": "이후"}, "expect": "2일"}, {"label": "빈 입력: 첫 번째 날짜 상자가 비어 있습니다.", "inputs": {"start": "", "second": "2026-12-11", "days": "30", "direction": "이후"}, "expect_state": "비어 있음", "expect_text": "상태: 비어 있음"}, {"label": "일수가 너무 많습니다. 추가할 수 있는 일수가 40,000일입니다.", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "40000", "direction": "이후"}, "expect_state": "유효하지 않은", "expect_text": "한도를 초과한 일수, 결과 없음"}], "fields": ["시작", "둘째", "일", "방향"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "date", "chart": "바 테이블", "tests": [{"label": "2026년 11월 11일부터 2026년 12월 11일 사이의 일수", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "30", "direction": "after"}, "expect": "30일"}, {"label": "2026년 1월 1일부터 2026년 1월 31일 사이의 일수", "inputs": {"start": "2026-01-01", "second": "2026-01-31", "days": "30", "direction": "after"}, "expect": "30일"}, {"label": "윤년: 2024년 2월 28일부터 2024년 3월 1일 사이의 일수", "inputs": {"start": "2024-02-28", "second": "2024-03-01", "days": "2", "direction": "after"}, "expect": "2일"}, {"label": "빈 입력: 첫 번째 날짜 상자가 비어 있습니다.", "inputs": {"start": "", "second": "2026-12-11", "days": "30", "direction": "after"}, "expect_state": "empty", "expect_text": "상태: 비어 있음"}, {"label": "일수가 너무 많습니다. 추가할 수 있는 일수가 40,000일입니다.", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "40000", "direction": "after"}, "expect_state": "invalid", "expect_text": "한도를 초과한 일수, 결과 없음"}], "fields": ["start", "second", "days", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

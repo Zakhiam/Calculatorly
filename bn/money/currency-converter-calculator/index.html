@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
         <div class="result" id="result">127.00</div>
-        <div class="result-sentence" id="sentence">1.27 হারে 100.00 হয় 127.00। এই সাইট লাইভ হার আনে না — হারটা আপনিই লিখেছেন।</div>
+        <div class="result-sentence" id="sentence">100.00 হারে 1.27 রূপান্তরিত হয় 127.00. This site does not fetch live rates — the rate is the one you typed.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: রূপান্তরিত পরিমাণ 127.00-এর সাথে 100.00 পরিমাণ">
+      <div class="bar" role="img" id="bar" aria-label="পরিমাণের বার 100.00 রূপান্তরিত পরিমাণের বিপরীতে 127.00">
         <div class="seg-a" style="width:78.74%"></div>
         <div class="seg-b"></div>
       </div>
@@ -142,9 +142,9 @@
           <thead><tr><th scope="col">আপনার হিসাবের অংশ</th><th scope="col" class="num">মান</th></tr></thead>
           <tbody id="break-body">
             <tr><td>রূপান্তর করার পরিমাণ</td><td class="num">100.00</td></tr>
-            <tr><td>বিনিময় হার (আপনার লেখা)</td><td class="num">1.27</td></tr>
+            <tr><td>বিনিময় হার (আপনি লিখেছেন)</td><td class="num">1.27</td></tr>
             <tr><td>রূপান্তরিত পরিমাণ (আপনার ফলাফল)</td><td class="num">127.00</td></tr>
-            <tr><td>উল্টো হার</td><td class="num">0.7874</td></tr>
+            <tr><td>বিপরীত হার</td><td class="num">0.7874</td></tr>
             <tr><td>1.00 হারে একই পরিমাণ</td><td class="num">100.00</td></tr>
           </tbody>
         </table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, টাকা হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "currency-converter", "chart": "বার", "tests": [{"label": "1.27 হারে 100", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "0.85 হারে 250", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "110 হারে 1,000", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "খালি লেখা: পরিমাণের ঘর খালি রাখা হয়েছে", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "খালি", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় পরিমাণ: 1.5 হারে 999,999,999,999", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["পরিমাণ", "rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "currency-converter", "chart": "বার", "tests": [{"label": "1.27 হারে 100", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "0.85 হারে 250", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "110 হারে 1,000", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "খালি লেখা: পরিমাণের ঘর খালি রাখা হয়েছে", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "empty", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় পরিমাণ: 1.5 হারে 999,999,999,999", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["amount", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

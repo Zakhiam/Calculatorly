@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">$60,000.00</div>
-        <div class="result-sentence" id="sentence">$300,000.00 주택에 $60,000.00를 예금하면 $240,000.00의 대출이 남습니다.</div>
+        <div class="result-sentence" id="sentence">예금 $60,000.00 에 $300,000.00 집에서 대출을 갚다 $240,000.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="주택 가격 $300,000.00 중 보증금 $60,000.00를 보여주는 막대">
+      <div class="bar" role="img" id="bar" aria-label="보증금을 표시하는 막대 $60,000.00 집값 외 $300,000.00">
         <div class="seg-a" style="width:20%"></div>
         <div class="seg-b"></div>
       </div>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Money 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "계약금", "chart": "바", "tests": [{"label": "$300,000 주택에 대해 20% 보증금", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "$450,000 주택에 10% 보증금", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "$250,000 주택에 5% 보증금", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "빈 입력: 주택 가격 상자가 비어 있습니다.", "inputs": {"price": "", "percent": "20"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 높은 가격: 20%에서 $999,999,999,999", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["가격", "퍼센트"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "down-payment", "chart": "바", "tests": [{"label": "$300,000 주택에 대해 20% 보증금", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "$450,000 주택에 10% 보증금", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "$250,000 주택에 5% 보증금", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "빈 입력: 주택 가격 상자가 비어 있습니다.", "inputs": {"price": "", "percent": "20"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 높은 가격: 20%에서 $999,999,999,999", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["price", "percent"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

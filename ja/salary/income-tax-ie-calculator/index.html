@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">€7,200.00</div>
-        <div class="result-sentence" id="sentence">所得税は、年収€50,000.00に対して年€7,200.00で、標準の税額控除で計算されます。ユニバーサル・ソーシャル・チャージとPRSIは含まれていません。</div>
+        <div class="result-sentence" id="sentence">所得税は €7,200.00 年間の給与 €50,000.00、標準の税額控除で計算されます。ユニバーサル・ソーシャル・チャージとPRSIは含まれていません。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,22 +130,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：給与€50,000.00のうち所得税€7,200.00">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：所得税 €7,200.00 給与から €50,000.00">
         <div class="seg-a" style="width:14.4%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">所得税：€7,200.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">所得税： €7,200.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">税額控除：€4,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>総支給額</td><td class="num">€50,000.00</td></tr>
+            <tr><td>総給与</td><td class="num">€50,000.00</td></tr>
             <tr><td>税額控除</td><td class="num">€4,000.00</td></tr>
             <tr><td>所得税（あなたの結果）</td><td class="num">€7,200.00</td></tr>
-            <tr><td>1か月の所得税</td><td class="num">€600.00</td></tr>
+            <tr><td>月あたりの所得税</td><td class="num">€600.00</td></tr>
             <tr><td>実効税率</td><td class="num">14.40%</td></tr>
           </tbody>
         </table>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 給与と税金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-ie", "chart": "bar-table", "tests": [{"label": "所得税：€50,000（2026年）", "inputs": {"salary": "50000"}, "expect": "€7,200.00"}, {"label": "所得税：€35,000（2026年）", "inputs": {"salary": "35000"}, "expect": "€3,000.00"}, {"label": "所得税：€120,000（2026年）", "inputs": {"salary": "120000"}, "expect": "€35,200.00"}, {"label": "空の入力：給与の欄が空欄です", "inputs": {"salary": ""}, "expect_state": "空", "expect_text": "州：空欄"}, {"label": "非常に大きな値：2026年の€999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "€399,999,987,199.60"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-ie", "chart": "bar-table", "tests": [{"label": "所得税：€50,000（2026年）", "inputs": {"salary": "50000"}, "expect": "€7,200.00"}, {"label": "所得税：€35,000（2026年）", "inputs": {"salary": "35000"}, "expect": "€3,000.00"}, {"label": "所得税：€120,000（2026年）", "inputs": {"salary": "120000"}, "expect": "€35,200.00"}, {"label": "空の入力：給与の欄が空欄です", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "州：空欄"}, {"label": "非常に大きな値：2026年の€999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "€399,999,987,199.60"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

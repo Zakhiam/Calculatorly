@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">$64,000.00</div>
-        <div class="result-sentence" id="sentence">Ang tuition na $10,000.00 kada taon at gastos sa pamumuhay na $8,000.00 kada taon sa loob ng 4 na taon, na binawasan ng $2,000.00 kada taon ng aid, ay umaabot sa $64,000.00 sa kabuuan.</div>
+        <div class="result-sentence" id="sentence">Tuition na $10,000.00 sa isang taon at mga gastusin sa pamumuhay na $8,000.00 sa isang taon para sa 4 years, bawas $2,000.00 sa isang taon na tulong, na umaabot sa $64,000.00 sa kabuuan.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -143,7 +143,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Kabuuang tuition: $40,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Kabuuang living: $32,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Kabuuang pamumuhay: $32,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -151,7 +151,7 @@
           <tbody id="break-body">
             <tr><td>Kabuuang tuition</td><td class="num">$40,000.00</td></tr>
             <tr><td>Kabuuang living costs</td><td class="num">$32,000.00</td></tr>
-            <tr><td>Kabuuang aid</td><td class="num">$8,000.00</td></tr>
+            <tr><td>Kabuuang tulong</td><td class="num">$8,000.00</td></tr>
             <tr><td>Kabuuang gastos</td><td class="num">$64,000.00</td></tr>
           </tbody>
         </table>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Money hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "college-cost", "chart": "college", "tests": [{"label": "Tuition $10,000.00, living $8,000.00, 4 taon, aid $2,000.00", "inputs": {"t": "10000", "l": "8000", "y": "4", "a": "2000"}, "expect": "$64,000.00"}, {"label": "Tuition $20,000.00, living $12,000.00, 4 taon, walang aid", "inputs": {"t": "20000", "l": "12000", "y": "4", "a": "0"}, "expect": "$128,000.00"}, {"label": "Tuition $15,000.00, living $9,000.00, 3 taon, aid $5,000.00", "inputs": {"t": "15000", "l": "9000", "y": "3", "a": "5000"}, "expect": "$57,000.00"}, {"label": "Zero-cost check: lahat ng numero ay zero", "inputs": {"t": "0", "l": "0", "y": "4", "a": "0"}, "expect": "$0.00"}, {"label": "Bakanteng input: blangko ang kahon ng tuition", "inputs": {"t": "", "l": "8000", "y": "4", "a": "2000"}, "expect_state": "bakante", "expect_text": "Prompt message, walang resulta, walang NaN"}], "fields": ["t", "l", "y", "a"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "college-cost", "chart": "college", "tests": [{"label": "Tuition $10,000.00, living $8,000.00, 4 taon, aid $2,000.00", "inputs": {"t": "10000", "l": "8000", "y": "4", "a": "2000"}, "expect": "$64,000.00"}, {"label": "Tuition $20,000.00, living $12,000.00, 4 taon, walang aid", "inputs": {"t": "20000", "l": "12000", "y": "4", "a": "0"}, "expect": "$128,000.00"}, {"label": "Tuition $15,000.00, living $9,000.00, 3 taon, aid $5,000.00", "inputs": {"t": "15000", "l": "9000", "y": "3", "a": "5000"}, "expect": "$57,000.00"}, {"label": "Zero-cost check: lahat ng numero ay zero", "inputs": {"t": "0", "l": "0", "y": "4", "a": "0"}, "expect": "$0.00"}, {"label": "Bakanteng input: blangko ang kahon ng tuition", "inputs": {"t": "", "l": "8000", "y": "4", "a": "2000"}, "expect_state": "empty", "expect_text": "Prompt message, walang resulta, walang NaN"}], "fields": ["t", "l", "y", "a"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

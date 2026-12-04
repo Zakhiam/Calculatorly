@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">$5,020.00</div>
-        <div class="result-sentence" id="sentence">Vaše federální daň z příjmu je $5,020.00 ročně z mzdy $60,000.00, po standardním odpočtu $16,100.00. Státní daň a FICA nejsou zahrnuty.</div>
+        <div class="result-sentence" id="sentence">Vaše federální daň z příjmu je $5,020.00 ročně při platu ve výši $60,000.00, po $16,100.00 standardní odpočet. Státní daň a FICA nejsou zahrnuty.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,7 +134,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující federální daň z příjmu $5,020.00 z platu $60,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující federální daň z příjmu $5,020.00 z platu $60,000.00">
         <div class="seg-a" style="width:8.37%"></div>
         <div class="seg-b"></div>
       </div>
@@ -146,7 +146,7 @@
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Hrubá mzda</td><td class="num">$60,000.00</td></tr>
+            <tr><td>Hrubý plat</td><td class="num">$60,000.00</td></tr>
             <tr><td>Standardní odpočet</td><td class="num">−$16,100.00</td></tr>
             <tr><td>Zdanitelný příjem</td><td class="num">$43,900.00</td></tr>
             <tr><td>Federální daň z příjmu (váš výsledek)</td><td class="num">$5,020.00</td></tr>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Mzda a daně, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "Federální daň: svobodný podávající na $60,000 v roce 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "Federální daň: svobodný podávající na $30,000 v roce 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "Federální daň: manželé podávající společně na $100,000 v roce 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "Prázdný vstup: políčko se mzdou nevyplněno", "inputs": {"salary": "", "status": "single"}, "expect_state": "prázdné", "expect_text": "Stát: prázdný"}, {"label": "Velmi velká hodnota: svobodný podavač na $999,999,999,999 v 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["salary", "status"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "Federální daň: svobodný podávající na $60,000 v roce 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "Federální daň: svobodný podávající na $30,000 v roce 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "Federální daň: manželé podávající společně na $100,000 v roce 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "Prázdný vstup: políčko se mzdou nevyplněno", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "Stát: prázdný"}, {"label": "Velmi velká hodnota: svobodný podavač na $999,999,999,999 v 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">임대 비용은 $34,604.63 더 저렴합니다.</div>
-        <div class="result-sentence" id="sentence">10년간 구매 비용은 $214,604.63입니다. 임대 비용은 $180,000.00입니다. 두 합은 약 23.63년 후에 만납니다.</div>
+        <div class="result-sentence" id="sentence">구매 비용 $214,604.63 이상 10 연령; 임대 비용 $180,000.00. 두 합계는 약 후에 만납니다. 23.63 년.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,23 +141,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="가장 비싼 총 $214,604.63에 대해 더 저렴한 총 $180,000.00를 보여주는 막대">
+      <div class="bar" role="img" id="bar" aria-label="더 저렴한 총액을 보여주는 막대 $180,000.00 가장 소중한 총계에 대해 $214,604.63">
         <div class="seg-a" style="width:83.88%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">더 저렴한 선택 총액: $180,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">가장 소중한 선택 총액: $214,604.63</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">더 저렴한 선택 합계: $180,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">가장 소중한 선택 합계: $214,604.63</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
             <tr><td>월별 주택담보대출 지불(30년 기간)</td><td class="num">$1,288.37</td></tr>
-            <tr><td>10년 동안 구매한 총 비용</td><td class="num">$214,604.63</td></tr>
-            <tr><td>10년 동안 임대하는 데 드는 총 비용</td><td class="num">$180,000.00</td></tr>
-            <tr><td>차이</td><td class="num">$34,604.63</td></tr>
-            <tr><td>손익분기점</td><td class="num">약 23.63세</td></tr>
+            <tr><td>총 구매 비용 10 년</td><td class="num">$214,604.63</td></tr>
+            <tr><td>총 임대 비용 10 년</td><td class="num">$180,000.00</td></tr>
+            <tr><td>Difference</td><td class="num">$34,604.63</td></tr>
+            <tr><td>손익분기 연도</td><td class="num">소개 23.63 년</td></tr>
           </tbody>
         </table>
       </div>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Money 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "임대 대 구매", "chart": "바", "tests": [{"label": "임대료 $1,500, 주택 $300,000, 보증금 $60,000, 5%, 10년", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "임대 비용은 $34,604.63 더 저렴합니다."}, {"label": "임대료 $2,500, 주택 $200,000, 보증금 $40,000, 4%, 20년", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "구매 비용은 $376,672.53 더 저렴합니다."}, {"label": "임대료 $1,200, 주택 $150,000, 보증금 $30,000, 6%, 5년", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "임대 비용은 $1,167.64 더 저렴합니다."}, {"label": "빈 입력: 임대 상자가 비어 있습니다.", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 가치: 임대료 $50,000, 주택 $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "임대 비용은 $71,528,875,809.17 더 저렴합니다."}], "fields": ["임대", "가격", "예금", "비율", "년"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "바", "tests": [{"label": "임대료 $1,500, 주택 $300,000, 보증금 $60,000, 5%, 10년", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "임대 비용은 $34,604.63 더 저렴합니다."}, {"label": "임대료 $2,500, 주택 $200,000, 보증금 $40,000, 4%, 20년", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "구매 비용은 $376,672.53 더 저렴합니다."}, {"label": "임대료 $1,200, 주택 $150,000, 보증금 $30,000, 6%, 5년", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "임대 비용은 $1,167.64 더 저렴합니다."}, {"label": "빈 입력: 임대 상자가 비어 있습니다.", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 가치: 임대료 $50,000, 주택 $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "임대 비용은 $71,528,875,809.17 더 저렴합니다."}], "fields": ["rent", "price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

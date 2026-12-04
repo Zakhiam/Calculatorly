@@ -325,8 +325,8 @@ if (!isFinite(value)) return { ok: false, state: "invalid", message: label + " m
 if (Math.abs(value) > LIMIT) return { ok: false, state: "limit" };
 var min = (typeof o.min === "number") ? o.min : 0;
 var max = (typeof o.max === "number") ? o.max : LIMIT;
-if (value < min) return { ok: false, state: "invalid", message: label + "  nie może być mniejsze niż " + fmtNum(min, 2) + "." };
-if (value > max) return { ok: false, state: "invalid", message: label + "  nie może być większe niż " + fmtNum(max, 2) + "." };
+if (value < min) return { ok: false, state: "invalid", message: label + " nie może być mniejsze niż " + fmtNum(min, 2) + "." };
+if (value > max) return { ok: false, state: "invalid", message: label + " nie może być większe niż " + fmtNum(max, 2) + "." };
 return { ok: true, value: value };
 }
 
@@ -522,7 +522,7 @@ if (sec < 1) return "Mniej niż sekunda";
 if (sec < 60) return "Około " + wholeHalfUp(sec) + " sekund";
 if (sec < 3600) return "Około " + wholeHalfUp(sec / 60) + " minut";
 if (sec < 86400) return "Około " + wholeHalfUp(sec / 3600) + " godziny";
-if (sec < 31557600) return "Około " + wholeHalfUp(sec / 86400) + "  dni";
+if (sec < 31557600) return "Około " + wholeHalfUp(sec / 86400) + " dni";
 if (sec < 31557600 * 100) return "Około " + wholeHalfUp(sec / 31557600) + " lat";
 return "Około " + fmtNum(sec / 31557600, 0) + " lat";
 }
@@ -625,14 +625,14 @@ return utc;
 }
 
 function fmtDiffMinutes(minutes) {
-if (minutes === 0) return "the same time";
+if (minutes === 0) return "ten sam czas";
 var ahead = minutes > 0;
 var m = Math.abs(minutes);
 var h = Math.floor(m / 60), mm = m % 60;
 var parts = [];
-if (h) parts.push(h + " " + pluralWord(h, "hour", "hours"));
-if (mm) parts.push(mm + " " + pluralWord(mm, "minute", "minutes"));
-return parts.join(" ") + (ahead ? " ahead" : " behind");
+if (h) parts.push(h + " " + pluralWord(h, "godzina", "godzin"));
+if (mm) parts.push(mm + " " + pluralWord(mm, "minuta", "minut"));
+return parts.join(" ") + (ahead ? " do przodu" : " do tyłu");
 }
 
 function parseHHMM(raw) {

@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ελέγχθηκε ✓</div>
         <div class="result-label">Αποτέλεσμα</div>
         <div class="result" id="result">22.9</div>
-        <div class="result-sentence" id="sentence">Σας ΔΜΣ είναι 22.9 ( υγιές βάρος). ΔΜΣ είναι ένα οδηγός μόνο — αυτό δεν μέτρο σωματικό λίπος, μυς ή υγεία σε δικό σας.</div>
+        <div class="result-sentence" id="sentence">Σας ΔΜΣ είναι 22.9 (υγιές βάρος). BMI is a guide only — it does not measure body fat, muscle or health on its own.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -145,11 +145,11 @@
         <table>
           <thead><tr><th scope="col">Μέρος του σας άθροισμα</th><th scope="col" class="num">Τιμή</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Βάρος</td><td class="num">70.0 kg</td></tr>
-            <tr><td>Ύψος</td><td class="num">175.0 cm</td></tr>
+            <tr><td>Weight</td><td class="num">70.0 kg</td></tr>
+            <tr><td>Height</td><td class="num">175.0 cm</td></tr>
             <tr><td>ΔΜΣ (το αποτέλεσμά σας)</td><td class="num">22.9</td></tr>
-            <tr><td>Κατηγορία</td><td class="num">Υγιές βάρος</td></tr>
-            <tr><td>Υγιές βάρος εύρος για σας ύψος</td><td class="num">56.7 Σε 76.3 kg</td></tr>
+            <tr><td>Category</td><td class="num">υγιές βάρος</td></tr>
+            <tr><td>Υγιές βάρος εύρος για σας ύψος</td><td class="num">56.7 σε 76.3 kg</td></tr>
           </tbody>
         </table>
       </div>
@@ -190,6 +190,8 @@
         <li><a href="../../guides/bmi-guide/">Μάθετε πώς: Οδηγός ΔΜΣ: Τι σας δείκτης μάζας σώματος σημαίνει<span class="d">Μάθετε τι ΔΜΣ σημαίνει, πώς τύπος λειτουργεί, και τι το αποτέλεσμά σας λέει σχετικά με βάρος για ύψος.</span><span class="u mono">calculatorly.online/guides/bmi-guide/</span></a></li>
         <li><a href="/el/health/bmr-calculator/">Υπολογιστής βασικού μεταβολισμού (BMR)<span class="d">Υπολογίστε το δικό σας βασικός μεταβολικός ρυθμός, θερμίδες εσείς κάψιμο σε υπόλοιπο.</span><span class="u mono">calculatorly.online/health/bmr-calculator/</span></a></li>
         <li><a href="/el/health/calorie-tdee-calculator/">Υπολογιστής θερμίδων (TDEE)<span class="d">Υπολογίστε το δικό σας ημερησίως θερμίδα ανάγκες (TDEE) από επίπεδο δραστηριότητας.</span><span class="u mono">calculatorly.online/health/calorie-tdee-calculator/</span></a></li>
+      
+        <li><a href="/el/health/child-bmi-calculator/">Υπολογιστής ΔΜΣ παιδιού<span class="d">Το εκατοστημόριο ΔΜΣ ενός παιδιού στα διαγράμματα ανάπτυξης CDC, ηλικίες 2 έως 20.</span><span class="u mono">calculatorly.online/health/child-bmi-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -230,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο υγεία και φυσική κατάσταση κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ΔΜΣ", "chart": "bar-table", "tests": [{"label": "ΔΜΣ: 70 kg σε 175 cm", "inputs": {"weight": "70", "height": "175", "units": "Μετρικό"}, "expect": "22.9"}, {"label": "ΔΜΣ: 154 lb σε 69 σε", "inputs": {"weight": "154", "height": "69", "units": "Αυτοκρατορικό"}, "expect": "22.7"}, {"label": "ΔΜΣ: 50 kg σε 160 cm", "inputs": {"weight": "50", "height": "160", "units": "Μετρικό"}, "expect": "19.5"}, {"label": "Κενός είσοδος: βάρος κουτί απομένει κενό", "inputs": {"weight": "", "height": "175", "units": "Μετρικό"}, "expect_state": "Κενός", "expect_text": "Πολιτεία: κενός"}, {"label": "Από εύρος: ύψος του 300 cm", "inputs": {"weight": "70", "height": "300", "units": "Μετρικό"}, "expect_state": "invalid", "expect_text": "Ύψος από εύρος, όχι αποτέλεσμα"}], "fields": ["Βάρος", "Ύψος", "Μονάδες"]}</script>
+    <script type="application/json" id="tool-config">{"tool":"bmi","chart":"bar-table","tests":[{"label":"ΔΜΣ: 70 kg σε 175 cm","inputs":{"weight":"70","height":"175","units":"metric"},"expect":"22.9"},{"label":"ΔΜΣ: 154 lb σε 69 σε","inputs":{"weight":"154","height":"69","units":"imperial"},"expect":"22.7"},{"label":"ΔΜΣ: 50 kg σε 160 cm","inputs":{"weight":"50","height":"160","units":"metric"},"expect":"19.5"},{"label":"Κενός είσοδος: βάρος κουτί απομένει κενό","inputs":{"weight":"","height":"175","units":"metric"},"expect_state":"empty","expect_text":"Πολιτεία: κενός"},{"label":"Από εύρος: ύψος του 300 cm","inputs":{"weight":"70","height":"300","units":"metric"},"expect_state":"invalid","expect_text":"Ύψος από εύρος, όχι αποτέλεσμα"}],"fields":["weight","height","units"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

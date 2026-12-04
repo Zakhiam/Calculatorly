@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">£7,200.00</div>
-        <div class="result-sentence" id="sentence">12.00 semanas de paga a £600.00 a la semana dan una indemnización legal por despido de £7,200.00.</div>
+        <div class="result-sentence" id="sentence">12.00 semanas de paga a £600.00 al año da derecho a una indemnización legal por despido de £7,200.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,13 +133,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tu resultado, dibujado</h2>
       <p>Esta barra y esta tabla se dibujan a partir de los números que escribiste arriba. Cambia un número y cambian con él.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra que muestra las semanas de paga del máximo de 30 semanas">
+      <div class="bar" role="img" id="bar" aria-label="Barra que muestra las semanas de paga sobre el máximo de 30 semanas">
         <div class="seg-a" style="width:40%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Semanas de paga: 12.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Lo máximo que casi cualquiera puede conseguir: 30 semanas</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Lo máximo que se puede conseguir: 30 semanas</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -149,7 +149,7 @@
             <tr><td>Años de 22 a 40 años (1 semana cada uno)</td><td class="num">6</td></tr>
             <tr><td>Años de 41 años o más (1.5 semanas cada uno)</td><td class="num">4</td></tr>
             <tr><td>Semanas totales de paga</td><td class="num">12.00</td></tr>
-            <tr><td>Paga semanal usada (con tope de £751.00)</td><td class="num">£600.00</td></tr>
+            <tr><td>Paga semanal usada (con un máximo de £751.00)</td><td class="num">£600.00</td></tr>
             <tr><td>Indemnización legal por despido (tu resultado)</td><td class="num">£7,200.00</td></tr>
           </tbody>
         </table>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de salario e impuestos, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "bar-table", "tests": [{"label": "Edad 45, 10 años, £600 a la semana", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "Edad 30, 8 años, £800 a la semana (con tope de £751)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "Edad 20, 2 años, £400 a la semana", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "Entrada vacía: años en blanco", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "vacío", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Menos de 2 años de servicio", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "range", "expect_text": "La indemnización legal por despido necesita al menos 2 años completos de servicio."}], "fields": ["edad", "years", "weekly_pay"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "bar-table", "tests": [{"label": "Edad 45, 10 años, £600 a la semana", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "Edad 30, 8 años, £800 a la semana (con tope de £751)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "Edad 20, 2 años, £400 a la semana", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "Entrada vacía: años en blanco", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "empty", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Menos de 2 años de servicio", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "range", "expect_text": "La indemnización legal por despido necesita al menos 2 años completos de servicio."}], "fields": ["age", "years", "weekly_pay"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

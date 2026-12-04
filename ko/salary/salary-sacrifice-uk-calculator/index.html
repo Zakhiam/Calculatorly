@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">£2,100.00</div>
-        <div class="result-sentence" id="sentence">£5,000.00를 희생하면 세금과 국민 보험에서 £2,100.00가 절약됩니다. 실손 급여는 £42,457.40으로 감소하고 £5,000.00가 연금에 들어갑니다.</div>
+        <div class="result-sentence" id="sentence">희생 £5,000.00 저장 £2,100.00 세금 및 국민 보험; 집에 가져가는 급여는 다음과 같습니다. £42,457.40 그리고 £5,000.00 연금에 들어갑니다.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,12 +134,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="희생된 금액 중 저축액을 보여주는 막대">
+      <div class="bar" role="img" id="bar" aria-label="희생된 금액 중 절약된 금액을 보여주는 막대">
         <div class="seg-a" style="width:42%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">세금 및 국민보험 절약: £2,100.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">세금 및 국민보험 절감: £2,100.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">희생됨: £5,000.00</span></span>
       </div>
       <div class="table-scroll">
@@ -150,7 +150,7 @@
             <tr><td>국민보험 이전</td><td class="num">£3,210.60</td></tr>
             <tr><td>이후 소득세</td><td class="num">£9,432.00</td></tr>
             <tr><td>이후 국민보험</td><td class="num">£3,110.60</td></tr>
-            <tr><td>총 저장량(결과)</td><td class="num">£2,100.00</td></tr>
+            <tr><td>저장된 총계(결과)</td><td class="num">£2,100.00</td></tr>
             <tr><td>이후 집에서 지불</td><td class="num">£42,457.40</td></tr>
             <tr><td>연금에 들어가는 금액</td><td class="num">£5,000.00</td></tr>
           </tbody>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 급여 및 세금 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "급여 희생 영국", "chart": "바 테이블", "tests": [{"label": "연봉 £60,000, £5,000 희생", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "연봉 £40,000, £4,000 희생", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "연봉 £30,000, £2,000 희생", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "빈 입력: 급여가 비어 있습니다.", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 가치: £999,999,999,999 급여", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["급여", "희생"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-uk", "chart": "바 테이블", "tests": [{"label": "연봉 £60,000, £5,000 희생", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "연봉 £40,000, £4,000 희생", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "연봉 £30,000, £2,000 희생", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "빈 입력: 급여가 비어 있습니다.", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 가치: £999,999,999,999 급여", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

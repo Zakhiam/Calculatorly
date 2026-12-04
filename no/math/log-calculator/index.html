@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">2.0000000000</div>
-        <div class="result-sentence" id="sentence">Logaritmen av 100.00 til base 10.00 er 2.0000000000.</div>
+        <div class="result-sentence" id="sentence">Logaritmen til 100.00 til base 10.00 er 2.0000000000.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser loggresultatet mot 10">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser logaritmeresultatet mot 10">
         <div class="seg-a" style="width:20%"></div>
         <div class="seg-b"></div>
       </div>
@@ -141,7 +141,7 @@
         <table>
           <thead><tr><th scope="col">En del av summen din</th><th scope="col" class="num">Verdi</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Tall</td><td class="num">100.00</td></tr>
+            <tr><td>Number</td><td class="num">100.00</td></tr>
             <tr><td>Base</td><td class="num">10.00</td></tr>
             <tr><td>Naturlig logg over nummeret</td><td class="num">4.6051701860</td></tr>
             <tr><td>Naturlig logg av basen</td><td class="num">2.3025850930</td></tr>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Math-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "logg", "chart": "logg", "tests": [{"label": "Loggbase 10 av 100", "inputs": {"x": "100", "b": "10"}, "expect": "2.0000000000"}, {"label": "Loggbase 2 av 8", "inputs": {"x": "8", "b": "2"}, "expect": "3.0000000000"}, {"label": "Loggbase 5 av 25", "inputs": {"x": "25", "b": "5"}, "expect": "2.0000000000"}, {"label": "Naturlig logg på 10 (base 2.718281828)", "inputs": {"x": "10", "b": "2.718281828"}, "expect": "2.3025850934"}, {"label": "Basen er 1, så loggen er ikke definert", "inputs": {"x": "100", "b": "1"}, "expect_state": "feil", "expect_text": "Tydelig melding: base må ikke være 1"}], "fields": ["x", "b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "log", "chart": "logg", "tests": [{"label": "Loggbase 10 av 100", "inputs": {"x": "100", "b": "10"}, "expect": "2.0000000000"}, {"label": "Loggbase 2 av 8", "inputs": {"x": "8", "b": "2"}, "expect": "3.0000000000"}, {"label": "Loggbase 5 av 25", "inputs": {"x": "25", "b": "5"}, "expect": "2.0000000000"}, {"label": "Naturlig logg på 10 (base 2.718281828)", "inputs": {"x": "10", "b": "2.718281828"}, "expect": "2.3025850934"}, {"label": "Basen er 1, så loggen er ikke definert", "inputs": {"x": "100", "b": "1"}, "expect_state": "error", "expect_text": "Tydelig melding: base må ikke være 1"}], "fields": ["x", "b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

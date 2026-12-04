@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>சரிபார்க்கப்பட்டது ✓</div>
         <div class="result-label">முடிவு</div>
         <div class="result" id="result">33 மாதங்கள், $1,522.10 வட்டி</div>
-        <div class="result-sentence" id="sentence">33 மாதங்களில் மொத்தம் $6,522.10 செலுத்தப்பட்டது. முதல் மாத வட்டி $83.33.</div>
+        <div class="result-sentence" id="sentence">மொத்தம் செலுத்தப்பட்டது $6,522.10 மேல் 33 மாதங்கள். முதல் மாத வட்டி $83.33.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,19 +133,19 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>உங்கள் முடிவு, வரையப்பட்டது</h2>
       <p>இந்த பட்டை மற்றும் அட்டவணை மேலே நீங்கள் தட்டச்சு செய்த எண்களிலிருந்து வரையப்பட்டுள்ளன. ஒரு எண்ணை மாற்றுங்கள் மற்றும் அவை அதனுடன் மாறுகின்றன.</p>
-      <div class="bar" role="img" id="bar" aria-label="$6,522.10 மொத்தச் செலுத்துதலில் $5,000.00 கார்டு நிலுவையைக் காட்டும் பட்டை">
+      <div class="bar" role="img" id="bar" aria-label="அட்டை இருப்பைக் காட்டும் பட்டை $5,000.00 செலுத்தப்பட்ட மொத்தத்திலிருந்து $6,522.10">
         <div class="seg-a" style="width:76.66%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">கார்டு நிலுவை: $5,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">அட்டை இருப்பு: $5,000.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">மொத்த வட்டி: $1,522.10</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">உங்கள் கணக்கின் பகுதி</th><th scope="col" class="num">மதிப்பு</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>கார்டை தீர்க்க மாதங்கள்</td><td class="num">33 மாதங்கள்</td></tr>
+            <tr><td>அட்டையை முடிக்க மாதங்கள்</td><td class="num">33 மாதங்கள்</td></tr>
             <tr><td>மொத்தம் செலுத்தப்பட்டது</td><td class="num">$6,522.10</td></tr>
             <tr><td>மொத்த வட்டி (உங்கள் முடிவு)</td><td class="num">$1,522.10</td></tr>
             <tr><td>முதல் மாத வட்டி</td><td class="num">$83.33</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>இந்த கருவிக்கான திட்டம்:</strong> ஒரு பக்கம் மட்டும், பண மையத்தில், நூலகங்கள் இல்லாமல் மற்றும் சேவையகம் இல்லாமல் பகிரப்பட்ட வார்ப்புருவிலிருந்து கட்டப்பட்டது. சேவையகம் தேவைப்படும் பாதுகாப்பு உருப்படிகள் (உள்நுழைவு, தரவுத்தளம், கடவுச்சொல் விதிகள்) N/A — இது உள்நுழைவு இல்லாத மற்றும் சேமிக்கப்பட்ட தரவு இல்லாத நிலையான பக்கம்.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "பட்டை", "tests": [{"label": "$5,000, 20% வட்டியில், மாதம் $200 செலுத்துதல்", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 மாதங்கள், $1,522.10 வட்டி"}, {"label": "$1,000, 15% வட்டியில், மாதம் $100 செலுத்துதல்", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 மாதங்கள், $75.03 வட்டி"}, {"label": "கட்டணம் மிகவும் சிறியது: 20%-இல் $5,000-க்கு மாதத்திற்கு $50", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "தவறானது", "expect_text": "கட்டணம் மாதாந்திர வட்டியை ஈடு செய்யவில்லை, எனவே மீதம் ஒருபோதும் குறையாது"}, {"label": "காலி உள்ளீடு: நிலுவை பெட்டி காலியாக விடப்பட்டது", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "காலி", "expect_text": "தூண்டுதல் செய்தி, முடிவு இல்லை, NaN இல்லை"}, {"label": "மிகப் பெரிய இருப்பு: 12% விகிதத்தில் $999,999,999,999, மாதம் $20,000,000,000 செலுத்துகிறது", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 மாதங்கள், $393,236,631,603.61 வட்டி"}], "fields": ["நிலுவை", "விகிதம்", "கட்டணம்"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "பட்டை", "tests": [{"label": "$5,000, 20% வட்டியில், மாதம் $200 செலுத்துதல்", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 மாதங்கள், $1,522.10 வட்டி"}, {"label": "$1,000, 15% வட்டியில், மாதம் $100 செலுத்துதல்", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 மாதங்கள், $75.03 வட்டி"}, {"label": "கட்டணம் மிகவும் சிறியது: 20%-இல் $5,000-க்கு மாதத்திற்கு $50", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "கட்டணம் மாதாந்திர வட்டியை ஈடு செய்யவில்லை, எனவே மீதம் ஒருபோதும் குறையாது"}, {"label": "காலி உள்ளீடு: நிலுவை பெட்டி காலியாக விடப்பட்டது", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "empty", "expect_text": "தூண்டுதல் செய்தி, முடிவு இல்லை, NaN இல்லை"}, {"label": "மிகப் பெரிய இருப்பு: 12% விகிதத்தில் $999,999,999,999, மாதம் $20,000,000,000 செலுத்துகிறது", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 மாதங்கள், $393,236,631,603.61 வட்டி"}], "fields": ["balance", "rate", "payment"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

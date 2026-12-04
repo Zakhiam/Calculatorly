@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">23.00</div>
-        <div class="result-sentence" id="sentence">Cada uma das 3 pessoas paga 23.00: a conta de 60.00 mais uma gorjeta de 9.00 (15.00%) é 69.00 no total, na sua própria moeda.</div>
+        <div class="result-sentence" id="sentence">Cada um dos 3 pessoas pagam 23.00: a fatura de 60.00 mais uma gorjeta de 9.00 (15.00%) é 69.00 no total, na sua própria moeda.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -145,7 +145,7 @@
         <table>
           <thead><tr><th scope="col">Parte da sua conta</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Conta</td><td class="num">60.00</td></tr>
+            <tr><td>Bill</td><td class="num">60.00</td></tr>
             <tr><td>Gorjeta (15.00%)</td><td class="num">9.00</td></tr>
             <tr><td>Total a pagar</td><td class="num">69.00</td></tr>
             <tr><td>Número de pessoas</td><td class="num">3</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro Quotidiano, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Conta de 60, gorjeta de 15%, 3 pessoas", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Conta de 100, gorjeta de 20%, 4 pessoas", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Conta de 45, sem gorjeta, 1 pessoa", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Entrada vazia: a caixa da conta deixada em branco", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "vazio", "expect_text": "Estado: vazio"}, {"label": "Zero pessoas: conta de 60, gorjeta de 15%, 0 pessoas", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "inválido", "expect_text": "As pessoas não podem ser zero, sem resultado"}], "fields": ["conta", "tip", "people"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Conta de 60, gorjeta de 15%, 3 pessoas", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Conta de 100, gorjeta de 20%, 4 pessoas", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Conta de 45, sem gorjeta, 1 pessoa", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Entrada vazia: a caixa da conta deixada em branco", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "empty", "expect_text": "Estado: vazio"}, {"label": "Zero pessoas: conta de 60, gorjeta de 15%, 0 pessoas", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "As pessoas não podem ser zero, sem resultado"}], "fields": ["bill", "tip", "people"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

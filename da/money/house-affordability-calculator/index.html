@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">$341,841.20</div>
-        <div class="result-sentence" id="sentence">Den største månedlige ydelse på $1,566.67 understøtter et lån på $291,841.20; med din udbetaling på $50,000.00 er den højeste pris $341,841.20.</div>
+        <div class="result-sentence" id="sentence">Største månedlige ydelse $1,566.67 kan bære et lån på $291,841.20; med din $50,000.00 udbetaling er den højeste pris $341,841.20.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -154,10 +154,10 @@
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Månedlig indkomst</td><td class="num">$6,666.67</td></tr>
-            <tr><td>28 % af månedslønnen</td><td class="num">$1,866.67</td></tr>
+            <tr><td>28% af månedlig indkomst</td><td class="num">$1,866.67</td></tr>
             <tr><td>Største månedlige ydelse (efter gæld)</td><td class="num">$1,566.67</td></tr>
             <tr><td>Største lån</td><td class="num">$291,841.20</td></tr>
-            <tr><td>Udbetaling</td><td class="num">$50,000.00</td></tr>
+            <tr><td>Deposit</td><td class="num">$50,000.00</td></tr>
             <tr><td>Højeste boligpris</td><td class="num">$341,841.20</td></tr>
           </tbody>
         </table>
@@ -240,7 +240,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Penge-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "house-affordability", "chart": "søjle", "tests": [{"label": "Indkomst $80,000, udbetaling $50,000, gæld $300, 5 %, 30 år", "inputs": {"income": "80000", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect": "$341,841.20"}, {"label": "Indkomst $120,000, udbetaling $20,000, ingen gæld, 6 %, 30 år", "inputs": {"income": "120000", "deposit": "20000", "debts": "0", "rate": "6", "years": "30"}, "expect": "$487,016.52"}, {"label": "Indkomst $60,000, udbetaling $10,000, gæld $1,200, 5 %, 30 år", "inputs": {"income": "60000", "deposit": "10000", "debts": "1200", "rate": "5", "years": "30"}, "expect": "$47,256.32"}, {"label": "Tomt input: indkomstfeltet efterladt tomt", "inputs": {"income": "", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget stor indkomst: $1,000,000,000 om året", "inputs": {"income": "1000000000", "deposit": "50000000", "debts": "0", "rate": "5", "years": "30"}, "expect": "$4,396,571,064.41"}], "fields": ["indkomst", "udbetaling", "gæld", "sats", "år"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "house-affordability", "chart": "søjle", "tests": [{"label": "Indkomst $80,000, udbetaling $50,000, gæld $300, 5 %, 30 år", "inputs": {"income": "80000", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect": "$341,841.20"}, {"label": "Indkomst $120,000, udbetaling $20,000, ingen gæld, 6 %, 30 år", "inputs": {"income": "120000", "deposit": "20000", "debts": "0", "rate": "6", "years": "30"}, "expect": "$487,016.52"}, {"label": "Indkomst $60,000, udbetaling $10,000, gæld $1,200, 5 %, 30 år", "inputs": {"income": "60000", "deposit": "10000", "debts": "1200", "rate": "5", "years": "30"}, "expect": "$47,256.32"}, {"label": "Tomt input: indkomstfeltet efterladt tomt", "inputs": {"income": "", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget stor indkomst: $1,000,000,000 om året", "inputs": {"income": "1000000000", "deposit": "50000000", "debts": "0", "rate": "5", "years": "30"}, "expect": "$4,396,571,064.41"}], "fields": ["income", "deposit", "debts", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

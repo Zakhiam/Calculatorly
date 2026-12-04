@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">$13,846.15</div>
-        <div class="result-sentence" id="sentence">Wochenlohn $1,153.85 für 12.00 Wochen zu 100.00% ergibt $13,846.15 für den Urlaub.</div>
+        <div class="result-sentence" id="sentence">Wochenlohn $1,153.85 für 12.00 Wochen zu 100.00% ergeben $13,846.15 für den Urlaub.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,12 +133,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt den Elternzeit-Lohn vom Jahresgehalt">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt den Urlaubslohn vom Jahresgehalt">
         <div class="seg-a" style="width:23.08%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Elterngeld: $13,846.15</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Urlaubslohn: $13,846.15</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Jahresgehalt: $60,000.00</span></span>
       </div>
       <div class="table-scroll">
@@ -149,7 +149,7 @@
             <tr><td>Wochenlohn</td><td class="num">$1,153.85</td></tr>
             <tr><td>Urlaubswochen</td><td class="num">12.00</td></tr>
             <tr><td>Lohnsatz</td><td class="num">100.00%</td></tr>
-            <tr><td>Urlaubsgeld gesamt (Ihr Ergebnis)</td><td class="num">$13,846.15</td></tr>
+            <tr><td>Gesamter Urlaubslohn (Ihr Ergebnis)</td><td class="num">$13,846.15</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Gehalt und Steuern“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "bar-table", "tests": [{"label": "$60,000 Gehalt, 12 Wochen bei 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "$52,000 Gehalt, 10 Wochen bei 50%", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "$78,000 Gehalt, 26 Wochen bei 80%", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "Leere Eingabe: Wochen leer gelassen", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Lohnsatz über 100 %", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "range", "expect_text": "Der Lohnsatz darf nicht mehr als 100 % betragen."}], "fields": ["salary", "Wochen", "pay_rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "bar-table", "tests": [{"label": "$60,000 Gehalt, 12 Wochen bei 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "$52,000 Gehalt, 10 Wochen bei 50%", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "$78,000 Gehalt, 26 Wochen bei 80%", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "Leere Eingabe: Wochen leer gelassen", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Lohnsatz über 100 %", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "range", "expect_text": "Der Lohnsatz darf nicht mehr als 100 % betragen."}], "fields": ["salary", "weeks", "pay_rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
-        <div class="result" id="result">marže 33.33%</div>
-        <div class="result-sentence" id="sentence">Náklady $60.00 a cena $90.00 dávají zisk $30.00: marži 33.33% a přirážku 50.00%.</div>
+        <div class="result" id="result">33.33% marže</div>
+        <div class="result-sentence" id="sentence">Náklady $60.00 a cena $90.00 přinesou zisk ve výši $30.00: marže 33.33% a marži ve výši 50.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,7 +130,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující náklady jako podíl prodejní ceny">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující náklady jako podíl z prodejní ceny">
         <div class="seg-a" style="width:66.67%"></div>
         <div class="seg-b"></div>
       </div>
@@ -142,11 +142,11 @@
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Náklady</td><td class="num">$60.00</td></tr>
+            <tr><td>Cost</td><td class="num">$60.00</td></tr>
             <tr><td>Prodejní cena</td><td class="num">$90.00</td></tr>
-            <tr><td>Zisk</td><td class="num">$30.00</td></tr>
-            <tr><td>Marže</td><td class="num">33.33%</td></tr>
-            <tr><td>Přirážka</td><td class="num">50.00%</td></tr>
+            <tr><td>Profit</td><td class="num">$30.00</td></tr>
+            <tr><td>Margin</td><td class="num">33.33%</td></tr>
+            <tr><td>Markup</td><td class="num">50.00%</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Peníze, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "margin", "chart": "margin", "tests": [{"label": "Náklady $60.00, cena $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "marže 33.33%"}, {"label": "Náklady $40.00, cena $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "marže 60.00%"}, {"label": "Kontrola nulových nákladů: náklady $0.00, cena $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "marže 100.00%"}, {"label": "Kontrola bez zisku: náklady $80.00, cena $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "marže 0.00%"}, {"label": "Kontrola nuly: prodejní cena je nula", "inputs": {"c": "50", "p": "0"}, "expect_state": "nula", "expect_text": "Jasná zpráva: nelze dělit nulou"}], "fields": ["c", "p"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "margin", "chart": "margin", "tests": [{"label": "Náklady $60.00, cena $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "33.33% marže"}, {"label": "Náklady $40.00, cena $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "60.00% marže"}, {"label": "Kontrola nulových nákladů: náklady $0.00, cena $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "100.00% marže"}, {"label": "Kontrola bez zisku: náklady $80.00, cena $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "0.00% marže"}, {"label": "Kontrola nuly: prodejní cena je nula", "inputs": {"c": "50", "p": "0"}, "expect_state": "zero", "expect_text": "Jasná zpráva: nelze dělit nulou"}], "fields": ["c", "p"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

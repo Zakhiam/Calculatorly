@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">23:15</div>
-        <div class="result-sentence" id="sentence">For at vågne kl. 07:00 efter 5 søvncyklusser på 90 minutter, gå i seng kl. 23:15. For 6 cyklusser, gå i seng kl. 21:45, og for 4 cyklusser kl. 00:45.</div>
+        <div class="result-sentence" id="sentence">For at vågne kl. 07:00 efter 5 søvncyklusser på 90 minutter, gå i seng kl. 23:15. For 6 cyklusser gå i seng kl. 21:45, og for 4 cyklusser kl. 00:45.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,7 +135,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Bedste sengetid (5 cyklusser, 7.5 timer): 23:15</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">6 cyklusser (9 timer): 21:45 | 4 cyklusser (6 timer): 00:45</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">6 cyklusser (9 timer): 21:45  |  4 cyklusser (6 timer): 00:45</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Sundhed og fitness-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "søvn", "chart": "bar-table", "tests": [{"label": "Vågn 07:00, 15 minutter til at falde i søvn", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Vågn 06:00, 30 minutter til at falde i søvn", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Vågn 08:30, ingen tid til at falde i søvn", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Tomt input: vækketidspunkt efterladt tomt", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget stor værdi: 999 minutter til at falde i søvn", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "interval", "expect_text": "Minutter til at falde i søvn skal være mellem 0 og 120."}], "fields": ["vågn", "fall_asleep"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "Vågn 07:00, 15 minutter til at falde i søvn", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Vågn 06:00, 30 minutter til at falde i søvn", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Vågn 08:30, ingen tid til at falde i søvn", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Tomt input: vækketidspunkt efterladt tomt", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget stor værdi: 999 minutter til at falde i søvn", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "Minutter til at falde i søvn skal være mellem 0 og 120."}], "fields": ["wake", "fall_asleep"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

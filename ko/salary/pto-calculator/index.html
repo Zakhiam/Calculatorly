@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">12.50일</div>
-        <div class="result-sentence" id="sentence">근무일 260.00일 중 130.00일을 완료하면 25.00일 수당 중 12.50일을 얻게 됩니다.</div>
+        <div class="result-sentence" id="sentence">와 130.00 의 260.00 근무일이 완료되어 수익을 얻었습니다. 12.50 당신의 일 25.00-일 휴가.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -138,18 +138,18 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Days earned: 12.50</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">획득 일수: 12.50</span></span>
         <span><span class="swatch b"></span><span id="legend-b">아직 적립 가능 일수: 12.50</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>연간 수당</td><td class="num">25.00일</td></tr>
+            <tr><td>연간 수당</td><td class="num">25.00 일</td></tr>
             <tr><td>근무일 완료</td><td class="num">130.00</td></tr>
             <tr><td>해당 연도의 근무일</td><td class="num">260.00</td></tr>
-            <tr><td>획득 일수(결과)</td><td class="num">12.50일</td></tr>
-            <tr><td>Days still to earn</td><td class="num">12.50일</td></tr>
+            <tr><td>획득 일수(결과)</td><td class="num">12.50 일</td></tr>
+            <tr><td>아직 벌려면 며칠 남았어</td><td class="num">12.50 일</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 급여 및 세금 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "PTO", "chart": "바 테이블", "tests": [{"label": "260일 중 130일, 25일 완료", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50일"}, {"label": "20일, 260일 중 65일 완료", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00일"}, {"label": "28일, 1년 전체 완료", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00일"}, {"label": "빈 입력: 허용량은 공백으로 남겨두었습니다.", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "올해보다 일한 날이 더 많아", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "범위", "expect_text": "근무일수는 해당 연도의 근무일수를 초과할 수 없습니다."}], "fields": ["수당", "일했다", "년_일"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "바 테이블", "tests": [{"label": "260일 중 130일, 25일 완료", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50일"}, {"label": "20일, 260일 중 65일 완료", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00일"}, {"label": "28일, 1년 전체 완료", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00일"}, {"label": "빈 입력: 허용량은 공백으로 남겨두었습니다.", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "올해보다 일한 날이 더 많아", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "근무일수는 해당 연도의 근무일수를 초과할 수 없습니다."}], "fields": ["allowance", "worked", "year_days"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

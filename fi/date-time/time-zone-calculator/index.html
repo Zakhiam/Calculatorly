@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">09:00</div>
-        <div class="result-sentence" id="sentence">14:00 11. marrask. 2026 aikavyöhykkeellä Europe/London on 09:00 11. marrask. 2026 aikavyöhykkeellä America/New_York (5 tuntia jäljessä).</div>
+        <div class="result-sentence" id="sentence">14:00 11 Nov 2026 Europe/London 09:00 11 Nov 2026 America/New_York (5 hours behind).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -143,17 +143,17 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Aika America/New_Yorkissa: 09:00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Vuorokaudenaika uudella vyöhykkeellä</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Aika America/New_York: 09:00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Kellonaika uudella vyöhykkeellä</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Osa laskustasi</th><th scope="col" class="num">Arvo</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Päivämäärä</td><td class="num">11. marraskuuta 2026</td></tr>
-            <tr><td>Aika Europe/Londonissa</td><td class="num">14:00</td></tr>
-            <tr><td>Aika America/New_Yorkissa</td><td class="num">09:00</td></tr>
-            <tr><td>Ero</td><td class="num">5 tuntia jäljessä</td></tr>
+            <tr><td>Date</td><td class="num">11 Nov 2026</td></tr>
+            <tr><td>Aika Europe/London</td><td class="num">14:00</td></tr>
+            <tr><td>Aika America/New_York</td><td class="num">09:00</td></tr>
+            <tr><td>Difference</td><td class="num">5 hours behind</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Päivämäärä ja aika -keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time-zone", "chart": "time-zone", "tests": [{"label": "14:00 Lontoossa 11. marrask. 2026 → New York", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 Lontoossa 11. kesäk. 2026 → New York", "inputs": {"date": "2026-06-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 Tokiossa 11. marrask. 2026 → Lontoo", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Asia/Tokyo", "to": "Europe/London"}, "expect": "05:00"}, {"label": "12:00 Sydneyssä 15. tammik. 2026 → Los Angeles", "inputs": {"date": "2026-01-15", "time": "12:00", "frm": "Australia/Sydney", "to": "America/Los_Angeles"}, "expect": "17:00"}, {"label": "Virheellinen aika: 25:00 ei ole aika", "inputs": {"date": "2026-11-11", "time": "25:00", "frm": "Europe/London", "to": "America/New_York"}, "expect_state": "virhe", "expect_text": "Selkeä viesti: ajan on oltava HH:MM, tunnit 00-23"}], "fields": ["päivämäärä", "time", "frm", "mihin"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time-zone", "chart": "time-zone", "tests": [{"label": "14:00 Lontoossa 11. marrask. 2026 → New York", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 Lontoossa 11. kesäk. 2026 → New York", "inputs": {"date": "2026-06-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 Tokiossa 11. marrask. 2026 → Lontoo", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Asia/Tokyo", "to": "Europe/London"}, "expect": "05:00"}, {"label": "12:00 Sydneyssä 15. tammik. 2026 → Los Angeles", "inputs": {"date": "2026-01-15", "time": "12:00", "frm": "Australia/Sydney", "to": "America/Los_Angeles"}, "expect": "17:00"}, {"label": "Virheellinen aika: 25:00 ei ole aika", "inputs": {"date": "2026-11-11", "time": "25:00", "frm": "Europe/London", "to": "America/New_York"}, "expect_state": "error", "expect_text": "Selkeä viesti: ajan on oltava HH:MM, tunnit 00-23"}], "fields": ["date", "time", "frm", "to"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

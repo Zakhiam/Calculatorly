@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">+25.00%</div>
-        <div class="result-sentence" id="sentence">80.00에서 100.00으로 25.00% 증가합니다.</div>
+        <div class="result-sentence" id="sentence">에서 80.00 에 100.00 이다 증가 의 25.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,7 +130,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="이전 값 80.00에 비해 새 값 100.00을 표시하는 막대">
+      <div class="bar" role="img" id="bar" aria-label="새 값을 표시하는 막대 100.00 기존 가치에 비해 80.00">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 수학 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "백분율 증가 감소", "chart": "변화", "tests": [{"label": "80에서 100으로 변경", "a": "80", "b": "100", "expect": "+25.00% 증가"}, {"label": "100에서 80으로 변경", "a": "100", "b": "80", "expect": "-20.00% 감소"}, {"label": "무변경 수표: 60에서 60으로", "a": "60", "b": "60", "expect": "+0.00% 변화 없음"}, {"label": "제로 체크: 0에서 50으로 변경", "a": "0", "b": "50", "expect_state": "제로", "expect_text": "\"0으로 나눌 수 없습니다\" 메시지 지우기"}, {"label": "빈 입력: 이전 값 상자가 비어 있습니다.", "a": "", "b": "100", "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}], "fields": ["에", "비"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "percentage-increase-decrease", "chart": "변화", "tests": [{"label": "80에서 100으로 변경", "a": "80", "b": "100", "expect": "+25.00% 증가"}, {"label": "100에서 80으로 변경", "a": "100", "b": "80", "expect": "-20.00% 감소"}, {"label": "무변경 수표: 60에서 60으로", "a": "60", "b": "60", "expect": "+0.00% 변화 없음"}, {"label": "제로 체크: 0에서 50으로 변경", "a": "0", "b": "50", "expect_state": "zero", "expect_text": "\"0으로 나눌 수 없습니다\" 메시지 지우기"}, {"label": "빈 입력: 이전 값 상자가 비어 있습니다.", "a": "", "b": "100", "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}], "fields": ["a", "b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

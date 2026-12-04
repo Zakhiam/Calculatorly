@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">0.99 м³</div>
-        <div class="result-sentence" id="sentence">Плите нужно 0.99 м³ бетона с включёнными отходами, то есть 80 мешков по 25 кг, весом 2,376.00 кг.</div>
+        <div class="result-sentence" id="sentence">Плите нужно 0.99 м³ бетона с учётом отходов, что составляет 80 мешков по 25 кг и весит 2,376.00 кг.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,12 +137,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ваш результат, нарисованный</h2>
       <p>Эта полоса и таблица нарисованы из введённых вами чисел выше. Измените число, и они изменятся вместе с ним.</p>
-      <div class="bar" role="img" id="bar" aria-label="Полоса показывает объём для заказа из 5 кубических метров">
+      <div class="bar" role="img" id="bar" aria-label="Полоса показывает объём к заказу из 5 кубических метров">
         <div class="seg-a" style="width:19.8%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Объём для заказа: 0.99 м³</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Объём к заказу: 0.99 м³</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Объём без отходов: 0.90 м³</span></span>
       </div>
       <div class="table-scroll">
@@ -151,7 +151,7 @@
           <tbody id="break-body">
             <tr><td>Объём без отходов</td><td class="num">0.90 м³</td></tr>
             <tr><td>Объём с отходами (ваш результат)</td><td class="num">0.99 м³</td></tr>
-            <tr><td>Нужно мешков по 25 кг</td><td class="num">80</td></tr>
+            <tr><td>мешков по 25 кг нужно</td><td class="num">80</td></tr>
             <tr><td>Вес бетона</td><td class="num">2,376.00 кг</td></tr>
           </tbody>
         </table>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Дом и ремонт», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "concrete", "chart": "bar-table", "tests": [{"label": "3 м на 2 м, глубина 0.15 м, 10% запаса", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 м³"}, {"label": "1 м на 1 м, глубина 0.10 м, без запаса", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 м³"}, {"label": "5 м на 4 м, глубина 0.20 м, 5% запаса", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 м³"}, {"label": "Пустой ввод: длина не заполнена", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Отходы свыше 100%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "Отходы должны быть от 0% до 100%."}], "fields": ["length", "width", "depth", "waste"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "concrete", "chart": "bar-table", "tests": [{"label": "3 м на 2 м, глубина 0.15 м, 10% запаса", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 м³"}, {"label": "1 м на 1 м, глубина 0.10 м, без запаса", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 м³"}, {"label": "5 м на 4 м, глубина 0.20 м, 5% запаса", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 м³"}, {"label": "Пустой ввод: длина не заполнена", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Отходы свыше 100%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "Отходы должны быть от 0% до 100%."}], "fields": ["length", "width", "depth", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

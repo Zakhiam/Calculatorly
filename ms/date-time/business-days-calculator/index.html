@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Disemak ✓</div>
         <div class="result-label">Keputusan</div>
-        <div class="result" id="result">5 hari bekerja</div>
-        <div class="result-sentence" id="sentence">Dari 2 November 2026 hingga 6 November 2026 terdapat 5 hari keseluruhannya, 0 daripadanya hari hujung minggu, meninggalkan 5 hari perniagaan.</div>
+        <div class="result" id="result">5 hari perniagaan</div>
+        <div class="result-sentence" id="sentence">Dari 2 November 2026 kepada 6 November 2026 terdapat 5 hari secara keseluruhan, 0 daripadanya hari hujung minggu, meninggalkan 5 hari perniagaan.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,12 +129,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Keputusan anda, dilukis</h2>
       <p>Bar dan jadual ini dilukis daripada nombor yang anda taip di atas. Ubah nombor dan ia berubah bersamanya.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar menunjukkan hari bekerja daripada jumlah hari">
+      <div class="bar" role="img" id="bar" aria-label="Bar menunjukkan hari perniagaan daripada jumlah hari">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Hari bekerja: 5</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Hari perniagaan: 5</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Hari hujung minggu: 0</span></span>
       </div>
       <div class="table-scroll">
@@ -145,7 +145,7 @@
             <tr><td>Tarikh akhir</td><td class="num">6 November 2026</td></tr>
             <tr><td>Jumlah hari (kedua-dua hujung dikira)</td><td class="num">5</td></tr>
             <tr><td>Hari hujung minggu</td><td class="num">0</td></tr>
-            <tr><td>Hari bekerja (keputusan anda)</td><td class="num">5</td></tr>
+            <tr><td>Hari perniagaan (keputusan anda)</td><td class="num">5</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Tarikh dan Masa, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "business-days", "chart": "bar-table", "tests": [{"label": "Isnin 2 November hingga Jumaat 6 November 2026", "inputs": {"start": "2026-11-02", "end": "2026-11-06"}, "expect": "5 hari bekerja"}, {"label": "Sabtu 7 November hingga Ahad 8 November 2026", "inputs": {"start": "2026-11-07", "end": "2026-11-08"}, "expect": "0 hari bekerja"}, {"label": "Isnin 9 November hingga Jumaat 13 November 2026", "inputs": {"start": "2026-11-09", "end": "2026-11-13"}, "expect": "5 hari bekerja"}, {"label": "Input kosong: tarikh akhir dibiarkan kosong", "inputs": {"start": "2026-11-02", "end": ""}, "expect_state": "kosong", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Tarikh mula selepas tarikh akhir", "inputs": {"start": "2026-11-06", "end": "2026-11-02"}, "expect_state": "julat", "expect_text": "Tarikh mula adalah selepas tarikh akhir."}], "fields": ["mula", "akhir"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "business-days", "chart": "bar-table", "tests": [{"label": "Isnin 2 November hingga Jumaat 6 November 2026", "inputs": {"start": "2026-11-02", "end": "2026-11-06"}, "expect": "5 hari perniagaan"}, {"label": "Sabtu 7 November hingga Ahad 8 November 2026", "inputs": {"start": "2026-11-07", "end": "2026-11-08"}, "expect": "0 hari perniagaan"}, {"label": "Isnin 9 November hingga Jumaat 13 November 2026", "inputs": {"start": "2026-11-09", "end": "2026-11-13"}, "expect": "5 hari perniagaan"}, {"label": "Input kosong: tarikh akhir dibiarkan kosong", "inputs": {"start": "2026-11-02", "end": ""}, "expect_state": "empty", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Tarikh mula selepas tarikh akhir", "inputs": {"start": "2026-11-06", "end": "2026-11-02"}, "expect_state": "range", "expect_text": "Tarikh mula adalah selepas tarikh akhir."}], "fields": ["start", "end"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

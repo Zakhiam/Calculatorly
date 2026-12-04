@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">팩 B가 더 나은 가치</div>
-        <div class="result-sentence" id="sentence">팩 A: 단위당 $0.0060. 팩 B: 단위당 $0.0050. 팩 B는 단위당 $0.0010를 절약합니다.</div>
+        <div class="result-sentence" id="sentence">팩 A: $0.0060 단위당. 팩 B: $0.0050 단위당. 팩 B는 $를 절약합니다0.0010 단위당.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,15 +142,15 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">더 저렴한 팩: 단위당 $0.0050</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Dearest 팩: 단위당 $0.0060</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">더 저렴한 팩: $0.0050 단위당</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">가장 소중한 팩: $0.0060 단위당</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>팩 A 단가</td><td class="num">단위당 $0.0060</td></tr>
-            <tr><td>팩 B 단가</td><td class="num">단위당 $0.0050</td></tr>
+            <tr><td>팩 A 단가</td><td class="num">$0.0060 단위당</td></tr>
+            <tr><td>팩 B 단가</td><td class="num">$0.0050 단위당</td></tr>
             <tr><td>단위별 차이</td><td class="num">$0.0010</td></tr>
             <tr><td>더 나은 가치(귀하의 결과)</td><td class="num">팩 B가 더 나은 가치</td></tr>
           </tbody>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Everyday 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "단가", "chart": "바", "tests": [{"label": "팩 A 500개에 $3.00, 팩 B 1,000개에 $5.00", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "팩 B가 더 나은 가치"}, {"label": "팩 A는 100개에 $1.00, 팩 B는 200개에 $3.00", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "팩 A가 더 나은 가치"}, {"label": "팩 크기 0: 팩 A 크기가 0입니다.", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "제로", "expect_text": "팩 크기는 0일 수 없습니다."}, {"label": "빈 입력: 팩 가격이 비어 있습니다.", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 팩: 1,000,000개에 $999,999,999,999 vs 1,000개에 $5", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "팩 B가 더 나은 가치"}], "fields": ["가격_a", "size_a", "가격_b", "사이즈_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "바", "tests": [{"label": "팩 A 500개에 $3.00, 팩 B 1,000개에 $5.00", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "팩 B가 더 나은 가치"}, {"label": "팩 A는 100개에 $1.00, 팩 B는 200개에 $3.00", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "팩 A가 더 나은 가치"}, {"label": "팩 크기 0: 팩 A 크기가 0입니다.", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "팩 크기는 0일 수 없습니다."}, {"label": "빈 입력: 팩 가격이 비어 있습니다.", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 팩: 1,000,000개에 $999,999,999,999 vs 1,000개에 $5", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "팩 B가 더 나은 가치"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

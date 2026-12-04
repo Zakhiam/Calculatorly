@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">108.00</div>
-        <div class="result-sentence" id="sentence">Общая сумма к оплате равна 108.00: цена 100.00 плюс налог с продаж 8.00 при 8.00%, в вашей валюте.</div>
+        <div class="result-sentence" id="sentence">Итог к оплате — 108.00: цена 100.00 плюс налог с продаж 8.00 по 8.00 %, в вашей собственной валюте.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,16 +135,16 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Налог с продаж: 8.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Цена до вычета налога: 100.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Цена до налога: 100.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Цена до вычета налога</td><td class="num">100.00</td></tr>
+            <tr><td>Цена до налога</td><td class="num">100.00</td></tr>
             <tr><td>Ставка налога с продаж</td><td class="num">8.00%</td></tr>
             <tr><td>Налог с продаж</td><td class="num">8.00</td></tr>
-            <tr><td>Всего к оплате (ваш результат)</td><td class="num">108.00</td></tr>
+            <tr><td>Итог к оплате (ваш результат)</td><td class="num">108.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Деньги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Налог с продаж: 8% на 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Налог с продаж: 20% на 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Нет налога: 0% на 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Пустой ввод: поле цены не заполнено", "inputs": {"price": "", "rate": "8"}, "expect_state": "пусто", "expect_text": "Штат: пусто"}, {"label": "Ставка свыше 100%: 150% на 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "Ставка свыше 100%, нет результата"}], "fields": ["price", "rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Налог с продаж: 8% на 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Налог с продаж: 20% на 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Нет налога: 0% на 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Пустой ввод: поле цены не заполнено", "inputs": {"price": "", "rate": "8"}, "expect_state": "empty", "expect_text": "Штат: пусто"}, {"label": "Ставка свыше 100%: 150% на 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "Ставка свыше 100%, нет результата"}], "fields": ["price", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

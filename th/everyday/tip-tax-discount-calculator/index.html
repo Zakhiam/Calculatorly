@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">$111.78</div>
-        <div class="result-sentence" id="sentence">หลังจากส่วนลด $10.00 ภาษี $7.20 และทิป $14.58 ยอดรวมคือ $111.78</div>
+        <div class="result-sentence" id="sentence">หลัง $10.00 ส่วนลด $7.20 การทดสอบผ่าน$14.58 ถึง $111.78.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,12 +137,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>ผลลัพธ์ของคุณ วาดไว้</h2>
       <p>แถบและตารางนี้วาดจากตัวเลขที่คุณกรอกด้านบน เปลี่ยนตัวเลขแล้วมันจะเปลี่ยนตาม</p>
-      <div class="bar" role="img" id="bar" aria-label="แถบแสดงยอดสุดท้าย $111.78 เทียบกับราคาเริ่มต้น $100.00">
+      <div class="bar" role="img" id="bar" aria-label="แถบแสดงยอดรวมสุดท้าย $111.78 เทียบกับราคาเริ่มต้น $100.00">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">ยอดสุดท้าย: $111.78</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">ยอดรวมสุดท้าย: $111.78</span></span>
         <span><span class="swatch b"></span><span id="legend-b">ราคาก่อนส่วนลด: $100.00</span></span>
       </div>
       <div class="table-scroll">
@@ -152,9 +152,9 @@
             <tr><td>ราคาก่อนส่วนลด</td><td class="num">$100.00</td></tr>
             <tr><td>ส่วนลด (10.00%)</td><td class="num">−$10.00</td></tr>
             <tr><td>ราคาหลังส่วนลด</td><td class="num">$90.00</td></tr>
-            <tr><td>ภาษี</td><td class="num">$7.20</td></tr>
-            <tr><td>ทิป</td><td class="num">$14.58</td></tr>
-            <tr><td>ยอดสุดท้าย (ผลลัพธ์ของคุณ)</td><td class="num">$111.78</td></tr>
+            <tr><td>Tax</td><td class="num">$7.20</td></tr>
+            <tr><td>Tip</td><td class="num">$14.58</td></tr>
+            <tr><td>ยอดรวมสุดท้าย (ผลลัพธ์ของคุณ)</td><td class="num">$111.78</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมเรื่องประจำวัน สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "แถบ", "tests": [{"label": "$100 ลด 10% ภาษี 8% ทิป 15%", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "$50 ไม่มีส่วนลด ภาษี 20% ทิป 10%", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "$80 ลด 25% ไม่มีภาษี ไม่มีทิป", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "ข้อมูลว่าง: ช่องราคาปล่อยว่างไว้", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "ว่างเปล่า", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "ราคาที่ใหญ่มาก: $999,999,999,999 พร้อม 10%, 8%, 15%", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["ราคา", "ส่วนลด", "tax", "tip"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "แถบ", "tests": [{"label": "$100 ลด 10% ภาษี 8% ทิป 15%", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "$50 ไม่มีส่วนลด ภาษี 20% ทิป 10%", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "$80 ลด 25% ไม่มีภาษี ไม่มีทิป", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "ข้อมูลว่าง: ช่องราคาปล่อยว่างไว้", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "empty", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "ราคาที่ใหญ่มาก: $999,999,999,999 พร้อม 10%, 8%, 15%", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["price", "discount", "tax", "tip"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

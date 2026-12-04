@@ -134,22 +134,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk met het nettosalaris van $50,390.00 van het salaris $60,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Balk met nettoloon $50,390.00 van het salaris $60,000.00">
         <div class="seg-a" style="width:83.98%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Nettoloon: $50,390.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Belasting en FICA afgetrokken: $9,610.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Belasting en FICA eraf: $9,610.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Bruto salaris</td><td class="num">$60,000.00</td></tr>
+            <tr><td>Brutosalaris</td><td class="num">$60,000.00</td></tr>
             <tr><td>Federale inkomstenbelasting</td><td class="num">−$5,020.00</td></tr>
-            <tr><td>Sociale zekerheid (6.2%)</td><td class="num">−$3,720.00</td></tr>
-            <tr><td>Medicare (1.45% plus extra 0.9% als dit van toepassing is)</td><td class="num">−$870.00</td></tr>
+            <tr><td>Social Security (6.2%)</td><td class="num">−$3,720.00</td></tr>
+            <tr><td>Medicare (1.45% plus extra 0.9% als die geldt)</td><td class="num">−$870.00</td></tr>
             <tr><td>Nettoloon per jaar (uw resultaat)</td><td class="num">$50,390.00</td></tr>
             <tr><td>Nettoloon per maand</td><td class="num">$4,199.17</td></tr>
           </tbody>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Salaris en Belastingen, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "take-home-pay-us", "chart": "bar-tafel", "tests": [{"label": "Nettoloon: alleenstaande op $60,000 in 2026", "inputs": {"salary": "60000", "status": "enkel"}, "expect": "$50,390.00"}, {"label": "Nettoloon: alleenstaande op $30,000 in 2026", "inputs": {"salary": "30000", "status": "enkel"}, "expect": "$26,285.00"}, {"label": "Nettoloon: getrouwd, gezamenlijke aangifte op $100,000 in 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$84,710.00"}, {"label": "Lege invoer: het salarisvak is leeg gelaten", "inputs": {"salary": "", "status": "enkel"}, "expect_state": "leeg", "expect_text": "Staat: leeg"}, {"label": "Zeer grote waarde: alleenstaande indiener op $999,999,999,999 in 2026", "inputs": {"salary": "999999999999", "status": "enkel"}, "expect": "$606,500,040,360.14"}], "fields": ["salaris", "status"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-us", "chart": "bar-tafel", "tests": [{"label": "Nettoloon: alleenstaande op $60,000 in 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$50,390.00"}, {"label": "Nettoloon: alleenstaande op $30,000 in 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$26,285.00"}, {"label": "Nettoloon: getrouwd, gezamenlijke aangifte op $100,000 in 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$84,710.00"}, {"label": "Lege invoer: het salarisvak is leeg gelaten", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "Staat: leeg"}, {"label": "Zeer grote waarde: alleenstaande indiener op $999,999,999,999 in 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$606,500,040,360.14"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

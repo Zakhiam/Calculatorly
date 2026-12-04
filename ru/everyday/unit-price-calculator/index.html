@@ -152,7 +152,7 @@
             <tr><td>Цена за единицу упаковки А</td><td class="num">$0.0060 за единицу</td></tr>
             <tr><td>Цена за единицу упаковки Б</td><td class="num">$0.0050 за единицу</td></tr>
             <tr><td>Разница за единицу</td><td class="num">$0.0010</td></tr>
-            <tr><td>Лучшая ценность (ваш результат)</td><td class="num">Упаковка Б выгоднее</td></tr>
+            <tr><td>Лучшее значение (ваш результат)</td><td class="num">Упаковка Б выгоднее</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Повседневное», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "полоса", "tests": [{"label": "Упаковка А $3.00 за 500, упаковка Б $5.00 за 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Упаковка Б выгоднее"}, {"label": "Упаковка А $1.00 за 100, упаковка Б $3.00 за 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Упаковка А выгоднее"}, {"label": "Размер упаковки ноль: размер упаковки А равен 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "Размер упаковки не может быть нулём"}, {"label": "Пустой ввод: цена упаковки А не заполнена", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большие упаковки: $999,999,999,999 за 1,000,000 против $5 за 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Упаковка Б выгоднее"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "полоса", "tests": [{"label": "Упаковка А $3.00 за 500, упаковка Б $5.00 за 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Упаковка Б выгоднее"}, {"label": "Упаковка А $1.00 за 100, упаковка Б $3.00 за 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Упаковка А выгоднее"}, {"label": "Размер упаковки ноль: размер упаковки А равен 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "Размер упаковки не может быть нулём"}, {"label": "Пустой ввод: цена упаковки А не заполнена", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большие упаковки: $999,999,999,999 за 1,000,000 против $5 за 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Упаковка Б выгоднее"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">255 ở hệ thập phân = 11111111 ở hệ nhị phân, 377 ở hệ bát phân, FF ở hệ thập lục phân</div>
-        <div class="result-sentence" id="sentence">255 ở hệ thập phân là 11111111 ở hệ nhị phân, 377 ở hệ bát phân và FF ở hệ thập lục phân.</div>
+        <div class="result-sentence" id="sentence">255 trong decimal là 11111111 ở hệ nhị phân, 377 ở hệ bát phân và FF ở hệ thập lục phân.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,22 +130,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị tỷ lệ bit 1 trong dạng nhị phân">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị phần của bit 1 trong dạng nhị phân">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Số 1 ở dạng nhị phân: 8 trên 8 bit</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Phần bit 1 ở dạng nhị phân</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Số 1 trong dạng nhị phân: 8 của 8 bit</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Phần của bit 1 trong dạng nhị phân</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Phần của phép tính của bạn</th><th scope="col" class="num">Giá trị</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Nhị phân</td><td class="num">11111111</td></tr>
-            <tr><td>Hệ bát phân</td><td class="num">377</td></tr>
-            <tr><td>Thập phân</td><td class="num">255</td></tr>
-            <tr><td>Hệ thập lục phân</td><td class="num">FF</td></tr>
+            <tr><td>Binary</td><td class="num">11111111</td></tr>
+            <tr><td>Octal</td><td class="num">377</td></tr>
+            <tr><td>Decimal</td><td class="num">255</td></tr>
+            <tr><td>Hexadecimal</td><td class="num">FF</td></tr>
             <tr><td>Số bit 1</td><td class="num">8</td></tr>
           </tbody>
         </table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Toán học, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "255 ở hệ thập phân", "inputs": {"val": "255", "frm": "10"}, "expect": "255 ở hệ thập phân = 11111111 ở hệ nhị phân, 377 ở hệ bát phân, FF ở hệ thập lục phân"}, {"label": "1010 ở hệ nhị phân", "inputs": {"val": "1010", "frm": "2"}, "expect": "10 ở hệ thập phân = 1010 ở hệ nhị phân, 12 ở hệ bát phân, A ở hệ thập lục phân"}, {"label": "FF trong hệ thập lục phân", "inputs": {"val": "FF", "frm": "16"}, "expect": "255 ở hệ thập phân = 11111111 ở hệ nhị phân, 377 ở hệ bát phân, FF ở hệ thập lục phân"}, {"label": "17 ở hệ bát phân", "inputs": {"val": "17", "frm": "8"}, "expect": "15 ở hệ thập phân = 1111 ở hệ nhị phân, 17 ở hệ bát phân, F ở hệ thập lục phân"}, {"label": "Không phải nhị phân: 102 có số 2, mà nhị phân không cho phép", "inputs": {"val": "102", "frm": "2"}, "expect_state": "lỗi", "expect_text": "Thông báo rõ ràng: chữ số nhị phân chỉ là 0 và 1"}], "fields": ["val", "frm"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "255 ở hệ thập phân", "inputs": {"val": "255", "frm": "10"}, "expect": "255 ở hệ thập phân = 11111111 ở hệ nhị phân, 377 ở hệ bát phân, FF ở hệ thập lục phân"}, {"label": "1010 ở hệ nhị phân", "inputs": {"val": "1010", "frm": "2"}, "expect": "10 ở hệ thập phân = 1010 ở hệ nhị phân, 12 ở hệ bát phân, A ở hệ thập lục phân"}, {"label": "FF trong hệ thập lục phân", "inputs": {"val": "FF", "frm": "16"}, "expect": "255 ở hệ thập phân = 11111111 ở hệ nhị phân, 377 ở hệ bát phân, FF ở hệ thập lục phân"}, {"label": "17 ở hệ bát phân", "inputs": {"val": "17", "frm": "8"}, "expect": "15 ở hệ thập phân = 1111 ở hệ nhị phân, 17 ở hệ bát phân, F ở hệ thập lục phân"}, {"label": "Không phải nhị phân: 102 có số 2, mà nhị phân không cho phép", "inputs": {"val": "102", "frm": "2"}, "expect_state": "error", "expect_text": "Thông báo rõ ràng: chữ số nhị phân chỉ là 0 và 1"}], "fields": ["val", "frm"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">$5,020.00</div>
-        <div class="result-sentence" id="sentence">Din federala inkomstskatt är $5,020.00 om året på en lön på $60,000.00, efter standardavdraget på $16,100.00. Delstatsskatt och FICA ingår inte.</div>
+        <div class="result-sentence" id="sentence">Din federala inkomstskatt är $5,020.00 om året på en lön på $60,000.00, efter $16,100.00 standardavdrag. Delstatsskatt och FICA ingår inte.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -150,7 +150,7 @@
             <tr><td>Standardavdrag</td><td class="num">−$16,100.00</td></tr>
             <tr><td>Beskattningsbar inkomst</td><td class="num">$43,900.00</td></tr>
             <tr><td>Federal inkomstskatt (ditt resultat)</td><td class="num">$5,020.00</td></tr>
-            <tr><td>Federal skatt per månad</td><td class="num">$418.33</td></tr>
+            <tr><td>Federal skatt i månaden</td><td class="num">$418.33</td></tr>
             <tr><td>Effektiv skattesats</td><td class="num">8.37%</td></tr>
           </tbody>
         </table>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i löne- och skattehubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "Federal skatt: ensamstående deklarant på $60,000 år 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "Federal skatt: ensamstående deklarant på $30,000 år 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "Federal skatt: gift som lämnar gemensamt på $100,000 år 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "Tom inmatning: lönerutan lämnas tom", "inputs": {"salary": "", "status": "single"}, "expect_state": "tom", "expect_text": "Delstat: tom"}, {"label": "Mycket stort värde: ensamstående deklarant på $999,999,999,999 år 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["salary", "status"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "Federal skatt: ensamstående deklarant på $60,000 år 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "Federal skatt: ensamstående deklarant på $30,000 år 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "Federal skatt: gift som lämnar gemensamt på $100,000 år 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "Tom inmatning: lönerutan lämnas tom", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "Delstat: tom"}, {"label": "Mycket stort värde: ensamstående deklarant på $999,999,999,999 år 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

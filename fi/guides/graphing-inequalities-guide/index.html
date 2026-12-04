@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="vaalea" />
+<title>Epäyhtälöiden piirtämisopas: Suorat, varjostus ja testipisteet | Calculatorly</title>
+<meta name="description" content="Opi piirtämään lineaarinen epäyhtälö: piirrä rajaviiva (yhtenäinen tai katkoviiva), testaa piste, ja varjosta oikea puoli — laskettuine esimerkkeineen." />
+<link rel="canonical" href="https://calculatorly.online/fi/guides/graphing-inequalities-guide/"><link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MurupolkuList","itemListElement":[{"@type":"ListItem","position":1,"name":"Etusivu","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Oppaat","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Miten piirrät lineaarisen epäyhtälön?","item":"https://calculatorly.online/guides/graphing-inequalities-guide/"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Kysymys","name":"Entä jos epäyhtälöni ei ole muodossa y = mx + b?","acceptedAnswer":{"@type":"Vastaus","text":"Järjestä se uudelleen, pitäen tasapainosääntö: mitä tahansa teet yhdelle puolelle, tee toiselle, ja käännä merkki, jos kerrot tai jaat negatiivisella. Epäyhtälölle 2x + 3y < 6: vähennä 2x saadaksesi 3y < −2x + 6, sitten jaa 3:lla saadaksesi y < −(2/3)x + 2. Kulmakerroin on −2/3 ≈ −0.6667 ja leikkauspiste on 2."}},{"@type":"Kysymys","name":"Miksi merkki käännetään negatiivisella jaettaessa?","acceptedAnswer":{"@type":"Vastaus","text":"Koska epäyhtälön kertominen tai jakaminen negatiivisella kääntää järjestyksen: 2 > 1 on tosi, mutta −2 > −1 on epätosi. Joten −2x > 6 muuttuu muotoon x < −3, merkki käännettynä. Käännön unohtaminen on yleisin piirrosvirhe — testipiste saa sen kiinni, koska varjostus tulee väärälle puolelle ja pistotarkistus epäonnistuu."}},{"@type":"Kysymys","name":"Voidaanko kaksi epäyhtälöä piirtää yhdessä?","acceptedAnswer":{"@type":"Vastaus","text":"Kyllä — se on epäyhtälöjärjestelmä. Piirrä jokainen ja varjosta jokainen alue; järjestelmän ratkaisut ovat siellä, missä varjostetut alueet menevät päällekkäin. Se on vakiokuva lineaarisen ohjelmoinnin takana, missä päällekkäisalue sisältää jokaisen toimivan kahden määrän yhdistelmän."}}]}
+</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Laskuri<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Jokainen laskuri, laskettuna kokonaan.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/graphing-inequalities-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/graphing-inequalities-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/graphing-inequalities-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/graphing-inequalities-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/graphing-inequalities-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/graphing-inequalities-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/graphing-inequalities-guide/" hreflang="sv">Svenska</a> · <a href="./" hreflang="fi" aria-current="true">Suomi</a> · <a href="../../../ja/guides/graphing-inequalities-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/graphing-inequalities-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/graphing-inequalities-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/graphing-inequalities-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/graphing-inequalities-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/graphing-inequalities-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/graphing-inequalities-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/graphing-inequalities-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/graphing-inequalities-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/graphing-inequalities-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/graphing-inequalities-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/graphing-inequalities-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/graphing-inequalities-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/graphing-inequalities-guide/" hreflang="ru">Русский</a> · <a href="../../../tr/guides/graphing-inequalities-guide/" hreflang="tr">Türkçe</a> · <a href="../../../cs/guides/graphing-inequalities-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/graphing-inequalities-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/graphing-inequalities-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/graphing-inequalities-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/graphing-inequalities-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/graphing-inequalities-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/graphing-inequalities-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/graphing-inequalities-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/graphing-inequalities-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Murupolku">
+      <ol>
+        <li><a href="/fi/">Etusivu</a></li>
+        <li><a href="/fi/guides/">Oppaat</a></li>
+        <li aria-current="page">Miten piirrät lineaarisen epäyhtälön?</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Keskus: Raha</span>
+
+    <h1>Miten piirrät lineaarisen epäyhtälön?</h1>
+    <p class="lede">Yhtälöllä kuten y = 2x + 1 on suora ratkaisuja. Epäyhtälöllä kuten y > 2x + 1 on kokonainen alue niitä: jokainen piste sen suoran toisella puolella. Sen piirtäminen vaatii kolme päätöstä — minne rajaviiva menee, lasketaanko itse suora (yhtenäinen) vai ei (katkoviiva), ja kumpi puoli varjostetaan. Yksi sijoitus, testipiste, ratkaisee kolmannen päätöksen kiistattomasti. Jokainen luku tällä sivulla voidaan tarkistaa Kaavion varjostuslaskurissa: kirjoita kulmakerroin ja leikkauspiste, valitse merkki, niin suora, varjostus ja testipisteen lasku piirretään sinulle.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Nopea vastaus</h2>
+      <p>Kirjoita epäyhtälö uudelleen muotoon y (merkki) mx + b. Piirrä suora y = mx + b — yhtenäinen, jos merkki on ≥ tai ≤, katkoviiva, jos se on > tai <. Sijoita sitten testipiste, joka ei ole suoralla, yleensä (0, 0): jos epäyhtälö tulee todeksi, varjosta sen pisteen puoli; jos epätodeksi, varjosta toinen puoli. Epäyhtälölle y > 2x + 1 suora on katkoviiva, (0, 0) antaa 0 > 1, mikä on epätosi, joten origosta poispäin oleva puoli varjostetaan.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Vaihe 1: rajaviiva, yhtenäinen tai katkoviiva</h2>
+      <p>Raja on suora, jonka saat korvaamalla epäyhtälömerkin yhtäsuuruusmerkillä. Se ylittää y-akselin kohdassa b ja nousee m jokaista askelta oikealle kohti. Piirrätkö sen yhtenäisenä vai katkoviivana, kantaa merkitystä: yhtenäinen suora sanoo, että suoralla olevat pisteet ovat myös ratkaisuja, mikä on totta täsmälleen, kun merkki sisältää yhtäsuuruuden (≥, ≤). Katkoviiva sanoo, että raja on poissuljettu — tiukalla merkillä (>, <, suoralla olevat pisteet epäonnistuvat epäyhtälössä: epäyhtälöllä y > 2x + 1 piste (0, 1) antaa 1 > 1, mikä on epätosi.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Vaihe 2: testipiste päättää varjostuksen</h2>
+      <p>Jokainen piste suoran toisella puolella antaa saman tuomion — tosi — ja jokainen piste toisella puolella antaa epätoden. Joten testaa yksi sopiva piste. Origo (0, 0) on suosikki, koska nollien sijoittaminen on vaivatonta: epäyhtälölle y > 2x + 1 se antaa 0 > 1, epätosi, joten origon puoli on väärä puoli ja varjostus menee kauemmalle puolelle. Jos suora kulkee origon kautta (se tapahtuu, kun b = 0), origo ei todista mitään — käytä sen sijaan (0, 1), (1, 0) tai mitä tahansa pistettä, joka on selvästi suoran ulkopuolella. Kaavion varjostuslaskuri valitsee ja näyttää kelvollisen testipisteen automaattisesti.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Oikotie: yläpuolella merkille >, alapuolella merkille <</h2>
+      <p>Kun epäyhtälö on y-muodossa, on luotettava oikotie: > ja ≥ varjostavat suoran yläpuolella olevan puolen (pisteet, joilla on suurempi y kullekin x:lle), ja < ja ≤ varjostavat sen alapuolelle. Se toimii, koska ”y on suurempi kuin suoran arvo” on kirjaimellisesti suoran yläpuolella olevien pisteiden määritelmä. Testipiste on yhä tuntemisen arvoinen: se toimii epäyhtälöille missä tahansa muodossa — 3x + 2y < 6, sanotaan — missä oikotietä ei voi lukea, ennen kuin järjestät uudelleen, ja se saa kiinni uudelleenjärjestelyvirheet.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec3H">
+      <h2 id="sec3H"><span class="no">5</span>Laskettu esimerkki: y > 2x + 1 piirtäminen</h2>
+      <ol class="steps">
+        <li>Raja: y = 2x + 1 ylittää y-akselin kohdassa 1 ja nousee 2 jokaista 1:tä kohti poikittain. Merkki on tiukka, joten piirrä se katkoviivana.</li>
+        <li>Testipiste (0, 0): sijoita epäyhtälöön y > 2x + 1 saadaksesi 0 > 2×0 + 1, eli 0 > 1.</li>
+        <li>0 > 1 on epätosi, joten origon puoli ei ole ratkaisualue.</li>
+        <li class="ans">Vastaus: varjosta katkoviivasuoran se puoli, joka ei sisällä origoa — suoran yläpuolella oleva alue. Pistotarkista pisteellä (0, 2), joka on varjostetussa alueessa: 2 > 2×0 + 1 = 1 on tosi, kuten sen pitääkin olla.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Usein kysytyt kysymykset</h2>
+      <details>
+        <summary>Entä jos epäyhtälöni ei ole muodossa y = mx + b?</summary>
+        <p>Järjestä se uudelleen, pitäen tasapainosääntö: mitä tahansa teet yhdelle puolelle, tee toiselle, ja käännä merkki, jos kerrot tai jaat negatiivisella. Epäyhtälölle 2x + 3y < 6: vähennä 2x saadaksesi 3y < −2x + 6, sitten jaa 3:lla saadaksesi y < −(2/3)x + 2. Kulmakerroin on −2/3 ≈ −0.6667 ja leikkauspiste on 2.</p>
+      </details>
+      <details>
+        <summary>Miksi merkki käännetään negatiivisella jaettaessa?</summary>
+        <p>Koska epäyhtälön kertominen tai jakaminen negatiivisella kääntää järjestyksen: 2 > 1 on tosi, mutta −2 > −1 on epätosi. Joten −2x > 6 muuttuu muotoon x < −3, merkki käännettynä. Käännön unohtaminen on yleisin piirrosvirhe — testipiste saa sen kiinni, koska varjostus tulee väärälle puolelle ja pistotarkistus epäonnistuu.</p>
+      </details>
+      <details>
+        <summary>Voidaanko kaksi epäyhtälöä piirtää yhdessä?</summary>
+        <p>Kyllä — se on epäyhtälöjärjestelmä. Piirrä jokainen ja varjosta jokainen alue; järjestelmän ratkaisut ovat siellä, missä varjostetut alueet menevät päällekkäin. Se on vakiokuva lineaarisen ohjelmoinnin takana, missä päällekkäisalue sisältää jokaisen toimivan kahden määrän yhdistelmän.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Käytä laskureita</h2>
+      <p class="small">Laske se omilla luvuillasi — ilmainen, ei rekisteröitymistä:</p>
+      <ul class="related">
+        <li><a href="/fi/math/graph-shading-calculator/">Kaavion varjostuslaskuri<span class="d">Piirrä lineaarinen epäyhtälö: rajaviiva, varjostettu puoli ja testipiste.</span><span class="u mono">calculatorly.online/math/graph-shading-calculator/</span></a></li>
+        <li><a href="/fi/math/x-axis-reflection-calculator/">X-akselin peilauslaskuri<span class="d">Peilaa pisteitä x-akselin, y-akselin tai origon yli, piirrettynä ruudukolle.</span><span class="u mono">calculatorly.online/math/x-axis-reflection-calculator/</span></a></li>
+        <li><a href="/fi/math/slope-calculator/">Kulmakerroinlaskuri<span class="d">Suoran kulmakerroin kahdesta pisteestä, yhtälön kanssa.</span><span class="u mono">calculatorly.online/math/slope-calculator/</span></a></li>
+      </ul>
+    </section>
+
+    <p><a href="https://calculatorly.online/guides/">← Kaikki oppaat</a> &middot; <a href="https://calculatorly.online/math/">Lisää Matematiikka-laskureita</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Alatunniste">
+      <a href="../../about/">Tietoa</a>
+      <a href="../../contact/">Yhteystiedot</a>
+      <a href="../../privacy/">Tietosuoja</a>
+      <a href="../../terms/">Ehdot</a>
+      <a href="../../disclaimer/">Vastuuvapauslauseke</a>
+    </nav>
+    <span>Calculatorly — ilmaiset laskurit, ei rekisteröitymistä. Verkkotunnus calculatorly.online on ostettu; hosting on erillinen.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>

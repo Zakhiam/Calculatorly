@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificat ✓</div>
         <div class="result-label">Rezultat</div>
         <div class="result" id="result">23.00</div>
-        <div class="result-sentence" id="sentence">Fiecare dintre cele 3 persoane plătește 23.00: nota de 60.00 plus un bacșiș de 9.00 (15.00%) este 69.00 în total, în propria ta monedă.</div>
+        <div class="result-sentence" id="sentence">Fiecare dintre 3 persoane plătesc 23.00: nota de 60.00 plus un bacșiș de 9.00 (15.00%) este 69.00 în total, în propria ta monedă.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,24 +133,24 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Rezultatul tău, desenat</h2>
       <p>Această bară și acest tabel sunt desenate din numerele pe care le-ai tastat de mai sus. Schimbă un număr și se schimbă odată cu el.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bară care arată bacșișul 9.00 din totalul 69.00">
+      <div class="bar" role="img" id="bar" aria-label="Bară care arată bacșișul 9.00 din total 69.00">
         <div class="seg-a" style="width:13.04%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Fiecare persoană plătește: 23.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Bacșiș: 9.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Bacșișul: 9.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partea din suma ta</th><th scope="col" class="num">Valoare</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Notă de plată</td><td class="num">60.00</td></tr>
+            <tr><td>Bill</td><td class="num">60.00</td></tr>
             <tr><td>Bacșiș (15.00%)</td><td class="num">9.00</td></tr>
-            <tr><td>Total de plătit</td><td class="num">69.00</td></tr>
+            <tr><td>Totalul de plată</td><td class="num">69.00</td></tr>
             <tr><td>Numărul de persoane</td><td class="num">3</td></tr>
             <tr><td>Fiecare persoană plătește (rezultatul tău)</td><td class="num">23.00</td></tr>
-            <tr><td>Bacșiș pe persoană</td><td class="num">3.00</td></tr>
+            <tr><td>Bacșișul pe persoană</td><td class="num">3.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Zilnic, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Notă de 60, bacșiș 15%, 3 persoane", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Notă de 100, bacșiș 20%, 4 persoane", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Notă de 45, fără bacșiș, 1 persoană", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Intrare goală: caseta notei lăsată goală", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "gol", "expect_text": "Statul: gol"}, {"label": "Zero persoane: notă de 60, bacșiș de 15%, 0 persoane", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "nevalid", "expect_text": "Persoanele nu pot fi zero, niciun rezultat"}], "fields": ["notă de plată", "tip", "persoane"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Notă de 60, bacșiș 15%, 3 persoane", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Notă de 100, bacșiș 20%, 4 persoane", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Notă de 45, fără bacșiș, 1 persoană", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Intrare goală: caseta notei lăsată goală", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "empty", "expect_text": "Statul: gol"}, {"label": "Zero persoane: notă de 60, bacșiș de 15%, 0 persoane", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "Persoanele nu pot fi zero, niciun rezultat"}], "fields": ["bill", "tip", "people"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

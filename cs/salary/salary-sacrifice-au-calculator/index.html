@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">A$3,200.00</div>
-        <div class="result-sentence" id="sentence">Obětováním A$10,000.00 ušetříte A$3,200.00 na dani; čistá mzda klesne na A$70,680.00 a A$8,500.00 jde do super.</div>
+        <div class="result-sentence" id="sentence">Obětování A$10,000.00 ušetří A$3,200.00 na daních; čistá mzda klesne na A$70,680.00 a A$8,500.00 jde do penzijního fondu.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,7 +134,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující ušetřenou daň z obětované částky">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující ušetřenou daň z obětované částky">
         <div class="seg-a" style="width:32%"></div>
         <div class="seg-b"></div>
       </div>
@@ -146,7 +146,7 @@
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Daň z plné mzdy</td><td class="num">A$22,520.00</td></tr>
+            <tr><td>Daň z celého platu</td><td class="num">A$22,520.00</td></tr>
             <tr><td>Daň po obětování</td><td class="num">A$19,320.00</td></tr>
             <tr><td>Ušetřená daň (váš výsledek)</td><td class="num">A$3,200.00</td></tr>
             <tr><td>Čistá mzda před</td><td class="num">A$77,480.00</td></tr>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Mzda a daně, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-au", "chart": "bar-table", "tests": [{"label": "Plat A$100,000, obětováno A$10,000", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "Plat A$60,000, obětováno A$5,000", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "Plat A$45,000, obětováno A$5,000", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "Prázdný vstup: obětování nevyplněno", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velká hodnota: mzda A$999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["salary", "obětování"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-au", "chart": "bar-table", "tests": [{"label": "Plat A$100,000, obětováno A$10,000", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "Plat A$60,000, obětováno A$5,000", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "Plat A$45,000, obětováno A$5,000", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "Prázdný vstup: obětování nevyplněno", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velká hodnota: mzda A$999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

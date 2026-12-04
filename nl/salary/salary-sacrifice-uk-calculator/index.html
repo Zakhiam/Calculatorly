@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">£2,100.00</div>
-        <div class="result-sentence" id="sentence">Als u £5,000.00 opoffert, bespaart u £2,100.00 aan belastingen en nationale verzekeringen; Het nettoloon daalt naar £42,457.40 en £5,000.00 gaat naar uw pensioen.</div>
+        <div class="result-sentence" id="sentence">Opofferen van £5,000.00 bespaart £2,100.00 aan belasting en National Insurance; het nettoloon daalt naar £42,457.40 en £5,000.00 gaat naar uw pensioen.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,7 +134,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk die de besparing van het opgeofferde bedrag weergeeft">
+      <div class="bar" role="img" id="bar" aria-label="Balk met de besparing van het opgeofferde bedrag">
         <div class="seg-a" style="width:42%"></div>
         <div class="seg-b"></div>
       </div>
@@ -146,10 +146,10 @@
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Inkomstenbelasting voorheen</td><td class="num">£11,432.00</td></tr>
-            <tr><td>Nationale Verzekering voorheen</td><td class="num">£3,210.60</td></tr>
+            <tr><td>Inkomstenbelasting vóór</td><td class="num">£11,432.00</td></tr>
+            <tr><td>National Insurance vóór</td><td class="num">£3,210.60</td></tr>
             <tr><td>Inkomstenbelasting na</td><td class="num">£9,432.00</td></tr>
-            <tr><td>Nationale Verzekering na</td><td class="num">£3,110.60</td></tr>
+            <tr><td>National Insurance na</td><td class="num">£3,110.60</td></tr>
             <tr><td>Totaal bespaard (uw resultaat)</td><td class="num">£2,100.00</td></tr>
             <tr><td>Nettoloon na</td><td class="num">£42,457.40</td></tr>
             <tr><td>Bedrag in pensioen</td><td class="num">£5,000.00</td></tr>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Salaris en Belastingen, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-uk", "chart": "bar-tafel", "tests": [{"label": "£60,000 salaris, £5,000 opgeofferd", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "£40,000 salaris, £4,000 opgeofferd", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "£30,000 salaris, £2,000 opgeofferd", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "Lege invoer: salaris blanco gelaten", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer grote waarde: £999,999,999,999 salaris", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["salaris", "offer"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-uk", "chart": "bar-tafel", "tests": [{"label": "£60,000 salaris, £5,000 opgeofferd", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "£40,000 salaris, £4,000 opgeofferd", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "£30,000 salaris, £2,000 opgeofferd", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "Lege invoer: salaris blanco gelaten", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer grote waarde: £999,999,999,999 salaris", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">$111.78</div>
-        <div class="result-sentence" id="sentence">$10.00の割引、$7.20の税、$14.58のチップの後、合計は$111.78です。</div>
+        <div class="result-sentence" id="sentence"> の後 $10.00 割引、 $7.20 税金と $14.58 チップ、合計は $111.78.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,23 +137,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：開始価格$100.00に対する最終合計$111.78">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：最終合計 $111.78 開始価格に対して $100.00">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">最終合計：$111.78</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">割引前の価格：$100.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">最終合計： $111.78</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">割引前の価格： $100.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
             <tr><td>割引前の価格</td><td class="num">$100.00</td></tr>
-            <tr><td>割引（10.00%）</td><td class="num">−$10.00</td></tr>
+            <tr><td>割引（10.00%)</td><td class="num">−$10.00</td></tr>
             <tr><td>割引後の価格</td><td class="num">$90.00</td></tr>
-            <tr><td>税金</td><td class="num">$7.20</td></tr>
-            <tr><td>チップ</td><td class="num">$14.58</td></tr>
+            <tr><td>Tax</td><td class="num">$7.20</td></tr>
+            <tr><td>Tip</td><td class="num">$14.58</td></tr>
             <tr><td>最終合計（あなたの結果）</td><td class="num">$111.78</td></tr>
           </tbody>
         </table>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 日常のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "バー", "tests": [{"label": "10%割引、8%の税、15%のチップ付きの$100", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "割引なし、20%の税、10%のチップ付きの$50", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "25%割引、税・チップなしの$80", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "空の入力：価格の欄が空欄です", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "空", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きな価格：10%、8%、15%の$999,999,999,999", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["price", "割引", "tax", "tip"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "バー", "tests": [{"label": "10%割引、8%の税、15%のチップ付きの$100", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "割引なし、20%の税、10%のチップ付きの$50", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "25%割引、税・チップなしの$80", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "空の入力：価格の欄が空欄です", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "empty", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きな価格：10%、8%、15%の$999,999,999,999", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["price", "discount", "tax", "tip"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

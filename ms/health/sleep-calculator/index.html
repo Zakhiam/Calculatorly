@@ -135,17 +135,17 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Waktu tidur terbaik (5 kitaran, 7.5 jam): 23:15</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">6 kitaran (9 jam): 21:45 | 4 kitaran (6 jam): 00:45</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">6 kitaran (9 jam): 21:45  |  4 kitaran (6 jam): 00:45</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Sebahagian daripada jumlah anda</th><th scope="col" class="num">Nilai</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Masa bangun</td><td class="num">07:00</td></tr>
+            <tr><td>Waktu bangun</td><td class="num">07:00</td></tr>
             <tr><td>Minit untuk tertidur</td><td class="num">15</td></tr>
-            <tr><td>Waktu tidur untuk 6 kitaran (9 jam)</td><td class="num">21:45</td></tr>
-            <tr><td>Waktu tidur untuk 5 kitaran (7.5 jam, keputusan anda)</td><td class="num">23:15</td></tr>
-            <tr><td>Waktu tidur untuk 4 kitaran (6 jam)</td><td class="num">00:45</td></tr>
+            <tr><td>Waktu tidur bagi 6 kitaran (9 jam)</td><td class="num">21:45</td></tr>
+            <tr><td>Waktu tidur bagi 5 kitaran (7.5 jam, keputusan anda)</td><td class="num">23:15</td></tr>
+            <tr><td>Waktu tidur bagi 4 kitaran (6 jam)</td><td class="num">00:45</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Kesihatan dan Kecergasan, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tidur", "chart": "bar-table", "tests": [{"label": "Bangun 07:00, 15 minit untuk tertidur", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Bangun 06:00, 30 minit untuk tertidur", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Bangun 08:30, tiada masa untuk tertidur", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Input kosong: waktu bangun dibiarkan kosong", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "kosong", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Nilai sangat besar: 999 minit untuk tertidur", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "julat", "expect_text": "Minit untuk tertidur mestilah antara 0 dan 120."}], "fields": ["wake", "fall_asleep"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "Bangun 07:00, 15 minit untuk tertidur", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Bangun 06:00, 30 minit untuk tertidur", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Bangun 08:30, tiada masa untuk tertidur", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Input kosong: waktu bangun dibiarkan kosong", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "empty", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Nilai sangat besar: 999 minit untuk tertidur", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "Minit untuk tertidur mestilah antara 0 dan 120."}], "fields": ["wake", "fall_asleep"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

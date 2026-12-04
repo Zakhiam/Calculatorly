@@ -142,8 +142,8 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Renter i alt: £150,754.02</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Storbritannien — ydelse i pund (£). Långivergebyrer og forsikring er ikke med.</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Samlede renter: £150,754.02</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">United Kingdom — payment in pounds (£). Lender fees and insurance are not included.</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -151,8 +151,8 @@
           <tbody id="break-body">
             <tr><td>Lånebeløb</td><td class="num">£200,000.00</td></tr>
             <tr><td>Månedlig ydelse (dit resultat)</td><td class="num">£1,169.18</td></tr>
-            <tr><td>Renter i alt</td><td class="num">£150,754.02</td></tr>
-            <tr><td>Betalt i alt over 25 år</td><td class="num">£350,754.02</td></tr>
+            <tr><td>Samlede renter</td><td class="num">£150,754.02</td></tr>
+            <tr><td>Samlet betalt over 25 år</td><td class="num">£350,754.02</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Penge-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "realkreditlån", "chart": "bar-table", "tests": [{"label": "Månedlig ydelse på 200,000 til 5% over 25 år (Storbritannien)", "inputs": {"loan": "200000", "rate": "5", "years": "25", "country": "uk"}, "expect": "£1,169.18"}, {"label": "Månedlig ydelse på 150,000 til 4% over 20 år (USA)", "inputs": {"loan": "150000", "rate": "4", "years": "20", "country": "us"}, "expect": "$908.97"}, {"label": "Nul rente: 100,000 over 10 år er 100,000 / 120 måneder", "inputs": {"loan": "100000", "rate": "0", "years": "10", "country": "uk"}, "expect": "£833.33"}, {"label": "Tomt input: lånebeløbsfeltet efterladt tomt", "inputs": {"loan": "", "rate": "5", "years": "25", "country": "uk"}, "expect_state": "tom", "expect_text": "Stat: tom"}, {"label": "Meget stor værdi: 999,999,999,999 ved 5% over 25 år", "inputs": {"loan": "999999999999", "rate": "5", "years": "25", "country": "uk"}, "expect": "£5,845,900,415.07"}], "fields": ["lån", "sats", "år", "land"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "mortgage", "chart": "bar-table", "tests": [{"label": "Månedlig ydelse på 200,000 til 5% over 25 år (Storbritannien)", "inputs": {"loan": "200000", "rate": "5", "years": "25", "country": "uk"}, "expect": "£1,169.18"}, {"label": "Månedlig ydelse på 150,000 til 4% over 20 år (USA)", "inputs": {"loan": "150000", "rate": "4", "years": "20", "country": "us"}, "expect": "$908.97"}, {"label": "Nul rente: 100,000 over 10 år er 100,000 / 120 måneder", "inputs": {"loan": "100000", "rate": "0", "years": "10", "country": "uk"}, "expect": "£833.33"}, {"label": "Tomt input: lånebeløbsfeltet efterladt tomt", "inputs": {"loan": "", "rate": "5", "years": "25", "country": "uk"}, "expect_state": "empty", "expect_text": "Stat: tom"}, {"label": "Meget stor værdi: 999,999,999,999 ved 5% over 25 år", "inputs": {"loan": "999999999999", "rate": "5", "years": "25", "country": "uk"}, "expect": "£5,845,900,415.07"}], "fields": ["loan", "rate", "years", "country"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ellenőrizve ✓</div>
         <div class="result-label">Eredmény</div>
         <div class="result" id="result">Fehérje 150 g, Szénhidrát 200 g, Zsír 67 g</div>
-        <div class="result-sentence" id="sentence">A fehérje 600 kalóriát ad, a szénhidrát 800-at, a zsír pedig 603-at, a kerekített grammokból.</div>
+        <div class="result-sentence" id="sentence">A fehérje ad 600 kalória, szénhidrát 800 és zsír 603, a kerekített grammokból.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,22 +137,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Az Ön eredménye, lerajzolva</h2>
       <p>Ez a sáv és táblázat a fent beírt számokból készül. Változtasson meg egy számot, és velük együtt változnak.</p>
-      <div class="bar" role="img" id="bar" aria-label="Sáv: fehérjekalóriák a végösszegből">
+      <div class="bar" role="img" id="bar" aria-label="Sáv, amely a fehérjekalóriát mutatja az összeghez képest">
         <div class="seg-a" style="width:29.96%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Fehérjekalóriák: 600</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Szénhidrát- és zsírkalóriák: 1403</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Fehérjekalória: 600</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Szénhidrát- és zsírkalória: 1403</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Az összeg része</th><th scope="col" class="num">Érték</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Fehérje</td><td class="num">150 g (600 kalória)</td></tr>
-            <tr><td>Szénhidrát</td><td class="num">200 g (800 kalória)</td></tr>
-            <tr><td>Zsír</td><td class="num">67 g (603 kalória)</td></tr>
-            <tr><td>Végösszeg a kerekített grammokból</td><td class="num">2003 kalória</td></tr>
+            <tr><td>Protein</td><td class="num">150 g (600 kalória)</td></tr>
+            <tr><td>Carbs</td><td class="num">200 g (800 kalória)</td></tr>
+            <tr><td>Fat</td><td class="num">67 g (603 kalória)</td></tr>
+            <tr><td>Összesen a kerekített grammokból</td><td class="num">2003 kalória</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Terv ehhez az eszközhöz:</strong> csak egy oldal, az Egészség és Fitnesz központban, a megosztott sablonból építve, könyvtárak és szerver nélkül. A szervert igénylő biztonsági tételek (bejelentkezés, adatbázis, jelszószabályok) N/A — ez egy statikus oldal bejelentkezés és tárolt adatok nélkül.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "sáv", "tests": [{"label": "2,000 kalória, 30% fehérje, 40% szénhidrát, 30% zsír", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Fehérje 150 g, Szénhidrát 200 g, Zsír 67 g"}, {"label": "2,500 kalória, 25% fehérje, 50% szénhidrát, 25% zsír", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Fehérje 156 g, Szénhidrát 313 g, Zsír 69 g"}, {"label": "A felosztás 90-et ad, nem 100-at", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "invalid", "expect_text": "A fehérjének, szénhidrátnak és zsírnak 100%-ot kell adnia"}, {"label": "Üres bevitel: a kalória mező üresen maradt", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nagyon nagy kalóriák: napi 100,000, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Fehérje 7500 g, Szénhidrát 10000 g, Zsír 3333 g"}], "fields": ["kalória", "protein", "szénhidrát", "zsír"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "sáv", "tests": [{"label": "2,000 kalória, 30% fehérje, 40% szénhidrát, 30% zsír", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Fehérje 150 g, Szénhidrát 200 g, Zsír 67 g"}, {"label": "2,500 kalória, 25% fehérje, 50% szénhidrát, 25% zsír", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Fehérje 156 g, Szénhidrát 313 g, Zsír 69 g"}, {"label": "A felosztás 90-et ad, nem 100-at", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "invalid", "expect_text": "A fehérjének, szénhidrátnak és zsírnak 100%-ot kell adnia"}, {"label": "Üres bevitel: a kalória mező üresen maradt", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nagyon nagy kalóriák: napi 100,000, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Fehérje 7500 g, Szénhidrát 10000 g, Zsír 3333 g"}], "fields": ["calories", "protein", "carbs", "fat"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

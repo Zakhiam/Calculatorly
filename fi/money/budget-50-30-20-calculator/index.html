@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">Tarpeet $2,000.00, Halut $1,200.00, Säästöt $800.00</div>
-        <div class="result-sentence" id="sentence">50% tarpeisiin, 30% haluihin ja 20% säästöihin $4,000.00 kuukausituloista verojen jälkeen.</div>
+        <div class="result-sentence" id="sentence">50% tarpeille, 30% haluille ja 20% säästöille, $4,000.00 kuukaudessa verojen jälkeen.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
         <table>
           <thead><tr><th scope="col">Osa laskustasi</th><th scope="col" class="num">Arvo</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Kuukausitulo verojen jälkeen</td><td class="num">$4,000.00</td></tr>
+            <tr><td>Kuukausitulot verojen jälkeen</td><td class="num">$4,000.00</td></tr>
             <tr><td>Tarpeet (50%)</td><td class="num">$2,000.00</td></tr>
             <tr><td>Halut (30%)</td><td class="num">$1,200.00</td></tr>
             <tr><td>Säästöt (20%)</td><td class="num">$800.00</td></tr>
@@ -222,7 +222,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Raha-keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "palkki", "tests": [{"label": "Kuukausitulo $4,000 verojen jälkeen", "inputs": {"income": "4000"}, "expect": "Tarpeet $2,000.00, Halut $1,200.00, Säästöt $800.00"}, {"label": "Kuukausitulo $3,000 verojen jälkeen", "inputs": {"income": "3000"}, "expect": "Tarpeet $1,500.00, Halut $900.00, Säästöt $600.00"}, {"label": "Nolla tulo: $0 kuukaudessa", "inputs": {"income": "0"}, "expect": "Tarpeet $0.00, Halut $0.00, Säästöt $0.00"}, {"label": "Tyhjä syöte: tulolaatikko jätetty tyhjäksi", "inputs": {"income": ""}, "expect_state": "tyhjä", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Erittäin suuri tulo: $999,999,999,999 kuukaudessa", "inputs": {"income": "999999999999"}, "expect": "Tarpeet $499,999,999,999.50, Halut $299,999,999,999.70, Säästöt $199,999,999,999.80"}], "fields": ["tulot"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "palkki", "tests": [{"label": "Kuukausitulo $4,000 verojen jälkeen", "inputs": {"income": "4000"}, "expect": "Tarpeet $2,000.00, Halut $1,200.00, Säästöt $800.00"}, {"label": "Kuukausitulo $3,000 verojen jälkeen", "inputs": {"income": "3000"}, "expect": "Tarpeet $1,500.00, Halut $900.00, Säästöt $600.00"}, {"label": "Nolla tulo: $0 kuukaudessa", "inputs": {"income": "0"}, "expect": "Tarpeet $0.00, Halut $0.00, Säästöt $0.00"}, {"label": "Tyhjä syöte: tulolaatikko jätetty tyhjäksi", "inputs": {"income": ""}, "expect_state": "empty", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Erittäin suuri tulo: $999,999,999,999 kuukaudessa", "inputs": {"income": "999999999999"}, "expect": "Tarpeet $499,999,999,999.50, Halut $299,999,999,999.70, Säästöt $199,999,999,999.80"}], "fields": ["income"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

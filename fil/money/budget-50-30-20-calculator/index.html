@@ -84,8 +84,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
-        <div class="result" id="result">Needs $2,000.00, Wants $1,200.00, Savings $800.00</div>
-        <div class="result-sentence" id="sentence">50% para sa needs, 30% para sa wants at 20% para sa savings, mula sa $4,000.00 kada buwan pagkatapos ng tax.</div>
+        <div class="result" id="result">Needs $2,000.00, Wants $1,200.00, Ipon $800.00</div>
+        <div class="result-sentence" id="sentence">50% para sa needs, 30% para sa wants at 20% para sa savings, mula sa $4,000.00 sa isang buwan pagkatapos ng buwis.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -131,15 +131,15 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Needs (50%): $2,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Mga gusto (30%) at ipon (20%): $2,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Wants (30%) at savings (20%): $2,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Buwanang kita pagkatapos ng tax</td><td class="num">$4,000.00</td></tr>
+            <tr><td>Buwanang kita pagkatapos ng buwis</td><td class="num">$4,000.00</td></tr>
             <tr><td>Needs (50%)</td><td class="num">$2,000.00</td></tr>
-            <tr><td>Mga gusto (30%)</td><td class="num">$1,200.00</td></tr>
+            <tr><td>Wants (30%)</td><td class="num">$1,200.00</td></tr>
             <tr><td>Savings (20%)</td><td class="num">$800.00</td></tr>
           </tbody>
         </table>
@@ -222,7 +222,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Money hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "bar", "tests": [{"label": "Buwanang kita $4,000 pagkatapos ng tax", "inputs": {"income": "4000"}, "expect": "Needs $2,000.00, Wants $1,200.00, Savings $800.00"}, {"label": "Buwanang kita $3,000 pagkatapos ng tax", "inputs": {"income": "3000"}, "expect": "Needs $1,500.00, Wants $900.00, Savings $600.00"}, {"label": "Zero income: $0 kada buwan", "inputs": {"income": "0"}, "expect": "Needs $0.00, Wants $0.00, Savings $0.00"}, {"label": "Bakanteng input: blangko ang kahon ng kita", "inputs": {"income": ""}, "expect_state": "bakante", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking kita: $999,999,999,999 kada buwan", "inputs": {"income": "999999999999"}, "expect": "Needs $499,999,999,999.50, Wants $299,999,999,999.70, Savings $199,999,999,999.80"}], "fields": ["income"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "bar", "tests": [{"label": "Buwanang kita $4,000 pagkatapos ng tax", "inputs": {"income": "4000"}, "expect": "Needs $2,000.00, Wants $1,200.00, Ipon $800.00"}, {"label": "Buwanang kita $3,000 pagkatapos ng tax", "inputs": {"income": "3000"}, "expect": "Needs $1,500.00, Wants $900.00, Ipon $600.00"}, {"label": "Zero income: $0 kada buwan", "inputs": {"income": "0"}, "expect": "Needs $0.00, Wants $0.00, Ipon $0.00"}, {"label": "Bakanteng input: blangko ang kahon ng kita", "inputs": {"income": ""}, "expect_state": "empty", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking kita: $999,999,999,999 kada buwan", "inputs": {"income": "999999999999"}, "expect": "Needs $499,999,999,999.50, Wants $299,999,999,999.70, Ipon $199,999,999,999.80"}], "fields": ["income"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

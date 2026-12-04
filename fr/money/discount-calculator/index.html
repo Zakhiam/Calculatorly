@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">60.00</div>
-        <div class="result-sentence" id="sentence">Le prix de vente est de 60.00 après une économie de 20.00 (25.00 % de réduction sur le prix de 80.00).</div>
+        <div class="result-sentence" id="sentence">Le prix de vente est 60.00 après avoir épargné 20.00 (25.00% de réduction sur le prix de 80.00).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Votre résultat, en graphique</h2>
       <p>Cette barre et ce tableau sont établis à partir des chiffres que vous avez saisis ci-dessus. Changez un chiffre et ils changent avec lui.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barre montrant le prix soldé 60.00 sur le prix complet 80.00">
+      <div class="bar" role="img" id="bar" aria-label="Barre montrant le prix de vente 60.00 sur le prix complet 80.00">
         <div class="seg-a" style="width:75%"></div>
         <div class="seg-b"></div>
       </div>
@@ -142,7 +142,7 @@
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Prix complet</td><td class="num">80.00</td></tr>
-            <tr><td>Remise (25.00 %)</td><td class="num">−20.00</td></tr>
+            <tr><td>Remise (25.00%)</td><td class="num">−20.00</td></tr>
             <tr><td>Vous économisez</td><td class="num">20.00</td></tr>
             <tr><td>Prix de vente (votre résultat)</td><td class="num">60.00</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Argent, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "remise", "chart": "bar-table", "tests": [{"label": "Quel est le prix de vente de 80 avec 25 % de réduction ?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "Quel est le prix de vente de 120 avec 10 % de réduction ?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Vérification d'arrondi : 50 % de réduction sur 49.99 (la moitié de 49.99 est 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Saisie vide : la case du prix laissée vide", "inputs": {"price": "", "pct": "25"}, "expect_state": "vide", "expect_text": "État : vide"}, {"label": "Valeur très élevée : 50 % de réduction sur 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["prix", "pct"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "discount", "chart": "bar-table", "tests": [{"label": "Quel est le prix de vente de 80 avec 25 % de réduction ?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "Quel est le prix de vente de 120 avec 10 % de réduction ?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Vérification d'arrondi : 50 % de réduction sur 49.99 (la moitié de 49.99 est 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Saisie vide : la case du prix laissée vide", "inputs": {"price": "", "pct": "25"}, "expect_state": "empty", "expect_text": "État : vide"}, {"label": "Valeur très élevée : 50 % de réduction sur 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

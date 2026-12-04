@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">£4,486.00</div>
-        <div class="result-sentence" id="sentence">Vaše daň z příjmu je £4,486.00 ročně z mzdy £35,000.00, po osobní nezdanitelná částce £12,570.00 na daňovém kódu 1,257L. Národní pojištění není zahrnuto.</div>
+        <div class="result-sentence" id="sentence">Vaše daň z příjmu je £4,486.00 ročně při platu ve výši £35,000.00, po osobním odpočtu ve výši £12,570.00 s daňovým kódem 1,257L. Národní pojištění není zahrnuto.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,7 +134,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující daň z příjmu £4,486.00 z platu £35,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující daň z příjmu £4,486.00 z platu £35,000.00">
         <div class="seg-a" style="width:12.82%"></div>
         <div class="seg-b"></div>
       </div>
@@ -146,8 +146,8 @@
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Hrubá mzda</td><td class="num">£35,000.00</td></tr>
-            <tr><td>Osobní nezdanitelná částka</td><td class="num">−£12,570.00</td></tr>
+            <tr><td>Hrubý plat</td><td class="num">£35,000.00</td></tr>
+            <tr><td>Osobní sleva</td><td class="num">−£12,570.00</td></tr>
             <tr><td>Zdanitelný příjem</td><td class="num">£22,430.00</td></tr>
             <tr><td>Daň z příjmu (váš výsledek)</td><td class="num">£4,486.00</td></tr>
             <tr><td>Daň z příjmu měsíčně</td><td class="num">£373.83</td></tr>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Mzda a daně, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-uk", "chart": "bar-table", "tests": [{"label": "Daň z příjmu: £35,000 v roce 2026/27, kód 1257L", "inputs": {"salary": "35000", "code": "1257"}, "expect": "£4,486.00"}, {"label": "Daň z příjmu: £60,000 v roce 2026/27, kód 1257L", "inputs": {"salary": "60000", "code": "1257"}, "expect": "£11,432.00"}, {"label": "Daň z příjmu: £20,000 v roce 2026/27, kód 1257L", "inputs": {"salary": "20000", "code": "1257"}, "expect": "£1,486.00"}, {"label": "Prázdný vstup: políčko se mzdou nevyplněno", "inputs": {"salary": "", "code": "1257"}, "expect_state": "prázdné", "expect_text": "Stát: prázdný"}, {"label": "Daň z příjmu: £120,000 v roce 2026/27, kód 1257L (nezdanitelná částka snížena)", "inputs": {"salary": "120000", "code": "1257"}, "expect": "£39,432.00"}], "fields": ["salary", "kód"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-uk", "chart": "bar-table", "tests": [{"label": "Daň z příjmu: £35,000 v roce 2026/27, kód 1257L", "inputs": {"salary": "35000", "code": "1257"}, "expect": "£4,486.00"}, {"label": "Daň z příjmu: £60,000 v roce 2026/27, kód 1257L", "inputs": {"salary": "60000", "code": "1257"}, "expect": "£11,432.00"}, {"label": "Daň z příjmu: £20,000 v roce 2026/27, kód 1257L", "inputs": {"salary": "20000", "code": "1257"}, "expect": "£1,486.00"}, {"label": "Prázdný vstup: políčko se mzdou nevyplněno", "inputs": {"salary": "", "code": "1257"}, "expect_state": "empty", "expect_text": "Stát: prázdný"}, {"label": "Daň z příjmu: £120,000 v roce 2026/27, kód 1257L (nezdanitelná částka snížena)", "inputs": {"salary": "120000", "code": "1257"}, "expect": "£39,432.00"}], "fields": ["salary", "code"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

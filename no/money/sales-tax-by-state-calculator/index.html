@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">$7.25</div>
-        <div class="result-sentence" id="sentence">På et $100.00-kjøp i California er basisomsetningsavgiften $7.25, så totalen er $107.25. Fylkes- og byskatt kan legge til mer.</div>
+        <div class="result-sentence" id="sentence">På en $100.00 kjøpe inn California basisomsetningsavgiften er $7.25, så totalen er $107.25. Fylkes- og byskatt kan legge til mer.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,7 +134,7 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Grunnavgift: $7.25</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Basis omsetningsavgift: $7.25</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Pris før skatt: $100.00</span></span>
       </div>
       <div class="table-scroll">
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Money-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "omsetningsavgift etter stat", "chart": "bar-bord", "tests": [{"label": "$100 i California (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 i Texas (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 i Oregon (ingen omsetningsavgift)", "inputs": {"price": "100", "state": "eller"}, "expect": "$0.00"}, {"label": "$100 i Ontario, Canada (13 %)", "inputs": {"price": "100", "state": "på"}, "expect": "$13.00"}, {"label": "Tomt inndata: pris stå tomt", "inputs": {"price": "", "state": "ca"}, "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}], "fields": ["pris", "stat"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-bord", "tests": [{"label": "$100 i California (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 i Texas (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 i Oregon (ingen omsetningsavgift)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "$100 i Ontario, Canada (13 %)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "Tomt inndata: pris stå tomt", "inputs": {"price": "", "state": "ca"}, "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}], "fields": ["price", "state"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

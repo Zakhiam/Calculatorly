@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificat ✓</div>
         <div class="result-label">Rezultat</div>
         <div class="result" id="result">Economisește $256.96 pe lună</div>
-        <div class="result-sentence" id="sentence">Plata veche $1,330.60, plata nouă $1,073.64. Comisioanele de $4,000.00 se amortizează în 16 luni.</div>
+        <div class="result-sentence" id="sentence">Vechea plată $1,330.60, noua plată $1,073.64. $4,000.00 comisioanele se plătesc singure în 16 luni.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,22 +141,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Rezultatul tău, desenat</h2>
       <p>Această bară și acest tabel sunt desenate din numerele pe care le-ai tastat de mai sus. Schimbă un număr și se schimbă odată cu el.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bară care arată economia lunară $256.96 față de plata veche $1,330.60">
+      <div class="bar" role="img" id="bar" aria-label="Bară care arată economia lunară $256.96 față de vechea plată $1,330.60">
         <div class="seg-a" style="width:19.31%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Economisirea lunară: $256.96</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Rata lunară veche: $1,330.60</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Economia lunară: $256.96</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Vechea rată lunară: $1,330.60</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partea din suma ta</th><th scope="col" class="num">Valoare</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Rata lunară veche</td><td class="num">$1,330.60</td></tr>
+            <tr><td>Vechea rată lunară</td><td class="num">$1,330.60</td></tr>
             <tr><td>Noua rată lunară</td><td class="num">$1,073.64</td></tr>
-            <tr><td>Economisirea lunară (rezultatul tău)</td><td class="num">$256.96</td></tr>
-            <tr><td>Comisioane de refinanțare</td><td class="num">$4,000.00</td></tr>
+            <tr><td>Economia lunară (rezultatul tău)</td><td class="num">$256.96</td></tr>
+            <tr><td>Comisioanele de refinanțare</td><td class="num">$4,000.00</td></tr>
             <tr><td>Luna de echilibru</td><td class="num">16 luni</td></tr>
             <tr><td>Economia pe toată durata (după comisioane)</td><td class="num">$88,506.23</td></tr>
           </tbody>
@@ -240,7 +240,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Bani, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "refinance-comparison", "chart": "bară", "tests": [{"label": "$200,000 de la 7% la 5%, 30 de ani, comisioane $4,000", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Economisește $256.96 pe lună"}, {"label": "$150,000 de la 6.5% la 5%, 20 de ani, comisioane $3,000", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "Economisește $128.43 pe lună"}, {"label": "Rată nouă mai mare: $200,000 de la 5% la 6%, 30 de ani", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "Costă cu $125.46 mai mult pe lună"}, {"label": "Intrare goală: caseta soldului lăsată goală", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "gol", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Sold foarte mare: $999,999,999,999 de la 7% la 5%", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Economisește $1,284,808,721.67 pe lună"}], "fields": ["sold", "current_rate", "new_rate", "years", "costuri"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "refinance-comparison", "chart": "bară", "tests": [{"label": "$200,000 de la 7% la 5%, 30 de ani, comisioane $4,000", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Economisește $256.96 pe lună"}, {"label": "$150,000 de la 6.5% la 5%, 20 de ani, comisioane $3,000", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "Economisește $128.43 pe lună"}, {"label": "Rată nouă mai mare: $200,000 de la 5% la 6%, 30 de ani", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "Costuri $125.46 mai mult pe lună"}, {"label": "Intrare goală: caseta soldului lăsată goală", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "empty", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Sold foarte mare: $999,999,999,999 de la 7% la 5%", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Economisește $1,284,808,721.67 pe lună"}], "fields": ["balance", "current_rate", "new_rate", "years", "costs"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

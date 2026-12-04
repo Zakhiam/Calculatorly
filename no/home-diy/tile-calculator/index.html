@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">147 fliser</div>
-        <div class="result-sentence" id="sentence">For 12.00 m² trenger du 147 fliser, som er 15 esker à 10.</div>
+        <div class="result-sentence" id="sentence">For 12.00 m² du trenger 147 fliser, som er 15 esker med 10 stk.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,12 +137,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar som viser flisene som trengs av 500 fliser">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser flisene som trengs av 500 fliser">
         <div class="seg-a" style="width:29.4%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Nødvendige fliser: 147</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Fliser nødvendig: 147</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Esker med 10: 15</span></span>
       </div>
       <div class="table-scroll">
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Home and DIY-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "flis", "chart": "bar-bord", "tests": [{"label": "12 m², 0.3 m ved 0.3 m fliser, 10 % avfall", "inputs": {"area": "12", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect": "147 fliser"}, {"label": "10 m², 0.5 m ved 0.5 m fliser, ikke avfall", "inputs": {"area": "10", "tile_length": "0.5", "tile_width": "0.5", "waste": "0"}, "expect": "40 fliser"}, {"label": "20 m², 0.6 m ved 0.3 m fliser, 5 % avfall", "inputs": {"area": "20", "tile_length": "0.6", "tile_width": "0.3", "waste": "5"}, "expect": "117 fliser"}, {"label": "Tomt inndata: området er tomt", "inputs": {"area": "", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Null flislengde", "inputs": {"area": "12", "tile_length": "0", "tile_width": "0.3", "waste": "10"}, "expect_state": "null", "expect_text": "Kan ikke dele på null."}], "fields": ["område", "tile_length", "tile_width", "avfall"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tile", "chart": "bar-bord", "tests": [{"label": "12 m², 0.3 m ved 0.3 m fliser, 10 % avfall", "inputs": {"area": "12", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect": "147 fliser"}, {"label": "10 m², 0.5 m ved 0.5 m fliser, ikke avfall", "inputs": {"area": "10", "tile_length": "0.5", "tile_width": "0.5", "waste": "0"}, "expect": "40 fliser"}, {"label": "20 m², 0.6 m ved 0.3 m fliser, 5 % avfall", "inputs": {"area": "20", "tile_length": "0.6", "tile_width": "0.3", "waste": "5"}, "expect": "117 fliser"}, {"label": "Tomt inndata: området er tomt", "inputs": {"area": "", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Null flislengde", "inputs": {"area": "12", "tile_length": "0", "tile_width": "0.3", "waste": "10"}, "expect_state": "zero", "expect_text": "Kan ikke dele på null."}], "fields": ["area", "tile_length", "tile_width", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

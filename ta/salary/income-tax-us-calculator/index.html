@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>சரிபார்க்கப்பட்டது ✓</div>
         <div class="result-label">முடிவு</div>
         <div class="result" id="result">$5,020.00</div>
-        <div class="result-sentence" id="sentence">உங்கள் கூட்டாட்சி வருமான வரி $16,100.00 நிலையான கழிவுக்குப் பிறகு $60,000.00 சம்பளத்தில் ஆண்டுக்கு $5,020.00. மாநில வரி மற்றும் FICA சேர்க்கப்படவில்லை.</div>
+        <div class="result-sentence" id="sentence">உங்கள் கூட்டாட்சி வருமான வரி $5,020.00 ஆண்டு சம்பளத்தில் $60,000.00, பிறகு $16,100.00 நிலையான கழிவு. மாநில வரி மற்றும் FICA சேர்க்கப்படவில்லை.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,7 +134,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>உங்கள் முடிவு, வரையப்பட்டது</h2>
       <p>இந்த பட்டை மற்றும் அட்டவணை மேலே நீங்கள் தட்டச்சு செய்த எண்களிலிருந்து வரையப்பட்டுள்ளன. ஒரு எண்ணை மாற்றுங்கள் மற்றும் அவை அதனுடன் மாறுகின்றன.</p>
-      <div class="bar" role="img" id="bar" aria-label="$60,000.00 சம்பளத்தில் $5,020.00 கூட்டாட்சி வருமான வரியைக் காட்டும் பட்டை">
+      <div class="bar" role="img" id="bar" aria-label="கூட்டாட்சி வருமான வரியைக் காட்டும் பட்டை $5,020.00 சம்பளத்திலிருந்து $60,000.00">
         <div class="seg-a" style="width:8.37%"></div>
         <div class="seg-b"></div>
       </div>
@@ -150,7 +150,7 @@
             <tr><td>நிலையான கழிவு</td><td class="num">−$16,100.00</td></tr>
             <tr><td>வரி விதிக்கக்கூடிய வருமானம்</td><td class="num">$43,900.00</td></tr>
             <tr><td>கூட்டாட்சி வருமான வரி (உங்கள் முடிவு)</td><td class="num">$5,020.00</td></tr>
-            <tr><td>மாதத்திற்கு கூட்டாட்சி வரி</td><td class="num">$418.33</td></tr>
+            <tr><td>மாதம் கூட்டாட்சி வரி</td><td class="num">$418.33</td></tr>
             <tr><td>பயனுள்ள வரி விகிதம்</td><td class="num">8.37%</td></tr>
           </tbody>
         </table>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>இந்த கருவிக்கான திட்டம்:</strong> ஒரு பக்கம் மட்டும், சம்பளம் மற்றும் வரி மையத்தில், நூலகங்கள் இல்லாமல் மற்றும் சேவையகம் இல்லாமல் பகிரப்பட்ட வார்ப்புருவிலிருந்து கட்டப்பட்டது. சேவையகம் தேவைப்படும் பாதுகாப்பு உருப்படிகள் (உள்நுழைவு, தரவுத்தளம், கடவுச்சொல் விதிகள்) N/A — இது உள்நுழைவு இல்லாத மற்றும் சேமிக்கப்பட்ட தரவு இல்லாத நிலையான பக்கம்.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "கூட்டாட்சி வரி: 2026-இல் $60,000-இல் தனி தாக்கல் செய்பவர்", "inputs": {"salary": "60000", "status": "தனி"}, "expect": "$5,020.00"}, {"label": "கூட்டாட்சி வரி: 2026-இல் $30,000-இல் தனி தாக்கல் செய்பவர்", "inputs": {"salary": "30000", "status": "தனி"}, "expect": "$1,420.00"}, {"label": "கூட்டாட்சி வரி: 2026-இல் $100,000-இல் திருமணமாகி கூட்டாக தாக்கல் செய்பவர்", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "காலி உள்ளீடு: சம்பள பெட்டி காலியாக விடப்பட்டது", "inputs": {"salary": "", "status": "தனி"}, "expect_state": "காலி", "expect_text": "நிலை: காலி"}, {"label": "மிகப் பெரிய மதிப்பு: 2026-இல் $999,999,999,999-இல் தனி தாக்கல் செய்பவர்", "inputs": {"salary": "999999999999", "status": "தனி"}, "expect": "$369,999,949,999.88"}], "fields": ["சம்பளம்", "நிலை"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "கூட்டாட்சி வரி: 2026-இல் $60,000-இல் தனி தாக்கல் செய்பவர்", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "கூட்டாட்சி வரி: 2026-இல் $30,000-இல் தனி தாக்கல் செய்பவர்", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "கூட்டாட்சி வரி: 2026-இல் $100,000-இல் திருமணமாகி கூட்டாக தாக்கல் செய்பவர்", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "காலி உள்ளீடு: சம்பள பெட்டி காலியாக விடப்பட்டது", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "நிலை: காலி"}, {"label": "மிகப் பெரிய மதிப்பு: 2026-இல் $999,999,999,999-இல் தனி தாக்கல் செய்பவர்", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

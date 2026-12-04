@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">255 בעשרוני = 11111111 בבינארי, 377 באוקטלי, FF בהקסדצימלי</div>
-        <div class="result-sentence" id="sentence">255 בעשרוני הוא 11111111 בבינארי, 377 באוקטלי ו-FF בהקסדצימלי.</div>
+        <div class="result-sentence" id="sentence">255 ב-decimal הוא 11111111 בבינארי, 377 באוקטלי ו-FF בהקסדצימלי.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,23 +130,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את החלק של 1 ביטים בצורה הבינארית">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את חלק הביטים של 1 בצורה הבינארית">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">אלה בצורה בינארית: 8 מתוך 8 סיביות</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">חלק של 1 ביטים בצורה הבינארית</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">אחדות בצורה הבינארית: 8 מתוך 8 ביטים</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">חלק של ביטים של 1 בצורה הבינארית</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>בינארי</td><td class="num">11111111</td></tr>
-            <tr><td>אוקטל</td><td class="num">377</td></tr>
-            <tr><td>עשרוני</td><td class="num">255</td></tr>
-            <tr><td>הקסדצימלי</td><td class="num">FF</td></tr>
-            <tr><td>מספר של 1 ביטים</td><td class="num">8</td></tr>
+            <tr><td>Binary</td><td class="num">11111111</td></tr>
+            <tr><td>Octal</td><td class="num">377</td></tr>
+            <tr><td>Decimal</td><td class="num">255</td></tr>
+            <tr><td>Hexadecimal</td><td class="num">FF</td></tr>
+            <tr><td>מספר ביטים של 1</td><td class="num">8</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז Math, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "בינארי-הקס", "chart": "בינארי-הקס", "tests": [{"label": "255 בעשרוניות", "inputs": {"val": "255", "frm": "10"}, "expect": "255 בעשרוני = 11111111 בבינארי, 377 באוקטלי, FF בהקסדצימלי"}, {"label": "1010 בבינארי", "inputs": {"val": "1010", "frm": "2"}, "expect": "10 בעשרוני = 1010 בבינארי, 12 באוקטלי, A בהקסדצימלי"}, {"label": "FF בהקסדצימלי", "inputs": {"val": "FF", "frm": "16"}, "expect": "255 בעשרוני = 11111111 בבינארי, 377 באוקטלי, FF בהקסדצימלי"}, {"label": "17 באוקטאל", "inputs": {"val": "17", "frm": "8"}, "expect": "15 בעשרוני = 1111 בבינארי, 17 באוקטלי, F בהקסדצימלי"}, {"label": "לא בינארי: ל-102 יש 2, מה שבינארי לא מאפשר", "inputs": {"val": "102", "frm": "2"}, "expect_state": "שגיאה", "expect_text": "הודעה ברורה: ספרות בינאריות הן 0 ו-1 בלבד"}], "fields": ["val", "frm"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "בינארי-הקס", "tests": [{"label": "255 בעשרוניות", "inputs": {"val": "255", "frm": "10"}, "expect": "255 בעשרוני = 11111111 בבינארי, 377 באוקטלי, FF בהקסדצימלי"}, {"label": "1010 בבינארי", "inputs": {"val": "1010", "frm": "2"}, "expect": "10 בעשרוני = 1010 בבינארי, 12 באוקטלי, A בהקסדצימלי"}, {"label": "FF בהקסדצימלי", "inputs": {"val": "FF", "frm": "16"}, "expect": "255 בעשרוני = 11111111 בבינארי, 377 באוקטלי, FF בהקסדצימלי"}, {"label": "17 באוקטאל", "inputs": {"val": "17", "frm": "8"}, "expect": "15 בעשרוני = 1111 בבינארי, 17 באוקטלי, F בהקסדצימלי"}, {"label": "לא בינארי: ל-102 יש 2, מה שבינארי לא מאפשר", "inputs": {"val": "102", "frm": "2"}, "expect_state": "error", "expect_text": "הודעה ברורה: ספרות בינאריות הן 0 ו-1 בלבד"}], "fields": ["val", "frm"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">33 mois, $1,522.10 d'intérêts</div>
-        <div class="result-sentence" id="sentence">Total payé de $6,522.10 sur 33 mois. Intérêts du premier mois de $83.33.</div>
+        <div class="result-sentence" id="sentence">Total payé $6,522.10 sur 33 mois. Intérêts du premier mois $83.33.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -149,7 +149,7 @@
             <tr><td>Total payé</td><td class="num">$6,522.10</td></tr>
             <tr><td>Intérêts totaux (votre résultat)</td><td class="num">$1,522.10</td></tr>
             <tr><td>Intérêts du premier mois</td><td class="num">$83.33</td></tr>
-            <tr><td>Dernier versement</td><td class="num">$122.10</td></tr>
+            <tr><td>Dernier paiement</td><td class="num">$122.10</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Argent, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "barre", "tests": [{"label": "$5,000 à 20 %, en payant $200 par mois", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 mois, $1,522.10 d'intérêts"}, {"label": "$1,000 à 15 %, en payant $100 par mois", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 mois, $75.03 d'intérêts"}, {"label": "Versement trop petit : $50 par mois sur $5,000 à 20 %", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalide", "expect_text": "Le versement ne couvre pas les intérêts mensuels, donc le solde ne baisse jamais"}, {"label": "Saisie vide : la case du solde laissée vide", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Solde très élevé : $999,999,999,999 à 12 %, avec un paiement de $20,000,000,000 par mois", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 mois, $393,236,631,603.61 d'intérêts"}], "fields": ["solde", "taux", "versement"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "barre", "tests": [{"label": "$5,000 à 20 %, en payant $200 par mois", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 mois, $1,522.10 d'intérêts"}, {"label": "$1,000 à 15 %, en payant $100 par mois", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 mois, $75.03 d'intérêts"}, {"label": "Versement trop petit : $50 par mois sur $5,000 à 20 %", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "Le versement ne couvre pas les intérêts mensuels, donc le solde ne baisse jamais"}, {"label": "Saisie vide : la case du solde laissée vide", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Solde très élevé : $999,999,999,999 à 12 %, avec un paiement de $20,000,000,000 par mois", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 mois, $393,236,631,603.61 d'intérêts"}], "fields": ["balance", "rate", "payment"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

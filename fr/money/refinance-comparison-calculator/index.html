@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">Épargnez $256.96 par mois</div>
-        <div class="result-sentence" id="sentence">Ancien versement $1,330.60, nouveau versement $1,073.64. Les frais de $4,000.00 se remboursent en 16 mois.</div>
+        <div class="result-sentence" id="sentence">Ancien paiement $1,330.60, nouveau paiement $1,073.64. Le $4,000.00 frais se remboursent en 16 mois.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,20 +141,20 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Votre résultat, en graphique</h2>
       <p>Cette barre et ce tableau sont établis à partir des chiffres que vous avez saisis ci-dessus. Changez un chiffre et ils changent avec lui.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barre montrant l&amp;#x27;économie mensuelle $256.96 par rapport à l&amp;#x27;ancien paiement $1,330.60">
+      <div class="bar" role="img" id="bar" aria-label="Barre montrant l'épargne mensuelle $256.96 par rapport à l'ancien paiement $1,330.60">
         <div class="seg-a" style="width:19.31%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Économie mensuelle : $256.96</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Ancienne mensualité : $1,330.60</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Épargne mensuelle : $256.96</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Ancien paiement mensuel : $1,330.60</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Ancienne mensualité</td><td class="num">$1,330.60</td></tr>
-            <tr><td>Nouvelle mensualité</td><td class="num">$1,073.64</td></tr>
+            <tr><td>Ancien paiement mensuel</td><td class="num">$1,330.60</td></tr>
+            <tr><td>Nouveau paiement mensuel</td><td class="num">$1,073.64</td></tr>
             <tr><td>Épargne mensuelle (votre résultat)</td><td class="num">$256.96</td></tr>
             <tr><td>Frais de refinancement</td><td class="num">$4,000.00</td></tr>
             <tr><td>Mois d'équilibre</td><td class="num">16 mois</td></tr>
@@ -240,7 +240,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Argent, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "refinance-comparison", "chart": "barre", "tests": [{"label": "$200,000 de 7 % à 5 %, 30 ans, $4,000 de frais", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Épargnez $256.96 par mois"}, {"label": "$150,000 de 6.5 % à 5 %, 20 ans, $3,000 de frais", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "Épargnez $128.43 par mois"}, {"label": "Nouveau taux plus élevé : $200,000 de 5 % à 6 %, 30 ans", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "Coûte $125.46 de plus par mois"}, {"label": "Saisie vide : la case du solde laissée vide", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Solde très élevé : $999,999,999,999 de 7 % à 5 %", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Épargnez $1,284,808,721.67 par mois"}], "fields": ["solde", "current_rate", "new_rate", "années", "coûts"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "refinance-comparison", "chart": "barre", "tests": [{"label": "$200,000 de 7 % à 5 %, 30 ans, $4,000 de frais", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Épargnez $256.96 par mois"}, {"label": "$150,000 de 6.5 % à 5 %, 20 ans, $3,000 de frais", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "Épargnez $128.43 par mois"}, {"label": "Nouveau taux plus élevé : $200,000 de 5 % à 6 %, 30 ans", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "Coûte $125.46 de plus par mois"}, {"label": "Saisie vide : la case du solde laissée vide", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Solde très élevé : $999,999,999,999 de 7 % à 5 %", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Épargnez $1,284,808,721.67 par mois"}], "fields": ["balance", "current_rate", "new_rate", "years", "costs"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

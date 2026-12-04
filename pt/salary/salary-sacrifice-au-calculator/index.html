@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">A$3,200.00</div>
-        <div class="result-sentence" id="sentence">Sacrificar A$10,000.00 poupa A$3,200.00 em impostos; o salário líquido cai para A$70,680.00 e A$8,500.00 vão para o super.</div>
+        <div class="result-sentence" id="sentence">A sacrificar A$10,000.00 poupa A$3,200.00 em impostos; o salário líquido cai para A$70,680.00 e A$8,500.00 vai para o super.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -140,13 +140,13 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Imposto poupado: A$3,200.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Sacrifício: A$10,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Sacrificado: A$10,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte da sua conta</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Imposto sobre o salário completo</td><td class="num">A$22,520.00</td></tr>
+            <tr><td>Imposto sobre o salário total</td><td class="num">A$22,520.00</td></tr>
             <tr><td>Imposto após o sacrifício</td><td class="num">A$19,320.00</td></tr>
             <tr><td>Imposto poupado (o seu resultado)</td><td class="num">A$3,200.00</td></tr>
             <tr><td>Salário líquido antes</td><td class="num">A$77,480.00</td></tr>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Salário e Impostos, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-au", "chart": "bar-table", "tests": [{"label": "Salário de A$100,000, A$10,000 sacrificados", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "Salário de A$60,000, A$5,000 sacrificados", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "Salário de A$45,000, A$5,000 sacrificados", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "Entrada vazia: sacrifício deixado em branco", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "vazio", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Valor muito grande: salário de A$999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-au", "chart": "bar-table", "tests": [{"label": "Salário de A$100,000, A$10,000 sacrificados", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "Salário de A$60,000, A$5,000 sacrificados", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "Salário de A$45,000, A$5,000 sacrificados", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "Entrada vazia: sacrifício deixado em branco", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "empty", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Valor muito grande: salário de A$999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

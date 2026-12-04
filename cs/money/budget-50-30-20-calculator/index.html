@@ -125,13 +125,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující potřeby na 50% příjmu">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující potřeby ve výši 50% příjmu">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Potřeby (50%): $2,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Přání (30%) a spoření (20%): $2,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Přání (30%) a úspory (20%): $2,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -222,7 +222,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Peníze, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "pruh", "tests": [{"label": "Měsíční příjem $4,000 po zdanění", "inputs": {"income": "4000"}, "expect": "Potřeby $2,000.00, Přání $1,200.00, Úspory $800.00"}, {"label": "Měsíční příjem $3,000 po zdanění", "inputs": {"income": "3000"}, "expect": "Potřeby $1,500.00, Přání $900.00, Úspory $600.00"}, {"label": "Nulový příjem: $0 měsíčně", "inputs": {"income": "0"}, "expect": "Potřeby $0.00, Přání $0.00, Úspory $0.00"}, {"label": "Prázdný vstup: políčko s příjmem nevyplněno", "inputs": {"income": ""}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velký příjem: $999,999,999,999 měsíčně", "inputs": {"income": "999999999999"}, "expect": "Potřeby $499,999,999,999.50, Přání $299,999,999,999.70, Úspory $199,999,999,999.80"}], "fields": ["příjem"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "pruh", "tests": [{"label": "Měsíční příjem $4,000 po zdanění", "inputs": {"income": "4000"}, "expect": "Potřeby $2,000.00, Přání $1,200.00, Úspory $800.00"}, {"label": "Měsíční příjem $3,000 po zdanění", "inputs": {"income": "3000"}, "expect": "Potřeby $1,500.00, Přání $900.00, Úspory $600.00"}, {"label": "Nulový příjem: $0 měsíčně", "inputs": {"income": "0"}, "expect": "Potřeby $0.00, Přání $0.00, Úspory $0.00"}, {"label": "Prázdný vstup: políčko s příjmem nevyplněno", "inputs": {"income": ""}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velký příjem: $999,999,999,999 měsíčně", "inputs": {"income": "999999999999"}, "expect": "Potřeby $499,999,999,999.50, Přání $299,999,999,999.70, Úspory $199,999,999,999.80"}], "fields": ["income"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

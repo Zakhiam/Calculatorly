@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">8.8963%</div>
-        <div class="result-sentence" id="sentence">-1,000.00, 300.00, 400.00, 500.00 nakit akışları yılda %8.8963 iç getiri oranı verir.</div>
+        <div class="result-sentence" id="sentence">Nakit akışları -1,000.00, 300.00, 400.00, 500.00 iç getiri oranı verir: 8.8963% yılda.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -126,12 +126,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: %100&amp;#x27;den getiri oranı">
+      <div class="bar" role="img" id="bar" aria-label="%100 üzerinden getiri oranını gösteren çubuk">
         <div class="seg-a" style="width:8.9%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">İç verim oranı: %8.8963</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">İç getiri oranı: 8.8963%</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Net kazanç: $200.00</span></span>
       </div>
       <div class="table-scroll">
@@ -139,10 +139,10 @@
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Nakit akışları</td><td class="num">-1,000.00, 300.00, 400.00, 500.00</td></tr>
-            <tr><td>Para girişi</td><td class="num">$1,200.00</td></tr>
-            <tr><td>Para çıkışı</td><td class="num">$1,000.00</td></tr>
+            <tr><td>Giren para</td><td class="num">$1,200.00</td></tr>
+            <tr><td>Çıkan para</td><td class="num">$1,000.00</td></tr>
             <tr><td>Net kazanç</td><td class="num">$200.00</td></tr>
-            <tr><td>İç verim oranı</td><td class="num">8.8963%</td></tr>
+            <tr><td>İç getiri oranı</td><td class="num">8.8963%</td></tr>
           </tbody>
         </table>
       </div>
@@ -223,7 +223,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Para merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "irr", "chart": "irr", "tests": [{"label": "$100.00 yatırın, bir yıl sonra $110.00 alın", "inputs": {"flows": "-100, 110"}, "expect": "10.0000%"}, {"label": "$100.00 yatırın, $60.00 ve $60.00 alın", "inputs": {"flows": "-100, 60, 60"}, "expect": "13.0662%"}, {"label": "$1,000.00 yatırın, $300.00, $400.00, $500.00 alın", "inputs": {"flows": "-1000, 300, 400, 500"}, "expect": "8.8963%"}, {"label": "$5,000.00 yatırın, $1,500.00, $2,000.00, $2,500.00, $1,000.00 alın", "inputs": {"flows": "-5000, 1500, 2000, 2500, 1000"}, "expect": "15.3221%"}, {"label": "İşaret değişimi yok: tüm akışlar pozitif; bu yüzden IRR yoktur", "inputs": {"flows": "100, 110"}, "expect_state": "hata", "expect_text": "Açık mesaj: iç verim oranı yoktur"}], "fields": ["flows"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "irr", "chart": "irr", "tests": [{"label": "$100.00 yatırın, bir yıl sonra $110.00 alın", "inputs": {"flows": "-100, 110"}, "expect": "10.0000%"}, {"label": "$100.00 yatırın, $60.00 ve $60.00 alın", "inputs": {"flows": "-100, 60, 60"}, "expect": "13.0662%"}, {"label": "$1,000.00 yatırın, $300.00, $400.00, $500.00 alın", "inputs": {"flows": "-1000, 300, 400, 500"}, "expect": "8.8963%"}, {"label": "$5,000.00 yatırın, $1,500.00, $2,000.00, $2,500.00, $1,000.00 alın", "inputs": {"flows": "-5000, 1500, 2000, 2500, 1000"}, "expect": "15.3221%"}, {"label": "İşaret değişimi yok: tüm akışlar pozitif; bu yüzden IRR yoktur", "inputs": {"flows": "100, 110"}, "expect_state": "error", "expect_text": "Açık mesaj: iç verim oranı yoktur"}], "fields": ["flows"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

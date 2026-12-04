@@ -129,7 +129,7 @@ fixedTotal: fPay * months, varTotal: vPay * months };
 format: function (r) {
 if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "שתי ההלוואות עולות אותו דבר: $" + fmtNum(r.fixedTotal, 2) + " בסך הכול.";
 if (r.fixedTotal < r.varTotal) return "קבוע זול יותר ב-$" + fmtNum(r.varTotal - r.fixedTotal, 2);
-return "משתנה זול יותר ב-$" + fmtNum(r.fixedTotal - r.varTotal, 2);
+return "המשתנה זולה יותר ב-$" + fmtNum(r.fixedTotal - r.varTotal, 2);
 },
 render: function (ctx, r) {
 var cheaper = Math.min(r.fixedTotal, r.varTotal);
@@ -232,7 +232,7 @@ var bt = v.b_salary + v.b_bonus + v.b_benefits;
 return { state: "ok", aTotal: at, bTotal: bt, a: v, b: v };
 },
 format: function (r) {
-if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "שתי ההצעות שוות: $" + fmtNum(r.aTotal, 2) + " כל אחד.";
+if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "שתי ההצעות שוות: $" + fmtNum(r.aTotal, 2) + " כל אחת.";
 if (r.aTotal > r.bTotal) return "הצעה A טובה יותר ב-$" + fmtNum(r.aTotal - r.bTotal, 2);
 return "הצעה B טובה יותר ב-$" + fmtNum(r.bTotal - r.aTotal, 2);
 },
@@ -427,7 +427,7 @@ if (/[0-9]/.test(pw)) { pool += 10; hasDigit = true; }
 if (/[^a-zA-Z0-9]/.test(pw)) { pool += 33; hasSymbol = true; }
 var entropy = pw.length * Math.log(pool) / Math.log(2);
 var bits = wholeHalfUp(entropy);
-var band = entropy < 28 ? "חלש מאוד" : (entropy < 36 ? "Weak" : (entropy < 60 ? "Fair" : (entropy < 80 ? "Strong" : "חזק מאוד")));
+var band = entropy < 28 ? "חלש מאוד" : (entropy < 36 ? "חלש" : (entropy < 60 ? "הוגן" : (entropy < 80 ? "חזק" : "חזק מאוד")));
 var crackSec = Math.pow(2, entropy - 1) / 10000000000;
 return { state: "ok", length: pw.length, pool: pool, bits: bits, band: band,
 crackSec: crackSec, hasLower: hasLower, hasUpper: hasUpper,
@@ -577,7 +577,7 @@ var uk = s - ukTax(s) - ukNI(s);
 var us = s - usTax(s) - usFica(s).total;
 var au = s - auTax(s) - auLevy(s);
 var ca = s - caTax(s) - caCpp(s).total - caEi(s);
-var rows = [["UK", "£", uk], ["USA", "$", us], ["Australia", "A$", au], ["Canada", "C$", ca]];
+var rows = [["בריטניה", "£", uk], ["ארה\u05F4ב", "$", us], ["אוסטרליה", "A$", au], ["קנדה", "C$", ca]];
 var best = rows[0];
 for (var i = 1; i < rows.length; i++) if (rows[i][2] > best[2]) best = rows[i];
 return { state: "ok", salary: s, uk: uk, us: us, au: au, ca: ca, best: best };
@@ -990,3 +990,91 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "גיל הכלב (שנים)", min: 0, allowZero: false, max: 30 }
+        ], "הקלידו את גיל הכלב שלכם בשנים והמקבילה בשנות אדם תופיע כאן — אין כפתור ללחוץ.");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "לפי הנוסחה הלוגריתמית " + fmtSci(r.age) + "שנים הוא כ־ " + fmtNum(r.log, 0) + " בשנות אדם. טבלת הגודל נותנת " + fmtNum(r.table, 0) + " עבור " + r.size + " כלב. הכלל הישן של ׳הכפלה ב־7׳ היה אומר " + fmtNum(r.myth, 0) + " — זהו מיתוס, כי כלבים דוהרים בשנתיים הראשונות שלהם ולאחר מכן מזדקנים הרבה יותר לאט."
+          : "גור בן " + fmtSci(r.age) + " שנים הוא כ־ " + fmtNum(r.table, 0) + " בשנות אדם בטבלת הגודל (השנה הראשונה בחייו של כלב היא בערך 15 שנות אדם). הנוסחה הלוגריתמית חלה רק מגיל שנה ומעלה. הכלל הישן של ׳הכפלה ב־7׳ היה אומר " + fmtNum(r.myth, 0) + " — זהו מיתוס, כי כלבים מתבגרים הרבה יותר מהר מזה בהתחלה.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + " שנות אדם",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "שנות אדם: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "שנות כלב: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "פס המראה " + fmtNum(r.value, 0) + " שנות אדם בסולם עד 100");
+        var rows = [
+          ["גיל הכלב", fmtSci(r.age) + pluralWord(r.age, " שנה", " years")],
+          ["שנות אדם, נוסחה לוגריתמית (התוצאה שלכם)", r.log !== null ? fmtNum(r.log, 0) : "חל מגיל שנה ומעלה"],
+          ["שנות אדם, טבלת גודל — כלב קטן", fmtNum(r.small, 0)],
+          ["שנות אדם, טבלת גודל — כלב בינוני", fmtNum(r.medium, 0)],
+          ["שנות אדם, טבלת גודל — כלב גדול", fmtNum(r.large, 0)],
+          ["כלל 7 השנים הישן (מיתוס)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "בחרו תאריך למעלה ושלב הירח לאותו לילה יופיע כאן — אין כפתור ללחוץ." };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "לא ניתן היה לקרוא את התאריך הזה. נא לבחור את התאריך מחדש." };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["ירח חדש", "סהר מתמלא", "רבע ראשון", "גיבנת מתמלאת", "ירח מלא", "גיבנת דועכת", "רבע אחרון", "סהר דועך"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "ב־ " + fmtDateLong(r.date) + " הירח הוא " + r.name + ", " + fmtNum(r.age, 1) + " ימים לתוך מחזור 29.53 הימים שלו ו־ " + fmtNum(r.illum, 0) + "% מואר. הירח החדש הבא הוא " + fmtDateLong(r.nextNew) + " והירח המלא הבא הוא " + fmtDateLong(r.nextFull) + "."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "מואר על ידי השמש: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "גיל הירח: " + fmtNum(r.age, 1) + " ימים";
+        ctx.bar.setAttribute("aria-label", "פס המראה " + fmtNum(r.illum, 0) + " אחוזים מהירח מוארים");
+        renderTable(ctx.breakBody, [
+          ["שלב הירח (התוצאה שלכם)", r.name],
+          ["תאורה", fmtNum(r.illum, 1) + "%"],
+          ["גיל הירח", fmtNum(r.age, 1) + " ימים"],
+          ["הירח החדש הבא", fmtDateLong(r.nextNew)],
+          ["הירח המלא הבא", fmtDateLong(r.nextFull)],
+          ["תאריך שנבדק", fmtDateLong(r.date)]
+        ]);
+      }
+    };
+
+

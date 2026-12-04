@@ -128,8 +128,8 @@ fixedTotal: fPay * months, varTotal: vPay * months };
 },
 format: function (r) {
 if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "দুটো ঋণের খরচ একই: $" + fmtNum(r.fixedTotal, 2) + " মোট।";
-if (r.fixedTotal < r.varTotal) return "স্থির হার $ সস্তা" + fmtNum(r.varTotal - r.fixedTotal, 2);
-return "পরিবর্তনশীল হার $ সস্তা" + fmtNum(r.fixedTotal - r.varTotal, 2);
+if (r.fixedTotal < r.varTotal) return "স্থির হার $" + fmtNum(r.varTotal - r.fixedTotal, 2) + " সস্তা";
+return "পরিবর্তনশীল হার $" + fmtNum(r.fixedTotal - r.varTotal, 2) + " সস্তা";
 },
 render: function (ctx, r) {
 var cheaper = Math.min(r.fixedTotal, r.varTotal);
@@ -233,8 +233,8 @@ return { state: "ok", aTotal: at, bTotal: bt, a: v, b: v };
 },
 format: function (r) {
 if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "দুটো অফারই সমান: $" + fmtNum(r.aTotal, 2) + " প্রতিটি।";
-if (r.aTotal > r.bTotal) return "অফার A $ ভালো" + fmtNum(r.aTotal - r.bTotal, 2);
-return "অফার B $ ভালো" + fmtNum(r.bTotal - r.aTotal, 2);
+if (r.aTotal > r.bTotal) return "অফার A $" + fmtNum(r.aTotal - r.bTotal, 2) + " ভালো";
+return "অফার B $" + fmtNum(r.bTotal - r.aTotal, 2) + " ভালো";
 },
 render: function (ctx, r) {
 var better = Math.max(r.aTotal, r.bTotal);
@@ -427,7 +427,7 @@ if (/[0-9]/.test(pw)) { pool += 10; hasDigit = true; }
 if (/[^a-zA-Z0-9]/.test(pw)) { pool += 33; hasSymbol = true; }
 var entropy = pw.length * Math.log(pool) / Math.log(2);
 var bits = wholeHalfUp(entropy);
-var band = entropy < 28 ? "খুব দুর্বল" : (entropy < 36 ? "Weak" : (entropy < 60 ? "Fair" : (entropy < 80 ? "Strong" : "খুব শক্তিশালী")));
+var band = entropy < 28 ? "খুব দুর্বল" : (entropy < 36 ? "দুর্বল" : (entropy < 60 ? "মোটামুটি" : (entropy < 80 ? "শক্তিশালী" : "খুব শক্তিশালী")));
 var crackSec = Math.pow(2, entropy - 1) / 10000000000;
 return { state: "ok", length: pw.length, pool: pool, bits: bits, band: band,
 crackSec: crackSec, hasLower: hasLower, hasUpper: hasUpper,
@@ -577,7 +577,7 @@ var uk = s - ukTax(s) - ukNI(s);
 var us = s - usTax(s) - usFica(s).total;
 var au = s - auTax(s) - auLevy(s);
 var ca = s - caTax(s) - caCpp(s).total - caEi(s);
-var rows = [["UK", "£", uk], ["USA", "$", us], ["Australia", "A$", au], ["Canada", "C$", ca]];
+var rows = [["UK", "£", uk], ["যুক্তরাষ্ট্র", "$", us], ["অস্ট্রেলিয়া", "A$", au], ["কানাডা", "C$", ca]];
 var best = rows[0];
 for (var i = 1; i < rows.length; i++) if (rows[i][2] > best[2]) best = rows[i];
 return { state: "ok", salary: s, uk: uk, us: us, au: au, ca: ca, best: best };
@@ -717,8 +717,8 @@ loanSaved: loanSaved, savInt: savInt };
 },
 format: function (r) {
 if (Math.abs(r.loanSaved - r.savInt) < 0.005) return "দুটো পছন্দই সমান: $" + fmtNum(r.loanSaved, 2) + " যেকোনোভাবে লাভ।";
-if (r.loanSaved > r.savInt) return "ঋণ শোধ করা $ জেতে" + fmtNum(r.loanSaved - r.savInt, 2);
-return "সঞ্চয় $ জেতে" + fmtNum(r.savInt - r.loanSaved, 2);
+if (r.loanSaved > r.savInt) return "ঋণ শোধ করা $" + fmtNum(r.loanSaved - r.savInt, 2) + " জেতে";
+return "সঞ্চয় $" + fmtNum(r.savInt - r.loanSaved, 2) + " জেতে";
 },
 render: function (ctx, r) {
 var winner = Math.max(r.loanSaved, r.savInt);
@@ -990,3 +990,103 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+
+
+/* Localised date names for the v3 engines in this file: the shared
+   fmtDate()/fmtDateLong() use English month names, while this language writes
+   dates with its own month names (same convention as the v2 conception block).
+   The engines below keep their logic unchanged and resolve fmtDate/fmtDateLong
+   to these localised versions inside this block only. */
+(function () {
+  var MONTH_NAMES_L = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+  function fmtDate(d) { return d.getUTCDate() + " " + MONTH_NAMES_L[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
+  function fmtDateLong(d) { return d.getUTCDate() + " " + MONTH_NAMES_L[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
+
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "কুকুরের বয়স (বছর)", min: 0, allowZero: false, max: 30 }
+        ], "আপনার কুকুরের বয়স বছরে লিখুন, মানব-বছরের সমতুল্য এখানে দেখা যাবে — কোনো বোতাম চাপতে হবে না।");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "লগারিদমিক সূত্র অনুযায়ী একটি " + fmtSci(r.age) + "-বছর বয়সী কুকুর প্রায় " + fmtNum(r.log, 0) + " মানব বছরে। আকারের টেবিল দেয় " + fmtNum(r.table, 0) + " জন্য " + r.size + " কুকুর। পুরনো “7 দিয়ে গুণ” নিয়মে হতো " + fmtNum(r.myth, 0) + " — এটি একটি ভ্রান্ত ধারণা, কারণ কুকুর প্রথম দুই বছর দ্রুত পার করে, তারপর অনেক ধীরে বুড়ো হয়।"
+          : "একটি কুকুরছানা " + fmtSci(r.age) + " বছর প্রায় " + fmtNum(r.table, 0) + " মানব বছরে আকারের টেবিল অনুযায়ী (কুকুরের জীবনের প্রথম বছর প্রায় 15 মানব বছর)। লগারিদমিক সূত্র শুধু 1 বছর বয়স থেকে প্রযোজ্য। পুরনো “7 দিয়ে গুণ” নিয়মে হতো " + fmtNum(r.myth, 0) + " — এটি একটি ভ্রান্ত ধারণা, কারণ কুকুর শুরুতে তার চেয়ে অনেক দ্রুত পরিপক্ক হয়।";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + " মানব বছর",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "মানব বছর: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "কুকুরের বছর: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "বার দেখায় " + fmtNum(r.value, 0) + " 100-এর স্কেলে মানব বছর");
+        var rows = [
+          ["কুকুরের বয়স", fmtSci(r.age) + pluralWord(r.age, " বছর", " বছর")],
+          ["মানব বছর, লগারিদমিক সূত্র (আপনার ফলাফল)", r.log !== null ? fmtNum(r.log, 0) : "1 বছর বয়স থেকে প্রযোজ্য"],
+          ["মানব বছর, আকারের টেবিল — ছোট কুকুর", fmtNum(r.small, 0)],
+          ["মানব বছর, আকারের টেবিল — মাঝারি কুকুর", fmtNum(r.medium, 0)],
+          ["মানব বছর, আকারের টেবিল — বড় কুকুর", fmtNum(r.large, 0)],
+          ["পুরনো 7-বছরের নিয়ম (একটি ভ্রান্ত ধারণা)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "উপরে একটি তারিখ বেছে নিন, সেই রাতের চাঁদের পর্যায় এখানে দেখা যাবে — কোনো বোতাম চাপতে হবে না।" };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "সেই তারিখ পড়া যায়নি। তারিখটি আবার বেছে নিন।" };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["অমাবস্যা", "বর্ধমান অর্ধচন্দ্র", "প্রথম চতুর্থাংশ", "বর্ধমান পূর্ণপ্রায় চাঁদ", "পূর্ণিমা", "ক্ষীয়মাণ পূর্ণপ্রায় চাঁদ", "শেষ চতুর্থাংশ", "ক্ষীয়মাণ অর্ধচন্দ্র"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "" + fmtDateLong(r.date) + " চাঁদ একটি " + r.name + ", " + fmtNum(r.age, 1) + " দিন চলছে তার 29.53-দিনের চক্রের, এবং " + fmtNum(r.illum, 0) + "% আলোকিত। পরবর্তী অমাবস্যা " + fmtDateLong(r.nextNew) + " এবং পরবর্তী পূর্ণিমা " + fmtDateLong(r.nextFull) + "."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "সূর্যের আলোয় আলোকিত: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "চাঁদের বয়স: " + fmtNum(r.age, 1) + " দিন";
+        ctx.bar.setAttribute("aria-label", "বার দেখায় " + fmtNum(r.illum, 0) + " শতাংশ চাঁদের আলোকিত অংশ");
+        renderTable(ctx.breakBody, [
+          ["চাঁদের পর্যায় (আপনার ফলাফল)", r.name],
+          ["আলোকিত অংশ", fmtNum(r.illum, 1) + "%"],
+          ["চাঁদের বয়স", fmtNum(r.age, 1) + " দিন"],
+          ["পরবর্তী অমাবস্যা", fmtDateLong(r.nextNew)],
+          ["পরবর্তী পূর্ণিমা", fmtDateLong(r.nextFull)],
+          ["যাচাইয়ের তারিখ", fmtDateLong(r.date)]
+        ]);
+      }
+    };
+
+})();

@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">$25,381.91</div>
-        <div class="result-sentence" id="sentence">Wenn Sie $100.00 mehr pro Monat zahlen, sparen Sie $25,381.91 Zinsen und beenden den Kredit 35 Monate früher.</div>
+        <div class="result-sentence" id="sentence">Zahlen $100.00 zusätzlich pro Monat spart $25,381.91 an Zinsen und beendet das Darlehen 35 Monate früher.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die gesparten Zinsen von den Zinsen ohne Extra-Zahlungen">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die gesparten Zinsen von den Zinsen ohne zusätzliche Zahlungen">
         <div class="seg-a" style="width:13.47%"></div>
         <div class="seg-b"></div>
       </div>
@@ -149,7 +149,7 @@
         <table>
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Normale Monatszahlung</td><td class="num">$1,461.48</td></tr>
+            <tr><td>Normale Monatsrate</td><td class="num">$1,461.48</td></tr>
             <tr><td>Monate ohne zusätzliche Zahlungen</td><td class="num">300</td></tr>
             <tr><td>Zinsen ohne zusätzliche Zahlungen</td><td class="num">$188,442.53</td></tr>
             <tr><td>Monate mit zusätzlichen Zahlungen</td><td class="num">265</td></tr>
@@ -237,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Geld“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "mortgage-overpayment", "chart": "bar-table", "tests": [{"label": "$250,000 bei 5%, 25 Jahre, $100 extra", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "$250,000 bei 5%, 25 Jahre, $500 extra", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000 bei 5%, 25 Jahre, keine Extra-Zahlung", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "Leere Eingabe: zusätzliche Zahlung leer gelassen", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr großer Wert: Darlehen von $999,999,999,999", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["loan", "rate", "Laufzeit", "extra"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "mortgage-overpayment", "chart": "bar-table", "tests": [{"label": "$250,000 bei 5%, 25 Jahre, $100 extra", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "$250,000 bei 5%, 25 Jahre, $500 extra", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000 bei 5%, 25 Jahre, keine Extra-Zahlung", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "Leere Eingabe: zusätzliche Zahlung leer gelassen", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr großer Wert: Darlehen von $999,999,999,999", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["loan", "rate", "term", "extra"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

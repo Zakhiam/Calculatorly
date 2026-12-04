@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
         <div class="result" id="result">$7.25</div>
-        <div class="result-sentence" id="sentence">ক্যালিফোর্নিয়ায় $100.00 কেনাকাটায় মূল বিক্রয় কর হলো $7.25, তাই মোট হলো $107.25। কাউন্টি আর শহরের কর আরও যোগ করতে পারে।</div>
+        <div class="result-sentence" id="sentence">একটি $100.00 কেনাকাটা California মূল বিক্রয় কর $7.25, তাই মোট $107.25। কাউন্টি এবং শহরের কর আরও যোগ হতে পারে।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,22 +129,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: দিতে হবে এমন মোটের মধ্যে মূল বিক্রয় কর">
+      <div class="bar" role="img" id="bar" aria-label="মোট প্রদেয় অর্থের মধ্যে মূল বিক্রয় করের বার">
         <div class="seg-a" style="width:6.76%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">মূল বিক্রয় কর: $7.25</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">করের আগের দাম: $100.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">করের আগে দাম: $100.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">আপনার হিসাবের অংশ</th><th scope="col" class="num">মান</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>করের আগের দাম</td><td class="num">$100.00</td></tr>
-            <tr><td>ক্যালিফোর্নিয়ায় মূল হার</td><td class="num">7.250%</td></tr>
+            <tr><td>করের আগে দাম</td><td class="num">$100.00</td></tr>
+            <tr><td>মূল হার California</td><td class="num">7.250%</td></tr>
             <tr><td>মূল বিক্রয় কর (আপনার ফলাফল)</td><td class="num">$7.25</td></tr>
-            <tr><td>দিতে হবে মোট</td><td class="num">$107.25</td></tr>
+            <tr><td>মোট প্রদেয়</td><td class="num">$107.25</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, টাকা হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "ক্যালিফোর্নিয়ায় $100 (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "টেক্সাসে $200 (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "ওরেগনে $100 (বিক্রয় কর নেই)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "কানাডার অন্টারিওতে $100 (13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "খালি লেখা: দাম খালি রাখা হয়েছে", "inputs": {"price": "", "state": "ca"}, "expect_state": "খালি", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}], "fields": ["price", "state"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "ক্যালিফোর্নিয়ায় $100 (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "টেক্সাসে $200 (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "ওরেগনে $100 (বিক্রয় কর নেই)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "কানাডার অন্টারিওতে $100 (13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "খালি লেখা: দাম খালি রাখা হয়েছে", "inputs": {"price": "", "state": "ca"}, "expect_state": "empty", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}], "fields": ["price", "state"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

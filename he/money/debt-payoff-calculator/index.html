@@ -108,8 +108,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
-        <div class="result" id="result">כדור שלג — 11 חודשים, ריבית של $614.09; מפולת — 11 חודשים, ריבית של $584.66</div>
-        <div class="result-sentence" id="sentence">סך חובות $10,000.00. סדר כדור שלג: חוב 3, חוב 1, חוב 2. סדר מפולת: חוב 1, חוב 3, חוב 2.</div>
+        <div class="result" id="result">כדור שלג: 11 חודשים, ריבית של $614.09. מפולת: 11 חודשים, ריבית של $584.66.</div>
+        <div class="result-sentence" id="sentence">חוב כולל $10,000.00. סדר Snowball: חוב 3, חוב 1, חוב 2. סדר Avalanche: חוב 1, חוב 3, חוב 2.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -149,26 +149,26 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את סך החוב של $10,000.00 מתוך החוב בתוספת ריבית מפולת">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את החוב הכולל $10,000.00 מתוך החוב ועוד ריבית Avalanche">
         <div class="seg-a" style="width:94.48%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">סך חובות: $10,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">ריבית מפולת: $584.66</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">חוב כולל: $10,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">ריבית Avalanche: $584.66</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>סך חובות</td><td class="num">$10,000.00</td></tr>
+            <tr><td>חוב כולל</td><td class="num">$10,000.00</td></tr>
             <tr><td>תשלום חודשי</td><td class="num">$1,000.00</td></tr>
-            <tr><td>חודשי כדור שלג</td><td class="num">11 חודשים</td></tr>
-            <tr><td>ריבית כדור שלג</td><td class="num">$614.09</td></tr>
-            <tr><td>חודשי מפולת</td><td class="num">11 חודשים</td></tr>
-            <tr><td>ריבית מפולת</td><td class="num">$584.66</td></tr>
-            <tr><td>סדר כדורי שלג</td><td class="num">חוב 3, חוב 1, חוב 2</td></tr>
-            <tr><td>צו מפולת שלגים</td><td class="num">חוב 1, חוב 3, חוב 2</td></tr>
+            <tr><td>חודשי Snowball</td><td class="num">11 חודשים</td></tr>
+            <tr><td>ריבית Snowball</td><td class="num">$614.09</td></tr>
+            <tr><td>חודשי Avalanche</td><td class="num">11 חודשים</td></tr>
+            <tr><td>ריבית Avalanche</td><td class="num">$584.66</td></tr>
+            <tr><td>סדר Snowball</td><td class="num">חוב 3, חוב 1, חוב 2</td></tr>
+            <tr><td>סדר Avalanche</td><td class="num">חוב 1, חוב 3, חוב 2</td></tr>
           </tbody>
         </table>
       </div>
@@ -250,7 +250,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, ב-Money hub, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "פירעון חובות", "chart": "בר", "tests": [{"label": "חובות של $3,000 ב-20%, $5,000 ב-10%, $2,000 ב-15%, $1,000 לחודש", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "כדור שלג — 11 חודשים, ריבית של $614.09; מפולת — 11 חודשים, ריבית של $584.66"}, {"label": "חובות של $1,000 ב-5% ו-$2,000 ב-25%, $500 לחודש", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "כדור שלג — 7 חודשים, ריבית של $211.02; מפולת — 7 חודשים, ריבית של $135.04"}, {"label": "תשלום קטן מדי: $50 לחודש על $5,000 ב-20%", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "לא בתוקף", "expect_text": "התשלום אינו מכסה את הריבית החודשית, כך שהחובות לעולם אינם נופלים"}, {"label": "קלט ריק: תיבת התשלום החודשית נותרה ריקה", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "ריק", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "חובות גדולים מאוד: $999,999,999,999 ב-12% ו-$500,000,000,000 ב-8%", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "כדור שלג: 154 חודשים, $1,477,698,345,013.24 ריבית. מפולת: 125 חודשים, ריבית של $884,107,241,256.08"}], "fields": ["תשלום", "איזון 1", "שיעור1", "איזון2", "שיעור2", "איזון 3", "שיעור3"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "בר", "tests": [{"label": "חובות של $3,000 ב-20%, $5,000 ב-10%, $2,000 ב-15%, $1,000 לחודש", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "כדור שלג: 11 חודשים, ריבית של $614.09. מפולת: 11 חודשים, ריבית של $584.66."}, {"label": "חובות של $1,000 ב-5% ו-$2,000 ב-25%, $500 לחודש", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "כדור שלג: 7 חודשים, ריבית של $211.02. מפולת: 7 חודשים, ריבית של $135.04."}, {"label": "תשלום קטן מדי: $50 לחודש על $5,000 ב-20%", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "invalid", "expect_text": "התשלום אינו מכסה את הריבית החודשית, כך שהחובות לעולם אינם נופלים"}, {"label": "קלט ריק: תיבת התשלום החודשית נותרה ריקה", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "empty", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "חובות גדולים מאוד: $999,999,999,999 ב-12% ו-$500,000,000,000 ב-8%", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "כדור שלג: 154 חודשים, ריבית של $1,477,698,345,013.24. מפולת: 125 חודשים, ריבית של $884,107,241,256.08."}], "fields": ["payment", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

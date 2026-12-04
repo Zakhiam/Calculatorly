@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">23:15</div>
-        <div class="result-sentence" id="sentence">Para gumising ng 07:00 pagkatapos ng 5 sleep cycle na 90 minuto, matulog ng 23:15. Para sa 6 cycle, matulog ng 21:45, at para sa 4 cycle, ng 00:45.</div>
+        <div class="result-sentence" id="sentence">Para gumising nang 07:00 pagkatapos ng 5 sleep cycle na 90 minuto, matulog nang 23:15. Para sa 6 na siklo, matulog nang 21:45, at para sa 4 na siklo sa 00:45.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,23 +129,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng 7.5 oras ng tulog sa 9 na oras">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng 7.5 oras ng tulog mula sa 9 na oras">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Pinakamahusay na oras ng pagtulog (5 cycles, 7.5 oras): 23:15</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">6 cycles (9 oras): 21:45 | 4 cycles (6 oras): 00:45</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Pinakamahusay na oras ng pagtulog (5 siklo, 7.5 oras): 23:15</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">6 na siklo (9 na oras): 21:45  |  4 na siklo (6 na oras): 00:45</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Oras ng paggising</td><td class="num">07:00</td></tr>
+            <tr><td>Wake time</td><td class="num">07:00</td></tr>
             <tr><td>Mga minuto para makatulog</td><td class="num">15</td></tr>
-            <tr><td>Oras ng pagtulog para sa 6 cycles (9 na oras)</td><td class="num">21:45</td></tr>
-            <tr><td>Oras ng pagtulog para sa 5 cycles (7.5 oras, ang iyong resulta)</td><td class="num">23:15</td></tr>
-            <tr><td>Oras ng pagtulog para sa 4 cycles (6 na oras)</td><td class="num">00:45</td></tr>
+            <tr><td>Oras ng pagtulog para sa 6 na siklo (9 na oras)</td><td class="num">21:45</td></tr>
+            <tr><td>Oras ng pagtulog para sa 5 siklo (7.5 oras, ang iyong resulta)</td><td class="num">23:15</td></tr>
+            <tr><td>Oras ng pagtulog para sa 4 na siklo (6 na oras)</td><td class="num">00:45</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Health and Fitness hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "Gising 07:00, 15 minuto para makatulog", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Gising 06:00, 30 minuto para makatulog", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Gising 08:30, walang oras para makatulog", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Bakanteng input: blangko ang oras ng paggising", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "bakante", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking halaga: 999 minuto para makatulog", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "Ang mga minuto para makatulog ay dapat nasa pagitan ng 0 at 120."}], "fields": ["wake", "fall_asleep"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "Gising 07:00, 15 minuto para makatulog", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Gising 06:00, 30 minuto para makatulog", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Gising 08:30, walang oras para makatulog", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Bakanteng input: blangko ang oras ng paggising", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "empty", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking halaga: 999 minuto para makatulog", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "Ang mga minuto para makatulog ay dapat nasa pagitan ng 0 at 120."}], "fields": ["wake", "fall_asleep"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

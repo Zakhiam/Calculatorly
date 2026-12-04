@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">$341,841.20</div>
-        <div class="result-sentence" id="sentence">Khoản trả hàng tháng lớn nhất $1,566.67 hỗ trợ khoản vay $291,841.20; với tiền đặt cọc $50,000.00 của bạn giá cao nhất là $341,841.20.</div>
+        <div class="result-sentence" id="sentence">Khoản trả hàng tháng lớn nhất $1,566.67 hỗ trợ khoản vay $291,841.20; với $50,000.00 tiền đặt cọc giá cao nhất là $341,841.20.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -157,7 +157,7 @@
             <tr><td>28% thu nhập hàng tháng</td><td class="num">$1,866.67</td></tr>
             <tr><td>Khoản trả hàng tháng lớn nhất (sau nợ)</td><td class="num">$1,566.67</td></tr>
             <tr><td>Khoản vay lớn nhất</td><td class="num">$291,841.20</td></tr>
-            <tr><td>Tiền đặt cọc</td><td class="num">$50,000.00</td></tr>
+            <tr><td>Deposit</td><td class="num">$50,000.00</td></tr>
             <tr><td>Giá nhà cao nhất</td><td class="num">$341,841.20</td></tr>
           </tbody>
         </table>
@@ -240,7 +240,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Tiền bạc, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "house-affordability", "chart": "thanh", "tests": [{"label": "Thu nhập $80,000, tiền đặt cọc $50,000, nợ $300, 5%, 30 năm", "inputs": {"income": "80000", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect": "$341,841.20"}, {"label": "Thu nhập $120,000, tiền đặt cọc $20,000, không nợ, 6%, 30 năm", "inputs": {"income": "120000", "deposit": "20000", "debts": "0", "rate": "6", "years": "30"}, "expect": "$487,016.52"}, {"label": "Thu nhập $60,000, tiền đặt cọc $10,000, nợ $1,200, 5%, 30 năm", "inputs": {"income": "60000", "deposit": "10000", "debts": "1200", "rate": "5", "years": "30"}, "expect": "$47,256.32"}, {"label": "Nhập trống: ô thu nhập bị bỏ trống", "inputs": {"income": "", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect_state": "trống", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Thu nhập rất lớn: $1,000,000,000 mỗi năm", "inputs": {"income": "1000000000", "deposit": "50000000", "debts": "0", "rate": "5", "years": "30"}, "expect": "$4,396,571,064.41"}], "fields": ["thu nhập", "tiền đặt cọc", "các khoản nợ", "mức", "năm"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "house-affordability", "chart": "thanh", "tests": [{"label": "Thu nhập $80,000, tiền đặt cọc $50,000, nợ $300, 5%, 30 năm", "inputs": {"income": "80000", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect": "$341,841.20"}, {"label": "Thu nhập $120,000, tiền đặt cọc $20,000, không nợ, 6%, 30 năm", "inputs": {"income": "120000", "deposit": "20000", "debts": "0", "rate": "6", "years": "30"}, "expect": "$487,016.52"}, {"label": "Thu nhập $60,000, tiền đặt cọc $10,000, nợ $1,200, 5%, 30 năm", "inputs": {"income": "60000", "deposit": "10000", "debts": "1200", "rate": "5", "years": "30"}, "expect": "$47,256.32"}, {"label": "Nhập trống: ô thu nhập bị bỏ trống", "inputs": {"income": "", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect_state": "empty", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Thu nhập rất lớn: $1,000,000,000 mỗi năm", "inputs": {"income": "1000000000", "deposit": "50000000", "debts": "0", "rate": "5", "years": "30"}, "expect": "$4,396,571,064.41"}], "fields": ["income", "deposit", "debts", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

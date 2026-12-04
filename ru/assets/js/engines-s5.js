@@ -14,13 +14,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("NZD", r.value),
-sentenceText: "Ваша зарплата на руки — " + fmtMoney("NZD", r.value) + "  в год (" + fmtMoney("NZD", r.monthly) +
-"  в месяц) при зарплате " + fmtMoney("NZD", r.salary) + "  после подоходного налога и сбора ACC для работников."
+sentenceText: "Ваша зарплата на руки — " + fmtMoney("NZD", r.value) + " в год (" + fmtMoney("NZD", r.monthly) +
+" в месяц) при зарплате " + fmtMoney("NZD", r.salary) + " после подоходного налога и сбора ACC для работников."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Зарплата на руки: " + fmtMoney("NZD", r.value);
 ctx.legendB.textContent = "Подоходный налог и сбор ACC сняты: " + fmtMoney("NZD", r.salary - r.value);
-ctx.bar.setAttribute("aria-label", "Полоса показывает зарплату на руки " + fmtMoney("NZD", r.value) + "  из зарплаты " + fmtMoney("NZD", r.salary));
+ctx.bar.setAttribute("aria-label", "Полоса показывает зарплату на руки " + fmtMoney("NZD", r.value) + " из зарплаты " + fmtMoney("NZD", r.salary));
 renderTable(ctx.breakBody, [
 ["Зарплата брутто", fmtMoney("NZD", r.salary)],
 ["Подоходный налог", "\u2212" + fmtMoney("NZD", r.tax)],
@@ -45,13 +45,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("NZD", r.value),
-sentenceText: "Ваш подоходный налог — " + fmtMoney("NZD", r.value) + "  в год при зарплате " + fmtMoney("NZD", r.salary) +
-"  , посчитанный без заявленных вычетов. Сбор ACC не включён."
+sentenceText: "Ваш подоходный налог — " + fmtMoney("NZD", r.value) + " в год при зарплате " + fmtMoney("NZD", r.salary) +
+" , посчитанный без заявленных вычетов. Сбор ACC не включён."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Подоходный налог: " + fmtMoney("NZD", r.value);
 ctx.legendB.textContent = "Самая низкая ставка: 10.5% до NZ$15,600";
-ctx.bar.setAttribute("aria-label", "Полоса показывает подоходный налог " + fmtMoney("NZD", r.value) + "  из зарплаты " + fmtMoney("NZD", r.salary));
+ctx.bar.setAttribute("aria-label", "Полоса показывает подоходный налог " + fmtMoney("NZD", r.value) + " из зарплаты " + fmtMoney("NZD", r.salary));
 renderTable(ctx.breakBody, [
 ["Зарплата брутто", fmtMoney("NZD", r.salary)],
 ["Самая низкая ставка налога", "10.5% до NZ$15,600"],
@@ -79,13 +79,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("EUR", r.value),
-sentenceText: "Ваша зарплата на руки — " + fmtMoney("EUR", r.value) + "  в год (" + fmtMoney("EUR", r.monthly) +
-"  в месяц) при зарплате " + fmtMoney("EUR", r.salary) + "  после подоходного налога, универсального социального сбора и PRSI."
+sentenceText: "Ваша зарплата на руки — " + fmtMoney("EUR", r.value) + " в год (" + fmtMoney("EUR", r.monthly) +
+" в месяц) при зарплате " + fmtMoney("EUR", r.salary) + " после подоходного налога, универсального социального сбора и PRSI."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Зарплата на руки: " + fmtMoney("EUR", r.value);
 ctx.legendB.textContent = "Подоходный налог, USC и PRSI сняты: " + fmtMoney("EUR", r.salary - r.value);
-ctx.bar.setAttribute("aria-label", "Полоса показывает зарплату на руки " + fmtMoney("EUR", r.value) + "  из зарплаты " + fmtMoney("EUR", r.salary));
+ctx.bar.setAttribute("aria-label", "Полоса показывает зарплату на руки " + fmtMoney("EUR", r.value) + " из зарплаты " + fmtMoney("EUR", r.salary));
 renderTable(ctx.breakBody, [
 ["Зарплата брутто", fmtMoney("EUR", r.salary)],
 ["Подоходный налог", "\u2212" + fmtMoney("EUR", r.tax)],
@@ -111,13 +111,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("EUR", r.value),
-sentenceText: "Ваш подоходный налог — " + fmtMoney("EUR", r.value) + "  в год при зарплате " + fmtMoney("EUR", r.salary) +
-"  , посчитанный со стандартными налоговыми кредитами. Универсальный социальный сбор и PRSI не включены."
+sentenceText: "Ваш подоходный налог — " + fmtMoney("EUR", r.value) + " в год при зарплате " + fmtMoney("EUR", r.salary) +
+" , посчитанный со стандартными налоговыми кредитами. Универсальный социальный сбор и PRSI не включены."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Подоходный налог: " + fmtMoney("EUR", r.value);
 ctx.legendB.textContent = "Налоговые кредиты: €4,000.00";
-ctx.bar.setAttribute("aria-label", "Полоса показывает подоходный налог " + fmtMoney("EUR", r.value) + "  из зарплаты " + fmtMoney("EUR", r.salary));
+ctx.bar.setAttribute("aria-label", "Полоса показывает подоходный налог " + fmtMoney("EUR", r.value) + " из зарплаты " + fmtMoney("EUR", r.salary));
 renderTable(ctx.breakBody, [
 ["Зарплата брутто", fmtMoney("EUR", r.salary)],
 ["Налоговые кредиты", "€4,000.00"],
@@ -145,13 +145,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("EUR", r.value),
-sentenceText: "Ваша зарплата на руки — " + fmtMoney("EUR", r.value) + "  в год (" + fmtMoney("EUR", r.monthly) +
-"  в месяц) при зарплате " + fmtMoney("EUR", r.salary) + "  после подоходного налога, надбавки солидарности и социального страхования, в налоговом классе I."
+sentenceText: "Ваша зарплата на руки — " + fmtMoney("EUR", r.value) + " в год (" + fmtMoney("EUR", r.monthly) +
+" в месяц) при зарплате " + fmtMoney("EUR", r.salary) + " после подоходного налога, надбавки солидарности и социального страхования, в налоговом классе I."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Зарплата на руки: " + fmtMoney("EUR", r.value);
 ctx.legendB.textContent = "Подоходный налог, надбавка и социальное страхование сняты: " + fmtMoney("EUR", r.salary - r.value);
-ctx.bar.setAttribute("aria-label", "Полоса показывает зарплату на руки " + fmtMoney("EUR", r.value) + "  из зарплаты " + fmtMoney("EUR", r.salary));
+ctx.bar.setAttribute("aria-label", "Полоса показывает зарплату на руки " + fmtMoney("EUR", r.value) + " из зарплаты " + fmtMoney("EUR", r.salary));
 renderTable(ctx.breakBody, [
 ["Зарплата брутто", fmtMoney("EUR", r.salary)],
 ["Подоходный налог", "\u2212" + fmtMoney("EUR", r.tax)],
@@ -177,13 +177,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("EUR", r.value),
-sentenceText: "Ваш подоходный налог — " + fmtMoney("EUR", r.value) + "  в год при зарплате " + fmtMoney("EUR", r.salary) +
-"  , посчитанный после базового минимума и минимума рабочих расходов. Социальное страхование и надбавка солидарности не включены."
+sentenceText: "Ваш подоходный налог — " + fmtMoney("EUR", r.value) + " в год при зарплате " + fmtMoney("EUR", r.salary) +
+" , посчитанный после базового минимума и минимума рабочих расходов. Социальное страхование и надбавка солидарности не включены."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Подоходный налог: " + fmtMoney("EUR", r.value);
 ctx.legendB.textContent = "Необлагаемый минимум: €12,348";
-ctx.bar.setAttribute("aria-label", "Полоса показывает подоходный налог " + fmtMoney("EUR", r.value) + "  из зарплаты " + fmtMoney("EUR", r.salary));
+ctx.bar.setAttribute("aria-label", "Полоса показывает подоходный налог " + fmtMoney("EUR", r.value) + " из зарплаты " + fmtMoney("EUR", r.salary));
 renderTable(ctx.breakBody, [
 ["Зарплата брутто", fmtMoney("EUR", r.salary)],
 ["Базовый минимум (Grundfreibetrag)", "€12,348"],
@@ -210,13 +210,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("SGD", r.value),
-sentenceText: "Ваша зарплата на руки — " + fmtMoney("SGD", r.value) + "  в год (" + fmtMoney("SGD", r.monthly) +
-"  в месяц) при зарплате " + fmtMoney("SGD", r.salary) + "  после вашего взноса CPF и подоходного налога."
+sentenceText: "Ваша зарплата на руки — " + fmtMoney("SGD", r.value) + " в год (" + fmtMoney("SGD", r.monthly) +
+" в месяц) при зарплате " + fmtMoney("SGD", r.salary) + " после вашего взноса CPF и подоходного налога."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Зарплата на руки: " + fmtMoney("SGD", r.value);
 ctx.legendB.textContent = "CPF и подоходный налог сняты: " + fmtMoney("SGD", r.salary - r.value);
-ctx.bar.setAttribute("aria-label", "Полоса показывает зарплату на руки " + fmtMoney("SGD", r.value) + "  из зарплаты " + fmtMoney("SGD", r.salary));
+ctx.bar.setAttribute("aria-label", "Полоса показывает зарплату на руки " + fmtMoney("SGD", r.value) + " из зарплаты " + fmtMoney("SGD", r.salary));
 renderTable(ctx.breakBody, [
 ["Зарплата брутто", fmtMoney("SGD", r.salary)],
 ["Взнос CPF", "\u2212" + fmtMoney("SGD", r.cpf)],
@@ -241,13 +241,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("SGD", r.value),
-sentenceText: "Ваш подоходный налог — " + fmtMoney("SGD", r.value) + "  в год при зарплате " + fmtMoney("SGD", r.salary) +
-"  , посчитанный с вашего налогооблагаемого дохода (зарплата минус CPF). Никакие другие льготы не заявлены."
+sentenceText: "Ваш подоходный налог — " + fmtMoney("SGD", r.value) + " в год при зарплате " + fmtMoney("SGD", r.salary) +
+" , посчитанный с вашего налогооблагаемого дохода (зарплата минус CPF). Никакие другие льготы не заявлены."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Подоходный налог: " + fmtMoney("SGD", r.value);
 ctx.legendB.textContent = "Необлагаемая ступень: 0% до S$20,000";
-ctx.bar.setAttribute("aria-label", "Полоса показывает подоходный налог " + fmtMoney("SGD", r.value) + "  из зарплаты " + fmtMoney("SGD", r.salary));
+ctx.bar.setAttribute("aria-label", "Полоса показывает подоходный налог " + fmtMoney("SGD", r.value) + " из зарплаты " + fmtMoney("SGD", r.salary));
 renderTable(ctx.breakBody, [
 ["Зарплата брутто", fmtMoney("SGD", r.salary)],
 ["Первая ступень (0%)", "S$20,000"],

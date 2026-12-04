@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">1,024.0000</div>
-        <div class="result-sentence" id="sentence">2.00 potenssiin 10.00 on 1,024.0000.</div>
+        <div class="result-sentence" id="sentence">2.00 korotettuna potenssiin 10.00 1,024.0000.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,23 +129,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tuloksesi, piirrettynä</h2>
       <p>Tämä palkki ja taulukko piirretään yllä kirjoittamistasi luvuista. Muuta lukua, niin ne muuttuvat sen mukana.</p>
-      <div class="bar" role="img" id="bar" aria-label="Palkki näyttää tuloksen, rajattuna 100:aan">
+      <div class="bar" role="img" id="bar" aria-label="Palkki näyttää tuloksen, rajattuna 100:een">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Tulos: 1,024.0000</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Näytetään katettuna 100:aan</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Näytetään rajattuna 100:een</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Osa laskustasi</th><th scope="col" class="num">Arvo</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Kantaluku</td><td class="num">2.00</td></tr>
-            <tr><td>Eksponentti</td><td class="num">10.00</td></tr>
-            <tr><td>Tulos</td><td class="num">1,024.0000</td></tr>
-            <tr><td>Kantaluvun neliö</td><td class="num">4.0000</td></tr>
-            <tr><td>Kantaluvun neliöjuuri</td><td class="num">1.4142</td></tr>
+            <tr><td>Base</td><td class="num">2.00</td></tr>
+            <tr><td>Exponent</td><td class="num">10.00</td></tr>
+            <tr><td>Result</td><td class="num">1,024.0000</td></tr>
+            <tr><td>Kannan neliö</td><td class="num">4.0000</td></tr>
+            <tr><td>Kannan neliöjuuri</td><td class="num">1.4142</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Matematiikka-keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "eksponentti", "chart": "eksponentti", "tests": [{"label": "2 potenssiin 10", "inputs": {"a": "2", "b": "10"}, "expect": "1,024.0000"}, {"label": "5 potenssiin 3", "inputs": {"a": "5", "b": "3"}, "expect": "125.0000"}, {"label": "Neliöjuuritarkistus: 9 korotettuna 0.5:een", "inputs": {"a": "9", "b": "0.5"}, "expect": "3.0000"}, {"label": "Negatiivinen eksponentti: 2 potenssiin -2", "inputs": {"a": "2", "b": "-2"}, "expect": "0.2500"}, {"label": "Ei määritelty: 0 potenssiin 0", "inputs": {"a": "0", "b": "0"}, "expect_state": "virhe", "expect_text": "Selkeä viesti: 0 potenssiin 0 ei ole määritelty"}], "fields": ["a", "b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "exponent", "chart": "eksponentti", "tests": [{"label": "2 potenssiin 10", "inputs": {"a": "2", "b": "10"}, "expect": "1,024.0000"}, {"label": "5 potenssiin 3", "inputs": {"a": "5", "b": "3"}, "expect": "125.0000"}, {"label": "Neliöjuuritarkistus: 9 korotettuna 0.5:een", "inputs": {"a": "9", "b": "0.5"}, "expect": "3.0000"}, {"label": "Negatiivinen eksponentti: 2 potenssiin -2", "inputs": {"a": "2", "b": "-2"}, "expect": "0.2500"}, {"label": "Ei määritelty: 0 potenssiin 0", "inputs": {"a": "0", "b": "0"}, "expect_state": "error", "expect_text": "Selkeä viesti: 0 potenssiin 0 ei ole määritelty"}], "fields": ["a", "b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

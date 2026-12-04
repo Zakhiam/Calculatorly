@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">11. listopadu 2026</div>
-        <div class="result-sentence" id="sentence">Odhadovaný termín porodu je 11. listopadu 2026, 280 dnů po prvním dni poslední periody. Toto je pouze odhad, ne lékařská rada.</div>
+        <div class="result-sentence" id="sentence">Odhadovaný termín porodu je 11. listopadu 2026, 280 dnů po prvním dni poslední menstruace. Toto je pouze odhad, ne lékařská rada.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -125,7 +125,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující uplynulé týdny ze 40 týdnů">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující uplynulé týdny ze 40 týdnů">
         <div class="seg-a" style="width:99.64%"></div>
         <div class="seg-b"></div>
       </div>
@@ -138,11 +138,11 @@
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
             <tr><td>První den poslední menstruace</td><td class="num">4. února 2026</td></tr>
-            <tr><td>vyšetření ve 12. týdnu (přibližně)</td><td class="num">29. dubna 2026</td></tr>
-            <tr><td>vyšetření ve 20. týdnu (přibližně)</td><td class="num">24. června 2026</td></tr>
+            <tr><td>Vyšetření ve 12. týdnu (přibližně)</td><td class="num">29. dubna 2026</td></tr>
+            <tr><td>Vyšetření ve 20. týdnu (přibližně)</td><td class="num">24. června 2026</td></tr>
             <tr><td>Konec prvního trimestru (13 týdnů, 6 dnů)</td><td class="num">12. května 2026</td></tr>
-            <tr><td>Druhý trimestr končí (27 týdnů, 6 dní)</td><td class="num">18. srpna 2026</td></tr>
-            <tr><td>Plná doba (37 týdnů)</td><td class="num">21. října 2026</td></tr>
+            <tr><td>Konec druhého trimestru (27 týdnů, 6 dnů)</td><td class="num">18. srpna 2026</td></tr>
+            <tr><td>Donošené (37 týdnů)</td><td class="num">21. října 2026</td></tr>
             <tr><td>Odhadovaný termín porodu (váš výsledek)</td><td class="num">11. listopadu 2026</td></tr>
           </tbody>
         </table>
@@ -185,6 +185,10 @@
         <li><a href="/cs/health/water-intake-calculator/">Kalkulačka příjmu vody<span class="d">Denní příjem vody z váhy a aktivity.</span><span class="u mono">calculatorly.online/health/water-intake-calculator/</span></a></li>
         <li><a href="/cs/health/sleep-calculator/">Kalkulačka spánku<span class="d">Nejlepší časy ke spánku a probuzení.</span><span class="u mono">calculatorly.online/health/sleep-calculator/</span></a></li>
         <li><a href="/cs/health/steps-to-calories-calculator/">Kalkulačka kroků ke kaloriím<span class="d">Kalorie spálené z kroků a tělesné váhy.</span><span class="u mono">calculatorly.online/health/steps-to-calories-calculator/</span></a></li>
+        <li><a href="/cs/health/conception-calculator/">Kalkulačka početí<span class="d">Nejpravděpodobnější datum početí z poslední menstruace, termínu porodu nebo vyšetření.</span><span class="u mono">calculatorly.online/health/conception-calculator/</span></a></li>
+      
+        <li><a href="/cs/health/baby-age-calculator/">Kalkulačka věku miminka<span class="d">Přesný věk v letech, měsících a dnech, s dalším milníkem.</span><span class="u mono">calculatorly.online/health/baby-age-calculator/</span></a></li>
+        <li><a href="/cs/health/baby-names/">Jména pro miminka<span class="d">Jména pro holčičky, chlapečky a vzácná jména s významy, v jednom centru.</span><span class="u mono">calculatorly.online/health/baby-names/</span></a></li>
       </ul>
     </section>
 
@@ -225,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Zdraví a fitness, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pregnancy-planner", "chart": "bar-table", "tests": [{"label": "Poslední menstruace 4. února 2026", "inputs": {"lmp": "2026-02-04"}, "expect": "11. listopadu 2026"}, {"label": "Poslední menstruace 1. ledna 2026", "inputs": {"lmp": "2026-01-01"}, "expect": "8. října 2026"}, {"label": "Poslední menstruace 25. prosince 2025", "inputs": {"lmp": "2025-12-25"}, "expect": "1. října 2026"}, {"label": "Prázdný vstup: datum nevyplněno", "inputs": {"lmp": ""}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Datum v budoucnosti", "inputs": {"lmp": "2099-06-01"}, "expect_state": "range", "expect_text": "První den poslední periody nemůže být v budoucnosti."}], "fields": ["lmp"]}</script>
+    <script type="application/json" id="tool-config">{"tool":"pregnancy-planner","chart":"bar-table","tests":[{"label":"Poslední menstruace 4. února 2026","inputs":{"lmp":"2026-02-04"},"expect":"11. listopadu 2026"},{"label":"Poslední menstruace 1. ledna 2026","inputs":{"lmp":"2026-01-01"},"expect":"8. října 2026"},{"label":"Poslední menstruace 25. prosince 2025","inputs":{"lmp":"2025-12-25"},"expect":"1. října 2026"},{"label":"Prázdný vstup: datum nevyplněno","inputs":{"lmp":""},"expect_state":"empty","expect_text":"Výzva, žádný výsledek, žádný NaN"},{"label":"Datum v budoucnosti","inputs":{"lmp":"2099-06-01"},"expect_state":"range","expect_text":"První den poslední periody nemůže být v budoucnosti."}],"fields":["lmp"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

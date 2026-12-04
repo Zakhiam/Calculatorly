@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">36 let, 4 měsíce, 27 dnů</div>
-        <div class="result-sentence" id="sentence">Váš věk je 36 let, 4 měsíce, 27 dnů — to je celkem 13,298 dnů.</div>
+        <div class="result-sentence" id="sentence">Váš věk je 36 let, 4 měsíce, 27 dnů — that is 13,298 dnů celkem.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,22 +129,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující věk v letech 36 na stupnici do 100">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující věk v letech 36 na stupnici do 100">
         <div class="seg-a" style="width:36%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Věk: 36 let, 4 měsíce, 27 dnů</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Celkem prožitých dnů: 13,298</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Celkový počet prožitých dnů: 13,298</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Věk (váš výsledek)</td><td class="num">36 let, 4 měsíce, 27 dnů</td></tr>
-            <tr><td>Celkové měsíce</td><td class="num">436</td></tr>
-            <tr><td>Celkové týdny</td><td class="num">1,899</td></tr>
-            <tr><td>Celkové dny</td><td class="num">13,298</td></tr>
+            <tr><td>Celkový počet měsíců</td><td class="num">436</td></tr>
+            <tr><td>Celkový počet týdnů</td><td class="num">1,899</td></tr>
+            <tr><td>Celkový počet dnů</td><td class="num">13,298</td></tr>
           </tbody>
         </table>
       </div>
@@ -225,7 +225,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Datum a čas, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "věk", "chart": "bar-table", "tests": [{"label": "Věk: narozen 15. června 1990, měřeno 11. listopadu 2026", "inputs": {"dob": "1990-06-15", "asof": "2026-11-11"}, "expect": "36 let, 4 měsíce, 27 dnů"}, {"label": "Věk: narozen 1. ledna 2000, měřeno 11. listopadu 2026", "inputs": {"dob": "2000-01-01", "asof": "2026-11-11"}, "expect": "26 let, 10 měsíců, 10 dnů"}, {"label": "Věk: narozen 15. června 1990, měřeno 15. června 2026 (přesné narozeniny)", "inputs": {"dob": "1990-06-15", "asof": "2026-06-15"}, "expect": "36 let, 0 měsíců, 0 dnů"}, {"label": "Prázdný vstup: políčko s datem narození nevyplněno", "inputs": {"dob": "", "asof": "2026-11-11"}, "expect_state": "prázdné", "expect_text": "Stát: prázdný"}, {"label": "Datum narození po datu měření: narozen 2027, měřeno v 2026", "inputs": {"dob": "2027-01-01", "asof": "2026-11-11"}, "expect_state": "neplatný", "expect_text": "Datum narození po datu měření, žádný výsledek"}], "fields": ["dob", "asof"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "age", "chart": "bar-table", "tests": [{"label": "Věk: narozen 15. června 1990, měřeno 11. listopadu 2026", "inputs": {"dob": "1990-06-15", "asof": "2026-11-11"}, "expect": "36 let, 4 měsíce, 27 dnů"}, {"label": "Věk: narozen 1. ledna 2000, měřeno 11. listopadu 2026", "inputs": {"dob": "2000-01-01", "asof": "2026-11-11"}, "expect": "26 let, 10 měsíců, 10 dnů"}, {"label": "Věk: narozen 15. června 1990, měřeno 15. června 2026 (přesné narozeniny)", "inputs": {"dob": "1990-06-15", "asof": "2026-06-15"}, "expect": "36 let, 0 měsíců, 0 dnů"}, {"label": "Prázdný vstup: políčko s datem narození nevyplněno", "inputs": {"dob": "", "asof": "2026-11-11"}, "expect_state": "empty", "expect_text": "Stát: prázdný"}, {"label": "Datum narození po datu měření: narozen 2027, měřeno v 2026", "inputs": {"dob": "2027-01-01", "asof": "2026-11-11"}, "expect_state": "invalid", "expect_text": "Datum narození po datu měření, žádný výsledek"}], "fields": ["dob", "asof"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

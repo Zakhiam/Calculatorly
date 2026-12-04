@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">22.9</div>
-        <div class="result-sentence" id="sentence">Tu IMC es 22.9 (un peso saludable). El IMC es solo una guía — no mide por sí solo la grasa corporal, el músculo ni la salud.</div>
+        <div class="result-sentence" id="sentence">Tu IMC es 22.9 (un peso saludable). BMI is a guide only — it does not measure body fat, muscle or health on its own.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -145,10 +145,10 @@
         <table>
           <thead><tr><th scope="col">Parte de tu suma</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Peso</td><td class="num">70.0 kg</td></tr>
-            <tr><td>Altura</td><td class="num">175.0 cm</td></tr>
+            <tr><td>Weight</td><td class="num">70.0 kg</td></tr>
+            <tr><td>Height</td><td class="num">175.0 cm</td></tr>
             <tr><td>IMC (tu resultado)</td><td class="num">22.9</td></tr>
-            <tr><td>Categoría</td><td class="num">un peso saludable</td></tr>
+            <tr><td>Category</td><td class="num">un peso saludable</td></tr>
             <tr><td>Rango de peso saludable para tu altura</td><td class="num">56.7 a 76.3 kg</td></tr>
           </tbody>
         </table>
@@ -190,6 +190,7 @@
         <li><a href="../../guides/bmi-guide/">Aprende cómo: guía de IMC: qué significa tu índice de masa corporal<span class="d">Aprende qué significa el IMC, cómo funciona la fórmula y qué dice tu resultado sobre el peso para la altura.</span><span class="u mono">calculatorly.online/guides/bmi-guide/</span></a></li>
         <li><a href="/es/health/bmr-calculator/">Calculadora de TMB<span class="d">Calcula tu tasa metabólica basal, las calorías que quemas en reposo.</span><span class="u mono">calculatorly.online/health/bmr-calculator/</span></a></li>
         <li><a href="/es/health/calorie-tdee-calculator/">Calculadora de calorías TDEE<span class="d">Calcula tus necesidades diarias de calorías (TDEE) según el nivel de actividad.</span><span class="u mono">calculatorly.online/health/calorie-tdee-calculator/</span></a></li>
+        <li><a href="/es/health/child-bmi-calculator/">Calculadora de IMC infantil<span class="d">El percentil de IMC de un niño en las tablas de crecimiento de los CDC, de 2 a 20 años.</span><span class="u mono">calculatorly.online/health/child-bmi-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -230,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de salud y forma física, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "bmi", "chart": "bar-table", "tests": [{"label": "IMC: 70 kg con 175 cm", "inputs": {"weight": "70", "height": "175", "units": "metric"}, "expect": "22.9"}, {"label": "IMC: 154 lb con 69 in", "inputs": {"weight": "154", "height": "69", "units": "imperial"}, "expect": "22.7"}, {"label": "IMC: 50 kg con 160 cm", "inputs": {"weight": "50", "height": "160", "units": "metric"}, "expect": "19.5"}, {"label": "Entrada vacía: la casilla de peso en blanco", "inputs": {"weight": "", "height": "175", "units": "metric"}, "expect_state": "vacío", "expect_text": "Estado: vacío"}, {"label": "Fuera de rango: altura de 300 cm", "inputs": {"weight": "70", "height": "300", "units": "metric"}, "expect_state": "invalid", "expect_text": "Altura fuera de rango, sin resultado"}], "fields": ["weight", "altura", "unidades"]}</script>
+    <script type="application/json" id="tool-config">{"tool":"bmi","chart":"bar-table","tests":[{"label":"IMC: 70 kg con 175 cm","inputs":{"weight":"70","height":"175","units":"metric"},"expect":"22.9"},{"label":"IMC: 154 lb con 69 in","inputs":{"weight":"154","height":"69","units":"imperial"},"expect":"22.7"},{"label":"IMC: 50 kg con 160 cm","inputs":{"weight":"50","height":"160","units":"metric"},"expect":"19.5"},{"label":"Entrada vacía: la casilla de peso en blanco","inputs":{"weight":"","height":"175","units":"metric"},"expect_state":"empty","expect_text":"Estado: vacío"},{"label":"Fuera de rango: altura de 300 cm","inputs":{"weight":"70","height":"300","units":"metric"},"expect_state":"invalid","expect_text":"Altura fuera de rango, sin resultado"}],"fields":["weight","height","units"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

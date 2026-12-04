@@ -129,7 +129,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Disemak ✓</div>
         <div class="result-label">Keputusan</div>
         <div class="result" id="result">37.50 jam</div>
-        <div class="result-sentence" id="sentence">Minggu ini: 37.50 jam kesemuanya, termasuk 0.00 jam kerja lebih masa, pada $25.00 sejam — gaji $937.50.</div>
+        <div class="result-sentence" id="sentence">Minggu ini: 37.50 jam secara keseluruhan, termasuk 0.00 jam kerja lebih masa, pada $25.00 an hour — pay $937.50.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -170,23 +170,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Keputusan anda, dilukis</h2>
       <p>Bar dan jadual ini dilukis daripada nombor yang anda taip di atas. Ubah nombor dan ia berubah bersamanya.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar menunjukkan jumlah jam berbanding minggu 40 jam">
+      <div class="bar" role="img" id="bar" aria-label="Bar menunjukkan jumlah jam berbanding seminggu 40 jam">
         <div class="seg-a" style="width:93.75%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Jumlah jam: 37.50</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Jam berbanding minggu 40 jam</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Jam berbanding seminggu 40 jam</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Sebahagian daripada jumlah anda</th><th scope="col" class="num">Nilai</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Isnin</td><td class="num">7.50</td></tr>
-            <tr><td>Selasa</td><td class="num">7.50</td></tr>
-            <tr><td>Rabu</td><td class="num">7.50</td></tr>
-            <tr><td>Khamis</td><td class="num">7.50</td></tr>
-            <tr><td>Jumaat</td><td class="num">7.50</td></tr>
+            <tr><td>Monday</td><td class="num">7.50</td></tr>
+            <tr><td>Tuesday</td><td class="num">7.50</td></tr>
+            <tr><td>Wednesday</td><td class="num">7.50</td></tr>
+            <tr><td>Thursday</td><td class="num">7.50</td></tr>
+            <tr><td>Friday</td><td class="num">7.50</td></tr>
             <tr><td>Jumlah jam</td><td class="num">37.50</td></tr>
             <tr><td>Jam kerja lebih masa</td><td class="num">0.00</td></tr>
             <tr><td>Kadar sejam</td><td class="num">$25.00</td></tr>
@@ -270,7 +270,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Tarikh dan Masa, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time-card", "chart": "time-card", "tests": [{"label": "09:00-17:00, rehat 30 minit, $25.00 sejam", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect": "37.50 jam"}, {"label": "08:00-18:00, rehat 60 minit, $20.00 sejam (minggu kerja lebih masa)", "inputs": {"mon_in": "08:00", "mon_out": "18:00", "tue_in": "08:00", "tue_out": "18:00", "wed_in": "08:00", "wed_out": "18:00", "thu_in": "08:00", "thu_out": "18:00", "fri_in": "08:00", "fri_out": "18:00", "brk": "60", "rate": "20"}, "expect": "45.00 jam"}, {"label": "Hari pendek: 09:00-13:00, tiada rehat, $15.00 sejam", "inputs": {"mon_in": "09:00", "mon_out": "13:00", "tue_in": "09:00", "tue_out": "13:00", "wed_in": "09:00", "wed_out": "13:00", "thu_in": "09:00", "thu_out": "13:00", "fri_in": "09:00", "fri_out": "13:00", "brk": "0", "rate": "15"}, "expect": "20.00 jam"}, {"label": "Kadar gaji sifar: 09:00-17:00, rehat 30 minit, $0.00 sejam", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "0"}, "expect": "37.50 jam"}, {"label": "Masa keluar sebelum masa masuk pada hari Isnin", "inputs": {"mon_in": "17:00", "mon_out": "09:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect_state": "ralat", "expect_text": "Mesej jelas: masa keluar mestilah selepas masa masuk pada hari Isnin"}], "fields": ["mon_in", "mon_out", "tue_in", "tue_out", "wed_in", "wed_out", "thu_in", "thu_out", "fri_in", "fri_out", "brk", "kadar"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time-card", "chart": "time-card", "tests": [{"label": "09:00-17:00, rehat 30 minit, $25.00 sejam", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect": "37.50 jam"}, {"label": "08:00-18:00, rehat 60 minit, $20.00 sejam (minggu kerja lebih masa)", "inputs": {"mon_in": "08:00", "mon_out": "18:00", "tue_in": "08:00", "tue_out": "18:00", "wed_in": "08:00", "wed_out": "18:00", "thu_in": "08:00", "thu_out": "18:00", "fri_in": "08:00", "fri_out": "18:00", "brk": "60", "rate": "20"}, "expect": "45.00 jam"}, {"label": "Hari pendek: 09:00-13:00, tiada rehat, $15.00 sejam", "inputs": {"mon_in": "09:00", "mon_out": "13:00", "tue_in": "09:00", "tue_out": "13:00", "wed_in": "09:00", "wed_out": "13:00", "thu_in": "09:00", "thu_out": "13:00", "fri_in": "09:00", "fri_out": "13:00", "brk": "0", "rate": "15"}, "expect": "20.00 jam"}, {"label": "Kadar gaji sifar: 09:00-17:00, rehat 30 minit, $0.00 sejam", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "0"}, "expect": "37.50 jam"}, {"label": "Masa keluar sebelum masa masuk pada hari Isnin", "inputs": {"mon_in": "17:00", "mon_out": "09:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect_state": "error", "expect_text": "Mesej jelas: masa keluar mestilah selepas masa masuk pada hari Isnin"}], "fields": ["mon_in", "mon_out", "tue_in", "tue_out", "wed_in", "wed_out", "thu_in", "thu_out", "fri_in", "fri_out", "brk", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

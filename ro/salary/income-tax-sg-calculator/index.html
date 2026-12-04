@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificat ✓</div>
         <div class="result-label">Rezultat</div>
         <div class="result" id="result">S$1,110.00</div>
-        <div class="result-sentence" id="sentence">Impozitul tău pe venit este de S$1,110.00 pe an pe un salariu de S$60,000.00, calculat pe venitul tău impozabil (salariul minus CPF). Nu sunt revendicate alte scutiri.</div>
+        <div class="result-sentence" id="sentence">Impozitul tău pe venit este S$1,110.00 pe an pe un salariu de S$60,000.00, calculat pe venitul tău impozabil (salariul minus CPF). Nu sunt revendicate alte scutiri.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,13 +130,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Rezultatul tău, desenat</h2>
       <p>Această bară și acest tabel sunt desenate din numerele pe care le-ai tastat de mai sus. Schimbă un număr și se schimbă odată cu el.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bară care arată impozitul pe venit S$1,110.00 din salariul S$60,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Bară care arată impozitul pe venit S$1,110.00 din salariu S$60,000.00">
         <div class="seg-a" style="width:1.85%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Impozitul pe venit: S$1,110.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Banda scutită de impozit: 0% până la S$20,000</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Banda fără impozit: 0% până la S$20,000</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -146,7 +146,7 @@
             <tr><td>Prima bandă (0%)</td><td class="num">S$20,000</td></tr>
             <tr><td>Impozitul pe venit (rezultatul tău)</td><td class="num">S$1,110.00</td></tr>
             <tr><td>Impozitul pe venit pe lună</td><td class="num">S$92.50</td></tr>
-            <tr><td>Cota efectivă de impozit</td><td class="num">1.85%</td></tr>
+            <tr><td>Rata efectivă de impozit</td><td class="num">1.85%</td></tr>
           </tbody>
         </table>
       </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Salariu și impozite, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-sg", "chart": "bar-table", "tests": [{"label": "Impozitul pe venit: S$60,000 în 2026", "inputs": {"salary": "60000"}, "expect": "S$1,110.00"}, {"label": "Impozitul pe venit: S$120,000 în 2026", "inputs": {"salary": "120000"}, "expect": "S$5,742.00"}, {"label": "Impozitul pe venit: S$30,000 în 2026", "inputs": {"salary": "30000"}, "expect": "S$80.00"}, {"label": "Intrare goală: caseta salariului lăsată goală", "inputs": {"salary": ""}, "expect_state": "gol", "expect_text": "Statul: gol"}, {"label": "Valoare foarte mare: S$999,999,999,999 în 2026", "inputs": {"salary": "999999999999"}, "expect": "S$239,999,954,541.76"}], "fields": ["salariu"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-sg", "chart": "bar-table", "tests": [{"label": "Impozitul pe venit: S$60,000 în 2026", "inputs": {"salary": "60000"}, "expect": "S$1,110.00"}, {"label": "Impozitul pe venit: S$120,000 în 2026", "inputs": {"salary": "120000"}, "expect": "S$5,742.00"}, {"label": "Impozitul pe venit: S$30,000 în 2026", "inputs": {"salary": "30000"}, "expect": "S$80.00"}, {"label": "Intrare goală: caseta salariului lăsată goală", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Statul: gol"}, {"label": "Valoare foarte mare: S$999,999,999,999 în 2026", "inputs": {"salary": "999999999999"}, "expect": "S$239,999,954,541.76"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">Saatte $60.00</div>
-        <div class="result-sentence" id="sentence">1,200.00 faturalandırılabilir saatte $72,000.00'ı karşılamak için saatte $60.00 alın.</div>
+        <div class="result-sentence" id="sentence">Karşılamak için: $72,000.00 1,200.00 faturalandırılabilir saat, ücret $60.00 saatte.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: karşılanacak yıllık toplamdan hedef gelir">
+      <div class="bar" role="img" id="bar" aria-label="Karşılanacak yıllık toplam üzerinden hedef geliri gösteren çubuk">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
@@ -149,7 +149,7 @@
             <tr><td>Yıllık iş maliyetleri</td><td class="num">$12,000.00</td></tr>
             <tr><td>Karşılanacak yıllık toplam</td><td class="num">$72,000.00</td></tr>
             <tr><td>Faturalandırılabilir saatler</td><td class="num">1,200.00</td></tr>
-            <tr><td>Saatlik oran (sonucunuz)</td><td class="num">Saatte $60.00</td></tr>
+            <tr><td>Saatlik ücret (sonucunuz)</td><td class="num">$60.00 saatte</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Maaş ve Vergi merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "$60,000 gelir, $12,000 maliyet, 1,200 saat", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "Saatte $60.00"}, {"label": "$80,000 gelir, $10,000 maliyet, 1,500 saat", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "Saatte $60.00"}, {"label": "$50,000 gelir, $5,000 maliyet, 1,000 saat", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "Saatte $55.00"}, {"label": "Boş girdi: faturalandırılabilir saatler boş bırakıldı", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Sıfır faturalandırılabilir saat", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "sıfır", "expect_text": "Sıfıra bölünemez."}], "fields": ["maaş", "maliyetler", "hours"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "$60,000 gelir, $12,000 maliyet, 1,200 saat", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "Saatte $60.00"}, {"label": "$80,000 gelir, $10,000 maliyet, 1,500 saat", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "Saatte $60.00"}, {"label": "$50,000 gelir, $5,000 maliyet, 1,000 saat", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "Saatte $55.00"}, {"label": "Boş girdi: faturalandırılabilir saatler boş bırakıldı", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Sıfır faturalandırılabilir saat", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "zero", "expect_text": "Sıfıra bölünemez."}], "fields": ["salary", "costs", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

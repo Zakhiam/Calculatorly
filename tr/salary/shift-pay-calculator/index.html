@@ -105,7 +105,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">$280.00</div>
-        <div class="result-sentence" id="sentence">Gündüz ücreti $160.00 + gece ücreti $120.00 + hafta sonu ücreti $0.00 = vardiya için $280.00.</div>
+        <div class="result-sentence" id="sentence">Gündüz ücreti $160.00 + gece ücreti $120.00 + hafta sonu ücreti $0.00 = $280.00 vardiya için.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -145,7 +145,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: toplam vardiya ücretinden gündüz ücreti">
+      <div class="bar" role="img" id="bar" aria-label="Toplam vardiya ücreti üzerinden gündüz ücretini gösteren çubuk">
         <div class="seg-a" style="width:57.14%"></div>
         <div class="seg-b"></div>
       </div>
@@ -242,7 +242,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Maaş ve Vergi merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "shift-pay", "chart": "bar-table", "tests": [{"label": "$20 ile 8 gündüz saati, $30 ile 4 gece saati", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$280.00"}, {"label": "Yalnızca gündüz işi: $20 ile 8 saat", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$160.00"}, {"label": "Yalnızca hafta sonu: $40 ile 5 saat", "inputs": {"day_hours": "0", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "5", "weekend_rate": "40"}, "expect": "$200.00"}, {"label": "Boş girdi: gündüz oranı boş bırakıldı", "inputs": {"day_hours": "8", "day_rate": "", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük değer: 999,999,999,999 gündüz saati", "inputs": {"day_hours": "999999999999", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$19,999,999,999,980.00"}], "fields": ["day_hours", "day_rate", "night_hours", "night_rate", "weekend_hours", "weekend_rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "shift-pay", "chart": "bar-table", "tests": [{"label": "$20 ile 8 gündüz saati, $30 ile 4 gece saati", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$280.00"}, {"label": "Yalnızca gündüz işi: $20 ile 8 saat", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$160.00"}, {"label": "Yalnızca hafta sonu: $40 ile 5 saat", "inputs": {"day_hours": "0", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "5", "weekend_rate": "40"}, "expect": "$200.00"}, {"label": "Boş girdi: gündüz oranı boş bırakıldı", "inputs": {"day_hours": "8", "day_rate": "", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük değer: 999,999,999,999 gündüz saati", "inputs": {"day_hours": "999999999999", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$19,999,999,999,980.00"}], "fields": ["day_hours", "day_rate", "night_hours", "night_rate", "weekend_hours", "weekend_rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">4 virkedager</div>
-        <div class="result-sentence" id="sentence">Fra 2. november 2026 til 6. november 2026 er det 5 virkedager, og med 1 fridag er det 4 virkedager.</div>
+        <div class="result-sentence" id="sentence">Fra 2 November 2026 til 6 November 2026 det finnes 5 virkedager, og med 1 helligdag tatt av det er 4 virkedager.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar som viser arbeidsdagene utenfor virkedagene">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser arbeidsdagene av virkedagene">
         <div class="seg-a" style="width:80%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,8 +145,8 @@
         <table>
           <thead><tr><th scope="col">En del av summen din</th><th scope="col" class="num">Verdi</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Startdato</td><td class="num">2. november 2026</td></tr>
-            <tr><td>Sluttdato</td><td class="num">6. november 2026</td></tr>
+            <tr><td>Startdato</td><td class="num">2 November 2026</td></tr>
+            <tr><td>Sluttdato</td><td class="num">6 November 2026</td></tr>
             <tr><td>Totalt antall dager (begge ender regnet)</td><td class="num">5</td></tr>
             <tr><td>Helgedager</td><td class="num">0</td></tr>
             <tr><td>Virkedager</td><td class="num">5</td></tr>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Date and Time-hubben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "arbeidsdager-mellom", "chart": "bar-bord", "tests": [{"label": "2. til 6. november 2026, 1 helligdag", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "1"}, "expect": "4 virkedager"}, {"label": "2. til 6. november 2026, ingen helligdager", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "0"}, "expect": "5 virkedager"}, {"label": "Lørdag 7. til søndag 8. november 2026, ingen helligdager", "inputs": {"start": "2026-11-07", "end": "2026-11-08", "holidays": "0"}, "expect": "0 virkedager"}, {"label": "Tom inndata: sluttdatoen er tom", "inputs": {"start": "2026-11-02", "end": "", "holidays": "1"}, "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Flere helligdager enn virkedager", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "9"}, "expect_state": "periode", "expect_text": "Helligdager kan ikke være mer enn virkedagene i området."}], "fields": ["start", "slutt", "helligdager"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "working-days-between", "chart": "bar-bord", "tests": [{"label": "2. til 6. november 2026, 1 helligdag", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "1"}, "expect": "4 virkedager"}, {"label": "2. til 6. november 2026, ingen helligdager", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "0"}, "expect": "5 virkedager"}, {"label": "Lørdag 7. til søndag 8. november 2026, ingen helligdager", "inputs": {"start": "2026-11-07", "end": "2026-11-08", "holidays": "0"}, "expect": "0 virkedager"}, {"label": "Tom inndata: sluttdatoen er tom", "inputs": {"start": "2026-11-02", "end": "", "holidays": "1"}, "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Flere helligdager enn virkedager", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "9"}, "expect_state": "range", "expect_text": "Helligdager kan ikke være mer enn virkedagene i området."}], "fields": ["start", "end", "holidays"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

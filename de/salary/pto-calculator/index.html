@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">12.50 Tage</div>
-        <div class="result-sentence" id="sentence">Mit 130.00 von 260.00 geleisteten Arbeitstagen haben Sie 12.50 Tage Ihrer 25.00-tägigen Freistellung verdient.</div>
+        <div class="result-sentence" id="sentence">Mit 130.00 von 260.00 Arbeitstage geleistet, Sie haben verdient 12.50 Tage Ihrer 25.00-Tage-Freistellung.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die verdienten Tage vom Jahresanspruch">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die verdienten Tage von der Jahresfreistellung">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,7 +145,7 @@
         <table>
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Jahresfreistellung</td><td class="num">25.00 Tage</td></tr>
+            <tr><td>Jährliche Freistellung</td><td class="num">25.00 Tage</td></tr>
             <tr><td>Geleistete Arbeitstage</td><td class="num">130.00</td></tr>
             <tr><td>Arbeitstage im Jahr</td><td class="num">260.00</td></tr>
             <tr><td>Verdiente Tage (Ihr Ergebnis)</td><td class="num">12.50 Tage</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Gehalt und Steuern“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 Tage, 130 von 260 Tagen erledigt", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 Tage"}, {"label": "20 Tage, 65 von 260 Tagen erledigt", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 Tage"}, {"label": "28 Tage, volles Jahr erledigt", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 Tage"}, {"label": "Leere Eingabe: Freibetrag leer gelassen", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Mehr gearbeitete Tage als im Jahr", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "Gearbeitete Tage dürfen nicht mehr sein als die Arbeitstage im Jahr."}], "fields": ["Freibetrag", "gearbeitet", "year_days"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 Tage, 130 von 260 Tagen erledigt", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 Tage"}, {"label": "20 Tage, 65 von 260 Tagen erledigt", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 Tage"}, {"label": "28 Tage, volles Jahr erledigt", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 Tage"}, {"label": "Leere Eingabe: Freibetrag leer gelassen", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Mehr gearbeitete Tage als im Jahr", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "Gearbeitete Tage dürfen nicht mehr sein als die Arbeitstage im Jahr."}], "fields": ["allowance", "worked", "year_days"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

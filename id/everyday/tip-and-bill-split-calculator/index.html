@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Dicentang ✓</div>
         <div class="result-label">Hasil</div>
         <div class="result" id="result">23.00</div>
-        <div class="result-sentence" id="sentence">Masing-masing dari 3 orang membayar 23.00: tagihan 60.00 ditambah tip 9.00 (15.00%) adalah 69.00 secara total, dalam mata uang Anda sendiri.</div>
+        <div class="result-sentence" id="sentence">Masing-masing 3 orang membayar 23.00: tagihan sebesar 60.00 ditambah tip sebesar 9.00 (15.00%) adalah 69.00 total, dalam mata uang Anda sendiri.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -145,7 +145,7 @@
         <table>
           <thead><tr><th scope="col">Bagian dari jumlah Anda</th><th scope="col" class="num">Nilai</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Tagihan</td><td class="num">60.00</td></tr>
+            <tr><td>Bill</td><td class="num">60.00</td></tr>
             <tr><td>Tip (15.00%)</td><td class="num">9.00</td></tr>
             <tr><td>Total yang harus dibayar</td><td class="num">69.00</td></tr>
             <tr><td>Jumlah orang</td><td class="num">3</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rencana untuk alat ini:</strong> satu halaman saja, di hub Sehari-hari, dibangun dari templat bersama tanpa pustaka dan tanpa server. Item keamanan yang membutuhkan server (login, basis data, aturan kata sandi) adalah N/A — ini adalah halaman statis tanpa login dan tanpa data yang disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Tagihan 60, tip 15%, 3 orang", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Tagihan 100, tip 20%, 4 orang", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Tagihan 45, tanpa tip, 1 orang", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Masukan kosong: kotak tagihan dibiarkan kosong", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "empty", "expect_text": "Negara bagian: kosong"}, {"label": "Nol orang: tagihan 60, tip 15%, 0 orang", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "Orang tidak boleh nol, tanpa hasil"}], "fields": ["tagihan", "tip", "people"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Tagihan 60, tip 15%, 3 orang", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Tagihan 100, tip 20%, 4 orang", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Tagihan 45, tanpa tip, 1 orang", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Masukan kosong: kotak tagihan dibiarkan kosong", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "empty", "expect_text": "Negara bagian: kosong"}, {"label": "Nol orang: tagihan 60, tip 15%, 0 orang", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "Orang tidak boleh nol, tanpa hasil"}], "fields": ["bill", "tip", "people"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

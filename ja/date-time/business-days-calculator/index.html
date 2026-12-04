@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">営業日5日</div>
-        <div class="result-sentence" id="sentence">2026年11月2日から2026年11月6日までは合計5日で、週末の日は0日なので、5営業日になります。</div>
+        <div class="result-sentence" id="sentence">から 2 November 2026 へ 6 November 2026 あります 5 日の合計、 0 のうち週末の日があり、残りは 5 営業日。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,20 +129,20 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：合計日数のうち営業日">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：合計日数のうちの営業日">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">営業日：5</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">週末の日：0</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">営業日： 5</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">週末の日： 0</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>開始日</td><td class="num">2026年11月2日</td></tr>
-            <tr><td>終了日</td><td class="num">2026年11月6日</td></tr>
+            <tr><td>開始日</td><td class="num">2 November 2026</td></tr>
+            <tr><td>終了日</td><td class="num">6 November 2026</td></tr>
             <tr><td>合計日数（両端を含む）</td><td class="num">5</td></tr>
             <tr><td>週末の日</td><td class="num">0</td></tr>
             <tr><td>営業日（あなたの結果）</td><td class="num">5</td></tr>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 日付と時刻のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "business-days", "chart": "bar-table", "tests": [{"label": "2026年11月2日月曜日から2026年11月6日金曜日まで", "inputs": {"start": "2026-11-02", "end": "2026-11-06"}, "expect": "営業日5日"}, {"label": "2026年11月7日土曜日から2026年11月8日日曜日まで", "inputs": {"start": "2026-11-07", "end": "2026-11-08"}, "expect": "営業日0日"}, {"label": "2026年11月9日月曜日から2026年11月13日金曜日まで", "inputs": {"start": "2026-11-09", "end": "2026-11-13"}, "expect": "営業日5日"}, {"label": "空の入力：終了日が空欄です", "inputs": {"start": "2026-11-02", "end": ""}, "expect_state": "空", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "終了日より後の開始日", "inputs": {"start": "2026-11-06", "end": "2026-11-02"}, "expect_state": "range", "expect_text": "開始日が終了日より後です。"}], "fields": ["start", "終了"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "business-days", "chart": "bar-table", "tests": [{"label": "2026年11月2日月曜日から2026年11月6日金曜日まで", "inputs": {"start": "2026-11-02", "end": "2026-11-06"}, "expect": "営業日5日"}, {"label": "2026年11月7日土曜日から2026年11月8日日曜日まで", "inputs": {"start": "2026-11-07", "end": "2026-11-08"}, "expect": "営業日0日"}, {"label": "2026年11月9日月曜日から2026年11月13日金曜日まで", "inputs": {"start": "2026-11-09", "end": "2026-11-13"}, "expect": "営業日5日"}, {"label": "空の入力：終了日が空欄です", "inputs": {"start": "2026-11-02", "end": ""}, "expect_state": "empty", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "終了日より後の開始日", "inputs": {"start": "2026-11-06", "end": "2026-11-02"}, "expect_state": "range", "expect_text": "開始日が終了日より後です。"}], "fields": ["start", "end"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

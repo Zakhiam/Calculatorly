@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">09:00</div>
-        <div class="result-sentence" id="sentence">14:00 le 11 nov. 2026 à Europe/London, c'est 09:00 le 11 nov. 2026 à America/New_York (5 heures de moins).</div>
+        <div class="result-sentence" id="sentence">14:00 sur 11 Nov 2026 en Europe/London est 09:00 sur 11 Nov 2026 en America/New_York (5 hours behind).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -138,22 +138,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Votre résultat, en graphique</h2>
       <p>Cette barre et ce tableau sont établis à partir des chiffres que vous avez saisis ci-dessus. Changez un chiffre et ils changent avec lui.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barre montrant l&amp;#x27;heure du jour dans le nouveau fuseau">
+      <div class="bar" role="img" id="bar" aria-label="Barre montrant l'heure du jour dans le nouveau fuseau">
         <div class="seg-a" style="width:37.5%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Heure à America/New_York : 09:00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Heure du jour dans la nouvelle zone</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Heure à America/New_York: 09:00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Heure du jour dans le nouveau fuseau</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Date</td><td class="num">11 nov. 2026</td></tr>
+            <tr><td>Date</td><td class="num">11 Nov 2026</td></tr>
             <tr><td>Heure à Europe/London</td><td class="num">14:00</td></tr>
             <tr><td>Heure à America/New_York</td><td class="num">09:00</td></tr>
-            <tr><td>Différence</td><td class="num">5 heures de moins</td></tr>
+            <tr><td>Difference</td><td class="num">5 hours behind</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Date et heure, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time-zone", "chart": "time-zone", "tests": [{"label": "14:00 à Londres le 11 nov. 2026 → New York", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 à Londres le 11 juin 2026 → New York", "inputs": {"date": "2026-06-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 à Tokyo le 11 nov. 2026 → Londres", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Asia/Tokyo", "to": "Europe/London"}, "expect": "05:00"}, {"label": "12:00 à Sydney le 15 janv. 2026 → Los Angeles", "inputs": {"date": "2026-01-15", "time": "12:00", "frm": "Australia/Sydney", "to": "America/Los_Angeles"}, "expect": "17:00"}, {"label": "Heure invalide : 25:00 n'est pas une heure", "inputs": {"date": "2026-11-11", "time": "25:00", "frm": "Europe/London", "to": "America/New_York"}, "expect_state": "erreur", "expect_text": "Message clair : l'heure doit être au format HH:MM, heures 00-23"}], "fields": ["date", "temps", "frm", "à"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time-zone", "chart": "time-zone", "tests": [{"label": "14:00 à Londres le 11 nov. 2026 → New York", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 à Londres le 11 juin 2026 → New York", "inputs": {"date": "2026-06-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 à Tokyo le 11 nov. 2026 → Londres", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Asia/Tokyo", "to": "Europe/London"}, "expect": "05:00"}, {"label": "12:00 à Sydney le 15 janv. 2026 → Los Angeles", "inputs": {"date": "2026-01-15", "time": "12:00", "frm": "Australia/Sydney", "to": "America/Los_Angeles"}, "expect": "17:00"}, {"label": "Heure invalide : 25:00 n'est pas une heure", "inputs": {"date": "2026-11-11", "time": "25:00", "frm": "Europe/London", "to": "America/New_York"}, "expect_state": "error", "expect_text": "Message clair : l'heure doit être au format HH:MM, heures 00-23"}], "fields": ["date", "time", "frm", "to"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">7.33 liter</div>
-        <div class="result-sentence" id="sentence">For 40.00 m² med 2.00 strøk trenger du 7.33 liter maling, som er 2 bokser á 5 liter.</div>
+        <div class="result-sentence" id="sentence">For 40.00 m² med 2.00 strøk du trenger 7.33 liter maling, som er 2 bokser på 5 liter.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -150,7 +150,7 @@
           <thead><tr><th scope="col">En del av summen din</th><th scope="col" class="num">Verdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Veggområde</td><td class="num">40.00 m²</td></tr>
-            <tr><td>Frakker</td><td class="num">2.00</td></tr>
+            <tr><td>Coats</td><td class="num">2.00</td></tr>
             <tr><td>Maling for ett strøk</td><td class="num">3.33 liter</td></tr>
             <tr><td>Maling nødvendig (resultatet ditt)</td><td class="num">7.33 liter</td></tr>
             <tr><td>Trenger 5-liters bokser</td><td class="num">2</td></tr>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Home and DIY-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "maling", "chart": "bar-bord", "tests": [{"label": "40 m², 2 strøk, 12 m² per liter, 10 % avfall", "inputs": {"area": "40", "coats": "2", "coverage": "12", "waste": "10"}, "expect": "7.33 liter"}, {"label": "24 m², 1 strøk, 12 m² per liter, uten avfall", "inputs": {"area": "24", "coats": "1", "coverage": "12", "waste": "0"}, "expect": "2.00 liter"}, {"label": "100 m², 2 strøk, 10 m² per liter, 10 % avfall", "inputs": {"area": "100", "coats": "2", "coverage": "10", "waste": "10"}, "expect": "22.00 liter"}, {"label": "Tomt inndata: området er tomt", "inputs": {"area": "", "coats": "2", "coverage": "12", "waste": "10"}, "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Null dekning per liter", "inputs": {"area": "40", "coats": "2", "coverage": "0", "waste": "10"}, "expect_state": "null", "expect_text": "Kan ikke dele på null."}], "fields": ["område", "strøk", "dekning", "avfall"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "paint", "chart": "bar-bord", "tests": [{"label": "40 m², 2 strøk, 12 m² per liter, 10 % avfall", "inputs": {"area": "40", "coats": "2", "coverage": "12", "waste": "10"}, "expect": "7.33 liter"}, {"label": "24 m², 1 strøk, 12 m² per liter, uten avfall", "inputs": {"area": "24", "coats": "1", "coverage": "12", "waste": "0"}, "expect": "2.00 liter"}, {"label": "100 m², 2 strøk, 10 m² per liter, 10 % avfall", "inputs": {"area": "100", "coats": "2", "coverage": "10", "waste": "10"}, "expect": "22.00 liter"}, {"label": "Tomt inndata: området er tomt", "inputs": {"area": "", "coats": "2", "coverage": "12", "waste": "10"}, "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Null dekning per liter", "inputs": {"area": "40", "coats": "2", "coverage": "0", "waste": "10"}, "expect_state": "zero", "expect_text": "Kan ikke dele på null."}], "fields": ["area", "coats", "coverage", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

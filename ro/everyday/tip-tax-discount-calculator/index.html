@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificat ✓</div>
         <div class="result-label">Rezultat</div>
         <div class="result" id="result">$111.78</div>
-        <div class="result-sentence" id="sentence">După o reducere de $10.00, o taxă de $7.20 și un bacșiș de $14.58, totalul este $111.78.</div>
+        <div class="result-sentence" id="sentence">După un $10.00 reducere, $7.20 impozit și un $14.58 bacșiș, totalul este $111.78.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -152,8 +152,8 @@
             <tr><td>Prețul înainte de reducere</td><td class="num">$100.00</td></tr>
             <tr><td>Reducere (10.00%)</td><td class="num">−$10.00</td></tr>
             <tr><td>Prețul după reducere</td><td class="num">$90.00</td></tr>
-            <tr><td>Impozit</td><td class="num">$7.20</td></tr>
-            <tr><td>Bacșiș</td><td class="num">$14.58</td></tr>
+            <tr><td>Tax</td><td class="num">$7.20</td></tr>
+            <tr><td>Tip</td><td class="num">$14.58</td></tr>
             <tr><td>Totalul final (rezultatul tău)</td><td class="num">$111.78</td></tr>
           </tbody>
         </table>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Zilnic, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "bară", "tests": [{"label": "$100 cu reducere 10%, taxă 8%, bacșiș 15%", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "$50 fără reducere, taxă 20%, bacșiș 10%", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "$80 cu reducere 25%, fără taxă, fără bacșiș", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "Intrare goală: caseta prețului lăsată goală", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "gol", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Preț foarte mare: $999,999,999,999 cu 10%, 8%, 15%", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["price", "reducere", "tax", "tip"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "bară", "tests": [{"label": "$100 cu reducere 10%, taxă 8%, bacșiș 15%", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "$50 fără reducere, taxă 20%, bacșiș 10%", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "$80 cu reducere 25%, fără taxă, fără bacșiș", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "Intrare goală: caseta prețului lăsată goală", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "empty", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Preț foarte mare: $999,999,999,999 cu 10%, 8%, 15%", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["price", "discount", "tax", "tip"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

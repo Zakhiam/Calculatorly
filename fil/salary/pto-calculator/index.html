@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">12.50 araw</div>
-        <div class="result-sentence" id="sentence">Sa 130.00 sa 260.00 working day na nagawa, kumita ka na ng 12.50 araw mula sa iyong 25.00-araw na allowance.</div>
+        <div class="result-sentence" id="sentence">Na may 130.00 ng 260.00 araw ng trabaho na natapos, kumita ka na ng 12.50 araw ng iyong 25.00-araw na allowance.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng mga araw na nakuha sa taunang allowance">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng mga araw na kinita mula sa taunang allowance">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Mga araw na nakuha: 12.50</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Mga araw na natitira pang kitain: 12.50</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Mga araw na kinita: 12.50</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Mga araw na kailangan pang kitain: 12.50</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Taunang allowance</td><td class="num">25.00 araw</td></tr>
-            <tr><td>Mga araw ng trabaho na nagawa</td><td class="num">130.00</td></tr>
+            <tr><td>Mga araw ng trabaho na natapos</td><td class="num">130.00</td></tr>
             <tr><td>Mga araw ng trabaho sa taon</td><td class="num">260.00</td></tr>
-            <tr><td>Mga araw na nakuha (ang iyong resulta)</td><td class="num">12.50 araw</td></tr>
-            <tr><td>Mga araw na natitira pang kitain</td><td class="num">12.50 araw</td></tr>
+            <tr><td>Mga araw na kinita (ang iyong resulta)</td><td class="num">12.50 araw</td></tr>
+            <tr><td>Mga araw na kailangan pang kitain</td><td class="num">12.50 araw</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Salary and Tax hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 araw, 130 sa 260 araw ang tapos na", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 araw"}, {"label": "20 araw, 65 sa 260 araw ang tapos na", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 araw"}, {"label": "28 araw, buong taon ang tapos na", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 araw"}, {"label": "Bakanteng input: blangko ang allowance", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "bakante", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Higit pang mga araw na nagtrabaho kaysa sa taon", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "Hindi maaaring lumampas ang mga araw na nagtrabaho sa mga araw ng trabaho sa taon."}], "fields": ["allowance", "worked", "year_days"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 araw, 130 sa 260 araw ang tapos na", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 araw"}, {"label": "20 araw, 65 sa 260 araw ang tapos na", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 araw"}, {"label": "28 araw, buong taon ang tapos na", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 araw"}, {"label": "Bakanteng input: blangko ang allowance", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Higit pang mga araw na nagtrabaho kaysa sa taon", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "Hindi maaaring lumampas ang mga araw na nagtrabaho sa mga araw ng trabaho sa taon."}], "fields": ["allowance", "worked", "year_days"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">+25.00%</div>
-        <div class="result-sentence" id="sentence">Fra 80.00 til 100.00 er en stigning på 25.00 %.</div>
+        <div class="result-sentence" id="sentence">Fra 80.00 til 100.00 er en stigning af 25.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Matematik-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "percentage-increase-decrease", "chart": "ændring", "tests": [{"label": "Ændring fra 80 til 100", "a": "80", "b": "100", "expect": "+25.00 % stigning"}, {"label": "Ændring fra 100 til 80", "a": "100", "b": "80", "expect": "-20.00 % fald"}, {"label": "Tjek uden ændring: fra 60 til 60", "a": "60", "b": "60", "expect": "+0.00 % ingen ændring"}, {"label": "Nul-tjek: ændring fra 0 til 50", "a": "0", "b": "50", "expect_state": "nul", "expect_text": "Tydelig besked om “kan ikke dividere med nul”"}, {"label": "Tomt input: feltet for gammel værdi efterladt tomt", "a": "", "b": "100", "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}], "fields": ["a", "b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "percentage-increase-decrease", "chart": "ændring", "tests": [{"label": "Ændring fra 80 til 100", "a": "80", "b": "100", "expect": "+25.00% stigning"}, {"label": "Ændring fra 100 til 80", "a": "100", "b": "80", "expect": "-20.00% fald"}, {"label": "Tjek uden ændring: fra 60 til 60", "a": "60", "b": "60", "expect": "+0.00% ingen ændring"}, {"label": "Nul-tjek: ændring fra 0 til 50", "a": "0", "b": "50", "expect_state": "zero", "expect_text": "Tydelig besked om “kan ikke dividere med nul”"}, {"label": "Tomt input: feltet for gammel værdi efterladt tomt", "a": "", "b": "100", "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}], "fields": ["a", "b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

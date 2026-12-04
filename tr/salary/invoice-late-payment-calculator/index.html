@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">$32.88</div>
-        <div class="result-sentence" id="sentence">Yılda %8.00 ile 30 gün geç ödenen $5,000.00 tutarındaki bir fatura $32.88 faiz borçludur.</div>
+        <div class="result-sentence" id="sentence">A $5,000.00 fatura 8.00% yılda, ödenen 30 gün geç, borçlu: $32.88 faiz.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,12 +137,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: bir yıldan geç günler">
+      <div class="bar" role="img" id="bar" aria-label="Bir yıl üzerinden geciken günleri gösteren çubuk">
         <div class="seg-a" style="width:8.22%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Geç günler: 30</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Geciken günler: 30</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Faiz: $32.88</span></span>
       </div>
       <div class="table-scroll">
@@ -151,8 +151,8 @@
           <tbody id="break-body">
             <tr><td>Fatura tutarı</td><td class="num">$5,000.00</td></tr>
             <tr><td>Yıllık faiz oranı</td><td class="num">8.00%</td></tr>
-            <tr><td>Geç günler</td><td class="num">30</td></tr>
-            <tr><td>Borçlu olunan faiz (sonucunuz)</td><td class="num">$32.88</td></tr>
+            <tr><td>Geciken günler</td><td class="num">30</td></tr>
+            <tr><td>Borçlanılan faiz (sonucunuz)</td><td class="num">$32.88</td></tr>
             <tr><td>Ödenecek toplam (fatura + faiz)</td><td class="num">$5,032.88</td></tr>
           </tbody>
         </table>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Maaş ve Vergi merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "%8 ile $5,000, 30 gün gecikmeli", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "%10 ile $12,000, 90 gün gecikmeli", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Vade tarihinde ödendi: faiz yok", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Boş girdi: tutar boş bırakıldı", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Vade tarihinden önce ödendi", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "aralık", "expect_text": "Ödeme tarihi vade tarihinden öncedir; bu yüzden geç faiz borçlanılmaz."}], "fields": ["tutar", "oran", "vade", "ödendi"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "%8 ile $5,000, 30 gün gecikmeli", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "%10 ile $12,000, 90 gün gecikmeli", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Vade tarihinde ödendi: faiz yok", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Boş girdi: tutar boş bırakıldı", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Vade tarihinden önce ödendi", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "Ödeme tarihi vade tarihinden öncedir; bu yüzden geç faiz borçlanılmaz."}], "fields": ["amount", "rate", "due", "paid"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

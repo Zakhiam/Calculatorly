@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>जाँचा गया ✓</div>
         <div class="result-label">परिणाम</div>
         <div class="result" id="result">$32.88</div>
-        <div class="result-sentence" id="sentence">8.00% सालाना पर 30 दिन देर से भुगतान किए गए $5,000.00 के चालान पर $32.88 ब्याज बनता है।</div>
+        <div class="result-sentence" id="sentence">A $5,000.00 चालान पर 8.00% प्रति वर्ष, भुगतान 30 दिन देर, बकाया $32.88 ब्याज में।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>आपका परिणाम, चित्र में</h2>
       <p>यह बार और तालिका ऊपर डाली गई संख्याओं से बनाई गई हैं। कोई संख्या बदलें और वे उसके साथ बदल जाएँगी।</p>
-      <div class="bar" role="img" id="bar" aria-label="बार एक साल में से देर वाले दिन दिखाता है">
+      <div class="bar" role="img" id="bar" aria-label="एक वर्ष में से देर के दिन दिखाता बार">
         <div class="seg-a" style="width:8.22%"></div>
         <div class="seg-b"></div>
       </div>
@@ -152,8 +152,8 @@
             <tr><td>चालान राशि</td><td class="num">$5,000.00</td></tr>
             <tr><td>वार्षिक ब्याज दर</td><td class="num">8.00%</td></tr>
             <tr><td>देर के दिन</td><td class="num">30</td></tr>
-            <tr><td>देय ब्याज (आपका परिणाम)</td><td class="num">$32.88</td></tr>
-            <tr><td>भुगतान करने के लिए कुल (चालान + ब्याज)</td><td class="num">$5,032.88</td></tr>
+            <tr><td>बकाया ब्याज (आपका परिणाम)</td><td class="num">$32.88</td></tr>
+            <tr><td>भुगतान योग्य कुल (चालान + ब्याज)</td><td class="num">$5,032.88</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>इस टूल की योजना:</strong> सिर्फ़ एक पेज, वेतन और टैक्स हब में, साझा टेम्पलेट से बनाया गया, बिना लाइब्रेरी और बिना सर्वर। सुरक्षा चीज़ें जिनके लिए सर्वर चाहिए (लॉगिन, डेटाबेस, पासवर्ड नियम) N/A हैं — यह बिना लॉगिन और बिना सहेजे डेटा वाला स्थिर पेज है।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "8% पर $5,000, 30 दिन देर से", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "10% पर $12,000, 90 दिन देर से", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "नियत तारीख पर भुगतान किया गया: कोई ब्याज नहीं", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "खाली इनपुट: राशि खाली छोड़ी गई", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "प्रॉम्प्ट संदेश, कोई परिणाम नहीं, कोई NaN नहीं"}, {"label": "नियत तारीख से पहले भुगतान किया गया", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "भुगतान तिथि देय तिथि से पहले है, इसलिए कोई विलंब ब्याज नहीं देना है।"}], "fields": ["राशि", "rate", "due", "paid"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "8% पर $5,000, 30 दिन देर से", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "10% पर $12,000, 90 दिन देर से", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "नियत तारीख पर भुगतान किया गया: कोई ब्याज नहीं", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "खाली इनपुट: राशि खाली छोड़ी गई", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "प्रॉम्प्ट संदेश, कोई परिणाम नहीं, कोई NaN नहीं"}, {"label": "नियत तारीख से पहले भुगतान किया गया", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "भुगतान तिथि देय तिथि से पहले है, इसलिए कोई विलंब ब्याज नहीं देना है।"}], "fields": ["amount", "rate", "due", "paid"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

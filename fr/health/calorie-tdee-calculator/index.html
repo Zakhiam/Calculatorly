@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">2,556</div>
-        <div class="result-sentence" id="sentence">Votre besoin calorique quotidien (TDEE) est d'environ 2,556 calories par jour. C'est votre dépense au repos de 1,649 calories multipliée par un facteur d'activité de 1.55. Ce n'est qu'un guide, pas un régime.</div>
+        <div class="result-sentence" id="sentence">Votre besoin calorique quotidien (TDEE) est d'environ 2,556 calories par jour. C'est votre dépense au repos de 1,649 calories multipliées par un facteur d'activité de 1.55. Ce n'est qu'un guide, pas un régime.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -147,13 +147,13 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Calories quotidiennes (TDEE) : 2,556</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Brûlure au repos (métabolisme de base) : 1,649</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Dépense au repos (BMR) : 1,649</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Brûlure au repos (métabolisme de base)</td><td class="num">1,649 calories par jour</td></tr>
+            <tr><td>Dépense au repos (BMR)</td><td class="num">1,649 calories par jour</td></tr>
             <tr><td>Facteur d'activité</td><td class="num">1.55</td></tr>
             <tr><td>Calories quotidiennes, TDEE (votre résultat)</td><td class="num">2,556 calories par jour</td></tr>
             <tr><td>Pour perdre environ un demi-kilo par semaine</td><td class="num">2,056 calories par jour</td></tr>
@@ -198,6 +198,7 @@
         <li><a href="../../guides/bmr-tdee-guide/">Apprenez comment : Guide du métabolisme de base et du TDEE : dépense au repos et calories quotidiennes<span class="d">Apprenez comment la dépense au repos et le besoin quotidien en calories sont calculés, et comment l'activité change la réponse.</span><span class="u mono">calculatorly.online/guides/bmr-tdee-guide/</span></a></li>
         <li><a href="/fr/health/bmr-calculator/">Calculateur de métabolisme de base<span class="d">Calculez votre métabolisme de base, les calories que vous brûlez au repos.</span><span class="u mono">calculatorly.online/health/bmr-calculator/</span></a></li>
         <li><a href="/fr/health/bmi-calculator/">Calculateur d'IMC<span class="d">Calculez votre indice de masse corporelle à partir de la taille et du poids.</span><span class="u mono">calculatorly.online/health/bmi-calculator/</span></a></li>
+        <li><a href="/fr/health/metabolic-age-calculator/">Calculateur d'âge métabolique<span class="d">L'âge auquel correspond votre dépense au repos, avec ou sans masse grasse.</span><span class="u mono">calculatorly.online/health/metabolic-age-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -238,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Santé et forme, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "calorie-tdee", "chart": "bar-table", "tests": [{"label": "TDEE : homme, 30 ans, 70 kg, 175 cm, modérément actif", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "homme", "activity": "1.55"}, "expect": "2,556"}, {"label": "TDEE : femme, 25 ans, 60 kg, 165 cm, légèrement active", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "femme", "activity": "1.375"}, "expect": "1,850"}, {"label": "TDEE : homme, 45 ans, 90 kg, 180 cm, sédentaire", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "homme", "activity": "1.2"}, "expect": "2,166"}, {"label": "Saisie vide : la case du poids laissée vide", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "homme", "activity": "1.55"}, "expect_state": "vide", "expect_text": "État : vide"}, {"label": "Hors limites : âge de 5 ans", "inputs": {"weight": "70", "height": "175", "age": "5", "sex": "homme", "activity": "1.55"}, "expect_state": "invalide", "expect_text": "Âge hors limites, aucun résultat"}], "fields": ["poids", "taille", "âge", "sex", "activité"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "calorie-tdee", "chart": "bar-table", "tests": [{"label": "TDEE : homme, 30 ans, 70 kg, 175 cm, modérément actif", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect": "2,556"}, {"label": "TDEE : femme, 25 ans, 60 kg, 165 cm, légèrement active", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "female", "activity": "1.375"}, "expect": "1,850"}, {"label": "TDEE : homme, 45 ans, 90 kg, 180 cm, sédentaire", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "male", "activity": "1.2"}, "expect": "2,166"}, {"label": "Saisie vide : la case du poids laissée vide", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect_state": "empty", "expect_text": "État : vide"}, {"label": "Hors limites : âge de 5 ans", "inputs": {"weight": "70", "height": "175", "age": "5", "sex": "male", "activity": "1.55"}, "expect_state": "invalid", "expect_text": "Âge hors limites, aucun résultat"}], "fields": ["weight", "height", "age", "sex", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

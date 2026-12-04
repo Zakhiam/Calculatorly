@@ -129,7 +129,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">37.50 timmar</div>
-        <div class="result-sentence" id="sentence">Den här veckan: 37.50 timmar totalt, inklusive 0.00 timmar övertid, till $25.00 i timmen – lön $937.50.</div>
+        <div class="result-sentence" id="sentence">Den här veckan: 37.50 timmar totalt, inklusive 0.00 övertidstimmar, till $25.00 an hour — pay $937.50.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -182,11 +182,11 @@
         <table>
           <thead><tr><th scope="col">Del av din summa</th><th scope="col" class="num">Värde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Måndag</td><td class="num">7.50</td></tr>
-            <tr><td>Tisdag</td><td class="num">7.50</td></tr>
-            <tr><td>Onsdag</td><td class="num">7.50</td></tr>
-            <tr><td>Torsdag</td><td class="num">7.50</td></tr>
-            <tr><td>Fredag</td><td class="num">7.50</td></tr>
+            <tr><td>Monday</td><td class="num">7.50</td></tr>
+            <tr><td>Tuesday</td><td class="num">7.50</td></tr>
+            <tr><td>Wednesday</td><td class="num">7.50</td></tr>
+            <tr><td>Thursday</td><td class="num">7.50</td></tr>
+            <tr><td>Friday</td><td class="num">7.50</td></tr>
             <tr><td>Totala timmar</td><td class="num">37.50</td></tr>
             <tr><td>Övertidstimmar</td><td class="num">0.00</td></tr>
             <tr><td>Timlön</td><td class="num">$25.00</td></tr>
@@ -270,7 +270,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i datum- och tidshubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time-card", "chart": "time-card", "tests": [{"label": "09:00-17:00, 30 minuters rast, $25.00 i timmen", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect": "37.50 timmar"}, {"label": "08:00-18:00, 60 minuters rast, $20.00 i timmen (övertidsvecka)", "inputs": {"mon_in": "08:00", "mon_out": "18:00", "tue_in": "08:00", "tue_out": "18:00", "wed_in": "08:00", "wed_out": "18:00", "thu_in": "08:00", "thu_out": "18:00", "fri_in": "08:00", "fri_out": "18:00", "brk": "60", "rate": "20"}, "expect": "45.00 timmar"}, {"label": "Korta dagar: 09:00-13:00, ingen rast, $15.00 i timmen", "inputs": {"mon_in": "09:00", "mon_out": "13:00", "tue_in": "09:00", "tue_out": "13:00", "wed_in": "09:00", "wed_out": "13:00", "thu_in": "09:00", "thu_out": "13:00", "fri_in": "09:00", "fri_out": "13:00", "brk": "0", "rate": "15"}, "expect": "20.00 timmar"}, {"label": "Noll lönesats: 09:00-17:00, 30 minuters rast, $0.00 i timmen", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "0"}, "expect": "37.50 timmar"}, {"label": "Utstämpling före instämpling på måndag", "inputs": {"mon_in": "17:00", "mon_out": "09:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect_state": "fel", "expect_text": "Tydligt meddelande: utstämpling måste vara efter instämpling på måndag"}], "fields": ["mon_in", "mon_out", "tue_in", "tue_out", "wed_in", "wed_out", "thu_in", "thu_out", "fri_in", "fri_out", "brk", "rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time-card", "chart": "time-card", "tests": [{"label": "09:00-17:00, 30 minuters rast, $25.00 i timmen", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect": "37.50 timmar"}, {"label": "08:00-18:00, 60 minuters rast, $20.00 i timmen (övertidsvecka)", "inputs": {"mon_in": "08:00", "mon_out": "18:00", "tue_in": "08:00", "tue_out": "18:00", "wed_in": "08:00", "wed_out": "18:00", "thu_in": "08:00", "thu_out": "18:00", "fri_in": "08:00", "fri_out": "18:00", "brk": "60", "rate": "20"}, "expect": "45.00 timmar"}, {"label": "Korta dagar: 09:00-13:00, ingen rast, $15.00 i timmen", "inputs": {"mon_in": "09:00", "mon_out": "13:00", "tue_in": "09:00", "tue_out": "13:00", "wed_in": "09:00", "wed_out": "13:00", "thu_in": "09:00", "thu_out": "13:00", "fri_in": "09:00", "fri_out": "13:00", "brk": "0", "rate": "15"}, "expect": "20.00 timmar"}, {"label": "Noll lönesats: 09:00-17:00, 30 minuters rast, $0.00 i timmen", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "0"}, "expect": "37.50 timmar"}, {"label": "Utstämpling före instämpling på måndag", "inputs": {"mon_in": "17:00", "mon_out": "09:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect_state": "error", "expect_text": "Tydligt meddelande: utstämpling måste vara efter instämpling på måndag"}], "fields": ["mon_in", "mon_out", "tue_in", "tue_out", "wed_in", "wed_out", "thu_in", "thu_out", "fri_in", "fri_out", "brk", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

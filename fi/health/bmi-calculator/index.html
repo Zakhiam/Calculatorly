@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">22.9</div>
-        <div class="result-sentence" id="sentence">BMI:si on 22.9 (terve paino). BMI on vain ohje — se ei mittaa kehon rasvaa, lihasta tai terveyttä yksinään.</div>
+        <div class="result-sentence" id="sentence">BMI:si on 22.9 (terve paino). BMI is a guide only — it does not measure body fat, muscle or health on its own.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -139,17 +139,17 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">BMI:si: 22.9</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Terveellinen paino pituudellesi: 56.7–76.3 kg</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Terve paino pituudellesi: 56.7 76.3 kg</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Osa laskustasi</th><th scope="col" class="num">Arvo</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Paino</td><td class="num">70.0 kg</td></tr>
-            <tr><td>Pituus</td><td class="num">175.0 cm</td></tr>
+            <tr><td>Weight</td><td class="num">70.0 kg</td></tr>
+            <tr><td>Height</td><td class="num">175.0 cm</td></tr>
             <tr><td>BMI (tuloksesi)</td><td class="num">22.9</td></tr>
-            <tr><td>Kategoria</td><td class="num">terve paino</td></tr>
-            <tr><td>Terveellinen painoalue pituudellesi</td><td class="num">56.7 to 76.3 kg</td></tr>
+            <tr><td>Category</td><td class="num">terve paino</td></tr>
+            <tr><td>Terve painoalue pituudellesi</td><td class="num">56.7 76.3 kg</td></tr>
           </tbody>
         </table>
       </div>
@@ -190,6 +190,7 @@
         <li><a href="../../guides/bmi-guide/">Opi miten: BMI-opas: mitä painoindeksisi tarkoittaa<span class="d">Opi, mitä BMI tarkoittaa, miten kaava toimii, ja mitä tuloksesi sanoo painosta pituuteen nähden.</span><span class="u mono">calculatorly.online/guides/bmi-guide/</span></a></li>
         <li><a href="/fi/health/bmr-calculator/">BMR-laskuri<span class="d">Laske perusaineenvaihduntasi, levossa polttamasi kalorit.</span><span class="u mono">calculatorly.online/health/bmr-calculator/</span></a></li>
         <li><a href="/fi/health/calorie-tdee-calculator/">Kalori-TDEE-laskuri<span class="d">Laske päivittäiset kaloritarpeesi (TDEE) aktiivisuustasosta.</span><span class="u mono">calculatorly.online/health/calorie-tdee-calculator/</span></a></li>
+        <li><a href="/fi/health/child-bmi-calculator/">Lapsen BMI-laskuri<span class="d">Lapsen BMI-persentiili CDC:n kasvukäyrillä, iät 2–20.</span><span class="u mono">calculatorly.online/health/child-bmi-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -230,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Terveys ja kunto -keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "bmi", "chart": "bar-table", "tests": [{"label": "BMI: 70 kg 175 cm:n pituudella", "inputs": {"weight": "70", "height": "175", "units": "metriset"}, "expect": "22.9"}, {"label": "BMI: 154 lb 69 tuuman pituudella", "inputs": {"weight": "154", "height": "69", "units": "imperiaaliset"}, "expect": "22.7"}, {"label": "BMI: 50 kg 160 cm:n pituudella", "inputs": {"weight": "50", "height": "160", "units": "metriset"}, "expect": "19.5"}, {"label": "Tyhjä syöte: painolaatikko jätetty tyhjäksi", "inputs": {"weight": "", "height": "175", "units": "metriset"}, "expect_state": "tyhjä", "expect_text": "Osavaltio: tyhjä"}, {"label": "Alueen ulkopuolella: 300 cm pituus", "inputs": {"weight": "70", "height": "300", "units": "metriset"}, "expect_state": "virheellinen", "expect_text": "Pituus alueen ulkopuolella, ei tulosta"}], "fields": ["paino", "pituus", "yksikköä"]}</script>
+    <script type="application/json" id="tool-config">{"tool":"bmi","chart":"bar-table","tests":[{"label":"BMI: 70 kg 175 cm:n pituudella","inputs":{"weight":"70","height":"175","units":"metric"},"expect":"22.9"},{"label":"BMI: 154 lb 69 tuuman pituudella","inputs":{"weight":"154","height":"69","units":"imperial"},"expect":"22.7"},{"label":"BMI: 50 kg 160 cm:n pituudella","inputs":{"weight":"50","height":"160","units":"metric"},"expect":"19.5"},{"label":"Tyhjä syöte: painolaatikko jätetty tyhjäksi","inputs":{"weight":"","height":"175","units":"metric"},"expect_state":"empty","expect_text":"Osavaltio: tyhjä"},{"label":"Alueen ulkopuolella: 300 cm pituus","inputs":{"weight":"70","height":"300","units":"metric"},"expect_state":"invalid","expect_text":"Pituus alueen ulkopuolella, ei tulosta"}],"fields":["weight","height","units"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

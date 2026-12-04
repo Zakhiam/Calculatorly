@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị đơn giá rẻ hơn so với đắt nhất">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị giá mỗi đơn vị rẻ hơn so với đắt nhất">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Hàng ngày, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "thanh", "tests": [{"label": "Gói A $3.00 cho 500, Gói B $5.00 cho 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Gói B có giá trị tốt hơn"}, {"label": "Gói A $1.00 cho 100, Gói B $3.00 cho 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Gói A có giá trị tốt hơn"}, {"label": "Kích thước gói bằng 0: kích thước Gói A là 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "0", "expect_text": "Kích thước gói không thể bằng 0"}, {"label": "Nhập trống: giá Gói A bị bỏ trống", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "trống", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Gói rất lớn: $999,999,999,999 cho 1,000,000 so với $5 cho 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Gói B có giá trị tốt hơn"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "thanh", "tests": [{"label": "Gói A $3.00 cho 500, Gói B $5.00 cho 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Gói B có giá trị tốt hơn"}, {"label": "Gói A $1.00 cho 100, Gói B $3.00 cho 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Gói A có giá trị tốt hơn"}, {"label": "Kích thước gói bằng 0: kích thước Gói A là 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "Kích thước gói không thể bằng 0"}, {"label": "Nhập trống: giá Gói A bị bỏ trống", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Gói rất lớn: $999,999,999,999 cho 1,000,000 so với $5 cho 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Gói B có giá trị tốt hơn"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

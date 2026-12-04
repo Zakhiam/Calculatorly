@@ -105,7 +105,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">Angebot B ist um $3,000.00 besser</div>
-        <div class="result-sentence" id="sentence">Angebot A ist $68,000.00 pro Jahr wert und Angebot B ist $71,000.00 pro Jahr wert.</div>
+        <div class="result-sentence" id="sentence">Angebot A ist wert $68,000.00 pro Jahr und Angebot B ist $71,000.00 pro Jahr.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -150,8 +150,8 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Gesamtbetrag von Angebot A: $68,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Gesamtbetrag von Angebot B: $71,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Angebot A gesamt: $68,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Angebot B gesamt: $71,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -159,11 +159,11 @@
           <tbody id="break-body">
             <tr><td>Angebot A: Gehalt</td><td class="num">$60,000.00</td></tr>
             <tr><td>Angebot A: Bonus + Leistungen</td><td class="num">$8,000.00</td></tr>
-            <tr><td>Gesamtbetrag von Angebot A (Ihr Ergebnis)</td><td class="num">$68,000.00</td></tr>
+            <tr><td>Angebot A gesamt (Ihr Ergebnis)</td><td class="num">$68,000.00</td></tr>
             <tr><td>Angebot B: Gehalt</td><td class="num">$58,000.00</td></tr>
             <tr><td>Angebot B: Bonus + Leistungen</td><td class="num">$13,000.00</td></tr>
-            <tr><td>Gesamtbetrag von Angebot B</td><td class="num">$71,000.00</td></tr>
-            <tr><td>Differenz</td><td class="num">$3,000.00</td></tr>
+            <tr><td>Angebot B gesamt</td><td class="num">$71,000.00</td></tr>
+            <tr><td>Difference</td><td class="num">$3,000.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -245,7 +245,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Gehalt und Steuern“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "job-offer-comparison", "chart": "bar-table", "tests": [{"label": "Angebot A $68,000 gegen Angebot B $71,000", "inputs": {"a_salary": "60000", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect": "Angebot B ist um $3,000.00 besser"}, {"label": "Angebot A gewinnt: $70,000 gegen $60,000", "inputs": {"a_salary": "70000", "a_bonus": "0", "a_benefits": "0", "b_salary": "60000", "b_bonus": "0", "b_benefits": "0"}, "expect": "Angebot A ist um $10,000.00 besser"}, {"label": "Beide Angebote gleich bei $50,000", "inputs": {"a_salary": "50000", "a_bonus": "0", "a_benefits": "0", "b_salary": "45000", "b_bonus": "5000", "b_benefits": "0"}, "expect": "Beide Angebote sind gleich: je $50,000.00."}, {"label": "Leere Eingabe: Gehalt von Angebot A leer gelassen", "inputs": {"a_salary": "", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr großer Wert: beide Angebote nahe einer Billion", "inputs": {"a_salary": "999999999999", "a_bonus": "0", "a_benefits": "0", "b_salary": "999999999998", "b_bonus": "0", "b_benefits": "0"}, "expect": "Angebot A ist um $1.00 besser"}], "fields": ["a_salary", "a_bonus", "a_benefits", "b_salary", "b_bonus", "b_benefits"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "job-offer-comparison", "chart": "bar-table", "tests": [{"label": "Angebot A $68,000 gegen Angebot B $71,000", "inputs": {"a_salary": "60000", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect": "Angebot B ist um $3,000.00 besser"}, {"label": "Angebot A gewinnt: $70,000 gegen $60,000", "inputs": {"a_salary": "70000", "a_bonus": "0", "a_benefits": "0", "b_salary": "60000", "b_bonus": "0", "b_benefits": "0"}, "expect": "Angebot A ist um $10,000.00 besser"}, {"label": "Beide Angebote gleich bei $50,000", "inputs": {"a_salary": "50000", "a_bonus": "0", "a_benefits": "0", "b_salary": "45000", "b_bonus": "5000", "b_benefits": "0"}, "expect": "Beide Angebote sind gleich: je $50,000.00."}, {"label": "Leere Eingabe: Gehalt von Angebot A leer gelassen", "inputs": {"a_salary": "", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr großer Wert: beide Angebote nahe einer Billion", "inputs": {"a_salary": "999999999999", "a_bonus": "0", "a_benefits": "0", "b_salary": "999999999998", "b_bonus": "0", "b_benefits": "0"}, "expect": "Angebot A ist um $1.00 besser"}], "fields": ["a_salary", "a_bonus", "a_benefits", "b_salary", "b_bonus", "b_benefits"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

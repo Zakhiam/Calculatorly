@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">휘발유: 연간 $1,000.00, 전기: 연간 $450.00</div>
-        <div class="result-sentence" id="sentence">전기 비용은 연간 $550.00 더 저렴합니다. 휘발유는 마일당 $0.10입니다. 전기는 마일당 $0.05입니다.</div>
+        <div class="result-sentence" id="sentence">전기요금 $550.00 1년 미만. 휘발유는 $0.10 마일당; 전기는 $0.05 마일당.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -146,8 +146,8 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">휘발유: 연간 $1,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">전기: 연간 $450.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">휘발유: $1,000.00 일년</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">전기: $450.00 일년</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Money 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "연료 대 EV", "chart": "바", "tests": [{"label": "10,000마일, 35mpg($3.50), EV 0.30kWh/마일($0.15)", "inputs": {"miles": "10000", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "휘발유: 연간 $1,000.00, 전기: 연간 $450.00"}, {"label": "12,000마일, 25mpg($4.00), EV 0.35kWh/마일($0.20)", "inputs": {"miles": "12000", "mpg": "25", "fuel_price": "4", "kwh_per_mile": "0.35", "elec_price": "0.2"}, "expect": "휘발유: 연간 $1,920.00, 전기: 연간 $840.00"}, {"label": "8,000마일, $3.00에 50mpg, $0.30에 EV 0.40kWh/마일", "inputs": {"miles": "8000", "mpg": "50", "fuel_price": "3", "kwh_per_mile": "0.4", "elec_price": "0.3"}, "expect": "휘발유: 연간 $480.00, 전기: 연간 $960.00"}, {"label": "빈 입력: 마일 상자가 비어 있습니다.", "inputs": {"miles": "", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 마일리지: 연간 1,000,000,000마일", "inputs": {"miles": "1000000000", "mpg": "30", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "휘발유: 연간 $116,666,666.67, 전기: 연간 $45,000,000.00"}], "fields": ["마일", "mpg", "연료_가격", "kwh_per_mile", "전기 가격"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fuel-vs-ev", "chart": "바", "tests": [{"label": "10,000마일, 35mpg($3.50), EV 0.30kWh/마일($0.15)", "inputs": {"miles": "10000", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "휘발유: 연간 $1,000.00, 전기: 연간 $450.00"}, {"label": "12,000마일, 25mpg($4.00), EV 0.35kWh/마일($0.20)", "inputs": {"miles": "12000", "mpg": "25", "fuel_price": "4", "kwh_per_mile": "0.35", "elec_price": "0.2"}, "expect": "휘발유: 연간 $1,920.00, 전기: 연간 $840.00"}, {"label": "8,000마일, $3.00에 50mpg, $0.30에 EV 0.40kWh/마일", "inputs": {"miles": "8000", "mpg": "50", "fuel_price": "3", "kwh_per_mile": "0.4", "elec_price": "0.3"}, "expect": "휘발유: 연간 $480.00, 전기: 연간 $960.00"}, {"label": "빈 입력: 마일 상자가 비어 있습니다.", "inputs": {"miles": "", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 마일리지: 연간 1,000,000,000마일", "inputs": {"miles": "1000000000", "mpg": "30", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "휘발유: 연간 $116,666,666.67, 전기: 연간 $45,000,000.00"}], "fields": ["miles", "mpg", "fuel_price", "kwh_per_mile", "elec_price"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

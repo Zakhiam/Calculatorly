@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Disemak ✓</div>
         <div class="result-label">Keputusan</div>
         <div class="result" id="result">$7.25</div>
-        <div class="result-sentence" id="sentence">Atas pembelian $100.00 di California cukai jualan asas ialah $7.25, jadi jumlahnya ialah $107.25. Cukai daerah dan bandar mungkin menambah lagi.</div>
+        <div class="result-sentence" id="sentence">Pada $100.00 pembelian dalam California cukai jualan asas ialah $7.25, jadi jumlahnya ialah $107.25. Cukai daerah dan bandar mungkin menambah lagi.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,7 +142,7 @@
           <thead><tr><th scope="col">Sebahagian daripada jumlah anda</th><th scope="col" class="num">Nilai</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Harga sebelum cukai</td><td class="num">$100.00</td></tr>
-            <tr><td>Kadar asas di California</td><td class="num">7.250%</td></tr>
+            <tr><td>Kadar asas dalam California</td><td class="num">7.250%</td></tr>
             <tr><td>Cukai jualan asas (keputusan anda)</td><td class="num">$7.25</td></tr>
             <tr><td>Jumlah yang perlu dibayar</td><td class="num">$107.25</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Wang, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "$100 di California (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 di Texas (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 di Oregon (tiada cukai jualan)", "inputs": {"price": "100", "state": "atau"}, "expect": "$0.00"}, {"label": "$100 di Ontario, Kanada (13%)", "inputs": {"price": "100", "state": "pada"}, "expect": "$13.00"}, {"label": "Input kosong: harga dibiarkan kosong", "inputs": {"price": "", "state": "ca"}, "expect_state": "kosong", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}], "fields": ["harga", "negeri"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "$100 di California (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 di Texas (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 di Oregon (tiada cukai jualan)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "$100 di Ontario, Kanada (13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "Input kosong: harga dibiarkan kosong", "inputs": {"price": "", "state": "ca"}, "expect_state": "empty", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}], "fields": ["price", "state"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

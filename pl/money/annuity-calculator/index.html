@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sprawdzone ✓</div>
         <div class="result-label">Wynik</div>
         <div class="result" id="result">$659.96</div>
-        <div class="result-sentence" id="sentence">Kwota ryczałtowa $100,000.00 przy 5.00% rocznie wypłacana przez 20 lat daje $659.96 miesięcznie.</div>
+        <div class="result-sentence" id="sentence">Kwota jednorazowa $100,000.00 przy 5.00% rocznie, płacone przez 20 lat daje $659.96 miesięcznie.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,7 +134,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Twój wynik, narysowany</h2>
       <p>Ten pasek i tabela są rysowane z liczb, które wpisałeś powyżej. Zmień liczbę, a zmienią się wraz z nią.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pasek pokazujący kwotę ryczałtową jako udział w łącznym dochodzie">
+      <div class="bar" role="img" id="bar" aria-label="Pasek pokazujący kwotę jednorazową jako udział całkowitego dochodu">
         <div class="seg-a" style="width:63.14%"></div>
         <div class="seg-b"></div>
       </div>
@@ -146,8 +146,8 @@
         <table>
           <thead><tr><th scope="col">Część Twojej sumy</th><th scope="col" class="num">Wartość</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Dochód miesięczny</td><td class="num">$659.96</td></tr>
-            <tr><td>Miesiące</td><td class="num">240</td></tr>
+            <tr><td>Miesięczny dochód</td><td class="num">$659.96</td></tr>
+            <tr><td>Months</td><td class="num">240</td></tr>
             <tr><td>Kwota jednorazowa</td><td class="num">$100,000.00</td></tr>
             <tr><td>Całkowity dochód</td><td class="num">$158,389.38</td></tr>
             <tr><td>Część odsetkowa</td><td class="num">$58,389.38</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan tego narzędzia:</strong> tylko jedna strona, w dziale Pieniądze, zbudowana ze wspólnego szablonu bez bibliotek i bez serwera. Elementy bezpieczeństwa wymagające serwera (logowanie, baza danych, zasady haseł) nie dotyczą — to statyczna strona bez logowania i bez przechowywanych danych.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "renta", "chart": "renta", "tests": [{"label": "Kwota jednorazowa $100,000.00 przy 5% na 20 lat", "inputs": {"p": "100000", "r": "5", "y": "20"}, "expect": "$659.96"}, {"label": "Sprawdzenie bez odsetek: $120,000.00 przy 0% na 10 lat", "inputs": {"p": "120000", "r": "0", "y": "10"}, "expect": "$1,000.00"}, {"label": "Kwota jednorazowa $50,000.00 przy 4% na 10 lat", "inputs": {"p": "50000", "r": "4", "y": "10"}, "expect": "$506.23"}, {"label": "Kwota jednorazowa $250,000.00 przy 6% na 25 lat", "inputs": {"p": "250000", "r": "6", "y": "25"}, "expect": "$1,610.75"}, {"label": "Puste dane: pole kwoty ryczałtowej pozostawione puste", "inputs": {"p": "", "r": "5", "y": "20"}, "expect_state": "empty", "expect_text": "Komunikat zachęty, brak wyniku, brak NaN"}], "fields": ["p", "r", "y"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "annuity", "chart": "renta", "tests": [{"label": "Kwota jednorazowa $100,000.00 przy 5% na 20 lat", "inputs": {"p": "100000", "r": "5", "y": "20"}, "expect": "$659.96"}, {"label": "Sprawdzenie bez odsetek: $120,000.00 przy 0% na 10 lat", "inputs": {"p": "120000", "r": "0", "y": "10"}, "expect": "$1,000.00"}, {"label": "Kwota jednorazowa $50,000.00 przy 4% na 10 lat", "inputs": {"p": "50000", "r": "4", "y": "10"}, "expect": "$506.23"}, {"label": "Kwota jednorazowa $250,000.00 przy 6% na 25 lat", "inputs": {"p": "250000", "r": "6", "y": "25"}, "expect": "$1,610.75"}, {"label": "Puste dane: pole kwoty ryczałtowej pozostawione puste", "inputs": {"p": "", "r": "5", "y": "20"}, "expect_state": "empty", "expect_text": "Komunikat zachęty, brak wyniku, brak NaN"}], "fields": ["p", "r", "y"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

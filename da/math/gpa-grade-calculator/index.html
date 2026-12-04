@@ -113,7 +113,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">3.70</div>
-        <div class="result-sentence" id="sentence">Karakterpoint i alt 37.00 over 10 kurspoint.</div>
+        <div class="result-sentence" id="sentence">Samlede karakterpoint 37.00 over 10 point.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -165,8 +165,8 @@
         <table>
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Kurspoint i alt</td><td class="num">10</td></tr>
-            <tr><td>Karakterpoint i alt</td><td class="num">37.00</td></tr>
+            <tr><td>Samlede point</td><td class="num">10</td></tr>
+            <tr><td>Samlede karakterpoint</td><td class="num">37.00</td></tr>
             <tr><td>GPA (dit resultat)</td><td class="num">3.70</td></tr>
             <tr><td>Kursus 1 (A, 3 point)</td><td class="num">12.00 point</td></tr>
             <tr><td>Kursus 2 (B, 3 point)</td><td class="num">9.00 point</td></tr>
@@ -252,7 +252,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Matematik-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "gpa-grade", "chart": "søjle", "tests": [{"label": "A i 3 point, B i 3 point, A i 4 point", "inputs": {"grade1": "A", "credits1": "3", "grade2": "B", "credits2": "3", "grade3": "A", "credits3": "4", "grade4": "", "credits4": "0"}, "expect": "3.70"}, {"label": "B i 3 point, C i 3 point, D i 2 point, F i 3 point", "inputs": {"grade1": "B", "credits1": "3", "grade2": "C", "credits2": "3", "grade3": "D", "credits3": "2", "grade4": "F", "credits4": "3"}, "expect": "1.55"}, {"label": "Ét kursus: A i 4 point", "inputs": {"grade1": "A", "credits1": "4", "grade2": "", "credits2": "0", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect": "4.00"}, {"label": "Slet ingen kurser", "inputs": {"grade1": "", "credits1": "0", "grade2": "", "credits2": "0", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect_state": "ugyldig", "expect_text": "Tilføj mindst ét kursus med en karakter og point"}, {"label": "A i 10 point og B i 10 point", "inputs": {"grade1": "A", "credits1": "10", "grade2": "B", "credits2": "10", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect": "3.50"}], "fields": ["grade1", "credits1", "grade2", "credits2", "grade3", "credits3", "grade4", "credits4"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "gpa-grade", "chart": "søjle", "tests": [{"label": "A i 3 point, B i 3 point, A i 4 point", "inputs": {"grade1": "A", "credits1": "3", "grade2": "B", "credits2": "3", "grade3": "A", "credits3": "4", "grade4": "", "credits4": "0"}, "expect": "3.70"}, {"label": "B i 3 point, C i 3 point, D i 2 point, F i 3 point", "inputs": {"grade1": "B", "credits1": "3", "grade2": "C", "credits2": "3", "grade3": "D", "credits3": "2", "grade4": "F", "credits4": "3"}, "expect": "1.55"}, {"label": "Ét kursus: A i 4 point", "inputs": {"grade1": "A", "credits1": "4", "grade2": "", "credits2": "0", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect": "4.00"}, {"label": "Slet ingen kurser", "inputs": {"grade1": "", "credits1": "0", "grade2": "", "credits2": "0", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect_state": "invalid", "expect_text": "Tilføj mindst ét kursus med en karakter og point"}, {"label": "A i 10 point og B i 10 point", "inputs": {"grade1": "A", "credits1": "10", "grade2": "B", "credits2": "10", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect": "3.50"}], "fields": ["grade1", "credits1", "grade2", "credits2", "grade3", "credits3", "grade4", "credits4"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

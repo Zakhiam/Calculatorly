@@ -128,8 +128,8 @@ fixedTotal: fPay * months, varTotal: vPay * months };
 },
 format: function (r) {
 if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "दोनों ऋणों की लागत समान है: $" + fmtNum(r.fixedTotal, 2) + " कुल में।";
-if (r.fixedTotal < r.varTotal) return "निश्चित $ सस्ता है" + fmtNum(r.varTotal - r.fixedTotal, 2);
-return "परिवर्तनीय $ सस्ता है" + fmtNum(r.fixedTotal - r.varTotal, 2);
+if (r.fixedTotal < r.varTotal) return "स्थिर $" + fmtNum(r.varTotal - r.fixedTotal, 2) + " सस्ता है";
+return "परिवर्तनीय $" + fmtNum(r.fixedTotal - r.varTotal, 2) + " सस्ता है";
 },
 render: function (ctx, r) {
 var cheaper = Math.min(r.fixedTotal, r.varTotal);
@@ -233,8 +233,8 @@ return { state: "ok", aTotal: at, bTotal: bt, a: v, b: v };
 },
 format: function (r) {
 if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "दोनों प्रस्ताव बराबर हैं: $" + fmtNum(r.aTotal, 2) + " प्रत्येक।";
-if (r.aTotal > r.bTotal) return "Offer A $ बेहतर है" + fmtNum(r.aTotal - r.bTotal, 2);
-return "Offer B $ बेहतर है" + fmtNum(r.bTotal - r.aTotal, 2);
+if (r.aTotal > r.bTotal) return "प्रस्ताव A $" + fmtNum(r.aTotal - r.bTotal, 2) + " से बेहतर है";
+return "प्रस्ताव B $" + fmtNum(r.bTotal - r.aTotal, 2) + " से बेहतर है";
 },
 render: function (ctx, r) {
 var better = Math.max(r.aTotal, r.bTotal);
@@ -427,7 +427,7 @@ if (/[0-9]/.test(pw)) { pool += 10; hasDigit = true; }
 if (/[^a-zA-Z0-9]/.test(pw)) { pool += 33; hasSymbol = true; }
 var entropy = pw.length * Math.log(pool) / Math.log(2);
 var bits = wholeHalfUp(entropy);
-var band = entropy < 28 ? "बहुत कमज़ोर" : (entropy < 36 ? "Weak" : (entropy < 60 ? "Fair" : (entropy < 80 ? "Strong" : "बहुत मज़बूत")));
+var band = entropy < 28 ? "बहुत कमज़ोर" : (entropy < 36 ? "कमज़ोर" : (entropy < 60 ? "Fair" : (entropy < 80 ? "मज़बूत" : "बहुत मज़बूत")));
 var crackSec = Math.pow(2, entropy - 1) / 10000000000;
 return { state: "ok", length: pw.length, pool: pool, bits: bits, band: band,
 crackSec: crackSec, hasLower: hasLower, hasUpper: hasUpper,
@@ -577,7 +577,7 @@ var uk = s - ukTax(s) - ukNI(s);
 var us = s - usTax(s) - usFica(s).total;
 var au = s - auTax(s) - auLevy(s);
 var ca = s - caTax(s) - caCpp(s).total - caEi(s);
-var rows = [["UK", "£", uk], ["USA", "$", us], ["Australia", "A$", au], ["Canada", "C$", ca]];
+var rows = [["UK", "£", uk], ["USA", "$", us], ["ऑस्ट्रेलिया", "A$", au], ["Canada", "C$", ca]];
 var best = rows[0];
 for (var i = 1; i < rows.length; i++) if (rows[i][2] > best[2]) best = rows[i];
 return { state: "ok", salary: s, uk: uk, us: us, au: au, ca: ca, best: best };
@@ -717,8 +717,8 @@ loanSaved: loanSaved, savInt: savInt };
 },
 format: function (r) {
 if (Math.abs(r.loanSaved - r.savInt) < 0.005) return "दोनों विकल्प बराबर हैं: $" + fmtNum(r.loanSaved, 2) + " किसी भी तरह लाभ हुआ।";
-if (r.loanSaved > r.savInt) return "ऋण चुकाना $ से जीतता है" + fmtNum(r.loanSaved - r.savInt, 2);
-return "बचत $ से जीतती है" + fmtNum(r.savInt - r.loanSaved, 2);
+if (r.loanSaved > r.savInt) return "ऋण चुकाना $" + fmtNum(r.loanSaved - r.savInt, 2) + " से जीतता है";
+return "बचत $" + fmtNum(r.savInt - r.loanSaved, 2) + " से जीतती है";
 },
 render: function (ctx, r) {
 var winner = Math.max(r.loanSaved, r.savInt);
@@ -990,3 +990,103 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+
+
+/* Localised date names for the v3 engines in this file: the shared
+   fmtDate()/fmtDateLong() use English month names, while this language writes
+   dates with its own month names (same convention as the v2 conception block).
+   The engines below keep their logic unchanged and resolve fmtDate/fmtDateLong
+   to these localised versions inside this block only. */
+(function () {
+  var MONTH_NAMES_L = ["जनवरी", "फरवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"];
+  function fmtDate(d) { return d.getUTCDate() + " " + MONTH_NAMES_L[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
+  function fmtDateLong(d) { return d.getUTCDate() + " " + MONTH_NAMES_L[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
+
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "कुत्ते की आयु (वर्ष)", min: 0, allowZero: false, max: 30 }
+        ], "अपने कुत्ते की आयु वर्षों में डालें और मानव-वर्षों के बराबर मान यहाँ दिखेगा — कोई बटन दबाना नहीं है।");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "लॉगरिदमिक सूत्र के अनुसार एक " + fmtSci(r.age) + "-वर्ष के कुत्ते की आयु लगभग " + fmtNum(r.log, 0) + " मानव वर्षों में। आकार तालिका देती है " + fmtNum(r.table, 0) + " के लिए " + r.size + " कुत्ता। पुराना “7 से गुणा करें” नियम कहेगा " + fmtNum(r.myth, 0) + " — यह एक मिथक है, क्योंकि कुत्ते अपने पहले दो वर्ष तेज़ी से पार करते हैं और फिर बहुत धीरे बूढ़े होते हैं।"
+          : "एक पिल्ला " + fmtSci(r.age) + " वर्ष लगभग " + fmtNum(r.table, 0) + " मानव वर्षों में आकार तालिका के अनुसार (कुत्ते के जीवन का पहला वर्ष लगभग 15 मानव वर्ष होता है)। लॉगरिदमिक सूत्र केवल 1 वर्ष की आयु से लागू होता है। पुराना “7 से गुणा करें” नियम कहेगा " + fmtNum(r.myth, 0) + " — यह एक मिथक है, क्योंकि कुत्ते शुरुआत में उससे कहीं तेज़ी से परिपक्व होते हैं।";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + " मानव वर्ष",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "मानव वर्ष: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "कुत्ते के वर्ष: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "बार दिखाता है " + fmtNum(r.value, 0) + " 100 के पैमाने पर मानव वर्ष");
+        var rows = [
+          ["कुत्ते की आयु", fmtSci(r.age) + pluralWord(r.age, " वर्ष", " वर्ष")],
+          ["मानव वर्ष, लॉगरिदमिक सूत्र (आपका परिणाम)", r.log !== null ? fmtNum(r.log, 0) : "1 वर्ष की आयु से लागू"],
+          ["मानव वर्ष, आकार तालिका — छोटा कुत्ता", fmtNum(r.small, 0)],
+          ["मानव वर्ष, आकार तालिका — मध्यम कुत्ता", fmtNum(r.medium, 0)],
+          ["मानव वर्ष, आकार तालिका — बड़ा कुत्ता", fmtNum(r.large, 0)],
+          ["पुराना 7-वर्ष का नियम (एक मिथक)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "ऊपर कोई तारीख चुनें और उस रात की चंद्र कला यहाँ दिखेगी — कोई बटन दबाना नहीं है।" };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "वह तारीख पढ़ी नहीं जा सकी। कृपया तारीख फिर से चुनें।" };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["नया चंद्र", "बढ़ता अर्धचंद्र", "पहली तिमाही", "बढ़ता उभरा चंद्र", "पूर्ण चंद्र", "घटता उभरा चंद्र", "अंतिम तिमाही", "घटता अर्धचंद्र"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "" + fmtDateLong(r.date) + " चंद्रमा एक " + r.name + ", " + fmtNum(r.age, 1) + " दिन उसके 29.53-दिन के चक्र में, और " + fmtNum(r.illum, 0) + "% प्रकाशित। अगला नया चंद्र " + fmtDateLong(r.nextNew) + " और अगला पूर्ण चंद्र " + fmtDateLong(r.nextFull) + "."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "सूर्य द्वारा प्रकाशित: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "चंद्रमा की आयु: " + fmtNum(r.age, 1) + " दिन";
+        ctx.bar.setAttribute("aria-label", "बार दिखाता है " + fmtNum(r.illum, 0) + " प्रतिशत चंद्रमा का प्रकाशित भाग");
+        renderTable(ctx.breakBody, [
+          ["चंद्र कला (आपका परिणाम)", r.name],
+          ["प्रकाशित भाग", fmtNum(r.illum, 1) + "%"],
+          ["चंद्रमा की आयु", fmtNum(r.age, 1) + " दिन"],
+          ["अगला नया चंद्र", fmtDateLong(r.nextNew)],
+          ["अगला पूर्ण चंद्र", fmtDateLong(r.nextFull)],
+          ["जाँच की तारीख", fmtDateLong(r.date)]
+        ]);
+      }
+    };
+
+})();

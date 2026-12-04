@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">NZ$62,322.50</div>
-        <div class="result-sentence" id="sentence">Eve götürülen ücretiniz, gelir vergisi ve ACC çalışan vergisi sonrası NZ$80,000.00 maaştan yılda NZ$62,322.50'dir (ayda NZ$5,193.54).</div>
+        <div class="result-sentence" id="sentence">Eve götürülen ücretiniz NZ$62,322.50 yılda (NZ$5,193.54 ay) maaşından NZ$80,000.00 gelir vergisi ve ACC çalışan vergisi sonrası.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,13 +130,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: NZ$80,000.00 maaştan NZ$62,322.50 ele geçen ücret">
+      <div class="bar" role="img" id="bar" aria-label="Eve götürülen ücreti gösteren çubuk NZ$62,322.50 maaştan NZ$80,000.00">
         <div class="seg-a" style="width:77.9%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Eve götürülen ücret: NZ$62,322.50</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Kesilen gelir vergisi ve ACC vergisi: NZ$17,677.50</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Gelir vergisi ve ACC vergisi düşüldü: NZ$17,677.50</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -144,7 +144,7 @@
           <tbody id="break-body">
             <tr><td>Brüt maaş</td><td class="num">NZ$80,000.00</td></tr>
             <tr><td>Gelir vergisi</td><td class="num">−NZ$16,277.50</td></tr>
-            <tr><td>ACC kazananlar vergisi</td><td class="num">−NZ$1,400.00</td></tr>
+            <tr><td>ACC çalışan vergisi</td><td class="num">−NZ$1,400.00</td></tr>
             <tr><td>Yıllık eve götürülen ücret (sonucunuz)</td><td class="num">NZ$62,322.50</td></tr>
             <tr><td>Aylık eve götürülen ücret</td><td class="num">NZ$5,193.54</td></tr>
           </tbody>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Maaş ve Vergi merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "take-home-pay-nz", "chart": "bar-table", "tests": [{"label": "Eve götürülen ücret: 2026-27'de NZ$80,000", "inputs": {"salary": "80000"}, "expect": "NZ$62,322.50"}, {"label": "Eve götürülen ücret: 2026-27'de NZ$50,000", "inputs": {"salary": "50000"}, "expect": "NZ$41,467.00"}, {"label": "Eve götürülen ücret: 2026-27'de NZ$120,000", "inputs": {"salary": "120000"}, "expect": "NZ$88,422.50"}, {"label": "Boş girdi: maaş kutusu boş bırakıldı", "inputs": {"salary": ""}, "expect_state": "boş", "expect_text": "Eyalet: boş"}, {"label": "Çok büyük değer: 2026-27'de NZ$999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "NZ$610,000,018,180.67"}], "fields": ["maaş"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-nz", "chart": "bar-table", "tests": [{"label": "Eve götürülen ücret: 2026-27'de NZ$80,000", "inputs": {"salary": "80000"}, "expect": "NZ$62,322.50"}, {"label": "Eve götürülen ücret: 2026-27'de NZ$50,000", "inputs": {"salary": "50000"}, "expect": "NZ$41,467.00"}, {"label": "Eve götürülen ücret: 2026-27'de NZ$120,000", "inputs": {"salary": "120000"}, "expect": "NZ$88,422.50"}, {"label": "Boş girdi: maaş kutusu boş bırakıldı", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Eyalet: boş"}, {"label": "Çok büyük değer: 2026-27'de NZ$999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "NZ$610,000,018,180.67"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

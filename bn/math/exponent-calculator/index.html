@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
         <div class="result" id="result">1,024.0000</div>
-        <div class="result-sentence" id="sentence">2.00-এর ঘাত 10.00 হলে হয় 1,024.0000।</div>
+        <div class="result-sentence" id="sentence">2.00 এর ঘাত 10.00 হল 1,024.0000.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,21 +129,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: ফলাফল, সর্বোচ্চ 100">
+      <div class="bar" role="img" id="bar" aria-label="100-এ সীমাবদ্ধ ফলাফলের বার">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">ফলাফল: 1,024.0000</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">100-এ সীমাবদ্ধ করে দেখানো হয়েছে</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">100-এ সীমাবদ্ধ দেখানো</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">আপনার হিসাবের অংশ</th><th scope="col" class="num">মান</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>ভিত্তি</td><td class="num">2.00</td></tr>
-            <tr><td>ঘাত</td><td class="num">10.00</td></tr>
-            <tr><td>ফলাফল</td><td class="num">1,024.0000</td></tr>
+            <tr><td>Base</td><td class="num">2.00</td></tr>
+            <tr><td>Exponent</td><td class="num">10.00</td></tr>
+            <tr><td>Result</td><td class="num">1,024.0000</td></tr>
             <tr><td>ভিত্তির বর্গ</td><td class="num">4.0000</td></tr>
             <tr><td>ভিত্তির বর্গমূল</td><td class="num">1.4142</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, গণিত হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ঘাত", "chart": "ঘাত", "tests": [{"label": "2-এর ঘাত 10", "inputs": {"a": "2", "b": "10"}, "expect": "1,024.0000"}, {"label": "5-এর ঘাত 3", "inputs": {"a": "5", "b": "3"}, "expect": "125.0000"}, {"label": "বর্গমূল যাচাই: 9-এর ঘাত 0.5", "inputs": {"a": "9", "b": "0.5"}, "expect": "3.0000"}, {"label": "ঋণাত্মক ঘাত: 2-এর ঘাত -2", "inputs": {"a": "2", "b": "-2"}, "expect": "0.2500"}, {"label": "সংজ্ঞায়িত নয়: 0-এর ঘাত 0", "inputs": {"a": "0", "b": "0"}, "expect_state": "ত্রুটি", "expect_text": "পরিষ্কার বার্তা: 0-এর ঘাত 0 সংজ্ঞায়িত নয়"}], "fields": ["a", "b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "exponent", "chart": "ঘাত", "tests": [{"label": "2-এর ঘাত 10", "inputs": {"a": "2", "b": "10"}, "expect": "1,024.0000"}, {"label": "5-এর ঘাত 3", "inputs": {"a": "5", "b": "3"}, "expect": "125.0000"}, {"label": "বর্গমূল যাচাই: 9-এর ঘাত 0.5", "inputs": {"a": "9", "b": "0.5"}, "expect": "3.0000"}, {"label": "ঋণাত্মক ঘাত: 2-এর ঘাত -2", "inputs": {"a": "2", "b": "-2"}, "expect": "0.2500"}, {"label": "সংজ্ঞায়িত নয়: 0-এর ঘাত 0", "inputs": {"a": "0", "b": "0"}, "expect_state": "error", "expect_text": "পরিষ্কার বার্তা: 0-এর ঘাত 0 সংজ্ঞায়িত নয়"}], "fields": ["a", "b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

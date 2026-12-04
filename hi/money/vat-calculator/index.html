@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>जाँचा गया ✓</div>
         <div class="result-label">परिणाम</div>
         <div class="result" id="result">120.00</div>
-        <div class="result-sentence" id="sentence">VAT सहित कीमत 120.00 है: 100.00 पर 20.00% की दर से 20.00 VAT।</div>
+        <div class="result-sentence" id="sentence">VAT सहित कीमत है 120.00: का VAT 20.00 पर 20.00% पर 100.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,21 +133,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>आपका परिणाम, चित्र में</h2>
       <p>यह बार और तालिका ऊपर डाली गई संख्याओं से बनाई गई हैं। कोई संख्या बदलें और वे उसके साथ बदल जाएँगी।</p>
-      <div class="bar" role="img" id="bar" aria-label="बार सकल कीमत 120.00 में से VAT 20.00 दिखाता है">
+      <div class="bar" role="img" id="bar" aria-label="VAT दिखाता बार 20.00 सकल मूल्य में से 120.00">
         <div class="seg-a" style="width:16.67%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">VAT: 20.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">शुद्ध कीमत: 100.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">शुद्ध मूल्य: 100.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">आपके हिसाब का हिस्सा</th><th scope="col" class="num">मान</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>शुद्ध कीमत (VAT के बिना)</td><td class="num">100.00</td></tr>
-            <tr><td>20.00% पर VAT</td><td class="num">20.00</td></tr>
-            <tr><td>सकल कीमत (VAT सहित)</td><td class="num">120.00</td></tr>
+            <tr><td>शुद्ध मूल्य (VAT के बिना)</td><td class="num">100.00</td></tr>
+            <tr><td>पर VAT 20.00%</td><td class="num">20.00</td></tr>
+            <tr><td>सकल मूल्य (VAT सहित)</td><td class="num">120.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>इस टूल की योजना:</strong> सिर्फ़ एक पेज, पैसा हब में, साझा टेम्पलेट से बनाया गया, बिना लाइब्रेरी और बिना सर्वर। सुरक्षा चीज़ें जिनके लिए सर्वर चाहिए (लॉगिन, डेटाबेस, पासवर्ड नियम) N/A हैं — यह बिना लॉगिन और बिना सहेजे डेटा वाला स्थिर पेज है।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-table", "tests": [{"label": "100 में 20% VAT जोड़ें", "inputs": {"price": "100", "rate": "20", "mode": "जोड़ें"}, "expect": "120.00"}, {"label": "120 से 20% VAT निकालें", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "50 में 5% VAT जोड़ें", "inputs": {"price": "50", "rate": "5", "mode": "जोड़ें"}, "expect": "52.50"}, {"label": "खाली इनपुट: कीमत बॉक्स खाली छोड़ा गया", "inputs": {"price": "", "rate": "20", "mode": "जोड़ें"}, "expect_state": "empty", "expect_text": "राज्य: खाली"}, {"label": "बहुत बड़ा मान: 999,999,999,999 पर 20% VAT जोड़ें", "inputs": {"price": "999999999999", "rate": "20", "mode": "जोड़ें"}, "expect": "1,199,999,999,998.80"}], "fields": ["price", "rate", "mode"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-table", "tests": [{"label": "100 में 20% VAT जोड़ें", "inputs": {"price": "100", "rate": "20", "mode": "add"}, "expect": "120.00"}, {"label": "120 से 20% VAT निकालें", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "50 में 5% VAT जोड़ें", "inputs": {"price": "50", "rate": "5", "mode": "add"}, "expect": "52.50"}, {"label": "खाली इनपुट: कीमत बॉक्स खाली छोड़ा गया", "inputs": {"price": "", "rate": "20", "mode": "add"}, "expect_state": "empty", "expect_text": "राज्य: खाली"}, {"label": "बहुत बड़ा मान: 999,999,999,999 पर 20% VAT जोड़ें", "inputs": {"price": "999999999999", "rate": "20", "mode": "add"}, "expect": "1,199,999,999,998.80"}], "fields": ["price", "rate", "mode"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

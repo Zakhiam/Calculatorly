@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">£7,200.00</div>
-        <div class="result-sentence" id="sentence">12.00 viikon palkka £600.00 viikossa antaa lakisääteisen irtisanomiskorvauksen £7,200.00.</div>
+        <div class="result-sentence" id="sentence">12.00 viikkoa palkkaa £600.00 viikossa antaa lakisääteisen irtisanomiskorvauksen £7,200.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tuloksesi, piirrettynä</h2>
       <p>Tämä palkki ja taulukko piirretään yllä kirjoittamistasi luvuista. Muuta lukua, niin ne muuttuvat sen mukana.</p>
-      <div class="bar" role="img" id="bar" aria-label="Palkki näyttää palkkaviikot 30 viikon enimmäismäärästä">
+      <div class="bar" role="img" id="bar" aria-label="Palkki näyttää palkkaviikot 30 viikon maksimista">
         <div class="seg-a" style="width:40%"></div>
         <div class="seg-b"></div>
       </div>
@@ -146,8 +146,8 @@
           <thead><tr><th scope="col">Osa laskustasi</th><th scope="col" class="num">Arvo</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Vuodet alle 22 (0.5 viikkoa kukin)</td><td class="num">0</td></tr>
-            <tr><td>Vuodet iältään 22–40 (1 viikko kukin)</td><td class="num">6</td></tr>
-            <tr><td>Vuodet iältään 41 tai yli (1.5 viikkoa kukin)</td><td class="num">4</td></tr>
+            <tr><td>Vuodet iässä 22–40 (1 viikko kukin)</td><td class="num">6</td></tr>
+            <tr><td>Vuodet iässä 41 tai yli (1.5 viikkoa kukin)</td><td class="num">4</td></tr>
             <tr><td>Palkkaviikot yhteensä</td><td class="num">12.00</td></tr>
             <tr><td>Käytetty viikkopalkka (rajattu £751.00:een)</td><td class="num">£600.00</td></tr>
             <tr><td>Lakisääteinen irtisanomiskorvaus (tuloksesi)</td><td class="num">£7,200.00</td></tr>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Palkka ja vero -keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "bar-table", "tests": [{"label": "Ikä 45, 10 vuotta, £600 viikossa", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "Ikä 30, 8 vuotta, £800 viikossa (rajattu £751:een)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "Ikä 20, 2 vuotta, £400 viikossa", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "Tyhjä syöte: vuodet jätetty tyhjäksi", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "tyhjä", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Alle 2 vuotta palvelusta", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "range", "expect_text": "Lakisääteinen irtisanomiskorvaus vaatii vähintään 2 täyttä palvelusvuotta."}], "fields": ["ikä", "vuotta", "weekly_pay"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "bar-table", "tests": [{"label": "Ikä 45, 10 vuotta, £600 viikossa", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "Ikä 30, 8 vuotta, £800 viikossa (rajattu £751:een)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "Ikä 20, 2 vuotta, £400 viikossa", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "Tyhjä syöte: vuodet jätetty tyhjäksi", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "empty", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Alle 2 vuotta palvelusta", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "range", "expect_text": "Lakisääteinen irtisanomiskorvaus vaatii vähintään 2 täyttä palvelusvuotta."}], "fields": ["age", "years", "weekly_pay"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">12.50 dage</div>
-        <div class="result-sentence" id="sentence">Med 130.00 af 260.00 arbejdsdage overstået har du optjent 12.50 dage af din tilladelse på 25.00 dage.</div>
+        <div class="result-sentence" id="sentence">Med 130.00 af 260.00 arbejdsdage overstået, du har optjent 12.50 dage af din 25.00-dages tilladelse.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Dit resultat, tegnet</h2>
       <p>Denne søjle og tabel er tegnet ud fra de tal, du skrev ovenfor. Ændr et tal, og de ændrer sig med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Søjle, der viser de optjente dage ud af det årlige tillæg">
+      <div class="bar" role="img" id="bar" aria-label="Søjle, der viser de optjente dage ud af den årlige tilladelse">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Optjente dage: 12.50</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Dage, der stadig skal optjenes: 12.50</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Dage optjent: 12.50</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Dage, der mangler at blive optjent: 12.50</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Årlig tilladelse</td><td class="num">25.00 dage</td></tr>
-            <tr><td>Arbejdsdage overstået</td><td class="num">130.00</td></tr>
+            <tr><td>Arbejdsdage udført</td><td class="num">130.00</td></tr>
             <tr><td>Arbejdsdage i året</td><td class="num">260.00</td></tr>
-            <tr><td>Optjente dage (dit resultat)</td><td class="num">12.50 dage</td></tr>
-            <tr><td>Dage, der stadig skal optjenes</td><td class="num">12.50 dage</td></tr>
+            <tr><td>Dage optjent (dit resultat)</td><td class="num">12.50 dage</td></tr>
+            <tr><td>Dage, der mangler at blive optjent</td><td class="num">12.50 dage</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Løn og skat-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 dage, 130 af 260 dage brugt", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 dage"}, {"label": "20 dage, 65 af 260 dage brugt", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 dage"}, {"label": "28 dage, hele året brugt", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 dage"}, {"label": "Tomt input: tillæg efterladt tomt", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Flere arbejdsdage end i året", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "interval", "expect_text": "Arbejdede dage kan ikke være flere end arbejdsdagene på året."}], "fields": ["tillæg", "arbejdet", "year_days"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 dage, 130 af 260 dage brugt", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 dage"}, {"label": "20 dage, 65 af 260 dage brugt", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 dage"}, {"label": "28 dage, hele året brugt", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 dage"}, {"label": "Tomt input: tillæg efterladt tomt", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Flere arbejdsdage end i året", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "Arbejdede dage kan ikke være flere end arbejdsdagene på året."}], "fields": ["allowance", "worked", "year_days"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

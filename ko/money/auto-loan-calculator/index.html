@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">469.70</div>
-        <div class="result-sentence" id="sentence">귀하의 월 지불금은 469.70입니다. 20,000.00(자동차 가격 25,000.00에서 보증금 5,000.00을 뺀 금액)을 4년 동안 연 6.00%의 금리로 자국 통화로 빌리실 수 있습니다.</div>
+        <div class="result-sentence" id="sentence">귀하의 월별 지불액은 다음과 같습니다. 469.70 대출을 위해 20,000.00 (자동차 가격은 25,000.00 보증금을 적게 5,000.00) 이상 4 years ~에 6.00연간 %, 자국 통화로 표시됩니다.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,24 +137,24 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="총 지급액 22,545.63 중 총 이자가 2,545.63임을 보여주는 바">
+      <div class="bar" role="img" id="bar" aria-label="총 이자를 표시하는 막대 2,545.63 지불한 총액 중에서 22,545.63">
         <div class="seg-a" style="width:11.29%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">총 이자: 2,545.63</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">차입금액 : 20,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">빌린 금액: 20,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
             <tr><td>자동차 가격</td><td class="num">25,000.00</td></tr>
-            <tr><td>예금</td><td class="num">−5,000.00</td></tr>
+            <tr><td>Deposit</td><td class="num">−5,000.00</td></tr>
             <tr><td>빌린 금액</td><td class="num">20,000.00</td></tr>
             <tr><td>월별 결제(결과)</td><td class="num">469.70</td></tr>
             <tr><td>총이자</td><td class="num">2,545.63</td></tr>
-            <tr><td>4년간 지불한 총액</td><td class="num">22,545.63</td></tr>
+            <tr><td>지불한 총액 4 년</td><td class="num">22,545.63</td></tr>
           </tbody>
         </table>
       </div>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Money 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "자동대출", "chart": "바 테이블", "tests": [{"label": "월납부 : 자동차 25,000대, 보증금 5,000, 4년간 6%", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "월납부 : 차량 20,000대, 보증금 없음, 5년간 5%", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "보증금은 전체 가격을 포함합니다: 자동차 30,000, 보증금 30,000", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "빈 입력: 자동차 가격 상자가 비어 있습니다.", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "비어 있음", "expect_text": "상태: 비어 있음"}, {"label": "가격 이상의 보증금 : 자동차 20,000, 보증금 25,000", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "유효하지 않은", "expect_text": "가격 이상 입금, 결과 없음"}], "fields": ["가격", "예금", "비율", "년"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "바 테이블", "tests": [{"label": "월납부 : 자동차 25,000대, 보증금 5,000, 4년간 6%", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "월납부 : 차량 20,000대, 보증금 없음, 5년간 5%", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "보증금은 전체 가격을 포함합니다: 자동차 30,000, 보증금 30,000", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "빈 입력: 자동차 가격 상자가 비어 있습니다.", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "empty", "expect_text": "상태: 비어 있음"}, {"label": "가격 이상의 보증금 : 자동차 20,000, 보증금 25,000", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "invalid", "expect_text": "가격 이상 입금, 결과 없음"}], "fields": ["price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

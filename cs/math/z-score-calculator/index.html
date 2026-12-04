@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">1.0000</div>
-        <div class="result-sentence" id="sentence">Hodnota 85.00 s průměrem 75.00 a směrodatnou odchylkou 10.00 má z-skóre 1.0000.</div>
+        <div class="result-sentence" id="sentence">Hodnota 85.00 s průměrem 75.00 a směrodatnou odchylku ve výši 10.00 má z-skóre 1.0000.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující z-skóre na stupnici od -3 do +3">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující z-skóre na stupnici od -3 do +3">
         <div class="seg-a" style="width:66.67%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,11 +145,11 @@
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Hodnota</td><td class="num">85.00</td></tr>
-            <tr><td>Průměr</td><td class="num">75.00</td></tr>
+            <tr><td>Value</td><td class="num">85.00</td></tr>
+            <tr><td>Mean</td><td class="num">75.00</td></tr>
             <tr><td>Směrodatná odchylka</td><td class="num">10.00</td></tr>
             <tr><td>Rozdíl od průměru</td><td class="num">10.00</td></tr>
-            <tr><td>Z-skóre</td><td class="num">1.0000</td></tr>
+            <tr><td>Z-score</td><td class="num">1.0000</td></tr>
           </tbody>
         </table>
       </div>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Matematika, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "z-skóre", "chart": "z-skóre", "tests": [{"label": "Hodnota 85, průměr 75, směrodatná odchylka 10", "inputs": {"v": "85", "m": "75", "s": "10"}, "expect": "1.0000"}, {"label": "Pod průměrem: hodnota 70, průměr 75, směrodatná odchylka 10", "inputs": {"v": "70", "m": "75", "s": "10"}, "expect": "-0.5000"}, {"label": "Na průměru: hodnota 75, průměr 75, směrodatná odchylka 10", "inputs": {"v": "75", "m": "75", "s": "10"}, "expect": "0.0000"}, {"label": "Hodnota 100, průměr 80, směrodatná odchylka 5", "inputs": {"v": "100", "m": "80", "s": "5"}, "expect": "4.0000"}, {"label": "Kontrola nuly: směrodatná odchylka je nula", "inputs": {"v": "50", "m": "50", "s": "0"}, "expect_state": "nula", "expect_text": "Jasná zpráva: nelze dělit nulou"}], "fields": ["v", "m", "s"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "z-score", "chart": "z-skóre", "tests": [{"label": "Hodnota 85, průměr 75, směrodatná odchylka 10", "inputs": {"v": "85", "m": "75", "s": "10"}, "expect": "1.0000"}, {"label": "Pod průměrem: hodnota 70, průměr 75, směrodatná odchylka 10", "inputs": {"v": "70", "m": "75", "s": "10"}, "expect": "-0.5000"}, {"label": "Na průměru: hodnota 75, průměr 75, směrodatná odchylka 10", "inputs": {"v": "75", "m": "75", "s": "10"}, "expect": "0.0000"}, {"label": "Hodnota 100, průměr 80, směrodatná odchylka 5", "inputs": {"v": "100", "m": "80", "s": "5"}, "expect": "4.0000"}, {"label": "Kontrola nuly: směrodatná odchylka je nula", "inputs": {"v": "50", "m": "50", "s": "0"}, "expect_state": "zero", "expect_text": "Jasná zpráva: nelze dělit nulou"}], "fields": ["v", "m", "s"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

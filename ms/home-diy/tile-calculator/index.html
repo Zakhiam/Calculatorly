@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Disemak ✓</div>
         <div class="result-label">Keputusan</div>
         <div class="result" id="result">147 jubin</div>
-        <div class="result-sentence" id="sentence">Untuk 12.00 m² anda memerlukan 147 jubin, iaitu 15 kotak yang mengandungi 10.</div>
+        <div class="result-sentence" id="sentence">Bagi 12.00 m² yang anda perlukan 147 jubin, iaitu 15 kotak berisi 10.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Rumah dan DIY, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "jubin", "chart": "bar-table", "tests": [{"label": "12 m², jubin 0.3 m kali 0.3 m, 10% lebihan", "inputs": {"area": "12", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect": "147 jubin"}, {"label": "10 m², jubin 0.5 m kali 0.5 m, tiada lebihan", "inputs": {"area": "10", "tile_length": "0.5", "tile_width": "0.5", "waste": "0"}, "expect": "40 jubin"}, {"label": "20 m², jubin 0.6 m kali 0.3 m, 5% lebihan", "inputs": {"area": "20", "tile_length": "0.6", "tile_width": "0.3", "waste": "5"}, "expect": "117 jubin"}, {"label": "Input kosong: luas dibiarkan kosong", "inputs": {"area": "", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect_state": "kosong", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Panjang jubin sifar", "inputs": {"area": "12", "tile_length": "0", "tile_width": "0.3", "waste": "10"}, "expect_state": "sifar", "expect_text": "Tidak boleh membahagi dengan sifar."}], "fields": ["luas", "tile_length", "tile_width", "lebihan"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tile", "chart": "bar-table", "tests": [{"label": "12 m², jubin 0.3 m kali 0.3 m, 10% lebihan", "inputs": {"area": "12", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect": "147 jubin"}, {"label": "10 m², jubin 0.5 m kali 0.5 m, tiada lebihan", "inputs": {"area": "10", "tile_length": "0.5", "tile_width": "0.5", "waste": "0"}, "expect": "40 jubin"}, {"label": "20 m², jubin 0.6 m kali 0.3 m, 5% lebihan", "inputs": {"area": "20", "tile_length": "0.6", "tile_width": "0.3", "waste": "5"}, "expect": "117 jubin"}, {"label": "Input kosong: luas dibiarkan kosong", "inputs": {"area": "", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect_state": "empty", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Panjang jubin sifar", "inputs": {"area": "12", "tile_length": "0", "tile_width": "0.3", "waste": "10"}, "expect_state": "zero", "expect_text": "Tidak boleh membahagi dengan sifar."}], "fields": ["area", "tile_length", "tile_width", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

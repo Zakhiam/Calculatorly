@@ -137,22 +137,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die Gesamtzinsen £150,754.02 vom Gesamtbetrag £350,754.02">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt Gesamtzinsen £150,754.02 von der gezahlten Summe £350,754.02">
         <div class="seg-a" style="width:42.98%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Gesamtzinsen: £150,754.02</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Vereinigtes Königreich — Zahlung in Pfund (£). Kreditgebergebühren und Versicherungen sind nicht enthalten.</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">United Kingdom — payment in pounds (£). Lender fees and insurance are not included.</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Kreditbetrag</td><td class="num">£200,000.00</td></tr>
-            <tr><td>Monatszahlung (Ihr Ergebnis)</td><td class="num">£1,169.18</td></tr>
-            <tr><td>Zinsen gesamt</td><td class="num">£150,754.02</td></tr>
-            <tr><td>Gesamt gezahlt über 25 Jahre</td><td class="num">£350,754.02</td></tr>
+            <tr><td>Darlehensbetrag</td><td class="num">£200,000.00</td></tr>
+            <tr><td>Monatsrate (Ihr Ergebnis)</td><td class="num">£1,169.18</td></tr>
+            <tr><td>Gesamtzinsen</td><td class="num">£150,754.02</td></tr>
+            <tr><td>Gezahlt gesamt über 25 Jahre</td><td class="num">£350,754.02</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Geld“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "mortgage", "chart": "bar-table", "tests": [{"label": "Monatszahlung auf 200,000 mit 5 % über 25 Jahre (Vereinigtes Königreich)", "inputs": {"loan": "200000", "rate": "5", "years": "25", "country": "uk"}, "expect": "£1,169.18"}, {"label": "Monatszahlung auf 150,000 mit 4 % über 20 Jahre (USA)", "inputs": {"loan": "150000", "rate": "4", "years": "20", "country": "us"}, "expect": "$908.97"}, {"label": "Null Zinsen: 100,000 über 10 Jahre sind 100,000 / 120 Monate", "inputs": {"loan": "100000", "rate": "0", "years": "10", "country": "uk"}, "expect": "£833.33"}, {"label": "Leere Eingabe: das Kreditbetrags-Feld leer gelassen", "inputs": {"loan": "", "rate": "5", "years": "25", "country": "uk"}, "expect_state": "leer", "expect_text": "Bundesstaat: leer"}, {"label": "Sehr großer Wert: 999,999,999,999 zu 5% über 25 Jahre", "inputs": {"loan": "999999999999", "rate": "5", "years": "25", "country": "uk"}, "expect": "£5,845,900,415.07"}], "fields": ["loan", "rate", "Jahre", "country"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "mortgage", "chart": "bar-table", "tests": [{"label": "Monatszahlung auf 200,000 mit 5 % über 25 Jahre (Vereinigtes Königreich)", "inputs": {"loan": "200000", "rate": "5", "years": "25", "country": "uk"}, "expect": "£1,169.18"}, {"label": "Monatszahlung auf 150,000 mit 4 % über 20 Jahre (USA)", "inputs": {"loan": "150000", "rate": "4", "years": "20", "country": "us"}, "expect": "$908.97"}, {"label": "Null Zinsen: 100,000 über 10 Jahre sind 100,000 / 120 Monate", "inputs": {"loan": "100000", "rate": "0", "years": "10", "country": "uk"}, "expect": "£833.33"}, {"label": "Leere Eingabe: das Kreditbetrags-Feld leer gelassen", "inputs": {"loan": "", "rate": "5", "years": "25", "country": "uk"}, "expect_state": "empty", "expect_text": "Bundesstaat: leer"}, {"label": "Sehr großer Wert: 999,999,999,999 zu 5% über 25 Jahre", "inputs": {"loan": "999999999999", "rate": "5", "years": "25", "country": "uk"}, "expect": "£5,845,900,415.07"}], "fields": ["loan", "rate", "years", "country"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -109,7 +109,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ελέγχθηκε ✓</div>
         <div class="result-label">Αποτέλεσμα</div>
         <div class="result" id="result">18.4%</div>
-        <div class="result-sentence" id="sentence">Σωματικό λίπος σχετικά με 18.4% (Αμερικανικό Ναυτικό μέθοδος). Κατηγορία: μέσος όρος.</div>
+        <div class="result-sentence" id="sentence">Σωματικό λίπος σχετικά με 18.4% (Αμερικανικό Ναυτικό μέθοδος). Κατηγορία: Average.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -155,19 +155,19 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Σας σωματικό λίπος: 18.4%</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Κατηγορία: μέσος όρος</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Κατηγορία: Average</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Μέρος του σας άθροισμα</th><th scope="col" class="num">Τιμή</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Σωματικό λίπος τοις εκατό (το αποτέλεσμά σας)</td><td class="num">18.4%</td></tr>
-            <tr><td>Κατηγορία</td><td class="num">Μέσος όρος</td></tr>
-            <tr><td>Βάρος</td><td class="num">80.00 kg</td></tr>
+            <tr><td>Category</td><td class="num">Average</td></tr>
+            <tr><td>Weight</td><td class="num">80.00 kg</td></tr>
             <tr><td>Λίπος mass</td><td class="num">14.7 kg</td></tr>
             <tr><td>Lean mass</td><td class="num">65.3 kg</td></tr>
             <tr><td>Μέση μείον λαιμός</td><td class="num">50.00 cm</td></tr>
-            <tr><td>Ύψος</td><td class="num">180.00 cm</td></tr>
+            <tr><td>Height</td><td class="num">180.00 cm</td></tr>
           </tbody>
         </table>
       </div>
@@ -249,7 +249,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο υγεία και φυσική κατάσταση κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "body-fat", "chart": "Μπάρα", "tests": [{"label": "Άνδρας, 180 cm, μέση 90 cm, λαιμός 40 cm", "inputs": {"sex": "Άνδρας", "age": "30", "height": "180", "waist": "90", "neck": "40", "hip": "0", "weight": "80"}, "expect": "18.4%"}, {"label": "Woman, 165 cm, μέση 75 cm, λαιμός 32 cm, γοφός 100 cm", "inputs": {"sex": "Γυναίκα", "age": "30", "height": "165", "waist": "75", "neck": "32", "hip": "100", "weight": "65"}, "expect": "29.9%"}, {"label": "Μέση μικρότερο από λαιμός: μέση 35 cm, λαιμός 40 cm", "inputs": {"sex": "Άνδρας", "age": "30", "height": "180", "waist": "35", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "invalid", "expect_text": "Μέση πρέπει να είναι μεγαλύτερο από λαιμός για αυτό τύπος"}, {"label": "Κενός είσοδος: μέση κουτί απομένει κενό", "inputs": {"sex": "Άνδρας", "age": "30", "height": "180", "waist": "", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "Κενός", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Ύψος από εύρος: 300 cm", "inputs": {"sex": "Άνδρας", "age": "30", "height": "300", "waist": "90", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "invalid", "expect_text": "Ύψος πρέπει να είναι μεταξύ 100 και 250 cm"}], "fields": ["sex", "Ηλικία", "Ύψος", "Μέση", "Λαιμός", "Γοφός", "Βάρος"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "body-fat", "chart": "Μπάρα", "tests": [{"label": "Άνδρας, 180 cm, μέση 90 cm, λαιμός 40 cm", "inputs": {"sex": "male", "age": "30", "height": "180", "waist": "90", "neck": "40", "hip": "0", "weight": "80"}, "expect": "18.4%"}, {"label": "Woman, 165 cm, μέση 75 cm, λαιμός 32 cm, γοφός 100 cm", "inputs": {"sex": "female", "age": "30", "height": "165", "waist": "75", "neck": "32", "hip": "100", "weight": "65"}, "expect": "29.9%"}, {"label": "Μέση μικρότερο από λαιμός: μέση 35 cm, λαιμός 40 cm", "inputs": {"sex": "male", "age": "30", "height": "180", "waist": "35", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "invalid", "expect_text": "Μέση πρέπει να είναι μεγαλύτερο από λαιμός για αυτό τύπος"}, {"label": "Κενός είσοδος: μέση κουτί απομένει κενό", "inputs": {"sex": "male", "age": "30", "height": "180", "waist": "", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "empty", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Ύψος από εύρος: 300 cm", "inputs": {"sex": "male", "age": "30", "height": "300", "waist": "90", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "invalid", "expect_text": "Ύψος πρέπει να είναι μεταξύ 100 και 250 cm"}], "fields": ["sex", "age", "height", "waist", "neck", "hip", "weight"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -9,17 +9,17 @@ var business = businessDaysBetween(s, e);
 return { state: "ok", start: s, end: e, total: total,
 business: business, weekend: total - business };
 },
-format: function (r) { return r.business + (r.business === 1 ? " affärsdag" : " affärsdagar"); },
+format: function (r) { return r.business + (r.business === 1 ? " arbetsdag" : " arbetsdagar"); },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "Från " + fmtDate(r.start) + " till " + fmtDate(r.end) + " det finns " + r.total + " dagar totalt, " + r.weekend + " av dem helgdagar, vilket lämnar " + r.business + " affärsdagar."
+sentenceText: "Från " + fmtDate(r.start) + " till " + fmtDate(r.end) + " det finns " + r.total + " dagar totalt, " + r.weekend + " av dem helgdagar, vilket lämnar " + r.business + " arbetsdagar."
 });
 renderBar(ctx.bar, r.total > 0 ? r.business / r.total * 100 : 0);
 ctx.legendA.textContent = "Affärsdagar: " + r.business;
 ctx.legendB.textContent = "Helgdagar: " + r.weekend;
-ctx.bar.setAttribute("aria-label", "Stapel som visar affärsdagarna av de totala dagarna");
+ctx.bar.setAttribute("aria-label", "Stapel som visar arbetsdagarna av de totala dagarna");
 renderTable(ctx.breakBody, [
 ["Startdatum", fmtDate(r.start)],
 ["Slutdatum", fmtDate(r.end)],
@@ -427,7 +427,7 @@ if (/[0-9]/.test(pw)) { pool += 10; hasDigit = true; }
 if (/[^a-zA-Z0-9]/.test(pw)) { pool += 33; hasSymbol = true; }
 var entropy = pw.length * Math.log(pool) / Math.log(2);
 var bits = wholeHalfUp(entropy);
-var band = entropy < 28 ? "Mycket svag" : (entropy < 36 ? "Weak" : (entropy < 60 ? "Fair" : (entropy < 80 ? "Strong" : "Mycket starkt")));
+var band = entropy < 28 ? "Mycket svag" : (entropy < 36 ? "Svag" : (entropy < 60 ? "Medel" : (entropy < 80 ? "Starkt" : "Mycket starkt")));
 var crackSec = Math.pow(2, entropy - 1) / 10000000000;
 return { state: "ok", length: pw.length, pool: pool, bits: bits, band: band,
 crackSec: crackSec, hasLower: hasLower, hasUpper: hasUpper,
@@ -577,7 +577,7 @@ var uk = s - ukTax(s) - ukNI(s);
 var us = s - usTax(s) - usFica(s).total;
 var au = s - auTax(s) - auLevy(s);
 var ca = s - caTax(s) - caCpp(s).total - caEi(s);
-var rows = [["UK", "£", uk], ["USA", "$", us], ["Australia", "A$", au], ["Canada", "C$", ca]];
+var rows = [["UK", "£", uk], ["USA", "$", us], ["Australien", "A$", au], ["Kanada", "C$", ca]];
 var best = rows[0];
 for (var i = 1; i < rows.length; i++) if (rows[i][2] > best[2]) best = rows[i];
 return { state: "ok", salary: s, uk: uk, us: us, au: au, ca: ca, best: best };
@@ -990,3 +990,90 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "Hundens \u00E5lder (\u00E5r)", min: 0, allowZero: false, max: 30 }
+        ], "Skriv din hunds \u00E5lder i \u00E5r s\u00E5 visas m\u00E4nnisko\u00E5rsmotsvarigheten h\u00E4r \u2014 ingen knapp att trycka p\u00E5.");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "Enligt den logaritmiska formeln en " + fmtSci(r.age) + "-årig hund är ungefär " + fmtNum(r.log, 0) + " i människoår. Storlekstabellen ger " + fmtNum(r.table, 0) + " för en " + r.size + " hund. Den gamla regeln \u201Dmultiplicera med 7\u201D skulle s\u00E4ga " + fmtNum(r.myth, 0) + " \u2014 det \u00E4r en myt, eftersom hundar rusar genom sina f\u00F6rsta tv\u00E5 \u00E5r och sedan \u00E5ldras mycket l\u00E5ngsammare."
+          : "En valp på " + fmtSci(r.age) + " år är ungefär " + fmtNum(r.table, 0) + " i m\u00E4nnisko\u00E5r p\u00E5 storlekstabellen (det f\u00F6rsta \u00E5ret av en hunds liv \u00E4r grovt 15 m\u00E4nnisko\u00E5r). Den logaritmiska formeln g\u00E4ller endast fr\u00E5n 1 \u00E5rs \u00E5lder. Den gamla regeln \u201Dmultiplicera med 7\u201D skulle s\u00E4ga " + fmtNum(r.myth, 0) + " \u2014 det \u00E4r en myt, eftersom hundar mognar mycket snabbare \u00E4n s\u00E5 tidigt.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + " människoår",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "Människoår: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "Hundår: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "Stapel som visar " + fmtNum(r.value, 0) + " människoår på en skala till 100");
+        var rows = [
+          ["Hundens \u00E5lder", fmtSci(r.age) + pluralWord(r.age, " år", " år")],
+          ["Människoår, logaritmisk formel (ditt resultat)", r.log !== null ? fmtNum(r.log, 0) : "Gäller från 1 års ålder"],
+          ["M\u00E4nnisko\u00E5r, storlekstabell \u2014 liten hund", fmtNum(r.small, 0)],
+          ["M\u00E4nnisko\u00E5r, storlekstabell \u2014 mellanhund", fmtNum(r.medium, 0)],
+          ["M\u00E4nnisko\u00E5r, storlekstabell \u2014 stor hund", fmtNum(r.large, 0)],
+          ["Den gamla 7-årsregeln (en myt)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "V\u00E4lj ett datum ovan s\u00E5 visas m\u00E5nfasen f\u00F6r den natten h\u00E4r \u2014 ingen knapp att trycka p\u00E5." };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "Det datumet kunde inte läsas. Välj datumet igen." };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["Nymåne", "Tilltagande skära", "Första kvarteret", "Tilltagande halvmåne", "Fullmåne", "Avtagande halvmåne", "Sista kvarteret", "Avtagande skära"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "Den " + fmtDateLong(r.date) + " månen är en " + r.name + ", " + fmtNum(r.age, 1) + " dagar in i sin 29.53-dagars cykel och " + fmtNum(r.illum, 0) + "% belyst. Nästa nymåne är " + fmtDateLong(r.nextNew) + " och nästa fullmåne är " + fmtDateLong(r.nextFull) + "."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "Belyst av solen: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "Månens ålder: " + fmtNum(r.age, 1) + " dagar";
+        ctx.bar.setAttribute("aria-label", "Stapel som visar " + fmtNum(r.illum, 0) + " procent av månen belyst");
+        renderTable(ctx.breakBody, [
+          ["Månfas (ditt resultat)", r.name],
+          ["Belysning", fmtNum(r.illum, 1) + "%"],
+          ["Månens ålder", fmtNum(r.age, 1) + " dagar"],
+          ["Nästa nymåne", fmtDateLong(r.nextNew)],
+          ["Nästa fullmåne", fmtDateLong(r.nextFull)],
+          ["Datum kontrollerat", fmtDateLong(r.date)]
+        ]);
+      }
+    };
+

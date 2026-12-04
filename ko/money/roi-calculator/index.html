@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">25.00%</div>
-        <div class="result-sentence" id="sentence">$1,000.00를 투자하고 $1,250.00를 받는 것은 $250.00의 이익, 25.00%의 수익입니다.</div>
+        <div class="result-sentence" id="sentence">투자 $1,000.00 그리고 수신 $1,250.00 는 gain 의 $250.00, 의 반환 25.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,14 +135,14 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">수령: $1,250.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">투자금: $1,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">수신: $1,250.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">투자: $1,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>투자금액</td><td class="num">$1,000.00</td></tr>
+            <tr><td>투자 금액</td><td class="num">$1,000.00</td></tr>
             <tr><td>받은 금액</td><td class="num">$1,250.00</td></tr>
             <tr><td>이익 또는 손실</td><td class="num">$250.00</td></tr>
             <tr><td>투자 수익</td><td class="num">25.00%</td></tr>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Money 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "로이", "chart": "로이", "tests": [{"label": "$1,000.00 투자하고 $1,250.00 받음", "inputs": {"c": "1000", "v": "1250"}, "expect": "25.00%"}, {"label": "손실 확인: $2,000.00 투자, $1,800.00 받기", "inputs": {"c": "2000", "v": "1800"}, "expect": "-10.00%"}, {"label": "거스름돈 없는 수표: $500.00를 투자하고 $500.00를 받습니다.", "inputs": {"c": "500", "v": "500"}, "expect": "0.00%"}, {"label": "재확인: $500.00 투자, $1,500.00 받기", "inputs": {"c": "500", "v": "1500"}, "expect": "200.00%"}, {"label": "제로 체크: 투자 금액이 0입니다.", "inputs": {"c": "0", "v": "100"}, "expect_state": "제로", "expect_text": "명확한 메시지: 0으로 나눌 수 없습니다."}], "fields": ["ㄷ", "v"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "roi", "chart": "로이", "tests": [{"label": "$1,000.00 투자하고 $1,250.00 받음", "inputs": {"c": "1000", "v": "1250"}, "expect": "25.00%"}, {"label": "손실 확인: $2,000.00 투자, $1,800.00 받기", "inputs": {"c": "2000", "v": "1800"}, "expect": "-10.00%"}, {"label": "거스름돈 없는 수표: $500.00를 투자하고 $500.00를 받습니다.", "inputs": {"c": "500", "v": "500"}, "expect": "0.00%"}, {"label": "재확인: $500.00 투자, $1,500.00 받기", "inputs": {"c": "500", "v": "1500"}, "expect": "200.00%"}, {"label": "제로 체크: 투자 금액이 0입니다.", "inputs": {"c": "0", "v": "100"}, "expect_state": "zero", "expect_text": "명확한 메시지: 0으로 나눌 수 없습니다."}], "fields": ["c", "v"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

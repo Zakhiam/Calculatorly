@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">$187.50</div>
-        <div class="result-sentence" id="sentence">USA میں، $37.50 ایک گھنٹہ پر 5.00 اوور ٹائم گھنٹے (1.5 × $25.00) $187.50 ادا کرتے ہیں۔</div>
+        <div class="result-sentence" id="sentence">امریکہ میں، 5.00 پر اوور ٹائم گھنٹے $37.50 an hour (1.5 × $25.00) ادا کریں۔ $187.50.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -146,7 +146,7 @@
           <thead><tr><th scope="col">آپ کی رقم کا حصہ</th><th scope="col" class="num">قدر</th></tr></thead>
           <tbody id="break-body">
             <tr><td>فی گھنٹہ کی شرح</td><td class="num">$25.00</td></tr>
-            <tr><td>اوور ٹائم کی شرح</td><td class="num">$37.50 ایک گھنٹہ (1.5 × $25.00)</td></tr>
+            <tr><td>اوور ٹائم کی شرح</td><td class="num">$37.50 an hour (1.5 × $25.00)</td></tr>
             <tr><td>کل گھنٹے کام کیا۔</td><td class="num">45.00</td></tr>
             <tr><td>عام گھنٹے</td><td class="num">40.00</td></tr>
             <tr><td>اوور ٹائم گھنٹے</td><td class="num">5.00</td></tr>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، تنخواہ اور ٹیکس کے مرکز میں، مشترکہ ٹیمپلیٹ سے بنایا گیا ہے جس میں کوئی لائبریری اور کوئی سرور نہیں ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "اوور ٹائم", "chart": "بار ٹیبل", "tests": [{"label": "USA: $25 ایک گھنٹہ، 45 گھنٹے", "inputs": {"country": "ہم", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "آسٹریلیا: $25 ایک گھنٹہ، 45 گھنٹے", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "USA: $20 ایک گھنٹہ، 40 گھنٹے (کوئی اوور ٹائم نہیں)", "inputs": {"country": "ہم", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "خالی ان پٹ: فی گھنٹہ کی شرح کو خالی چھوڑ دیا گیا ہے۔", "inputs": {"country": "ہم", "rate": "", "hours": "45"}, "expect_state": "خالی", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑی قدر: $999,999,999,999 ایک گھنٹہ", "inputs": {"country": "ہم", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["ملک", "شرح", "گھنٹے"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "بار ٹیبل", "tests": [{"label": "USA: $25 ایک گھنٹہ، 45 گھنٹے", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "آسٹریلیا: $25 ایک گھنٹہ، 45 گھنٹے", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "USA: $20 ایک گھنٹہ، 40 گھنٹے (کوئی اوور ٹائم نہیں)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "خالی ان پٹ: فی گھنٹہ کی شرح کو خالی چھوڑ دیا گیا ہے۔", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "empty", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑی قدر: $999,999,999,999 ایک گھنٹہ", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["country", "rate", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -100,8 +100,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
-        <div class="result" id="result">Nájem je levnější o $34,604.63</div>
-        <div class="result-sentence" id="sentence">Koupě stojí za 10 let $214,604.63; nájem stojí $180,000.00. Oba součty se vyrovnají po asi 23.63 letech.</div>
+        <div class="result" id="result">Pronájem je levnější o $34,604.63</div>
+        <div class="result-sentence" id="sentence">Náklady na koupi $214,604.63 za 10 let; nájem stojí $180,000.00. Dva celky se setkají asi po 23.63 let.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,23 +141,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující levnější celkem $180,000.00 oproti nejdražšímu celku $214,604.63">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující levnější celek $180,000.00 vůči nejdražšímu celku $214,604.63">
         <div class="seg-a" style="width:83.88%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Celkový součet levnější volby: $180,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Celkový součet nejdražší volby: $214,604.63</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Celkem levnější volby: $180,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Celkem nejdražší volby: $214,604.63</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Měsíční hypoteční splátka (30letá doba)</td><td class="num">$1,288.37</td></tr>
+            <tr><td>Měsíční splátka hypotéky (doba 30 let)</td><td class="num">$1,288.37</td></tr>
             <tr><td>Celkové náklady na koupi za 10 let</td><td class="num">$214,604.63</td></tr>
             <tr><td>Celkové náklady na pronájem za 10 let</td><td class="num">$180,000.00</td></tr>
-            <tr><td>Rozdíl</td><td class="num">$34,604.63</td></tr>
-            <tr><td>Rok vyrovnání</td><td class="num">Asi 23.63 let</td></tr>
+            <tr><td>Difference</td><td class="num">$34,604.63</td></tr>
+            <tr><td>Rok rentability</td><td class="num">Asi 23.63 let</td></tr>
           </tbody>
         </table>
       </div>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Peníze, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "pruh", "tests": [{"label": "Nájem $1,500, dům $300,000, záloha $60,000, 5%, 10 let", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "Nájem je levnější o $34,604.63"}, {"label": "Nájem $2,500, dům $200,000, záloha $40,000, 4%, 20 let", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "Koupě je levnější o $376,672.53"}, {"label": "Nájem $1,200, dům $150,000, záloha $30,000, 6%, 5 let", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "Nájem je levnější o $1,167.64"}, {"label": "Prázdný vstup: políčko s nájmem nevyplněno", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velké hodnoty: nájem $50,000, dům $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "Nájem je levnější o $71,528,875,809.17"}], "fields": ["nájem", "price", "záloha", "rate", "years"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "pruh", "tests": [{"label": "Nájem $1,500, dům $300,000, záloha $60,000, 5%, 10 let", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "Pronájem je levnější o $34,604.63"}, {"label": "Nájem $2,500, dům $200,000, záloha $40,000, 4%, 20 let", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "Koupě je levnější o $376,672.53"}, {"label": "Nájem $1,200, dům $150,000, záloha $30,000, 6%, 5 let", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "Pronájem je levnější o $1,167.64"}, {"label": "Prázdný vstup: políčko s nájmem nevyplněno", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velké hodnoty: nájem $50,000, dům $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "Pronájem je levnější o $71,528,875,809.17"}], "fields": ["rent", "price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

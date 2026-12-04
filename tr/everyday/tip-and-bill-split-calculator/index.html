@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">23.00</div>
-        <div class="result-sentence" id="sentence">3 kişiden her biri 23.00 öder: 60.00 fatura artı 9.00 bahşiş (%15.00), toplam 69.00, kendi para biriminizde.</div>
+        <div class="result-sentence" id="sentence">Her biri 3 kişi öder 23.00: hesabı 60.00 artı bahşiş: 9.00 (15.00%) 69.00 toplam, kendi para biriminizde.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: 69.00 toplamdan 9.00 bahşiş">
+      <div class="bar" role="img" id="bar" aria-label="Bahşişi gösteren çubuk 9.00 toplamdan 69.00">
         <div class="seg-a" style="width:13.04%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,8 +145,8 @@
         <table>
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Hesap</td><td class="num">60.00</td></tr>
-            <tr><td>Bahşiş (%15.00)</td><td class="num">9.00</td></tr>
+            <tr><td>Bill</td><td class="num">60.00</td></tr>
+            <tr><td>Bahşiş (15.00%)</td><td class="num">9.00</td></tr>
             <tr><td>Ödenecek toplam</td><td class="num">69.00</td></tr>
             <tr><td>Kişi sayısı</td><td class="num">3</td></tr>
             <tr><td>Kişi başına ödeme (sonucunuz)</td><td class="num">23.00</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Günlük Hayat merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "60 tutarında hesap, %15 bahşiş, 3 kişi", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "100 tutarında hesap, %20 bahşiş, 4 kişi", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "45 tutarında hesap, bahşiş yok, 1 kişi", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Boş girdi: fatura kutusu boş bırakıldı", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "boş", "expect_text": "Eyalet: boş"}, {"label": "Sıfır kişi: 60'lık hesap, %15 bahşiş, 0 kişi", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "geçersiz", "expect_text": "Kişi sayısı sıfır olamaz, sonuç yok"}], "fields": ["hesap", "bahşiş", "kişi"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "60 tutarında hesap, %15 bahşiş, 3 kişi", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "100 tutarında hesap, %20 bahşiş, 4 kişi", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "45 tutarında hesap, bahşiş yok, 1 kişi", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Boş girdi: fatura kutusu boş bırakıldı", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "empty", "expect_text": "Eyalet: boş"}, {"label": "Sıfır kişi: 60'lık hesap, %15 bahşiş, 0 kişi", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "Kişi sayısı sıfır olamaz, sonuç yok"}], "fields": ["bill", "tip", "people"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

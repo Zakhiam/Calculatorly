@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">$13,846.15</div>
-        <div class="result-sentence" id="sentence">Lương hàng tuần $1,153.85 trong 12.00 tuần ở mức 100.00% cho $13,846.15 cho kỳ nghỉ.</div>
+        <div class="result-sentence" id="sentence">Lương hàng tuần $1,153.85 cho 12.00 tuần ở mức 100.00% cho $13,846.15 cho kỳ nghỉ.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,12 +133,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị tiền lương nghỉ phép trên lương hàng năm">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị lương nghỉ phép trên lương hàng năm">
         <div class="seg-a" style="width:23.08%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Lương nghỉ: $13,846.15</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Lương nghỉ phép: $13,846.15</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Lương hàng năm: $60,000.00</span></span>
       </div>
       <div class="table-scroll">
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Lương và thuế, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "bar-table", "tests": [{"label": "Lương $60,000, 12 tuần ở mức 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "Lương $52,000, 10 tuần ở mức 50%", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "Lương $78,000, 26 tuần ở mức 80%", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "Nhập trống: số tuần bị bỏ trống", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "trống", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Mức lương trên 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "khoảng", "expect_text": "Mức lương không thể quá 100%."}], "fields": ["lương", "tuần", "pay_rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "bar-table", "tests": [{"label": "Lương $60,000, 12 tuần ở mức 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "Lương $52,000, 10 tuần ở mức 50%", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "Lương $78,000, 26 tuần ở mức 80%", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "Nhập trống: số tuần bị bỏ trống", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "empty", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Mức lương trên 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "range", "expect_text": "Mức lương không thể quá 100%."}], "fields": ["salary", "weeks", "pay_rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

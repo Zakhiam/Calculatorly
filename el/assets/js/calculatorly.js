@@ -625,14 +625,14 @@ return utc;
 }
 
 function fmtDiffMinutes(minutes) {
-if (minutes === 0) return "the same time";
+if (minutes === 0) return "ίδια ώρα";
 var ahead = minutes > 0;
 var m = Math.abs(minutes);
 var h = Math.floor(m / 60), mm = m % 60;
 var parts = [];
-if (h) parts.push(h + " " + pluralWord(h, "hour", "hours"));
-if (mm) parts.push(mm + " " + pluralWord(mm, "minute", "minutes"));
-return parts.join(" ") + (ahead ? " ahead" : " behind");
+if (h) parts.push(h + " " + pluralWord(h, "ώρα", "ώρες"));
+if (mm) parts.push(mm + " " + pluralWord(mm, "λεπτό", "λεπτά"));
+return parts.join(" ") + (ahead ? " μπροστά" : " πίσω");
 }
 
 function parseHHMM(raw) {

@@ -117,7 +117,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">14</div>
-        <div class="result-sentence" id="sentence">2+3*4 = 14. Úhly jsou ve stupních a odpověď se zaokrouhluje nahoru na 10 desetinných míst.</div>
+        <div class="result-sentence" id="sentence">2+3*4 = 14. Úhly jsou ve stupních a odpověď je zaokrouhlena nahoru na 10 desetinných míst.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -157,7 +157,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující odpověď 14">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující odpověď 14">
         <div class="seg-a" style="width:14%"></div>
         <div class="seg-b"></div>
       </div>
@@ -169,7 +169,7 @@
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Součet</td><td class="num">2+3*4</td></tr>
+            <tr><td>Sum</td><td class="num">2+3*4</td></tr>
             <tr><td>Odpověď (váš výsledek)</td><td class="num">14</td></tr>
             <tr><td>Odpověď na 2 desetinná místa</td><td class="num">14.00</td></tr>
           </tbody>
@@ -253,7 +253,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Matematika, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "scientific", "chart": "bar-table", "tests": [{"label": "2+3*4 (násobení před sčítáním)", "inputs": {"expr": "2+3*4"}, "expect": "14"}, {"label": "sqrt(16)+2^3", "inputs": {"expr": "sqrt(16)+2^3"}, "expect": "12"}, {"label": "sin(30) ve stupních", "inputs": {"expr": "sin(30)"}, "expect": "0.5"}, {"label": "Prázdný vstup: políčko se součtem nevyplněno", "inputs": {"expr": ""}, "expect_state": "prázdné", "expect_text": "Stát: prázdný"}, {"label": "Nečitelný součet: 2++", "inputs": {"expr": "2++"}, "expect_state": "neplatný", "expect_text": "Součet nelze přečíst, žádný výsledek"}], "fields": ["expr"], "keypad": true}</script>
+    <script type="application/json" id="tool-config">{"tool": "scientific", "chart": "bar-table", "tests": [{"label": "2+3*4 (násobení před sčítáním)", "inputs": {"expr": "2+3*4"}, "expect": "14"}, {"label": "sqrt(16)+2^3", "inputs": {"expr": "sqrt(16)+2^3"}, "expect": "12"}, {"label": "sin(30) ve stupních", "inputs": {"expr": "sin(30)"}, "expect": "0.5"}, {"label": "Prázdný vstup: políčko se součtem nevyplněno", "inputs": {"expr": ""}, "expect_state": "empty", "expect_text": "Stát: prázdný"}, {"label": "Nečitelný součet: 2++", "inputs": {"expr": "2++"}, "expect_state": "invalid", "expect_text": "Součet nelze přečíst, žádný výsledek"}], "fields": ["expr"], "keypad": true}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

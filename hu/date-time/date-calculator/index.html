@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ellenőrizve ✓</div>
         <div class="result-label">Eredmény</div>
         <div class="result" id="result">30 nap</div>
-        <div class="result-sentence" id="sentence">30 nap van 11 November 2026 és 11 December 2026 között. 30 nappal 11 November 2026 után 11 December 2026 van.</div>
+        <div class="result-sentence" id="sentence">Van 30 nap között 11 November 2026 és 11 December 2026. 30 nappal később: 11 November 2026 11 December 2026.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,21 +137,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Az Ön eredménye, lerajzolva</h2>
       <p>Ez a sáv és táblázat a fent beírt számokból készül. Változtasson meg egy számot, és velük együtt változnak.</p>
-      <div class="bar" role="img" id="bar" aria-label="Sáv: 30 nap egy évig terjedő skálán">
+      <div class="bar" role="img" id="bar" aria-label="Sáv, amely mutatja: 30 nap egyéves skálán">
         <div class="seg-a" style="width:8.22%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Napok a dátumok között: 30 nap</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">30 nappal 11 November 2026 után: 11 December 2026</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">30 nappal később: 11 November 2026: 11 December 2026</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Az összeg része</th><th scope="col" class="num">Érték</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Napok a két dátum között (az Ön eredménye)</td><td class="num">30 nap</td></tr>
-            <tr><td>30 nappal 11 November 2026 után</td><td class="num">11 December 2026</td></tr>
-            <tr><td>30 nappal 11 November 2026 előtt</td><td class="num">12 October 2026</td></tr>
+            <tr><td>30 nappal később: 11 November 2026</td><td class="num">11 December 2026</td></tr>
+            <tr><td>30 nappal korábban: 11 November 2026</td><td class="num">12 October 2026</td></tr>
           </tbody>
         </table>
       </div>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Terv ehhez az eszközhöz:</strong> csak egy oldal, a Dátum és Idő központban, a megosztott sablonból építve, könyvtárak és szerver nélkül. A szervert igénylő biztonsági tételek (bejelentkezés, adatbázis, jelszószabályok) N/A — ez egy statikus oldal bejelentkezés és tárolt adatok nélkül.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "date", "chart": "bar-table", "tests": [{"label": "Napok 11 November 2026 és 11 December 2026 között", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "30", "direction": "után"}, "expect": "30 nap"}, {"label": "Napok 1 January 2026 és 31 January 2026 között", "inputs": {"start": "2026-01-01", "second": "2026-01-31", "days": "30", "direction": "után"}, "expect": "30 nap"}, {"label": "Szökőév: napok 28 February 2024 és 1 March 2024 között", "inputs": {"start": "2024-02-28", "second": "2024-03-01", "days": "2", "direction": "után"}, "expect": "2 nap"}, {"label": "Üres bevitel: az első dátum mező üresen maradt", "inputs": {"start": "", "second": "2026-12-11", "days": "30", "direction": "után"}, "expect_state": "empty", "expect_text": "Állam: üres"}, {"label": "Túl sok nap: 40,000 nap hozzáadása", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "40000", "direction": "után"}, "expect_state": "invalid", "expect_text": "Napok a határérték fölött, nincs eredmény"}], "fields": ["start", "second", "napok", "direction"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "date", "chart": "bar-table", "tests": [{"label": "Napok 11 November 2026 és 11 December 2026 között", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "30", "direction": "after"}, "expect": "30 nap"}, {"label": "Napok 1 January 2026 és 31 January 2026 között", "inputs": {"start": "2026-01-01", "second": "2026-01-31", "days": "30", "direction": "after"}, "expect": "30 nap"}, {"label": "Szökőév: napok 28 February 2024 és 1 March 2024 között", "inputs": {"start": "2024-02-28", "second": "2024-03-01", "days": "2", "direction": "after"}, "expect": "2 nap"}, {"label": "Üres bevitel: az első dátum mező üresen maradt", "inputs": {"start": "", "second": "2026-12-11", "days": "30", "direction": "after"}, "expect_state": "empty", "expect_text": "Állam: üres"}, {"label": "Túl sok nap: 40,000 nap hozzáadása", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "40000", "direction": "after"}, "expect_state": "invalid", "expect_text": "Napok a határérték fölött, nincs eredmény"}], "fields": ["start", "second", "days", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

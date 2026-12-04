@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">アメリカ：$50,390.00</div>
-        <div class="result-sentence" id="sentence">各通貨で60,000.00の場合、イギリスは£45,357.40、アメリカは$50,390.00、オーストラリアはA$50,280.00、カナダはC$49,467.52が残ります。これはあくまで目安であり、専門的な助言ではありません。</div>
+        <div class="result-sentence" id="sentence"> において 60,000.00 各通貨で、イギリスは£ 45,357.40、アメリカは$ 50,390.00、オーストラリアはA$ 50,280.00 とカナダはC$ 49,467.52。これは目安にすぎず、専門的な助言ではありません。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -126,13 +126,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：総支給額のうち最も多い手取り額">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：総給与に対する最もよい手取り">
         <div class="seg-a" style="width:83.98%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">最も多い手取り：アメリカ $50,390.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">総支給額：各通貨で60,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">最もよい手取り： アメリカ $50,390.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">総給与： 60,000.00 各通貨で</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -140,9 +140,9 @@
           <tbody id="break-body">
             <tr><td>イギリスの手取り</td><td class="num">£45,357.40</td></tr>
             <tr><td>アメリカの手取り</td><td class="num">$50,390.00</td></tr>
-            <tr><td>オーストラリアの手取り額</td><td class="num">A$50,280.00</td></tr>
-            <tr><td>カナダの手取り額</td><td class="num">C$49,467.52</td></tr>
-            <tr><td>最も多い手取り（あなたの結果）</td><td class="num">アメリカ：$50,390.00</td></tr>
+            <tr><td>オーストラリアの手取り</td><td class="num">A$50,280.00</td></tr>
+            <tr><td>カナダの手取り</td><td class="num">C$49,467.52</td></tr>
+            <tr><td>最も高い手取り（あなたの結果）</td><td class="num">アメリカ：$50,390.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -224,7 +224,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 給与と税金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-country-comparison", "chart": "bar-table", "tests": [{"label": "給与60,000", "inputs": {"salary": "60000"}, "expect": "アメリカ：$50,390.00"}, {"label": "給与30,000", "inputs": {"salary": "30000"}, "expect": "オーストラリア：A$28,031.10"}, {"label": "給与120,000", "inputs": {"salary": "120000"}, "expect": "カナダ：C$95,575.23"}, {"label": "空の入力：給与が空欄です", "inputs": {"salary": ""}, "expect_state": "空", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きな値：給与999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "カナダ：C$670,000,022,329.82"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-country-comparison", "chart": "bar-table", "tests": [{"label": "給与60,000", "inputs": {"salary": "60000"}, "expect": "アメリカ：$50,390.00"}, {"label": "給与30,000", "inputs": {"salary": "30000"}, "expect": "オーストラリア：A$28,031.10"}, {"label": "給与120,000", "inputs": {"salary": "120000"}, "expect": "カナダ：C$95,575.23"}, {"label": "空の入力：給与が空欄です", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きな値：給与999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "カナダ：C$670,000,022,329.82"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -100,8 +100,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>تم التحقق ✓</div>
         <div class="result-label">النتيجة</div>
-        <div class="result" id="result">بنزين: $1,000.00 سنويًا، كهرباء: $450.00 سنويًا</div>
-        <div class="result-sentence" id="sentence">الكهرباء تكلف $550.00 أقل سنويًا. والبنزين $0.10 لكل ميل؛ والكهرباء $0.05 لكل ميل.</div>
+        <div class="result" id="result">البنزين: $1,000.00 سنويًا، الكهرباء: $450.00 سنويًا</div>
+        <div class="result-sentence" id="sentence">تكاليف الكهرباء $550.00 ناقص سنة. البنزين هو $0.10 لكل ميل؛ والكهرباء هي $0.05 لكل ميل.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -146,7 +146,7 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">بنزين: $1,000.00 سنويًا</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">البنزين: $1,000.00 سنويًا</span></span>
         <span><span class="swatch b"></span><span id="legend-b">الكهرباء: $450.00 سنويًا</span></span>
       </div>
       <div class="table-scroll">
@@ -155,7 +155,7 @@
           <tbody id="break-body">
             <tr><td>تكلفة البنزين سنويًا</td><td class="num">$1,000.00</td></tr>
             <tr><td>تكلفة الكهرباء سنويًا</td><td class="num">$450.00</td></tr>
-            <tr><td>الفرق لكل سنة</td><td class="num">$550.00</td></tr>
+            <tr><td>الفرق سنويًا</td><td class="num">$550.00</td></tr>
             <tr><td>تكلفة البنزين لكل ميل</td><td class="num">$0.10</td></tr>
             <tr><td>تكلفة الكهرباء لكل ميل</td><td class="num">$0.05</td></tr>
           </tbody>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>خطة هذه الأداة:</strong> صفحة واحدة فقط، في مركز المال، مبنية من القالب المشترك دون مكتبات ودون خادم. وعناصر الأمان التي تحتاج إلى خادم (تسجيل الدخول وقاعدة البيانات وقواعد كلمات المرور) غير قابلة للتطبيق — فهذه صفحة ثابتة بلا تسجيل دخول وبلا بيانات مخزنة.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fuel-vs-ev", "chart": "شريط", "tests": [{"label": "10,000 ميل، 35 ميلًا للغالون بسعر $3.50، وسيارة كهربائية 0.30 كيلوواط ساعة/ميل بسعر $0.15", "inputs": {"miles": "10000", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "بنزين: $1,000.00 سنويًا، كهرباء: $450.00 سنويًا"}, {"label": "12,000 ميل، 25 ميلًا للغالون بسعر $4.00، وسيارة كهربائية 0.35 كيلوواط ساعة/ميل بسعر $0.20", "inputs": {"miles": "12000", "mpg": "25", "fuel_price": "4", "kwh_per_mile": "0.35", "elec_price": "0.2"}, "expect": "بنزين: $1,920.00 سنويًا، كهرباء: $840.00 سنويًا"}, {"label": "8,000 ميل، 50 ميلًا للغالون بسعر $3.00، وسيارة كهربائية 0.40 كيلوواط ساعة/ميل بسعر $0.30", "inputs": {"miles": "8000", "mpg": "50", "fuel_price": "3", "kwh_per_mile": "0.4", "elec_price": "0.3"}, "expect": "بنزين: $480.00 سنويًا، كهرباء: $960.00 سنويًا"}, {"label": "مدخلات فارغة: خانة الأميال تُركت فارغة", "inputs": {"miles": "", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect_state": "empty", "expect_text": "رسالة موجه، لا نتيجة، لا NaN"}, {"label": "أميال كبيرة جدًا: 1,000,000,000 ميل سنويًا", "inputs": {"miles": "1000000000", "mpg": "30", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "بنزين: $116,666,666.67 سنويًا، كهرباء: $45,000,000.00 سنويًا"}], "fields": ["أميال", "mpg", "fuel_price", "kwh_per_mile", "elec_price"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fuel-vs-ev", "chart": "شريط", "tests": [{"label": "10,000 ميل، 35 ميلًا للغالون بسعر $3.50، وسيارة كهربائية 0.30 كيلوواط ساعة/ميل بسعر $0.15", "inputs": {"miles": "10000", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "البنزين: $1,000.00 سنويًا، الكهرباء: $450.00 سنويًا"}, {"label": "12,000 ميل، 25 ميلًا للغالون بسعر $4.00، وسيارة كهربائية 0.35 كيلوواط ساعة/ميل بسعر $0.20", "inputs": {"miles": "12000", "mpg": "25", "fuel_price": "4", "kwh_per_mile": "0.35", "elec_price": "0.2"}, "expect": "البنزين: $1,920.00 سنويًا، الكهرباء: $840.00 سنويًا"}, {"label": "8,000 ميل، 50 ميلًا للغالون بسعر $3.00، وسيارة كهربائية 0.40 كيلوواط ساعة/ميل بسعر $0.30", "inputs": {"miles": "8000", "mpg": "50", "fuel_price": "3", "kwh_per_mile": "0.4", "elec_price": "0.3"}, "expect": "البنزين: $480.00 سنويًا، الكهرباء: $960.00 سنويًا"}, {"label": "مدخلات فارغة: خانة الأميال تُركت فارغة", "inputs": {"miles": "", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect_state": "empty", "expect_text": "رسالة موجه، لا نتيجة، لا NaN"}, {"label": "أميال كبيرة جدًا: 1,000,000,000 ميل سنويًا", "inputs": {"miles": "1000000000", "mpg": "30", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "البنزين: $116,666,666.67 سنويًا، الكهرباء: $45,000,000.00 سنويًا"}], "fields": ["miles", "mpg", "fuel_price", "kwh_per_mile", "elec_price"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

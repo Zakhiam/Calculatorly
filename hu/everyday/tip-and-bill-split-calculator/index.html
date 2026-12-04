@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ellenőrizve ✓</div>
         <div class="result-label">Eredmény</div>
         <div class="result" id="result">23.00</div>
-        <div class="result-sentence" id="sentence">A 3 személy mindegyike 23.00-et fizet: a 60.00 számla plusz 9.00 borravaló (15.00%) összesen 69.00, az Ön pénznemében.</div>
+        <div class="result-sentence" id="sentence">Mindegyik 3 fő fizet 23.00: a számla összege: 60.00 plusz egy ekkora borravaló: 9.00 (15.00%) 69.00 összesen, saját pénznemben.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,24 +133,24 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Az Ön eredménye, lerajzolva</h2>
       <p>Ez a sáv és táblázat a fent beírt számokból készül. Változtasson meg egy számot, és velük együtt változnak.</p>
-      <div class="bar" role="img" id="bar" aria-label="Sáv: a borravaló 9.00 a 69.00 végösszegből">
+      <div class="bar" role="img" id="bar" aria-label="Sáv, amely a borravalót mutatja: 9.00 az összegből 69.00">
         <div class="seg-a" style="width:13.04%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Minden személy fizet: 23.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Egy főre jutó fizetés: 23.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Borravaló: 9.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Az összeg része</th><th scope="col" class="num">Érték</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Számla</td><td class="num">60.00</td></tr>
+            <tr><td>Bill</td><td class="num">60.00</td></tr>
             <tr><td>Borravaló (15.00%)</td><td class="num">9.00</td></tr>
-            <tr><td>Fizetendő végösszeg</td><td class="num">69.00</td></tr>
-            <tr><td>Emberek száma</td><td class="num">3</td></tr>
-            <tr><td>Minden személy fizet (az Ön eredménye)</td><td class="num">23.00</td></tr>
-            <tr><td>Fejenkénti borravaló</td><td class="num">3.00</td></tr>
+            <tr><td>Fizetendő összeg</td><td class="num">69.00</td></tr>
+            <tr><td>Személyek száma</td><td class="num">3</td></tr>
+            <tr><td>Egy főre jutó fizetés (az Ön eredménye)</td><td class="num">23.00</td></tr>
+            <tr><td>Borravaló személyenként</td><td class="num">3.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Terv ehhez az eszközhöz:</strong> csak egy oldal, a Mindennapi központban, a megosztott sablonból építve, könyvtárak és szerver nélkül. A szervert igénylő biztonsági tételek (bejelentkezés, adatbázis, jelszószabályok) N/A — ez egy statikus oldal bejelentkezés és tárolt adatok nélkül.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "60-as számla, 15% borravaló, 3 személy", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "100-as számla, 20% borravaló, 4 személy", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "45-ös számla, borravaló nélkül, 1 személy", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Üres bevitel: a számla mező üresen maradt", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "empty", "expect_text": "Állam: üres"}, {"label": "Nulla személy: 60-as számla, 15% borravaló, 0 személy", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "Az emberek száma nem lehet nulla, nincs eredmény"}], "fields": ["számla", "tip", "people"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "60-as számla, 15% borravaló, 3 személy", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "100-as számla, 20% borravaló, 4 személy", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "45-ös számla, borravaló nélkül, 1 személy", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Üres bevitel: a számla mező üresen maradt", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "empty", "expect_text": "Állam: üres"}, {"label": "Nulla személy: 60-as számla, 15% borravaló, 0 személy", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "Az emberek száma nem lehet nulla, nincs eredmény"}], "fields": ["bill", "tip", "people"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

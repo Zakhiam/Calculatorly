@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">$7.25</div>
-        <div class="result-sentence" id="sentence">Ved et køb på $100.00 i Californien er den grundlæggende moms $7.25, så totalen er $107.25. Amts- og byskat kan lægge mere til.</div>
+        <div class="result-sentence" id="sentence">På en $100.00 køb i California grundmomsen er $7.25, så totalen er $107.25. Amts- og byskat kan lægge mere til.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,12 +129,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Dit resultat, tegnet</h2>
       <p>Denne søjle og tabel er tegnet ud fra de tal, du skrev ovenfor. Ændr et tal, og de ændrer sig med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Søjle, der viser den grundlæggende moms ud af det samlede beløb at betale">
+      <div class="bar" role="img" id="bar" aria-label="Søjle, der viser grundmomsen ud af totalen, der skal betales">
         <div class="seg-a" style="width:6.76%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Grundlæggende moms: $7.25</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Grundmoms: $7.25</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Pris før skat: $100.00</span></span>
       </div>
       <div class="table-scroll">
@@ -142,8 +142,8 @@
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Pris før skat</td><td class="num">$100.00</td></tr>
-            <tr><td>Grundlæggende sats i Californien</td><td class="num">7.250%</td></tr>
-            <tr><td>Grundlæggende moms (dit resultat)</td><td class="num">$7.25</td></tr>
+            <tr><td>Grundsats i California</td><td class="num">7.250%</td></tr>
+            <tr><td>Grundmoms (dit resultat)</td><td class="num">$7.25</td></tr>
             <tr><td>Total at betale</td><td class="num">$107.25</td></tr>
           </tbody>
         </table>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Penge-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "$100 i Californien (7.25 %)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 i Texas (6.25 %)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 i Oregon (ingen moms)", "inputs": {"price": "100", "state": "eller"}, "expect": "$0.00"}, {"label": "$100 i Ontario, Canada (13 %)", "inputs": {"price": "100", "state": "til"}, "expect": "$13.00"}, {"label": "Tomt input: pris efterladt tom", "inputs": {"price": "", "state": "ca"}, "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}], "fields": ["pris", "stat"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "$100 i Californien (7.25 %)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 i Texas (6.25 %)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 i Oregon (ingen moms)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "$100 i Ontario, Canada (13 %)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "Tomt input: pris efterladt tom", "inputs": {"price": "", "state": "ca"}, "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}], "fields": ["price", "state"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

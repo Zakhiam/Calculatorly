@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">56.7〜76.3 kg</div>
-        <div class="result-sentence" id="sentence">健康的な範囲 56.7〜76.3 kg（124.9〜168.1 lb）。ディバイン式の理想：70.5 kg。</div>
+        <div class="result-sentence" id="sentence">健康的な範囲 56.7–76.3 kg（124.9–168.1 lb）。Devineの理想体重： 70.5 kg。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,13 +129,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：健康的な範囲の中のディバイン式の理想体重">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：健康的な範囲の中のDevineの理想体重">
         <div class="seg-a" style="width:70.45%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">健康的な範囲：56.7〜76.3 kg</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">ディバイン式の理想：70.5 kg</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">健康的な範囲： 56.7〜76.3 kg</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Devineの理想体重： 70.5 kg</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -145,7 +145,7 @@
             <tr><td>最も高い健康的な体重</td><td class="num">76.3 kg</td></tr>
             <tr><td>最も低い健康的な体重</td><td class="num">124.9 lb</td></tr>
             <tr><td>最も高い健康的な体重</td><td class="num">168.1 lb</td></tr>
-            <tr><td>ディバイン式の理想体重</td><td class="num">70.5 kg</td></tr>
+            <tr><td>Devineの理想体重</td><td class="num">70.5 kg</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 健康とフィットネスのハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ideal-weight", "chart": "バー", "tests": [{"label": "男性、身長175 cm", "inputs": {"sex": "male", "height": "175"}, "expect": "56.7〜76.3 kg"}, {"label": "女性、身長160 cm", "inputs": {"sex": "女性", "height": "160"}, "expect": "47.4〜63.7 kg"}, {"label": "身長100 cm", "inputs": {"sex": "male", "height": "100"}, "expect": "18.5〜24.9 kg"}, {"label": "空の入力：身長の欄が空欄です", "inputs": {"sex": "male", "height": ""}, "expect_state": "空", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "身長が範囲外です：300 cm", "inputs": {"sex": "male", "height": "300"}, "expect_state": "invalid", "expect_text": "身長は100〜250 cmの間でなければなりません"}], "fields": ["sex", "身長"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "ideal-weight", "chart": "バー", "tests": [{"label": "男性、身長175 cm", "inputs": {"sex": "male", "height": "175"}, "expect": "56.7〜76.3 kg"}, {"label": "女性、身長160 cm", "inputs": {"sex": "female", "height": "160"}, "expect": "47.4〜63.7 kg"}, {"label": "身長100 cm", "inputs": {"sex": "male", "height": "100"}, "expect": "18.5〜24.9 kg"}, {"label": "空の入力：身長の欄が空欄です", "inputs": {"sex": "male", "height": ""}, "expect_state": "empty", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "身長が範囲外です：300 cm", "inputs": {"sex": "male", "height": "300"}, "expect_state": "invalid", "expect_text": "身長は100〜250 cmの間でなければなりません"}], "fields": ["sex", "height"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

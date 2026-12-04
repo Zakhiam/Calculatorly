@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificat ✓</div>
         <div class="result-label">Rezultat</div>
         <div class="result" id="result">12.50 zile</div>
-        <div class="result-sentence" id="sentence">Cu 130.00 din 260.00 zile lucrătoare făcute, ai câștigat 12.50 zile din alocația ta de 25.00 zile.</div>
+        <div class="result-sentence" id="sentence">Cu 130.00 de 260.00 zile lucrătoare făcute, ai câștigat 12.50 zile din 25.00-alocație de o zi.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Rezultatul tău, desenat</h2>
       <p>Această bară și acest tabel sunt desenate din numerele pe care le-ai tastat de mai sus. Schimbă un număr și se schimbă odată cu el.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bară care arată zilele câștigate din indemnizația anuală">
+      <div class="bar" role="img" id="bar" aria-label="Bară care arată zilele câștigate din alocația anuală">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Salariu și impozite, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 de zile, 130 din 260 de zile realizate", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 zile"}, {"label": "20 de zile, 65 din 260 de zile realizate", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 zile"}, {"label": "28 de zile, anul întreg realizat", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 zile"}, {"label": "Intrare goală: indemnizația lăsată goală", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "gol", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Mai multe zile lucrate decât în an", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "interval", "expect_text": "Zilele lucrate nu pot fi mai multe decât zilele lucrătoare din an."}], "fields": ["indemnizație", "lucrat", "year_days"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 de zile, 130 din 260 de zile realizate", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 zile"}, {"label": "20 de zile, 65 din 260 de zile realizate", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 zile"}, {"label": "28 de zile, anul întreg realizat", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 zile"}, {"label": "Intrare goală: indemnizația lăsată goală", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Mai multe zile lucrate decât în an", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "Zilele lucrate nu pot fi mai multe decât zilele lucrătoare din an."}], "fields": ["allowance", "worked", "year_days"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

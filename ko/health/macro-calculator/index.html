@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">단백질 150g, 탄수화물 200g, 지방 67g</div>
-        <div class="result-sentence" id="sentence">반올림된 그램당 단백질은 600칼로리, 탄수화물은 800칼로리, 지방은 603칼로리를 제공합니다.</div>
+        <div class="result-sentence" id="sentence">단백질은 600 칼로리, 탄수화물 800 그리고 뚱뚱해 603, 둥근 그램에서.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -143,16 +143,16 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">단백질 칼로리: 600</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">탄수화물 및 지방 칼로리: 1403</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">탄수화물과 지방 칼로리: 1403</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>단백질</td><td class="num">150g(600칼로리)</td></tr>
-            <tr><td>탄수화물</td><td class="num">200g(800칼로리)</td></tr>
-            <tr><td>지방</td><td class="num">67g(603칼로리)</td></tr>
-            <tr><td>반올림된 그램의 합계</td><td class="num">2003칼로리</td></tr>
+            <tr><td>Protein</td><td class="num">150 지(600 칼로리)</td></tr>
+            <tr><td>Carbs</td><td class="num">200 지(800 칼로리)</td></tr>
+            <tr><td>Fat</td><td class="num">67 지(603 칼로리)</td></tr>
+            <tr><td>반올림된 그램의 합계</td><td class="num">2003 칼로리</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 건강 및 피트니스 허브의 한 페이지만 라이브러리나 서버 없이 공유 템플릿으로 구축되었습니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "매크로", "chart": "바", "tests": [{"label": "2,000칼로리, 단백질 30%, 탄수화물 40%, 지방 30%", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "단백질 150g, 탄수화물 200g, 지방 67g"}, {"label": "2,500칼로리, 단백질 25%, 탄수화물 50%, 지방 25%", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "단백질 156g, 탄수화물 313g, 지방 69g"}, {"label": "분할을 더하면 100이 아니라 90이 됩니다.", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "유효하지 않은", "expect_text": "단백질, 탄수화물, 지방의 합은 100%가 되어야 합니다."}, {"label": "빈 입력: 칼로리 상자가 비어 있습니다.", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 칼로리: 하루 100,000, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "단백질 7500g, 탄수화물 10000g, 지방 3333g"}], "fields": ["칼로리", "단백질", "탄수화물", "지방"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "바", "tests": [{"label": "2,000칼로리, 단백질 30%, 탄수화물 40%, 지방 30%", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "단백질 150g, 탄수화물 200g, 지방 67g"}, {"label": "2,500칼로리, 단백질 25%, 탄수화물 50%, 지방 25%", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "단백질 156g, 탄수화물 313g, 지방 69g"}, {"label": "분할을 더하면 100이 아니라 90이 됩니다.", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "invalid", "expect_text": "단백질, 탄수화물, 지방의 합은 100%가 되어야 합니다."}, {"label": "빈 입력: 칼로리 상자가 비어 있습니다.", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 칼로리: 하루 100,000, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "단백질 7500g, 탄수화물 10000g, 지방 3333g"}], "fields": ["calories", "protein", "carbs", "fat"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

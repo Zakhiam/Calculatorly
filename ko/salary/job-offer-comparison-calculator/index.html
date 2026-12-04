@@ -105,7 +105,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">제안 B가 $3,000.00만큼 더 좋습니다.</div>
-        <div class="result-sentence" id="sentence">제안 A는 연간 $68,000.00의 가치가 있고 제안 B는 연간 $71,000.00의 가치가 있습니다.</div>
+        <div class="result-sentence" id="sentence">제안 A의 가치는 $입니다.68,000.00 1년이고 제안 B의 가치는 $입니다.71,000.00 1년.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -150,7 +150,7 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">제안 A 총액: $68,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">제안 총액: $68,000.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">제안 B 총액: $71,000.00</span></span>
       </div>
       <div class="table-scroll">
@@ -163,7 +163,7 @@
             <tr><td>제안 B: 급여</td><td class="num">$58,000.00</td></tr>
             <tr><td>제안 B: 보너스 + 혜택</td><td class="num">$13,000.00</td></tr>
             <tr><td>제안 B 합계</td><td class="num">$71,000.00</td></tr>
-            <tr><td>차이</td><td class="num">$3,000.00</td></tr>
+            <tr><td>Difference</td><td class="num">$3,000.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -245,7 +245,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 급여 및 세금 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "구인 제안 비교", "chart": "바 테이블", "tests": [{"label": "제안 A $68,000 대 제안 B $71,000", "inputs": {"a_salary": "60000", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect": "제안 B가 $3,000.00만큼 더 좋습니다."}, {"label": "제안 A 승리: $60,000 대비 $70,000", "inputs": {"a_salary": "70000", "a_bonus": "0", "a_benefits": "0", "b_salary": "60000", "b_bonus": "0", "b_benefits": "0"}, "expect": "제안 A가 $10,000.00만큼 더 좋습니다."}, {"label": "두 제안 모두 $50,000로 동일합니다.", "inputs": {"a_salary": "50000", "a_bonus": "0", "a_benefits": "0", "b_salary": "45000", "b_bonus": "5000", "b_benefits": "0"}, "expect": "두 제안 모두 동일합니다: 각각 $50,000.00."}, {"label": "빈 입력: 제안 급여가 비어 있습니다.", "inputs": {"a_salary": "", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 가치: 둘 다 1조에 가까운 제안", "inputs": {"a_salary": "999999999999", "a_bonus": "0", "a_benefits": "0", "b_salary": "999999999998", "b_bonus": "0", "b_benefits": "0"}, "expect": "제안 A가 $1.00만큼 더 좋습니다."}], "fields": ["a_salary", "a_보너스", "a_혜택", "b_급여", "b_보너스", "b_혜택"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "job-offer-comparison", "chart": "바 테이블", "tests": [{"label": "제안 A $68,000 대 제안 B $71,000", "inputs": {"a_salary": "60000", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect": "제안 B가 $3,000.00만큼 더 좋습니다."}, {"label": "제안 A 승리: $60,000 대비 $70,000", "inputs": {"a_salary": "70000", "a_bonus": "0", "a_benefits": "0", "b_salary": "60000", "b_bonus": "0", "b_benefits": "0"}, "expect": "제안 A가 $10,000.00만큼 더 좋습니다."}, {"label": "두 제안 모두 $50,000로 동일합니다.", "inputs": {"a_salary": "50000", "a_bonus": "0", "a_benefits": "0", "b_salary": "45000", "b_bonus": "5000", "b_benefits": "0"}, "expect": "두 제안 모두 동일합니다: 각각 $50,000.00."}, {"label": "빈 입력: 제안 급여가 비어 있습니다.", "inputs": {"a_salary": "", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 가치: 둘 다 1조에 가까운 제안", "inputs": {"a_salary": "999999999999", "a_bonus": "0", "a_benefits": "0", "b_salary": "999999999998", "b_bonus": "0", "b_benefits": "0"}, "expect": "제안 A가 $1.00만큼 더 좋습니다."}], "fields": ["a_salary", "a_bonus", "a_benefits", "b_salary", "b_bonus", "b_benefits"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

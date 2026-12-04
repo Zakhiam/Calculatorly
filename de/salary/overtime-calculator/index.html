@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">$187.50</div>
-        <div class="result-sentence" id="sentence">In den USA zahlen 5.00 Überstunden zu $37.50 pro Stunde (1.5 × $25.00) $187.50.</div>
+        <div class="result-sentence" id="sentence">In den USA, 5.00 Überstunden zu $37.50 an hour (1.5 × $25.00) zahlen $187.50.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,22 +133,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die Überstunden von den gearbeiteten Stunden">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt Überstunden von den gearbeiteten Stunden">
         <div class="seg-a" style="width:11.11%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Überstunden: 5.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Normale Stunden: 40.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Reguläre Stunden: 40.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Stundensatz</td><td class="num">$25.00</td></tr>
-            <tr><td>Überstundensatz</td><td class="num">$37.50 pro Stunde (1.5 × $25.00)</td></tr>
+            <tr><td>Überstundensatz</td><td class="num">$37.50 an hour (1.5 × $25.00)</td></tr>
             <tr><td>Gearbeitete Stunden gesamt</td><td class="num">45.00</td></tr>
-            <tr><td>Normale Stunden</td><td class="num">40.00</td></tr>
+            <tr><td>Reguläre Stunden</td><td class="num">40.00</td></tr>
             <tr><td>Überstunden</td><td class="num">5.00</td></tr>
             <tr><td>Überstundenlohn (Ihr Ergebnis)</td><td class="num">$187.50</td></tr>
           </tbody>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Gehalt und Steuern“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "bar-table", "tests": [{"label": "USA: $25 pro Stunde, 45 Stunden", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Australien: $25 pro Stunde, 45 Stunden", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "USA: $20 pro Stunde, 40 Stunden (keine Überstunden)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Leere Eingabe: Stundensatz leer gelassen", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr großer Wert: $999,999,999,999 pro Stunde", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["country", "rate", "hours"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "bar-table", "tests": [{"label": "USA: $25 pro Stunde, 45 Stunden", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Australien: $25 pro Stunde, 45 Stunden", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "USA: $20 pro Stunde, 40 Stunden (keine Überstunden)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Leere Eingabe: Stundensatz leer gelassen", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr großer Wert: $999,999,999,999 pro Stunde", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["country", "rate", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

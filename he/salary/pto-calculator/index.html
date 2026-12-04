@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">12.50 ימים</div>
-        <div class="result-sentence" id="sentence">עם 130.00 מתוך 260.00 ימי עבודה שעשיתם, הרווחתם 12.50 ימים מתוך קצבת ה-25.00 ימים שלכם.</div>
+        <div class="result-sentence" id="sentence">עם 130.00 מתוך 260.00 ימי עבודה בוצעו, הרווחתם 12.50 ימים מה-25.00-יום קצבה.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,13 +133,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את הימים שנצברו מהקצבה השנתית">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את הימים שנצברו מתוך הקצבה השנתית">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">ימי רווח: 12.50</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">ימים שעדיין להרוויח: 12.50</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">ימים שנצברו: 12.50</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">ימים שעדיין צריך לצבור: 12.50</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -148,8 +148,8 @@
             <tr><td>קצבה שנתית</td><td class="num">25.00 ימים</td></tr>
             <tr><td>ימי עבודה בוצעו</td><td class="num">130.00</td></tr>
             <tr><td>ימי עבודה בשנה</td><td class="num">260.00</td></tr>
-            <tr><td>ימים שנצברו (התוצאה שלך)</td><td class="num">12.50 ימים</td></tr>
-            <tr><td>עוד ימים להרוויח</td><td class="num">12.50 ימים</td></tr>
+            <tr><td>ימים שנצברו (התוצאה שלכם)</td><td class="num">12.50 ימים</td></tr>
+            <tr><td>ימים שעדיין צריך לצבור</td><td class="num">12.50 ימים</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז השכר והמס, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "בר-שולחן", "tests": [{"label": "25 ימים, 130 מתוך 260 ימים בוצעו", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 ימים"}, {"label": "20 ימים, 65 מתוך 260 ימים בוצעו", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 ימים"}, {"label": "28 ימים, שנה מלאה", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 ימים"}, {"label": "קלט ריק: הקצבה נותרה ריקה", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "ריק", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "יותר ימי עבודה מאשר בשנה", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "לנוע", "expect_text": "ימי העבודה אינם יכולים להיות יותר מימי העבודה בשנה."}], "fields": ["הפרשה", "worked", "year_days"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "בר-שולחן", "tests": [{"label": "25 ימים, 130 מתוך 260 ימים בוצעו", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 ימים"}, {"label": "20 ימים, 65 מתוך 260 ימים בוצעו", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 ימים"}, {"label": "28 ימים, שנה מלאה", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 ימים"}, {"label": "קלט ריק: הקצבה נותרה ריקה", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "יותר ימי עבודה מאשר בשנה", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "ימי העבודה אינם יכולים להיות יותר מימי העבודה בשנה."}], "fields": ["allowance", "worked", "year_days"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

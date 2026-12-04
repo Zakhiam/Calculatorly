@@ -117,7 +117,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">14</div>
-        <div class="result-sentence" id="sentence">2+3*4 = 14. הזוויות הן במעלות, והתשובה מעוגלת לחצי עד 10 מקומות עשרוניים.</div>
+        <div class="result-sentence" id="sentence">2+3*4 = 14. זוויות הן במעלות, והתשובה מעוגלת חצי למעלה ל-10 מקומות עשרוניים.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -157,7 +157,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את התשובה 14">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את התשובה 14">
         <div class="seg-a" style="width:14%"></div>
         <div class="seg-b"></div>
       </div>
@@ -169,8 +169,8 @@
         <table>
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>סכום</td><td class="num">2+3*4</td></tr>
-            <tr><td>תשובה (התוצאה שלך)</td><td class="num">14</td></tr>
+            <tr><td>Sum</td><td class="num">2+3*4</td></tr>
+            <tr><td>תשובה (התוצאה שלכם)</td><td class="num">14</td></tr>
             <tr><td>תשובה ל-2 מקומות עשרוניים</td><td class="num">14.00</td></tr>
           </tbody>
         </table>
@@ -253,7 +253,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז Math, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "מדעי", "chart": "בר-שולחן", "tests": [{"label": "2+3*4 (כפל לפני חיבור)", "inputs": {"expr": "2+3*4"}, "expect": "14"}, {"label": "sqrt(16)+2^3", "inputs": {"expr": "sqrt(16)+2^3"}, "expect": "12"}, {"label": "sin(30) במעלות", "inputs": {"expr": "חטא (30)"}, "expect": "0.5"}, {"label": "קלט ריק: תיבת הסכום נותרה ריקה", "inputs": {"expr": ""}, "expect_state": "ריק", "expect_text": "מצב: ריק"}, {"label": "סכום לא קריא: 2++", "inputs": {"expr": "2++"}, "expect_state": "לא בתוקף", "expect_text": "לא ניתן לקרוא סכום, אין תוצאה"}], "fields": ["expr"], "keypad": true}</script>
+    <script type="application/json" id="tool-config">{"tool": "scientific", "chart": "בר-שולחן", "tests": [{"label": "2+3*4 (כפל לפני חיבור)", "inputs": {"expr": "2+3*4"}, "expect": "14"}, {"label": "sqrt(16)+2^3", "inputs": {"expr": "sqrt(16)+2^3"}, "expect": "12"}, {"label": "sin(30) במעלות", "inputs": {"expr": "sin(30)"}, "expect": "0.5"}, {"label": "קלט ריק: תיבת הסכום נותרה ריקה", "inputs": {"expr": ""}, "expect_state": "empty", "expect_text": "מצב: ריק"}, {"label": "סכום לא קריא: 2++", "inputs": {"expr": "2++"}, "expect_state": "invalid", "expect_text": "לא ניתן לקרוא סכום, אין תוצאה"}], "fields": ["expr"], "keypad": true}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificat ✓</div>
         <div class="result-label">Rezultat</div>
         <div class="result" id="result">2,556</div>
-        <div class="result-sentence" id="sentence">Nevoia ta zilnică de calorii (TDEE) este de aproximativ 2,556 de calorii pe zi. Aceasta este arderea ta în repaus de 1,649 de calorii ori un factor de activitate de 1.55. Este doar un ghid, nu un plan de dietă.</div>
+        <div class="result-sentence" id="sentence">Nevoia ta zilnică de calorii (TDEE) este de aproximativ 2,556 calorii pe zi. Aceasta este arderea ta în repaus de 1,649 calorii ori un factor de activitate de 1.55. Este doar un ghid, nu un plan de dietă.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -146,18 +146,18 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Calorii zilnice (TDEE): 2,556</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Caloriile zilnice (TDEE): 2,556</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Arderea în repaus (BMR): 1,649</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partea din suma ta</th><th scope="col" class="num">Valoare</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Arderea în repaus (BMR)</td><td class="num">1,649 de calorii pe zi</td></tr>
+            <tr><td>Arderea în repaus (BMR)</td><td class="num">1,649 calorii pe zi</td></tr>
             <tr><td>Factorul de activitate</td><td class="num">1.55</td></tr>
-            <tr><td>Calorii zilnice, TDEE (rezultatul tău)</td><td class="num">2,556 de calorii pe zi</td></tr>
-            <tr><td>Pentru a pierde aproximativ jumătate de kilogram pe săptămână</td><td class="num">2,056 de calorii pe zi</td></tr>
-            <tr><td>Pentru a crește în greutate încet</td><td class="num">3,056 de calorii pe zi</td></tr>
+            <tr><td>Caloriile zilnice, TDEE (rezultatul tău)</td><td class="num">2,556 calorii pe zi</td></tr>
+            <tr><td>Pentru a slăbi aproximativ jumătate de kilogram pe săptămână</td><td class="num">2,056 calorii pe zi</td></tr>
+            <tr><td>Pentru a lua în greutate încet</td><td class="num">3,056 calorii pe zi</td></tr>
           </tbody>
         </table>
       </div>
@@ -198,6 +198,7 @@
         <li><a href="../../guides/bmr-tdee-guide/">Învață cum: Ghidul BMR și TDEE: arderea de repaus și caloriile zilnice<span class="d">Învață cum se calculează arderea de repaus și necesarul zilnic de calorii și cum schimbă activitatea răspunsul.</span><span class="u mono">calculatorly.online/guides/bmr-tdee-guide/</span></a></li>
         <li><a href="/ro/health/bmr-calculator/">Calculator de BMR<span class="d">Calculează rata ta metabolică bazală, caloriile pe care le arzi în repaus.</span><span class="u mono">calculatorly.online/health/bmr-calculator/</span></a></li>
         <li><a href="/ro/health/bmi-calculator/">Calculator de IMC<span class="d">Calculează indicele tău de masă corporală din înălțime și greutate.</span><span class="u mono">calculatorly.online/health/bmi-calculator/</span></a></li>
+        <li><a href="/ro/health/metabolic-age-calculator/">Calculator de vârstă metabolică<span class="d">Vârsta căreia îi corespunde arderea ta în repaus, cu sau fără grăsime corporală.</span><span class="u mono">calculatorly.online/health/metabolic-age-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -238,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Sănătate și fitness, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "calorie-tdee", "chart": "bar-table", "tests": [{"label": "TDEE: bărbat, 30 de ani, 70 kg, 175 cm, moderat activ", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "bărbat", "activity": "1.55"}, "expect": "2,556"}, {"label": "TDEE: femeie, 25 de ani, 60 kg, 165 cm, ușor activă", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "femeie", "activity": "1.375"}, "expect": "1,850"}, {"label": "TDEE: bărbat, 45 de ani, 90 kg, 180 cm, sedentar", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "bărbat", "activity": "1.2"}, "expect": "2,166"}, {"label": "Intrare goală: caseta greutății lăsată goală", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "bărbat", "activity": "1.55"}, "expect_state": "gol", "expect_text": "Statul: gol"}, {"label": "În afara intervalului: vârsta de 5 ani", "inputs": {"weight": "70", "height": "175", "age": "5", "sex": "bărbat", "activity": "1.55"}, "expect_state": "nevalid", "expect_text": "Vârsta în afara intervalului, fără rezultat"}], "fields": ["weight", "înălțime", "vârstă", "sex", "activitate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "calorie-tdee", "chart": "bar-table", "tests": [{"label": "TDEE: bărbat, 30 de ani, 70 kg, 175 cm, moderat activ", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect": "2,556"}, {"label": "TDEE: femeie, 25 de ani, 60 kg, 165 cm, ușor activă", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "female", "activity": "1.375"}, "expect": "1,850"}, {"label": "TDEE: bărbat, 45 de ani, 90 kg, 180 cm, sedentar", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "male", "activity": "1.2"}, "expect": "2,166"}, {"label": "Intrare goală: caseta greutății lăsată goală", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect_state": "empty", "expect_text": "Statul: gol"}, {"label": "În afara intervalului: vârsta de 5 ani", "inputs": {"weight": "70", "height": "175", "age": "5", "sex": "male", "activity": "1.55"}, "expect_state": "invalid", "expect_text": "Vârsta în afara intervalului, fără rezultat"}], "fields": ["weight", "height", "age", "sex", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -135,7 +135,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Migliore ora di andare a letto (5 cicli, 7.5 ore): 23:15</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">6 cicli (9 ore): 21:45 | 4 cicli (6 ore): 00:45</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">6 cicli (9 ore): 21:45  | 4 cicli (6 ore): 00:45</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Piano per questo strumento:</strong> una pagina soltanto, nell'hub Salute e fitness, costruita dal modello condiviso senza librerie e senza server. Le voci di sicurezza che richiedono un server (accesso, database, regole per le password) sono N/D — questa è una pagina statica senza accesso e senza dati memorizzati.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sonno", "chart": "bar-table", "tests": [{"label": "Sveglia 07:00, 15 minuti per addormentarsi", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Sveglia 06:00, 30 minuti per addormentarsi", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Sveglia 08:30, nessun tempo per addormentarsi", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Dato vuoto: ora di sveglia lasciata vuota", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "vuoto", "expect_text": "Messaggio di richiesta, nessun risultato, nessun NaN"}, {"label": "Valore molto grande: 999 minuti per addormentarsi", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "intervallo", "expect_text": "I minuti per addormentarsi devono essere tra 0 e 120."}], "fields": ["sveglia", "fall_asleep"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "Sveglia 07:00, 15 minuti per addormentarsi", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Sveglia 06:00, 30 minuti per addormentarsi", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Sveglia 08:30, nessun tempo per addormentarsi", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Dato vuoto: ora di sveglia lasciata vuota", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "empty", "expect_text": "Messaggio di richiesta, nessun risultato, nessun NaN"}, {"label": "Valore molto grande: 999 minuti per addormentarsi", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "I minuti per addormentarsi devono essere tra 0 e 120."}], "fields": ["wake", "fall_asleep"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

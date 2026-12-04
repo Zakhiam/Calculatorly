@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">$7.25</div>
-        <div class="result-sentence" id="sentence">ברכישה של $100.00 בקליפורניה, מס המכירה הבסיסי הוא $7.25, כך שהסך הכולל הוא $107.25. מס מחוז ועירייה עשוי להוסיף עוד.</div>
+        <div class="result-sentence" id="sentence">ב-$100.00 רכישה ב-California מס המכירה הבסיסי הוא $7.25, אז הסכום הכולל הוא $107.25. מס מחוז ומס עיר יכולים להוסיף עוד.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,12 +129,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את מס המכירה הבסיסי מתוך הסכום שיש לשלם">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את מס המכירה הבסיסי מתוך הסכום הכולל לתשלום">
         <div class="seg-a" style="width:6.76%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">מס מכירה בסיס: $7.25</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">מס מכירה בסיסי: $7.25</span></span>
         <span><span class="swatch b"></span><span id="legend-b">מחיר לפני מס: $100.00</span></span>
       </div>
       <div class="table-scroll">
@@ -142,9 +142,9 @@
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
             <tr><td>מחיר לפני מס</td><td class="num">$100.00</td></tr>
-            <tr><td>תעריף בסיס בקליפורניה</td><td class="num">7.250%</td></tr>
-            <tr><td>מס מכירה בסיס (התוצאה שלך)</td><td class="num">$7.25</td></tr>
-            <tr><td>סכום לתשלום</td><td class="num">$107.25</td></tr>
+            <tr><td>שיעור בסיס ב-California</td><td class="num">7.250%</td></tr>
+            <tr><td>מס מכירה בסיסי (התוצאה שלכם)</td><td class="num">$7.25</td></tr>
+            <tr><td>סכום כולל לתשלום</td><td class="num">$107.25</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, ב-Money hub, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "מס מכירה לפי מדינה", "chart": "בר-שולחן", "tests": [{"label": "$100 בקליפורניה (7.25%)", "inputs": {"price": "100", "state": "כ"}, "expect": "$7.25"}, {"label": "$200 בטקסס (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 באורגון (ללא מס מכירה)", "inputs": {"price": "100", "state": "או"}, "expect": "$0.00"}, {"label": "$100 באונטריו, קנדה (13%)", "inputs": {"price": "100", "state": "על"}, "expect": "$13.00"}, {"label": "קלט ריק: המחיר נותר ריק", "inputs": {"price": "", "state": "כ"}, "expect_state": "ריק", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}], "fields": ["מחיר", "מדינה"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "בר-שולחן", "tests": [{"label": "$100 בקליפורניה (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 בטקסס (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 באורגון (ללא מס מכירה)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "$100 באונטריו, קנדה (13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "קלט ריק: המחיר נותר ריק", "inputs": {"price": "", "state": "ca"}, "expect_state": "empty", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}], "fields": ["price", "state"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

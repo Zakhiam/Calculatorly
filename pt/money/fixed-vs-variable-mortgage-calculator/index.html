@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">A variável é mais barata por $25,196.07</div>
-        <div class="result-sentence" id="sentence">Os custos fixos são $500,249.23 no total e os custos variáveis são $475,053.16 no total ao longo de 300 meses, se a taxa variável nunca se mover.</div>
+        <div class="result-sentence" id="sentence">Custos fixos $500,249.23 no total e os custos variáveis $475,053.16 no total ao longo de 300 meses, se a taxa variável nunca mudar.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -149,7 +149,7 @@
         <table>
           <thead><tr><th scope="col">Parte da sua conta</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Prestação mensal fixa</td><td class="num">$1,667.50</td></tr>
+            <tr><td>Pagamento mensal fixo</td><td class="num">$1,667.50</td></tr>
             <tr><td>Prestação mensal variável</td><td class="num">$1,583.51</td></tr>
             <tr><td>Custo total fixo</td><td class="num">$500,249.23</td></tr>
             <tr><td>Custo total variável</td><td class="num">$475,053.16</td></tr>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Dinheiro, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, fixa 4.5%, variável 4%, 25 anos", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "A variável é mais barata por $25,196.07"}, {"label": "$200,000, fixa 3%, variável 5%, 20 anos", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "A taxa fixa é mais barata em $50,571.91"}, {"label": "Mesma taxa nos dois sentidos: $100,000 a 4%, 10 anos", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "Ambos os empréstimos custam o mesmo: $121,494.17 no total."}, {"label": "Entrada vazia: empréstimo deixado em branco", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "vazio", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Valor muito grande: empréstimo de $999,999,999,999", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "A variável é mais barata por $83,986,912,992.59"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, fixa 4.5%, variável 4%, 25 anos", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "A variável é mais barata por $25,196.07"}, {"label": "$200,000, fixa 3%, variável 5%, 20 anos", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "A fixa é mais barata por $50,571.91"}, {"label": "Mesma taxa nos dois sentidos: $100,000 a 4%, 10 anos", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "Ambos os empréstimos custam o mesmo: $121,494.17 no total."}, {"label": "Entrada vazia: empréstimo deixado em branco", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "empty", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Valor muito grande: empréstimo de $999,999,999,999", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "A variável é mais barata por $83,986,912,992.59"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

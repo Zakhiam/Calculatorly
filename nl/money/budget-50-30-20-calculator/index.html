@@ -84,8 +84,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
-        <div class="result" id="result">Heeft $2,000.00, nodig, wil $1,200.00, Besparing $800.00</div>
-        <div class="result-sentence" id="sentence">50% voor behoeften, 30% voor wensen en 20% voor besparingen, vanaf $4,000.00 per maand na belastingen.</div>
+        <div class="result" id="result">Behoeften $2,000.00, wensen $1,200.00, spaargeld $800.00</div>
+        <div class="result-sentence" id="sentence">50% voor behoeften, 30% voor wensen en 20% voor sparen, uit $4,000.00 per maand na belasting.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -125,22 +125,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk die de behoeften weergeeft bij 50% van het inkomen">
+      <div class="bar" role="img" id="bar" aria-label="Balk met behoeften op 50% van het inkomen">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Behoeften (50%): $2,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Wensen (30%) en sparen (20%): $2,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Wensen (30%) en besparingen (20%): $2,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Maandelijks inkomen na belastingen</td><td class="num">$4,000.00</td></tr>
+            <tr><td>Maandelijks inkomen na belasting</td><td class="num">$4,000.00</td></tr>
             <tr><td>Behoeften (50%)</td><td class="num">$2,000.00</td></tr>
             <tr><td>Wensen (30%)</td><td class="num">$1,200.00</td></tr>
-            <tr><td>Sparen (20%)</td><td class="num">$800.00</td></tr>
+            <tr><td>Besparingen (20%)</td><td class="num">$800.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -222,7 +222,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Geld, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "balk", "tests": [{"label": "Maandelijks inkomen $4,000 na belastingen", "inputs": {"income": "4000"}, "expect": "Heeft $2,000.00, nodig, wil $1,200.00, Besparing $800.00"}, {"label": "Maandelijks inkomen $3,000 na belastingen", "inputs": {"income": "3000"}, "expect": "Heeft $1,500.00, nodig, wil $900.00, Besparing $600.00"}, {"label": "Nul inkomen: $0 per maand", "inputs": {"income": "0"}, "expect": "Heeft $0.00, nodig, wil $0.00, Besparing $0.00"}, {"label": "Lege invoer: het inkomensvak is leeg gelaten", "inputs": {"income": ""}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer groot inkomen: $999,999,999,999 per maand", "inputs": {"income": "999999999999"}, "expect": "Heeft $499,999,999,999.50, nodig, wil $299,999,999,999.70, Besparing $199,999,999,999.80"}], "fields": ["inkomen"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "balk", "tests": [{"label": "Maandelijks inkomen $4,000 na belastingen", "inputs": {"income": "4000"}, "expect": "Behoeften $2,000.00, wensen $1,200.00, spaargeld $800.00"}, {"label": "Maandelijks inkomen $3,000 na belastingen", "inputs": {"income": "3000"}, "expect": "Behoeften $1,500.00, wensen $900.00, spaargeld $600.00"}, {"label": "Nul inkomen: $0 per maand", "inputs": {"income": "0"}, "expect": "Behoeften $0.00, wensen $0.00, spaargeld $0.00"}, {"label": "Lege invoer: het inkomensvak is leeg gelaten", "inputs": {"income": ""}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer groot inkomen: $999,999,999,999 per maand", "inputs": {"income": "999999999999"}, "expect": "Behoeften $499,999,999,999.50, wensen $299,999,999,999.70, spaargeld $199,999,999,999.80"}], "fields": ["income"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

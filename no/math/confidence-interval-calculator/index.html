@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">48.0400 til 51.9600</div>
-        <div class="result-sentence" id="sentence">Med 95 % konfidens ligger det sanne gjennomsnittet mellom 48.0400 og 51.9600.</div>
+        <div class="result-sentence" id="sentence">Med 95% konfidens, det sanne gjennomsnittet ligger mellom 48.0400 og 51.9600.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Math-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "konfidensintervall", "chart": "konfidensintervall", "tests": [{"label": "Gjennomsnitt 50, standardavvik 5, prøve 25, 95 %", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "95"}, "expect": "48.0400 til 51.9600"}, {"label": "Gjennomsnitt 100, standardavvik 10, utvalg 100, 95 %", "inputs": {"m": "100", "s": "10", "n": "100", "conf": "95"}, "expect": "98.0400 til 101.9600"}, {"label": "Gjennomsnitt 50, standardavvik 5, prøve 25, 99 %", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "99"}, "expect": "47.4240 til 52.5760"}, {"label": "Gjennomsnitt 20, standardavvik 2, prøve 16, 90 %", "inputs": {"m": "20", "s": "2", "n": "16", "conf": "90"}, "expect": "19.1775 til 20.8225"}, {"label": "For liten: prøvestørrelsen er 1", "inputs": {"m": "50", "s": "5", "n": "1", "conf": "95"}, "expect_state": "feil", "expect_text": "Tydelig melding: prøvestørrelsen må være minst 2"}], "fields": ["m", "s", "n", "konf"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "confidence-interval", "chart": "konfidensintervall", "tests": [{"label": "Gjennomsnitt 50, standardavvik 5, prøve 25, 95 %", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "95"}, "expect": "48.0400 til 51.9600"}, {"label": "Gjennomsnitt 100, standardavvik 10, utvalg 100, 95 %", "inputs": {"m": "100", "s": "10", "n": "100", "conf": "95"}, "expect": "98.0400 til 101.9600"}, {"label": "Gjennomsnitt 50, standardavvik 5, prøve 25, 99 %", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "99"}, "expect": "47.4240 til 52.5760"}, {"label": "Gjennomsnitt 20, standardavvik 2, prøve 16, 90 %", "inputs": {"m": "20", "s": "2", "n": "16", "conf": "90"}, "expect": "19.1775 til 20.8225"}, {"label": "For liten: prøvestørrelsen er 1", "inputs": {"m": "50", "s": "5", "n": "1", "conf": "95"}, "expect_state": "error", "expect_text": "Tydelig melding: prøvestørrelsen må være minst 2"}], "fields": ["m", "s", "n", "conf"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

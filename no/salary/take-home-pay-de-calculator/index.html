@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">€37,988.96</div>
-        <div class="result-sentence" id="sentence">Hjemmelønnen din er €37,988.96 i året (€3,165.75 i måneden) fra en lønn på €60,000.00 etter inntektsskatt, solidaritetstillegg og sosialforsikring, i skatteklasse I.</div>
+        <div class="result-sentence" id="sentence">Lønnen din etter skatt er €37,988.96 et år (€3,165.75 en måned) fra en lønn på €60,000.00 etter inntektsskatt, solidaritetstillegget og trygd, i skatteklasse I.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -131,13 +131,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser hjembetaling €37,988.96 ut av lønnen €60,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser lønn etter skatt €37,988.96 ut av lønnen €60,000.00">
         <div class="seg-a" style="width:63.31%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Ta med hjem lønn: €37,988.96</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Inntektsskatt, tilleggsavgift og sosialforsikring tatt av: €22,011.04</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Inntektsskatt, tilleggsavgift og trygdeforsikring: €22,011.04</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i lønns- og skattehuben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "take-home-pay-de", "chart": "bar-bord", "tests": [{"label": "Ta med hjembetaling: €60,000 i 2026", "inputs": {"salary": "60000"}, "expect": "€37,988.96"}, {"label": "Ta med hjembetaling: €40,000 i 2026", "inputs": {"salary": "40000"}, "expect": "€28,306.29"}, {"label": "Ta med hjembetaling: €120,000 i 2026", "inputs": {"salary": "120000"}, "expect": "€66,749.52"}, {"label": "Tom input: lønnsboksen stå tom", "inputs": {"salary": ""}, "expect_state": "tømme", "expect_text": "Tilstand: tom"}, {"label": "Veldig stor verdi: €999,999,999,999 i 2026", "inputs": {"salary": "999999999999"}, "expect": "€66,325,142,603.33"}], "fields": ["lønn"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-de", "chart": "bar-bord", "tests": [{"label": "Ta med hjembetaling: €60,000 i 2026", "inputs": {"salary": "60000"}, "expect": "€37,988.96"}, {"label": "Ta med hjembetaling: €40,000 i 2026", "inputs": {"salary": "40000"}, "expect": "€28,306.29"}, {"label": "Ta med hjembetaling: €120,000 i 2026", "inputs": {"salary": "120000"}, "expect": "€66,749.52"}, {"label": "Tom input: lønnsboksen stå tom", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Tilstand: tom"}, {"label": "Veldig stor verdi: €999,999,999,999 i 2026", "inputs": {"salary": "999999999999"}, "expect": "€66,325,142,603.33"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

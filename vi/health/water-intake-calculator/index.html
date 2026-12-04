@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">2.9 lít</div>
-        <div class="result-sentence" id="sentence">Với 70.00 kg và 1.00 giờ vận động, hãy hướng tới 2.9 lít nước mỗi ngày. Đây chỉ là hướng dẫn chung, không phải lời khuyên y tế.</div>
+        <div class="result-sentence" id="sentence">Lúc 70.00 kg với 1.00 giờ hoạt động, hãy hướng tới 2.9 lít nước mỗi ngày. Đây chỉ là hướng dẫn chung, không phải lời khuyên y tế.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,22 +129,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị lượng nạp hàng ngày trên 4 lít">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị lượng uống hàng ngày trên 4 lít">
         <div class="seg-a" style="width:71.25%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Lượng nạp hàng ngày: 2.9 lít</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Lượng uống hàng ngày: 2.9 lít</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Hướng dẫn: tối đa khoảng 4 lít mỗi ngày</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Phần của phép tính của bạn</th><th scope="col" class="num">Giá trị</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Lượng cơ bản (35 ml mỗi kg)</td><td class="num">2.45 lít</td></tr>
+            <tr><td>Số tiền cơ bản (35 ml mỗi kg)</td><td class="num">2.45 lít</td></tr>
             <tr><td>Thêm cho hoạt động (400 ml mỗi giờ)</td><td class="num">0.40 lít</td></tr>
             <tr><td>Lượng nước uống hàng ngày (kết quả của bạn)</td><td class="num">2.9 lít</td></tr>
-            <tr><td>Tính bằng mililít</td><td class="num">2,850 ml</td></tr>
+            <tr><td>Tính bằng mililit</td><td class="num">2,850 ml</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Sức khỏe và thể hình, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 giờ vận động", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 lít"}, {"label": "80 kg, không vận động", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 lít"}, {"label": "60 kg, 2 giờ vận động", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 lít"}, {"label": "Nhập trống: cân nặng bị bỏ trống", "inputs": {"weight": "", "activity": "1"}, "expect_state": "trống", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Cân nặng dưới khoảng: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "khoảng", "expect_text": "Cân nặng phải nằm giữa 20 và 300 kg."}], "fields": ["cân nặng", "Hoạt động"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 giờ vận động", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 lít"}, {"label": "80 kg, không vận động", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 lít"}, {"label": "60 kg, 2 giờ vận động", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 lít"}, {"label": "Nhập trống: cân nặng bị bỏ trống", "inputs": {"weight": "", "activity": "1"}, "expect_state": "empty", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Cân nặng dưới khoảng: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "Cân nặng phải nằm giữa 20 và 300 kg."}], "fields": ["weight", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

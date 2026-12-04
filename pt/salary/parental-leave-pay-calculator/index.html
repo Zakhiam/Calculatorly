@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">$13,846.15</div>
-        <div class="result-sentence" id="sentence">Pagamento semanal $1,153.85 durante 12.00 semanas a 100.00% dá $13,846.15 pela licença.</div>
+        <div class="result-sentence" id="sentence">Pagamento semanal $1,153.85 para 12.00 semanas a 100.00% dá $13,846.15 para a licença.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -138,7 +138,7 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Pagamento de licença: $13,846.15</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Pagamento da licença: $13,846.15</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Salário anual: $60,000.00</span></span>
       </div>
       <div class="table-scroll">
@@ -149,7 +149,7 @@
             <tr><td>Pagamento semanal</td><td class="num">$1,153.85</td></tr>
             <tr><td>Semanas de licença</td><td class="num">12.00</td></tr>
             <tr><td>Taxa de pagamento</td><td class="num">100.00%</td></tr>
-            <tr><td>Pagamento total de férias (o seu resultado)</td><td class="num">$13,846.15</td></tr>
+            <tr><td>Pagamento total da licença (o seu resultado)</td><td class="num">$13,846.15</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Salário e Impostos, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "bar-table", "tests": [{"label": "$60,000 de salário, 12 semanas a 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "$52,000 de salário, 10 semanas a 50%", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "$78,000 de salário, 26 semanas a 80%", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "Entrada vazia: semanas deixadas em branco", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "vazio", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Taxa de pagamento acima de 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "range", "expect_text": "A taxa de pagamento não pode ser superior a 100%."}], "fields": ["salary", "weeks", "pay_rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "bar-table", "tests": [{"label": "$60,000 de salário, 12 semanas a 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "$52,000 de salário, 10 semanas a 50%", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "$78,000 de salário, 26 semanas a 80%", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "Entrada vazia: semanas deixadas em branco", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "empty", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Taxa de pagamento acima de 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "range", "expect_text": "A taxa de pagamento não pode ser superior a 100%."}], "fields": ["salary", "weeks", "pay_rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

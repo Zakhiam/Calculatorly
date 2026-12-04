@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">400 แคลอรี</div>
-        <div class="result-sentence" id="sentence">เดิน 10,000 ก้าว ที่น้ำหนัก 70.00 กก. เผาผลาญประมาณ 400 แคลอรี นี่เป็นเพียงแนวทางทั่วไปเท่านั้น ไม่ใช่คำแนะนำทางการแพทย์</div>
+        <div class="result-sentence" id="sentence">10,000 รองรับเงินกู้ 70.00 กก. เผาผลาญประมาณ 400 แคลอรี นี่เป็นเพียงแนวทางทั่วไปเท่านั้น ไม่ใช่คำแนะนำทางการแพทย์</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,23 +129,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>ผลลัพธ์ของคุณ วาดไว้</h2>
       <p>แถบและตารางนี้วาดจากตัวเลขที่คุณกรอกด้านบน เปลี่ยนตัวเลขแล้วมันจะเปลี่ยนตาม</p>
-      <div class="bar" role="img" id="bar" aria-label="แถบแสดงจำนวนก้าวจาก 10,000 ก้าว">
+      <div class="bar" role="img" id="bar" aria-label="แถบแสดงก้าวเดินจาก 10,000 ก้าว">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">แคลอรีที่เผาผลาญ: 400</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">ก้าว: 10,000</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">ก้าวเดิน: 10,000</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">ส่วนของผลรวมของคุณ</th><th scope="col" class="num">มูลค่า</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>ขั้นตอน</td><td class="num">10,000</td></tr>
+            <tr><td>Steps</td><td class="num">10,000</td></tr>
             <tr><td>น้ำหนักตัว</td><td class="num">70.00 กก.</td></tr>
-            <tr><td>แคลอรีสำหรับการเดิน 5,000 ก้าว</td><td class="num">200</td></tr>
-            <tr><td>แคลอรีสำหรับการเดิน 10,000 ก้าว</td><td class="num">400</td></tr>
-            <tr><td>แคลอรีสำหรับการเดิน 15,000 ก้าว</td><td class="num">600</td></tr>
+            <tr><td>แคลอรีสำหรับ 5,000 ก้าว</td><td class="num">200</td></tr>
+            <tr><td>แคลอรีสำหรับ 10,000 ก้าว</td><td class="num">400</td></tr>
+            <tr><td>แคลอรีสำหรับ 15,000 ก้าว</td><td class="num">600</td></tr>
             <tr><td>แคลอรีที่เผาผลาญ (ผลลัพธ์ของคุณ)</td><td class="num">400 แคลอรี</td></tr>
           </tbody>
         </table>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมสุขภาพและฟิตเนส สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "steps-to-calories", "chart": "bar-table", "tests": [{"label": "เดิน 10,000 ก้าว ที่น้ำหนัก 70 กก.", "inputs": {"steps": "10000", "weight": "70"}, "expect": "400 แคลอรี"}, {"label": "เดิน 5,000 ก้าว ที่น้ำหนัก 70 กก.", "inputs": {"steps": "5000", "weight": "70"}, "expect": "200 แคลอรี"}, {"label": "เดิน 10,000 ก้าว ที่น้ำหนัก 84 กก.", "inputs": {"steps": "10000", "weight": "84"}, "expect": "480 แคลอรี"}, {"label": "ข้อมูลว่าง: จำนวนก้าวปล่อยว่างไว้", "inputs": {"steps": "", "weight": "70"}, "expect_state": "ว่างเปล่า", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "ก้าวเกินขีดจำกัด: 150,000 ก้าว", "inputs": {"steps": "150000", "weight": "70"}, "expect_state": "ช่วง", "expect_text": "ก้าวต้องอยู่ระหว่าง 0 ถึง 100,000 ต่อวัน"}], "fields": ["ขั้นตอน", "weight"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "steps-to-calories", "chart": "bar-table", "tests": [{"label": "เดิน 10,000 ก้าว ที่น้ำหนัก 70 กก.", "inputs": {"steps": "10000", "weight": "70"}, "expect": "400 แคลอรี"}, {"label": "เดิน 5,000 ก้าว ที่น้ำหนัก 70 กก.", "inputs": {"steps": "5000", "weight": "70"}, "expect": "200 แคลอรี"}, {"label": "เดิน 10,000 ก้าว ที่น้ำหนัก 84 กก.", "inputs": {"steps": "10000", "weight": "84"}, "expect": "480 แคลอรี"}, {"label": "ข้อมูลว่าง: จำนวนก้าวปล่อยว่างไว้", "inputs": {"steps": "", "weight": "70"}, "expect_state": "empty", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "ก้าวเกินขีดจำกัด: 150,000 ก้าว", "inputs": {"steps": "150000", "weight": "70"}, "expect_state": "range", "expect_text": "ก้าวต้องอยู่ระหว่าง 0 ถึง 100,000 ต่อวัน"}], "fields": ["steps", "weight"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ellenőrizve ✓</div>
         <div class="result-label">Eredmény</div>
         <div class="result" id="result">$60.00 óránként</div>
-        <div class="result-sentence" id="sentence">Hogy $72,000.00-et fedezzen 1,200.00 számlázható órán, óránként $60.00-et számítson fel.</div>
+        <div class="result-sentence" id="sentence">Fedezéséhez: $72,000.00 alatt 1,200.00 számlázható óra, számítson fel $60.00 óránként.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Az Ön eredménye, lerajzolva</h2>
       <p>Ez a sáv és táblázat a fent beírt számokból készül. Változtasson meg egy számot, és velük együtt változnak.</p>
-      <div class="bar" role="img" id="bar" aria-label="Sáv: a céljövedelem az éves fedezendő végösszegből">
+      <div class="bar" role="img" id="bar" aria-label="Sáv, amely a céljövedelmet mutatja a fedezendő éves összeghez képest">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,11 +145,11 @@
         <table>
           <thead><tr><th scope="col">Az összeg része</th><th scope="col" class="num">Érték</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Célzott éves jövedelem</td><td class="num">$60,000.00</td></tr>
-            <tr><td>Éves vállalkozási költségek</td><td class="num">$12,000.00</td></tr>
-            <tr><td>Éves fedezendő végösszeg</td><td class="num">$72,000.00</td></tr>
+            <tr><td>Éves céljövedelem</td><td class="num">$60,000.00</td></tr>
+            <tr><td>Éves üzleti költségek</td><td class="num">$12,000.00</td></tr>
+            <tr><td>Éves fedezendő összeg</td><td class="num">$72,000.00</td></tr>
             <tr><td>Számlázható órák</td><td class="num">1,200.00</td></tr>
-            <tr><td>Óradíj (az Ön eredménye)</td><td class="num">$60.00 óránként</td></tr>
+            <tr><td>Órabér (az Ön eredménye)</td><td class="num">$60.00 óránként</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Terv ehhez az eszközhöz:</strong> csak egy oldal, a Fizetés és Adó központban, a megosztott sablonból építve, könyvtárak és szerver nélkül. A szervert igénylő biztonsági tételek (bejelentkezés, adatbázis, jelszószabályok) N/A — ez egy statikus oldal bejelentkezés és tárolt adatok nélkül.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "$60,000 bevétel, $12,000 költség, 1,200 óra", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 óránként"}, {"label": "$80,000 bevétel, $10,000 költség, 1,500 óra", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 óránként"}, {"label": "$50,000 bevétel, $5,000 költség, 1,000 óra", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 óránként"}, {"label": "Üres bevitel: számlázható órák üresen maradt", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nulla számlázható óra", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "nulla", "expect_text": "Nullával nem lehet osztani."}], "fields": ["salary", "költségek", "hours"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "$60,000 bevétel, $12,000 költség, 1,200 óra", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 óránként"}, {"label": "$80,000 bevétel, $10,000 költség, 1,500 óra", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 óránként"}, {"label": "$50,000 bevétel, $5,000 költség, 1,000 óra", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 óránként"}, {"label": "Üres bevitel: számlázható órák üresen maradt", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nulla számlázható óra", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "zero", "expect_text": "Nullával nem lehet osztani."}], "fields": ["salary", "costs", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -150,8 +150,8 @@
           <thead><tr><th scope="col">En del av summen din</th><th scope="col" class="num">Verdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Protein</td><td class="num">150 g (600 kalorier)</td></tr>
-            <tr><td>Karbohydrater</td><td class="num">200 g (800 kalorier)</td></tr>
-            <tr><td>Fett</td><td class="num">67 g (603 kalorier)</td></tr>
+            <tr><td>Carbs</td><td class="num">200 g (800 kalorier)</td></tr>
+            <tr><td>Fat</td><td class="num">67 g (603 kalorier)</td></tr>
             <tr><td>Totalt fra de avrundede gram</td><td class="num">2003 kalorier</td></tr>
           </tbody>
         </table>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Health and Fitness-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "makro", "chart": "bar", "tests": [{"label": "2,000 kalorier, 30 % protein, 40 % karbohydrater, 30 % fett", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Protein 150 g, karbohydrater 200 g, fett 67 g"}, {"label": "2,500 kalorier, 25 % protein, 50 % karbohydrater, 25 % fett", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Protein 156 g, karbohydrater 313 g, fett 69 g"}, {"label": "Split legger til 90, ikke 100", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "ugyldig", "expect_text": "Protein, karbohydrater og fett må utgjøre 100 %"}, {"label": "Tom inntasting: kaloriboksen er tom", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Veldig store kalorier: 100,000 om dagen, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Protein 7500 g, karbohydrater 10000 g, fett 3333 g"}], "fields": ["kalorier", "protein", "karbohydrater", "fett"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "bar", "tests": [{"label": "2,000 kalorier, 30 % protein, 40 % karbohydrater, 30 % fett", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Protein 150 g, karbohydrater 200 g, fett 67 g"}, {"label": "2,500 kalorier, 25 % protein, 50 % karbohydrater, 25 % fett", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Protein 156 g, karbohydrater 313 g, fett 69 g"}, {"label": "Split legger til 90, ikke 100", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "invalid", "expect_text": "Protein, karbohydrater og fett må utgjøre 100 %"}, {"label": "Tom inntasting: kaloriboksen er tom", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Veldig store kalorier: 100,000 om dagen, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Protein 7500 g, karbohydrater 10000 g, fett 3333 g"}], "fields": ["calories", "protein", "carbs", "fat"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -427,7 +427,7 @@ if (/[0-9]/.test(pw)) { pool += 10; hasDigit = true; }
 if (/[^a-zA-Z0-9]/.test(pw)) { pool += 33; hasSymbol = true; }
 var entropy = pw.length * Math.log(pool) / Math.log(2);
 var bits = wholeHalfUp(entropy);
-var band = entropy < 28 ? "Meget svag" : (entropy < 36 ? "Weak" : (entropy < 60 ? "Fair" : (entropy < 80 ? "Strong" : "Meget stærk")));
+var band = entropy < 28 ? "Meget svag" : (entropy < 36 ? "Svag" : (entropy < 60 ? "Rimelig" : (entropy < 80 ? "Stærk" : "Meget stærk")));
 var crackSec = Math.pow(2, entropy - 1) / 10000000000;
 return { state: "ok", length: pw.length, pool: pool, bits: bits, band: band,
 crackSec: crackSec, hasLower: hasLower, hasUpper: hasUpper,
@@ -577,7 +577,7 @@ var uk = s - ukTax(s) - ukNI(s);
 var us = s - usTax(s) - usFica(s).total;
 var au = s - auTax(s) - auLevy(s);
 var ca = s - caTax(s) - caCpp(s).total - caEi(s);
-var rows = [["UK", "£", uk], ["USA", "$", us], ["Australia", "A$", au], ["Canada", "C$", ca]];
+var rows = [["UK", "£", uk], ["USA", "$", us], ["Australien", "A$", au], ["Canada", "C$", ca]];
 var best = rows[0];
 for (var i = 1; i < rows.length; i++) if (rows[i][2] > best[2]) best = rows[i];
 return { state: "ok", salary: s, uk: uk, us: us, au: au, ca: ca, best: best };
@@ -990,3 +990,90 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "Hundens alder (\u00E5r)", min: 0, allowZero: false, max: 30 }
+        ], "Skriv din hunds alder i \u00E5r, og menneske\u00E5rs\u00E6kvivalenten vises her \u2014 ingen knap at trykke p\u00E5.");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "Efter den logaritmiske formel en " + fmtSci(r.age) + "-årig hund er omkring " + fmtNum(r.log, 0) + " i menneskeår. Størrelsestabellen giver " + fmtNum(r.table, 0) + " for en " + r.size + " hund. Den gamle \u201Dgang med 7\u201D-regel ville sige " + fmtNum(r.myth, 0) + " \u2014 det er en myte, fordi hunde racer gennem deres f\u00F8rste to \u00E5r og derefter \u00E6ldes meget langsommere."
+          : "En hvalp på " + fmtSci(r.age) + " år er omkring " + fmtNum(r.table, 0) + " i menneske\u00E5r p\u00E5 st\u00F8rrelsestabellen (det f\u00F8rste \u00E5r af en hunds liv er groft 15 menneske\u00E5r). Den logaritmiske formel g\u00E6lder kun fra 1 \u00E5r og op. Den gamle \u201Dgang med 7\u201D-regel ville sige " + fmtNum(r.myth, 0) + " \u2014 det er en myte, fordi hunde modnes langt hurtigere end det tidligt.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + " menneskeår",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "Menneskeår: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "Hundeår: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "Søjle der viser " + fmtNum(r.value, 0) + " menneskeår på en skala til 100");
+        var rows = [
+          ["Hundens alder", fmtSci(r.age) + pluralWord(r.age, " år", " år")],
+          ["Menneskeår, logaritmisk formel (dit resultat)", r.log !== null ? fmtNum(r.log, 0) : "Gælder fra 1 år og op"],
+          ["Menneske\u00E5r, st\u00F8rrelsestabel \u2014 lille hund", fmtNum(r.small, 0)],
+          ["Menneske\u00E5r, st\u00F8rrelsestabel \u2014 mellemstor hund", fmtNum(r.medium, 0)],
+          ["Menneske\u00E5r, st\u00F8rrelsestabel \u2014 stor hund", fmtNum(r.large, 0)],
+          ["Den gamle 7-års regel (en myte)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "V\u00E6lg en dato ovenfor, og m\u00E5nefasen for den nat vises her \u2014 ingen knap at trykke p\u00E5." };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "Den dato kunne ikke læses. Vælg venligst datoen igen." };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["Nymåne", "Tiltagende segl", "Første kvarter", "Tiltagende måne", "Fuldmåne", "Aftagende måne", "Sidste kvarter", "Aftagende segl"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "Den " + fmtDateLong(r.date) + " månen er en " + r.name + ", " + fmtNum(r.age, 1) + " dage inde i sin 29.53-dages cyklus og " + fmtNum(r.illum, 0) + "% belyst. Den næste nymåne er " + fmtDateLong(r.nextNew) + " og den næste fuldmåne er " + fmtDateLong(r.nextFull) + "."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "Belyst af solen: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "Månens alder: " + fmtNum(r.age, 1) + " dage";
+        ctx.bar.setAttribute("aria-label", "Søjle der viser " + fmtNum(r.illum, 0) + " procent af månen belyst");
+        renderTable(ctx.breakBody, [
+          ["Månefase (dit resultat)", r.name],
+          ["Belysning", fmtNum(r.illum, 1) + "%"],
+          ["Månens alder", fmtNum(r.age, 1) + " dage"],
+          ["Næste nymåne", fmtDateLong(r.nextNew)],
+          ["Næste fuldmåne", fmtDateLong(r.nextFull)],
+          ["Dato tjekket", fmtDateLong(r.date)]
+        ]);
+      }
+    };
+

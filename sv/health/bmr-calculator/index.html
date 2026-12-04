@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">1,649</div>
-        <div class="result-sentence" id="sentence">Din viloförbränning (BMR) är cirka 1,649 kalorier om dagen – det din kropp bränner i fullständig vila. Att röra sig och träna bränner mer utöver detta.</div>
+        <div class="result-sentence" id="sentence">Din viloförbränning (BMR) är cirka 1,649 calories a day — what your body burns at complete rest. Moving around and exercise burn more on top of this.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -150,9 +150,9 @@
           <thead><tr><th scope="col">Del av din summa</th><th scope="col" class="num">Värde</th></tr></thead>
           <tbody id="break-body">
             <tr><td>BMR i vila (ditt resultat)</td><td class="num">1,649 kalorier om dagen</td></tr>
-            <tr><td>Dagligt behov, lite träning (BMR × 1.2)</td><td class="num">1,979 kalorier om dagen</td></tr>
-            <tr><td>Dagligt behov, lätt träning (BMR × 1.375)</td><td class="num">2,267 kalorier om dagen</td></tr>
-            <tr><td>Dagligt behov, måttlig träning (BMR × 1.55)</td><td class="num">2,556 kalorier om dagen</td></tr>
+            <tr><td>Daily need, little exercise (BMR × 1.2)</td><td class="num">1,979 kalorier om dagen</td></tr>
+            <tr><td>Daily need, light exercise (BMR × 1.375)</td><td class="num">2,267 kalorier om dagen</td></tr>
+            <tr><td>Daily need, moderate exercise (BMR × 1.55)</td><td class="num">2,556 kalorier om dagen</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i hälso- och träningshubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "bmr", "chart": "bar-table", "tests": [{"label": "BMR: man, 30 år, 70 kg, 175 cm", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "male"}, "expect": "1,649"}, {"label": "BMR: kvinna, 25 år, 60 kg, 165 cm", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "kvinna"}, "expect": "1,345"}, {"label": "BMR: man, 45 år, 90 kg, 180 cm", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "male"}, "expect": "1,805"}, {"label": "Tom inmatning: viktrutan lämnas tom", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "male"}, "expect_state": "tom", "expect_text": "Delstat: tom"}, {"label": "Utanför intervallet: vikt på 500 kg", "inputs": {"weight": "500", "height": "175", "age": "30", "sex": "male"}, "expect_state": "ogiltig", "expect_text": "Vikt utanför intervallet, inget resultat"}], "fields": ["weight", "längd", "ålder", "sex"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "bmr", "chart": "bar-table", "tests": [{"label": "BMR: man, 30 år, 70 kg, 175 cm", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "male"}, "expect": "1,649"}, {"label": "BMR: kvinna, 25 år, 60 kg, 165 cm", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "female"}, "expect": "1,345"}, {"label": "BMR: man, 45 år, 90 kg, 180 cm", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "male"}, "expect": "1,805"}, {"label": "Tom inmatning: viktrutan lämnas tom", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "male"}, "expect_state": "empty", "expect_text": "Delstat: tom"}, {"label": "Utanför intervallet: vikt på 500 kg", "inputs": {"weight": "500", "height": "175", "age": "30", "sex": "male"}, "expect_state": "invalid", "expect_text": "Vikt utanför intervallet, inget resultat"}], "fields": ["weight", "height", "age", "sex"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

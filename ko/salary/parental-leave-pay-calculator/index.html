@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">$13,846.15</div>
-        <div class="result-sentence" id="sentence">12.00주 동안 100.00%의 주급 $1,153.85는 휴가 비용으로 $13,846.15를 제공합니다.</div>
+        <div class="result-sentence" id="sentence">주급 $1,153.85 에 대한 12.00 주에 100.00% 제공 $13,846.15 휴가를 위해.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -138,7 +138,7 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">유급 급여: $13,846.15</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">급여를 남겨주세요: $13,846.15</span></span>
         <span><span class="swatch b"></span><span id="legend-b">연봉: $60,000.00</span></span>
       </div>
       <div class="table-scroll">
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 급여 및 세금 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "육아 휴직 수당", "chart": "바 테이블", "tests": [{"label": "급여 $60,000, 12주 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "급여 $52,000, 10주 50%", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "급여 $78,000, 26주 80%", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "빈 입력: 공백으로 남은 주", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "급여율 100% 이상", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "범위", "expect_text": "급여율은 100%를 초과할 수 없습니다."}], "fields": ["급여", "주", "급여율"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "바 테이블", "tests": [{"label": "급여 $60,000, 12주 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "급여 $52,000, 10주 50%", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "급여 $78,000, 26주 80%", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "빈 입력: 공백으로 남은 주", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "급여율 100% 이상", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "range", "expect_text": "급여율은 100%를 초과할 수 없습니다."}], "fields": ["salary", "weeks", "pay_rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

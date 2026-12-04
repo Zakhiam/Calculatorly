@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">$32.88</div>
-        <div class="result-sentence" id="sentence">연 8.00%의 $5,000.00 송장을 30일 늦게 지불하면 이자가 $32.88입니다.</div>
+        <div class="result-sentence" id="sentence">A $5,000.00 송장 8.00연 %, 유료 30 며칠 늦었어, 빚이 있어 $32.88 이자가 있습니다.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,8 +142,8 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Days late: 30</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">이자: $32.88</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">일 지연: 30</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">이자 부분: $32.88</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -151,7 +151,7 @@
           <tbody id="break-body">
             <tr><td>송장 금액</td><td class="num">$5,000.00</td></tr>
             <tr><td>연이자율</td><td class="num">8.00%</td></tr>
-            <tr><td>Days late</td><td class="num">30</td></tr>
+            <tr><td>며칠 늦음</td><td class="num">30</td></tr>
             <tr><td>이자(귀하의 결과)</td><td class="num">$32.88</td></tr>
             <tr><td>지불할 총액(송장 + 이자)</td><td class="num">$5,032.88</td></tr>
           </tbody>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 급여 및 세금 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "송장-지불", "chart": "바 테이블", "tests": [{"label": "8%로 $5,000, 30일 연체", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "10%로 $12,000, 90일 연체", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "기한 내 납부 : 이자 없음", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "빈 입력: 공백으로 남겨진 금액", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "만기일 이전에 지불함", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "범위", "expect_text": "납부기한은 만기일 이전이므로 연체이자는 없습니다."}], "fields": ["금액", "비율", "기한", "유료"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "바 테이블", "tests": [{"label": "8%로 $5,000, 30일 연체", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "10%로 $12,000, 90일 연체", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "기한 내 납부 : 이자 없음", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "빈 입력: 공백으로 남겨진 금액", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "만기일 이전에 지불함", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "납부기한은 만기일 이전이므로 연체이자는 없습니다."}], "fields": ["amount", "rate", "due", "paid"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

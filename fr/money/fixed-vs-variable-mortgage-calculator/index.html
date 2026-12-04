@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">Le variable est moins cher de $25,196.07</div>
-        <div class="result-sentence" id="sentence">Les coûts fixes totalisent $500,249.23 et les coûts variables $475,053.16 sur 300 mois, si le taux variable ne bouge jamais.</div>
+        <div class="result-sentence" id="sentence">Coûts fixes $500,249.23 au total et les coûts variables $475,053.16 au total sur 300 mois, si le taux variable ne bouge jamais.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -149,7 +149,7 @@
         <table>
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Mensualité fixe</td><td class="num">$1,667.50</td></tr>
+            <tr><td>Paiement mensuel fixe</td><td class="num">$1,667.50</td></tr>
             <tr><td>Paiement mensuel variable</td><td class="num">$1,583.51</td></tr>
             <tr><td>Coût total fixe</td><td class="num">$500,249.23</td></tr>
             <tr><td>Coût total variable</td><td class="num">$475,053.16</td></tr>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Argent, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, fixe 4.5 %, variable 4 %, 25 ans", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Le variable est moins cher de $25,196.07"}, {"label": "$200,000, fixe 3 %, variable 5 %, 20 ans", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "Le taux fixe est moins cher de $50,571.91"}, {"label": "Même taux dans les deux sens : $100,000 à 4 %, 10 ans", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "Les deux prêts coûtent le même montant : $121,494.17 au total."}, {"label": "Saisie vide : prêt laissé vide", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Valeur très élevée : prêt de $999,999,999,999", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Le variable est moins cher de $83,986,912,992.59"}], "fields": ["prêt", "fixed_rate", "variable_rate", "term"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, fixe 4.5 %, variable 4 %, 25 ans", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Le variable est moins cher de $25,196.07"}, {"label": "$200,000, fixe 3 %, variable 5 %, 20 ans", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "Le fixe est moins cher de $50,571.91"}, {"label": "Même taux dans les deux sens : $100,000 à 4 %, 10 ans", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "Les deux prêts coûtent le même montant : $121,494.17 au total."}, {"label": "Saisie vide : prêt laissé vide", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Valeur très élevée : prêt de $999,999,999,999", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Le variable est moins cher de $83,986,912,992.59"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

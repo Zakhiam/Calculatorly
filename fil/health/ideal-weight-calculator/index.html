@@ -141,10 +141,10 @@
         <table>
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Pinakamababang healthy weight</td><td class="num">56.7 kg</td></tr>
-            <tr><td>Pinakamataas na healthy weight</td><td class="num">76.3 kg</td></tr>
-            <tr><td>Pinakamababang healthy weight</td><td class="num">124.9 lb</td></tr>
-            <tr><td>Pinakamataas na healthy weight</td><td class="num">168.1 lb</td></tr>
+            <tr><td>Pinakamababang malusog na timbang</td><td class="num">56.7 kg</td></tr>
+            <tr><td>Pinakamataas na malusog na timbang</td><td class="num">76.3 kg</td></tr>
+            <tr><td>Pinakamababang malusog na timbang</td><td class="num">124.9 lb</td></tr>
+            <tr><td>Pinakamataas na malusog na timbang</td><td class="num">168.1 lb</td></tr>
             <tr><td>Devine ideal weight</td><td class="num">70.5 kg</td></tr>
           </tbody>
         </table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Health and Fitness hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ideal-weight", "chart": "bar", "tests": [{"label": "Lalaki, 175 cm ang taas", "inputs": {"sex": "male", "height": "175"}, "expect": "56.7–76.3 kg"}, {"label": "Babae, 160 cm ang taas", "inputs": {"sex": "female", "height": "160"}, "expect": "47.4–63.7 kg"}, {"label": "100 cm ang taas", "inputs": {"sex": "male", "height": "100"}, "expect": "18.5–24.9 kg"}, {"label": "Bakanteng input: blangko ang kahon ng taas", "inputs": {"sex": "male", "height": ""}, "expect_state": "bakante", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Taas na out of range: 300 cm", "inputs": {"sex": "male", "height": "300"}, "expect_state": "invalid", "expect_text": "Ang taas ay dapat nasa pagitan ng 100 at 250 cm"}], "fields": ["sex", "height"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "ideal-weight", "chart": "bar", "tests": [{"label": "Lalaki, 175 cm ang taas", "inputs": {"sex": "male", "height": "175"}, "expect": "56.7–76.3 kg"}, {"label": "Babae, 160 cm ang taas", "inputs": {"sex": "female", "height": "160"}, "expect": "47.4–63.7 kg"}, {"label": "100 cm ang taas", "inputs": {"sex": "male", "height": "100"}, "expect": "18.5–24.9 kg"}, {"label": "Bakanteng input: blangko ang kahon ng taas", "inputs": {"sex": "male", "height": ""}, "expect_state": "empty", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Taas na out of range: 300 cm", "inputs": {"sex": "male", "height": "300"}, "expect_state": "invalid", "expect_text": "Ang taas ay dapat nasa pagitan ng 100 at 250 cm"}], "fields": ["sex", "height"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

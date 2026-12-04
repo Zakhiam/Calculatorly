@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">£166,451.73</div>
-        <div class="result-sentence" id="sentence">Yhdistyneen kuningaskunnan eläkkeellä, maksaen £200.00 kuukaudessa 30 vuoden ajan 5.00%:n vuosikasvulla, saat £166,451.73.</div>
+        <div class="result-sentence" id="sentence">UK pension, maksaen £200.00 kuukaudessa 30 vuotta 5.00% vuosikasvu antaa £166,451.73.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -147,7 +147,7 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Maksettu: £72,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Maksettu sisään: £72,000.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Kasvu: £94,451.73</span></span>
       </div>
       <div class="table-scroll">
@@ -155,11 +155,11 @@
           <thead><tr><th scope="col">Osa laskustasi</th><th scope="col" class="num">Arvo</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Kuukausimaksu</td><td class="num">£200.00</td></tr>
-            <tr><td>Kuukaudet</td><td class="num">360</td></tr>
+            <tr><td>Months</td><td class="num">360</td></tr>
             <tr><td>Maksettu sisään yhteensä</td><td class="num">£72,000.00</td></tr>
-            <tr><td>Kasvu</td><td class="num">£94,451.73</td></tr>
+            <tr><td>Growth</td><td class="num">£94,451.73</td></tr>
             <tr><td>Ennustettu arvo</td><td class="num">£166,451.73</td></tr>
-            <tr><td>Huomautus Yhdistyneestä kuningaskunnasta</td><td class="num">Yhdistyneen kuningaskunnan eläkkeet: verohuojennus ja vuosittaiset rajat koskevat. Tarkista säännöt ennen kuin toimit.</td></tr>
+            <tr><td>Huomautus UK</td><td class="num">UK pensions: tax relief and yearly limits apply. Check the rules before you act.</td></tr>
           </tbody>
         </table>
       </div>
@@ -240,7 +240,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Raha-keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pension-401k-ira", "chart": "eläke", "tests": [{"label": "Yhdistynyt kuningaskunta: £200.00 kuukaudessa, 5% kasvu, 30 vuotta, ei säästöjä", "inputs": {"country": "uk", "m": "200", "g": "5", "y": "30", "b": "0"}, "expect": "£166,451.73"}, {"label": "Yhdysvallat: $500.00 kuukaudessa, 6% kasvu, 20 vuotta, $10,000.00 säästettynä", "inputs": {"country": "us", "m": "500", "g": "6", "y": "20", "b": "10000"}, "expect": "$264,122.49"}, {"label": "Australia: A$100.00 kuukaudessa, 0% kasvu, 10 vuotta, A$5,000.00 säästetty", "inputs": {"country": "au", "m": "100", "g": "0", "y": "10", "b": "5000"}, "expect": "A$17,000.00"}, {"label": "Kanada: ei kuukausimaksua, 5% kasvu, 25 vuotta, C$20,000.00 säästetty", "inputs": {"country": "ca", "m": "0", "g": "5", "y": "25", "b": "20000"}, "expect": "C$69,625.81"}, {"label": "Tyhjä syöte: kuukausimaksulaatikko jätetty tyhjäksi", "inputs": {"country": "uk", "m": "", "g": "5", "y": "30", "b": "0"}, "expect_state": "tyhjä", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}], "fields": ["maa", "m", "g", "y", "b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pension-401k-ira", "chart": "eläke", "tests": [{"label": "Yhdistynyt kuningaskunta: £200.00 kuukaudessa, 5% kasvu, 30 vuotta, ei säästöjä", "inputs": {"country": "uk", "m": "200", "g": "5", "y": "30", "b": "0"}, "expect": "£166,451.73"}, {"label": "Yhdysvallat: $500.00 kuukaudessa, 6% kasvu, 20 vuotta, $10,000.00 säästettynä", "inputs": {"country": "us", "m": "500", "g": "6", "y": "20", "b": "10000"}, "expect": "$264,122.49"}, {"label": "Australia: A$100.00 kuukaudessa, 0% kasvu, 10 vuotta, A$5,000.00 säästetty", "inputs": {"country": "au", "m": "100", "g": "0", "y": "10", "b": "5000"}, "expect": "A$17,000.00"}, {"label": "Kanada: ei kuukausimaksua, 5% kasvu, 25 vuotta, C$20,000.00 säästetty", "inputs": {"country": "ca", "m": "0", "g": "5", "y": "25", "b": "20000"}, "expect": "C$69,625.81"}, {"label": "Tyhjä syöte: kuukausimaksulaatikko jätetty tyhjäksi", "inputs": {"country": "uk", "m": "", "g": "5", "y": "30", "b": "0"}, "expect_state": "empty", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}], "fields": ["country", "m", "g", "y", "b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

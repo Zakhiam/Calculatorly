@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">12.50 dias</div>
-        <div class="result-sentence" id="sentence">Com 130.00 de 260.00 dias de trabalho feitos, ganhou 12.50 dias do seu subsídio de 25.00 dias.</div>
+        <div class="result-sentence" id="sentence">Com 130.00 de 260.00 dias úteis feitos, já ganhou 12.50 dias do seu 25.00-dia de subsídio.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -139,17 +139,17 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Dias ganhos: 12.50</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Dias que ainda faltam ganhar: 12.50</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Dias ainda por ganhar: 12.50</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte da sua conta</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Subsídio anual</td><td class="num">25.00 dias</td></tr>
-            <tr><td>Dias de trabalho feitos</td><td class="num">130.00</td></tr>
-            <tr><td>Dias de trabalho no ano</td><td class="num">260.00</td></tr>
+            <tr><td>Dias úteis feitos</td><td class="num">130.00</td></tr>
+            <tr><td>Dias úteis no ano</td><td class="num">260.00</td></tr>
             <tr><td>Dias ganhos (o seu resultado)</td><td class="num">12.50 dias</td></tr>
-            <tr><td>Dias que ainda faltam ganhar</td><td class="num">12.50 dias</td></tr>
+            <tr><td>Dias ainda por ganhar</td><td class="num">12.50 dias</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Salário e Impostos, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 dias, 130 de 260 dias feitos", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 dias"}, {"label": "20 dias, 65 de 260 dias feitos", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 dias"}, {"label": "28 dias, ano completo feito", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 dias"}, {"label": "Entrada vazia: subsídio deixado em branco", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "vazio", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Mais dias trabalhados do que no ano", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "Os dias trabalhados não podem ser mais do que os dias de trabalho no ano."}], "fields": ["subsídio", "worked", "year_days"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 dias, 130 de 260 dias feitos", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 dias"}, {"label": "20 dias, 65 de 260 dias feitos", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 dias"}, {"label": "28 dias, ano completo feito", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 dias"}, {"label": "Entrada vazia: subsídio deixado em branco", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Mais dias trabalhados do que no ano", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "Os dias trabalhados não podem ser mais do que os dias de trabalho no ano."}], "fields": ["allowance", "worked", "year_days"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">Белок 150 г, углеводы 200 г, жиры 67 г</div>
-        <div class="result-sentence" id="sentence">Белки дают 600 калорий, углеводы — 800, а жиры — 603, по округлённым граммам.</div>
+        <div class="result-sentence" id="sentence">Белок даёт 600 калорий, углеводов 800 и жир 603 , из округлённых граммов.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,22 +137,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ваш результат, нарисованный</h2>
       <p>Эта полоса и таблица нарисованы из введённых вами чисел выше. Измените число, и они изменятся вместе с ним.</p>
-      <div class="bar" role="img" id="bar" aria-label="Полоса показывает белковые калории из итога">
+      <div class="bar" role="img" id="bar" aria-label="Полоса показывает калории белка из итога">
         <div class="seg-a" style="width:29.96%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Калории белков: 600</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Калории белка: 600</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Калории углеводов и жиров: 1403</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Белок</td><td class="num">150 г (600 калорий)</td></tr>
-            <tr><td>Углеводы</td><td class="num">200 г (800 калорий)</td></tr>
-            <tr><td>Жир</td><td class="num">67 г (603 калории)</td></tr>
-            <tr><td>Итог из округлённых граммов</td><td class="num">2003 калории</td></tr>
+            <tr><td>Protein</td><td class="num">150 г (600 калорий)</td></tr>
+            <tr><td>Carbs</td><td class="num">200 г (800 калорий)</td></tr>
+            <tr><td>Fat</td><td class="num">67 г (603 калорий)</td></tr>
+            <tr><td>Итог из округлённых граммов</td><td class="num">2003 калорий</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Здоровье и фитнес», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "полоса", "tests": [{"label": "2,000 калорий, 30% белка, 40% углеводов, 30% жиров", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Белок 150 г, углеводы 200 г, жиры 67 г"}, {"label": "2,500 калорий, 25% белка, 50% углеводов, 25% жиров", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Белок 156 г, углеводы 313 г, жиры 69 г"}, {"label": "Разделение даёт в сумме 90, а не 100", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "invalid", "expect_text": "Белки, углеводы и жиры должны в сумме давать 100%"}, {"label": "Пустой ввод: поле калорий не заполнено", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень много калорий: 100,000 в день, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Белок 7500 г, углеводы 10000 г, жиры 3333 г"}], "fields": ["калории", "protein", "углеводы", "жир"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "полоса", "tests": [{"label": "2,000 калорий, 30% белка, 40% углеводов, 30% жиров", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Белок 150 г, углеводы 200 г, жиры 67 г"}, {"label": "2,500 калорий, 25% белка, 50% углеводов, 25% жиров", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Белок 156 г, углеводы 313 г, жиры 69 г"}, {"label": "Разделение даёт в сумме 90, а не 100", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "invalid", "expect_text": "Белки, углеводы и жиры должны в сумме давать 100%"}, {"label": "Пустой ввод: поле калорий не заполнено", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень много калорий: 100,000 в день, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Белок 7500 г, углеводы 10000 г, жиры 3333 г"}], "fields": ["calories", "protein", "carbs", "fat"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

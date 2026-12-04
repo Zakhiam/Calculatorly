@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>जाँचा गया ✓</div>
         <div class="result-label">परिणाम</div>
         <div class="result" id="result">8 घंटे 15 मिनट</div>
-        <div class="result-sentence" id="sentence">09:30 और 17:45 के बीच का समय 8 घंटे 15 मिनट है। 09:30 जमा 2 घंटे 30 मिनट बराबर 12:00 है।</div>
+        <div class="result-sentence" id="sentence">के बीच का समय 09:30 और 17:45 है 8 घंटे 15 मिनट. 09:30 जमा 2 घंटे 30 मिनट है 12:00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,21 +141,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>आपका परिणाम, चित्र में</h2>
       <p>यह बार और तालिका ऊपर डाली गई संख्याओं से बनाई गई हैं। कोई संख्या बदलें और वे उसके साथ बदल जाएँगी।</p>
-      <div class="bar" role="img" id="bar" aria-label="बार पूरे दिन में से 8 घंटे 15 मिनट दिखाता है">
+      <div class="bar" role="img" id="bar" aria-label="बार दिखा रहा है 8 घंटे 15 मिनट पूरे दिन में से">
         <div class="seg-a" style="width:34.38%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">दो समयों के बीच का समय: 8 घंटे 15 मिनट</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">09:30 में 2 घंटे 30 मिनट जोड़ना: 12:00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">09:30 जमा 2 घंटे 30 मिनट: 12:00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">आपके हिसाब का हिस्सा</th><th scope="col" class="num">मान</th></tr></thead>
           <tbody id="break-body">
             <tr><td>दो समयों के बीच का समय (आपका परिणाम)</td><td class="num">8 घंटे 15 मिनट</td></tr>
-            <tr><td>09:30 में 2 घंटे 30 मिनट जोड़ना</td><td class="num">12:00</td></tr>
-            <tr><td>09:30 से 2 घंटे 30 मिनट घटाना</td><td class="num">07:00</td></tr>
+            <tr><td>09:30 जमा 2 घंटे 30 मिनट</td><td class="num">12:00</td></tr>
+            <tr><td>09:30 घटा 2 घंटे 30 मिनट</td><td class="num">07:00</td></tr>
           </tbody>
         </table>
       </div>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>इस टूल की योजना:</strong> सिर्फ़ एक पेज, तारीख और समय हब में, साझा टेम्पलेट से बनाया गया, बिना लाइब्रेरी और बिना सर्वर। सुरक्षा चीज़ें जिनके लिए सर्वर चाहिए (लॉगिन, डेटाबेस, पासवर्ड नियम) N/A हैं — यह बिना लॉगिन और बिना सहेजे डेटा वाला स्थिर पेज है।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "समय", "chart": "bar-table", "tests": [{"label": "09:30 और 17:45 के बीच का समय", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "जोड़ें"}, "expect": "8 घंटे 15 मिनट"}, {"label": "रात की शिफ्ट: 22:00 और 06:30 के बीच का समय", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "जोड़ें"}, "expect": "8 घंटे 30 मिनट"}, {"label": "वही समय दो बार: 12:00 से 12:00 तक", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 घंटे 0 मिनट"}, {"label": "खाली इनपुट: शुरुआती समय बॉक्स खाली छोड़ा गया", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "जोड़ें"}, "expect_state": "empty", "expect_text": "राज्य: खाली"}, {"label": "सीमा से बाहर: जोड़ने के लिए 75 मिनट", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "जोड़ें"}, "expect_state": "invalid", "expect_text": "59 से ऊपर मिनट, कोई परिणाम नहीं"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "09:30 और 17:45 के बीच का समय", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect": "8 घंटे 15 मिनट"}, {"label": "रात की शिफ्ट: 22:00 और 06:30 के बीच का समय", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "add"}, "expect": "8 घंटे 30 मिनट"}, {"label": "वही समय दो बार: 12:00 से 12:00 तक", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 घंटे 0 मिनट"}, {"label": "खाली इनपुट: शुरुआती समय बॉक्स खाली छोड़ा गया", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect_state": "empty", "expect_text": "राज्य: खाली"}, {"label": "सीमा से बाहर: जोड़ने के लिए 75 मिनट", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "add"}, "expect_state": "invalid", "expect_text": "59 से ऊपर मिनट, कोई परिणाम नहीं"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

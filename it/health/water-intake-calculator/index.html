@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Controllato ✓</div>
         <div class="result-label">Risultato</div>
         <div class="result" id="result">2.9 litri</div>
-        <div class="result-sentence" id="sentence">A 70.00 kg con 1.00 ore di attività, punta a 2.9 litri di acqua al giorno. Questa è solo una guida generale, non un consiglio medico.</div>
+        <div class="result-sentence" id="sentence">A 70.00 kg con 1.00 ore attive, punta a 2.9 litri di acqua al giorno. Questa è solo una guida generale, non un consiglio medico.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Il tuo risultato, disegnato</h2>
       <p>Questa barra e tabella sono disegnate dai numeri che hai digitato qui sopra. Cambia un numero e cambiano con esso.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra che mostra l&amp;#x27;assunzione giornaliera su 4 litri">
+      <div class="bar" role="img" id="bar" aria-label="Barra che mostra l'assunzione giornaliera su 4 litri">
         <div class="seg-a" style="width:71.25%"></div>
         <div class="seg-b"></div>
       </div>
@@ -141,7 +141,7 @@
         <table>
           <thead><tr><th scope="col">Parte del tuo calcolo</th><th scope="col" class="num">Valore</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Importo di base (35 ml per kg)</td><td class="num">2.45 litri</td></tr>
+            <tr><td>Importo base (35 ml per kg)</td><td class="num">2.45 litri</td></tr>
             <tr><td>Extra per attività (400 ml all'ora)</td><td class="num">0.40 litri</td></tr>
             <tr><td>Assunzione giornaliera di acqua (il tuo risultato)</td><td class="num">2.9 litri</td></tr>
             <tr><td>In millilitri</td><td class="num">2,850 ml</td></tr>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Piano per questo strumento:</strong> una pagina soltanto, nell'hub Salute e fitness, costruita dal modello condiviso senza librerie e senza server. Le voci di sicurezza che richiedono un server (accesso, database, regole per le password) sono N/D — questa è una pagina statica senza accesso e senza dati memorizzati.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 ora di attività", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 litri"}, {"label": "80 kg, nessuna attività", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 litri"}, {"label": "60 kg, 2 ore di attività", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 litri"}, {"label": "Dato vuoto: peso lasciato vuoto", "inputs": {"weight": "", "activity": "1"}, "expect_state": "vuoto", "expect_text": "Messaggio di richiesta, nessun risultato, nessun NaN"}, {"label": "Peso sotto l'intervallo: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "intervallo", "expect_text": "Il peso deve essere tra 20 e 300 kg."}], "fields": ["peso", "attività"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 ora di attività", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 litri"}, {"label": "80 kg, nessuna attività", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 litri"}, {"label": "60 kg, 2 ore di attività", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 litri"}, {"label": "Dato vuoto: peso lasciato vuoto", "inputs": {"weight": "", "activity": "1"}, "expect_state": "empty", "expect_text": "Messaggio di richiesta, nessun risultato, nessun NaN"}, {"label": "Peso sotto l'intervallo: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "Il peso deve essere tra 20 e 300 kg."}], "fields": ["weight", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

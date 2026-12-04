@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">Sparen Sie $256.96 pro Monat</div>
-        <div class="result-sentence" id="sentence">Alte Zahlung $1,330.60, neue Zahlung $1,073.64. Die Gebühren von $4,000.00 amortisieren sich in 16 Monaten.</div>
+        <div class="result-sentence" id="sentence">Alte Zahlung $1,330.60, neue Rate $1,073.64. Die $4,000.00 Gebühren amortisieren sich in 16 Monate.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,20 +141,20 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die monatliche Ersparnis $256.96 im Vergleich zur alten Zahlung $1,330.60">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die monatliche Einsparung $256.96 gegenüber der alten Rate $1,330.60">
         <div class="seg-a" style="width:19.31%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Monatliche Ersparnis: $256.96</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Alte Monatszahlung: $1,330.60</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Alte Monatsrate: $1,330.60</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Alte Monatszahlung</td><td class="num">$1,330.60</td></tr>
-            <tr><td>Neue Monatszahlung</td><td class="num">$1,073.64</td></tr>
+            <tr><td>Alte Monatsrate</td><td class="num">$1,330.60</td></tr>
+            <tr><td>Neue Monatsrate</td><td class="num">$1,073.64</td></tr>
             <tr><td>Monatliche Ersparnis (Ihr Ergebnis)</td><td class="num">$256.96</td></tr>
             <tr><td>Umschuldungsgebühren</td><td class="num">$4,000.00</td></tr>
             <tr><td>Break-even-Monat</td><td class="num">16 Monate</td></tr>
@@ -240,7 +240,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Geld“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "refinance-comparison", "chart": "Balken", "tests": [{"label": "$200,000 von 7% auf 5%, 30 Jahre, $4,000 Gebühren", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Sparen Sie $256.96 pro Monat"}, {"label": "$150,000 von 6.5% auf 5%, 20 Jahre, $3,000 Gebühren", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "Sparen Sie $128.43 pro Monat"}, {"label": "Höherer neuer Zinssatz: $200,000 von 5 % auf 6 %, 30 Jahre", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "Kostet $125.46 mehr pro Monat"}, {"label": "Leere Eingabe: das Saldo-Feld leer gelassen", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr großer Saldo: $999,999,999,999 von 7% auf 5%", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Sparen Sie $1,284,808,721.67 pro Monat"}], "fields": ["Saldo", "current_rate", "new_rate", "Jahre", "costs"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "refinance-comparison", "chart": "Balken", "tests": [{"label": "$200,000 von 7% auf 5%, 30 Jahre, $4,000 Gebühren", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Sparen Sie $256.96 pro Monat"}, {"label": "$150,000 von 6.5% auf 5%, 20 Jahre, $3,000 Gebühren", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "Sparen Sie $128.43 pro Monat"}, {"label": "Höherer neuer Zinssatz: $200,000 von 5 % auf 6 %, 30 Jahre", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "Kostet $125.46 mehr pro Monat"}, {"label": "Leere Eingabe: das Saldo-Feld leer gelassen", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr großer Saldo: $999,999,999,999 von 7% auf 5%", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Sparen Sie $1,284,808,721.67 pro Monat"}], "fields": ["balance", "current_rate", "new_rate", "years", "costs"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

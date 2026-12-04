@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující levnější jednotkovou cenu oproti nejdražší">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující levnější jednotkovou cenu vůči nejdražší">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Každodenní, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "pruh", "tests": [{"label": "Balení A $3.00 za 500, Balení B $5.00 za 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Balení B je výhodnější"}, {"label": "Balení A $1.00 za 100, Balení B $3.00 za 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Balení A je výhodnější"}, {"label": "Velikost balení nula: Velikost balení A je 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "nula", "expect_text": "Velikost balení nemůže být nula"}, {"label": "Prázdný vstup: cena balení A nevyplněna", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velká balení: $999,999,999,999 za 1,000,000 vs $5 za 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Balení B je výhodnější"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "pruh", "tests": [{"label": "Balení A $3.00 za 500, Balení B $5.00 za 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Balení B je výhodnější"}, {"label": "Balení A $1.00 za 100, Balení B $3.00 za 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Balení A je výhodnější"}, {"label": "Velikost balení nula: Velikost balení A je 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "Velikost balení nemůže být nula"}, {"label": "Prázdný vstup: cena balení A nevyplněna", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velká balení: $999,999,999,999 za 1,000,000 vs $5 za 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Balení B je výhodnější"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

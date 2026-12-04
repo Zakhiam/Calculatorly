@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">£1,169.18</div>
-        <div class="result-sentence" id="sentence">5.00% سالانہ پر 25 سال کے لیے £200,000.00 کے قرض پر آپ کی ماہانہ ادائیگی £1,169.18 ہے۔</div>
+        <div class="result-sentence" id="sentence">آپ کی ماہانہ ادائیگی ہے۔ £1,169.18 کے قرض کے لیے £200,000.00 ختم 25 years پر 5.00% ایک سال.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,13 +137,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>آپ کا نتیجہ، خاکے میں</h2>
       <p>یہ بار اور ٹیبل آپ کے اوپر ٹائپ کردہ نمبروں سے تیار کیے گئے ہیں۔ ایک نمبر تبدیل کریں اور وہ اس کے ساتھ بدل جاتے ہیں۔</p>
-      <div class="bar" role="img" id="bar" aria-label="بار جو کل ادا شدہ £350,754.02 میں سے کل سود £150,754.02 دکھا رہا ہے۔">
+      <div class="bar" role="img" id="bar" aria-label="بار کل سود دکھا رہا ہے۔ £150,754.02 کل ادائیگی میں سے £350,754.02">
         <div class="seg-a" style="width:42.98%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">کل سود: £150,754.02</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">یونائیٹڈ کنگڈم - پاؤنڈ میں ادائیگی (£)۔ قرض دہندہ کی فیس اور انشورنس شامل نہیں ہیں۔</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">United Kingdom — payment in pounds (£). Lender fees and insurance are not included.</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -152,7 +152,7 @@
             <tr><td>قرض کی رقم</td><td class="num">£200,000.00</td></tr>
             <tr><td>ماہانہ ادائیگی (آپ کا نتیجہ)</td><td class="num">£1,169.18</td></tr>
             <tr><td>کل سود</td><td class="num">£150,754.02</td></tr>
-            <tr><td>25 سالوں میں کل ادائیگی</td><td class="num">£350,754.02</td></tr>
+            <tr><td>کل ادا کی گئی۔ 25 سال</td><td class="num">£350,754.02</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، منی ہب میں، بغیر کسی لائبریری اور سرور کے مشترکہ ٹیمپلیٹ سے بنایا گیا ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "رہن", "chart": "بار ٹیبل", "tests": [{"label": "200,000 پر ماہانہ ادائیگی 25 سال کے دوران 5% پر (برطانیہ)", "inputs": {"loan": "200000", "rate": "5", "years": "25", "country": "یوکے"}, "expect": "£1,169.18"}, {"label": "150,000 پر ماہانہ ادائیگی 20 سالوں میں 4% پر (USA)", "inputs": {"loan": "150000", "rate": "4", "years": "20", "country": "ہم"}, "expect": "$908.97"}, {"label": "صفر سود: 10 سال میں 100,000 ہے 100,000 / 120 مہینے", "inputs": {"loan": "100000", "rate": "0", "years": "10", "country": "یوکے"}, "expect": "£833.33"}, {"label": "خالی ان پٹ: قرض کی رقم کا باکس خالی چھوڑ دیا گیا۔", "inputs": {"loan": "", "rate": "5", "years": "25", "country": "یوکے"}, "expect_state": "خالی", "expect_text": "ریاست: خالی"}, {"label": "بہت بڑی قیمت: 999,999,999,999 25 سالوں میں 5% پر", "inputs": {"loan": "999999999999", "rate": "5", "years": "25", "country": "یوکے"}, "expect": "£5,845,900,415.07"}], "fields": ["قرض", "شرح", "سال", "ملک"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "mortgage", "chart": "بار ٹیبل", "tests": [{"label": "200,000 پر ماہانہ ادائیگی 25 سال کے دوران 5% پر (برطانیہ)", "inputs": {"loan": "200000", "rate": "5", "years": "25", "country": "uk"}, "expect": "£1,169.18"}, {"label": "150,000 پر ماہانہ ادائیگی 20 سالوں میں 4% پر (USA)", "inputs": {"loan": "150000", "rate": "4", "years": "20", "country": "us"}, "expect": "$908.97"}, {"label": "صفر سود: 10 سال میں 100,000 ہے 100,000 / 120 مہینے", "inputs": {"loan": "100000", "rate": "0", "years": "10", "country": "uk"}, "expect": "£833.33"}, {"label": "خالی ان پٹ: قرض کی رقم کا باکس خالی چھوڑ دیا گیا۔", "inputs": {"loan": "", "rate": "5", "years": "25", "country": "uk"}, "expect_state": "empty", "expect_text": "ریاست: خالی"}, {"label": "بہت بڑی قیمت: 999,999,999,999 25 سالوں میں 5% پر", "inputs": {"loan": "999999999999", "rate": "5", "years": "25", "country": "uk"}, "expect": "£5,845,900,415.07"}], "fields": ["loan", "rate", "years", "country"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

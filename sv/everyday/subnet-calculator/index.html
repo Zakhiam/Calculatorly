@@ -145,8 +145,8 @@
             <tr><td>Subnätmask</td><td class="num">255.255.255.0</td></tr>
             <tr><td>Nätverksadress (ditt resultat)</td><td class="num">192.168.1.0/24</td></tr>
             <tr><td>Broadcastadress</td><td class="num">192.168.1.255</td></tr>
-            <tr><td>Första användbara värden</td><td class="num">192.168.1.1</td></tr>
-            <tr><td>Sista användbara värden</td><td class="num">192.168.1.254</td></tr>
+            <tr><td>Första användbara värd</td><td class="num">192.168.1.1</td></tr>
+            <tr><td>Sista användbara värd</td><td class="num">192.168.1.254</td></tr>
             <tr><td>Användbara värdar</td><td class="num">254</td></tr>
           </tbody>
         </table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i vardagshubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "subnet", "chart": "bar-table", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "Tom inmatning: adressen lämnas tom", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Inte en giltig adress: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "ogiltig", "expect_text": "Det är inte en giltig IPv4-adress."}], "fields": ["ip", "prefix"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "subnet", "chart": "bar-table", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "Tom inmatning: adressen lämnas tom", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "empty", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Inte en giltig adress: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "invalid", "expect_text": "Det är inte en giltig IPv4-adress."}], "fields": ["ip", "prefix"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

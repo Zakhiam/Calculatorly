@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">12.50日</div>
-        <div class="result-sentence" id="sentence">260.00稼働日のうち130.00日を終えたので、25.00日の許容量のうち12.50日を得ました。</div>
+        <div class="result-sentence" id="sentence">と 130.00 の 260.00 営業日を消化し、得た日数は 12.50 日分の 25.00日分の許容量。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：年間の取得可能日数のうち取得した日数">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：年間の許容量のうち得た日数">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">取得した日数：12.50</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">まだ取得できる日数：12.50</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">得た日数： 12.50</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">まだ得ていない日数： 12.50</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>年間の許容量</td><td class="num">25.00日</td></tr>
+            <tr><td>年間の許容量</td><td class="num">25.00 日</td></tr>
             <tr><td>消化した稼働日</td><td class="num">130.00</td></tr>
             <tr><td>年間の稼働日</td><td class="num">260.00</td></tr>
-            <tr><td>取得した日数（あなたの結果）</td><td class="num">12.50日</td></tr>
-            <tr><td>まだ取得できる日数</td><td class="num">12.50日</td></tr>
+            <tr><td>得た日数（あなたの結果）</td><td class="num">12.50 日</td></tr>
+            <tr><td>まだ得ていない日数</td><td class="num">12.50 日</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 給与と税金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25日、260日中130日完了", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50日"}, {"label": "20日、260日中65日完了", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00日"}, {"label": "28日、1年分すべて完了", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00日"}, {"label": "空の入力：手当が空欄です", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "空", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "その年に働いた日数より多い", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "働いた日数は、年間の稼働日より多くなることはありません。"}], "fields": ["手当", "worked", "year_days"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25日、260日中130日完了", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50日"}, {"label": "20日、260日中65日完了", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00日"}, {"label": "28日、1年分すべて完了", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00日"}, {"label": "空の入力：手当が空欄です", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "その年に働いた日数より多い", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "働いた日数は、年間の稼働日より多くなることはありません。"}], "fields": ["allowance", "worked", "year_days"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

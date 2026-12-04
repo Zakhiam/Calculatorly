@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">469.70</div>
-        <div class="result-sentence" id="sentence">Votre paiement mensuel est de 469.70 pour un emprunt de 20,000.00 (une voiture au prix de 25,000.00 moins un apport de 5,000.00) sur 4 ans à 6.00 % par an, dans votre propre monnaie.</div>
+        <div class="result-sentence" id="sentence">Votre paiement mensuel est 469.70 pour un emprunt de 20,000.00 (une voiture au prix de 25,000.00 moins un apport de 5,000.00) sur 4 ans à 6.00% par an, dans votre propre monnaie.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -150,9 +150,9 @@
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Prix de la voiture</td><td class="num">25,000.00</td></tr>
-            <tr><td>Apport</td><td class="num">−5,000.00</td></tr>
+            <tr><td>Deposit</td><td class="num">−5,000.00</td></tr>
             <tr><td>Montant emprunté</td><td class="num">20,000.00</td></tr>
-            <tr><td>Mensualité (votre résultat)</td><td class="num">469.70</td></tr>
+            <tr><td>Paiement mensuel (votre résultat)</td><td class="num">469.70</td></tr>
             <tr><td>Intérêts totaux</td><td class="num">2,545.63</td></tr>
             <tr><td>Total payé sur 4 ans</td><td class="num">22,545.63</td></tr>
           </tbody>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Argent, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "Mensualité : voiture 25,000, apport 5,000, 6 % sur 4 ans", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "Mensualité : voiture 20,000, pas d'apport, 5 % sur 5 ans", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "L'apport couvre tout le prix : voiture 30,000, apport 30,000", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "Saisie vide : la case du prix de la voiture laissée vide", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "vide", "expect_text": "État : vide"}, {"label": "Apport supérieur au prix : voiture 20,000, apport 25,000", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "invalide", "expect_text": "Apport supérieur au prix, pas de résultat"}], "fields": ["prix", "apport", "taux", "années"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "Mensualité : voiture 25,000, apport 5,000, 6 % sur 4 ans", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "Mensualité : voiture 20,000, pas d'apport, 5 % sur 5 ans", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "L'apport couvre tout le prix : voiture 30,000, apport 30,000", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "Saisie vide : la case du prix de la voiture laissée vide", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "empty", "expect_text": "État : vide"}, {"label": "Apport supérieur au prix : voiture 20,000, apport 25,000", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "invalid", "expect_text": "Apport supérieur au prix, pas de résultat"}], "fields": ["price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

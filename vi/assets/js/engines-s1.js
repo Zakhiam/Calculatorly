@@ -1125,3 +1125,670 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+ENGINES["dividend"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "shares", label: "Số cổ phiếu", min: 0, allowZero: false }, { id: "price", label: "Giá cổ phiếu", min: 0, allowZero: false }, { id: "div", label: "Cổ tức hằng năm trên mỗi cổ phiếu", min: 0 }, { id: "divgrowth", label: "Tăng trưởng cổ tức mỗi năm", min: -90, max: 100 }, { id: "pricegrowth", label: "Tăng trưởng giá cổ phiếu mỗi năm", min: -90, max: 100 }, { id: "years", label: "Số năm", min: 0, allowZero: false, max: 50 }, { id: "tax", label: "Thuế suất cổ tức", min: 0, max: 100 }],
+          "Nhập số cổ phiếu, giá, cổ tức và số năm và dự toán sẽ xuất hiện ở đây \u2014 không cần nhấn nút.");
+        if (!g.ok) return g;
+        var shares = g.values.shares, price = g.values.price, div = g.values.div;
+        var dg = g.values.divgrowth, pg = g.values.pricegrowth, years = g.values.years, tax = g.values.tax;
+        if (years !== Math.floor(years)) {
+          return { state: "invalid", message: "\u201CSố năm\u201D phải là số năm nguyên, vì cổ tức ở đây được trả mỗi năm một lần. Vui lòng nhập một số nguyên." };
+        }
+        var reinvest = (v.reinvest || "reinvest") !== "cash";
+        var startShares = shares, startPrice = price, startValue = shares * price;
+        var totalDiv = 0, finalYearDiv = 0, rows = [];
+        for (var y = 1; y <= years; y++) {
+          var gross = shares * div;
+          var net = gross * (1 - tax / 100);
+          totalDiv += net;
+          finalYearDiv = gross;
+          if (reinvest) shares += net / price;
+          rows.push({ year: y, gross: gross, net: net, sharesEnd: shares });
+          div *= (1 + dg / 100);
+          price *= (1 + pg / 100);
+        }
+        var endValue = shares * price;
+        var yoc = startValue > 0 ? finalYearDiv / startValue * 100 : 0;
+        return { state: "ok", value: endValue, startShares: startShares, startPrice: startPrice, startValue: startValue,
+                 endShares: shares, endPrice: price, totalDiv: totalDiv, finalYearDiv: finalYearDiv, yoc: yoc,
+                 years: years, reinvest: reinvest, tax: tax, rows: rows };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: fmtNum(r.startShares, 2) + " cổ phiếu mua với giá " + fmtNum(r.startValue, 2) + " có thể trị giá " + fmtNum(r.value, 2) +
+            " trong " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "năm", "năm") + ", và nhận " + fmtNum(r.totalDiv, 2) +
+            " cổ tức sau thuế trong suốt quá trình, theo đơn vị tiền tệ của bạn. Cổ tức và giá cả là giả định của chính bạn, không phải lời hứa."
+        });
+        var growth = r.value - r.startValue;
+        renderBar(ctx.bar, r.value > 0 ? Math.max(0, growth) / r.value * 100 : 0);
+        ctx.legendA.textContent = "Phần tăng giá trị: " + fmtNum(growth, 2);
+        ctx.legendB.textContent = "Giá trị ban đầu: " + fmtNum(r.startValue, 2);
+        ctx.bar.setAttribute("aria-label", "Thanh hiển thị phần tăng giá trị " + fmtNum(growth, 2) + " trong giá trị cuối " + fmtNum(r.value, 2));
+        var rows = [
+          ["Giá trị ban đầu (" + fmtNum(r.startShares, 2) + " cổ phiếu giá " + fmtNum(r.startPrice, 2) + ")", fmtNum(r.startValue, 2)],
+          ["Tổng cổ tức đã nhận (sau thuế)", fmtNum(r.totalDiv, 2)],
+          ["Số cổ phiếu cuối kỳ", fmtNum(r.endShares, 2)],
+          ["Giá cổ phiếu cuối kỳ", fmtNum(r.endPrice, 2)],
+          ["Giá trị danh mục cuối kỳ (kết quả của bạn)", fmtNum(r.value, 2)],
+          ["Thu nhập cổ tức năm cuối (trước thuế)", fmtNum(r.finalYearDiv, 2)],
+          ["Tỷ suất trên giá vốn (cổ tức năm cuối \u00F7 giá trị ban đầu)", fmtPct(r.yoc)]
+        ];
+        r.rows.forEach(function (row) {
+          rows.push(["Năm " + row.year + " cổ tức (sau thuế)", fmtNum(row.net, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-yield"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "div", label: "Cổ tức hằng năm trên mỗi cổ phiếu", min: 0 }, { id: "price", label: "Giá cổ phiếu", min: 0, allowZero: false }],
+          "Nhập cổ tức hằng năm trên mỗi cổ phiếu và giá cổ phiếu và tỷ suất sẽ xuất hiện ở đây \u2014 không cần nhấn nút.");
+        if (!g.ok) return g;
+        var div = g.values.div, price = g.values.price;
+        var y = div / price * 100;
+        return { state: "ok", value: y, div: div, price: price, yearly100: div * 100, monthly100: div * 100 / 12 };
+      },
+      format: function (r) { return fmtPct(r.value); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtPct(r.value),
+          sentenceText: "Cổ tức " + fmtNum(r.div, 2) + " một năm trên cổ phiếu giá " + fmtNum(r.price, 2) +
+            " cho tỷ suất cổ tức " + fmtPct(r.value) + ". Một trăm cổ phiếu sẽ trả " + fmtNum(r.yearly100, 2) +
+            " một năm, khoảng " + fmtNum(r.monthly100, 2) + " một tháng, theo đơn vị tiền tệ của bạn."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 10 * 100)));
+        ctx.legendA.textContent = "Tỷ suất cổ tức: " + fmtPct(r.value);
+        ctx.legendB.textContent = "Giá cổ phiếu: " + fmtNum(r.price, 2);
+        ctx.bar.setAttribute("aria-label", "Thanh hiển thị tỷ suất cổ tức " + fmtPct(r.value) + " trên thang tới 10%");
+        var rows = [
+          ["Cổ tức hằng năm trên mỗi cổ phiếu", fmtNum(r.div, 2)],
+          ["Giá cổ phiếu", fmtNum(r.price, 2)],
+          ["Tỷ suất cổ tức (kết quả của bạn)", fmtPct(r.value)],
+          ["Cổ tức hằng năm từ 100 cổ phiếu", fmtNum(r.yearly100, 2)],
+          ["Thu nhập trung bình hằng tháng từ 100 cổ phiếu", fmtNum(r.monthly100, 2)]
+        ];
+        [2, 4, 6, 8, 10].forEach(function (target) {
+          rows.push(["Cổ tức trên mỗi cổ phiếu cần cho tỷ suất " + target + "% ở mức giá này", fmtNum(r.price * target / 100, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-tax"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "amount", label: "Số tiền cổ tức", min: 0, allowZero: false }],
+          "Nhập số tiền cổ tức và chọn quốc gia cùng các thuế suất, và tiền thuế sẽ xuất hiện ở đây \u2014 không cần nhấn nút.");
+        if (!g.ok) return g;
+        var amount = g.values.amount;
+        var country = (v.country || "us") === "ca" ? "ca" : "us";
+        if (country === "us") {
+          var rate = Number(v.usrate) || 0;
+          var qualified = (v.ustype || "qualified") !== "nonqualified";
+          var base = amount * rate / 100;
+          var niit = (v.niit || "no") === "yes" ? amount * 0.038 : 0;
+          var tax = base + niit;
+          return { state: "ok", value: tax, country: country, amount: amount, tax: tax, after: amount - tax,
+                   rate: rate, qualified: qualified, niit: niit };
+        }
+        var eligible = String(v.catype || "eligible") !== "noneligible";
+        var crate = Number(v.carate) || 0;
+        var factor = eligible ? 1.38 : 1.15;
+        var taxable = amount * factor;
+        var fed = taxable * crate / 100;
+        var credit = taxable * (eligible ? 0.150198 : 0.090301);
+        var net = Math.max(0, fed - credit);
+        return { state: "ok", value: net, country: country, amount: amount, tax: net, after: amount - net,
+                 eligible: eligible, crate: crate, taxable: taxable, fed: fed, credit: credit };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var rows;
+        if (r.country === "us") {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "Thuế liên bang của Mỹ trên cổ tức " + fmtNum(r.amount, 2) + " " + (r.qualified ? "đủ điều kiện" : "không đủ điều kiện") +
+              " ở " + fmtNum(r.rate, 2) + "%" + (r.niit > 0 ? ", cộng thêm thuế thu nhập đầu tư ròng 3.8%," : "") +
+              " là " + fmtNum(r.tax, 2) + ", còn lại " + fmtNum(r.after, 2) + " sau thuế, tính bằng đô la Mỹ. Thuế bang không được tính vào."
+          });
+          rows = [
+            ["Số tiền cổ tức", fmtNum(r.amount, 2)],
+            ["Loại cổ tức", r.qualified ? "Đủ điều kiện" : "Không đủ điều kiện"],
+            ["Thuế suất liên bang bạn đã chọn", fmtPct(r.rate)],
+            ["Thuế liên bang ở thuế suất đó", fmtNum(r.amount * r.rate / 100, 2)],
+            ["Thuế thu nhập đầu tư ròng (3.8%)", fmtNum(r.niit, 2)],
+            ["Tổng thuế liên bang (kết quả của bạn)", fmtNum(r.tax, 2)],
+            ["Cổ tức còn lại sau thuế", fmtNum(r.after, 2)]
+          ];
+        } else {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "Thuế liên bang của Canada trên cổ tức " + fmtNum(r.amount, 2) + " " + (r.eligible ? "đủ điều kiện" : "không đủ điều kiện") +
+              " ở mức " + fmtNum(r.crate, 2) + "% thuế suất biên liên bang là " + fmtNum(r.tax, 2) +
+              " sau khoản khấu trừ thuế cổ tức liên bang, còn lại " + fmtNum(r.after, 2) + " sau thuế liên bang, tính bằng đô la Canada. Thuế tỉnh và khoản khấu trừ cấp tỉnh không được tính vào."
+          });
+          rows = [
+            ["Số tiền cổ tức", fmtNum(r.amount, 2)],
+            ["Loại cổ tức", r.eligible ? "Đủ điều kiện" : "Không đủ điều kiện"],
+            ["Số tiền đã cộng gộp (chịu thuế)", fmtNum(r.taxable, 2)],
+            ["Thuế liên bang trước khấu trừ", fmtNum(r.fed, 2)],
+            ["Khoản khấu trừ thuế cổ tức liên bang", "\u2212" + fmtNum(r.credit, 2)],
+            ["Thuế liên bang ròng (kết quả của bạn)", fmtNum(r.tax, 2)],
+            ["Cổ tức còn lại sau thuế liên bang", fmtNum(r.after, 2)]
+          ];
+        }
+        renderBar(ctx.bar, r.amount > 0 ? r.tax / r.amount * 100 : 0);
+        ctx.legendA.textContent = "Thuế: " + fmtNum(r.tax, 2);
+        ctx.legendB.textContent = "Bạn giữ lại: " + fmtNum(r.after, 2);
+        ctx.bar.setAttribute("aria-label", "Thanh hiển thị thuế " + fmtNum(r.tax, 2) + " trong cổ tức " + fmtNum(r.amount, 2));
+        renderTable(ctx.breakBody, rows);
+      },
+      init: function (ctx) {
+        var countryEl = ctx.inputs.country;
+        if (!countryEl) return;
+        var groups = { us: ["ustype", "usrate", "niit"], ca: ["catype", "carate"] };
+        var sync = function () {
+          var c = countryEl.value === "ca" ? "ca" : "us";
+          ["us", "ca"].forEach(function (k) {
+            groups[k].forEach(function (id) {
+              var el = ctx.inputs[id];
+              if (!el) return;
+              var wrap = el.closest ? el.closest(".field") : null;
+              if (wrap) wrap.style.display = (k === c) ? "" : "none";
+            });
+          });
+        };
+        countryEl.addEventListener("change", function () { sync(); if (ctx.rerender) ctx.rerender(); });
+        sync();
+      }
+    };
+
+    ENGINES["boat-loan"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "Giá thuyền", min: 0, allowZero: false },
+          { id: "down", label: "Tiền trả trước", min: 0 },
+          { id: "years", label: "Thời hạn vay (năm)", min: 0, allowZero: false, max: 30 },
+          { id: "apr", label: "Lãi suất (APR)", min: 0, max: 40 }
+        ], "Nhập giá thuyền, tiền trả trước, thời hạn và lãi suất và khoản thanh toán hàng tháng sẽ hiện ở đây — không cần nhấn nút.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, years = g.values.years, apr = g.values.apr;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "“Thời hạn vay (năm)” phải là số nguyên năm, như 5 hoặc 10. Vui lòng nhập số nguyên." };
+        if (down >= price) return { state: "invalid", message: "Tiền trả trước phải nhỏ hơn giá thuyền, nếu không sẽ không còn gì để vay. Vui lòng nhập tiền trả trước nhỏ hơn." };
+        if (price > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var s = amortSchedule(loan, apr, years);
+        var totalPayments = s.payment * years * 12;
+        return { state: "ok", value: s.payment, price: price, down: down, loan: loan, years: years, apr: apr,
+                 totalInterest: s.totalInterest, totalPayments: totalPayments, totalCost: down + totalPayments, yearly: s.yearly };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Vay " + fmtNum(r.loan, 2) + " trong " + r.years + pluralWord(r.years, " năm", " năm") + " với lãi suất " + fmtNum(r.apr, 2) + "% tốn " + fmtNum(r.value, 2) + " mỗi tháng. Riêng tiền lãi đã là " + fmtNum(r.totalInterest, 2) + ", vì vậy chiếc thuyền tốn " + fmtNum(r.totalCost, 2) + " tất cả bao gồm cả tiền trả trước của bạn."
+        });
+        var ipct = r.totalPayments > 0 ? r.totalInterest / r.totalPayments * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "Tiền lãi: " + fmtNum(r.totalInterest, 2);
+        ctx.legendB.textContent = "Đã trả nợ: " + fmtNum(r.loan, 2);
+        ctx.bar.setAttribute("aria-label", "Thanh hiển thị tiền lãi là " + fmtNum(ipct, 1) + " phần trăm của mọi thứ bạn trả cho bên cho vay");
+        var rows = [
+          ["Giá thuyền", fmtNum(r.price, 2)],
+          ["Tiền trả trước", fmtNum(r.down, 2)],
+          ["Số tiền vay", fmtNum(r.loan, 2)],
+          ["Khoản thanh toán hàng tháng (kết quả của bạn)", fmtNum(r.value, 2)],
+          ["Tổng tiền lãi trong suốt khoản vay", fmtNum(r.totalInterest, 2)],
+          ["Tổng tất cả các khoản thanh toán", fmtNum(r.totalPayments, 2)],
+          ["Tổng chi phí bao gồm tiền trả trước", fmtNum(r.totalCost, 2)]
+        ];
+        r.yearly.forEach(function (y) { rows.push(["Số dư còn lại sau năm " + y.year, fmtNum(y.balance, 2)]); });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["savings-bond"] = {
+      compute: function (v) {
+        var series = (v.series || "i") === "ee" ? "ee" : "i";
+        var g = readNums(v, [
+          { id: "amount", label: "Số tiền mua", min: 0, allowZero: false },
+          { id: "rate", label: "Lãi suất", min: 0, max: 20 },
+          { id: "years", label: "Số năm nắm giữ", min: 0, allowZero: false, max: 30 }
+        ], "Chọn một loại, nhập số tiền, lãi suất và thời gian nắm giữ trái phiếu và giá trị sẽ hiện ở đây — không cần nhấn nút.");
+        if (!g.ok) return g;
+        var amount = g.values.amount, rate = g.values.rate, years = g.values.years;
+        var per = years * 2;
+        if (Math.abs(per - Math.round(per)) > 1e-9) return { state: "invalid", message: "“Số năm nắm giữ” phải theo nửa năm nguyên (0.5, 1, 1.5, 2 …) vì lãi trái phiếu tiết kiệm được cộng mỗi sáu tháng. Vui lòng điều chỉnh." };
+        if (amount > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var value = amount * Math.pow(1 + rate / 200, per);
+        var guaranteed = false;
+        if (series === "ee" && years >= 20 && value < amount * 2) { value = amount * 2; guaranteed = true; }
+        var redeem = value, penalty = 0;
+        if (years < 5) {
+          redeem = amount * Math.pow(1 + rate / 200, Math.max(0, per - 0.5));
+          if (series === "ee" && years >= 20) redeem = value;
+          penalty = value - redeem;
+        }
+        return { state: "ok", value: value, amount: amount, rate: rate, years: years, series: series,
+                 interest: value - amount, redeem: redeem, penalty: penalty, guaranteed: guaranteed };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var name = r.series === "ee" ? " Series EE" : " Series I";
+        var sentence = "" + fmtNum(r.amount, 2) + "" + name + " trái phiếu với lãi suất " + fmtNum(r.rate, 2) + "% sẽ có giá trị " + fmtNum(r.value, 2) + " sau " + fmtSci(r.years) + pluralWord(r.years, " năm", " năm") + " — " + fmtNum(r.interest, 2) + " trong đó là tiền lãi.";
+        if (r.guaranteed) sentence += " Con số này sử dụng cam kết của Bộ Tài chính rằng trái phiếu Series EE có giá trị ít nhất gấp đôi giá mua sau 20 năm, vì riêng lãi suất không đạt được mức đó.";
+        if (r.penalty > 0) sentence += " Rút tiền trước 5 năm sẽ mất 3 tháng lãi cuối cùng, còn lại " + fmtNum(r.redeem, 2) + " thay vào đó.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2), sentenceText: sentence
+        });
+        var ipct = r.value > 0 ? r.interest / r.value * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "Tiền lãi kiếm được: " + fmtNum(r.interest, 2);
+        ctx.legendB.textContent = "Bạn đã bỏ vào: " + fmtNum(r.amount, 2);
+        ctx.bar.setAttribute("aria-label", "Thanh hiển thị tiền lãi là " + fmtNum(ipct, 1) + " phần trăm giá trị của trái phiếu");
+        var rows = [
+          ["Loại trái phiếu", name],
+          ["Số tiền mua", fmtNum(r.amount, 2)],
+          ["Lãi suất đã dùng", fmtNum(r.rate, 2) + "%"],
+          ["Số năm nắm giữ", fmtSci(r.years)],
+          ["Tiền lãi kiếm được", fmtNum(r.interest, 2)],
+          ["Giá trị hiện tại (kết quả của bạn)", fmtNum(r.value, 2)]
+        ];
+        if (r.guaranteed) rows.push(["Đã áp dụng cam kết gấp đôi sau 20 năm", "Có — giá trị được nâng lên " + fmtNum(r.amount * 2, 2)]);
+        if (r.penalty > 0) rows.push(["Giá trị nếu rút hôm nay (mất 3 tháng lãi)", fmtNum(r.redeem, 2)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["self-employed-mortgage"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "Giá nhà", min: 0, allowZero: false },
+          { id: "down", label: "Tiền trả trước", min: 0 },
+          { id: "income", label: "Thu nhập tự doanh (trung bình 2 năm)", min: 0, allowZero: false },
+          { id: "debts", label: "Các khoản nợ hàng tháng", min: 0 },
+          { id: "rate", label: "Lãi suất", min: 0, max: 30 },
+          { id: "years", label: "Thời hạn vay (năm)", min: 0, allowZero: false, max: 40 }
+        ], "Nhập giá nhà, tiền trả trước, thu nhập tự doanh trung bình, các khoản nợ, lãi suất và thời hạn và khoản thanh toán cùng các tỷ lệ sẽ hiện ở đây — không cần nhấn nút.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, income = g.values.income, debts = g.values.debts, rate = g.values.rate, years = g.values.years;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "“Thời hạn vay (năm)” phải là số nguyên năm, như 15 hoặc 30. Vui lòng nhập số nguyên." };
+        if (down >= price) return { state: "invalid", message: "Tiền trả trước phải nhỏ hơn giá nhà, nếu không sẽ không còn gì để vay. Vui lòng nhập tiền trả trước nhỏ hơn." };
+        if (price > LIMIT || income > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var pmt = monthlyPayment(loan, rate, years);
+        var mi = income / 12;
+        var front = pmt / mi * 100, back = (pmt + debts) / mi * 100;
+        var maxPmt = Math.min(0.28 * mi, 0.43 * mi - debts);
+        if (maxPmt < 0) maxPmt = 0;
+        var maxLoan = 0;
+        if (maxPmt > 0) {
+          if (rate === 0) maxLoan = maxPmt * years * 12;
+          else { var mr = rate / 100 / 12, n = years * 12; maxLoan = maxPmt * (1 - Math.pow(1 + mr, -n)) / mr; }
+        }
+        return { state: "ok", value: pmt, price: price, down: down, loan: loan, income: income, debts: debts,
+                 rate: rate, years: years, mi: mi, front: front, back: back, maxPmt: maxPmt,
+                 maxLoan: maxLoan, maxPrice: maxLoan + down, within: pmt <= maxPmt + 1e-9 };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var verdict = r.within
+          ? "Khoản thanh toán đó nằm trong hướng dẫn 28/43 mà các bên cho vay thường dùng."
+          : "Khoản thanh toán đó cao hơn hướng dẫn 28/43 mà các bên cho vay thường dùng — với các con số này, khoản thanh toán lớn nhất trong hướng dẫn là " + fmtNum(r.maxPmt, 2) + ", hỗ trợ một ngôi nhà khoảng " + fmtNum(r.maxPrice, 2) + " cùng với tiền trả trước của bạn.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Khoản thanh toán trên " + fmtNum(r.loan, 2) + " với lãi suất " + fmtNum(r.rate, 2) + "% trong " + r.years + " năm là " + fmtNum(r.value, 2) + " mỗi tháng. So với thu nhập hàng tháng trung bình " + fmtNum(r.mi, 2) + " đó là tỷ lệ front-end " + fmtNum(r.front, 2) + "% và tỷ lệ back-end " + fmtNum(r.back, 2) + "%. " + verdict
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.back / 43 * 100)));
+        ctx.legendA.textContent = "Tỷ lệ back-end: " + fmtNum(r.back, 2) + "%";
+        ctx.legendB.textContent = "Giới hạn hướng dẫn phổ biến: 43%";
+        ctx.bar.setAttribute("aria-label", "Thanh hiển thị tỷ lệ back-end " + fmtNum(r.back, 2) + " phần trăm so với giới hạn hướng dẫn 43 phần trăm");
+        renderTable(ctx.breakBody, [
+          ["Giá nhà", fmtNum(r.price, 2)],
+          ["Tiền trả trước", fmtNum(r.down, 2)],
+          ["Số tiền vay", fmtNum(r.loan, 2)],
+          ["Khoản thanh toán hàng tháng (kết quả của bạn)", fmtNum(r.value, 2)],
+          ["Thu nhập hàng tháng trung bình (trung bình 2 năm ÷ 12)", fmtNum(r.mi, 2)],
+          ["Tỷ lệ front-end (chỉ khoản thanh toán)", fmtNum(r.front, 2) + "%"],
+          ["Tỷ lệ back-end (khoản thanh toán + nợ)", fmtNum(r.back, 2) + "%"],
+          ["Khoản thanh toán lớn nhất trong hướng dẫn 28/43", fmtNum(r.maxPmt, 2)],
+          ["Ngôi nhà đắt nhất trong hướng dẫn (cùng tiền trả trước của bạn)", fmtNum(r.maxPrice, 2)],
+          ["Có nằm trong hướng dẫn 28/43 không?", r.within ? "Có" : "Không"]
+        ]);
+      }
+    };
+
+    ENGINES["simplify"] = {
+      compute: function (v) {
+        var mode = v.mode || "fraction";
+        var raw = (v.expr == null ? "" : String(v.expr)).trim();
+        if (raw === "") return { state: "empty", message: "Nhập một biểu thức ở trên — ví dụ 36/48, 7/4, 12:18 hoặc 2x+3x — và dạng rút gọn sẽ hiện ở đây. Hãy chọn trước loại biểu thức." };
+        function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+        var result = null, steps = [], barPct = 100, kindLabel = "";
+        var i, m;
+        if (mode === "fraction" || mode === "mixed") {
+          m = raw.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+          var single = raw.match(/^(-?\d+)$/);
+          if (!m && !single) return { state: "invalid", message: "\u201C" + raw + "” không phải là phân số mà công cụ này đọc được. Hãy dùng dạng tử số/mẫu số với số nguyên, như 36/48." };
+          var num = single ? parseInt(single[1], 10) : parseInt(m[1], 10);
+          var den = single ? 1 : parseInt(m[2], 10);
+          if (den === 0) return { state: "invalid", message: "Mẫu số của phân số không thể bằng 0 — phép chia cho 0 không có đáp án. Vui lòng thay đổi số ở mẫu." };
+          var d = gcd(num, den);
+          var rn = num / d, rd = den / d;
+          steps.push("Ước chung lớn nhất của " + Math.abs(num) + " và " + den + " là " + d + ".");
+          if (d > 1) steps.push("Chia tử số và mẫu số cho " + d + ": " + num + " \u00F7 " + d + " = " + rn + " và " + den + " \u00F7 " + d + " = " + rd + ".");
+          else steps.push("Tử số và mẫu số không có ước chung nào lớn hơn 1, nên phân số đã ở dạng tối giản.");
+          if (mode === "fraction") {
+            result = rd === 1 ? String(rn) : rn + "/" + rd;
+            barPct = rd !== 0 ? Math.max(0, Math.min(100, rn / rd * 100)) : 100;
+            kindLabel = "Phân số";
+          } else {
+            kindLabel = "Hỗn số";
+            if (rd === 1) { result = String(rn); steps.push("Mẫu số chia hết tử số, nên đáp án là số nguyên " + rn + "."); }
+            else if (Math.abs(rn) < rd) { result = rn + "/" + rd; steps.push("Tử số nhỏ hơn mẫu số, nên nó vẫn là phân số thực sự: " + result + "."); }
+            else {
+              var whole = Math.trunc(rn / rd), rem = Math.abs(rn) % rd;
+              result = whole + " " + rem + "/" + rd;
+              steps.push("Chia " + rn + " cho " + rd + ": tức là " + whole + " nguyên với " + rem + " còn dư, cho ra hỗn số " + result + ".");
+              barPct = Math.max(0, Math.min(100, (rn / rd - Math.floor(rn / rd)) * 100));
+            }
+            if (mode === "mixed" && rd !== 1 && Math.abs(rn) >= rd) { /* bar set above */ }
+            else if (mode === "mixed") barPct = Math.max(0, Math.min(100, rn / rd * 100));
+          }
+        } else if (mode === "ratio") {
+          var parts = raw.split(":");
+          if (parts.length !== 2) return { state: "invalid", message: "\u201C" + raw + "” không phải là tỷ lệ mà công cụ này đọc được. Hãy dùng dạng a:b, như 12:18." };
+          var a = parseFloat(parts[0]), b = parseFloat(parts[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(parts[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(parts[1]).trim()) || !isFinite(a) || !isFinite(b)) return { state: "invalid", message: "\u201C" + raw + "” không phải là tỷ lệ mà công cụ này đọc được. Cả hai vế của a:b phải là số, như 12:18." };
+          if (b === 0) return { state: "invalid", message: "Số thứ hai của một tỷ lệ không thể bằng 0. Vui lòng thay đổi nó." };
+          if (a < 0 || b < 0) return { state: "invalid", message: "Công cụ tỷ lệ này làm việc với số dương. Vui lòng bỏ dấu trừ." };
+          var scale = 1;
+          while ((Math.abs(a * scale - Math.round(a * scale)) > 1e-9 || Math.abs(b * scale - Math.round(b * scale)) > 1e-9) && scale < 1e6) scale *= 10;
+          var ai = Math.round(a * scale), bi = Math.round(b * scale);
+          var g2 = gcd(ai, bi);
+          if (scale > 1) steps.push("Nhân cả hai vế với " + scale + " để xóa số thập phân: " + ai + ":" + bi + ".");
+          steps.push("Ước chung lớn nhất của " + ai + " và " + bi + " là " + g2 + ".");
+          if (g2 > 1) steps.push("Chia cả hai vế cho " + g2 + ": " + ai + " \u00F7 " + g2 + " = " + (ai / g2) + " và " + bi + " \u00F7 " + g2 + " = " + (bi / g2) + ".");
+          result = (ai / g2) + ":" + (bi / g2);
+          barPct = (ai + bi) > 0 ? ai / (ai + bi) * 100 : 100;
+          kindLabel = "Tỷ lệ";
+        } else {
+          kindLabel = "Đại số";
+          var slash = raw.match(/^([+-]?[^\/]+)\/(\d+)$/);
+          if (slash) {
+            var tm = slash[1].trim().match(/^(\d+(?:\.\d+)?)?([a-zA-Z]+)$/);
+            if (!tm) return { state: "invalid", message: "\u201C" + raw + "” không phải là phân số đại số mà công cụ này đọc được. Hãy dùng dạng 6x/9 — một hạng tử trên một số nguyên." };
+            var coef = tm[1] === undefined || tm[1] === "" ? 1 : parseFloat(tm[1]);
+            var vars = tm[2], dn = parseInt(slash[2], 10);
+            if (dn === 0) return { state: "invalid", message: "Mẫu số của phân số không thể bằng 0. Vui lòng thay đổi nó." };
+            if (Math.abs(coef - Math.round(coef)) > 1e-9) return { state: "invalid", message: "Công cụ này rút gọn các hệ số nguyên. Vui lòng dùng số nguyên trước biến." };
+            var ci = Math.round(coef), gg = gcd(ci, dn);
+            steps.push("Ước chung lớn nhất của " + ci + " và " + dn + " là " + gg + ".");
+            if (gg > 1) steps.push("Chia hệ số và mẫu số cho " + gg + ": " + ci + " \u00F7 " + gg + " = " + (ci / gg) + " và " + dn + " \u00F7 " + gg + " = " + (dn / gg) + ".");
+            result = (dn / gg) === 1 ? (ci / gg) + vars : (ci / gg) + vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) !== 1) result = vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) === 1) result = vars;
+          } else {
+            var tokens = raw.replace(/\s+/g, "").match(/[+-]?[^+-]+/g);
+            if (!tokens) return { state: "invalid", message: "\u201C" + raw + "” không phải là biểu thức mà công cụ này đọc được. Hãy dùng các hạng tử như 2x+3x hoặc 10x-4x." };
+            var groups = {}, order = [], bad = null;
+            for (i = 0; i < tokens.length; i++) {
+              var tk = tokens[i], sign = 1;
+              if (tk.charAt(0) === "+") tk = tk.slice(1);
+              else if (tk.charAt(0) === "-") { sign = -1; tk = tk.slice(1); }
+              var mm = tk.match(/^(\d+(?:\.\d+)?)?([a-zA-Z]*)$/);
+              if (!mm || (mm[1] === undefined && mm[2] === "")) { bad = tokens[i]; break; }
+              var cf = mm[1] === undefined || mm[1] === "" ? 1 : parseFloat(mm[1]);
+              var key = mm[2] || "";
+              if (!(key in groups)) { groups[key] = 0; order.push(key); }
+              groups[key] += sign * cf;
+            }
+            if (bad !== null) return { state: "invalid", message: "\u201C" + raw + "” không phải là biểu thức mà công cụ này đọc được. Hãy dùng các hạng tử đơn giản như 2x+3x, 10x-4x hoặc 3x+2y — mỗi hạng tử một biến, không có ngoặc hay lũy thừa." };
+            var keys = order.filter(function (k) { return Math.abs(groups[k]) > 1e-12; });
+            keys.sort(function (x, y) { if (x === "") return 1; if (y === "") return -1; return x < y ? -1 : 1; });
+            if (!keys.length) result = "0";
+            else {
+              result = keys.map(function (k, ix) {
+                var c = groups[k], ac = Math.abs(c);
+                var term = k === "" ? fmtSci(ac) : (ac === 1 ? k : fmtSci(ac) + k);
+                if (ix === 0) return (c < 0 ? "-" : "") + term;
+                return (c < 0 ? " - " : " + ") + term;
+              }).join("");
+            }
+            var combined = order.filter(function (k) { return true; }).length;
+            steps.push("Nhóm các hạng tử đồng dạng — các hạng tử có phần biến giống hệt nhau.");
+            steps.push("Cộng các hệ số trong mỗi nhóm và giữ nguyên phần biến.");
+            if (keys.length < combined) steps.push("Các nhóm cộng lại bằng 0 sẽ biến mất hoàn toàn.");
+          }
+          barPct = 100;
+        }
+        return { state: "ok", value: result, result: result, steps: steps, barPct: barPct, kindLabel: kindLabel, typed: raw };
+      },
+      format: function (r) { return r.result; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.result,
+          sentenceText: r.typed + " rút gọn thành " + r.result + ". Các bước dưới đây cho thấy chính xác cách đạt được điều đó — không có gì bị làm tròn hay che giấu."
+        });
+        renderBar(ctx.bar, r.barPct);
+        ctx.legendA.textContent = "Đã rút gọn: " + r.result;
+        ctx.legendB.textContent = "Bạn đã nhập: " + r.typed;
+        ctx.bar.setAttribute("aria-label", "Thanh cho kết quả đã rút gọn " + r.result);
+        var rows = r.steps.map(function (s, ix) { return ["Bước " + (ix + 1), s]; });
+        rows.push([r.kindLabel + " ở dạng tối giản (kết quả của bạn)", r.result]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+
+
+ENGINES["iul-compound-interest"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "Số tiền ban đầu", min: 0 }, { id: "contribution", label: "Đóng góp hàng năm", min: 0 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }, { id: "index", label: "Mức sinh lời chỉ số hàng năm giả định", min: -100, max: 100 }, { id: "cap", label: "Cap", min: 0, max: 100 }, { id: "floor", label: "Floor", min: 0, max: 100 }, { id: "participation", label: "Tỷ lệ tham gia", min: 0, max: 1000 }],
+          "Type the starting amount, yearly contribution, năm and the crediting rules and the illustrated value appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var p = g.values.principal, contrib = g.values.contribution, years = g.values.years;
+        var idx = g.values.index, cap = g.values.cap, floor = g.values.floor, part = g.values.participation;
+        if (floor > cap) return { state: "invalid", message: "Sàn không thể cao hơn trần. Hạ sàn xuống hoặc nâng trần lên và minh họa sẽ xuất hiện ở đây." };
+        var credited = Math.min(cap, Math.max(floor, idx * part / 100));
+        var fullYears = Math.floor(years), frac = years - fullYears;
+        var bal = p, paidIn = p, y;
+        for (y = 0; y < fullYears; y++) { bal = bal * (1 + credited / 100) + contrib; paidIn += contrib; }
+        if (frac > 0) { bal = bal * (1 + credited / 100 * frac) + contrib * frac; paidIn += contrib * frac; }
+        return { state: "ok", value: bal, principal: p, contrib: contrib, years: years, credited: credited, paidIn: paidIn, growth: bal - paidIn };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Với lãi suất được ghi có " + fmtPct(r.credited) + " mỗi năm, " + fmtNum(r.principal, 2) + " cộng " + fmtNum(r.contrib, 2) +
+            " mỗi năm tăng lên " + fmtNum(r.value, 2) + " trong " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            ". Đây là minh họa cách ghi có theo chỉ số hoạt động — không phải báo giá hợp đồng và không phải lời khuyên bảo hiểm."
+        });
+        renderBar(ctx.bar, r.value > 0 ? r.growth / r.value * 100 : 0);
+        ctx.legendA.textContent = "Tăng trưởng được ghi có: " + fmtNum(r.growth, 2);
+        ctx.legendB.textContent = "Tiền bạn bỏ vào: " + fmtNum(r.paidIn, 2);
+        ctx.bar.setAttribute("aria-label", "Thanh hiển thị tăng trưởng được ghi có " + fmtNum(r.growth, 2) + " trên giá trị cuối cùng " + fmtNum(r.value, 2));
+        renderTable(ctx.breakBody, [
+          ["Số tiền ban đầu", fmtNum(r.principal, 2)],
+          ["Đóng góp đã thêm", fmtNum(r.paidIn - r.principal, 2)],
+          ["Tổng số bạn bỏ vào", fmtNum(r.paidIn, 2)],
+          ["Tăng trưởng được ghi có", fmtNum(r.growth, 2)],
+          ["Lãi suất được ghi có mỗi năm", fmtPct(r.credited)],
+          ["Giá trị cuối cùng (kết quả của bạn)", fmtNum(r.value, 2)]
+        ]);
+      }
+    };
+ENGINES["reverse-compound-interest"] = {
+      compute: function (v) {
+        var mode = v.solve || "principal";
+        var emptyMsg = "Type the target amount and the figures you know, pick what to solve for, and the missing figure appears here \u2014 no button to press.";
+        var gF = readNums(v, [{ id: "futureValue", label: "Giá trị tương lai mục tiêu", min: 0, allowZero: false }], emptyMsg);
+        if (!gF.ok) return gF;
+        var fv = gF.values.futureValue;
+        var n = Number(v.times) || 12;
+        var p, rate, years, g;
+        if (mode === "principal") {
+          g = readNums(v, [{ id: "rate", label: "Lãi suất hàng năm", min: 0, max: 100 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          rate = g.values.rate; years = g.values.years;
+          p = fv / Math.pow(1 + rate / 100 / n, n * years);
+          return { state: "ok", mode: mode, value: p, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        if (mode === "rate") {
+          g = readNums(v, [{ id: "principal", label: "Số tiền ban đầu", min: 0, allowZero: false }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          p = g.values.principal; years = g.values.years;
+          rate = n * (Math.pow(fv / p, 1 / (n * years)) - 1) * 100;
+          return { state: "ok", mode: mode, value: rate, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        g = readNums(v, [{ id: "principal", label: "Số tiền ban đầu", min: 0, allowZero: false }, { id: "rate", label: "Lãi suất hàng năm", min: 0, max: 100 }], emptyMsg);
+        if (!g.ok) return g;
+        p = g.values.principal; rate = g.values.rate;
+        if (rate <= 0) return { state: "invalid", message: "Với lãi suất bằng không, tiền không bao giờ tăng, nên không thể tính thời gian. Nhập lãi suất lớn hơn không." };
+        if (fv <= p) return { state: "invalid", message: "Mục tiêu không cao hơn số tiền ban đầu, nên không có thời gian tăng trưởng để tính. Nhập mục tiêu cao hơn số tiền ban đầu." };
+        years = Math.log(fv / p) / (n * Math.log(1 + rate / 100 / n));
+        return { state: "ok", mode: mode, value: years, principal: p, rate: rate, years: years, fv: fv, n: n };
+      },
+      format: function (r) { return r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var nText = r.n === 1 ? "mỗi năm một lần" : r.n + " lần mỗi năm";
+        var sentence;
+        if (r.mode === "principal") {
+          sentence = "Để đạt " + fmtNum(r.fv, 2) + " trong " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " với " + fmtPct(r.rate) +
+            " mỗi năm, ghép lãi " + nText + ", bạn cần bắt đầu với " + fmtNum(r.principal, 2) + ".";
+        } else if (r.mode === "rate") {
+          sentence = fmtNum(r.principal, 2) + " tăng lên " + fmtNum(r.fv, 2) + " trong " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            " chỉ khi lãi suất hàng năm là " + fmtPct(r.rate) + ", ghép lãi " + nText + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " cần " + fmtNum(r.years, 2) + " năm để tăng lên " + fmtNum(r.fv, 2) + " với " + fmtPct(r.rate) +
+            " mỗi năm, ghép lãi " + nText + ".";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        if (r.mode === "principal") {
+          renderBar(ctx.bar, r.fv > 0 ? r.principal / r.fv * 100 : 0);
+          ctx.legendA.textContent = "Số tiền ban đầu (kết quả của bạn): " + fmtNum(r.principal, 2);
+          ctx.legendB.textContent = "Giá trị tương lai mục tiêu: " + fmtNum(r.fv, 2);
+          ctx.bar.setAttribute("aria-label", "Thanh hiển thị số tiền ban đầu " + fmtNum(r.principal, 2) + " trên giá trị tương lai mục tiêu " + fmtNum(r.fv, 2));
+        } else {
+          renderBar(ctx.bar, r.fv > 0 ? (r.fv - r.principal) / r.fv * 100 : 0);
+          ctx.legendA.textContent = "Tăng trưởng cần: " + fmtNum(r.fv - r.principal, 2);
+          ctx.legendB.textContent = "Số tiền ban đầu: " + fmtNum(r.principal, 2);
+          ctx.bar.setAttribute("aria-label", "Thanh hiển thị tăng trưởng cần " + fmtNum(r.fv - r.principal, 2) + " trên giá trị tương lai mục tiêu " + fmtNum(r.fv, 2));
+        }
+        renderTable(ctx.breakBody, [
+          ["Giá trị tương lai mục tiêu", fmtNum(r.fv, 2)],
+          ["Số tiền ban đầu" + (r.mode === "principal" ? " (your result)" : ""), fmtNum(r.principal, 2)],
+          ["Lãi suất hàng năm" + (r.mode === "rate" ? " (your result)" : ""), fmtPct(r.rate)],
+          ["Years" + (r.mode === "years" ? " (your result)" : ""), fmtNum(r.years, 2)],
+          ["Ghép lãi", r.n === 1 ? "Mỗi năm một lần" : r.n + " lần mỗi năm"]
+        ]);
+      }
+    };
+ENGINES["compound-withdrawals"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "Số tiền ban đầu", min: 0 }, { id: "rate", label: "Lãi suất hàng năm", min: 0, max: 100 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }, { id: "withdrawal", label: "Số tiền rút ra mỗi kỳ", min: 0 }],
+          "Type the starting amount, yearly rate, năm and the amount you take out and the balance left appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var p = g.values.principal, rate = g.values.rate, years = g.values.years, w = g.values.withdrawal;
+        var n = Number(v.times) || 12;
+        var i = rate / 100 / n, periods = Math.round(n * years);
+        var bal = p, totW = 0, totI = 0, depPeriod = 0, k, interest, taken;
+        for (k = 1; k <= periods; k++) {
+          interest = bal * i; bal += interest; totI += interest;
+          taken = Math.min(w, bal); bal -= taken; totW += taken;
+          if (bal <= 0) { bal = 0; depPeriod = k; break; }
+        }
+        return { state: "ok", value: bal, principal: p, rate: rate, years: years, n: n, withdrawal: w, totW: totW, totI: totI, depPeriod: depPeriod, periods: periods };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var freq = r.n === 1 ? "mỗi năm" : r.n === 2 ? "mỗi nửa năm" : r.n === 4 ? "mỗi quý" : r.n === 12 ? "hàng tháng" : "mỗi kỳ";
+        var sentence;
+        if (r.depPeriod > 0) {
+          sentence = fmtNum(r.principal, 2) + " với " + fmtPct(r.rate) + " mỗi năm, rút ra " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", cạn vào năm " + Math.ceil(r.depPeriod / r.n) + " \u2014 sau đó không còn gì để rút. Tổng cộng bạn đã rút " + fmtNum(r.totW, 2) + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " với " + fmtPct(r.rate) + " mỗi năm, rút ra " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", còn lại " + fmtNum(r.value, 2) + " sau " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            ". Bạn đã rút " + fmtNum(r.totW, 2) + " trên đường đi.";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, (r.totI + r.principal) > 0 ? r.totI / (r.totI + r.principal) * 100 : 0);
+        ctx.legendA.textContent = "Lãi kiếm được: " + fmtNum(r.totI, 2);
+        ctx.legendB.textContent = "Số tiền ban đầu: " + fmtNum(r.principal, 2);
+        ctx.bar.setAttribute("aria-label", "Thanh hiển thị lãi kiếm được " + fmtNum(r.totI, 2) + " so với số tiền ban đầu " + fmtNum(r.principal, 2));
+        var rows = [
+          ["Số tiền ban đầu", fmtNum(r.principal, 2)],
+          ["Lãi kiếm được", fmtNum(r.totI, 2)],
+          ["Tổng số đã rút", fmtNum(r.totW, 2)],
+          ["Số dư cuối cùng (kết quả của bạn)", fmtNum(r.value, 2)]
+        ];
+        if (r.depPeriod > 0) rows.push(["Tiền cạn", "Năm " + Math.ceil(r.depPeriod / r.n)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["metabolic-age"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "age", label: "Tuổi theo năm", min: 10, max: 100 }, { id: "weight", label: "Cân nặng tính bằng kilogram", min: 30, max: 300 }, { id: "height", label: "Chiều cao tính bằng centimet", min: 100, max: 250 }],
+          "Type your age, weight and height and your metabolic age appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var age = g.values.age, w = g.values.weight, h = g.values.height;
+        var sex = v.sex || "male";
+        var bfRaw = (v.bodyfat === undefined || v.bodyfat === null) ? "" : String(v.bodyfat).trim();
+        var bf = null;
+        if (bfRaw !== "") {
+          bf = Number(bfRaw);
+          if (!isFinite(bf) || bf < 1 || bf > 70) return { state: "invalid", message: "\u201CMỡ cơ thể\u201D phải là phần trăm từ 1 đến 70, hoặc để trống ô. Kiểm tra con số và thử lại." };
+        }
+        var c = 10 * w + 6.25 * h + (sex === "female" ? -161 : 5);
+        var bmr, method;
+        if (bf !== null) { bmr = 370 + 21.6 * (w * (1 - bf / 100)); method = "katch"; }
+        else { bmr = c - 5 * age; method = "msj"; }
+        var rawAge = (c - bmr) / 5;
+        var met = roundHalfUp(Math.max(10, Math.min(90, rawAge)), 0);
+        return { state: "ok", value: met, bmr: bmr, age: age, sex: sex, bf: bf, method: method, weight: w, height: h };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var diff = r.value - r.age;
+        var diffText = diff === 0 ? "giống tuổi thật của bạn" :
+          Math.abs(diff) + (Math.abs(diff) === 1 ? " năm " : " năm ") + (diff > 0 ? "già hơn tuổi thật của bạn" : "trẻ hơn tuổi thật của bạn");
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0),
+          sentenceText: "Mức đốt cháy khi nghỉ ngơi của bạn (BMR) khoảng " + fmtNum(r.bmr, 0) + " calo mỗi ngày. Trên đường cong tuổi Mifflin-St Jeor, đó là mức đốt cháy của một người " +
+            fmtNum(r.value, 0) + " tuổi với thân hình của bạn, nên tuổi chuyển hóa của bạn khoảng " + fmtNum(r.value, 0) + " \u2014 " + diffText +
+            ". Đây chỉ là ước tính, không phải phép đo y tế."
+        });
+        renderBar(ctx.bar, r.value / 90 * 100);
+        ctx.legendA.textContent = "Tuổi chuyển hóa: " + fmtNum(r.value, 0) + " năm";
+        ctx.legendB.textContent = "Tuổi thật của bạn: " + fmtNum(r.age, 0) + " năm";
+        ctx.bar.setAttribute("aria-label", "Thanh hiển thị tuổi chuyển hóa " + fmtNum(r.value, 0) + " trên thang đến 90 năm");
+        renderTable(ctx.breakBody, [
+          ["Tuổi thật của bạn", fmtNum(r.age, 0) + " năm"],
+          ["Đốt cháy khi nghỉ ngơi (BMR)", fmtNum(r.bmr, 0) + " calo mỗi ngày"],
+          ["Phương pháp BMR", r.method === "katch" ? "Katch-McArdle (dùng mỡ cơ thể của bạn)" : "Phương trình Mifflin-St Jeor"],
+          ["Tuổi chuyển hóa (kết quả của bạn)", fmtNum(r.value, 0) + " năm"],
+          ["So với tuổi thật của bạn", diff === 0 ? "Giống nhau" : Math.abs(diff) + (Math.abs(diff) === 1 ? " năm " : " năm ") + (diff > 0 ? "già hơn" : "trẻ hơn")]
+        ]);
+      }
+    };

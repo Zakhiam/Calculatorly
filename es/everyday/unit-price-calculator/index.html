@@ -96,7 +96,7 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
-        <div class="result" id="result">El paquete B sale mejor de precio</div>
+        <div class="result" id="result">El paquete B es mejor valor</div>
         <div class="result-sentence" id="sentence">Paquete A: $0.0060 por unidad. Paquete B: $0.0050 por unidad. El paquete B ahorra $0.0010 por unidad.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
@@ -142,8 +142,8 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Pack más barato: $0.0050 por unidad</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Pack más caro: $0.0060 por unidad</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Paquete más barato: $0.0050 por unidad</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Paquete más caro: $0.0060 por unidad</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -152,7 +152,7 @@
             <tr><td>Precio unitario del paquete A</td><td class="num">$0.0060 por unidad</td></tr>
             <tr><td>Precio unitario del paquete B</td><td class="num">$0.0050 por unidad</td></tr>
             <tr><td>Diferencia por unidad</td><td class="num">$0.0010</td></tr>
-            <tr><td>Mejor valor (tu resultado)</td><td class="num">El paquete B sale mejor de precio</td></tr>
+            <tr><td>Mejor valor (tu resultado)</td><td class="num">El paquete B es mejor valor</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de cada día, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "barra", "tests": [{"label": "Paquete A $3.00 por 500, paquete B $5.00 por 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "El paquete B sale mejor de precio"}, {"label": "Paquete A $1.00 por 100, paquete B $3.00 por 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "El paquete A sale mejor de precio"}, {"label": "Tamaño de paquete cero: el tamaño del paquete A es 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "El tamaño del pack no puede ser cero"}, {"label": "Entrada vacía: precio del pack A en blanco", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "vacío", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Packs muy grandes: $999,999,999,999 por 1,000,000 frente a $5 por 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "El paquete B sale mejor de precio"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "barra", "tests": [{"label": "Paquete A $3.00 por 500, paquete B $5.00 por 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "El paquete B es mejor valor"}, {"label": "Paquete A $1.00 por 100, paquete B $3.00 por 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "El paquete A es mejor valor"}, {"label": "Tamaño de paquete cero: el tamaño del paquete A es 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "El tamaño del pack no puede ser cero"}, {"label": "Entrada vacía: precio del pack A en blanco", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Packs muy grandes: $999,999,999,999 por 1,000,000 frente a $5 por 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "El paquete B es mejor valor"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

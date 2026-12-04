@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">25.00</div>
-        <div class="result-sentence" id="sentence">Ваша почасовая ставка равна 25.00 при годовой зарплате 52,000.00 при 40 часах в неделю за 52 недели в году, в вашей собственной валюте.</div>
+        <div class="result-sentence" id="sentence">Ваша почасовая ставка — 25.00 при годовой зарплате 52,000.00 по 40 часов в неделю за 52 недель в году, в вашей собственной валюте.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Зарплата и налоги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "bar-table", "tests": [{"label": "Почасовая ставка: 52,000 в год, 40 часов в неделю, 52 недели", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "Почасовая ставка: 60,000 в год, 37.5 часов в неделю, 52 недели", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "Почасовая ставка: 30,000 в год, 20 часов в неделю, 48 недель", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "Пустой ввод: поле зарплаты не заполнено", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "пусто", "expect_text": "Штат: пусто"}, {"label": "Нулевые часы: 52,000 в год при 0 часов в неделю", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "invalid", "expect_text": "Часы не могут быть нулевыми, нет результата"}], "fields": ["salary", "hours", "weeks"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "bar-table", "tests": [{"label": "Почасовая ставка: 52,000 в год, 40 часов в неделю, 52 недели", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "Почасовая ставка: 60,000 в год, 37.5 часов в неделю, 52 недели", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "Почасовая ставка: 30,000 в год, 20 часов в неделю, 48 недель", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "Пустой ввод: поле зарплаты не заполнено", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "empty", "expect_text": "Штат: пусто"}, {"label": "Нулевые часы: 52,000 в год при 0 часов в неделю", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "invalid", "expect_text": "Часы не могут быть нулевыми, нет результата"}], "fields": ["salary", "hours", "weeks"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

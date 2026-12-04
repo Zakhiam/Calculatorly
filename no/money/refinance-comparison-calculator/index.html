@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">Spar $256.96 i måneden</div>
-        <div class="result-sentence" id="sentence">Gammel betaling $1,330.60, ny betaling $1,073.64. $4,000.00-gebyrene betaler seg selv i løpet av 16 måneder.</div>
+        <div class="result-sentence" id="sentence">Gammel betaling $1,330.60, ny betaling $1,073.64. Den $4,000.00 avgifter betaler seg inn 16 måneder.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser den månedlige sparingen $256.96 mot den gamle betalingen $1,330.60">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser den månedlige sparingen $256.96 mot den gamle betalingen $1,330.60">
         <div class="seg-a" style="width:19.31%"></div>
         <div class="seg-b"></div>
       </div>
@@ -240,7 +240,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Money-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "refinansiere-sammenligning", "chart": "bar", "tests": [{"label": "$200,000 fra 7 % til 5 %, 30 år, $4,000 avgifter", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Spar $256.96 i måneden"}, {"label": "$150,000 fra 6.5% til 5%, 20 år, $3,000 avgifter", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "Spar $128.43 i måneden"}, {"label": "Ny sats høyere: $200,000 fra 5 % til 6 %, 30 år", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "Koster $125.46 mer i måneden"}, {"label": "Tom inntasting: balanseboksen er tom", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Veldig stor saldo: $999,999,999,999 fra 7 % til 5 %", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Spar $1,284,808,721.67 i måneden"}], "fields": ["balanse", "gjeldende_hastighet", "new_rate", "år", "kostnader"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "refinance-comparison", "chart": "bar", "tests": [{"label": "$200,000 fra 7 % til 5 %, 30 år, $4,000 avgifter", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Spar $256.96 i måneden"}, {"label": "$150,000 fra 6.5% til 5%, 20 år, $3,000 avgifter", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "Spar $128.43 i måneden"}, {"label": "Ny sats høyere: $200,000 fra 5 % til 6 %, 30 år", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "Koster $125.46 mer i måneden"}, {"label": "Tom inntasting: balanseboksen er tom", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Veldig stor saldo: $999,999,999,999 fra 7 % til 5 %", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Spar $1,284,808,721.67 i måneden"}], "fields": ["balance", "current_rate", "new_rate", "years", "costs"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

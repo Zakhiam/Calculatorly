@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">400カロリー</div>
-        <div class="result-sentence" id="sentence">70.00 kgで10,000歩歩くと約400カロリー消費します。これはあくまで目安で、医療的な助言ではありません。</div>
+        <div class="result-sentence" id="sentence">10,000 歩で 70.00 kgあたり約 400 カロリーです。これは一般的な目安にすぎず、医学的な助言ではありません。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,24 +129,24 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：10,000歩のうち歩数">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：10,000歩のうちの歩数">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">消費カロリー：400</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">歩数：10,000</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">消費カロリー： 400</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">歩数： 10,000</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>手順</td><td class="num">10,000</td></tr>
+            <tr><td>Steps</td><td class="num">10,000</td></tr>
             <tr><td>体重</td><td class="num">70.00 kg</td></tr>
             <tr><td>5,000歩のカロリー</td><td class="num">200</td></tr>
             <tr><td>10,000歩のカロリー</td><td class="num">400</td></tr>
             <tr><td>15,000歩のカロリー</td><td class="num">600</td></tr>
-            <tr><td>消費カロリー（あなたの結果）</td><td class="num">400カロリー</td></tr>
+            <tr><td>消費カロリー（あなたの結果）</td><td class="num">400 カロリー</td></tr>
           </tbody>
         </table>
       </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 健康とフィットネスのハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "steps-to-calories", "chart": "bar-table", "tests": [{"label": "70 kgで10,000歩", "inputs": {"steps": "10000", "weight": "70"}, "expect": "400カロリー"}, {"label": "70 kgで5,000歩", "inputs": {"steps": "5000", "weight": "70"}, "expect": "200カロリー"}, {"label": "84 kgで10,000歩", "inputs": {"steps": "10000", "weight": "84"}, "expect": "480カロリー"}, {"label": "空の入力：歩数が空欄です", "inputs": {"steps": "", "weight": "70"}, "expect_state": "空", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "上限を超えた歩数：150,000歩", "inputs": {"steps": "150000", "weight": "70"}, "expect_state": "range", "expect_text": "歩数は1日0〜100,000歩の間でなければなりません。"}], "fields": ["steps", "weight"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "steps-to-calories", "chart": "bar-table", "tests": [{"label": "70 kgで10,000歩", "inputs": {"steps": "10000", "weight": "70"}, "expect": "400カロリー"}, {"label": "70 kgで5,000歩", "inputs": {"steps": "5000", "weight": "70"}, "expect": "200カロリー"}, {"label": "84 kgで10,000歩", "inputs": {"steps": "10000", "weight": "84"}, "expect": "480カロリー"}, {"label": "空の入力：歩数が空欄です", "inputs": {"steps": "", "weight": "70"}, "expect_state": "empty", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "上限を超えた歩数：150,000歩", "inputs": {"steps": "150000", "weight": "70"}, "expect_state": "range", "expect_text": "歩数は1日0〜100,000歩の間でなければなりません。"}], "fields": ["steps", "weight"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

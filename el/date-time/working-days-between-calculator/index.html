@@ -92,8 +92,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ελέγχθηκε ✓</div>
         <div class="result-label">Αποτέλεσμα</div>
-        <div class="result" id="result">4 Εργάσιμες ημέρες</div>
-        <div class="result-sentence" id="sentence">Από 2 Νοεμβρίου 2026 σε 6 Νοεμβρίου 2026 υπάρχουν 5 εργάσιμες ημέρες, και με 1 δημόσιος αργία αφαιρείται υπάρχουν 4 εργάσιμες ημέρες.</div>
+        <div class="result" id="result">4 εργάσιμες ημέρες</div>
+        <div class="result-sentence" id="sentence">Από 2 November 2026 σε 6 November 2026 υπάρχουν 5 εργάσιμες ημέρες, και με 1 δημόσιος αργία αφαιρείται υπάρχουν 4 εργάσιμες ημέρες.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -145,8 +145,8 @@
         <table>
           <thead><tr><th scope="col">Μέρος του σας άθροισμα</th><th scope="col" class="num">Τιμή</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Ημερομηνία έναρξης</td><td class="num">2 Νοεμβρίου 2026</td></tr>
-            <tr><td>Ημερομηνία λήξης</td><td class="num">6 Νοεμβρίου 2026</td></tr>
+            <tr><td>Ημερομηνία έναρξης</td><td class="num">2 November 2026</td></tr>
+            <tr><td>Ημερομηνία λήξης</td><td class="num">6 November 2026</td></tr>
             <tr><td>Σύνολο ημέρες (και τα δύο τελειώνει μετρήθηκε)</td><td class="num">5</td></tr>
             <tr><td>Σαββατοκύριακο ημέρες</td><td class="num">0</td></tr>
             <tr><td>Εργάσιμες ημέρες</td><td class="num">5</td></tr>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο ημερομηνία και ώρα κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "working-days-between", "chart": "bar-table", "tests": [{"label": "2 Σε 6 Νοεμβρίου 2026, 1 αργία", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "1"}, "expect": "4 Εργάσιμες ημέρες"}, {"label": "2 Σε 6 Νοεμβρίου 2026, όχι αργίες", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "0"}, "expect": "5 Εργάσιμες ημέρες"}, {"label": "Σάββατο 7 σε Κυριακή 8 Νοεμβρίου 2026, όχι αργίες", "inputs": {"start": "2026-11-07", "end": "2026-11-08", "holidays": "0"}, "expect": "0 Εργάσιμες ημέρες"}, {"label": "Κενός είσοδος: ημερομηνία λήξης απομένει κενό", "inputs": {"start": "2026-11-02", "end": "", "holidays": "1"}, "expect_state": "Κενός", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Περισσότερο αργίες από εργάσιμες ημέρες", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "9"}, "expect_state": "Εύρος", "expect_text": "Αργίες δεν μπορεί να είναι περισσότερο από εργάσιμες ημέρες στο εύρος."}], "fields": ["Ξεκινήστε", "Τέλος", "Αργίες"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "working-days-between", "chart": "bar-table", "tests": [{"label": "2 Σε 6 Νοεμβρίου 2026, 1 αργία", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "1"}, "expect": "4 εργάσιμες ημέρες"}, {"label": "2 Σε 6 Νοεμβρίου 2026, όχι αργίες", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "0"}, "expect": "5 εργάσιμες ημέρες"}, {"label": "Σάββατο 7 σε Κυριακή 8 Νοεμβρίου 2026, όχι αργίες", "inputs": {"start": "2026-11-07", "end": "2026-11-08", "holidays": "0"}, "expect": "0 εργάσιμες ημέρες"}, {"label": "Κενός είσοδος: ημερομηνία λήξης απομένει κενό", "inputs": {"start": "2026-11-02", "end": "", "holidays": "1"}, "expect_state": "empty", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Περισσότερο αργίες από εργάσιμες ημέρες", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "9"}, "expect_state": "range", "expect_text": "Αργίες δεν μπορεί να είναι περισσότερο από εργάσιμες ημέρες στο εύρος."}], "fields": ["start", "end", "holidays"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

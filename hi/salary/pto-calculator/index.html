@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>जाँचा गया ✓</div>
         <div class="result-label">परिणाम</div>
         <div class="result" id="result">12.50 दिन</div>
-        <div class="result-sentence" id="sentence">260.00 कार्य दिवसों में से 130.00 पूरे होने पर, आपने अपने 25.00-दिन के भत्ते में से 12.50 दिन कमाए हैं।</div>
+        <div class="result-sentence" id="sentence">के साथ 130.00 का 260.00 कार्य दिवस पूरे, आपने कमाए हैं 12.50 दिन, आपके 25.00-दिन का भत्ता।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,13 +133,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>आपका परिणाम, चित्र में</h2>
       <p>यह बार और तालिका ऊपर डाली गई संख्याओं से बनाई गई हैं। कोई संख्या बदलें और वे उसके साथ बदल जाएँगी।</p>
-      <div class="bar" role="img" id="bar" aria-label="बार सालाना भत्ते में से अर्जित दिन दिखाता है">
+      <div class="bar" role="img" id="bar" aria-label="वार्षिक भत्ते में से अर्जित दिन दिखाता बार">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">अर्जित दिन: 12.50</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">अर्जित करने बाकी दिन: 12.50</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">अभी कमाने वाले दिन: 12.50</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -149,7 +149,7 @@
             <tr><td>किए गए कार्य दिवस</td><td class="num">130.00</td></tr>
             <tr><td>वर्ष में कार्य दिवस</td><td class="num">260.00</td></tr>
             <tr><td>अर्जित दिन (आपका परिणाम)</td><td class="num">12.50 दिन</td></tr>
-            <tr><td>अर्जित करने बाकी दिन</td><td class="num">12.50 दिन</td></tr>
+            <tr><td>अभी कमाने वाले दिन</td><td class="num">12.50 दिन</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>इस टूल की योजना:</strong> सिर्फ़ एक पेज, वेतन और टैक्स हब में, साझा टेम्पलेट से बनाया गया, बिना लाइब्रेरी और बिना सर्वर। सुरक्षा चीज़ें जिनके लिए सर्वर चाहिए (लॉगिन, डेटाबेस, पासवर्ड नियम) N/A हैं — यह बिना लॉगिन और बिना सहेजे डेटा वाला स्थिर पेज है।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 दिन, 260 में से 130 दिन पूरे", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 दिन"}, {"label": "20 दिन, 260 में से 65 दिन पूरे", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 दिन"}, {"label": "28 दिन, पूरा साल पूरा", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 दिन"}, {"label": "खाली इनपुट: छूट खाली छोड़ी गई", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "प्रॉम्प्ट संदेश, कोई परिणाम नहीं, कोई NaN नहीं"}, {"label": "साल में जितने दिन हैं उससे ज़्यादा काम किए गए दिन", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "काम किए गए दिन साल में काम के दिनों से ज़्यादा नहीं हो सकते।"}], "fields": ["भत्ता", "काम किए गए", "year_days"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 दिन, 260 में से 130 दिन पूरे", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 दिन"}, {"label": "20 दिन, 260 में से 65 दिन पूरे", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 दिन"}, {"label": "28 दिन, पूरा साल पूरा", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 दिन"}, {"label": "खाली इनपुट: छूट खाली छोड़ी गई", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "प्रॉम्प्ट संदेश, कोई परिणाम नहीं, कोई NaN नहीं"}, {"label": "साल में जितने दिन हैं उससे ज़्यादा काम किए गए दिन", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "काम किए गए दिन साल में काम के दिनों से ज़्यादा नहीं हो सकते।"}], "fields": ["allowance", "worked", "year_days"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

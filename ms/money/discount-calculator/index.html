@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Disemak ✓</div>
         <div class="result-label">Keputusan</div>
         <div class="result" id="result">60.00</div>
-        <div class="result-sentence" id="sentence">Harga jualan ialah 60.00 selepas menjimatkan 20.00 (25.00% kurang daripada harga 80.00).</div>
+        <div class="result-sentence" id="sentence">Harga jualan ialah 60.00 selepas menyimpan 20.00 (25.00% daripada harga 80.00).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Wang, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "diskaun", "chart": "bar-table", "tests": [{"label": "Berapakah harga jualan 80 dengan diskaun 25%?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "Berapakah harga jualan 120 dengan diskaun 10%?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Semakan pembundaran: 50% atas 49.99 (separuh daripada 49.99 ialah 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Input kosong: kotak harga dibiarkan kosong", "inputs": {"price": "", "pct": "25"}, "expect_state": "kosong", "expect_text": "Negeri: kosong"}, {"label": "Nilai sangat besar: 50% kurang daripada 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["harga", "pct"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "discount", "chart": "bar-table", "tests": [{"label": "Berapakah harga jualan 80 dengan diskaun 25%?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "Berapakah harga jualan 120 dengan diskaun 10%?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Semakan pembundaran: 50% atas 49.99 (separuh daripada 49.99 ialah 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Input kosong: kotak harga dibiarkan kosong", "inputs": {"price": "", "pct": "25"}, "expect_state": "empty", "expect_text": "Negeri: kosong"}, {"label": "Nilai sangat besar: 50% kurang daripada 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

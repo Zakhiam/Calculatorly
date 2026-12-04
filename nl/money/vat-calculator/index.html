@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk met BTW 20.00 van de brutoprijs 120.00">
+      <div class="bar" role="img" id="bar" aria-label="Balk met btw 20.00 van de brutoprijs 120.00">
         <div class="seg-a" style="width:16.67%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,9 +145,9 @@
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Nettoprijs (zonder BTW)</td><td class="num">100.00</td></tr>
+            <tr><td>Nettoprijs (zonder btw)</td><td class="num">100.00</td></tr>
             <tr><td>Btw tegen 20.00%</td><td class="num">20.00</td></tr>
-            <tr><td>Brutoprijs (met BTW)</td><td class="num">120.00</td></tr>
+            <tr><td>Brutoprijs (met btw)</td><td class="num">120.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Geld, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-tafel", "tests": [{"label": "Voeg 20% BTW toe aan 100", "inputs": {"price": "100", "rate": "20", "mode": "toevoegen"}, "expect": "120.00"}, {"label": "Haal 20% btw uit 120", "inputs": {"price": "120", "rate": "20", "mode": "verwijderen"}, "expect": "100.00"}, {"label": "Voeg 5% BTW toe aan 50", "inputs": {"price": "50", "rate": "5", "mode": "toevoegen"}, "expect": "52.50"}, {"label": "Lege invoer: het prijsvak is leeg gelaten", "inputs": {"price": "", "rate": "20", "mode": "toevoegen"}, "expect_state": "leeg", "expect_text": "Staat: leeg"}, {"label": "Zeer grote waarde: tel 20% btw op bij 999,999,999,999", "inputs": {"price": "999999999999", "rate": "20", "mode": "toevoegen"}, "expect": "1,199,999,999,998.80"}], "fields": ["prijs", "tarief", "modus"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-tafel", "tests": [{"label": "Voeg 20% BTW toe aan 100", "inputs": {"price": "100", "rate": "20", "mode": "add"}, "expect": "120.00"}, {"label": "Haal 20% btw uit 120", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "Voeg 5% BTW toe aan 50", "inputs": {"price": "50", "rate": "5", "mode": "add"}, "expect": "52.50"}, {"label": "Lege invoer: het prijsvak is leeg gelaten", "inputs": {"price": "", "rate": "20", "mode": "add"}, "expect_state": "empty", "expect_text": "Staat: leeg"}, {"label": "Zeer grote waarde: tel 20% btw op bij 999,999,999,999", "inputs": {"price": "999999999999", "rate": "20", "mode": "add"}, "expect": "1,199,999,999,998.80"}], "fields": ["price", "rate", "mode"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

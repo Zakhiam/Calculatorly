@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">Переменная дешевле на $25,196.07</div>
-        <div class="result-sentence" id="sentence">Фиксированные расходы — $500,249.23 всего, переменные расходы — $475,053.16 всего за 300 месяцев, если переменная ставка никогда не изменится.</div>
+        <div class="result-sentence" id="sentence">Постоянные расходы $500,249.23 в итоге, а переменные расходы $475,053.16 в итоге за 300 месяцев, если переменная ставка никогда не меняется.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,7 +142,7 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Итого при фиксированной ставке: $500,249.23</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Фиксированный итог: $500,249.23</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Переменный итог: $475,053.16</span></span>
       </div>
       <div class="table-scroll">
@@ -151,8 +151,8 @@
           <tbody id="break-body">
             <tr><td>Фиксированный ежемесячный платёж</td><td class="num">$1,667.50</td></tr>
             <tr><td>Переменный ежемесячный платёж</td><td class="num">$1,583.51</td></tr>
-            <tr><td>Общая стоимость при фиксированной ставке</td><td class="num">$500,249.23</td></tr>
-            <tr><td>Переменная общая стоимость</td><td class="num">$475,053.16</td></tr>
+            <tr><td>Итоговая фиксированная стоимость</td><td class="num">$500,249.23</td></tr>
+            <tr><td>Итоговая переменная стоимость</td><td class="num">$475,053.16</td></tr>
             <tr><td>Разница (ваш результат)</td><td class="num">$25,196.07</td></tr>
           </tbody>
         </table>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Деньги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, фиксированная ставка 4.5%, переменная 4%, 25 лет", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Переменная дешевле на $25,196.07"}, {"label": "$200,000, фиксированная ставка 3%, переменная 5%, 20 лет", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "Фиксированный вариант дешевле на $50,571.91"}, {"label": "Та же ставка в обе стороны: $100,000 при 4%, 10 лет", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "Оба кредита стоят одинаково: $121,494.17 в целом."}, {"label": "Пустой ввод: кредит не заполнен", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большая сумма: кредит $999,999,999,999", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Переменная дешевле на $83,986,912,992.59"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, фиксированная ставка 4.5%, переменная 4%, 25 лет", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Переменная дешевле на $25,196.07"}, {"label": "$200,000, фиксированная ставка 3%, переменная 5%, 20 лет", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "Фиксированный вариант дешевле на $50,571.91"}, {"label": "Та же ставка в обе стороны: $100,000 при 4%, 10 лет", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "Оба кредита стоят одинаково: $121,494.17 в целом."}, {"label": "Пустой ввод: кредит не заполнен", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большая сумма: кредит $999,999,999,999", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Переменная дешевле на $83,986,912,992.59"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

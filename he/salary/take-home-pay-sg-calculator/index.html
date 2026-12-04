@@ -130,13 +130,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג תשלום של S$46,890.00 מתוך המשכורת של S$60,000.00">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג שכר נטו S$46,890.00 מתוך השכר S$60,000.00">
         <div class="seg-a" style="width:78.15%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">שכר לקחת הביתה: S$46,890.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">הורדה של CPF ומס הכנסה: S$13,110.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">שכר נטו: S$46,890.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">CPF ומס הכנסה שהורדו: S$13,110.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -145,8 +145,8 @@
             <tr><td>שכר ברוטו</td><td class="num">S$60,000.00</td></tr>
             <tr><td>תרומת CPF</td><td class="num">−S$12,000.00</td></tr>
             <tr><td>מס הכנסה</td><td class="num">−S$1,110.00</td></tr>
-            <tr><td>שכר קבלה לשנה (התוצאה שלך)</td><td class="num">S$46,890.00</td></tr>
-            <tr><td>שכר קבלה לחודש</td><td class="num">S$3,907.50</td></tr>
+            <tr><td>שכר נטו בשנה (התוצאה שלכם)</td><td class="num">S$46,890.00</td></tr>
+            <tr><td>שכר נטו בחודש</td><td class="num">S$3,907.50</td></tr>
           </tbody>
         </table>
       </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז השכר והמס, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "לקחת-הביתה-שלם-סג", "chart": "בר-שולחן", "tests": [{"label": "שכר קבלה הביתה: S$60,000 ב-2026", "inputs": {"salary": "60000"}, "expect": "S$46,890.00"}, {"label": "שכר קבלה הביתה: S$120,000 ב-2026", "inputs": {"salary": "120000"}, "expect": "S$95,058.00"}, {"label": "שכר קבלה הביתה: S$30,000 ב-2026", "inputs": {"salary": "30000"}, "expect": "S$23,920.00"}, {"label": "קלט ריק: תיבת השכר נותרה ריקה", "inputs": {"salary": ""}, "expect_state": "ריק", "expect_text": "מצב: ריק"}, {"label": "ערך גדול מאוד: S$999,999,999,999 בשנת 2026", "inputs": {"salary": "999999999999"}, "expect": "S$760,000,026,257.24"}], "fields": ["משכורת"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-sg", "chart": "בר-שולחן", "tests": [{"label": "שכר קבלה הביתה: S$60,000 ב-2026", "inputs": {"salary": "60000"}, "expect": "S$46,890.00"}, {"label": "שכר קבלה הביתה: S$120,000 ב-2026", "inputs": {"salary": "120000"}, "expect": "S$95,058.00"}, {"label": "שכר קבלה הביתה: S$30,000 ב-2026", "inputs": {"salary": "30000"}, "expect": "S$23,920.00"}, {"label": "קלט ריק: תיבת השכר נותרה ריקה", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "מצב: ריק"}, {"label": "ערך גדול מאוד: S$999,999,999,999 בשנת 2026", "inputs": {"salary": "999999999999"}, "expect": "S$760,000,026,257.24"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

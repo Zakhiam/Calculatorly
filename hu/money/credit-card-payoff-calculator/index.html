@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ellenőrizve ✓</div>
         <div class="result-label">Eredmény</div>
         <div class="result" id="result">33 hónap, $1,522.10 kamat</div>
-        <div class="result-sentence" id="sentence">Összesen $6,522.10 kifizetve 33 hónap alatt. Az első hónap kamata $83.33.</div>
+        <div class="result-sentence" id="sentence">Összes befizetés $6,522.10 alatt 33 hónap. Az első hónap kamata $83.33.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Az Ön eredménye, lerajzolva</h2>
       <p>Ez a sáv és táblázat a fent beírt számokból készül. Változtasson meg egy számot, és velük együtt változnak.</p>
-      <div class="bar" role="img" id="bar" aria-label="Sáv: a kártyatartozás $5,000.00 a teljes fizetett $6,522.10-ból">
+      <div class="bar" role="img" id="bar" aria-label="Sáv, amely a kártyaegyenleget mutatja: $5,000.00 a befizetett összegből $6,522.10">
         <div class="seg-a" style="width:76.66%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Kártyatartozás: $5,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Teljes kamat: $1,522.10</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Kártyaegyenleg: $5,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Összes kamat: $1,522.10</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Az összeg része</th><th scope="col" class="num">Érték</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Hónapok a kártya rendezéséhez</td><td class="num">33 hónap</td></tr>
-            <tr><td>Kifizetve összesen</td><td class="num">$6,522.10</td></tr>
-            <tr><td>Kamat összesen (az Ön eredménye)</td><td class="num">$1,522.10</td></tr>
+            <tr><td>Hónapok a kártya kiegyenlítéséig</td><td class="num">33 hónap</td></tr>
+            <tr><td>Összes befizetés</td><td class="num">$6,522.10</td></tr>
+            <tr><td>Összes kamat (az Ön eredménye)</td><td class="num">$1,522.10</td></tr>
             <tr><td>Az első hónap kamata</td><td class="num">$83.33</td></tr>
-            <tr><td>Utolsó törlesztés</td><td class="num">$122.10</td></tr>
+            <tr><td>Utolsó fizetés</td><td class="num">$122.10</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Terv ehhez az eszközhöz:</strong> csak egy oldal, a Pénz központban, a megosztott sablonból építve, könyvtárak és szerver nélkül. A szervert igénylő biztonsági tételek (bejelentkezés, adatbázis, jelszószabályok) N/A — ez egy statikus oldal bejelentkezés és tárolt adatok nélkül.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "sáv", "tests": [{"label": "$5,000 20%-kal, havi $200 törlesztéssel", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 hónap, $1,522.10 kamat"}, {"label": "$1,000 15%-kal, havi $100 törlesztéssel", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 hónap, $75.03 kamat"}, {"label": "Túl kicsi törlesztés: havi $50 $5,000-re 20%-kal", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "A törlesztés nem fedezi a havi kamatot, így az egyenleg sosem csökken"}, {"label": "Üres bevitel: az egyenleg mező üresen maradt", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nagyon nagy egyenleg: $999,999,999,999 12%-kal, havi $20,000,000,000 törlesztéssel", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 hónap, $393,236,631,603.61 kamat"}], "fields": ["egyenleg", "rate", "payment"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "sáv", "tests": [{"label": "$5,000 20%-kal, havi $200 törlesztéssel", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 hónap, $1,522.10 kamat"}, {"label": "$1,000 15%-kal, havi $100 törlesztéssel", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 hónap, $75.03 kamat"}, {"label": "Túl kicsi törlesztés: havi $50 $5,000-re 20%-kal", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "A törlesztés nem fedezi a havi kamatot, így az egyenleg sosem csökken"}, {"label": "Üres bevitel: az egyenleg mező üresen maradt", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nagyon nagy egyenleg: $999,999,999,999 12%-kal, havi $20,000,000,000 törlesztéssel", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 hónap, $393,236,631,603.61 kamat"}], "fields": ["balance", "rate", "payment"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Controllato ✓</div>
         <div class="result-label">Risultato</div>
         <div class="result" id="result">120.00</div>
-        <div class="result-sentence" id="sentence">Il prezzo con IVA è 120.00: IVA di 20.00 al 20.00% su 100.00.</div>
+        <div class="result-sentence" id="sentence">Il prezzo con IVA è 120.00: IVA di 20.00 a 20.00% su 100.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Il tuo risultato, disegnato</h2>
       <p>Questa barra e tabella sono disegnate dai numeri che hai digitato qui sopra. Cambia un numero e cambiano con esso.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra che mostra l&amp;#x27;IVA 20.00 sul prezzo lordo 120.00">
+      <div class="bar" role="img" id="bar" aria-label="Barra che mostra l'IVA 20.00 sul prezzo lordo 120.00">
         <div class="seg-a" style="width:16.67%"></div>
         <div class="seg-b"></div>
       </div>
@@ -146,7 +146,7 @@
           <thead><tr><th scope="col">Parte del tuo calcolo</th><th scope="col" class="num">Valore</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Prezzo netto (senza IVA)</td><td class="num">100.00</td></tr>
-            <tr><td>IVA al 20.00%</td><td class="num">20.00</td></tr>
+            <tr><td>IVA a 20.00%</td><td class="num">20.00</td></tr>
             <tr><td>Prezzo lordo (con IVA)</td><td class="num">120.00</td></tr>
           </tbody>
         </table>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Piano per questo strumento:</strong> una pagina soltanto, nell'hub Denaro, costruita dal modello condiviso senza librerie e senza server. Le voci di sicurezza che richiedono un server (accesso, database, regole per le password) sono N/D — questa è una pagina statica senza accesso e senza dati memorizzati.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-table", "tests": [{"label": "Aggiungi l'IVA del 20% a 100", "inputs": {"price": "100", "rate": "20", "mode": "aggiungi"}, "expect": "120.00"}, {"label": "Togli il 20% di IVA da 120", "inputs": {"price": "120", "rate": "20", "mode": "rimuovi"}, "expect": "100.00"}, {"label": "Aggiungi l'IVA del 5% a 50", "inputs": {"price": "50", "rate": "5", "mode": "aggiungi"}, "expect": "52.50"}, {"label": "Dato vuoto: la casella del prezzo lasciata vuota", "inputs": {"price": "", "rate": "20", "mode": "aggiungi"}, "expect_state": "vuoto", "expect_text": "Stato: vuoto"}, {"label": "Valore molto grande: aggiungi il 20% di IVA a 999,999,999,999", "inputs": {"price": "999999999999", "rate": "20", "mode": "aggiungi"}, "expect": "1,199,999,999,998.80"}], "fields": ["prezzo", "aliquota", "modalità"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-table", "tests": [{"label": "Aggiungi l'IVA del 20% a 100", "inputs": {"price": "100", "rate": "20", "mode": "add"}, "expect": "120.00"}, {"label": "Togli il 20% di IVA da 120", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "Aggiungi l'IVA del 5% a 50", "inputs": {"price": "50", "rate": "5", "mode": "add"}, "expect": "52.50"}, {"label": "Dato vuoto: la casella del prezzo lasciata vuota", "inputs": {"price": "", "rate": "20", "mode": "add"}, "expect_state": "empty", "expect_text": "Stato: vuoto"}, {"label": "Valore molto grande: aggiungi il 20% di IVA a 999,999,999,999", "inputs": {"price": "999999999999", "rate": "20", "mode": "add"}, "expect": "1,199,999,999,998.80"}], "fields": ["price", "rate", "mode"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

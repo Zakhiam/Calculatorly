@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">$13,846.15</div>
-        <div class="result-sentence" id="sentence">Salaire hebdomadaire de $1,153.85 pendant 12.00 semaines à 100.00 % donne $13,846.15 pour le congé.</div>
+        <div class="result-sentence" id="sentence">Salaire hebdomadaire $1,153.85 pour 12.00 semaines à 100.00% donnent $13,846.15 pour le congé.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,12 +133,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Votre résultat, en graphique</h2>
       <p>Cette barre et ce tableau sont établis à partir des chiffres que vous avez saisis ci-dessus. Changez un chiffre et ils changent avec lui.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barre montrant la paie de congé sur le salaire annuel">
+      <div class="bar" role="img" id="bar" aria-label="Barre montrant l'indemnité de congé sur le salaire annuel">
         <div class="seg-a" style="width:23.08%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Salaire de congé : $13,846.15</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Indemnité de congé : $13,846.15</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Salaire annuel : $60,000.00</span></span>
       </div>
       <div class="table-scroll">
@@ -148,7 +148,7 @@
             <tr><td>Salaire annuel</td><td class="num">$60,000.00</td></tr>
             <tr><td>Salaire hebdomadaire</td><td class="num">$1,153.85</td></tr>
             <tr><td>Semaines de congé</td><td class="num">12.00</td></tr>
-            <tr><td>Taux de salaire</td><td class="num">100.00%</td></tr>
+            <tr><td>Taux de rémunération</td><td class="num">100.00%</td></tr>
             <tr><td>Indemnité totale de congé (votre résultat)</td><td class="num">$13,846.15</td></tr>
           </tbody>
         </table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Salaire et impôt, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "bar-table", "tests": [{"label": "salaire de $60,000, 12 semaines à 100 %", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "salaire de $52,000, 10 semaines à 50 %", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "salaire de $78,000, 26 semaines à 80 %", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "Saisie vide : semaines laissées vides", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Taux de salaire au-dessus de 100 %", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "Plage", "expect_text": "Le taux de salaire ne peut pas dépasser 100 %."}], "fields": ["salary", "semaines", "pay_rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "bar-table", "tests": [{"label": "salaire de $60,000, 12 semaines à 100 %", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "salaire de $52,000, 10 semaines à 50 %", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "salaire de $78,000, 26 semaines à 80 %", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "Saisie vide : semaines laissées vides", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Taux de salaire au-dessus de 100 %", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "range", "expect_text": "Le taux de salaire ne peut pas dépasser 100 %."}], "fields": ["salary", "weeks", "pay_rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

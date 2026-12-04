@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Controllato ✓</div>
         <div class="result-label">Risultato</div>
         <div class="result" id="result">1,647.01</div>
-        <div class="result-sentence" id="sentence">1,000.00 diventano 1,647.01 in 10 anni al 5.00% annuo, con capitalizzazione 12 volte l'anno, nella tua valuta.</div>
+        <div class="result-sentence" id="sentence">1,000.00 cresce a 1,647.01 in 10 anni a 5.00% all'anno, capitalizzato 12 volte all'anno, nella tua valuta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -143,16 +143,16 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Interessi guadagnati: 647.01</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Importo di partenza: 1,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Importo iniziale: 1,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte del tuo calcolo</th><th scope="col" class="num">Valore</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Importo di partenza</td><td class="num">1,000.00</td></tr>
+            <tr><td>Importo iniziale</td><td class="num">1,000.00</td></tr>
             <tr><td>Interessi guadagnati</td><td class="num">647.01</td></tr>
             <tr><td>Valore futuro (il tuo risultato)</td><td class="num">1,647.01</td></tr>
-            <tr><td>Tasso annuo effettivo</td><td class="num">5.12%</td></tr>
+            <tr><td>Tasso annuale effettivo</td><td class="num">5.12%</td></tr>
           </tbody>
         </table>
       </div>
@@ -194,6 +194,9 @@
         <li><a href="/it/money/simple-interest-calculator/">Calcolatore di interesse semplice<span class="d">Calcola l'interesse semplice su una somma nel tempo.</span><span class="u mono">calculatorly.online/money/simple-interest-calculator/</span></a></li>
         <li><a href="/it/money/savings-goal-calculator/">Calcolatore di obiettivo di risparmio<span class="d">Calcola quanto risparmiare ogni mese per raggiungere un obiettivo.</span><span class="u mono">calculatorly.online/money/savings-goal-calculator/</span></a></li>
         <li><a href="/it/money/retirement-calculator/">Calcolatore di pensione<span class="d">Calcola quanto potrebbero valere i tuoi risparmi per la pensione.</span><span class="u mono">calculatorly.online/money/retirement-calculator/</span></a></li>
+        <li><a href="/it/money/iul-compound-interest-calculator/">Calcolatore di interesse composto IUL<span class="d">Illustra l'accredito indicizzato con un tetto, un pavimento e un tasso di partecipazione.</span><span class="u mono">calculatorly.online/money/iul-compound-interest-calculator/</span></a></li>
+        <li><a href="/it/money/reverse-compound-interest-calculator/">Calcolatore di interesse composto inverso<span class="d">Trova l'importo iniziale, il tasso o il tempo di cui un obiettivo ha bisogno.</span><span class="u mono">calculatorly.online/money/reverse-compound-interest-calculator/</span></a></li>
+        <li><a href="/it/money/compound-interest-with-withdrawals-calculator/">Calcolatore di interesse composto con prelievi<span class="d">Crescita mentre prelevi denaro in ogni periodo.</span><span class="u mono">calculatorly.online/money/compound-interest-with-withdrawals-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -234,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Piano per questo strumento:</strong> una pagina soltanto, nell'hub Denaro, costruita dal modello condiviso senza librerie e senza server. Le voci di sicurezza che richiedono un server (accesso, database, regole per le password) sono N/D — questa è una pagina statica senza accesso e senza dati memorizzati.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-table", "tests": [{"label": "1,000 al 5% per 10 anni, con capitalizzazione mensile", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "5,000 al 4% per 20 anni, con capitalizzazione una volta l'anno", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Interessi zero: 2,000 allo 0% per 5 anni resta 2,000", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Dato vuoto: la casella dell'importo iniziale lasciata vuota", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "vuoto", "expect_text": "Stato: vuoto"}, {"label": "Valore molto grande: 999,999,999,999 al 5% per 10 anni, mensile", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["capitale", "aliquota", "anni", "orari"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-table", "tests": [{"label": "1,000 al 5% per 10 anni, con capitalizzazione mensile", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "5,000 al 4% per 20 anni, con capitalizzazione una volta l'anno", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Interessi zero: 2,000 allo 0% per 5 anni resta 2,000", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Dato vuoto: la casella dell'importo iniziale lasciata vuota", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "empty", "expect_text": "Stato: vuoto"}, {"label": "Valore molto grande: 999,999,999,999 al 5% per 10 anni, mensile", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["principal", "rate", "years", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

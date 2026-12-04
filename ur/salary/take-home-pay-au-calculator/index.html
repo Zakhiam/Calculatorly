@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">A$63,880.00</div>
-        <div class="result-sentence" id="sentence">انکم ٹیکس اور میڈیکیئر لیوی کے بعد A$80,000.00 تنخواہ سے آپ کی خالص تنخواہ سالانہ A$63,880.00 ہے (ماہانہ A$5,323.33)۔ آپ کا آجر آپ کی تنخواہ کے اوپر A$9,600.00 سپر بھی دیتا ہے — یہ آپ کی تنخواہ سے نہیں کاٹا جاتا۔</div>
+        <div class="result-sentence" id="sentence">آپ کی خالص تنخواہ ہے A$63,880.00 ایک سال (A$5,323.33 ایک ماہ) کی تنخواہ سے A$80,000.00 انکم ٹیکس اور میڈیکیئر لیوی کے بعد۔ آپ کا آجر بھی ادائیگی کرتا ہے۔ A$9,600.00 of super on top of your salary — it is not taken out of your pay.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,12 +130,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>آپ کا نتیجہ، خاکے میں</h2>
       <p>یہ بار اور ٹیبل آپ کے اوپر ٹائپ کردہ نمبروں سے تیار کیے گئے ہیں۔ ایک نمبر تبدیل کریں اور وہ اس کے ساتھ بدل جاتے ہیں۔</p>
-      <div class="bar" role="img" id="bar" aria-label="بار دکھا رہا ہے گھر لے جانے والی تنخواہ A$63,880.00 تنخواہ میں سے A$80,000.00">
+      <div class="bar" role="img" id="bar" aria-label="بار خالص تنخواہ دکھا رہا ہے۔ A$63,880.00 تنخواہ سے باہر A$80,000.00">
         <div class="seg-a" style="width:79.85%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">گھر لے جانے والی تنخواہ: A$63,880.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">خالص تنخواہ: A$63,880.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">ٹیکس اور لیوی ختم: A$16,120.00</span></span>
       </div>
       <div class="table-scroll">
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، تنخواہ اور ٹیکس کے مرکز میں، مشترکہ ٹیمپلیٹ سے بنایا گیا ہے جس میں کوئی لائبریری اور کوئی سرور نہیں ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "گھر لے جانے کی تنخواہ", "chart": "بار ٹیبل", "tests": [{"label": "گھر لے جانے کی تنخواہ: 2026-27 میں A$80,000", "inputs": {"salary": "80000"}, "expect": "A$63,880.00"}, {"label": "گھر لے جانے کی تنخواہ: 2026-27 میں A$50,000", "inputs": {"salary": "50000"}, "expect": "A$43,480.00"}, {"label": "ٹیک ہوم تنخواہ: 2026-27 میں A$30,000 (کم میڈیکیئر لیوی)", "inputs": {"salary": "30000"}, "expect": "A$28,031.10"}, {"label": "خالی ان پٹ: تنخواہ کا خانہ خالی چھوڑ دیا گیا۔", "inputs": {"salary": ""}, "expect_state": "خالی", "expect_text": "ریاست: خالی"}, {"label": "بہت بڑی قدر: A$999,999,999,999 2026-27 میں", "inputs": {"salary": "999999999999"}, "expect": "A$530,000,034,129.47"}], "fields": ["تنخواہ"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-au", "chart": "بار ٹیبل", "tests": [{"label": "گھر لے جانے کی تنخواہ: 2026-27 میں A$80,000", "inputs": {"salary": "80000"}, "expect": "A$63,880.00"}, {"label": "گھر لے جانے کی تنخواہ: 2026-27 میں A$50,000", "inputs": {"salary": "50000"}, "expect": "A$43,480.00"}, {"label": "ٹیک ہوم تنخواہ: 2026-27 میں A$30,000 (کم میڈیکیئر لیوی)", "inputs": {"salary": "30000"}, "expect": "A$28,031.10"}, {"label": "خالی ان پٹ: تنخواہ کا خانہ خالی چھوڑ دیا گیا۔", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "ریاست: خالی"}, {"label": "بہت بڑی قدر: A$999,999,999,999 2026-27 میں", "inputs": {"salary": "999999999999"}, "expect": "A$530,000,034,129.47"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

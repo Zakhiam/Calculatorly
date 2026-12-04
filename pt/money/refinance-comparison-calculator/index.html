@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">Poupe $256.96 por mês</div>
-        <div class="result-sentence" id="sentence">Pagamento antigo $1,330.60, pagamento novo $1,073.64. As comissões de $4,000.00 pagam-se a si próprias em 16 meses.</div>
+        <div class="result-sentence" id="sentence">Pagamento antigo $1,330.60, novo pagamento $1,073.64. O $4,000.00 taxas pagam-se a si próprias em 16 meses.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>O seu resultado, desenhado</h2>
       <p>Esta barra e tabela são desenhadas a partir dos números que introduziu acima. Mude um número e elas mudam com ele.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra a mostrar a poupança mensal $256.96 contra o pagamento antigo $1,330.60">
+      <div class="bar" role="img" id="bar" aria-label="Barra a mostrar a poupança mensal $256.96 em relação ao pagamento anterior $1,330.60">
         <div class="seg-a" style="width:19.31%"></div>
         <div class="seg-b"></div>
       </div>
@@ -156,9 +156,9 @@
             <tr><td>Prestação mensal antiga</td><td class="num">$1,330.60</td></tr>
             <tr><td>Nova prestação mensal</td><td class="num">$1,073.64</td></tr>
             <tr><td>Poupança mensal (o seu resultado)</td><td class="num">$256.96</td></tr>
-            <tr><td>Comissões de refinanciamento</td><td class="num">$4,000.00</td></tr>
+            <tr><td>Taxas de refinanciamento</td><td class="num">$4,000.00</td></tr>
             <tr><td>Mês de equilíbrio</td><td class="num">16 meses</td></tr>
-            <tr><td>Poupança ao longo de todo o prazo (após comissões)</td><td class="num">$88,506.23</td></tr>
+            <tr><td>Poupança ao longo de todo o prazo (após taxas)</td><td class="num">$88,506.23</td></tr>
           </tbody>
         </table>
       </div>
@@ -240,7 +240,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Dinheiro, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "refinance-comparison", "chart": "barra", "tests": [{"label": "$200,000 de 7% para 5%, 30 anos, $4,000 de comissões", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Poupe $256.96 por mês"}, {"label": "$150,000 de 6.5% para 5%, 20 anos, $3,000 de comissões", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "Poupe $128.43 por mês"}, {"label": "Nova taxa mais alta: $200,000 de 5% para 6%, 30 anos", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "Custa mais $125.46 por mês"}, {"label": "Entrada vazia: a caixa do saldo deixada em branco", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "vazio", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Saldo muito grande: $999,999,999,999 de 7% para 5%", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Poupe $1,284,808,721.67 por mês"}], "fields": ["saldo", "current_rate", "new_rate", "years", "custos"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "refinance-comparison", "chart": "barra", "tests": [{"label": "$200,000 de 7% para 5%, 30 anos, $4,000 de comissões", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Poupe $256.96 por mês"}, {"label": "$150,000 de 6.5% para 5%, 20 anos, $3,000 de comissões", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "Poupe $128.43 por mês"}, {"label": "Nova taxa mais alta: $200,000 de 5% para 6%, 30 anos", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "Custa mais $125.46 por mês"}, {"label": "Entrada vazia: a caixa do saldo deixada em branco", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "empty", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Saldo muito grande: $999,999,999,999 de 7% para 5%", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Poupe $1,284,808,721.67 por mês"}], "fields": ["balance", "current_rate", "new_rate", "years", "costs"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

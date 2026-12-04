@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">198.01</div>
-        <div class="result-sentence" id="sentence">A sua prestação mensal é 198.01 para um empréstimo de 10,000.00 ao longo de 5 anos a 7.00% por ano, na sua própria moeda.</div>
+        <div class="result-sentence" id="sentence">A sua prestação mensal é 198.01 para um empréstimo de 10,000.00 ao longo de 5 anos às 7.00% ao ano, na sua própria moeda.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -139,13 +139,13 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Juros totais: 1,880.72</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Montante pedido: 10,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Montante pedido emprestado: 10,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte da sua conta</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Montante pedido</td><td class="num">10,000.00</td></tr>
+            <tr><td>Montante pedido emprestado</td><td class="num">10,000.00</td></tr>
             <tr><td>Prestação mensal (o seu resultado)</td><td class="num">198.01</td></tr>
             <tr><td>Juros totais</td><td class="num">1,880.72</td></tr>
             <tr><td>Total pago ao longo de 5 anos</td><td class="num">11,880.72</td></tr>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Dinheiro, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "loan", "chart": "bar-table", "tests": [{"label": "Prestação mensal de 10,000 a 7% ao longo de 5 anos", "inputs": {"loan": "10000", "rate": "7", "years": "5"}, "expect": "198.01"}, {"label": "Zero juros: 5,000 ao longo de 2 anos é 5,000 / 24 meses", "inputs": {"loan": "5000", "rate": "0", "years": "2"}, "expect": "208.33"}, {"label": "Prestação mensal de 20,000 a 9.5% ao longo de 7 anos", "inputs": {"loan": "20000", "rate": "9.5", "years": "7"}, "expect": "326.88"}, {"label": "Entrada vazia: a caixa do montante do empréstimo deixada em branco", "inputs": {"loan": "", "rate": "7", "years": "5"}, "expect_state": "vazio", "expect_text": "Estado: vazio"}, {"label": "Valor muito grande: 999,999,999,999 a 7% ao longo de 5 anos", "inputs": {"loan": "999999999999", "rate": "7", "years": "5"}, "expect": "19,801,198,540.33"}], "fields": ["loan", "rate", "years"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "loan", "chart": "bar-table", "tests": [{"label": "Prestação mensal de 10,000 a 7% ao longo de 5 anos", "inputs": {"loan": "10000", "rate": "7", "years": "5"}, "expect": "198.01"}, {"label": "Zero juros: 5,000 ao longo de 2 anos é 5,000 / 24 meses", "inputs": {"loan": "5000", "rate": "0", "years": "2"}, "expect": "208.33"}, {"label": "Prestação mensal de 20,000 a 9.5% ao longo de 7 anos", "inputs": {"loan": "20000", "rate": "9.5", "years": "7"}, "expect": "326.88"}, {"label": "Entrada vazia: a caixa do montante do empréstimo deixada em branco", "inputs": {"loan": "", "rate": "7", "years": "5"}, "expect_state": "empty", "expect_text": "Estado: vazio"}, {"label": "Valor muito grande: 999,999,999,999 a 7% ao longo de 5 anos", "inputs": {"loan": "999999999999", "rate": "7", "years": "5"}, "expect": "19,801,198,540.33"}], "fields": ["loan", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

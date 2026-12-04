@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">£2,100.00</div>
-        <div class="result-sentence" id="sentence">Sacrificar £5,000.00 ahorra £2,100.00 en impuesto y Seguridad Social; el sueldo neto baja a £42,457.40 y £5,000.00 van a tu pensión.</div>
+        <div class="result-sentence" id="sentence">Sacrificando £5,000.00 ahorra £2,100.00 en impuestos y Seguro Nacional; el sueldo neto baja a £42,457.40 y £5,000.00 va a tu pensión.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,7 +134,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tu resultado, dibujado</h2>
       <p>Esta barra y esta tabla se dibujan a partir de los números que escribiste arriba. Cambia un número y cambian con él.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra que muestra el ahorro de la cantidad sacrificada">
+      <div class="bar" role="img" id="bar" aria-label="Barra que muestra el ahorro sobre la cantidad sacrificada">
         <div class="seg-a" style="width:42%"></div>
         <div class="seg-b"></div>
       </div>
@@ -147,12 +147,12 @@
           <thead><tr><th scope="col">Parte de tu suma</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Impuesto sobre la renta antes</td><td class="num">£11,432.00</td></tr>
-            <tr><td>Seguridad Social antes</td><td class="num">£3,210.60</td></tr>
+            <tr><td>Seguro Nacional antes</td><td class="num">£3,210.60</td></tr>
             <tr><td>Impuesto sobre la renta después</td><td class="num">£9,432.00</td></tr>
-            <tr><td>Seguridad Social después</td><td class="num">£3,110.60</td></tr>
+            <tr><td>Seguro Nacional después</td><td class="num">£3,110.60</td></tr>
             <tr><td>Total ahorrado (tu resultado)</td><td class="num">£2,100.00</td></tr>
             <tr><td>Sueldo neto después</td><td class="num">£42,457.40</td></tr>
-            <tr><td>Cantidad aportada a la pensión</td><td class="num">£5,000.00</td></tr>
+            <tr><td>Cantidad destinada a la pensión</td><td class="num">£5,000.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de salario e impuestos, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-uk", "chart": "bar-table", "tests": [{"label": "Salario de £60,000, £5,000 sacrificados", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "Salario de £40,000, £4,000 sacrificados", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "Salario de £30,000, £2,000 sacrificados", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "Entrada vacía: salario en blanco", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "vacío", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Valor muy grande: salario de £999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-uk", "chart": "bar-table", "tests": [{"label": "Salario de £60,000, £5,000 sacrificados", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "Salario de £40,000, £4,000 sacrificados", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "Salario de £30,000, £2,000 sacrificados", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "Entrada vacía: salario en blanco", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "empty", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Valor muy grande: salario de £999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

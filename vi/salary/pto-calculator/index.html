@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">12.50 ngày</div>
-        <div class="result-sentence" id="sentence">Với 130.00 trong 260.00 ngày làm việc đã làm, bạn đã tích lũy 12.50 ngày trong mức 25.00 ngày của bạn.</div>
+        <div class="result-sentence" id="sentence">Với 130.00 của 260.00 ngày làm việc đã làm, bạn đã tích lũy 12.50 ngày trong 25.00-ngày mức cho phép.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,13 +133,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị số ngày đã tích lũy trên phụ cấp hàng năm">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị ngày đã tích lũy trên mức cho phép hàng năm">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Số ngày đã tích lũy: 12.50</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Số ngày còn phải tích lũy: 12.50</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Ngày đã tích lũy: 12.50</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Ngày vẫn còn cần tích lũy: 12.50</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -148,8 +148,8 @@
             <tr><td>Mức cho phép hàng năm</td><td class="num">25.00 ngày</td></tr>
             <tr><td>Ngày làm việc đã làm</td><td class="num">130.00</td></tr>
             <tr><td>Ngày làm việc trong năm</td><td class="num">260.00</td></tr>
-            <tr><td>Số ngày đã tích lũy (kết quả của bạn)</td><td class="num">12.50 ngày</td></tr>
-            <tr><td>Số ngày còn phải tích lũy</td><td class="num">12.50 ngày</td></tr>
+            <tr><td>Ngày đã tích lũy (kết quả của bạn)</td><td class="num">12.50 ngày</td></tr>
+            <tr><td>Ngày vẫn còn cần tích lũy</td><td class="num">12.50 ngày</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Lương và thuế, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 ngày, đã làm 130 trên 260 ngày", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 ngày"}, {"label": "20 ngày, đã làm 65 trên 260 ngày", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 ngày"}, {"label": "28 ngày, đã xong cả năm", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 ngày"}, {"label": "Nhập trống: phụ cấp bị bỏ trống", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "trống", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Số ngày làm việc nhiều hơn số ngày trong năm", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "khoảng", "expect_text": "Số ngày đã làm không thể nhiều hơn số ngày làm việc trong năm."}], "fields": ["Phụ cấp", "đã làm", "year_days"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 ngày, đã làm 130 trên 260 ngày", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 ngày"}, {"label": "20 ngày, đã làm 65 trên 260 ngày", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 ngày"}, {"label": "28 ngày, đã xong cả năm", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 ngày"}, {"label": "Nhập trống: phụ cấp bị bỏ trống", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Số ngày làm việc nhiều hơn số ngày trong năm", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "Số ngày đã làm không thể nhiều hơn số ngày làm việc trong năm."}], "fields": ["allowance", "worked", "year_days"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

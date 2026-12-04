@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">США: $50,390.00</div>
-        <div class="result-sentence" id="sentence">При 60,000.00 в каждой валюте Великобритания оставляет £45,357.40, США — $50,390.00, Австралия — A$50,280.00, а Канада — C$49,467.52. Это только оценка, а не профессиональный совет.</div>
+        <div class="result-sentence" id="sentence">В 60,000.00 в каждой валюте, Великобритания оставляет £45,357.40 , США оставляют $50,390.00 , Австралия оставляет A$50,280.00 а Канада оставляет C$49,467.52. Это только оценка, а не профессиональный совет.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -126,13 +126,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ваш результат, нарисованный</h2>
       <p>Эта полоса и таблица нарисованы из введённых вами чисел выше. Измените число, и они изменятся вместе с ним.</p>
-      <div class="bar" role="img" id="bar" aria-label="Полоса показывает лучшую сумму на руки из зарплаты брутто">
+      <div class="bar" role="img" id="bar" aria-label="Полоса показывает лучшую зарплату на руки из зарплаты брутто">
         <div class="seg-a" style="width:83.98%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Лучшая сумма на руки: США $50,390.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Валовая зарплата: 60,000.00 в каждой валюте</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Лучшая зарплата на руки: США $50,390.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Зарплата брутто: 60,000.00 в каждой валюте</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -140,9 +140,9 @@
           <tbody id="break-body">
             <tr><td>Зарплата на руки в Великобритании</td><td class="num">£45,357.40</td></tr>
             <tr><td>Зарплата на руки в США</td><td class="num">$50,390.00</td></tr>
-            <tr><td>Сумма на руки в Австралии</td><td class="num">A$50,280.00</td></tr>
-            <tr><td>Сумма на руки в Канаде</td><td class="num">C$49,467.52</td></tr>
-            <tr><td>Наибольшая зарплата на руки (ваш результат)</td><td class="num">США: $50,390.00</td></tr>
+            <tr><td>Зарплата на руки в Австралии</td><td class="num">A$50,280.00</td></tr>
+            <tr><td>Зарплата на руки в Канаде</td><td class="num">C$49,467.52</td></tr>
+            <tr><td>Самая высокая зарплата на руки (ваш результат)</td><td class="num">США: $50,390.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -224,7 +224,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Зарплата и налоги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-country-comparison", "chart": "bar-table", "tests": [{"label": "Зарплата 60,000", "inputs": {"salary": "60000"}, "expect": "США: $50,390.00"}, {"label": "Зарплата 30,000", "inputs": {"salary": "30000"}, "expect": "Австралия: A$28,031.10"}, {"label": "Зарплата 120,000", "inputs": {"salary": "120000"}, "expect": "Канада: C$95,575.23"}, {"label": "Пустой ввод: зарплата не заполнена", "inputs": {"salary": ""}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большая сумма: зарплата 999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "Канада: C$670,000,022,329.82"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-country-comparison", "chart": "bar-table", "tests": [{"label": "Зарплата 60,000", "inputs": {"salary": "60000"}, "expect": "США: $50,390.00"}, {"label": "Зарплата 30,000", "inputs": {"salary": "30000"}, "expect": "Австралия: A$28,031.10"}, {"label": "Зарплата 120,000", "inputs": {"salary": "120000"}, "expect": "Канада: C$95,575.23"}, {"label": "Пустой ввод: зарплата не заполнена", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большая сумма: зарплата 999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "Канада: C$670,000,022,329.82"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">$111.78</div>
-        <div class="result-sentence" id="sentence">Après une remise de $10.00, une taxe de $7.20 et un pourboire de $14.58, le total est de $111.78.</div>
+        <div class="result-sentence" id="sentence">Après un $10.00 remise, $7.20 impôt et un $14.58 pourboire, le total est $111.78.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -150,10 +150,10 @@
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Prix avant remise</td><td class="num">$100.00</td></tr>
-            <tr><td>Remise (10.00 %)</td><td class="num">−$10.00</td></tr>
+            <tr><td>Remise (10.00%)</td><td class="num">−$10.00</td></tr>
             <tr><td>Prix après remise</td><td class="num">$90.00</td></tr>
-            <tr><td>Impôt</td><td class="num">$7.20</td></tr>
-            <tr><td>Pourboire</td><td class="num">$14.58</td></tr>
+            <tr><td>Tax</td><td class="num">$7.20</td></tr>
+            <tr><td>Tip</td><td class="num">$14.58</td></tr>
             <tr><td>Total final (votre résultat)</td><td class="num">$111.78</td></tr>
           </tbody>
         </table>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Quotidien, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "barre", "tests": [{"label": "$100 avec 10 % de remise, 8 % de taxe, 15 % de pourboire", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "$50 sans remise, avec 20 % de taxe et 10 % de pourboire", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "$80 avec 25 % de remise, sans taxe, sans pourboire", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "Saisie vide : la case du prix laissée vide", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Prix très élevé : $999,999,999,999 avec 10 %, 8 %, 15 %", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["prix", "remise", "tax", "pourboire"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "barre", "tests": [{"label": "$100 avec 10 % de remise, 8 % de taxe, 15 % de pourboire", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "$50 sans remise, avec 20 % de taxe et 10 % de pourboire", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "$80 avec 25 % de remise, sans taxe, sans pourboire", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "Saisie vide : la case du prix laissée vide", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Prix très élevé : $999,999,999,999 avec 10 %, 8 %, 15 %", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["price", "discount", "tax", "tip"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

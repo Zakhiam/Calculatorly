@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Disemak ✓</div>
         <div class="result-label">Keputusan</div>
         <div class="result" id="result">$32.88</div>
-        <div class="result-sentence" id="sentence">Invois $5,000.00 pada 8.00% setahun, dibayar 30 hari lewat, terhutang faedah $32.88.</div>
+        <div class="result-sentence" id="sentence">A $5,000.00 invois pada 8.00% setahun, dibayar 30 hari lewat, berhutang $32.88 dalam faedah.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -149,7 +149,7 @@
         <table>
           <thead><tr><th scope="col">Sebahagian daripada jumlah anda</th><th scope="col" class="num">Nilai</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Jumlah invois</td><td class="num">$5,000.00</td></tr>
+            <tr><td>Amaun invois</td><td class="num">$5,000.00</td></tr>
             <tr><td>Kadar faedah tahunan</td><td class="num">8.00%</td></tr>
             <tr><td>Hari lewat</td><td class="num">30</td></tr>
             <tr><td>Faedah terhutang (keputusan anda)</td><td class="num">$32.88</td></tr>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Gaji dan Cukai, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 pada 8%, lewat 30 hari", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 pada 10%, lewat 90 hari", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Dibayar pada tarikh akhir: tiada faedah", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Input kosong: jumlah dibiarkan kosong", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "kosong", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Dibayar sebelum tarikh akhir", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "julat", "expect_text": "Tarikh bayaran adalah sebelum tarikh akhir, jadi tiada faedah lewat perlu dibayar."}], "fields": ["jumlah", "kadar", "due", "dibayar"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 pada 8%, lewat 30 hari", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 pada 10%, lewat 90 hari", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Dibayar pada tarikh akhir: tiada faedah", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Input kosong: jumlah dibiarkan kosong", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Dibayar sebelum tarikh akhir", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "Tarikh bayaran adalah sebelum tarikh akhir, jadi tiada faedah lewat perlu dibayar."}], "fields": ["amount", "rate", "due", "paid"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

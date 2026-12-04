@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
-        <div class="result" id="result">48.0400 עד 51.9600</div>
-        <div class="result-sentence" id="sentence">בביטחון של 95%, הממוצע האמיתי נמצא בין 48.0400 ל-51.9600.</div>
+        <div class="result" id="result">48.0400 ל-51.9600</div>
+        <div class="result-sentence" id="sentence">עם 95% ביטחון, הממוצע האמיתי נמצא בין 48.0400 ו-51.9600.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -138,12 +138,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את מרווח הטעות כחלק מהממוצע">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את מרווח הטעות כחלק מהממוצע">
         <div class="seg-a" style="width:3.92%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">מרווח השגיאה: 1.9600</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">מרווח טעות: 1.9600</span></span>
         <span><span class="swatch b"></span><span id="legend-b">מרווח כחלק מהממוצע</span></span>
       </div>
       <div class="table-scroll">
@@ -151,8 +151,8 @@
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
             <tr><td>ממוצע מדגם</td><td class="num">50.0000</td></tr>
-            <tr><td>שגיאה רגילה</td><td class="num">1.0000</td></tr>
-            <tr><td>מרווח הטעות</td><td class="num">1.9600</td></tr>
+            <tr><td>טעות תקן</td><td class="num">1.0000</td></tr>
+            <tr><td>מרווח טעות</td><td class="num">1.9600</td></tr>
             <tr><td>גבול תחתון</td><td class="num">48.0400</td></tr>
             <tr><td>גבול עליון</td><td class="num">51.9600</td></tr>
           </tbody>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז Math, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "מרווח סמך", "chart": "מרווח סמך", "tests": [{"label": "ממוצע 50, סטיית תקן 5, מדגם 25, 95%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "95"}, "expect": "48.0400 עד 51.9600"}, {"label": "ממוצע 100, סטיית תקן 10, מדגם 100, 95%", "inputs": {"m": "100", "s": "10", "n": "100", "conf": "95"}, "expect": "98.0400 עד 101.9600"}, {"label": "ממוצע 50, סטיית תקן 5, מדגם 25, 99%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "99"}, "expect": "47.4240 עד 52.5760"}, {"label": "ממוצע 20, סטיית תקן 2, מדגם 16, 90%", "inputs": {"m": "20", "s": "2", "n": "16", "conf": "90"}, "expect": "19.1775 עד 20.8225"}, {"label": "קטן מדי: גודל המדגם הוא 1", "inputs": {"m": "50", "s": "5", "n": "1", "conf": "95"}, "expect_state": "שגיאה", "expect_text": "הודעה ברורה: גודל המדגם חייב להיות לפחות 2"}], "fields": ["מ", "ס", "נ", "conf"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "confidence-interval", "chart": "מרווח סמך", "tests": [{"label": "ממוצע 50, סטיית תקן 5, מדגם 25, 95%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "95"}, "expect": "48.0400 ל-51.9600"}, {"label": "ממוצע 100, סטיית תקן 10, מדגם 100, 95%", "inputs": {"m": "100", "s": "10", "n": "100", "conf": "95"}, "expect": "98.0400 ל-101.9600"}, {"label": "ממוצע 50, סטיית תקן 5, מדגם 25, 99%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "99"}, "expect": "47.4240 ל-52.5760"}, {"label": "ממוצע 20, סטיית תקן 2, מדגם 16, 90%", "inputs": {"m": "20", "s": "2", "n": "16", "conf": "90"}, "expect": "19.1775 ל-20.8225"}, {"label": "קטן מדי: גודל המדגם הוא 1", "inputs": {"m": "50", "s": "5", "n": "1", "conf": "95"}, "expect_state": "error", "expect_text": "הודעה ברורה: גודל המדגם חייב להיות לפחות 2"}], "fields": ["m", "s", "n", "conf"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

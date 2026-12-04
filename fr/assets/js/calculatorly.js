@@ -286,7 +286,7 @@ function fmtDuration(mins) {
 var neg = mins < 0;
 var a = Math.abs(mins);
 var h = Math.floor(a / 60), mi = a % 60;
-var s = h + (h === 1 ? " heure " : " heures ") + mi + (mi === 1 ? " minute" : " minutes");
+var s = h + ((h === 0 || h === 1) ? " heure " : " heures ") + mi + ((mi === 0 || mi === 1) ? " minute" : " minutes");
 return (neg ? "moins " : "") + s;
 }
 
@@ -597,7 +597,7 @@ vals[s.id] = r.value;
 return { state: "ok", vals: vals };
 }
 
-function pluralWord(n, one, many) { return n === 1 ? one : many; }
+function pluralWord(n, one, many) { return (n === 0 || n === 1) ? one : many; }
 
 function tzParts(tz, ms) {
 var dtf = new Intl.DateTimeFormat("en-US", {

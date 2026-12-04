@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Savings Bond Calculator | Calculatorly</title>
+<meta name="description" content="Work out what a US Series I or Series EE savings bond is worth after any number of years, including the EE 20-year doubling guarantee. Free, no sign-up." />
+<link rel="canonical" href="https://calculatorly.online/money/savings-bond-calculator/" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Savings Bond Calculator","url":"https://calculatorly.online/money/savings-bond-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"Calculatorly","url":"https://calculatorly.online/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Money","item":"https://calculatorly.online/money/"},{"@type":"ListItem","position":3,"name":"Savings Bond Calculator","item":"https://calculatorly.online/money/savings-bond-calculator/"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between Series I and Series EE bonds?","acceptedAnswer":{"@type":"Answer","text":"Both are US Treasury savings bonds that compound interest every six months. A Series I bond's composite rate mixes a fixed rate with an inflation rate that resets every six months, so it protects against inflation. A Series EE bond has a fixed rate for its life, plus the Treasury's guarantee that it will be worth at least double its purchase price at 20 years."}},{"@type":"Question","name":"Why does the calculator ask me for a rate instead of looking it up?","acceptedAnswer":{"@type":"Answer","text":"Because a Series I bond's rate changes every six months for the whole 30 years it earns interest — nobody knows its future rates. Holding one rate constant is the honest way to project: type today's composite rate to see what the bond is worth if that rate continued, and try a lower and higher rate to see the range."}},{"@type":"Question","name":"What happens if I cash in a bond early?","acceptedAnswer":{"@type":"Answer","text":"You cannot cash in at all in the first 12 months. Between 1 and 5 years, you forfeit the last 3 months of interest — the table on this page shows that smaller figure as the value if cashed in today. After 5 years there is no penalty, and bonds keep earning interest for 30 years in total."}},{"@type":"Question","name":"How does the Series EE doubling guarantee work?","acceptedAnswer":{"@type":"Answer","text":"If you hold a Series EE bond (bought since May 2005, at face value) for 20 years, the Treasury guarantees it will be worth at least twice what you paid, whatever the fixed rate works out to. This calculator applies that automatically: at 20 years or more it shows the bigger of the compounded value and double the purchase amount."}},{"@type":"Question","name":"Is savings bond interest taxed?","acceptedAnswer":{"@type":"Answer","text":"Yes — federal income tax applies to the interest, but no state or local tax. You can pay the tax each year as the interest accrues, or (the common choice) all at once when you cash in or the bond matures. The figures here are before any tax."}},{"@type":"Question","name":"How are the answers rounded?","acceptedAnswer":{"@type":"Answer","text":"Every result on this page uses one rounding rule: half-up to 2 decimal places. The same rule is used in the answer, the bar and the table, so the figures always agree."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"How to use the Savings Bond Calculator","step":[{"@type":"HowToStep","position":1,"text":"Pick the series (I or EE), type the purchase amount, the interest rate and how long the bond is or will be held, in whole half years. There is no Calculate button — the value appears as you type."},{"@type":"HowToStep","position":2,"text":"Read the bond's value in the result line, rounded half-up to 2 decimal places."},{"@type":"HowToStep","position":3,"text":"Check the table under the result (Part 5 below) for the interest earned, and — for bonds under 5 years old — the smaller amount you would actually get if you cashed in today."}]}
+</script>
+</head>
+<body class="hub-money">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Calculator<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Every calculator, worked out in full.</div>
+  </header>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://calculatorly.online/">Home</a></li>
+        <li><a href="https://calculatorly.online/money/">Money</a></li>
+        <li aria-current="page">Savings Bond Calculator</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Hub: Money</span>
+
+    <h1>Savings Bond Calculator</h1>
+
+    <section class="tool" aria-label="Savings Bond Calculator tool">
+      <p class="tool-q">What is my US savings bond worth now — and what will it be worth later?</p>
+      <div class="fields">
+      <div class="field">
+        <label for="in-series">Bond series</label>
+        <select id="in-series"><option value="i" selected>Series I</option><option value="ee">Series EE</option></select>
+      </div>
+      <div class="field">
+        <label for="in-amount">Purchase amount</label>
+        <input id="in-amount" type="number" inputmode="decimal" step="any" value="1000" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="in-rate">Interest rate (%)</label>
+        <input id="in-rate" type="number" inputmode="decimal" step="any" value="5" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="in-years">Years held</label>
+        <input id="in-years" type="number" inputmode="decimal" step="any" value="1" autocomplete="off" />
+      </div>
+      </div>
+
+      <div class="result-wrap" aria-live="polite">
+        <div class="stamp" id="stamp" aria-hidden="true" hidden>Checked ✓</div>
+        <div class="result-label">Result</div>
+        <div class="result" id="result">1,050.63</div>
+        <div class="result-sentence" id="sentence">A 1,000.00 Series I bond earning 5.00% would be worth 1,050.63 after 1 year — 50.63 of that is interest. Cashing in before 5 years would forfeit the last 3 months of interest, giving 1,037.73 instead.</div>
+        <p class="msg" id="msg" hidden></p>
+      </div>
+      <ol class="howto">
+        <li><strong>Pick the series (I or EE), type the purchase amount, the interest rate and how long the bond is or will be held, in whole half years. There is no Calculate button — the value appears as you type.</strong></li>
+        <li><strong>Read the bond's value in the result line, rounded half-up to 2 decimal places.</strong></li>
+        <li><strong>Check the table under the result (Part 5 below) for the interest earned, and — for bonds under 5 years old — the smaller amount you would actually get if you cashed in today.</strong></li>
+      </ol>
+      <p class="limit-note"><strong>Limit:</strong> Amounts up to 1,000,000,000,000; rates up to 20%; years held in whole half years up to 30, because interest is added every six months. <strong>Assumption:</strong> the rate you type is held constant for the whole period — real Series I composite rates are reset every six months, so long projections are estimates. <strong>Rounding:</strong> every result uses one named default — Half-up to 2 decimal places — in the answer, the bar and the table. The Checked stamp appears on the result box only while a valid result is showing.</p>
+    </section>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">2</span>Quick answer</h2>
+      <p id="quick-answer">US savings bonds earn interest that is added every six months. A Series I bond's composite rate is applied to the growing balance; a Series EE bond bought since 2005 is bought at face value and is guaranteed by the Treasury to be worth at least double its purchase price at 20 years. For example, a 1,000.00 Series I bond at a steady 5.00% is worth 1,050.63 after 1 year. Type your amount, rate and years above — and remember that cashing in before 5 years forfeits the last 3 months of interest.</p>
+    </section>
+
+    <section class="part" aria-labelledby="formulaH">
+      <h2 id="formulaH"><span class="no">3</span>The formula</h2>
+      <p>Savings bond interest compounds semiannually: every six months the bond is credited with half a year of interest at the yearly rate, and the next six months earn interest on the new, bigger balance. Series EE bonds bought since May 2005 are sold at face value, and the Treasury guarantees an EE bond will be worth at least twice its purchase price at 20 years — if the rate alone does not get it there, the value is lifted to double at the 20-year mark.</p>
+      <div class="formula-box">
+        <strong>Savings bond value — in words: the purchase amount grown by half the yearly rate, once for every six months held.</strong>
+        <span class="sym">value = amount × (1 + rate ÷ 200)^(2 × years)</span>
+        <span class="sym">Series EE at 20 years or more: value = the bigger of that figure and 2 × amount</span>
+      </div>
+      <p class="small">Formula source: the semiannual compounding and the EE 20-year guarantee described by TreasuryDirect. The rate here is your own assumption held constant — this site does not fetch live Treasury rates, and a real Series I composite rate changes every six months (a fixed part plus an inflation part). Bonds cashed in before 5 years lose the last 3 months of interest; that figure is shown in the table. This is an estimate only, not professional advice.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">4</span>Worked example: a 1,000.00 Series I bond at 5.00% for 1 year</h2>
+      <ol class="steps">
+        <li>Start with the figures: the purchase amount is 1,000.00, the composite rate is 5.00%, and the bond is held for 1 year — two six-month periods.</li>
+        <li>Each six months the bond earns 5.00 ÷ 200 = 2.50% on its balance: after six months it is worth 1,000.00 × 1.025 = 1,025.00.</li>
+        <li>The second six months earn 2.50% on 1,025.00, not on the original 1,000.00 — that is the compounding.</li>
+        <li class="ans">Answer: after 1 year the bond is worth 1,000.00 × 1.025^2 = 1,050.63, of which 50.63 is interest. Cashed in at that point (before 5 years) you would forfeit 3 months of interest and receive 1,037.73.</li>
+      </ol>
+      <p class="small">Try it in the tool above: pick Series I, type 1000, 5 and 1, and the result line shows 1,050.63.</p>
+    </section>
+
+    <section class="part" aria-labelledby="chartH">
+      <h2 id="chartH"><span class="no">5</span>Your result, drawn</h2>
+      <p>This bar and table are drawn from the numbers you typed above. Change a number and they change with it.</p>
+      <div class="bar" role="img" id="bar" aria-label="Bar showing interest is 4.8 percent of the bond’s value">
+        <div class="seg-a" style="width:4.82%"></div>
+        <div class="seg-b"></div>
+      </div>
+      <div class="bar-legend">
+        <span><span class="swatch a"></span><span id="legend-a">Interest earned: 50.63</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">You put in: 1,000.00</span></span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Part of your sum</th><th scope="col" class="num">Value</th></tr></thead>
+          <tbody id="break-body">
+            <tr><td>Bond series</td><td class="num">Series I</td></tr>
+            <tr><td>Purchase amount</td><td class="num">1,000.00</td></tr>
+            <tr><td>Interest rate used</td><td class="num">5.00%</td></tr>
+            <tr><td>Years held</td><td class="num">1</td></tr>
+            <tr><td>Interest earned</td><td class="num">50.63</td></tr>
+            <tr><td>Current value (your result)</td><td class="num">1,050.63</td></tr>
+            <tr><td>Value if cashed in today (3 months’ interest forfeited)</td><td class="num">1,037.73</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Questions about savings bonds</h2>
+      <details>
+        <summary>What is the difference between Series I and Series EE bonds?</summary>
+        <p>Both are US Treasury savings bonds that compound interest every six months. A Series I bond's composite rate mixes a fixed rate with an inflation rate that resets every six months, so it protects against inflation. A Series EE bond has a fixed rate for its life, plus the Treasury's guarantee that it will be worth at least double its purchase price at 20 years.</p>
+      </details>
+      <details>
+        <summary>Why does the calculator ask me for a rate instead of looking it up?</summary>
+        <p>Because a Series I bond's rate changes every six months for the whole 30 years it earns interest — nobody knows its future rates. Holding one rate constant is the honest way to project: type today's composite rate to see what the bond is worth if that rate continued, and try a lower and higher rate to see the range.</p>
+      </details>
+      <details>
+        <summary>What happens if I cash in a bond early?</summary>
+        <p>You cannot cash in at all in the first 12 months. Between 1 and 5 years, you forfeit the last 3 months of interest — the table on this page shows that smaller figure as the value if cashed in today. After 5 years there is no penalty, and bonds keep earning interest for 30 years in total.</p>
+      </details>
+      <details>
+        <summary>How does the Series EE doubling guarantee work?</summary>
+        <p>If you hold a Series EE bond (bought since May 2005, at face value) for 20 years, the Treasury guarantees it will be worth at least twice what you paid, whatever the fixed rate works out to. This calculator applies that automatically: at 20 years or more it shows the bigger of the compounded value and double the purchase amount.</p>
+      </details>
+      <details>
+        <summary>Is savings bond interest taxed?</summary>
+        <p>Yes — federal income tax applies to the interest, but no state or local tax. You can pay the tax each year as the interest accrues, or (the common choice) all at once when you cash in or the bond matures. The figures here are before any tax.</p>
+      </details>
+      <details>
+        <summary>How are the answers rounded?</summary>
+        <p>Every result on this page uses one rounding rule: half-up to 2 decimal places. The same rule is used in the answer, the bar and the table, so the figures always agree.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="relatedH">
+      <h2 id="relatedH"><span class="no">7</span>Related tools</h2>
+      <p class="small">More tools that go with this one — each with its own page, one job per page:</p>
+      <ul class="related">
+        <li><a href="../../guides/savings-bond-guide/">Learn how: Savings Bond Guide: Series I and EE, Explained<span class="d">Learn how savings bonds earn interest, the 20-year EE guarantee and the early cash-in penalty.</span><span class="u mono">calculatorly.online/guides/savings-bond-guide/</span></a></li>
+        <li><a href="https://calculatorly.online/money/compound-interest-calculator/">Compound Interest Calculator<span class="d">Future value of savings with interest added over time.</span><span class="u mono">calculatorly.online/money/compound-interest-calculator/</span></a></li>
+        <li><a href="https://calculatorly.online/money/savings-goal-calculator/">Savings Goal Calculator<span class="d">Monthly saving needed to reach a target by a date.</span><span class="u mono">calculatorly.online/money/savings-goal-calculator/</span></a></li>
+        <li><a href="https://calculatorly.online/money/dividend-calculator/">Dividend Calculator<span class="d">Project shares, income and end value with dividends reinvested.</span><span class="u mono">calculatorly.online/money/dividend-calculator/</span></a></li>
+      </ul>
+    </section>
+
+    <section class="part" aria-labelledby="testsH">
+      <h2 id="testsH">Known-answer test cases — run live on this page</h2>
+      <p>Each test below is worked out by the same code as the calculator above, the moment this page loads, and marked Pass or Fail against its known answer. If a row ever shows Fail, the page is not finished.</p>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">Test</th><th scope="col">Expected answer</th><th scope="col">Calculator gave</th><th scope="col">Result</th></tr></thead>
+          <tbody id="test-body">
+            <tr><td class="num" data-label="#">1</td><td data-label="Test">Series I: 1,000.00 at 5.00% for 1 year</td><td class="num" data-label="Expected answer">1,050.63</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">2</td><td data-label="Test">Series EE: 100.00 at 2.00% for 1 year</td><td class="num" data-label="Expected answer">102.01</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">3</td><td data-label="Test">Series EE: 500.00 at 1.00% for 20 years — doubling guarantee applies</td><td class="num" data-label="Expected answer">1,000.00</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">4</td><td data-label="Test">Series EE: 1,000.00 at 2.50% for 20 years — guarantee beats the rate</td><td class="num" data-label="Expected answer">2,000.00</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">5</td><td data-label="Test">Series I: 500.00 at 3.50% for 10 years</td><td class="num" data-label="Expected answer">707.39</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">6</td><td data-label="Test">Years held not in whole half years (1.3)</td><td class="num" data-label="Expected answer">State: invalid</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">7</td><td data-label="Test">Empty input: the amount box left blank</td><td class="num" data-label="Expected answer">State: empty</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px" id="test-summary">Tests are running…</p>
+    </section>
+
+    <section class="part" aria-labelledby="verdictH">
+      <h2 id="verdictH">Build record — verdict for this tool</h2>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">Tool</th><th scope="col">Verdict</th><th scope="col">Input → Output</th><th scope="col">Library / method</th><th scope="col">Limit or note shown on the page</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="num" data-label="#">1</td>
+              <td data-label="Tool">Savings Bond Calculator</td>
+              <td data-label="Verdict"><strong>Browser-real</strong></td>
+              <td data-label="Input → Output">Series + purchase amount + rate + years held -&gt; the current value, interest earned and the early cash-in value</td>
+              <td data-label="Library / method">No library. Plain JavaScript semiannual compounding in the browser, with the Treasury EE 20-year guarantee applied</td>
+              <td data-label="Limit or note shown on the page">Amounts up to 1,000,000,000,000; rates up to 20%; years in whole half years up to 30; the rate is held constant, which the page states.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px"><strong>Plan for this tool:</strong> one page only, in the Money hub, built from the shared template with no libraries and no server. Security items that need a server (login, database, password rules) are N/A — this is a static page with no login and no stored data.</p>
+    </section>
+    <script type="application/json" id="tool-config">{"tool":"savings-bond","chart":"bar-table","tests":[{"label":"Series I: 1,000.00 at 5.00% for 1 year","inputs":{"series":"i","amount":"1000","rate":"5","years":"1"},"expect":"1,050.63"},{"label":"Series EE: 100.00 at 2.00% for 1 year","inputs":{"series":"ee","amount":"100","rate":"2","years":"1"},"expect":"102.01"},{"label":"Series EE: 500.00 at 1.00% for 20 years — doubling guarantee applies","inputs":{"series":"ee","amount":"500","rate":"1","years":"20"},"expect":"1,000.00"},{"label":"Series EE: 1,000.00 at 2.50% for 20 years — guarantee beats the rate","inputs":{"series":"ee","amount":"1000","rate":"2.5","years":"20"},"expect":"2,000.00"},{"label":"Series I: 500.00 at 3.50% for 10 years","inputs":{"series":"i","amount":"500","rate":"3.5","years":"10"},"expect":"707.39"},{"label":"Years held not in whole half years (1.3)","inputs":{"series":"i","amount":"100","rate":"5","years":"1.3"},"expect_state":"invalid","expect_text":"State: invalid"},{"label":"Empty input: the amount box left blank","inputs":{"series":"i","amount":"","rate":"5","years":"1"},"expect_state":"empty","expect_text":"State: empty"}],"fields":["series","amount","rate","years"]}</script>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Footer">
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../terms/">Terms</a>
+      <a href="../../disclaimer/">Disclaimer</a>
+    </nav>
+    <span>Calculatorly — free calculators, no sign-up. The domain calculatorly.online is bought; hosting is separate.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+<script src="../../assets/js/calculatorly.js"></script>
+<script src="../../assets/js/engines-s1.js"></script>
+</body>
+</html>
+

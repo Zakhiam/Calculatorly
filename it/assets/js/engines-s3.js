@@ -9,12 +9,12 @@ var business = businessDaysBetween(s, e);
 return { state: "ok", start: s, end: e, total: total,
 business: business, weekend: total - business };
 },
-format: function (r) { return r.business + (r.business === 1 ? "  giorno lavorativo" : "  giorni lavorativi"); },
+format: function (r) { return r.business + (r.business === 1 ? " giorno lavorativo" : " giorni lavorativi"); },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "Da " + fmtDate(r.start) + "  a " + fmtDate(r.end) + "  ci sono " + r.total + "  giorni in totale, " + r.weekend + "  di essi giorni del fine settimana, lasciando " + r.business + "  giorni lavorativi."
+sentenceText: "Da " + fmtDate(r.start) + " a " + fmtDate(r.end) + " ci sono " + r.total + " giorni in totale, " + r.weekend + " di essi giorni del fine settimana, lasciando " + r.business + " giorni lavorativi."
 });
 renderBar(ctx.bar, r.total > 0 ? r.business / r.total * 100 : 0);
 ctx.legendA.textContent = "Giorni lavorativi: " + r.business;
@@ -43,22 +43,22 @@ var withWaste = vol * (1 + v.waste / 100);
 return { state: "ok", vol: vol, withWaste: withWaste,
 bags: Math.ceil(withWaste / 0.0125 - 1e-9), weight: withWaste * 2400 };
 },
-format: function (r) { return fmtNum(r.withWaste, 2) + "  m³"; },
+format: function (r) { return fmtNum(r.withWaste, 2) + " m³"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "La lastra ha bisogno di " + fmtNum(r.withWaste, 2) + "  m³ di calcestruzzo con scarti inclusi, che sono " + r.bags + "  sacchi da 25 kg e pesa " + fmtNum(r.weight, 2) + "  kg."
+sentenceText: "La lastra ha bisogno di " + fmtNum(r.withWaste, 2) + " m³ di calcestruzzo con scarti inclusi, che sono " + r.bags + " sacchi da 25 kg e pesa " + fmtNum(r.weight, 2) + " kg."
 });
 renderBar(ctx.bar, Math.min(100, r.withWaste / 5 * 100));
-ctx.legendA.textContent = "Volume da ordinare: " + fmtNum(r.withWaste, 2) + "  m³";
-ctx.legendB.textContent = "Volume senza scarti: " + fmtNum(r.vol, 2) + "  m³";
+ctx.legendA.textContent = "Volume da ordinare: " + fmtNum(r.withWaste, 2) + " m³";
+ctx.legendB.textContent = "Volume senza scarti: " + fmtNum(r.vol, 2) + " m³";
 ctx.bar.setAttribute("aria-label", "Barra che mostra il volume da ordinare su 5 metri cubi");
 renderTable(ctx.breakBody, [
-["Volume senza scarti", fmtNum(r.vol, 2) + "  m³"],
-["Volume con scarti (il tuo risultato)", fmtNum(r.withWaste, 2) + "  m³"],
+["Volume senza scarti", fmtNum(r.vol, 2) + " m³"],
+["Volume con scarti (il tuo risultato)", fmtNum(r.withWaste, 2) + " m³"],
 ["Sacchi da 25 kg necessari", "" + r.bags],
-["Peso del calcestruzzo", fmtNum(r.weight, 2) + "  kg"]
+["Peso del calcestruzzo", fmtNum(r.weight, 2) + " kg"]
 ]);
 }
 };
@@ -90,13 +90,13 @@ return { state: "ok", target: target, days: days, hours: hours,
 minutes: minutes, seconds: seconds, fromMidnight: fromMidnight };
 },
 format: function (r) {
-return r.days + "  giorni, " + r.hours + "  ore, " + r.minutes + "  minuti, " + r.seconds + "  secondi";
+return r.days + " giorni, " + r.hours + " ore, " + r.minutes + " minuti, " + r.seconds + " secondi";
 },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "Fino a " + fmtDate(r.target) + "  ci sono " + r.days + "  giorni, " + r.hours + "  ore, " + r.minutes + "  minuti e " + r.seconds + "  secondi rimasti. Aggiorna la pagina per aggiornare il conteggio."
+sentenceText: "Fino a " + fmtDate(r.target) + " ci sono " + r.days + " giorni, " + r.hours + " ore, " + r.minutes + " minuti e " + r.seconds + " secondi rimasti. Aggiorna la pagina per aggiornare il conteggio."
 });
 renderBar(ctx.bar, Math.min(100, r.days / 365 * 100));
 ctx.legendA.textContent = "Giorni rimasti: " + r.days;
@@ -127,8 +127,8 @@ fixedPay: fPay, varPay: vPay,
 fixedTotal: fPay * months, varTotal: vPay * months };
 },
 format: function (r) {
-if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "Entrambi i prestiti costano uguali: $" + fmtNum(r.fixedTotal, 2) + "  in totale.";
-if (r.fixedTotal < r.varTotal) return "Fisso è più economico di $" + fmtNum(r.varTotal - r.fixedTotal, 2);
+if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "Entrambi i prestiti costano lo stesso: $" + fmtNum(r.fixedTotal, 2) + " in totale.";
+if (r.fixedTotal < r.varTotal) return "Il fisso è più economico di $" + fmtNum(r.varTotal - r.fixedTotal, 2);
 return "Variabile è più economico di $" + fmtNum(r.fixedTotal - r.varTotal, 2);
 },
 render: function (ctx, r) {
@@ -137,7 +137,7 @@ var dearer = Math.max(r.fixedTotal, r.varTotal);
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "Costi fissi " + fmtMoney("USD", r.fixedTotal) + "  in totale e i costi variabili " + fmtMoney("USD", r.varTotal) + "  in totale in " + r.months + "  mesi, se il tasso variabile non si muove mai."
+sentenceText: "Costi fissi " + fmtMoney("USD", r.fixedTotal) + " in totale e i costi variabili " + fmtMoney("USD", r.varTotal) + " in totale in " + r.months + " mesi, se il tasso variabile non si muove mai."
 });
 renderBar(ctx.bar, dearer > 0 ? cheaper / dearer * 100 : 0);
 ctx.legendA.textContent = "Totale fisso: " + fmtMoney("USD", r.fixedTotal);
@@ -164,12 +164,12 @@ var total = v.salary + v.costs;
 return { state: "ok", salary: v.salary, costs: v.costs, hours: v.hours,
 total: total, rate: total / v.hours };
 },
-format: function (r) { return fmtMoney("USD", r.rate) + "  all'ora"; },
+format: function (r) { return fmtMoney("USD", r.rate) + " all'ora"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "Per coprire " + fmtMoney("USD", r.total) + "  in " + fmtNum(r.hours, 2) + "  ore fatturabili, addebita " + fmtMoney("USD", r.rate) + "  all'ora."
+sentenceText: "Per coprire " + fmtMoney("USD", r.total) + " in " + fmtNum(r.hours, 2) + " ore fatturabili, addebita " + fmtMoney("USD", r.rate) + " all'ora."
 });
 renderBar(ctx.bar, r.total > 0 ? r.salary / r.total * 100 : 0);
 ctx.legendA.textContent = "Reddito obiettivo: " + fmtMoney("USD", r.salary);
@@ -180,7 +180,7 @@ renderTable(ctx.breakBody, [
 ["Costi aziendali annuali", fmtMoney("USD", r.costs)],
 ["Totale annuale da coprire", fmtMoney("USD", r.total)],
 ["Ore fatturabili", fmtNum(r.hours, 2)],
-["Tariffa oraria (il tuo risultato)", fmtMoney("USD", r.rate) + "  all'ora"]
+["Tariffa oraria (il tuo risultato)", fmtMoney("USD", r.rate) + " all'ora"]
 ]);
 }
 };
@@ -202,7 +202,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "A " + fmtMoney("USD", r.amount) + "  fattura a " + fmtNum(r.rate, 2) + "  % all'anno, pagato " + r.days + "  giorni di ritardo, deve " + fmtMoney("USD", r.interest) + "  in interessi."
+sentenceText: "A " + fmtMoney("USD", r.amount) + " fattura a " + fmtNum(r.rate, 2) + "% all'anno, pagato " + r.days + " giorni di ritardo, deve " + fmtMoney("USD", r.interest) + " in interessi."
 });
 renderBar(ctx.bar, Math.min(100, r.days / 365 * 100));
 ctx.legendA.textContent = "Giorni di ritardo: " + r.days;
@@ -232,7 +232,7 @@ var bt = v.b_salary + v.b_bonus + v.b_benefits;
 return { state: "ok", aTotal: at, bTotal: bt, a: v, b: v };
 },
 format: function (r) {
-if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "Entrambe le offerte sono uguali: $" + fmtNum(r.aTotal, 2) + "  ciascuno.";
+if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "Entrambe le offerte sono uguali: $" + fmtNum(r.aTotal, 2) + " ciascuna.";
 if (r.aTotal > r.bTotal) return "L'offerta A è migliore di $" + fmtNum(r.aTotal - r.bTotal, 2);
 return "L'offerta B è migliore di $" + fmtNum(r.bTotal - r.aTotal, 2);
 },
@@ -242,7 +242,7 @@ var total = r.aTotal + r.bTotal;
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "L'offerta A vale $" + fmtNum(r.aTotal, 2) + "  all'anno e l'offerta B vale $" + fmtNum(r.bTotal, 2) + "  all'anno."
+sentenceText: "L'offerta A vale $" + fmtNum(r.aTotal, 2) + " all'anno e l'offerta B vale $" + fmtNum(r.bTotal, 2) + " all'anno."
 });
 renderBar(ctx.bar, total > 0 ? better / total * 100 : 0);
 ctx.legendA.textContent = "Totale dell'offerta A: $" + fmtNum(r.aTotal, 2);
@@ -281,7 +281,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "Pagando " + fmtMoney("USD", r.extra) + "  extra al mese fa risparmiare " + fmtMoney("USD", r.saved) + "  in interessi e finisce il prestito " + r.monthsSaved + "  mesi prima."
+sentenceText: "Pagando " + fmtMoney("USD", r.extra) + " extra al mese fa risparmiare " + fmtMoney("USD", r.saved) + " in interessi e finisce il prestito " + r.monthsSaved + " mesi prima."
 });
 renderBar(ctx.bar, r.baseInterest > 0 ? Math.min(100, r.saved / r.baseInterest * 100) : 0);
 ctx.legendA.textContent = "Interessi risparmiati: " + fmtMoney("USD", r.saved);
@@ -323,12 +323,12 @@ var sent;
 if (r.country === "au") {
 var first2 = Math.min(r.otHours, 2), rest = Math.max(0, r.otHours - 2);
 if (rest > 0) {
-sent = "In Australia, " + fmtNum(r.otHours, 2) + "  ore di straordinario pagano " + fmtMoney("USD", r.pay) + ": il primo " + fmtNum(first2, 2) + "  ore a " + fmtMoney("USD", otRate) + " an hour (1.5 \u00d7 " + fmtMoney("USD", r.rate) + "  ) e l'altro " + fmtNum(rest, 2) + "  ore a " + fmtMoney("USD", 2 * r.rate) + " an hour (2 \u00d7 " + fmtMoney("USD", r.rate) + ").";
+sent = "In Australia, " + fmtNum(r.otHours, 2) + " ore di straordinario pagano " + fmtMoney("USD", r.pay) + ": il primo " + fmtNum(first2, 2) + " ore a " + fmtMoney("USD", otRate) + " an hour (1.5 \u00d7 " + fmtMoney("USD", r.rate) + ") e l'altro " + fmtNum(rest, 2) + " ore a " + fmtMoney("USD", 2 * r.rate) + " an hour (2 \u00d7 " + fmtMoney("USD", r.rate) + ").";
 } else {
-sent = "In Australia, " + fmtNum(r.otHours, 2) + "  ore di straordinario a " + fmtMoney("USD", otRate) + " an hour (1.5 \u00d7 " + fmtMoney("USD", r.rate) + "  ) pagano " + fmtMoney("USD", r.pay) + ".";
+sent = "In Australia, " + fmtNum(r.otHours, 2) + " ore di straordinario a " + fmtMoney("USD", otRate) + " an hour (1.5 \u00d7 " + fmtMoney("USD", r.rate) + ") pagano " + fmtMoney("USD", r.pay) + ".";
 }
 } else {
-sent = "Negli USA, " + fmtNum(r.otHours, 2) + "  ore di straordinario a " + fmtMoney("USD", otRate) + " an hour (1.5 \u00d7 " + fmtMoney("USD", r.rate) + "  ) pagano " + fmtMoney("USD", r.pay) + ".";
+sent = "Negli USA, " + fmtNum(r.otHours, 2) + " ore di straordinario a " + fmtMoney("USD", otRate) + " an hour (1.5 \u00d7 " + fmtMoney("USD", r.rate) + ") pagano " + fmtMoney("USD", r.pay) + ".";
 }
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -363,22 +363,22 @@ return { state: "ok", area: v.area, coats: v.coats, coverage: v.coverage,
 litres: litres, perCoat: v.area / v.coverage,
 tins: Math.ceil(litres / 5 - 1e-9) };
 },
-format: function (r) { return fmtNum(r.litres, 2) + "  litri"; },
+format: function (r) { return fmtNum(r.litres, 2) + " litri"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "Per " + fmtNum(r.area, 2) + "  m² con " + fmtNum(r.coats, 2) + "  mani di cui hai bisogno " + fmtNum(r.litres, 2) + "  litri di vernice, che sono " + r.tins + "  latte da 5 litri."
+sentenceText: "Per " + fmtNum(r.area, 2) + " m² con " + fmtNum(r.coats, 2) + " mani di cui hai bisogno " + fmtNum(r.litres, 2) + " litri di vernice, che sono " + r.tins + " latte da 5 litri."
 });
 renderBar(ctx.bar, Math.min(100, r.litres / 20 * 100));
-ctx.legendA.textContent = "Vernice necessaria: " + fmtNum(r.litres, 2) + "  litri";
+ctx.legendA.textContent = "Vernice necessaria: " + fmtNum(r.litres, 2) + " litri";
 ctx.legendB.textContent = "Latte da 5 litri: " + r.tins;
 ctx.bar.setAttribute("aria-label", "Barra che mostra i litri necessari su 20 litri");
 renderTable(ctx.breakBody, [
-["Area della parete", fmtNum(r.area, 2) + "  m²"],
+["Area della parete", fmtNum(r.area, 2) + " m²"],
 ["Coats", fmtNum(r.coats, 2)],
-["Vernice per una mano", fmtNum(r.perCoat, 2) + "  litri"],
-["Vernice necessaria (il tuo risultato)", fmtNum(r.litres, 2) + "  litri"],
+["Vernice per una mano", fmtNum(r.perCoat, 2) + " litri"],
+["Vernice necessaria (il tuo risultato)", fmtNum(r.litres, 2) + " litri"],
 ["Latte da 5 litri necessarie", "" + r.tins]
 ]);
 }
@@ -400,7 +400,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "Retribuzione settimanale " + fmtMoney("USD", r.weekly) + "  per " + fmtNum(r.weeks, 2) + "  settimane a " + fmtNum(r.payRate, 2) + "  % dà " + fmtMoney("USD", r.total) + "  per il congedo."
+sentenceText: "Retribuzione settimanale " + fmtMoney("USD", r.weekly) + " per " + fmtNum(r.weeks, 2) + " settimane a " + fmtNum(r.payRate, 2) + "% dà " + fmtMoney("USD", r.total) + " per il congedo."
 });
 renderBar(ctx.bar, r.salary > 0 ? Math.min(100, r.total / r.salary * 100) : 0);
 ctx.legendA.textContent = "Retribuzione del congedo: " + fmtMoney("USD", r.total);
@@ -427,31 +427,31 @@ if (/[0-9]/.test(pw)) { pool += 10; hasDigit = true; }
 if (/[^a-zA-Z0-9]/.test(pw)) { pool += 33; hasSymbol = true; }
 var entropy = pw.length * Math.log(pool) / Math.log(2);
 var bits = wholeHalfUp(entropy);
-var band = entropy < 28 ? "Molto debole" : (entropy < 36 ? "Weak" : (entropy < 60 ? "Fair" : (entropy < 80 ? "Strong" : "Molto forte")));
+var band = entropy < 28 ? "Molto debole" : (entropy < 36 ? "Debole" : (entropy < 60 ? "Discreto" : (entropy < 80 ? "Forte" : "Molto forte")));
 var crackSec = Math.pow(2, entropy - 1) / 10000000000;
 return { state: "ok", length: pw.length, pool: pool, bits: bits, band: band,
 crackSec: crackSec, hasLower: hasLower, hasUpper: hasUpper,
 hasDigit: hasDigit, hasSymbol: hasSymbol };
 },
-format: function (r) { return r.band + " (" + r.bits + "  bit)"; },
+format: function (r) { return r.band + " (" + r.bits + " bit)"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "Questa password è " + r.band + "  con " + r.bits + "  bit di entropia. È stata controllata solo nel tuo browser e non è mai stata inviata da nessuna parte."
+sentenceText: "Questa password è " + r.band + " con " + r.bits + " bit di entropia. È stata controllata solo nel tuo browser e non è mai stata inviata da nessuna parte."
 });
 renderBar(ctx.bar, Math.min(100, r.bits / 128 * 100));
-ctx.legendA.textContent = "Forza: " + r.band + " (" + r.bits + "  bit)";
-ctx.legendB.textContent = "Lunghezza: " + r.length + "  caratteri";
+ctx.legendA.textContent = "Forza: " + r.band + " (" + r.bits + " bit)";
+ctx.legendB.textContent = "Lunghezza: " + r.length + " caratteri";
 ctx.bar.setAttribute("aria-label", "Barra che mostra l'entropia su 128 bit");
 renderTable(ctx.breakBody, [
-["Lunghezza della password", "" + r.length + "  caratteri"],
+["Lunghezza della password", "" + r.length + " caratteri"],
 ["Lettere minuscole (a-z)", r.hasLower ? "Sì (+26)" : "No"],
 ["Lettere maiuscole (A-Z)", r.hasUpper ? "Sì (+26)" : "No"],
 ["Cifre (0-9)", r.hasDigit ? "Sì (+10)" : "No"],
 ["Symbols", r.hasSymbol ? "Sì (+33)" : "No"],
 ["Dimensione dell'insieme di caratteri", "" + r.pool],
-["Entropia (il tuo risultato)", r.bits + "  bit"],
+["Entropia (il tuo risultato)", r.bits + " bit"],
 ["Tempo stimato per violarla", crackTimeText(r.crackSec)]
 ]);
 }
@@ -476,7 +476,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "La data di scadenza stimata è " + fmtDate(r.due) + "  , 280 giorni dopo il primo giorno dell'ultimo ciclo. Questa è solo una stima, non un consiglio medico."
+sentenceText: "La data di scadenza stimata è " + fmtDate(r.due) + ", 280 giorni dopo il primo giorno dell'ultimo ciclo. Questa è solo una stima, non un consiglio medico."
 });
 renderBar(ctx.bar, r.progress);
 ctx.legendA.textContent = "Data di scadenza: " + fmtDate(r.due);
@@ -506,23 +506,23 @@ var earned = v.allowance * v.worked / v.year_days;
 return { state: "ok", allowance: v.allowance, worked: v.worked,
 yearDays: v.year_days, earned: earned };
 },
-format: function (r) { return fmtNum(r.earned, 2) + "  giorni"; },
+format: function (r) { return fmtNum(r.earned, 2) + " giorni"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "Con " + fmtNum(r.worked, 2) + "  di " + fmtNum(r.yearDays, 2) + "  giorni lavorativi fatti, hai maturato " + fmtNum(r.earned, 2) + "  giorni dei tuoi " + fmtNum(r.allowance, 2) + "  -giorni di indennità."
+sentenceText: "Con " + fmtNum(r.worked, 2) + " di " + fmtNum(r.yearDays, 2) + " giorni lavorativi fatti, hai maturato " + fmtNum(r.earned, 2) + " giorni dei tuoi " + fmtNum(r.allowance, 2) + "-giorni di indennità."
 });
 renderBar(ctx.bar, r.allowance > 0 ? r.earned / r.allowance * 100 : 0);
 ctx.legendA.textContent = "Giorni maturati: " + fmtNum(r.earned, 2);
 ctx.legendB.textContent = "Giorni ancora da maturare: " + fmtNum(r.allowance - r.earned, 2);
 ctx.bar.setAttribute("aria-label", "Barra che mostra i giorni maturati sull'indennità annuale");
 renderTable(ctx.breakBody, [
-["Indennità annuale", fmtNum(r.allowance, 2) + "  giorni"],
+["Indennità annuale", fmtNum(r.allowance, 2) + " giorni"],
 ["Giorni lavorativi fatti", fmtNum(r.worked, 2)],
 ["Giorni lavorativi nell'anno", fmtNum(r.yearDays, 2)],
-["Giorni maturati (il tuo risultato)", fmtNum(r.earned, 2) + "  giorni"],
-["Giorni ancora da maturare", fmtNum(r.allowance - r.earned, 2) + "  giorni"]
+["Giorni maturati (il tuo risultato)", fmtNum(r.earned, 2) + " giorni"],
+["Giorni ancora da maturare", fmtNum(r.allowance - r.earned, 2) + " giorni"]
 ]);
 }
 };
@@ -552,7 +552,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: fmtNum(r.weeks, 2) + "  settimane di retribuzione a " + fmtMoney("GBP", r.capped) + "  a settimana dà un'indennità di licenziamento legale di " + fmtMoney("GBP", r.total) + "."
+sentenceText: fmtNum(r.weeks, 2) + " settimane di retribuzione a " + fmtMoney("GBP", r.capped) + " a settimana dà un'indennità di licenziamento legale di " + fmtMoney("GBP", r.total) + "."
 });
 renderBar(ctx.bar, Math.min(100, r.weeks / 30 * 100));
 ctx.legendA.textContent = "Settimane di retribuzione: " + fmtNum(r.weeks, 2);
@@ -587,11 +587,11 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "Il " + fmtNum(r.salary, 2) + "  in ogni valuta, il Regno Unito lascia £" + fmtNum(r.uk, 2) + "  , gli USA lasciano $" + fmtNum(r.us, 2) + "  , l'Australia lascia A$" + fmtNum(r.au, 2) + "  e il Canada lascia C$" + fmtNum(r.ca, 2) + ". Questa è solo una stima, non un consiglio professionale."
+sentenceText: "Il " + fmtNum(r.salary, 2) + " in ogni valuta, il Regno Unito lascia £" + fmtNum(r.uk, 2) + ", gli USA lasciano $" + fmtNum(r.us, 2) + ", l'Australia lascia A$" + fmtNum(r.au, 2) + " e il Canada lascia C$" + fmtNum(r.ca, 2) + ". Questa è solo una stima, non un consiglio professionale."
 });
 renderBar(ctx.bar, r.salary > 0 ? Math.min(100, r.best[2] / r.salary * 100) : 0);
 ctx.legendA.textContent = "Migliore retribuzione netta: " + r.best[0] + " " + r.best[1] + fmtNum(r.best[2], 2);
-ctx.legendB.textContent = "Stipendio lordo: " + fmtNum(r.salary, 2) + "  in ogni valuta";
+ctx.legendB.textContent = "Stipendio lordo: " + fmtNum(r.salary, 2) + " in ogni valuta";
 ctx.bar.setAttribute("aria-label", "Barra che mostra la migliore retribuzione netta sullo stipendio lordo");
 renderTable(ctx.breakBody, [
 ["Retribuzione netta Regno Unito", "£" + fmtNum(r.uk, 2)],
@@ -621,7 +621,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "Rinunciando " + fmtMoney("AUD", r.sacrifice) + "  fa risparmiare " + fmtMoney("AUD", r.saved) + "  in imposte; la retribuzione netta scende a " + fmtMoney("AUD", r.takeAfter) + "  e " + fmtMoney("AUD", r.superIn) + "  va in super."
+sentenceText: "Rinunciando " + fmtMoney("AUD", r.sacrifice) + " fa risparmiare " + fmtMoney("AUD", r.saved) + " in imposte; la retribuzione netta scende a " + fmtMoney("AUD", r.takeAfter) + " e " + fmtMoney("AUD", r.superIn) + " va in super."
 });
 renderBar(ctx.bar, r.sacrifice > 0 ? Math.min(100, r.saved / r.sacrifice * 100) : 0);
 ctx.legendA.textContent = "Imposta risparmiata: " + fmtMoney("AUD", r.saved);
@@ -656,7 +656,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "Rinunciando " + fmtMoney("GBP", r.sacrifice) + "  fa risparmiare " + fmtMoney("GBP", r.saved) + "  in imposte e National Insurance; la retribuzione netta scende a " + fmtMoney("GBP", r.takeAfter) + "  e " + fmtMoney("GBP", r.sacrifice) + "  va nella tua pensione."
+sentenceText: "Rinunciando " + fmtMoney("GBP", r.sacrifice) + " fa risparmiare " + fmtMoney("GBP", r.saved) + " in imposte e National Insurance; la retribuzione netta scende a " + fmtMoney("GBP", r.takeAfter) + " e " + fmtMoney("GBP", r.sacrifice) + " va nella tua pensione."
 });
 renderBar(ctx.bar, r.sacrifice > 0 ? Math.min(100, r.saved / r.sacrifice * 100) : 0);
 ctx.legendA.textContent = "Imposta e National Insurance risparmiate: " + fmtMoney("GBP", r.saved);
@@ -686,7 +686,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "Su un " + fmtMoney("USD", r.price) + "  acquisto in " + r.name + "  l'imposta base sulle vendite è " + fmtMoney("USD", r.tax) + "  , quindi il totale è " + fmtMoney("USD", r.price + r.tax) + "  . L'imposta di contea e città può aggiungere di più."
+sentenceText: "Su un " + fmtMoney("USD", r.price) + " acquisto in " + r.name + " l'imposta base sulle vendite è " + fmtMoney("USD", r.tax) + ", quindi il totale è " + fmtMoney("USD", r.price + r.tax) + ". L'imposta di contea e città può aggiungere di più."
 });
 renderBar(ctx.bar, (r.price + r.tax) > 0 ? r.tax / (r.price + r.tax) * 100 : 0);
 ctx.legendA.textContent = "Imposta base sulle vendite: " + fmtMoney("USD", r.tax);
@@ -716,9 +716,9 @@ return { state: "ok", amount: v.amount, months: m,
 loanSaved: loanSaved, savInt: savInt };
 },
 format: function (r) {
-if (Math.abs(r.loanSaved - r.savInt) < 0.005) return "Entrambe le scelte sono uguali: $" + fmtNum(r.loanSaved, 2) + "  guadagnati in entrambi i casi.";
+if (Math.abs(r.loanSaved - r.savInt) < 0.005) return "Entrambe le scelte sono uguali: $" + fmtNum(r.loanSaved, 2) + " guadagnati in entrambi i casi.";
 if (r.loanSaved > r.savInt) return "Pagare il prestito vince di $" + fmtNum(r.loanSaved - r.savInt, 2);
-return "Risparmiare vince di $" + fmtNum(r.savInt - r.loanSaved, 2);
+return "Il risparmio vince di $" + fmtNum(r.savInt - r.loanSaved, 2);
 },
 render: function (ctx, r) {
 var winner = Math.max(r.loanSaved, r.savInt);
@@ -726,7 +726,7 @@ var total = r.loanSaved + r.savInt;
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "Oltre " + r.months + "  mesi, pagare il prestito fa risparmiare " + fmtMoney("USD", r.loanSaved) + "  in interessi e i risparmi guadagnano " + fmtMoney("USD", r.savInt) + "  in interessi."
+sentenceText: "Oltre " + r.months + " mesi, pagare il prestito fa risparmiare " + fmtMoney("USD", r.loanSaved) + " in interessi e i risparmi guadagnano " + fmtMoney("USD", r.savInt) + " in interessi."
 });
 renderBar(ctx.bar, total > 0 ? winner / total * 100 : 0);
 ctx.legendA.textContent = "Interessi del prestito risparmiati: " + fmtMoney("USD", r.loanSaved);
@@ -762,16 +762,16 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "Retribuzione diurna " + fmtMoney("USD", r.day) + "  + retribuzione notturna " + fmtMoney("USD", r.night) + "  + retribuzione del fine settimana " + fmtMoney("USD", r.weekend) + " = " + fmtMoney("USD", r.total) + "  per il turno."
+sentenceText: "Retribuzione diurna " + fmtMoney("USD", r.day) + " + retribuzione notturna " + fmtMoney("USD", r.night) + " + retribuzione del fine settimana " + fmtMoney("USD", r.weekend) + " = " + fmtMoney("USD", r.total) + " per il turno."
 });
 renderBar(ctx.bar, r.total > 0 ? r.day / r.total * 100 : 0);
 ctx.legendA.textContent = "Retribuzione diurna: " + fmtMoney("USD", r.day);
 ctx.legendB.textContent = "Retribuzione notturna + del fine settimana: " + fmtMoney("USD", r.night + r.weekend);
 ctx.bar.setAttribute("aria-label", "Barra che mostra la retribuzione diurna sulla retribuzione totale del turno");
 renderTable(ctx.breakBody, [
-["Retribuzione diurna (" + fmtNum(r.v.day_hours, 2) + "  ore)", fmtMoney("USD", r.day)],
-["Retribuzione notturna (" + fmtNum(r.v.night_hours, 2) + "  ore)", fmtMoney("USD", r.night)],
-["Retribuzione del fine settimana (" + fmtNum(r.v.weekend_hours, 2) + "  ore)", fmtMoney("USD", r.weekend)],
+["Retribuzione diurna (" + fmtNum(r.v.day_hours, 2) + " ore)", fmtMoney("USD", r.day)],
+["Retribuzione notturna (" + fmtNum(r.v.night_hours, 2) + " ore)", fmtMoney("USD", r.night)],
+["Retribuzione del fine settimana (" + fmtNum(r.v.weekend_hours, 2) + " ore)", fmtMoney("USD", r.weekend)],
 ["Retribuzione totale (il tuo risultato)", fmtMoney("USD", r.total)]
 ]);
 }
@@ -794,11 +794,11 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "Per svegliarti alle " + r.wake + "  dopo 5 cicli di sonno di 90 minuti, vai a dormire alle " + r.bed[5] + "  . Per 6 cicli vai a dormire alle " + r.bed[6] + "  , e per 4 cicli alle " + r.bed[4] + "."
+sentenceText: "Per svegliarti alle " + r.wake + " dopo 5 cicli di sonno di 90 minuti, vai a dormire alle " + r.bed[5] + ". Per 6 cicli vai a dormire alle " + r.bed[6] + ", e per 4 cicli alle " + r.bed[4] + "."
 });
 renderBar(ctx.bar, 7.5 / 9 * 100);
 ctx.legendA.textContent = "Migliore ora di andare a letto (5 cicli, 7.5 ore): " + r.bed[5];
-ctx.legendB.textContent = "6 cicli (9 ore): " + r.bed[6] + "  |  4 cicli (6 ore): " + r.bed[4];
+ctx.legendB.textContent = "6 cicli (9 ore): " + r.bed[6] + "  | 4 cicli (6 ore): " + r.bed[4];
 ctx.bar.setAttribute("aria-label", "Barra che mostra 7.5 ore di sonno su 9 ore");
 renderTable(ctx.breakBody, [
 ["Ora di sveglia", r.wake],
@@ -818,12 +818,12 @@ var v = n.values;
 var kcal = wholeHalfUp(v.steps * 0.04 * v.weight / 70);
 return { state: "ok", steps: v.steps, weight: v.weight, kcal: kcal };
 },
-format: function (r) { return r.kcal + "  calorie"; },
+format: function (r) { return r.kcal + " calorie"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: fmtNum(r.steps, 0) + "  passi a " + fmtNum(r.weight, 2) + "  kg bruciano circa " + r.kcal + "  calorie. Questa è solo una guida generale, non un consiglio medico."
+sentenceText: fmtNum(r.steps, 0) + " passi a " + fmtNum(r.weight, 2) + " kg bruciano circa " + r.kcal + " calorie. Questa è solo una guida generale, non un consiglio medico."
 });
 renderBar(ctx.bar, Math.min(100, r.steps / 10000 * 100));
 ctx.legendA.textContent = "Calorie bruciate: " + r.kcal;
@@ -831,11 +831,11 @@ ctx.legendB.textContent = "Passi: " + fmtNum(r.steps, 0);
 ctx.bar.setAttribute("aria-label", "Barra che mostra i passi su 10,000 passi");
 renderTable(ctx.breakBody, [
 ["Steps", fmtNum(r.steps, 0)],
-["Peso corporeo", fmtNum(r.weight, 2) + "  kg"],
+["Peso corporeo", fmtNum(r.weight, 2) + " kg"],
 ["Calorie per 5,000 passi", "" + wholeHalfUp(5000 * 0.04 * r.weight / 70)],
 ["Calorie per 10,000 passi", "" + wholeHalfUp(10000 * 0.04 * r.weight / 70)],
 ["Calorie per 15,000 passi", "" + wholeHalfUp(15000 * 0.04 * r.weight / 70)],
-["Calorie bruciate (il tuo risultato)", r.kcal + "  calorie"]
+["Calorie bruciate (il tuo risultato)", r.kcal + " calorie"]
 ]);
 }
 };
@@ -873,7 +873,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "Rete " + ipText(r.network) + "  , broadcast " + ipText(r.broadcast) + ", " + fmtNum(r.hosts, 0) + "  host utilizzabili."
+sentenceText: "Rete " + ipText(r.network) + ", broadcast " + ipText(r.broadcast) + ", " + fmtNum(r.hosts, 0) + " host utilizzabili."
 });
 renderBar(ctx.bar, r.prefix / 32 * 100);
 ctx.legendA.textContent = "Rete: " + ipText(r.network);
@@ -904,20 +904,20 @@ var tiles = Math.ceil(v.area / tileArea * (1 + v.waste / 100) - 1e-9);
 return { state: "ok", area: v.area, tileArea: tileArea, tiles: tiles,
 boxes: Math.ceil(tiles / 10 - 1e-9) };
 },
-format: function (r) { return r.tiles + "  piastrelle"; },
+format: function (r) { return r.tiles + " piastrelle"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "Per " + fmtNum(r.area, 2) + "  m² di cui hai bisogno " + r.tiles + "  piastrelle, che sono " + r.boxes + "  scatole da 10."
+sentenceText: "Per " + fmtNum(r.area, 2) + " m² di cui hai bisogno " + r.tiles + " piastrelle, che sono " + r.boxes + " scatole da 10."
 });
 renderBar(ctx.bar, Math.min(100, r.tiles / 500 * 100));
 ctx.legendA.textContent = "Piastrelle necessarie: " + r.tiles;
 ctx.legendB.textContent = "Scatole da 10: " + r.boxes;
 ctx.bar.setAttribute("aria-label", "Barra che mostra le piastrelle necessarie su 500 piastrelle");
 renderTable(ctx.breakBody, [
-["Area del pavimento", fmtNum(r.area, 2) + "  m²"],
-["Area di una piastrella", fmtNum(r.tileArea, 4) + "  m²"],
+["Area del pavimento", fmtNum(r.area, 2) + " m²"],
+["Area di una piastrella", fmtNum(r.tileArea, 4) + " m²"],
 ["Piastrelle senza scarti", "" + Math.ceil(r.area / r.tileArea - 1e-9)],
 ["Piastrelle necessarie (il tuo risultato)", "" + r.tiles],
 ["Scatole da 10 necessarie", "" + r.boxes]
@@ -934,22 +934,22 @@ var litres = v.weight * 0.035 + v.activity * 0.4;
 return { state: "ok", weight: v.weight, activity: v.activity, litres: litres,
 base: v.weight * 0.035, extra: v.activity * 0.4 };
 },
-format: function (r) { return fmtNum(r.litres, 1) + "  litri"; },
+format: function (r) { return fmtNum(r.litres, 1) + " litri"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "A " + fmtNum(r.weight, 2) + "  kg con " + fmtNum(r.activity, 2) + "  ore attive, punta a " + fmtNum(r.litres, 1) + "  litri di acqua al giorno. Questa è solo una guida generale, non un consiglio medico."
+sentenceText: "A " + fmtNum(r.weight, 2) + " kg con " + fmtNum(r.activity, 2) + " ore attive, punta a " + fmtNum(r.litres, 1) + " litri di acqua al giorno. Questa è solo una guida generale, non un consiglio medico."
 });
 renderBar(ctx.bar, Math.min(100, r.litres / 4 * 100));
-ctx.legendA.textContent = "Assunzione giornaliera: " + fmtNum(r.litres, 1) + "  litri";
+ctx.legendA.textContent = "Assunzione giornaliera: " + fmtNum(r.litres, 1) + " litri";
 ctx.legendB.textContent = "Guida: circa 4 litri al giorno al massimo";
 ctx.bar.setAttribute("aria-label", "Barra che mostra l'assunzione giornaliera su 4 litri");
 renderTable(ctx.breakBody, [
-["Importo base (35 ml per kg)", fmtNum(r.base, 2) + "  litri"],
-["Extra per attività (400 ml all'ora)", fmtNum(r.extra, 2) + "  litri"],
-["Assunzione giornaliera di acqua (il tuo risultato)", fmtNum(r.litres, 1) + "  litri"],
-["In millilitri", fmtNum(r.litres * 1000, 0) + "  ml"]
+["Importo base (35 ml per kg)", fmtNum(r.base, 2) + " litri"],
+["Extra per attività (400 ml all'ora)", fmtNum(r.extra, 2) + " litri"],
+["Assunzione giornaliera di acqua (il tuo risultato)", fmtNum(r.litres, 1) + " litri"],
+["In millilitri", fmtNum(r.litres * 1000, 0) + " ml"]
 ]);
 }
 };
@@ -968,12 +968,12 @@ if (hol > business) return { state: "range", message: "Le festività non possono
 return { state: "ok", start: s, end: e, total: total, business: business,
 weekend: total - business, holidays: hol, working: business - hol };
 },
-format: function (r) { return r.working + (r.working === 1 ? "  giorno lavorativo" : "  giorni lavorativi"); },
+format: function (r) { return r.working + (r.working === 1 ? " giorno lavorativo" : " giorni lavorativi"); },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "Da " + fmtDate(r.start) + "  a " + fmtDate(r.end) + "  ci sono " + r.business + " " + pluralWord(r.business, "giorno lavorativo", "giorni lavorativi") + "  , e con " + r.holidays + " " + pluralWord(r.holidays, "festività pubblica", "festività pubbliche") + "  tolti ci sono " + r.working + " " + pluralWord(r.working, "giorno lavorativo", "giorni lavorativi") + "."
+sentenceText: "Da " + fmtDate(r.start) + " a " + fmtDate(r.end) + " ci sono " + r.business + " " + pluralWord(r.business, "giorno lavorativo", "giorni lavorativi") + " , e con " + r.holidays + " " + pluralWord(r.holidays, "festività pubblica", "festività pubbliche") + " tolti ci sono " + r.working + " " + pluralWord(r.working, "giorno lavorativo", "giorni lavorativi") + "."
 });
 renderBar(ctx.bar, r.business > 0 ? r.working / r.business * 100 : 0);
 ctx.legendA.textContent = "Giorni lavorativi: " + r.working;
@@ -990,3 +990,93 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+
+function fmtDataITMoon(d) { return d.getUTCDate() + " " + ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"][d.getUTCMonth()] + " " + d.getUTCFullYear(); }
+
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "Età del cane (anni)", min: 0, allowZero: false, max: 30 }
+        ], "Digita l’età del tuo cane in anni e l’equivalente in anni umani appare qui — nessun pulsante da premere.");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "Con la formula logaritmica un cane di " + fmtSci(r.age) + " anni ha circa " + fmtNum(r.log, 0) + " in anni umani. La tabella delle taglie dà " + fmtNum(r.table, 0) + " per un cane " + ({small: "piccolo", medium: "medio", large: "grande"})[r.size] + ". La vecchia regola \u201Cmoltiplica per 7\u201D direbbe " + fmtNum(r.myth, 0) + " — è un mito, perché i cani corrono attraverso i loro primi due anni e poi invecchiano molto più lentamente."
+          : "Un cucciolo di " + fmtSci(r.age) + " anni ha circa " + fmtNum(r.table, 0) + " in anni umani sulla tabella delle taglie (il primo anno di vita di un cane è circa 15 anni umani). La formula logaritmica si applica solo dall’età 1 in su. La vecchia regola «moltiplica per 7» direbbe " + fmtNum(r.myth, 0) + " — è un mito, perché i cani maturano molto più in fretta all’inizio.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + " anni umani",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "Anni umani: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "Anni del cane: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "Barra che mostra " + fmtNum(r.value, 0) + " anni umani su una scala fino a 100");
+        var rows = [
+          ["Età del cane", fmtSci(r.age) + pluralWord(r.age, " anno", " anni")],
+          ["Anni umani, formula logaritmica (il tuo risultato)", r.log !== null ? fmtNum(r.log, 0) : "Si applica dall’età 1 in su"],
+          ["Anni umani, tabella delle taglie — cane piccolo", fmtNum(r.small, 0)],
+          ["Anni umani, tabella delle taglie — cane medio", fmtNum(r.medium, 0)],
+          ["Anni umani, tabella delle taglie — cane grande", fmtNum(r.large, 0)],
+          ["La vecchia regola dei 7 anni (un mito)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "Scegli una data sopra e la fase lunare per quella notte appare qui — nessun pulsante da premere." };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "Quella data non ha potuto essere letta. Per favore scegli di nuovo la data." };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["Luna nuova", "Luna crescente", "Primo quarto", "Gibbosa crescente", "Luna piena", "Gibbosa calante", "Ultimo quarto", "Luna calante"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "Il " + fmtDataITMoon(r.date) + " la luna è una " + r.name + ", " + fmtNum(r.age, 1) + " giorni nel suo ciclo di 29.53 giorni e " + fmtNum(r.illum, 0) + "% illuminata. La prossima luna nuova è " + fmtDataITMoon(r.nextNew) + " e la prossima luna piena è " + fmtDataITMoon(r.nextFull) + "."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "Illuminata dal sole: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "Età della luna: " + fmtNum(r.age, 1) + " giorni";
+        ctx.bar.setAttribute("aria-label", "Barra che mostra " + fmtNum(r.illum, 0) + " per cento della luna illuminata");
+        renderTable(ctx.breakBody, [
+          ["Fase lunare (il tuo risultato)", r.name],
+          ["Illuminazione", fmtNum(r.illum, 1) + "%"],
+          ["Età della luna", fmtNum(r.age, 1) + " giorni"],
+          ["Prossima luna nuova", fmtDataITMoon(r.nextNew)],
+          ["Prossima luna piena", fmtDataITMoon(r.nextFull)],
+          ["Data controllata", fmtDataITMoon(r.date)]
+        ]);
+      }
+    };
+

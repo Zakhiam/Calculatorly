@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">198.01</div>
-        <div class="result-sentence" id="sentence">התשלום החודשי שלכם הוא 198.01 עבור הלוואה של 10,000.00 על פני 5 שנים ב-7.00% בשנה, במטבע שלכם.</div>
+        <div class="result-sentence" id="sentence">התשלום החודשי שלכם הוא 198.01 עבור הלוואה של 10,000.00 על פני 5 years ב-7.00% בשנה, במטבע שלכם.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,20 +133,20 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג ריבית כוללת של 1,880.72 מתוך סך ששולמו 11,880.72">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את הריבית הכוללת 1,880.72 מתוך הסכום ששולם 11,880.72">
         <div class="seg-a" style="width:15.83%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">ריבית כוללת: 1,880.72</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">סכום בהשאלה: 10,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">סכום ההלוואה: 10,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
             <tr><td>סכום ההלוואה</td><td class="num">10,000.00</td></tr>
-            <tr><td>תשלום חודשי (התוצאה שלך)</td><td class="num">198.01</td></tr>
+            <tr><td>תשלום חודשי (התוצאה שלכם)</td><td class="num">198.01</td></tr>
             <tr><td>ריבית כוללת</td><td class="num">1,880.72</td></tr>
             <tr><td>סכום ששולם על פני 5 שנים</td><td class="num">11,880.72</td></tr>
           </tbody>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, ב-Money hub, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "להלוות", "chart": "בר-שולחן", "tests": [{"label": "תשלום חודשי על 10,000 ב-7% לאורך 5 שנים", "inputs": {"loan": "10000", "rate": "7", "years": "5"}, "expect": "198.01"}, {"label": "ריבית אפס: 5,000 על פני 2 שנים זה 5,000 / 24 חודשים", "inputs": {"loan": "5000", "rate": "0", "years": "2"}, "expect": "208.33"}, {"label": "תשלום חודשי על 20,000 ב-9.5% לאורך 7 שנים", "inputs": {"loan": "20000", "rate": "9.5", "years": "7"}, "expect": "326.88"}, {"label": "קלט ריק: תיבת סכום ההלוואה נותרה ריקה", "inputs": {"loan": "", "rate": "7", "years": "5"}, "expect_state": "ריק", "expect_text": "מצב: ריק"}, {"label": "ערך גדול מאוד: 999,999,999,999 ב-7% על פני 5 שנים", "inputs": {"loan": "999999999999", "rate": "7", "years": "5"}, "expect": "19,801,198,540.33"}], "fields": ["להלוות", "קצב", "שנים"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "loan", "chart": "בר-שולחן", "tests": [{"label": "תשלום חודשי על 10,000 ב-7% לאורך 5 שנים", "inputs": {"loan": "10000", "rate": "7", "years": "5"}, "expect": "198.01"}, {"label": "ריבית אפס: 5,000 על פני 2 שנים זה 5,000 / 24 חודשים", "inputs": {"loan": "5000", "rate": "0", "years": "2"}, "expect": "208.33"}, {"label": "תשלום חודשי על 20,000 ב-9.5% לאורך 7 שנים", "inputs": {"loan": "20000", "rate": "9.5", "years": "7"}, "expect": "326.88"}, {"label": "קלט ריק: תיבת סכום ההלוואה נותרה ריקה", "inputs": {"loan": "", "rate": "7", "years": "5"}, "expect_state": "empty", "expect_text": "מצב: ריק"}, {"label": "ערך גדול מאוד: 999,999,999,999 ב-7% על פני 5 שנים", "inputs": {"loan": "999999999999", "rate": "7", "years": "5"}, "expect": "19,801,198,540.33"}], "fields": ["loan", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

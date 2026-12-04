@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificat ✓</div>
         <div class="result-label">Rezultat</div>
         <div class="result" id="result">1,647.01</div>
-        <div class="result-sentence" id="sentence">1,000.00 crește la 1,647.01 în 10 ani la 5.00% pe an, cu capitalizare de 12 ori pe an, în propria monedă.</div>
+        <div class="result-sentence" id="sentence">1,000.00 crește la 1,647.01 în 10 ani la 5.00% pe an, capitalizată 12 ori pe an, în propria ta monedă.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -143,13 +143,13 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Dobânda câștigată: 647.01</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Suma inițială: 1,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Suma de pornire: 1,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partea din suma ta</th><th scope="col" class="num">Valoare</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Suma inițială</td><td class="num">1,000.00</td></tr>
+            <tr><td>Suma de pornire</td><td class="num">1,000.00</td></tr>
             <tr><td>Dobânda câștigată</td><td class="num">647.01</td></tr>
             <tr><td>Valoarea viitoare (rezultatul tău)</td><td class="num">1,647.01</td></tr>
             <tr><td>Rata anuală efectivă</td><td class="num">5.12%</td></tr>
@@ -194,6 +194,9 @@
         <li><a href="/ro/money/simple-interest-calculator/">Calculator de dobândă simplă<span class="d">Calculează dobânda simplă pe o sumă în timp.</span><span class="u mono">calculatorly.online/money/simple-interest-calculator/</span></a></li>
         <li><a href="/ro/money/savings-goal-calculator/">Calculator de obiectiv de economisire<span class="d">Calculează cât să economisești în fiecare lună pentru a atinge un obiectiv.</span><span class="u mono">calculatorly.online/money/savings-goal-calculator/</span></a></li>
         <li><a href="/ro/money/retirement-calculator/">Calculator de pensie<span class="d">Calculează cât ar putea valora economiile tale de pensie.</span><span class="u mono">calculatorly.online/money/retirement-calculator/</span></a></li>
+        <li><a href="/ro/money/iul-compound-interest-calculator/">Calculator de dobândă compusă IUL<span class="d">Ilustrați creditarea indexată cu un plafon, un prag minim și o rată de participare.</span><span class="u mono">calculatorly.online/money/iul-compound-interest-calculator/</span></a></li>
+        <li><a href="/ro/money/reverse-compound-interest-calculator/">Calculator invers de dobândă compusă<span class="d">Rezolvați suma de pornire, rata sau timpul de care are nevoie o țintă.</span><span class="u mono">calculatorly.online/money/reverse-compound-interest-calculator/</span></a></li>
+        <li><a href="/ro/money/compound-interest-with-withdrawals-calculator/">Calculator de dobândă compusă cu retrageri<span class="d">Creștere în timp ce scoți bani în fiecare perioadă.</span><span class="u mono">calculatorly.online/money/compound-interest-with-withdrawals-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -234,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Bani, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-table", "tests": [{"label": "1,000 la 5% pentru 10 ani, cu capitalizare lunară", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "5,000 la 4% pentru 20 de ani, cu capitalizare o dată pe an", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Dobândă zero: 2,000 la 0% pentru 5 ani rămâne 2,000", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Intrare goală: caseta sumei inițiale lăsată goală", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "gol", "expect_text": "Statul: gol"}, {"label": "Valoare foarte mare: 999,999,999,999 la 5% timp de 10 ani, lunar", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["principal", "rată", "years", "times"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-table", "tests": [{"label": "1,000 la 5% pentru 10 ani, cu capitalizare lunară", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "5,000 la 4% pentru 20 de ani, cu capitalizare o dată pe an", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Dobândă zero: 2,000 la 0% pentru 5 ani rămâne 2,000", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Intrare goală: caseta sumei inițiale lăsată goală", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "empty", "expect_text": "Statul: gol"}, {"label": "Valoare foarte mare: 999,999,999,999 la 5% timp de 10 ani, lunar", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["principal", "rate", "years", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">£2,100.00</div>
-        <div class="result-sentence" id="sentence">Å ofre £5,000.00 sparer £2,100.00 i skatt og folketrygd; lønn etter skatt faller til £42,457.40 og £5,000.00 går inn i pensjonen din.</div>
+        <div class="result-sentence" id="sentence">Ofrer £5,000.00 sparer £2,100.00 innen skatt og folketrygd; lønn etter skatt faller til £42,457.40 og £5,000.00 går inn i pensjonen din.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,7 +134,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser sparingen av beløpet som er ofret">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser sparingen av beløpet som er ofret">
         <div class="seg-a" style="width:42%"></div>
         <div class="seg-b"></div>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i lønns- og skattehuben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "lønn-offer-uk", "chart": "bar-bord", "tests": [{"label": "£60,000 lønn, £5,000 ofret", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "£40,000 lønn, £4,000 ofret", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "£30,000 lønn, £2,000 ofret", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "Tomt innspill: lønn stå tomt", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Meget stor verdi: £999,999,999,999 lønn", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["lønn", "offer"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-uk", "chart": "bar-bord", "tests": [{"label": "£60,000 lønn, £5,000 ofret", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "£40,000 lønn, £4,000 ofret", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "£30,000 lønn, £2,000 ofret", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "Tomt innspill: lønn stå tomt", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Meget stor verdi: £999,999,999,999 lønn", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

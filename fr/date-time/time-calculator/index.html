@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">8 heures 15 minutes</div>
-        <div class="result-sentence" id="sentence">Le temps entre 09:30 et 17:45 est de 8 heures 15 minutes. 09:30 plus 2 heures 30 minutes donne 12:00.</div>
+        <div class="result-sentence" id="sentence">Le temps entre 09:30 et 17:45 est 8 heures 15 minutes. 09:30 plus 2 heures 30 minutes est 12:00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -147,7 +147,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Temps entre les deux heures : 8 heures 15 minutes</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">09:30 plus 2 heures 30 minutes : 12:00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">09:30 plus 2 heures 30 minutes: 12:00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Date et heure, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "temps", "chart": "bar-table", "tests": [{"label": "Temps entre 09:30 et 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "ajouter"}, "expect": "8 heures 15 minutes"}, {"label": "Poste de nuit : temps entre 22:00 et 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "ajouter"}, "expect": "8 heures 30 minutes"}, {"label": "Deux fois la même heure : 12:00 à 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 heure 0 minute"}, {"label": "Saisie vide : la case de l'heure de début laissée vide", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "ajouter"}, "expect_state": "vide", "expect_text": "État : vide"}, {"label": "Hors limites : 75 minutes à ajouter", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "ajouter"}, "expect_state": "invalide", "expect_text": "Minutes au-dessus de 59, pas de résultat"}], "fields": ["start", "fin", "heures", "minutes", "direction"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "Temps entre 09:30 et 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect": "8 heures 15 minutes"}, {"label": "Poste de nuit : temps entre 22:00 et 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "add"}, "expect": "8 heures 30 minutes"}, {"label": "Deux fois la même heure : 12:00 à 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 heure 0 minute"}, {"label": "Saisie vide : la case de l'heure de début laissée vide", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect_state": "empty", "expect_text": "État : vide"}, {"label": "Hors limites : 75 minutes à ajouter", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "add"}, "expect_state": "invalid", "expect_text": "Minutes au-dessus de 59, pas de résultat"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

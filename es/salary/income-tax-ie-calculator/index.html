@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">€7,200.00</div>
-        <div class="result-sentence" id="sentence">Tu impuesto sobre la renta es €7,200.00 al año con un salario de €50,000.00, calculado con los créditos fiscales estándar. La carga social universal y el PRSI no están incluidos.</div>
+        <div class="result-sentence" id="sentence">Tu impuesto sobre la renta es €7,200.00 al año con un salario de €50,000.00, calculado con los créditos fiscales estándar. No se incluyen la Carga Social Universal ni el PRSI.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -146,7 +146,7 @@
             <tr><td>Créditos fiscales</td><td class="num">€4,000.00</td></tr>
             <tr><td>Impuesto sobre la renta (tu resultado)</td><td class="num">€7,200.00</td></tr>
             <tr><td>Impuesto sobre la renta al mes</td><td class="num">€600.00</td></tr>
-            <tr><td>Tipo impositivo efectivo</td><td class="num">14.40%</td></tr>
+            <tr><td>Tasa impositiva efectiva</td><td class="num">14.40%</td></tr>
           </tbody>
         </table>
       </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de salario e impuestos, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-ie", "chart": "bar-table", "tests": [{"label": "Impuesto sobre la renta: €50,000 en 2026", "inputs": {"salary": "50000"}, "expect": "€7,200.00"}, {"label": "Impuesto sobre la renta: €35,000 en 2026", "inputs": {"salary": "35000"}, "expect": "€3,000.00"}, {"label": "Impuesto sobre la renta: €120,000 en 2026", "inputs": {"salary": "120000"}, "expect": "€35,200.00"}, {"label": "Entrada vacía: la casilla de salario en blanco", "inputs": {"salary": ""}, "expect_state": "vacío", "expect_text": "Estado: vacío"}, {"label": "Valor muy grande: €999,999,999,999 en 2026", "inputs": {"salary": "999999999999"}, "expect": "€399,999,987,199.60"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-ie", "chart": "bar-table", "tests": [{"label": "Impuesto sobre la renta: €50,000 en 2026", "inputs": {"salary": "50000"}, "expect": "€7,200.00"}, {"label": "Impuesto sobre la renta: €35,000 en 2026", "inputs": {"salary": "35000"}, "expect": "€3,000.00"}, {"label": "Impuesto sobre la renta: €120,000 en 2026", "inputs": {"salary": "120000"}, "expect": "€35,200.00"}, {"label": "Entrada vacía: la casilla de salario en blanco", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Estado: vacío"}, {"label": "Valor muy grande: €999,999,999,999 en 2026", "inputs": {"salary": "999999999999"}, "expect": "€399,999,987,199.60"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

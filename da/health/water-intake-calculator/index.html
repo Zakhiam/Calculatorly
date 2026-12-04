@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">2.9 liter</div>
-        <div class="result-sentence" id="sentence">Ved 70.00 kg med 1.00 aktive timer, sigt efter 2.9 liter vand om dagen. Dette er kun en generel vejledning, ikke lægelig rådgivning.</div>
+        <div class="result-sentence" id="sentence">Kl. 70.00 kg med 1.00 aktive timer, sigt efter 2.9 liter vand om dagen. Dette er kun en generel rettesnor, ikke lægelig rådgivning.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,14 +135,14 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Dagligt indtag: 2.9 liter</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Vejledning: ca. 4 liter om dagen højst</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Vejledning: omkring 4 liter om dagen højst</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Grundbeløb (35 ml pr. kg)</td><td class="num">2.45 liter</td></tr>
-            <tr><td>Ekstra for aktivitet (400 ml pr. time)</td><td class="num">0.40 liter</td></tr>
+            <tr><td>Ekstra for aktivitet (400 ml i timen)</td><td class="num">0.40 liter</td></tr>
             <tr><td>Dagligt vandindtag (dit resultat)</td><td class="num">2.9 liter</td></tr>
             <tr><td>I milliliter</td><td class="num">2,850 ml</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Sundhed og fitness-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 aktiv time", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 liter"}, {"label": "80 kg, ingen aktivitet", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 liter"}, {"label": "60 kg, 2 aktive timer", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 liter"}, {"label": "Tomt input: vægt efterladt tom", "inputs": {"weight": "", "activity": "1"}, "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Vægt under intervallet: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "interval", "expect_text": "Vægten skal være mellem 20 og 300 kg."}], "fields": ["vægt", "aktivitet"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 aktiv time", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 liter"}, {"label": "80 kg, ingen aktivitet", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 liter"}, {"label": "60 kg, 2 aktive timer", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 liter"}, {"label": "Tomt input: vægt efterladt tom", "inputs": {"weight": "", "activity": "1"}, "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Vægt under intervallet: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "Vægten skal være mellem 20 og 300 kg."}], "fields": ["weight", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

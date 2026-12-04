@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">$5,020.00</div>
-        <div class="result-sentence" id="sentence">귀하의 연방 소득세는 $16,100.00 표준 공제 후 급여 $60,000.00에 대해 연간 $5,020.00입니다. 주세와 FICA는 포함되지 않습니다.</div>
+        <div class="result-sentence" id="sentence">귀하의 연방 소득세는 $5,020.00 1년 월급으로 $60,000.00, 이후 $16,100.00 표준공제. 주세와 FICA는 포함되지 않습니다.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,7 +134,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="급여 $60,000.00 중 연방 소득세 $5,020.00를 보여주는 막대">
+      <div class="bar" role="img" id="bar" aria-label="연방 소득세를 표시하는 막대 $5,020.00 월급에서 $60,000.00">
         <div class="seg-a" style="width:8.37%"></div>
         <div class="seg-b"></div>
       </div>
@@ -149,7 +149,7 @@
             <tr><td>총 급여</td><td class="num">$60,000.00</td></tr>
             <tr><td>표준공제</td><td class="num">−$16,100.00</td></tr>
             <tr><td>과세소득</td><td class="num">$43,900.00</td></tr>
-            <tr><td>연방 소득세(결과)</td><td class="num">$5,020.00</td></tr>
+            <tr><td>연방 소득세(귀하의 결과)</td><td class="num">$5,020.00</td></tr>
             <tr><td>월별 연방세</td><td class="num">$418.33</td></tr>
             <tr><td>실효세율</td><td class="num">8.37%</td></tr>
           </tbody>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 급여 및 세금 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "소득세 미국", "chart": "바 테이블", "tests": [{"label": "연방세: 2026년 $60,000에 대한 단일 신고자", "inputs": {"salary": "60000", "status": "싱글"}, "expect": "$5,020.00"}, {"label": "연방세: 2026년 $30,000 단일 신고자", "inputs": {"salary": "30000", "status": "싱글"}, "expect": "$1,420.00"}, {"label": "연방세: 2026년에 부부 공동으로 $100,000 신고", "inputs": {"salary": "100000", "status": "MFJ"}, "expect": "$7,640.00"}, {"label": "빈 입력: 급여 상자가 비어 있습니다.", "inputs": {"salary": "", "status": "싱글"}, "expect_state": "비어 있음", "expect_text": "상태: 비어 있음"}, {"label": "매우 큰 가치: 2026년에 단일 신고자 $999,999,999,999", "inputs": {"salary": "999999999999", "status": "싱글"}, "expect": "$369,999,949,999.88"}], "fields": ["급여", "상태"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "바 테이블", "tests": [{"label": "연방세: 2026년 $60,000에 대한 단일 신고자", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "연방세: 2026년 $30,000 단일 신고자", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "연방세: 2026년에 부부 공동으로 $100,000 신고", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "빈 입력: 급여 상자가 비어 있습니다.", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "상태: 비어 있음"}, {"label": "매우 큰 가치: 2026년에 단일 신고자 $999,999,999,999", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

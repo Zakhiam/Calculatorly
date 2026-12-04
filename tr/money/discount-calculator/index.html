@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">60.00</div>
-        <div class="result-sentence" id="sentence">Satış fiyatı, 20.00 tasarruf sonrası 60.00 olur (80.00 fiyatında %25.00 indirim).</div>
+        <div class="result-sentence" id="sentence">Satış fiyatı 60.00 biriktirdikten sonra 20.00 (25.00% indirim, fiyatı: 80.00).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: 80.00 tam fiyattan 60.00 satış fiyatı">
+      <div class="bar" role="img" id="bar" aria-label="Satış fiyatını gösteren çubuk 60.00 tam fiyattan 80.00">
         <div class="seg-a" style="width:75%"></div>
         <div class="seg-b"></div>
       </div>
@@ -142,7 +142,7 @@
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Tam fiyat</td><td class="num">80.00</td></tr>
-            <tr><td>İndirim (%25.00)</td><td class="num">−20.00</td></tr>
+            <tr><td>İndirim (25.00%)</td><td class="num">−20.00</td></tr>
             <tr><td>Tasarruf edersiniz</td><td class="num">20.00</td></tr>
             <tr><td>Satış fiyatı (sonucunuz)</td><td class="num">60.00</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Para merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "indirim", "chart": "bar-table", "tests": [{"label": "%25 indirimli 80'in satış fiyatı nedir?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "%10 indirimli 120'nin satış fiyatı nedir?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Yuvarlama kontrolü: 49.99'da %50 indirim (49.99'un yarısı 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Boş girdi: fiyat kutusu boş bırakıldı", "inputs": {"price": "", "pct": "25"}, "expect_state": "boş", "expect_text": "Eyalet: boş"}, {"label": "Çok büyük değer: 999,999,999,999'da %50 indirim", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["fiyat", "pct"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "discount", "chart": "bar-table", "tests": [{"label": "%25 indirimli 80'in satış fiyatı nedir?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "%10 indirimli 120'nin satış fiyatı nedir?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Yuvarlama kontrolü: 49.99'da %50 indirim (49.99'un yarısı 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Boş girdi: fiyat kutusu boş bırakıldı", "inputs": {"price": "", "pct": "25"}, "expect_state": "empty", "expect_text": "Eyalet: boş"}, {"label": "Çok büyük değer: 999,999,999,999'da %50 indirim", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

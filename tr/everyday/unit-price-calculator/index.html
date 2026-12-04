@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">B Paketi daha iyi değerdir</div>
-        <div class="result-sentence" id="sentence">A Paketi: birim başına $0.0060. B Paketi: birim başına $0.0050. B Paketi birim başına $0.0010 tasarruf sağlar.</div>
+        <div class="result-sentence" id="sentence">A paketi: $0.0060 birim başına. B paketi: $0.0050 birim başına. B paketi tasarruf sağlar: $0.0010 birim başına.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,20 +137,20 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: en pahalıya karşı en ucuz birim fiyat">
+      <div class="bar" role="img" id="bar" aria-label="En pahalıya karşı daha ucuz birim fiyatı gösteren çubuk">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Daha ucuz paket: birim başına $0.0050</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">En pahalı paket: birim başına $0.0060</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Daha ucuz paket: $0.0050 birim başına</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">En pahalı paket: $0.0060 birim başına</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>A Paketi birim fiyatı</td><td class="num">$0.0060 birim başına</td></tr>
-            <tr><td>B Paketi birim fiyatı</td><td class="num">$0.0050 birim başına</td></tr>
+            <tr><td>A paketi birim fiyatı</td><td class="num">$0.0060 birim başına</td></tr>
+            <tr><td>B paketi birim fiyatı</td><td class="num">$0.0050 birim başına</td></tr>
             <tr><td>Birim başına fark</td><td class="num">$0.0010</td></tr>
             <tr><td>Daha iyi değer (sonucunuz)</td><td class="num">B Paketi daha iyi değerdir</td></tr>
           </tbody>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Günlük Hayat merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "çubuk", "tests": [{"label": "A Paketi 500 için $3.00, B Paketi 1,000 için $5.00", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "B Paketi daha iyi değerdir"}, {"label": "A Paketi 100 için $1.00, B Paketi 200 için $3.00", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "A Paketi daha iyi değerdir"}, {"label": "Paket boyutu sıfır: A Paketi boyutu 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "sıfır", "expect_text": "Paket boyutu sıfır olamaz"}, {"label": "Boş girdi: Paket A fiyatı boş bırakıldı", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük paketler: 1,000,000 için $999,999,999,999 ile 1,000 için $5", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "B Paketi daha iyi değerdir"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "çubuk", "tests": [{"label": "A Paketi 500 için $3.00, B Paketi 1,000 için $5.00", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "B Paketi daha iyi değerdir"}, {"label": "A Paketi 100 için $1.00, B Paketi 200 için $3.00", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "A Paketi daha iyi değerdir"}, {"label": "Paket boyutu sıfır: A Paketi boyutu 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "Paket boyutu sıfır olamaz"}, {"label": "Boş girdi: Paket A fiyatı boş bırakıldı", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük paketler: 1,000,000 için $999,999,999,999 ile 1,000 için $5", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "B Paketi daha iyi değerdir"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

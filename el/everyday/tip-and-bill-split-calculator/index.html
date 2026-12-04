@@ -145,7 +145,7 @@
         <table>
           <thead><tr><th scope="col">Μέρος του σας άθροισμα</th><th scope="col" class="num">Τιμή</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Λογαριασμός</td><td class="num">60.00</td></tr>
+            <tr><td>Bill</td><td class="num">60.00</td></tr>
             <tr><td>Φιλοδώρημα (15.00%)</td><td class="num">9.00</td></tr>
             <tr><td>Σύνολο σε αμοιβή</td><td class="num">69.00</td></tr>
             <tr><td>Αριθμός του άνθρωποι</td><td class="num">3</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο καθημερινός κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Λογαριασμός του 60, 15% φιλοδώρημα, 3 άνθρωποι", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Λογαριασμός του 100, 20% φιλοδώρημα, 4 άνθρωποι", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Λογαριασμός του 45, όχι φιλοδώρημα, 1 άτομο", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Κενός είσοδος: ο λογαριασμός κουτί απομένει κενό", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "Κενός", "expect_text": "Πολιτεία: κενός"}, {"label": "Μηδέν άνθρωποι: λογαριασμός του 60, 15% φιλοδώρημα, 0 άνθρωποι", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "Άνθρωποι δεν μπορεί να είναι μηδέν, όχι αποτέλεσμα"}], "fields": ["Λογαριασμός", "Φιλοδώρημα", "Άνθρωποι"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Λογαριασμός του 60, 15% φιλοδώρημα, 3 άνθρωποι", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Λογαριασμός του 100, 20% φιλοδώρημα, 4 άνθρωποι", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Λογαριασμός του 45, όχι φιλοδώρημα, 1 άτομο", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Κενός είσοδος: ο λογαριασμός κουτί απομένει κενό", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "empty", "expect_text": "Πολιτεία: κενός"}, {"label": "Μηδέν άνθρωποι: λογαριασμός του 60, 15% φιλοδώρημα, 0 άνθρωποι", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "Άνθρωποι δεν μπορεί να είναι μηδέν, όχι αποτέλεσμα"}], "fields": ["bill", "tip", "people"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

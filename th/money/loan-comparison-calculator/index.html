@@ -105,7 +105,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">เงินกู้ A มีดอกเบี้ยทั้งหมดมากกว่า $553.88</div>
-        <div class="result-sentence" id="sentence">เงินกู้ A: $386.66 ต่อเดือน ดอกเบี้ย $3,199.36 เงินกู้ B: $377.42 ต่อเดือน ดอกเบี้ย $2,645.48</div>
+        <div class="result-sentence" id="sentence">เงินกู้ A: $386.66 ต่อเดือน $3,199.36 ดอกเบี้ย เงินกู้ B: $377.42 ต่อเดือน $2,645.48 ดอกเบี้ย</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -158,12 +158,12 @@
           <thead><tr><th scope="col">ส่วนของผลรวมของคุณ</th><th scope="col" class="num">มูลค่า</th></tr></thead>
           <tbody id="break-body">
             <tr><td>ค่างวดรายเดือนเงินกู้ A</td><td class="num">$386.66</td></tr>
-            <tr><td>ดอกเบี้ยทั้งหมดเงินกู้ A</td><td class="num">$3,199.36</td></tr>
-            <tr><td>ยอดที่จ่ายทั้งหมดเงินกู้ A</td><td class="num">$23,199.36</td></tr>
+            <tr><td>ดอกเบี้ยรวมเงินกู้ A</td><td class="num">$3,199.36</td></tr>
+            <tr><td>ยอดรวมที่จ่ายเงินกู้ A</td><td class="num">$23,199.36</td></tr>
             <tr><td>ค่างวดรายเดือนเงินกู้ B</td><td class="num">$377.42</td></tr>
-            <tr><td>ดอกเบี้ยทั้งหมดเงินกู้ B</td><td class="num">$2,645.48</td></tr>
-            <tr><td>ยอดที่จ่ายทั้งหมดเงินกู้ B</td><td class="num">$22,645.48</td></tr>
-            <tr><td>ส่วนต่างของดอกเบี้ยรวม</td><td class="num">$553.88</td></tr>
+            <tr><td>ดอกเบี้ยรวมเงินกู้ B</td><td class="num">$2,645.48</td></tr>
+            <tr><td>ยอดรวมที่จ่ายเงินกู้ B</td><td class="num">$22,645.48</td></tr>
+            <tr><td>ส่วนต่างในดอกเบี้ยรวม</td><td class="num">$553.88</td></tr>
           </tbody>
         </table>
       </div>
@@ -245,7 +245,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมการเงิน สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "loan-comparison", "chart": "แถบ", "tests": [{"label": "$20,000 ที่ 6% เทียบกับ $20,000 ที่ 5% ทั้งคู่ 5 ปี", "inputs": {"amount_a": "20000", "rate_a": "6", "years_a": "5", "amount_b": "20000", "rate_b": "5", "years_b": "5"}, "expect": "เงินกู้ A มีดอกเบี้ยทั้งหมดมากกว่า $553.88"}, {"label": "$10,000 ที่ 8% เทียบกับ $10,000 ที่ 7% ทั้งคู่ 3 ปี", "inputs": {"amount_a": "10000", "rate_a": "8", "years_a": "3", "amount_b": "10000", "rate_b": "7", "years_b": "3"}, "expect": "เงินกู้ A มีดอกเบี้ยทั้งหมดมากกว่า $165.34"}, {"label": "$15,000 ที่ 4% เทียบกับ $15,000 ที่ 6% ทั้งคู่ 4 ปี", "inputs": {"amount_a": "15000", "rate_a": "4", "years_a": "4", "amount_b": "15000", "rate_b": "6", "years_b": "4"}, "expect": "เงินกู้ A มีดอกเบี้ยทั้งหมดน้อยกว่า $652.30"}, {"label": "ข้อมูลว่าง: จำนวนเงินกู้ A ปล่อยว่างไว้", "inputs": {"amount_a": "", "rate_a": "6", "years_a": "5", "amount_b": "20000", "rate_b": "5", "years_b": "5"}, "expect_state": "ว่างเปล่า", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "เงินกู้ที่ใหญ่มาก: $999,999,999,999 ที่ 6% เทียบกับ 5% 5 ปี", "inputs": {"amount_a": "999999999999", "rate_a": "6", "years_a": "5", "amount_b": "999999999999", "rate_b": "5", "years_b": "5"}, "expect": "เงินกู้ A มีดอกเบี้ยทั้งหมดมากกว่า $27,694,073,125.01"}], "fields": ["amount_a", "rate_a", "years_a", "amount_b", "rate_b", "years_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "loan-comparison", "chart": "แถบ", "tests": [{"label": "$20,000 ที่ 6% เทียบกับ $20,000 ที่ 5% ทั้งคู่ 5 ปี", "inputs": {"amount_a": "20000", "rate_a": "6", "years_a": "5", "amount_b": "20000", "rate_b": "5", "years_b": "5"}, "expect": "เงินกู้ A มีดอกเบี้ยทั้งหมดมากกว่า $553.88"}, {"label": "$10,000 ที่ 8% เทียบกับ $10,000 ที่ 7% ทั้งคู่ 3 ปี", "inputs": {"amount_a": "10000", "rate_a": "8", "years_a": "3", "amount_b": "10000", "rate_b": "7", "years_b": "3"}, "expect": "เงินกู้ A มีดอกเบี้ยทั้งหมดมากกว่า $165.34"}, {"label": "$15,000 ที่ 4% เทียบกับ $15,000 ที่ 6% ทั้งคู่ 4 ปี", "inputs": {"amount_a": "15000", "rate_a": "4", "years_a": "4", "amount_b": "15000", "rate_b": "6", "years_b": "4"}, "expect": "เงินกู้ A มีดอกเบี้ยทั้งหมดน้อยกว่า $652.30"}, {"label": "ข้อมูลว่าง: จำนวนเงินกู้ A ปล่อยว่างไว้", "inputs": {"amount_a": "", "rate_a": "6", "years_a": "5", "amount_b": "20000", "rate_b": "5", "years_b": "5"}, "expect_state": "empty", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "เงินกู้ที่ใหญ่มาก: $999,999,999,999 ที่ 6% เทียบกับ 5% 5 ปี", "inputs": {"amount_a": "999999999999", "rate_a": "6", "years_a": "5", "amount_b": "999999999999", "rate_b": "5", "years_b": "5"}, "expect": "เงินกู้ A มีดอกเบี้ยทั้งหมดมากกว่า $27,694,073,125.01"}], "fields": ["amount_a", "rate_a", "years_a", "amount_b", "rate_b", "years_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

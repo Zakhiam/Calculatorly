@@ -117,7 +117,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
         <div class="result" id="result">14</div>
-        <div class="result-sentence" id="sentence">2+3*4 = 14। কোণ ডিগ্রিতে ধরা হয়, আর উত্তর 10 দশমিক স্থান পর্যন্ত half-up নিয়মে গোল করা হয়।</div>
+        <div class="result-sentence" id="sentence">2+3*4 = 14। কোণ ডিগ্রিতে, এবং উত্তর 10 দশমিক স্থান পর্যন্ত অর্ধেক-উপরে গোল করা হয়।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -157,7 +157,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: উত্তর 14">
+      <div class="bar" role="img" id="bar" aria-label="উত্তরের বার 14">
         <div class="seg-a" style="width:14%"></div>
         <div class="seg-b"></div>
       </div>
@@ -169,7 +169,7 @@
         <table>
           <thead><tr><th scope="col">আপনার হিসাবের অংশ</th><th scope="col" class="num">মান</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>যোগফল</td><td class="num">2+3*4</td></tr>
+            <tr><td>Sum</td><td class="num">2+3*4</td></tr>
             <tr><td>উত্তর (আপনার ফলাফল)</td><td class="num">14</td></tr>
             <tr><td>2 দশমিক স্থান পর্যন্ত উত্তর</td><td class="num">14.00</td></tr>
           </tbody>
@@ -253,7 +253,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, গণিত হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "scientific", "chart": "bar-table", "tests": [{"label": "2+3*4 (যোগের আগে গুণ)", "inputs": {"expr": "2+3*4"}, "expect": "14"}, {"label": "sqrt(16)+2^3", "inputs": {"expr": "sqrt(16)+2^3"}, "expect": "12"}, {"label": "ডিগ্রিতে sin(30)", "inputs": {"expr": "sin(30)"}, "expect": "0.5"}, {"label": "খালি লেখা: যোগফলের ঘর খালি রাখা হয়েছে", "inputs": {"expr": ""}, "expect_state": "খালি", "expect_text": "অবস্থা: খালি"}, {"label": "পড়া যায় না এমন যোগফল: 2++", "inputs": {"expr": "2++"}, "expect_state": "invalid", "expect_text": "যোগফল পড়া যায়নি, কোনো ফলাফল নেই"}], "fields": ["expr"], "keypad": true}</script>
+    <script type="application/json" id="tool-config">{"tool": "scientific", "chart": "bar-table", "tests": [{"label": "2+3*4 (যোগের আগে গুণ)", "inputs": {"expr": "2+3*4"}, "expect": "14"}, {"label": "sqrt(16)+2^3", "inputs": {"expr": "sqrt(16)+2^3"}, "expect": "12"}, {"label": "ডিগ্রিতে sin(30)", "inputs": {"expr": "sin(30)"}, "expect": "0.5"}, {"label": "খালি লেখা: যোগফলের ঘর খালি রাখা হয়েছে", "inputs": {"expr": ""}, "expect_state": "empty", "expect_text": "অবস্থা: খালি"}, {"label": "পড়া যায় না এমন যোগফল: 2++", "inputs": {"expr": "2++"}, "expect_state": "invalid", "expect_text": "যোগফল পড়া যায়নি, কোনো ফলাফল নেই"}], "fields": ["expr"], "keypad": true}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

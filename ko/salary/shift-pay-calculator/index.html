@@ -105,7 +105,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">$280.00</div>
-        <div class="result-sentence" id="sentence">주간 급여 $160.00 + 야간 급여 $120.00 + 주말 급여 $0.00 = 교대 근무비 $280.00.</div>
+        <div class="result-sentence" id="sentence">주간 급여 $160.00 + 야간 수당 $120.00 + 주말 급여 $0.00 = $280.00 교대를 위해.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -157,9 +157,9 @@
         <table>
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>주간 급여(8.00시간)</td><td class="num">$160.00</td></tr>
-            <tr><td>야간 수당(4.00시간)</td><td class="num">$120.00</td></tr>
-            <tr><td>주말수당(0.00시간)</td><td class="num">$0.00</td></tr>
+            <tr><td>일당(8.00 시간)</td><td class="num">$160.00</td></tr>
+            <tr><td>야간수당(4.00 시간)</td><td class="num">$120.00</td></tr>
+            <tr><td>주말수당(0.00 시간)</td><td class="num">$0.00</td></tr>
             <tr><td>총 급여(결과)</td><td class="num">$280.00</td></tr>
           </tbody>
         </table>
@@ -242,7 +242,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 급여 및 세금 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "교대근무", "chart": "바 테이블", "tests": [{"label": "주 8시간 $20, 4박 $30", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$280.00"}, {"label": "주간 근무만 가능: $20에 8시간", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$160.00"}, {"label": "주말에만: $40에 5시간", "inputs": {"day_hours": "0", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "5", "weekend_rate": "40"}, "expect": "$200.00"}, {"label": "빈 입력: 일률을 비워 두었습니다.", "inputs": {"day_hours": "8", "day_rate": "", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 값: 999,999,999,999일 시간", "inputs": {"day_hours": "999999999999", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$19,999,999,999,980.00"}], "fields": ["day_hours", "day_rate", "night_hours", "야간 요금", "주말_시간", "주말_요금"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "shift-pay", "chart": "바 테이블", "tests": [{"label": "주 8시간 $20, 4박 $30", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$280.00"}, {"label": "주간 근무만 가능: $20에 8시간", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$160.00"}, {"label": "주말에만: $40에 5시간", "inputs": {"day_hours": "0", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "5", "weekend_rate": "40"}, "expect": "$200.00"}, {"label": "빈 입력: 일률을 비워 두었습니다.", "inputs": {"day_hours": "8", "day_rate": "", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 값: 999,999,999,999일 시간", "inputs": {"day_hours": "999999999999", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$19,999,999,999,980.00"}], "fields": ["day_hours", "day_rate", "night_hours", "night_rate", "weekend_hours", "weekend_rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">5.12%</div>
-        <div class="result-sentence" id="sentence">התשואה השנתית (APY) היא 5.12% לשיעור נומינלי של 5.00% בשנה עם ריבית דריבית 12 פעמים בשנה.</div>
+        <div class="result-sentence" id="sentence">התשואה השנתית (APY) היא 5.12% עבור שיעור נומינלי של 5.00% בשנה מרוכב 12 פעמים בשנה.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את התשואה השנתית של 5.12%">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את התשואה השנתית 5.12%">
         <div class="seg-a" style="width:5.12%"></div>
         <div class="seg-b"></div>
       </div>
@@ -142,7 +142,7 @@
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
             <tr><td>שיעור שנתי נומינלי</td><td class="num">5.00%</td></tr>
-            <tr><td>מספר פעמים בשנה</td><td class="num">12</td></tr>
+            <tr><td>פעמים מרוכב בשנה</td><td class="num">12</td></tr>
             <tr><td>תשואה שנתית, APY (התוצאה שלכם)</td><td class="num">5.12%</td></tr>
             <tr><td>למה 100 גדלים בשנה אחת</td><td class="num">105.12</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, ב-Money hub, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ריבית-apy", "chart": "בר-שולחן", "tests": [{"label": "APY בשיעור נומינלי של 5% בתוספת חודשית", "inputs": {"rate": "5", "times": "12"}, "expect": "5.12%"}, {"label": "APY בשיעור נומינלי של 6% בתוספת ארבע פעמים בשנה", "inputs": {"rate": "6", "times": "4"}, "expect": "6.14%"}, {"label": "APY בשיעור נומינלי של 10% בשילוב פעם בשנה הוא 10%", "inputs": {"rate": "10", "times": "1"}, "expect": "10.00%"}, {"label": "קלט ריק: תיבת התעריף נותרה ריקה", "inputs": {"rate": "", "times": "12"}, "expect_state": "ריק", "expect_text": "מצב: ריק"}, {"label": "ערך גדול מאוד: APY של שיעור נומינלי של 100% עם ריבית דריבית חודשית", "inputs": {"rate": "100", "times": "12"}, "expect": "161.30%"}], "fields": ["קצב", "times"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "interest-rate-apy", "chart": "בר-שולחן", "tests": [{"label": "APY בשיעור נומינלי של 5% בתוספת חודשית", "inputs": {"rate": "5", "times": "12"}, "expect": "5.12%"}, {"label": "APY בשיעור נומינלי של 6% בתוספת ארבע פעמים בשנה", "inputs": {"rate": "6", "times": "4"}, "expect": "6.14%"}, {"label": "APY בשיעור נומינלי של 10% בשילוב פעם בשנה הוא 10%", "inputs": {"rate": "10", "times": "1"}, "expect": "10.00%"}, {"label": "קלט ריק: תיבת התעריף נותרה ריקה", "inputs": {"rate": "", "times": "12"}, "expect_state": "empty", "expect_text": "מצב: ריק"}, {"label": "ערך גדול מאוד: APY של שיעור נומינלי של 100% עם ריבית דריבית חודשית", "inputs": {"rate": "100", "times": "12"}, "expect": "161.30%"}], "fields": ["rate", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">$60,000.00</div>
-        <div class="result-sentence" id="sentence">Kontantinsats $60,000.00 på ett hem för $300,000.00 lämnar ett lån på $240,000.00.</div>
+        <div class="result-sentence" id="sentence">Kontantinsats $60,000.00 på en $300,000.00 hem lämnar ett lån på $240,000.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -145,9 +145,9 @@
             <tr><td>Kontantinsatsprocent</td><td class="num">20.00%</td></tr>
             <tr><td>Kontantinsats (ditt resultat)</td><td class="num">$60,000.00</td></tr>
             <tr><td>Lån kvar att låna</td><td class="num">$240,000.00</td></tr>
-            <tr><td>Kontantinsats vid 5 %</td><td class="num">$15,000.00</td></tr>
-            <tr><td>Kontantinsats vid 10 %</td><td class="num">$30,000.00</td></tr>
-            <tr><td>Kontantinsats vid 20 %</td><td class="num">$60,000.00</td></tr>
+            <tr><td>Kontantinsats till 5 %</td><td class="num">$15,000.00</td></tr>
+            <tr><td>Kontantinsats till 10 %</td><td class="num">$30,000.00</td></tr>
+            <tr><td>Kontantinsats till 20 %</td><td class="num">$60,000.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i pengahubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "down-payment", "chart": "stapel", "tests": [{"label": "20 % kontantinsats på ett hem för $300,000", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "10 % kontantinsats på ett hem för $450,000", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "5 % kontantinsats på ett hem för $250,000", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "Tom inmatning: bostadsprisrutan lämnas tom", "inputs": {"price": "", "percent": "20"}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stort pris: $999,999,999,999 till 20 %", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["price", "percent"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "down-payment", "chart": "stapel", "tests": [{"label": "20 % kontantinsats på ett hem för $300,000", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "10 % kontantinsats på ett hem för $450,000", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "5 % kontantinsats på ett hem för $250,000", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "Tom inmatning: bostadsprisrutan lämnas tom", "inputs": {"price": "", "percent": "20"}, "expect_state": "empty", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stort pris: $999,999,999,999 till 20 %", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["price", "percent"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

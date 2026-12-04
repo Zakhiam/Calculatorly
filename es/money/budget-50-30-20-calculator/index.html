@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">Necesidades $2,000.00, Caprichos $1,200.00, Ahorros $800.00</div>
-        <div class="result-sentence" id="sentence">50% para necesidades, 30% para caprichos y 20% para ahorros, de $4,000.00 al mes después de impuestos.</div>
+        <div class="result-sentence" id="sentence">50% para necesidades, 30% para deseos y 20% para ahorros, de $4,000.00 al mes después de impuestos.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -131,15 +131,15 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Necesidades (50%): $2,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Caprichos (30%) y ahorros (20%): $2,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Deseos (30%) y ahorros (20%): $2,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte de tu suma</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Ingreso mensual después de impuestos</td><td class="num">$4,000.00</td></tr>
+            <tr><td>Ingresos mensuales después de impuestos</td><td class="num">$4,000.00</td></tr>
             <tr><td>Necesidades (50%)</td><td class="num">$2,000.00</td></tr>
-            <tr><td>Caprichos (30%)</td><td class="num">$1,200.00</td></tr>
+            <tr><td>Deseos (30%)</td><td class="num">$1,200.00</td></tr>
             <tr><td>Ahorros (20%)</td><td class="num">$800.00</td></tr>
           </tbody>
         </table>
@@ -222,7 +222,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de dinero, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "barra", "tests": [{"label": "Ingreso mensual $4,000 después de impuestos", "inputs": {"income": "4000"}, "expect": "Necesidades $2,000.00, Caprichos $1,200.00, Ahorros $800.00"}, {"label": "Ingreso mensual $3,000 después de impuestos", "inputs": {"income": "3000"}, "expect": "Necesidades $1,500.00, Caprichos $900.00, Ahorros $600.00"}, {"label": "Cero ingresos: $0 al mes", "inputs": {"income": "0"}, "expect": "Necesidades $0.00, Caprichos $0.00, Ahorros $0.00"}, {"label": "Entrada vacía: la casilla de ingresos en blanco", "inputs": {"income": ""}, "expect_state": "vacío", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Ingreso muy grande: $999,999,999,999 al mes", "inputs": {"income": "999999999999"}, "expect": "Necesidades $499,999,999,999.50, Caprichos $299,999,999,999.70, Ahorros $199,999,999,999.80"}], "fields": ["income"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "barra", "tests": [{"label": "Ingreso mensual $4,000 después de impuestos", "inputs": {"income": "4000"}, "expect": "Necesidades $2,000.00, Caprichos $1,200.00, Ahorros $800.00"}, {"label": "Ingreso mensual $3,000 después de impuestos", "inputs": {"income": "3000"}, "expect": "Necesidades $1,500.00, Caprichos $900.00, Ahorros $600.00"}, {"label": "Cero ingresos: $0 al mes", "inputs": {"income": "0"}, "expect": "Necesidades $0.00, Caprichos $0.00, Ahorros $0.00"}, {"label": "Entrada vacía: la casilla de ingresos en blanco", "inputs": {"income": ""}, "expect_state": "empty", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Ingreso muy grande: $999,999,999,999 al mes", "inputs": {"income": "999999999999"}, "expect": "Necesidades $499,999,999,999.50, Caprichos $299,999,999,999.70, Ahorros $199,999,999,999.80"}], "fields": ["income"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

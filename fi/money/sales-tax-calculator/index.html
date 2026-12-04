@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">108.00</div>
-        <div class="result-sentence" id="sentence">Maksettava kokonaissumma on 108.00: 100.00:n hinta plus myyntivero 8.00 8.00%:lla, omassa valuutassasi.</div>
+        <div class="result-sentence" id="sentence">Maksettava kokonaissumma on 108.00: hinta 100.00 plus myyntivero 8.00 8.00%, omassa valuutassasi.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Raha-keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Myyntivero: 8% 100:sta", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Myyntivero: 20% 250:stä", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Ei veroa: 0% 49.99:stä", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Tyhjä syöte: hintalaatikko jätetty tyhjäksi", "inputs": {"price": "", "rate": "8"}, "expect_state": "tyhjä", "expect_text": "Osavaltio: tyhjä"}, {"label": "Korko yli 100%: 150% 100:sta", "inputs": {"price": "100", "rate": "150"}, "expect_state": "virheellinen", "expect_text": "Korko yli 100%, ei tulosta"}], "fields": ["hinta", "korko"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Myyntivero: 8% 100:sta", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Myyntivero: 20% 250:stä", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Ei veroa: 0% 49.99:stä", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Tyhjä syöte: hintalaatikko jätetty tyhjäksi", "inputs": {"price": "", "rate": "8"}, "expect_state": "empty", "expect_text": "Osavaltio: tyhjä"}, {"label": "Korko yli 100%: 150% 100:sta", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "Korko yli 100%, ei tulosta"}], "fields": ["price", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

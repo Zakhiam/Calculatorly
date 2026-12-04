@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">5.12%</div>
-        <div class="result-sentence" id="sentence">Yıllık getiri (APY), yılda 12 kez bileşikle %5.00 nominal oran için %5.12'dir.</div>
+        <div class="result-sentence" id="sentence">Yıllık getiri (APY) 5.12% nominal oran için 5.00% yılda bileşik 12 yılda kez.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,13 +129,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: %5.12 yıllık getiri">
+      <div class="bar" role="img" id="bar" aria-label="Yıllık getiriyi gösteren çubuk 5.12%">
         <div class="seg-a" style="width:5.12%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">APY: %5.12</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Nominal oran: %5.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">APY: 5.12%</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Nominal oran: 5.00%</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -144,7 +144,7 @@
             <tr><td>Nominal yıllık oran</td><td class="num">5.00%</td></tr>
             <tr><td>Yılda bileşik kez</td><td class="num">12</td></tr>
             <tr><td>Yıllık getiri, APY (sonucunuz)</td><td class="num">5.12%</td></tr>
-            <tr><td>100'ün bir yılda neye büyüdüğü</td><td class="num">105.12</td></tr>
+            <tr><td>100'ün bir yılda büyüdüğü tutar</td><td class="num">105.12</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Para merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "interest-rate-apy", "chart": "bar-table", "tests": [{"label": "Aylık bileşiklenen %5 nominal oranın APY'si", "inputs": {"rate": "5", "times": "12"}, "expect": "5.12%"}, {"label": "Yılda dört kez bileşiklenen %6 nominal oranın APY'si", "inputs": {"rate": "6", "times": "4"}, "expect": "6.14%"}, {"label": "Yılda bir kez bileşiklenen %10 nominal oranın APY'si %10'dur", "inputs": {"rate": "10", "times": "1"}, "expect": "10.00%"}, {"label": "Boş girdi: oran kutusu boş bırakıldı", "inputs": {"rate": "", "times": "12"}, "expect_state": "boş", "expect_text": "Eyalet: boş"}, {"label": "Çok büyük değer: aylık bileşik %100 nominal oranın APY'si", "inputs": {"rate": "100", "times": "12"}, "expect": "161.30%"}], "fields": ["oran", "saatler"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "interest-rate-apy", "chart": "bar-table", "tests": [{"label": "Aylık bileşiklenen %5 nominal oranın APY'si", "inputs": {"rate": "5", "times": "12"}, "expect": "5.12%"}, {"label": "Yılda dört kez bileşiklenen %6 nominal oranın APY'si", "inputs": {"rate": "6", "times": "4"}, "expect": "6.14%"}, {"label": "Yılda bir kez bileşiklenen %10 nominal oranın APY'si %10'dur", "inputs": {"rate": "10", "times": "1"}, "expect": "10.00%"}, {"label": "Boş girdi: oran kutusu boş bırakıldı", "inputs": {"rate": "", "times": "12"}, "expect_state": "empty", "expect_text": "Eyalet: boş"}, {"label": "Çok büyük değer: aylık bileşik %100 nominal oranın APY'si", "inputs": {"rate": "100", "times": "12"}, "expect": "161.30%"}], "fields": ["rate", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -117,7 +117,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">14</div>
-        <div class="result-sentence" id="sentence">2+3*4 = 14. Os ângulos são em graus e a resposta é arredondada, com metades para cima, para 10 casas decimais.</div>
+        <div class="result-sentence" id="sentence">2+3*4 = 14. Os ângulos estão em graus e a resposta é arredondada para cima (metade para cima) até 10 casas decimais.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -169,7 +169,7 @@
         <table>
           <thead><tr><th scope="col">Parte da sua conta</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Soma</td><td class="num">2+3*4</td></tr>
+            <tr><td>Sum</td><td class="num">2+3*4</td></tr>
             <tr><td>Resposta (o seu resultado)</td><td class="num">14</td></tr>
             <tr><td>Resposta com 2 casas decimais</td><td class="num">14.00</td></tr>
           </tbody>
@@ -253,7 +253,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Matemática, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "scientific", "chart": "bar-table", "tests": [{"label": "2+3*4 (a multiplicação antes da adição)", "inputs": {"expr": "2+3*4"}, "expect": "14"}, {"label": "sqrt(16)+2^3", "inputs": {"expr": "sqrt(16)+2^3"}, "expect": "12"}, {"label": "sin(30) em graus", "inputs": {"expr": "sin(30)"}, "expect": "0.5"}, {"label": "Entrada vazia: a caixa da soma deixada em branco", "inputs": {"expr": ""}, "expect_state": "vazio", "expect_text": "Estado: vazio"}, {"label": "Soma ilegível: 2++", "inputs": {"expr": "2++"}, "expect_state": "inválido", "expect_text": "A soma não pode ser lida, sem resultado"}], "fields": ["expr"], "keypad": true}</script>
+    <script type="application/json" id="tool-config">{"tool": "scientific", "chart": "bar-table", "tests": [{"label": "2+3*4 (a multiplicação antes da adição)", "inputs": {"expr": "2+3*4"}, "expect": "14"}, {"label": "sqrt(16)+2^3", "inputs": {"expr": "sqrt(16)+2^3"}, "expect": "12"}, {"label": "sin(30) em graus", "inputs": {"expr": "sin(30)"}, "expect": "0.5"}, {"label": "Entrada vazia: a caixa da soma deixada em branco", "inputs": {"expr": ""}, "expect_state": "empty", "expect_text": "Estado: vazio"}, {"label": "Soma ilegível: 2++", "inputs": {"expr": "2++"}, "expect_state": "invalid", "expect_text": "A soma não pode ser lida, sem resultado"}], "fields": ["expr"], "keypad": true}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">$60,000.00</div>
-        <div class="result-sentence" id="sentence">Záloha $60,000.00 na dům za $300,000.00 zanechá úvěr $240,000.00.</div>
+        <div class="result-sentence" id="sentence">Záloha $60,000.00 na $300,000.00 dům zanechává půjčku ve výši $240,000.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,13 +129,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující zálohu $60,000.00 z ceny domu $300,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující zálohu $60,000.00 z ceny domu $300,000.00">
         <div class="seg-a" style="width:20%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Záloha: $60,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Úvěr zbývající k půjčení: $240,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Zbývající půjčka k vypůjčení: $240,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -144,10 +144,10 @@
             <tr><td>Cena domu</td><td class="num">$300,000.00</td></tr>
             <tr><td>Procento zálohy</td><td class="num">20.00%</td></tr>
             <tr><td>Záloha (váš výsledek)</td><td class="num">$60,000.00</td></tr>
-            <tr><td>Úvěr zbývající k půjčení</td><td class="num">$240,000.00</td></tr>
-            <tr><td>Záloha při 5%</td><td class="num">$15,000.00</td></tr>
-            <tr><td>Záloha při 10%</td><td class="num">$30,000.00</td></tr>
-            <tr><td>Záloha při 20%</td><td class="num">$60,000.00</td></tr>
+            <tr><td>Zbývající půjčka k vypůjčení</td><td class="num">$240,000.00</td></tr>
+            <tr><td>Záloha ve výši 5%</td><td class="num">$15,000.00</td></tr>
+            <tr><td>Záloha ve výši 10%</td><td class="num">$30,000.00</td></tr>
+            <tr><td>Záloha ve výši 20%</td><td class="num">$60,000.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Peníze, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "down-payment", "chart": "pruh", "tests": [{"label": "20% záloha na dům za $300,000", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "10% záloha na dům za $450,000", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "5% záloha na dům za $250,000", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "Prázdný vstup: políčko s cenou domu nevyplněno", "inputs": {"price": "", "percent": "20"}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velká cena: $999,999,999,999 při 20%", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["price", "percent"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "down-payment", "chart": "pruh", "tests": [{"label": "20% záloha na dům za $300,000", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "10% záloha na dům za $450,000", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "5% záloha na dům za $250,000", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "Prázdný vstup: políčko s cenou domu nevyplněno", "inputs": {"price": "", "percent": "20"}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velká cena: $999,999,999,999 při 20%", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["price", "percent"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

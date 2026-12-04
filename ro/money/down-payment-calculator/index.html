@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificat ✓</div>
         <div class="result-label">Rezultat</div>
         <div class="result" id="result">$60,000.00</div>
-        <div class="result-sentence" id="sentence">Avansul de $60,000.00 pentru o locuință de $300,000.00 lasă un împrumut de $240,000.00.</div>
+        <div class="result-sentence" id="sentence">Avans $60,000.00 pe o $300,000.00 locuința lasă un împrumut de $240,000.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,7 +135,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Avans: $60,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Împrumutul rămas de luat: $240,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Împrumutul rămas de împrumutat: $240,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -144,7 +144,7 @@
             <tr><td>Prețul locuinței</td><td class="num">$300,000.00</td></tr>
             <tr><td>Procentul avansului</td><td class="num">20.00%</td></tr>
             <tr><td>Avans (rezultatul tău)</td><td class="num">$60,000.00</td></tr>
-            <tr><td>Împrumutul rămas de luat</td><td class="num">$240,000.00</td></tr>
+            <tr><td>Împrumutul rămas de împrumutat</td><td class="num">$240,000.00</td></tr>
             <tr><td>Avans la 5%</td><td class="num">$15,000.00</td></tr>
             <tr><td>Avans la 10%</td><td class="num">$30,000.00</td></tr>
             <tr><td>Avans la 20%</td><td class="num">$60,000.00</td></tr>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Bani, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "down-payment", "chart": "bară", "tests": [{"label": "Avans 20% pentru o locuință de $300,000", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "Avans 10% pentru o locuință de $450,000", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "Avans 5% pentru o locuință de $250,000", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "Intrare goală: caseta prețului locuinței lăsată goală", "inputs": {"price": "", "percent": "20"}, "expect_state": "gol", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Preț foarte mare: $999,999,999,999 la 20%", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["price", "procent"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "down-payment", "chart": "bară", "tests": [{"label": "Avans 20% pentru o locuință de $300,000", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "Avans 10% pentru o locuință de $450,000", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "Avans 5% pentru o locuință de $250,000", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "Intrare goală: caseta prețului locuinței lăsată goală", "inputs": {"price": "", "percent": "20"}, "expect_state": "empty", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Preț foarte mare: $999,999,999,999 la 20%", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["price", "percent"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">$32.88</div>
-        <div class="result-sentence" id="sentence">Una factura de $5,000.00 al 8.00% anual, pagada 30 días tarde, debe $32.88 de intereses.</div>
+        <div class="result-sentence" id="sentence">A $5,000.00 factura a 8.00% al año, pagado 30 días de retraso, debe $32.88 en intereses.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tu resultado, dibujado</h2>
       <p>Esta barra y esta tabla se dibujan a partir de los números que escribiste arriba. Cambia un número y cambian con él.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra que muestra los días de retraso de un año">
+      <div class="bar" role="img" id="bar" aria-label="Barra que muestra los días de retraso sobre un año">
         <div class="seg-a" style="width:8.22%"></div>
         <div class="seg-b"></div>
       </div>
@@ -150,10 +150,10 @@
           <thead><tr><th scope="col">Parte de tu suma</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Importe de la factura</td><td class="num">$5,000.00</td></tr>
-            <tr><td>Tipo de interés anual</td><td class="num">8.00%</td></tr>
+            <tr><td>Tasa anual de interés</td><td class="num">8.00%</td></tr>
             <tr><td>Días de retraso</td><td class="num">30</td></tr>
             <tr><td>Interés adeudado (tu resultado)</td><td class="num">$32.88</td></tr>
-            <tr><td>Total a pagar (factura + intereses)</td><td class="num">$5,032.88</td></tr>
+            <tr><td>Total a pagar (factura + interés)</td><td class="num">$5,032.88</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de salario e impuestos, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 al 8%, 30 días de retraso", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 al 10%, 90 días de retraso", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Pagado en la fecha de vencimiento: sin interés", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Entrada vacía: cantidad en blanco", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "vacío", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Pagado antes de la fecha de vencimiento", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "La fecha de pago es anterior a la fecha de vencimiento, así que no se debe ningún interés por retraso."}], "fields": ["cantidad", "rate", "vencimiento", "paid"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 al 8%, 30 días de retraso", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 al 10%, 90 días de retraso", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Pagado en la fecha de vencimiento: sin interés", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Entrada vacía: cantidad en blanco", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Pagado antes de la fecha de vencimiento", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "La fecha de pago es anterior a la fecha de vencimiento, así que no se debe ningún interés por retraso."}], "fields": ["amount", "rate", "due", "paid"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

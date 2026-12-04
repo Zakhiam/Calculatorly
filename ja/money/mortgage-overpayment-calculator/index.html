@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">$25,381.91</div>
-        <div class="result-sentence" id="sentence">毎月$100.00を追加で支払うと、$25,381.91の利息が節約でき、ローンは35か月早く終わります。</div>
+        <div class="result-sentence" id="sentence">支払う $100.00 月の追加支払いで節約できる額は $25,381.91 の利息でローンが終わる 35 か月早く終わります。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,25 +137,25 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：追加返済なしの利息のうち節約できた利息">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：追加の支払いがない場合の利息に対する節約される利息">
         <div class="seg-a" style="width:13.47%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">節約した利息：$25,381.91</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">追加支払いなしの利息：$188,442.53</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">節約される利息： $25,381.91</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">追加の支払いがない場合の利息： $188,442.53</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
             <tr><td>通常の月々の支払い</td><td class="num">$1,461.48</td></tr>
-            <tr><td>追加支払いなしの月数</td><td class="num">300</td></tr>
-            <tr><td>追加支払いなしの利息</td><td class="num">$188,442.53</td></tr>
-            <tr><td>追加支払いありの月数</td><td class="num">265</td></tr>
-            <tr><td>追加支払いありの利息</td><td class="num">$163,060.62</td></tr>
-            <tr><td>節約した利息（あなたの結果）</td><td class="num">$25,381.91</td></tr>
-            <tr><td>節約した月数</td><td class="num">35</td></tr>
+            <tr><td>追加の支払いがない場合の月数</td><td class="num">300</td></tr>
+            <tr><td>追加の支払いがない場合の利息</td><td class="num">$188,442.53</td></tr>
+            <tr><td>追加の支払いがある場合の月数</td><td class="num">265</td></tr>
+            <tr><td>追加の支払いがある場合の利息</td><td class="num">$163,060.62</td></tr>
+            <tr><td>節約される利息（あなたの結果）</td><td class="num">$25,381.91</td></tr>
+            <tr><td>節約された月数</td><td class="num">35</td></tr>
           </tbody>
         </table>
       </div>
@@ -237,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> お金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "mortgage-overpayment", "chart": "bar-table", "tests": [{"label": "$250,000、年5%、25年間、月$100追加返済", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "$250,000、年5%、25年間、月$500追加返済", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000、年5%、25年間、追加返済なし", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "空の入力：追加の支払いが空欄です", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "空", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きな値：$999,999,999,999のローン", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["loan", "rate", "term", "追加"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "mortgage-overpayment", "chart": "bar-table", "tests": [{"label": "$250,000、年5%、25年間、月$100追加返済", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "$250,000、年5%、25年間、月$500追加返済", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000、年5%、25年間、追加返済なし", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "空の入力：追加の支払いが空欄です", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "empty", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きな値：$999,999,999,999のローン", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["loan", "rate", "term", "extra"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

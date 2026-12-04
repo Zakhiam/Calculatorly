@@ -117,7 +117,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">14</div>
-        <div class="result-sentence" id="sentence">2+3*4 = 14. Açılar derecedir ve cevap yarı yukarı yuvarlanarak 10 ondalık basamağa yuvarlanır.</div>
+        <div class="result-sentence" id="sentence">2+3*4 = 14. Açılar derecedir ve cevap 10 ondalık basamağa yarım yukarı yuvarlanır.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -157,7 +157,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: 14 cevabı">
+      <div class="bar" role="img" id="bar" aria-label="Cevabı gösteren çubuk 14">
         <div class="seg-a" style="width:14%"></div>
         <div class="seg-b"></div>
       </div>
@@ -169,7 +169,7 @@
         <table>
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Toplam</td><td class="num">2+3*4</td></tr>
+            <tr><td>Sum</td><td class="num">2+3*4</td></tr>
             <tr><td>Cevap (sonucunuz)</td><td class="num">14</td></tr>
             <tr><td>2 ondalık basamağa cevap</td><td class="num">14.00</td></tr>
           </tbody>
@@ -253,7 +253,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Matematik merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "bilimsel", "chart": "bar-table", "tests": [{"label": "2+3*4 (önce çarpma, sonra toplama)", "inputs": {"expr": "2+3*4"}, "expect": "14"}, {"label": "sqrt(16)+2^3", "inputs": {"expr": "sqrt(16)+2^3"}, "expect": "12"}, {"label": "sin(30) derece cinsinden", "inputs": {"expr": "sin(30)"}, "expect": "0.5"}, {"label": "Boş girdi: toplam kutusu boş bırakıldı", "inputs": {"expr": ""}, "expect_state": "boş", "expect_text": "Eyalet: boş"}, {"label": "Okunamayan toplam: 2++", "inputs": {"expr": "2++"}, "expect_state": "geçersiz", "expect_text": "Toplam okunamıyor, sonuç yok"}], "fields": ["expr"], "keypad": true}</script>
+    <script type="application/json" id="tool-config">{"tool": "scientific", "chart": "bar-table", "tests": [{"label": "2+3*4 (önce çarpma, sonra toplama)", "inputs": {"expr": "2+3*4"}, "expect": "14"}, {"label": "sqrt(16)+2^3", "inputs": {"expr": "sqrt(16)+2^3"}, "expect": "12"}, {"label": "sin(30) derece cinsinden", "inputs": {"expr": "sin(30)"}, "expect": "0.5"}, {"label": "Boş girdi: toplam kutusu boş bırakıldı", "inputs": {"expr": ""}, "expect_state": "empty", "expect_text": "Eyalet: boş"}, {"label": "Okunamayan toplam: 2++", "inputs": {"expr": "2++"}, "expect_state": "invalid", "expect_text": "Toplam okunamıyor, sonuç yok"}], "fields": ["expr"], "keypad": true}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

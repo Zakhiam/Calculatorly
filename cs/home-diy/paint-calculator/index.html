@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">7.33 litru</div>
-        <div class="result-sentence" id="sentence">Pro 40.00 m² se 2.00 nátěry potřebujete 7.33 litru barvy, což jsou 2 plechovky po 5 litrech.</div>
+        <div class="result-sentence" id="sentence">Pro 40.00 m² s 2.00 nátěrů potřebujete 7.33 litrů barvy, což je 2 plechovek po 5 litrech.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,12 +137,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující potřebné litry z 20 litrů">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující potřebné litry z 20 litrů">
         <div class="seg-a" style="width:36.67%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Potřebná barva: 7.33 litru</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Potřebná barva: 7.33 litrů</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Plechovky po 5 litrech: 2</span></span>
       </div>
       <div class="table-scroll">
@@ -150,10 +150,10 @@
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Plocha stěny</td><td class="num">40.00 m²</td></tr>
-            <tr><td>Nátěry</td><td class="num">2.00</td></tr>
-            <tr><td>Barva na jeden nátěr</td><td class="num">3.33 litru</td></tr>
-            <tr><td>Potřebná barva (váš výsledek)</td><td class="num">7.33 litru</td></tr>
-            <tr><td>potřeba plechovek po 5 litrech</td><td class="num">2</td></tr>
+            <tr><td>Coats</td><td class="num">2.00</td></tr>
+            <tr><td>Barva na jeden nátěr</td><td class="num">3.33 litrů</td></tr>
+            <tr><td>Potřebná barva (váš výsledek)</td><td class="num">7.33 litrů</td></tr>
+            <tr><td>Potřeba plechovek po 5 litrech</td><td class="num">2</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Dům a kutilství, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "paint", "chart": "bar-table", "tests": [{"label": "40 m², 2 nátěry, 12 m² na litr, 10% odpad", "inputs": {"area": "40", "coats": "2", "coverage": "12", "waste": "10"}, "expect": "7.33 litru"}, {"label": "24 m², 1 nátěr, 12 m² na litr, bez odpadu", "inputs": {"area": "24", "coats": "1", "coverage": "12", "waste": "0"}, "expect": "2.00 litru"}, {"label": "100 m², 2 nátěry, 10 m² na litr, 10% odpad", "inputs": {"area": "100", "coats": "2", "coverage": "10", "waste": "10"}, "expect": "22.00 litru"}, {"label": "Prázdný vstup: plocha nevyplněna", "inputs": {"area": "", "coats": "2", "coverage": "12", "waste": "10"}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Nulové krytí na litr", "inputs": {"area": "40", "coats": "2", "coverage": "0", "waste": "10"}, "expect_state": "nula", "expect_text": "Nelze dělit nulou."}], "fields": ["plocha", "nátěry", "pokrytí", "waste"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "paint", "chart": "bar-table", "tests": [{"label": "40 m², 2 nátěry, 12 m² na litr, 10% odpad", "inputs": {"area": "40", "coats": "2", "coverage": "12", "waste": "10"}, "expect": "7.33 litru"}, {"label": "24 m², 1 nátěr, 12 m² na litr, bez odpadu", "inputs": {"area": "24", "coats": "1", "coverage": "12", "waste": "0"}, "expect": "2.00 litru"}, {"label": "100 m², 2 nátěry, 10 m² na litr, 10% odpad", "inputs": {"area": "100", "coats": "2", "coverage": "10", "waste": "10"}, "expect": "22.00 litru"}, {"label": "Prázdný vstup: plocha nevyplněna", "inputs": {"area": "", "coats": "2", "coverage": "12", "waste": "10"}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Nulové krytí na litr", "inputs": {"area": "40", "coats": "2", "coverage": "0", "waste": "10"}, "expect_state": "zero", "expect_text": "Nelze dělit nulou."}], "fields": ["area", "coats", "coverage", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

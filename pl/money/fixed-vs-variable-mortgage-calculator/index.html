@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sprawdzone ✓</div>
         <div class="result-label">Wynik</div>
         <div class="result" id="result">Zmienna jest tańsza o $25,196.07</div>
-        <div class="result-sentence" id="sentence">Koszty stałe $500,249.23 łącznie i koszty zmienne $475,053.16 łącznie przez 300 miesięcy, jeśli zmienna stopa nigdy się nie poruszy.</div>
+        <div class="result-sentence" id="sentence">Koszty stałe $500,249.23 łącznie, a zmienna kosztuje $475,053.16 łącznie przez 300 miesięcy, jeśli zmienna stopa nigdy się nie zmieni.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,16 +142,16 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Suma stała: $500,249.23</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Stała suma: $500,249.23</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Zmienna suma: $475,053.16</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Część Twojej sumy</th><th scope="col" class="num">Wartość</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Stała rata miesięczna</td><td class="num">$1,667.50</td></tr>
+            <tr><td>Stała miesięczna rata</td><td class="num">$1,667.50</td></tr>
             <tr><td>Zmienna miesięczna rata</td><td class="num">$1,583.51</td></tr>
-            <tr><td>Łączny koszt stały</td><td class="num">$500,249.23</td></tr>
+            <tr><td>Stały całkowity koszt</td><td class="num">$500,249.23</td></tr>
             <tr><td>Zmienny całkowity koszt</td><td class="num">$475,053.16</td></tr>
             <tr><td>Różnica (Twój wynik)</td><td class="num">$25,196.07</td></tr>
           </tbody>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan tego narzędzia:</strong> tylko jedna strona, w dziale Pieniądze, zbudowana ze wspólnego szablonu bez bibliotek i bez serwera. Elementy bezpieczeństwa wymagające serwera (logowanie, baza danych, zasady haseł) nie dotyczą — to statyczna strona bez logowania i bez przechowywanych danych.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, stałe 4.5%, zmienne 4%, 25 lat", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Zmienna jest tańsza o $25,196.07"}, {"label": "$200,000, stałe 3%, zmienne 5%, 20 lat", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "Stała stopa jest tańsza o $50,571.91"}, {"label": "Ta sama stopa w obie strony: $100,000 przy 4%, 10 lat", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "Oba kredyty kosztują tyle samo: łącznie $121,494.17."}, {"label": "Puste dane: kredyt pozostawiony pusty", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "empty", "expect_text": "Komunikat zachęty, brak wyniku, brak NaN"}, {"label": "Bardzo duża wartość: kredyt $999,999,999,999", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Zmienna jest tańsza o $83,986,912,992.59"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, stałe 4.5%, zmienne 4%, 25 lat", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Zmienna jest tańsza o $25,196.07"}, {"label": "$200,000, stałe 3%, zmienne 5%, 20 lat", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "Stała jest tańsza o $50,571.91"}, {"label": "Ta sama stopa w obie strony: $100,000 przy 4%, 10 lat", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "Oba kredyty kosztują tyle samo: $121,494.17 łącznie."}, {"label": "Puste dane: kredyt pozostawiony pusty", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "empty", "expect_text": "Komunikat zachęty, brak wyniku, brak NaN"}, {"label": "Bardzo duża wartość: kredyt $999,999,999,999", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Zmienna jest tańsza o $83,986,912,992.59"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

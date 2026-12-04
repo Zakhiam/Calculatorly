@@ -109,7 +109,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">18.4%</div>
-        <div class="result-sentence" id="sentence">Kroppsfett ca 18.4% (US Navy-metoden). Kategori: Gjennomsnittlig.</div>
+        <div class="result-sentence" id="sentence">Kroppsfett ca 18.4% (US Navy-metoden). Kategori: Average.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -149,25 +149,25 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser kroppsfett 18.4 %">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser kroppsfett 18.4%">
         <div class="seg-a" style="width:18.37%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Kroppsfettet ditt: 18.4 %</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Kategori: Gjennomsnittlig</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Kroppsfettet ditt: 18.4%</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Kategori: Average</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">En del av summen din</th><th scope="col" class="num">Verdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Kroppsfettprosent (resultatet ditt)</td><td class="num">18.4%</td></tr>
-            <tr><td>Kategori</td><td class="num">Gjennomsnittlig</td></tr>
-            <tr><td>Vekt</td><td class="num">80.00 kg</td></tr>
+            <tr><td>Category</td><td class="num">Average</td></tr>
+            <tr><td>Weight</td><td class="num">80.00 kg</td></tr>
             <tr><td>Fettmasse</td><td class="num">14.7 kg</td></tr>
             <tr><td>Mager masse</td><td class="num">65.3 kg</td></tr>
             <tr><td>Midje minus hals</td><td class="num">50.00 cm</td></tr>
-            <tr><td>Høyde</td><td class="num">180.00 cm</td></tr>
+            <tr><td>Height</td><td class="num">180.00 cm</td></tr>
           </tbody>
         </table>
       </div>
@@ -249,7 +249,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Health and Fitness-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "kroppsfett", "chart": "bar", "tests": [{"label": "Mann, 180 cm, midje 90 cm, hals 40 cm", "inputs": {"sex": "mann", "age": "30", "height": "180", "waist": "90", "neck": "40", "hip": "0", "weight": "80"}, "expect": "18.4%"}, {"label": "Dame, 165 cm, midje 75 cm, hals 32 cm, hofte 100 cm", "inputs": {"sex": "kvinne", "age": "30", "height": "165", "waist": "75", "neck": "32", "hip": "100", "weight": "65"}, "expect": "29.9%"}, {"label": "Midje mindre enn hals: midje 35 cm, hals 40 cm", "inputs": {"sex": "mann", "age": "30", "height": "180", "waist": "35", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "ugyldig", "expect_text": "Midjen må være større enn halsen for denne formelen"}, {"label": "Tom inngang: midjeboksen er tom", "inputs": {"sex": "mann", "age": "30", "height": "180", "waist": "", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Høyde utenfor rekkevidde: 300 cm", "inputs": {"sex": "mann", "age": "30", "height": "300", "waist": "90", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "ugyldig", "expect_text": "Høyden må være mellom 100 og 250 cm"}], "fields": ["kjønn", "alder", "høyde", "midje", "nakke", "hofte", "vekt"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "body-fat", "chart": "bar", "tests": [{"label": "Mann, 180 cm, midje 90 cm, hals 40 cm", "inputs": {"sex": "male", "age": "30", "height": "180", "waist": "90", "neck": "40", "hip": "0", "weight": "80"}, "expect": "18.4%"}, {"label": "Dame, 165 cm, midje 75 cm, hals 32 cm, hofte 100 cm", "inputs": {"sex": "female", "age": "30", "height": "165", "waist": "75", "neck": "32", "hip": "100", "weight": "65"}, "expect": "29.9%"}, {"label": "Midje mindre enn hals: midje 35 cm, hals 40 cm", "inputs": {"sex": "male", "age": "30", "height": "180", "waist": "35", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "invalid", "expect_text": "Midjen må være større enn halsen for denne formelen"}, {"label": "Tom inngang: midjeboksen er tom", "inputs": {"sex": "male", "age": "30", "height": "180", "waist": "", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Høyde utenfor rekkevidde: 300 cm", "inputs": {"sex": "male", "age": "30", "height": "300", "waist": "90", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "invalid", "expect_text": "Høyden må være mellom 100 og 250 cm"}], "fields": ["sex", "age", "height", "waist", "neck", "hip", "weight"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

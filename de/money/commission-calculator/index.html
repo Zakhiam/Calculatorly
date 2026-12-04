@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">$500.00</div>
-        <div class="result-sentence" id="sentence">Verkäufe von $5,000.00 bei einem Provisionssatz von 10.00 % bringen $500.00 Provision ein.</div>
+        <div class="result-sentence" id="sentence">Umsatz von $5,000.00 bei einem Provisionssatz von 10.00% verdienen $500.00 an Provision.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,22 +129,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die Provision als Anteil der Verkäufe">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die Provision als Anteil des Umsatzes">
         <div class="seg-a" style="width:10%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Provision: $500.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Verkäufe: $5,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Umsatz: $5,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Umsatz gesamt</td><td class="num">$5,000.00</td></tr>
+            <tr><td>Gesamtumsatz</td><td class="num">$5,000.00</td></tr>
             <tr><td>Provisionssatz</td><td class="num">10.00%</td></tr>
             <tr><td>Verdiente Provision</td><td class="num">$500.00</td></tr>
-            <tr><td>Provision pro $1,000 Verkäufe</td><td class="num">$100.00</td></tr>
+            <tr><td>Provision pro $1,000 Umsatz</td><td class="num">$100.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -225,7 +225,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Geld“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "commission", "chart": "commission", "tests": [{"label": "Verkäufe $5,000.00 bei 10 %", "inputs": {"s": "5000", "r": "10"}, "expect": "$500.00"}, {"label": "Verkäufe $12,500.00 bei 8 %", "inputs": {"s": "12500", "r": "8"}, "expect": "$1,000.00"}, {"label": "Null-Umsatz-Prüfung: $0.00 zu 15%", "inputs": {"s": "0", "r": "15"}, "expect": "$0.00"}, {"label": "Rundungsprüfung: Verkäufe $9,999.99 bei 7.5 %", "inputs": {"s": "9999.99", "r": "7.5"}, "expect": "$750.00"}, {"label": "Leere Eingabe: das Umsatz-Feld leer gelassen", "inputs": {"s": "", "r": "10"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}], "fields": ["s", "r"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "commission", "chart": "commission", "tests": [{"label": "Verkäufe $5,000.00 bei 10 %", "inputs": {"s": "5000", "r": "10"}, "expect": "$500.00"}, {"label": "Verkäufe $12,500.00 bei 8 %", "inputs": {"s": "12500", "r": "8"}, "expect": "$1,000.00"}, {"label": "Null-Umsatz-Prüfung: $0.00 zu 15%", "inputs": {"s": "0", "r": "15"}, "expect": "$0.00"}, {"label": "Rundungsprüfung: Verkäufe $9,999.99 bei 7.5 %", "inputs": {"s": "9999.99", "r": "7.5"}, "expect": "$750.00"}, {"label": "Leere Eingabe: das Umsatz-Feld leer gelassen", "inputs": {"s": "", "r": "10"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}], "fields": ["s", "r"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

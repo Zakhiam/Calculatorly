@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">400 calorieën</div>
-        <div class="result-sentence" id="sentence">10,000 stappen bij 70.00 kg verbranden ongeveer 400 calorieën. Dit is slechts een algemene gids, geen medisch advies.</div>
+        <div class="result-sentence" id="sentence">10,000 stappen bij 70.00 kg verbrandt ongeveer 400 calorieën. Dit is slechts een algemene richtlijn, geen medisch advies.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk die de stappen uit 10,000-stappen toont">
+      <div class="bar" role="img" id="bar" aria-label="Balk met de stappen van 10,000 stappen">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
@@ -141,11 +141,11 @@
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Stappen</td><td class="num">10,000</td></tr>
-            <tr><td>Lichaamsgewicht</td><td class="num">70.00kg</td></tr>
-            <tr><td>Calorieën voor 5,000-stappen</td><td class="num">200</td></tr>
-            <tr><td>Calorieën voor 10,000-stappen</td><td class="num">400</td></tr>
-            <tr><td>Calorieën voor 15,000-stappen</td><td class="num">600</td></tr>
+            <tr><td>Steps</td><td class="num">10,000</td></tr>
+            <tr><td>Lichaamsgewicht</td><td class="num">70.00 kg</td></tr>
+            <tr><td>Calorieën voor 5,000 stappen</td><td class="num">200</td></tr>
+            <tr><td>Calorieën voor 10,000 stappen</td><td class="num">400</td></tr>
+            <tr><td>Calorieën voor 15,000 stappen</td><td class="num">600</td></tr>
             <tr><td>Verbrande calorieën (uw resultaat)</td><td class="num">400 calorieën</td></tr>
           </tbody>
         </table>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Gezondheid en fitness, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "steps-to-calories", "chart": "bar-tafel", "tests": [{"label": "10,000 stappen bij 70 kg", "inputs": {"steps": "10000", "weight": "70"}, "expect": "400 calorieën"}, {"label": "5,000 stappen bij 70 kg", "inputs": {"steps": "5000", "weight": "70"}, "expect": "200 calorieën"}, {"label": "10,000 stappen bij 84 kg", "inputs": {"steps": "10000", "weight": "84"}, "expect": "480 calorieën"}, {"label": "Lege invoer: stappen blanco gelaten", "inputs": {"steps": "", "weight": "70"}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Stappen boven de grens: 150,000 stappen", "inputs": {"steps": "150000", "weight": "70"}, "expect_state": "bereik", "expect_text": "Stappen moeten tussen 0 en 100,000 per dag liggen."}], "fields": ["steps", "weight"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "steps-to-calories", "chart": "bar-tafel", "tests": [{"label": "10,000 stappen bij 70 kg", "inputs": {"steps": "10000", "weight": "70"}, "expect": "400 calorieën"}, {"label": "5,000 stappen bij 70 kg", "inputs": {"steps": "5000", "weight": "70"}, "expect": "200 calorieën"}, {"label": "10,000 stappen bij 84 kg", "inputs": {"steps": "10000", "weight": "84"}, "expect": "480 calorieën"}, {"label": "Lege invoer: stappen blanco gelaten", "inputs": {"steps": "", "weight": "70"}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Stappen boven de grens: 150,000 stappen", "inputs": {"steps": "150000", "weight": "70"}, "expect_state": "range", "expect_text": "Stappen moeten tussen 0 en 100,000 per dag liggen."}], "fields": ["steps", "weight"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

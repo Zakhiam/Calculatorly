@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">$25,381.91</div>
-        <div class="result-sentence" id="sentence">Pagar $100.00 extra al mes ahorra $25,381.91 en intereses y termina el préstamo 35 meses antes.</div>
+        <div class="result-sentence" id="sentence">Pagando $100.00 extra al mes ahorra $25,381.91 en intereses y termina el préstamo 35 meses antes.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tu resultado, dibujado</h2>
       <p>Esta barra y esta tabla se dibujan a partir de los números que escribiste arriba. Cambia un número y cambian con él.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra que muestra los intereses ahorrados de los intereses sin pagos extra">
+      <div class="bar" role="img" id="bar" aria-label="Barra que muestra el interés ahorrado sobre el interés sin pagos extra">
         <div class="seg-a" style="width:13.47%"></div>
         <div class="seg-b"></div>
       </div>
@@ -149,7 +149,7 @@
         <table>
           <thead><tr><th scope="col">Parte de tu suma</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Cuota mensual normal</td><td class="num">$1,461.48</td></tr>
+            <tr><td>Pago mensual normal</td><td class="num">$1,461.48</td></tr>
             <tr><td>Meses sin pagos extra</td><td class="num">300</td></tr>
             <tr><td>Interés sin pagos extra</td><td class="num">$188,442.53</td></tr>
             <tr><td>Meses con pagos extra</td><td class="num">265</td></tr>
@@ -237,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de dinero, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "mortgage-overpayment", "chart": "bar-table", "tests": [{"label": "$250,000 al 5%, 25 años, $100 extra", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "$250,000 al 5%, 25 años, $500 extra", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000 al 5%, 25 años, sin pago extra", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "Entrada vacía: pago extra en blanco", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "vacío", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Valor muy grande: préstamo de $999,999,999,999", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["loan", "rate", "term", "extra"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "mortgage-overpayment", "chart": "bar-table", "tests": [{"label": "$250,000 al 5%, 25 años, $100 extra", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "$250,000 al 5%, 25 años, $500 extra", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000 al 5%, 25 años, sin pago extra", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "Entrada vacía: pago extra en blanco", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "empty", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Valor muy grande: préstamo de $999,999,999,999", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["loan", "rate", "term", "extra"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

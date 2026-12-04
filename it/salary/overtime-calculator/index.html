@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Controllato ✓</div>
         <div class="result-label">Risultato</div>
         <div class="result" id="result">$187.50</div>
-        <div class="result-sentence" id="sentence">Negli USA, 5.00 ore di straordinario a $37.50 all'ora (1.5 × $25.00) pagano $187.50.</div>
+        <div class="result-sentence" id="sentence">Negli USA, 5.00 ore di straordinario a $37.50 an hour (1.5 × $25.00) pagano $187.50.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -146,7 +146,7 @@
           <thead><tr><th scope="col">Parte del tuo calcolo</th><th scope="col" class="num">Valore</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Tariffa oraria</td><td class="num">$25.00</td></tr>
-            <tr><td>Aliquota degli straordinari</td><td class="num">$37.50 all'ora (1.5 × $25.00)</td></tr>
+            <tr><td>Tariffa degli straordinari</td><td class="num">$37.50 an hour (1.5 × $25.00)</td></tr>
             <tr><td>Ore totali lavorate</td><td class="num">45.00</td></tr>
             <tr><td>Ore ordinarie</td><td class="num">40.00</td></tr>
             <tr><td>Ore di straordinario</td><td class="num">5.00</td></tr>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Piano per questo strumento:</strong> una pagina soltanto, nell'hub Stipendio e imposte, costruita dal modello condiviso senza librerie e senza server. Le voci di sicurezza che richiedono un server (accesso, database, regole per le password) sono N/D — questa è una pagina statica senza accesso e senza dati memorizzati.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "straordinari", "chart": "bar-table", "tests": [{"label": "USA: $25 all'ora, 45 ore", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Australia: $25 all'ora, 45 ore", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "USA: $20 all'ora, 40 ore (senza straordinari)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Dato vuoto: tariffa oraria lasciata vuota", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "vuoto", "expect_text": "Messaggio di richiesta, nessun risultato, nessun NaN"}, {"label": "Valore molto grande: $999,999,999,999 all'ora", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["paese", "aliquota", "ore"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "bar-table", "tests": [{"label": "USA: $25 all'ora, 45 ore", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Australia: $25 all'ora, 45 ore", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "USA: $20 all'ora, 40 ore (senza straordinari)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Dato vuoto: tariffa oraria lasciata vuota", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "empty", "expect_text": "Messaggio di richiesta, nessun risultato, nessun NaN"}, {"label": "Valore molto grande: $999,999,999,999 all'ora", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["country", "rate", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

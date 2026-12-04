@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">2.9 litros</div>
-        <div class="result-sentence" id="sentence">Con 70.00 kg y 1.00 horas activas, procura tomar 2.9 litros de agua al día. Esto es solo una guía general, no un consejo médico.</div>
+        <div class="result-sentence" id="sentence">A las 70.00 kg con 1.00 horas activas, procura 2.9 litros de agua al día. Esto es solo una guía general, no un consejo médico.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tu resultado, dibujado</h2>
       <p>Esta barra y esta tabla se dibujan a partir de los números que escribiste arriba. Cambia un número y cambian con él.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra que muestra la ingesta diaria de 4 litros">
+      <div class="bar" role="img" id="bar" aria-label="Barra que muestra la ingesta diaria sobre 4 litros">
         <div class="seg-a" style="width:71.25%"></div>
         <div class="seg-b"></div>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de salud y forma física, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 hora activa", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 litros"}, {"label": "80 kg, sin actividad", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 litros"}, {"label": "60 kg, 2 horas activas", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 litros"}, {"label": "Entrada vacía: peso en blanco", "inputs": {"weight": "", "activity": "1"}, "expect_state": "vacío", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Peso por debajo del rango: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "El peso debe estar entre 20 y 300 kg."}], "fields": ["weight", "actividad"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 hora activa", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 litros"}, {"label": "80 kg, sin actividad", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 litros"}, {"label": "60 kg, 2 horas activas", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 litros"}, {"label": "Entrada vacía: peso en blanco", "inputs": {"weight": "", "activity": "1"}, "expect_state": "empty", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Peso por debajo del rango: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "El peso debe estar entre 20 y 300 kg."}], "fields": ["weight", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

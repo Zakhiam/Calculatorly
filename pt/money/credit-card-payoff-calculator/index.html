@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">33 meses, $1,522.10 de juros</div>
-        <div class="result-sentence" id="sentence">Total pago $6,522.10 ao longo de 33 meses. Juros do primeiro mês $83.33.</div>
+        <div class="result-sentence" id="sentence">Total pago $6,522.10 ao longo de 33 meses. Os juros do primeiro mês $83.33.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Dinheiro, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "barra", "tests": [{"label": "$5,000 a 20%, a pagar $200 por mês", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 meses, $1,522.10 de juros"}, {"label": "$1,000 a 15%, a pagar $100 por mês", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 meses, $75.03 de juros"}, {"label": "Pagamento demasiado pequeno: $50 por mês sobre $5,000 a 20%", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "inválido", "expect_text": "O pagamento não cobre os juros mensais, por isso o saldo nunca diminui"}, {"label": "Entrada vazia: a caixa do saldo deixada em branco", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "vazio", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Saldo muito grande: $999,999,999,999 a 12%, a pagar $20,000,000,000 por mês", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 meses, $393,236,631,603.61 de juros"}], "fields": ["saldo", "rate", "payment"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "barra", "tests": [{"label": "$5,000 a 20%, a pagar $200 por mês", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 meses, $1,522.10 de juros"}, {"label": "$1,000 a 15%, a pagar $100 por mês", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 meses, $75.03 de juros"}, {"label": "Pagamento demasiado pequeno: $50 por mês sobre $5,000 a 20%", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "O pagamento não cobre os juros mensais, por isso o saldo nunca diminui"}, {"label": "Entrada vazia: a caixa do saldo deixada em branco", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "empty", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Saldo muito grande: $999,999,999,999 a 12%, a pagar $20,000,000,000 por mês", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 meses, $393,236,631,603.61 de juros"}], "fields": ["balance", "rate", "payment"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

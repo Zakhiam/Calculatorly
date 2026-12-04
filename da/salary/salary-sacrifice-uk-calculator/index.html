@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">£2,100.00</div>
-        <div class="result-sentence" id="sentence">At ofre £5,000.00 sparer £2,100.00 i skat og National Insurance; nettolønnen falder til £42,457.40, og £5,000.00 går i din pension.</div>
+        <div class="result-sentence" id="sentence">Ofret £5,000.00 sparer £2,100.00 i skat og National Insurance; nettolønnen falder til £42,457.40 og £5,000.00 går til din pension.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Løn og skat-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-uk", "chart": "bar-table", "tests": [{"label": "£60,000 løn, £5,000 ofret", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "£40,000 løn, £4,000 ofret", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "£30,000 løn, £2,000 ofret", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "Tomt input: løn efterladt tom", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget stor værdi: £999,999,999,999 løn", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["løn", "ofring"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-uk", "chart": "bar-table", "tests": [{"label": "£60,000 løn, £5,000 ofret", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "£40,000 løn, £4,000 ofret", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "£30,000 løn, £2,000 ofret", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "Tomt input: løn efterladt tom", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget stor værdi: £999,999,999,999 løn", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

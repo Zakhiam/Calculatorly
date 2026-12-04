@@ -141,7 +141,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar som viser 8 timer og 15 minutter av en hel dag">
+      <div class="bar" role="img" id="bar" aria-label="Søyle viser 8 timer 15 minutter ut av en hel dag">
         <div class="seg-a" style="width:34.38%"></div>
         <div class="seg-b"></div>
       </div>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Date and Time-hubben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tid", "chart": "bar-bord", "tests": [{"label": "Tid mellom 09:30 og 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "legge til"}, "expect": "8 timer 15 minutter"}, {"label": "Nattevakt: tid mellom 22:00 og 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "legge til"}, "expect": "8 timer 30 minutter"}, {"label": "Samme tid to ganger: 12:00 til 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "trekke fra"}, "expect": "0 timer 0 minutter"}, {"label": "Tom inntasting: starttidsboksen er tom", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "legge til"}, "expect_state": "tømme", "expect_text": "Tilstand: tom"}, {"label": "Utenfor rekkevidde: 75 minutter å legge til", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "legge til"}, "expect_state": "ugyldig", "expect_text": "Minutter over 59, ingen resultat"}], "fields": ["start", "slutt", "timer", "minutter", "retning"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-bord", "tests": [{"label": "Tid mellom 09:30 og 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect": "8 timer 15 minutter"}, {"label": "Nattevakt: tid mellom 22:00 og 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "add"}, "expect": "8 timer 30 minutter"}, {"label": "Samme tid to ganger: 12:00 til 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 timer 0 minutter"}, {"label": "Tom inntasting: starttidsboksen er tom", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect_state": "empty", "expect_text": "Tilstand: tom"}, {"label": "Utenfor rekkevidde: 75 minutter å legge til", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "add"}, "expect_state": "invalid", "expect_text": "Minutter over 59, ingen resultat"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

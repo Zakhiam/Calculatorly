@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">$659.96</div>
-        <div class="result-sentence" id="sentence">Een vast bedrag van $100,000.00 tegen 5.00% per jaar, betaald over 20-jaren, levert $659.96 per maand op.</div>
+        <div class="result-sentence" id="sentence">Een eenmalig bedrag van $100,000.00 tegen 5.00% per jaar betaald over 20 jaren geeft $659.96 per maand.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,21 +134,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk met het afkoopbedrag als aandeel van het totale inkomen">
+      <div class="bar" role="img" id="bar" aria-label="Balk met het eenmalige bedrag als aandeel van het totale inkomen">
         <div class="seg-a" style="width:63.14%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Forfaitair bedrag: $100,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Rentegedeelte: $58,389.38</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Eenmalig bedrag: $100,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Rentedeel: $58,389.38</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Maandelijks inkomen</td><td class="num">$659.96</td></tr>
-            <tr><td>Maanden</td><td class="num">240</td></tr>
-            <tr><td>Forfaitair bedrag</td><td class="num">$100,000.00</td></tr>
+            <tr><td>Months</td><td class="num">240</td></tr>
+            <tr><td>Eenmalig bedrag</td><td class="num">$100,000.00</td></tr>
             <tr><td>Totaal inkomen</td><td class="num">$158,389.38</td></tr>
             <tr><td>Rentedeel</td><td class="num">$58,389.38</td></tr>
           </tbody>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Geld, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "lijfrente", "chart": "lijfrente", "tests": [{"label": "Forfaitair bedrag $100,000.00 tegen 5% over 20-jaren", "inputs": {"p": "100000", "r": "5", "y": "20"}, "expect": "$659.96"}, {"label": "Cheque zonder rente: $120,000.00 tegen 0% over 10-jaren", "inputs": {"p": "120000", "r": "0", "y": "10"}, "expect": "$1,000.00"}, {"label": "Forfaitair bedrag $50,000.00 tegen 4% over 10-jaren", "inputs": {"p": "50000", "r": "4", "y": "10"}, "expect": "$506.23"}, {"label": "Forfaitair bedrag $250,000.00 tegen 6% over 25-jaren", "inputs": {"p": "250000", "r": "6", "y": "25"}, "expect": "$1,610.75"}, {"label": "Lege invoer: het forfaitaire vak blijft leeg", "inputs": {"p": "", "r": "5", "y": "20"}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}], "fields": ["p", "r", "y"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "annuity", "chart": "lijfrente", "tests": [{"label": "Forfaitair bedrag $100,000.00 tegen 5% over 20-jaren", "inputs": {"p": "100000", "r": "5", "y": "20"}, "expect": "$659.96"}, {"label": "Cheque zonder rente: $120,000.00 tegen 0% over 10-jaren", "inputs": {"p": "120000", "r": "0", "y": "10"}, "expect": "$1,000.00"}, {"label": "Forfaitair bedrag $50,000.00 tegen 4% over 10-jaren", "inputs": {"p": "50000", "r": "4", "y": "10"}, "expect": "$506.23"}, {"label": "Forfaitair bedrag $250,000.00 tegen 6% over 25-jaren", "inputs": {"p": "250000", "r": "6", "y": "25"}, "expect": "$1,610.75"}, {"label": "Lege invoer: het forfaitaire vak blijft leeg", "inputs": {"p": "", "r": "5", "y": "20"}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}], "fields": ["p", "r", "y"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -104,8 +104,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>تم التحقق ✓</div>
         <div class="result-label">النتيجة</div>
-        <div class="result" id="result">القرض أ يكلف $553.88 أكثر في إجمالي الفائدة</div>
-        <div class="result-sentence" id="sentence">القرض أ: $386.66 شهريًا، فائدة $3,199.36. القرض ب: $377.42 شهريًا، فائدة $2,645.48.</div>
+        <div class="result" id="result">القرض أ يكلف $553.88 أكثر في الفائدة الإجمالية</div>
+        <div class="result-sentence" id="sentence">القرض أ: $386.66 شهريًا، $3,199.36 فائدة. القرض ب: $377.42 شهريًا، $2,645.48 فائدة.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -158,12 +158,12 @@
           <thead><tr><th scope="col">جزء من مجموعك</th><th scope="col" class="num">القيمة</th></tr></thead>
           <tbody id="break-body">
             <tr><td>الدفعة الشهرية للقرض أ</td><td class="num">$386.66</td></tr>
-            <tr><td>إجمالي فائدة القرض أ</td><td class="num">$3,199.36</td></tr>
-            <tr><td>إجمالي ما دُفع للقرض أ</td><td class="num">$23,199.36</td></tr>
+            <tr><td>الفائدة الإجمالية للقرض أ</td><td class="num">$3,199.36</td></tr>
+            <tr><td>الإجمالي المدفوع للقرض أ</td><td class="num">$23,199.36</td></tr>
             <tr><td>الدفعة الشهرية للقرض ب</td><td class="num">$377.42</td></tr>
-            <tr><td>إجمالي فائدة القرض ب</td><td class="num">$2,645.48</td></tr>
-            <tr><td>إجمالي ما دُفع للقرض ب</td><td class="num">$22,645.48</td></tr>
-            <tr><td>الفرق في إجمالي الفائدة</td><td class="num">$553.88</td></tr>
+            <tr><td>الفائدة الإجمالية للقرض ب</td><td class="num">$2,645.48</td></tr>
+            <tr><td>الإجمالي المدفوع للقرض ب</td><td class="num">$22,645.48</td></tr>
+            <tr><td>الفرق في الفائدة الإجمالية</td><td class="num">$553.88</td></tr>
           </tbody>
         </table>
       </div>
@@ -245,7 +245,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>خطة هذه الأداة:</strong> صفحة واحدة فقط، في مركز المال، مبنية من القالب المشترك دون مكتبات ودون خادم. وعناصر الأمان التي تحتاج إلى خادم (تسجيل الدخول وقاعدة البيانات وقواعد كلمات المرور) غير قابلة للتطبيق — فهذه صفحة ثابتة بلا تسجيل دخول وبلا بيانات مخزنة.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "loan-comparison", "chart": "شريط", "tests": [{"label": "$20,000 بفائدة 6% مقابل $20,000 بفائدة 5%، وكلاهما لمدة 5 سنوات", "inputs": {"amount_a": "20000", "rate_a": "6", "years_a": "5", "amount_b": "20000", "rate_b": "5", "years_b": "5"}, "expect": "القرض أ يكلف $553.88 أكثر في إجمالي الفائدة"}, {"label": "$10,000 بفائدة 8% مقابل $10,000 بفائدة 7%، وكلاهما لمدة 3 سنوات", "inputs": {"amount_a": "10000", "rate_a": "8", "years_a": "3", "amount_b": "10000", "rate_b": "7", "years_b": "3"}, "expect": "القرض أ يكلف $165.34 أكثر في إجمالي الفائدة"}, {"label": "$15,000 بفائدة 4% مقابل $15,000 بفائدة 6%، وكلاهما لمدة 4 سنوات", "inputs": {"amount_a": "15000", "rate_a": "4", "years_a": "4", "amount_b": "15000", "rate_b": "6", "years_b": "4"}, "expect": "القرض أ يكلف $652.30 أقل في إجمالي الفائدة"}, {"label": "مدخلات فارغة: مبلغ القرض A تُرك فارغًا", "inputs": {"amount_a": "", "rate_a": "6", "years_a": "5", "amount_b": "20000", "rate_b": "5", "years_b": "5"}, "expect_state": "empty", "expect_text": "رسالة موجه، لا نتيجة، لا NaN"}, {"label": "قروض كبيرة جدًا: $999,999,999,999 بمعدل 6% مقابل 5%، 5 سنوات", "inputs": {"amount_a": "999999999999", "rate_a": "6", "years_a": "5", "amount_b": "999999999999", "rate_b": "5", "years_b": "5"}, "expect": "القرض أ يكلف $27,694,073,125.01 أكثر في إجمالي الفائدة"}], "fields": ["amount_a", "rate_a", "years_a", "amount_b", "rate_b", "years_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "loan-comparison", "chart": "شريط", "tests": [{"label": "$20,000 بفائدة 6% مقابل $20,000 بفائدة 5%، وكلاهما لمدة 5 سنوات", "inputs": {"amount_a": "20000", "rate_a": "6", "years_a": "5", "amount_b": "20000", "rate_b": "5", "years_b": "5"}, "expect": "القرض أ يكلف $553.88 أكثر في الفائدة الإجمالية"}, {"label": "$10,000 بفائدة 8% مقابل $10,000 بفائدة 7%، وكلاهما لمدة 3 سنوات", "inputs": {"amount_a": "10000", "rate_a": "8", "years_a": "3", "amount_b": "10000", "rate_b": "7", "years_b": "3"}, "expect": "القرض أ يكلف $165.34 أكثر في الفائدة الإجمالية"}, {"label": "$15,000 بفائدة 4% مقابل $15,000 بفائدة 6%، وكلاهما لمدة 4 سنوات", "inputs": {"amount_a": "15000", "rate_a": "4", "years_a": "4", "amount_b": "15000", "rate_b": "6", "years_b": "4"}, "expect": "القرض أ يكلف $652.30 أقل في الفائدة الإجمالية"}, {"label": "مدخلات فارغة: مبلغ القرض A تُرك فارغًا", "inputs": {"amount_a": "", "rate_a": "6", "years_a": "5", "amount_b": "20000", "rate_b": "5", "years_b": "5"}, "expect_state": "empty", "expect_text": "رسالة موجه، لا نتيجة، لا NaN"}, {"label": "قروض كبيرة جدًا: $999,999,999,999 بمعدل 6% مقابل 5%، 5 سنوات", "inputs": {"amount_a": "999999999999", "rate_a": "6", "years_a": "5", "amount_b": "999999999999", "rate_b": "5", "years_b": "5"}, "expect": "القرض أ يكلف $27,694,073,125.01 أكثر في الفائدة الإجمالية"}], "fields": ["amount_a", "rate_a", "years_a", "amount_b", "rate_b", "years_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">1.0000</div>
-        <div class="result-sentence" id="sentence">Arvolla 85.00, keskiarvolla 75.00 ja keskihajonnalla 10.00 z-pisteet ovat 1.0000.</div>
+        <div class="result-sentence" id="sentence">Arvo 85.00 keskiarvolla 75.00 ja keskihajonta 10.00 on z-piste 1.0000.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tuloksesi, piirrettynä</h2>
       <p>Tämä palkki ja taulukko piirretään yllä kirjoittamistasi luvuista. Muuta lukua, niin ne muuttuvat sen mukana.</p>
-      <div class="bar" role="img" id="bar" aria-label="Palkki näyttää z-pisteet asteikolla -3:sta +3:een">
+      <div class="bar" role="img" id="bar" aria-label="Palkki näyttää z-pisteen asteikolla -3:sta +3:een">
         <div class="seg-a" style="width:66.67%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Z-piste: 1.0000</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Z-pisteet: 1.0000</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Näytetään asteikolla -3:sta +3:een</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Osa laskustasi</th><th scope="col" class="num">Arvo</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Arvo</td><td class="num">85.00</td></tr>
-            <tr><td>Keskiarvo</td><td class="num">75.00</td></tr>
+            <tr><td>Value</td><td class="num">85.00</td></tr>
+            <tr><td>Mean</td><td class="num">75.00</td></tr>
             <tr><td>Keskihajonta</td><td class="num">10.00</td></tr>
             <tr><td>Ero keskiarvosta</td><td class="num">10.00</td></tr>
-            <tr><td>Z-piste</td><td class="num">1.0000</td></tr>
+            <tr><td>Z-score</td><td class="num">1.0000</td></tr>
           </tbody>
         </table>
       </div>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Matematiikka-keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "z-piste", "chart": "z-piste", "tests": [{"label": "Arvo 85, keskiarvo 75, keskihajonta 10", "inputs": {"v": "85", "m": "75", "s": "10"}, "expect": "1.0000"}, {"label": "Keskiarvon alapuolella: arvo 70, keskiarvo 75, keskihajonta 10", "inputs": {"v": "70", "m": "75", "s": "10"}, "expect": "-0.5000"}, {"label": "Keskiarvolla: arvo 75, keskiarvo 75, keskihajonta 10", "inputs": {"v": "75", "m": "75", "s": "10"}, "expect": "0.0000"}, {"label": "Arvo 100, keskiarvo 80, keskihajonta 5", "inputs": {"v": "100", "m": "80", "s": "5"}, "expect": "4.0000"}, {"label": "Nollatarkistus: keskihajonta on nolla", "inputs": {"v": "50", "m": "50", "s": "0"}, "expect_state": "nolla", "expect_text": "Selkeä viesti: nollalla ei voi jakaa"}], "fields": ["v", "m", "s"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "z-score", "chart": "z-piste", "tests": [{"label": "Arvo 85, keskiarvo 75, keskihajonta 10", "inputs": {"v": "85", "m": "75", "s": "10"}, "expect": "1.0000"}, {"label": "Keskiarvon alapuolella: arvo 70, keskiarvo 75, keskihajonta 10", "inputs": {"v": "70", "m": "75", "s": "10"}, "expect": "-0.5000"}, {"label": "Keskiarvolla: arvo 75, keskiarvo 75, keskihajonta 10", "inputs": {"v": "75", "m": "75", "s": "10"}, "expect": "0.0000"}, {"label": "Arvo 100, keskiarvo 80, keskihajonta 5", "inputs": {"v": "100", "m": "80", "s": "5"}, "expect": "4.0000"}, {"label": "Nollatarkistus: keskihajonta on nolla", "inputs": {"v": "50", "m": "50", "s": "0"}, "expect_state": "zero", "expect_text": "Selkeä viesti: nollalla ei voi jakaa"}], "fields": ["v", "m", "s"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

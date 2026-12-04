@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ellenőrizve ✓</div>
         <div class="result-label">Eredmény</div>
         <div class="result" id="result">12.50 nap</div>
-        <div class="result-sentence" id="sentence">260.00 munkanapból 130.00 ledolgozva 25.00 napos keretéből 12.50 napot szerzett meg.</div>
+        <div class="result-sentence" id="sentence">Ezzel: 130.00 -ból 260.00 ledolgozott munkanap, keresett 12.50 nap az Ön 25.00-napos juttatás.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,13 +133,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Az Ön eredménye, lerajzolva</h2>
       <p>Ez a sáv és táblázat a fent beírt számokból készül. Változtasson meg egy számot, és velük együtt változnak.</p>
-      <div class="bar" role="img" id="bar" aria-label="Sáv: a megszerzett napok az éves keretből">
+      <div class="bar" role="img" id="bar" aria-label="Sáv, amely a megszerzett napokat mutatja az éves kerethez képest">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Megszerzett napok: 12.50</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Még megszerzendő napok: 12.50</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Még megszerezhető napok: 12.50</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -149,7 +149,7 @@
             <tr><td>Ledolgozott munkanapok</td><td class="num">130.00</td></tr>
             <tr><td>Munkanapok az évben</td><td class="num">260.00</td></tr>
             <tr><td>Megszerzett napok (az Ön eredménye)</td><td class="num">12.50 nap</td></tr>
-            <tr><td>Még megszerzendő napok</td><td class="num">12.50 nap</td></tr>
+            <tr><td>Még megszerezhető napok</td><td class="num">12.50 nap</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Terv ehhez az eszközhöz:</strong> csak egy oldal, a Fizetés és Adó központban, a megosztott sablonból építve, könyvtárak és szerver nélkül. A szervert igénylő biztonsági tételek (bejelentkezés, adatbázis, jelszószabályok) N/A — ez egy statikus oldal bejelentkezés és tárolt adatok nélkül.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 nap, 260 napból 130 kész", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 nap"}, {"label": "20 nap, 260 napból 65 kész", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 nap"}, {"label": "28 nap, teljes év kész", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 nap"}, {"label": "Üres bevitel: keret üresen maradt", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Több ledolgozott nap, mint az évben", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "A ledolgozott napok nem lehetnek többek, mint az év munkanapjai."}], "fields": ["juttatás", "ledolgozott", "year_days"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 nap, 260 napból 130 kész", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 nap"}, {"label": "20 nap, 260 napból 65 kész", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 nap"}, {"label": "28 nap, teljes év kész", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 nap"}, {"label": "Üres bevitel: keret üresen maradt", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Több ledolgozott nap, mint az évben", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "A ledolgozott napok nem lehetnek többek, mint az év munkanapjai."}], "fields": ["allowance", "worked", "year_days"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

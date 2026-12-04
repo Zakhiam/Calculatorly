@@ -92,7 +92,7 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ελέγχθηκε ✓</div>
         <div class="result-label">Αποτέλεσμα</div>
-        <div class="result" id="result">$60.00 Ανά ώρα</div>
+        <div class="result" id="result">$60.00 ανά ώρα</div>
         <div class="result-sentence" id="sentence">Σε καλύπτει $72,000.00 για 1,200.00 χρεώσιμος ώρες, χρέωση $60.00 την ώρα.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
@@ -149,7 +149,7 @@
             <tr><td>Ετησίως επιχείρηση κόστη</td><td class="num">$12,000.00</td></tr>
             <tr><td>Ετησίως σύνολο σε καλύπτει</td><td class="num">$72,000.00</td></tr>
             <tr><td>Χρεώσιμος ώρες</td><td class="num">1,200.00</td></tr>
-            <tr><td>Ωριαία αμοιβή (το αποτέλεσμά σας)</td><td class="num">$60.00 Ανά ώρα</td></tr>
+            <tr><td>Ωριαία αμοιβή (το αποτέλεσμά σας)</td><td class="num">$60.00 ανά ώρα</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο μισθός και φόρος κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "$60,000 Εισόδημα, $12,000 κόστη, 1,200 ώρες", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 Ανά ώρα"}, {"label": "$80,000 Εισόδημα, $10,000 κόστη, 1,500 ώρες", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 Ανά ώρα"}, {"label": "$50,000 Εισόδημα, $5,000 κόστη, 1,000 ώρες", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 Ανά ώρα"}, {"label": "Κενός είσοδος: χρεώσιμος ώρες απομένει κενό", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "Κενός", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Μηδέν χρεώσιμος ώρες", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "Μηδέν", "expect_text": "Δεν μπορεί διαιρέστε από μηδέν."}], "fields": ["Μισθός", "Κόστη", "Ώρες"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "$60,000 Εισόδημα, $12,000 κόστη, 1,200 ώρες", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 ανά ώρα"}, {"label": "$80,000 Εισόδημα, $10,000 κόστη, 1,500 ώρες", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 ανά ώρα"}, {"label": "$50,000 Εισόδημα, $5,000 κόστη, 1,000 ώρες", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 ανά ώρα"}, {"label": "Κενός είσοδος: χρεώσιμος ώρες απομένει κενό", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "empty", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Μηδέν χρεώσιμος ώρες", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "zero", "expect_text": "Δεν μπορεί διαιρέστε από μηδέν."}], "fields": ["salary", "costs", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">36 vuotta, 4 kuukautta, 27 päivää</div>
-        <div class="result-sentence" id="sentence">Ikäsi on 36 vuotta, 4 kuukautta, 27 päivää — se on yhteensä 13,298 päivää.</div>
+        <div class="result-sentence" id="sentence">Ikäsi on 36 vuotta, 4 kuukautta, 27 päivää — that is 13,298 päivää yhteensä.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,7 +135,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Ikä: 36 vuotta, 4 kuukautta, 27 päivää</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Eletut päivät yhteensä: 13,298</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Päiviä eletty yhteensä: 13,298</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -144,7 +144,7 @@
             <tr><td>Ikä (tuloksesi)</td><td class="num">36 vuotta, 4 kuukautta, 27 päivää</td></tr>
             <tr><td>Kuukaudet yhteensä</td><td class="num">436</td></tr>
             <tr><td>Viikot yhteensä</td><td class="num">1,899</td></tr>
-            <tr><td>Päivät yhteensä</td><td class="num">13,298</td></tr>
+            <tr><td>Päivien kokonaismäärä</td><td class="num">13,298</td></tr>
           </tbody>
         </table>
       </div>
@@ -225,7 +225,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Päivämäärä ja aika -keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ikä", "chart": "bar-table", "tests": [{"label": "Ikä: syntynyt 15. kesäkuuta 1990, mitattu 11. marraskuuta 2026", "inputs": {"dob": "1990-06-15", "asof": "2026-11-11"}, "expect": "36 vuotta, 4 kuukautta, 27 päivää"}, {"label": "Ikä: syntynyt 1. tammikuuta 2000, mitattu 11. marraskuuta 2026", "inputs": {"dob": "2000-01-01", "asof": "2026-11-11"}, "expect": "26 vuotta, 10 kuukautta, 10 päivää"}, {"label": "Ikä: syntynyt 15. kesäkuuta 1990, mitattu 15. kesäkuuta 2026 (tarkka syntymäpäivä)", "inputs": {"dob": "1990-06-15", "asof": "2026-06-15"}, "expect": "36 vuotta, 0 kuukautta, 0 päivää"}, {"label": "Tyhjä syöte: syntymäpäivälaatikko jätetty tyhjäksi", "inputs": {"dob": "", "asof": "2026-11-11"}, "expect_state": "tyhjä", "expect_text": "Osavaltio: tyhjä"}, {"label": "Syntymäaika mittauspäivän jälkeen: syntynyt 2027, mitattu 2026", "inputs": {"dob": "2027-01-01", "asof": "2026-11-11"}, "expect_state": "virheellinen", "expect_text": "Syntymäaika mittauspäivän jälkeen, ei tulosta"}], "fields": ["dob", "asof"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "age", "chart": "bar-table", "tests": [{"label": "Ikä: syntynyt 15. kesäkuuta 1990, mitattu 11. marraskuuta 2026", "inputs": {"dob": "1990-06-15", "asof": "2026-11-11"}, "expect": "36 vuotta, 4 kuukautta, 27 päivää"}, {"label": "Ikä: syntynyt 1. tammikuuta 2000, mitattu 11. marraskuuta 2026", "inputs": {"dob": "2000-01-01", "asof": "2026-11-11"}, "expect": "26 vuotta, 10 kuukautta, 10 päivää"}, {"label": "Ikä: syntynyt 15. kesäkuuta 1990, mitattu 15. kesäkuuta 2026 (tarkka syntymäpäivä)", "inputs": {"dob": "1990-06-15", "asof": "2026-06-15"}, "expect": "36 vuotta, 0 kuukautta, 0 päivää"}, {"label": "Tyhjä syöte: syntymäpäivälaatikko jätetty tyhjäksi", "inputs": {"dob": "", "asof": "2026-11-11"}, "expect_state": "empty", "expect_text": "Osavaltio: tyhjä"}, {"label": "Syntymäaika mittauspäivän jälkeen: syntynyt 2027, mitattu 2026", "inputs": {"dob": "2027-01-01", "asof": "2026-11-11"}, "expect_state": "invalid", "expect_text": "Syntymäaika mittauspäivän jälkeen, ei tulosta"}], "fields": ["dob", "asof"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

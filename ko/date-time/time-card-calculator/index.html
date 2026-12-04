@@ -129,7 +129,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">37.50시간</div>
-        <div class="result-sentence" id="sentence">이번 주: 초과 근무 0시간을 포함해 총 37.50시간, 시간당 $25.00 — 급여 $937.50.</div>
+        <div class="result-sentence" id="sentence">이번 주: 37.50 포함한 총 시간 0.00 초과 근무 시간, $25.00 an hour — pay $937.50.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -182,11 +182,11 @@
         <table>
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>월요일</td><td class="num">7.50</td></tr>
-            <tr><td>화요일</td><td class="num">7.50</td></tr>
-            <tr><td>수요일</td><td class="num">7.50</td></tr>
-            <tr><td>목요일</td><td class="num">7.50</td></tr>
-            <tr><td>금요일</td><td class="num">7.50</td></tr>
+            <tr><td>Monday</td><td class="num">7.50</td></tr>
+            <tr><td>Tuesday</td><td class="num">7.50</td></tr>
+            <tr><td>Wednesday</td><td class="num">7.50</td></tr>
+            <tr><td>Thursday</td><td class="num">7.50</td></tr>
+            <tr><td>Friday</td><td class="num">7.50</td></tr>
             <tr><td>총 시간</td><td class="num">37.50</td></tr>
             <tr><td>초과 근무 시간</td><td class="num">0.00</td></tr>
             <tr><td>시간당 요금</td><td class="num">$25.00</td></tr>
@@ -270,7 +270,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 날짜 및 시간 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "타임카드", "chart": "타임카드", "tests": [{"label": "09:00-17:00, 30분 휴식, 시간당 $25.00", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect": "37.50시간"}, {"label": "08:00-18:00, 60분 휴식, 시간당 $20.00 (주말 초과근무)", "inputs": {"mon_in": "08:00", "mon_out": "18:00", "tue_in": "08:00", "tue_out": "18:00", "wed_in": "08:00", "wed_out": "18:00", "thu_in": "08:00", "thu_out": "18:00", "fri_in": "08:00", "fri_out": "18:00", "brk": "60", "rate": "20"}, "expect": "45시간"}, {"label": "짧은 날: 09:00-13:00, 휴식 시간 없음, 시간당 $15.00", "inputs": {"mon_in": "09:00", "mon_out": "13:00", "tue_in": "09:00", "tue_out": "13:00", "wed_in": "09:00", "wed_out": "13:00", "thu_in": "09:00", "thu_out": "13:00", "fri_in": "09:00", "fri_out": "13:00", "brk": "0", "rate": "15"}, "expect": "20시간"}, {"label": "제로페이: 09:00-17:00, 30분 휴식, 시간당 $0.00", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "0"}, "expect": "37.50시간"}, {"label": "월요일 출근 전 퇴근", "inputs": {"mon_in": "17:00", "mon_out": "09:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect_state": "오류", "expect_text": "명확한 메시지: 출근은 월요일 출근 이후에 이루어져야 합니다."}], "fields": ["월_인", "월_아웃", "tue_in", "tue_out", "wed_in", "wed_out", "t_in", "t_out", "fri_in", "fri_out", "brk", "비율"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time-card", "chart": "타임카드", "tests": [{"label": "09:00-17:00, 30분 휴식, 시간당 $25.00", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect": "37.50시간"}, {"label": "08:00-18:00, 60분 휴식, 시간당 $20.00 (주말 초과근무)", "inputs": {"mon_in": "08:00", "mon_out": "18:00", "tue_in": "08:00", "tue_out": "18:00", "wed_in": "08:00", "wed_out": "18:00", "thu_in": "08:00", "thu_out": "18:00", "fri_in": "08:00", "fri_out": "18:00", "brk": "60", "rate": "20"}, "expect": "45.00시간"}, {"label": "짧은 날: 09:00-13:00, 휴식 시간 없음, 시간당 $15.00", "inputs": {"mon_in": "09:00", "mon_out": "13:00", "tue_in": "09:00", "tue_out": "13:00", "wed_in": "09:00", "wed_out": "13:00", "thu_in": "09:00", "thu_out": "13:00", "fri_in": "09:00", "fri_out": "13:00", "brk": "0", "rate": "15"}, "expect": "20.00시간"}, {"label": "제로페이: 09:00-17:00, 30분 휴식, 시간당 $0.00", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "0"}, "expect": "37.50시간"}, {"label": "월요일 출근 전 퇴근", "inputs": {"mon_in": "17:00", "mon_out": "09:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect_state": "error", "expect_text": "명확한 메시지: 출근은 월요일 출근 이후에 이루어져야 합니다."}], "fields": ["mon_in", "mon_out", "tue_in", "tue_out", "wed_in", "wed_out", "thu_in", "thu_out", "fri_in", "fri_out", "brk", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

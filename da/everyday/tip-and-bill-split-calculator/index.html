@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">23.00</div>
-        <div class="result-sentence" id="sentence">Hver af de 3 personer betaler 23.00: regningen på 60.00 plus drikkepenge på 9.00 (15.00 %) er 69.00 i alt, i din egen valuta.</div>
+        <div class="result-sentence" id="sentence">Hver af 3 personer betaler 23.00: regningen på 60.00 plus drikkepenge på 9.00 (15.00%) er 69.00 i alt, i din egen valuta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -145,7 +145,7 @@
         <table>
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Regning</td><td class="num">60.00</td></tr>
+            <tr><td>Bill</td><td class="num">60.00</td></tr>
             <tr><td>Drikkepenge (15.00%)</td><td class="num">9.00</td></tr>
             <tr><td>Total at betale</td><td class="num">69.00</td></tr>
             <tr><td>Antal personer</td><td class="num">3</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Hverdags-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Regning på 60, 15 % drikkepenge, 3 personer", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Regning på 100, 20 % drikkepenge, 4 personer", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Regning på 45, ingen drikkepenge, 1 person", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Tomt input: regningsfeltet efterladt tomt", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "tom", "expect_text": "Stat: tom"}, {"label": "Nul personer: regning på 60, 15% drikkepenge, 0 personer", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "ugyldig", "expect_text": "Personer kan ikke være nul, intet resultat"}], "fields": ["regning", "drikkepenge", "personer"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Regning på 60, 15 % drikkepenge, 3 personer", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Regning på 100, 20 % drikkepenge, 4 personer", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Regning på 45, ingen drikkepenge, 1 person", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Tomt input: regningsfeltet efterladt tomt", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "empty", "expect_text": "Stat: tom"}, {"label": "Nul personer: regning på 60, 15% drikkepenge, 0 personer", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "Personer kan ikke være nul, intet resultat"}], "fields": ["bill", "tip", "people"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

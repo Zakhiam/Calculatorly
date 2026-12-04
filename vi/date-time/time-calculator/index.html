@@ -141,19 +141,19 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị 8 giờ 15 phút trên một ngày đầy đủ">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị 8 giờ 15 phút trên cả ngày">
         <div class="seg-a" style="width:34.38%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Thời gian giữa hai thời điểm: 8 giờ 15 phút</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Thời gian giữa hai giờ: 8 giờ 15 phút</span></span>
         <span><span class="swatch b"></span><span id="legend-b">09:30 cộng 2 giờ 30 phút: 12:00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Phần của phép tính của bạn</th><th scope="col" class="num">Giá trị</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Thời gian giữa hai thời điểm (kết quả của bạn)</td><td class="num">8 giờ 15 phút</td></tr>
+            <tr><td>Thời gian giữa hai giờ (kết quả của bạn)</td><td class="num">8 giờ 15 phút</td></tr>
             <tr><td>09:30 cộng 2 giờ 30 phút</td><td class="num">12:00</td></tr>
             <tr><td>09:30 trừ 2 giờ 30 phút</td><td class="num">07:00</td></tr>
           </tbody>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Ngày và giờ, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "thời gian", "chart": "bar-table", "tests": [{"label": "Thời gian giữa 09:30 và 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "Thêm"}, "expect": "8 giờ 15 phút"}, {"label": "Ca đêm: thời gian giữa 22:00 và 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "Thêm"}, "expect": "8 giờ 30 phút"}, {"label": "Cùng thời gian hai lần: 12:00 đến 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "trừ"}, "expect": "0 giờ 0 phút"}, {"label": "Nhập trống: ô thời gian bắt đầu bị bỏ trống", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "Thêm"}, "expect_state": "trống", "expect_text": "Tiểu bang: trống"}, {"label": "Ngoài khoảng: 75 phút cần cộng", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "Thêm"}, "expect_state": "không hợp lệ", "expect_text": "Phút trên 59, không có kết quả"}], "fields": ["bắt đầu", "kết thúc", "giờ", "phút", "hướng"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "Thời gian giữa 09:30 và 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect": "8 giờ 15 phút"}, {"label": "Ca đêm: thời gian giữa 22:00 và 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "add"}, "expect": "8 giờ 30 phút"}, {"label": "Cùng thời gian hai lần: 12:00 đến 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 giờ 0 phút"}, {"label": "Nhập trống: ô thời gian bắt đầu bị bỏ trống", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect_state": "empty", "expect_text": "Tiểu bang: trống"}, {"label": "Ngoài khoảng: 75 phút cần cộng", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "add"}, "expect_state": "invalid", "expect_text": "Phút trên 59, không có kết quả"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

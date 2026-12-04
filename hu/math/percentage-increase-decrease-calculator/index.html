@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ellenőrizve ✓</div>
         <div class="result-label">Eredmény</div>
         <div class="result" id="result">+25.00%</div>
-        <div class="result-sentence" id="sentence">80.00-ról 100.00-ra 25.00% növekedés.</div>
+        <div class="result-sentence" id="sentence">Ettől: 80.00 -hoz 100.00 növekedés -ból 25.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,13 +130,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Az Ön eredménye, lerajzolva</h2>
       <p>Ez a sáv és táblázat a fent beírt számokból készül. Változtasson meg egy számot, és velük együtt változnak.</p>
-      <div class="bar" role="img" id="bar" aria-label="Sáv: az új 100.00 érték a régi 80.00 értékkel szemben">
+      <div class="bar" role="img" id="bar" aria-label="Sáv, amely az új értéket mutatja: 100.00 a régi értékhez képest 80.00">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Új érték: 100.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">A két érték közül a nagyobbhoz mérve</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">A két érték közül a nagyobbhoz viszonyítva</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -145,7 +145,7 @@
             <tr><td>Régi érték</td><td class="num">80.00</td></tr>
             <tr><td>Új érték</td><td class="num">100.00</td></tr>
             <tr><td>Különbség (100.00 − 80.00)</td><td class="num">20.00</td></tr>
-            <tr><td>Változás (az Ön eredménye)</td><td class="num">+25.00%</td></tr>
+            <tr><td>Visszajáró (az Ön eredménye)</td><td class="num">+25.00%</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Terv ehhez az eszközhöz:</strong> csak egy oldal, a Matematika központban, a megosztott sablonból építve, könyvtárak és szerver nélkül. A szervert igénylő biztonsági tételek (bejelentkezés, adatbázis, jelszószabályok) N/A — ez egy statikus oldal bejelentkezés és tárolt adatok nélkül.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "percentage-increase-decrease", "chart": "változás", "tests": [{"label": "Változás 80-ról 100-ra", "a": "80", "b": "100", "expect": "+25.00% növekedés"}, {"label": "Változás 100-ról 80-ra", "a": "100", "b": "80", "expect": "-20.00% csökkenés"}, {"label": "Változás nélküli ellenőrzés: 60-ról 60-ra", "a": "60", "b": "60", "expect": "+0.00% nincs változás"}, {"label": "Nulla ellenőrzés: változás 0-ról 50-re", "a": "0", "b": "50", "expect_state": "nulla", "expect_text": "Egyértelmű „nullával nem lehet osztani” üzenet"}, {"label": "Üres bevitel: a régi érték mező üresen maradt", "a": "", "b": "100", "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}], "fields": ["a", "b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "percentage-increase-decrease", "chart": "változás", "tests": [{"label": "Változás 80-ról 100-ra", "a": "80", "b": "100", "expect": "+25.00% növekedés"}, {"label": "Változás 100-ról 80-ra", "a": "100", "b": "80", "expect": "-20.00% csökkenés"}, {"label": "Változás nélküli ellenőrzés: 60-ról 60-ra", "a": "60", "b": "60", "expect": "+0.00% nincs változás"}, {"label": "Nulla ellenőrzés: változás 0-ról 50-re", "a": "0", "b": "50", "expect_state": "zero", "expect_text": "Egyértelmű „nullával nem lehet osztani” üzenet"}, {"label": "Üres bevitel: a régi érték mező üresen maradt", "a": "", "b": "100", "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}], "fields": ["a", "b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

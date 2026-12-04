@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">$111.78</div>
-        <div class="result-sentence" id="sentence">После скидки $10.00, налога $7.20 и чаевых $14.58 итог составляет $111.78.</div>
+        <div class="result-sentence" id="sentence">После $10.00 скидка, $7.20 налог и $14.58 чаевых, итог — $111.78.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -152,8 +152,8 @@
             <tr><td>Цена до скидки</td><td class="num">$100.00</td></tr>
             <tr><td>Скидка (10.00%)</td><td class="num">−$10.00</td></tr>
             <tr><td>Цена после скидки</td><td class="num">$90.00</td></tr>
-            <tr><td>Налог</td><td class="num">$7.20</td></tr>
-            <tr><td>Чаевые</td><td class="num">$14.58</td></tr>
+            <tr><td>Tax</td><td class="num">$7.20</td></tr>
+            <tr><td>Tip</td><td class="num">$14.58</td></tr>
             <tr><td>Итоговая сумма (ваш результат)</td><td class="num">$111.78</td></tr>
           </tbody>
         </table>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Повседневное», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "полоса", "tests": [{"label": "$100 со скидкой 10%, налогом 8% и чаевыми 15%", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "$50 без скидки, налог 20%, чаевые 10%", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "$80 со скидкой 25%, без налога, без чаевых", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "Пустой ввод: поле цены не заполнено", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большая цена: $999,999,999,999 с 10%, 8%, 15%", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["price", "discount", "tax", "tip"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "полоса", "tests": [{"label": "$100 со скидкой 10%, налогом 8% и чаевыми 15%", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "$50 без скидки, налог 20%, чаевые 10%", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "$80 со скидкой 25%, без налога, без чаевых", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "Пустой ввод: поле цены не заполнено", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большая цена: $999,999,999,999 с 10%, 8%, 15%", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["price", "discount", "tax", "tip"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

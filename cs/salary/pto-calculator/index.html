@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">12.50 dne</div>
-        <div class="result-sentence" id="sentence">S 130.00 ze 260.00 odpracovaných dnů jste získali 12.50 dnů ze svého 25.00denního nároku.</div>
+        <div class="result-sentence" id="sentence">S 130.00 z 260.00 odpracovaných pracovních dnů, vydělali jste 12.50 dnů z vašeho 25.00-denní příspěvek.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující získané dny z ročního nároku">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující získané dny z ročního nároku">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Získané dny: 12.50</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Dny, které zbývá získat: 12.50</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Dny, které ještě zbývá získat: 12.50</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Roční nárok</td><td class="num">25.00 dne</td></tr>
+            <tr><td>Roční příspěvek</td><td class="num">25.00 dnů</td></tr>
             <tr><td>Odpracované pracovní dny</td><td class="num">130.00</td></tr>
             <tr><td>Pracovní dny v roce</td><td class="num">260.00</td></tr>
-            <tr><td>Získané dny (váš výsledek)</td><td class="num">12.50 dne</td></tr>
-            <tr><td>Dny, které zbývá získat</td><td class="num">12.50 dne</td></tr>
+            <tr><td>Získané dny (váš výsledek)</td><td class="num">12.50 dnů</td></tr>
+            <tr><td>Dny, které ještě zbývá získat</td><td class="num">12.50 dnů</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Mzda a daně, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 dnů, hotovo 130 z 260 dnů", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 dne"}, {"label": "20 dnů, hotovo 65 z 260 dnů", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 dne"}, {"label": "28 dnů, celý rok hotov", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 dne"}, {"label": "Prázdný vstup: nárok nevyplněn", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Více odpracovaných dnů než je v roce", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "Odpracované dny nemohou být více než pracovní dny v roce."}], "fields": ["příspěvek", "worked", "year_days"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 dnů, hotovo 130 z 260 dnů", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 dne"}, {"label": "20 dnů, hotovo 65 z 260 dnů", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 dne"}, {"label": "28 dnů, celý rok hotov", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 dne"}, {"label": "Prázdný vstup: nárok nevyplněn", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Více odpracovaných dnů než je v roce", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "Odpracované dny nemohou být více než pracovní dny v roce."}], "fields": ["allowance", "worked", "year_days"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

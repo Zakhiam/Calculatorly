@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">30 días</div>
-        <div class="result-sentence" id="sentence">Hay 30 días entre el 11 de noviembre de 2026 y el 11 de diciembre de 2026. 30 días después del 11 de noviembre de 2026 es el 11 de diciembre de 2026.</div>
+        <div class="result-sentence" id="sentence">Hay 30 días entre 11 November 2026 y 11 December 2026. 30 días después de 11 November 2026 es 11 December 2026.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,21 +137,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tu resultado, dibujado</h2>
       <p>Esta barra y esta tabla se dibujan a partir de los números que escribiste arriba. Cambia un número y cambian con él.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra que muestra 30 días en una escala de un año">
+      <div class="bar" role="img" id="bar" aria-label="Barra que muestra 30 días en una escala hasta un año">
         <div class="seg-a" style="width:8.22%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Días entre las fechas: 30 días</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">30 días después del 11 de noviembre de 2026: 11 de diciembre de 2026</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">30 días después de 11 November 2026: 11 December 2026</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte de tu suma</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Días entre las dos fechas (tu resultado)</td><td class="num">30 días</td></tr>
-            <tr><td>30 días después del 11 de noviembre de 2026</td><td class="num">11 de diciembre de 2026</td></tr>
-            <tr><td>30 días antes del 11 de noviembre de 2026</td><td class="num">12 de octubre de 2026</td></tr>
+            <tr><td>30 días después de 11 November 2026</td><td class="num">11 December 2026</td></tr>
+            <tr><td>30 días antes de 11 November 2026</td><td class="num">12 October 2026</td></tr>
           </tbody>
         </table>
       </div>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de fecha y hora, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fecha", "chart": "bar-table", "tests": [{"label": "Días entre el 11 de noviembre de 2026 y el 11 de diciembre de 2026", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "30", "direction": "después"}, "expect": "30 días"}, {"label": "Días entre el 1 de enero de 2026 y el 31 de enero de 2026", "inputs": {"start": "2026-01-01", "second": "2026-01-31", "days": "30", "direction": "después"}, "expect": "30 días"}, {"label": "Año bisiesto: días entre el 28 de febrero de 2024 y el 1 de marzo de 2024", "inputs": {"start": "2024-02-28", "second": "2024-03-01", "days": "2", "direction": "después"}, "expect": "2 días"}, {"label": "Entrada vacía: la casilla de primera fecha en blanco", "inputs": {"start": "", "second": "2026-12-11", "days": "30", "direction": "después"}, "expect_state": "vacío", "expect_text": "Estado: vacío"}, {"label": "Demasiados días: 40,000 días para añadir", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "40000", "direction": "después"}, "expect_state": "invalid", "expect_text": "Días por encima del límite, sin resultado"}], "fields": ["start", "second", "días", "dirección"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "date", "chart": "bar-table", "tests": [{"label": "Días entre el 11 de noviembre de 2026 y el 11 de diciembre de 2026", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "30", "direction": "after"}, "expect": "30 días"}, {"label": "Días entre el 1 de enero de 2026 y el 31 de enero de 2026", "inputs": {"start": "2026-01-01", "second": "2026-01-31", "days": "30", "direction": "after"}, "expect": "30 días"}, {"label": "Año bisiesto: días entre el 28 de febrero de 2024 y el 1 de marzo de 2024", "inputs": {"start": "2024-02-28", "second": "2024-03-01", "days": "2", "direction": "after"}, "expect": "2 días"}, {"label": "Entrada vacía: la casilla de primera fecha en blanco", "inputs": {"start": "", "second": "2026-12-11", "days": "30", "direction": "after"}, "expect_state": "empty", "expect_text": "Estado: vacío"}, {"label": "Demasiados días: 40,000 días para añadir", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "40000", "direction": "after"}, "expect_state": "invalid", "expect_text": "Días por encima del límite, sin resultado"}], "fields": ["start", "second", "days", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

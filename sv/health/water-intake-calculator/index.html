@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">2.9 liter</div>
-        <div class="result-sentence" id="sentence">Vid 70.00 kg och 1.00 aktiva timmar, sikta på 2.9 liter vatten om dagen. Det här är bara en allmän vägledning, inte medicinsk rådgivning.</div>
+        <div class="result-sentence" id="sentence">Vid 70.00 kg med 1.00 aktiva timmar, sikta på 2.9 liter vatten om dagen. Detta är bara en allmän vägledning, inte medicinsk rådgivning.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,7 +135,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Dagligt intag: 2.9 liter</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Guide: högst cirka 4 liter om dagen</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Vägledning: högst cirka 4 liter om dagen</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i hälso- och träningshubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 aktiv timme", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 liter"}, {"label": "80 kg, ingen aktivitet", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 liter"}, {"label": "60 kg, 2 aktiva timmar", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 liter"}, {"label": "Tom inmatning: vikten lämnas tom", "inputs": {"weight": "", "activity": "1"}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Vikt under intervallet: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "Vikten måste vara mellan 20 och 300 kg."}], "fields": ["weight", "aktivitet"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 aktiv timme", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 liter"}, {"label": "80 kg, ingen aktivitet", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 liter"}, {"label": "60 kg, 2 aktiva timmar", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 liter"}, {"label": "Tom inmatning: vikten lämnas tom", "inputs": {"weight": "", "activity": "1"}, "expect_state": "empty", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Vikt under intervallet: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "Vikten måste vara mellan 20 och 300 kg."}], "fields": ["weight", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

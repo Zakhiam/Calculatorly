@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">0.99 m³</div>
-        <div class="result-sentence" id="sentence">La losa necesita 0.99 m³ de hormigón con el desperdicio incluido, que son 80 sacos de 25 kg y pesa 2,376.00 kg.</div>
+        <div class="result-sentence" id="sentence">La losa necesita 0.99 m³ de hormigón con el desperdicio incluido, que son 80 bolsas de 25 kg y pesa 2,376.00 kg.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tu resultado, dibujado</h2>
       <p>Esta barra y esta tabla se dibujan a partir de los números que escribiste arriba. Cambia un número y cambian con él.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra que muestra el volumen a pedir de 5 metros cúbicos">
+      <div class="bar" role="img" id="bar" aria-label="Barra que muestra el volumen a pedir sobre 5 metros cúbicos">
         <div class="seg-a" style="width:19.8%"></div>
         <div class="seg-b"></div>
       </div>
@@ -151,7 +151,7 @@
           <tbody id="break-body">
             <tr><td>Volumen sin desperdicio</td><td class="num">0.90 m³</td></tr>
             <tr><td>Volumen con desperdicio (tu resultado)</td><td class="num">0.99 m³</td></tr>
-            <tr><td>Se necesitan sacos de 25 kg</td><td class="num">80</td></tr>
+            <tr><td>bolsas de 25 kg necesarias</td><td class="num">80</td></tr>
             <tr><td>Peso del hormigón</td><td class="num">2,376.00 kg</td></tr>
           </tbody>
         </table>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de hogar y bricolaje, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "concrete", "chart": "bar-table", "tests": [{"label": "3 m por 2 m, 0.15 m de profundidad, 10% de desperdicio", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m por 1 m, 0.10 m de profundidad, sin desperdicio", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m por 4 m, 0.20 m de profundidad, 5% de desperdicio", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "Entrada vacía: longitud en blanco", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "vacío", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Desperdicio por encima del 100%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "El desperdicio debe estar entre el 0% y el 100%."}], "fields": ["length", "width", "profundidad", "waste"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "concrete", "chart": "bar-table", "tests": [{"label": "3 m por 2 m, 0.15 m de profundidad, 10% de desperdicio", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m por 1 m, 0.10 m de profundidad, sin desperdicio", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m por 4 m, 0.20 m de profundidad, 5% de desperdicio", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "Entrada vacía: longitud en blanco", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "empty", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Desperdicio por encima del 100%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "El desperdicio debe estar entre el 0% y el 100%."}], "fields": ["length", "width", "depth", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

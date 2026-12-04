@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Disemak ✓</div>
         <div class="result-label">Keputusan</div>
         <div class="result" id="result">4 hari bekerja</div>
-        <div class="result-sentence" id="sentence">Dari 2 November 2026 hingga 6 November 2026 terdapat 5 hari perniagaan, dan dengan 1 cuti umum ditolak terdapat 4 hari bekerja.</div>
+        <div class="result-sentence" id="sentence">Dari 2 November 2026 kepada 6 November 2026 terdapat 5 hari perniagaan, dan dengan 1 cuti umum ditolak terdapat 4 hari bekerja.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,13 +133,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Keputusan anda, dilukis</h2>
       <p>Bar dan jadual ini dilukis daripada nombor yang anda taip di atas. Ubah nombor dan ia berubah bersamanya.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar menunjukkan hari bekerja daripada hari bekerja">
+      <div class="bar" role="img" id="bar" aria-label="Bar menunjukkan hari bekerja daripada hari perniagaan">
         <div class="seg-a" style="width:80%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Hari bekerja: 4</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Hari bekerja sebelum cuti: 5</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Hari perniagaan sebelum cuti: 5</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -149,7 +149,7 @@
             <tr><td>Tarikh akhir</td><td class="num">6 November 2026</td></tr>
             <tr><td>Jumlah hari (kedua-dua hujung dikira)</td><td class="num">5</td></tr>
             <tr><td>Hari hujung minggu</td><td class="num">0</td></tr>
-            <tr><td>Hari bekerja</td><td class="num">5</td></tr>
+            <tr><td>Hari perniagaan</td><td class="num">5</td></tr>
             <tr><td>Cuti umum</td><td class="num">1</td></tr>
             <tr><td>Hari bekerja (keputusan anda)</td><td class="num">4</td></tr>
           </tbody>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Tarikh dan Masa, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "working-days-between", "chart": "bar-table", "tests": [{"label": "2 hingga 6 November 2026, 1 cuti", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "1"}, "expect": "4 hari bekerja"}, {"label": "2 hingga 6 November 2026, tiada cuti", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "0"}, "expect": "5 hari bekerja"}, {"label": "Sabtu 7 hingga Ahad 8 November 2026, tiada cuti", "inputs": {"start": "2026-11-07", "end": "2026-11-08", "holidays": "0"}, "expect": "0 hari bekerja"}, {"label": "Input kosong: tarikh akhir dibiarkan kosong", "inputs": {"start": "2026-11-02", "end": "", "holidays": "1"}, "expect_state": "kosong", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Lebih banyak cuti daripada hari perniagaan", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "9"}, "expect_state": "julat", "expect_text": "Cuti tidak boleh melebihi hari perniagaan dalam julat."}], "fields": ["mula", "akhir", "cuti"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "working-days-between", "chart": "bar-table", "tests": [{"label": "2 hingga 6 November 2026, 1 cuti", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "1"}, "expect": "4 hari bekerja"}, {"label": "2 hingga 6 November 2026, tiada cuti", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "0"}, "expect": "5 hari bekerja"}, {"label": "Sabtu 7 hingga Ahad 8 November 2026, tiada cuti", "inputs": {"start": "2026-11-07", "end": "2026-11-08", "holidays": "0"}, "expect": "0 hari bekerja"}, {"label": "Input kosong: tarikh akhir dibiarkan kosong", "inputs": {"start": "2026-11-02", "end": "", "holidays": "1"}, "expect_state": "empty", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Lebih banyak cuti daripada hari perniagaan", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "9"}, "expect_state": "range", "expect_text": "Cuti tidak boleh melebihi hari perniagaan dalam julat."}], "fields": ["start", "end", "holidays"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

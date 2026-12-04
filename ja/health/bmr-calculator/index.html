@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">1,649</div>
-        <div class="result-sentence" id="sentence">基礎代謝率（BMR）は、1日約1,649カロリーです。体が完全に安静時に消費するものです。動きや運動は、それに加えてさらに消費します。</div>
+        <div class="result-sentence" id="sentence">基礎代謝率（BMR）は約 1,649 calories a day — what your body burns at complete rest. Moving around and exercise burn more on top of this.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,22 +137,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：3,000を目盛りとしてBMR 1,649">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：BMR 1,649 3,000段階の目盛りで">
         <div class="seg-a" style="width:54.97%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">BMR：1日1,649カロリー</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">軽い活動での1日の必要量：2,267カロリー</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">BMR： 1,649 1日のカロリー</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">軽い活動での1日の必要量： 2,267 カロリー</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>安静時のBMR（あなたの結果）</td><td class="num">1日1,649カロリー</td></tr>
-            <tr><td>1日の必要量、ほとんど運動なし（BMR × 1.2）</td><td class="num">1日1,979カロリー</td></tr>
-            <tr><td>1日の必要量、軽い運動（BMR × 1.375）</td><td class="num">1日2,267カロリー</td></tr>
-            <tr><td>1日の必要量、適度な運動（BMR × 1.55）</td><td class="num">1日2,556カロリー</td></tr>
+            <tr><td>安静時のBMR（あなたの結果）</td><td class="num">1,649 1日のカロリー</td></tr>
+            <tr><td>Daily need, little exercise (BMR × 1.2)</td><td class="num">1,979 1日のカロリー</td></tr>
+            <tr><td>Daily need, light exercise (BMR × 1.375)</td><td class="num">2,267 1日のカロリー</td></tr>
+            <tr><td>Daily need, moderate exercise (BMR × 1.55)</td><td class="num">2,556 1日のカロリー</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 健康とフィットネスのハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "bmr", "chart": "bar-table", "tests": [{"label": "BMR：男性、30歳、70 kg、175 cm", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "male"}, "expect": "1,649"}, {"label": "BMR：女性、25歳、60 kg、165 cm", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "女性"}, "expect": "1,345"}, {"label": "BMR：男性、45歳、90 kg、180 cm", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "male"}, "expect": "1,805"}, {"label": "空の入力：体重の欄が空欄です", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "male"}, "expect_state": "空", "expect_text": "州：空欄"}, {"label": "範囲外です。体重500 kg", "inputs": {"weight": "500", "height": "175", "age": "30", "sex": "male"}, "expect_state": "invalid", "expect_text": "体重が範囲外で、結果なし"}], "fields": ["weight", "身長", "年齢", "sex"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "bmr", "chart": "bar-table", "tests": [{"label": "BMR：男性、30歳、70 kg、175 cm", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "male"}, "expect": "1,649"}, {"label": "BMR：女性、25歳、60 kg、165 cm", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "female"}, "expect": "1,345"}, {"label": "BMR：男性、45歳、90 kg、180 cm", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "male"}, "expect": "1,805"}, {"label": "空の入力：体重の欄が空欄です", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "male"}, "expect_state": "empty", "expect_text": "州：空欄"}, {"label": "範囲外です。体重500 kg", "inputs": {"weight": "500", "height": "175", "age": "30", "sex": "male"}, "expect_state": "invalid", "expect_text": "体重が範囲外で、結果なし"}], "fields": ["weight", "height", "age", "sex"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

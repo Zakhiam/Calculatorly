@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">$50,390.00</div>
-        <div class="result-sentence" id="sentence">귀하의 실제 급여는 연방 소득세와 FICA를 공제한 급여 $60,000.00에서 연간 $50,390.00(월 $4,199.17)입니다. 주세는 포함되지 않습니다.</div>
+        <div class="result-sentence" id="sentence">귀하의 실손 급여는 다음과 같습니다. $50,390.00 일년 ($4,199.17 한 달) 월급에서 $60,000.00 연방 소득세 및 FICA 이후. 주세는 포함되지 않습니다.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,13 +134,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="급여 $60,000.00 중 실손 급여 $50,390.00를 보여주는 막대">
+      <div class="bar" role="img" id="bar" aria-label="집에서 받을 수 있는 급여를 보여주는 바 $50,390.00 월급에서 $60,000.00">
         <div class="seg-a" style="width:83.98%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">실비: $50,390.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">세금 및 FICA 제거: $9,610.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">집에 가져가는 급여: $50,390.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">세금 및 FICA 폐지: $9,610.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 급여 및 세금 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "집에 가져가서 돈을 지불하세요", "chart": "바 테이블", "tests": [{"label": "자가수당: 2026년에 단일 신고자 $60,000", "inputs": {"salary": "60000", "status": "싱글"}, "expect": "$50,390.00"}, {"label": "자가수당: 2026년에 $30,000의 단일 신고자", "inputs": {"salary": "30000", "status": "싱글"}, "expect": "$26,285.00"}, {"label": "실비: 2026년에 부부 공동으로 $100,000 신고", "inputs": {"salary": "100000", "status": "MFJ"}, "expect": "$84,710.00"}, {"label": "빈 입력: 급여 상자가 비어 있습니다.", "inputs": {"salary": "", "status": "싱글"}, "expect_state": "비어 있음", "expect_text": "상태: 비어 있음"}, {"label": "매우 큰 가치: 2026년에 단일 신고자 $999,999,999,999", "inputs": {"salary": "999999999999", "status": "싱글"}, "expect": "$606,500,040,360.14"}], "fields": ["급여", "상태"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-us", "chart": "바 테이블", "tests": [{"label": "자가수당: 2026년에 단일 신고자 $60,000", "inputs": {"salary": "60000", "status": "single"}, "expect": "$50,390.00"}, {"label": "자가수당: 2026년에 $30,000의 단일 신고자", "inputs": {"salary": "30000", "status": "single"}, "expect": "$26,285.00"}, {"label": "실비: 2026년에 부부 공동으로 $100,000 신고", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$84,710.00"}, {"label": "빈 입력: 급여 상자가 비어 있습니다.", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "상태: 비어 있음"}, {"label": "매우 큰 가치: 2026년에 단일 신고자 $999,999,999,999", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$606,500,040,360.14"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

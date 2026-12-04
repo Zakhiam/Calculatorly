@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ellenőrizve ✓</div>
         <div class="result-label">Eredmény</div>
         <div class="result" id="result">1,647.01</div>
-        <div class="result-sentence" id="sentence">1,000.00 10 év alatt 1,647.01-re nő évi 5.00%-kal, évente 12-szer tőkésítve, az Ön pénznemében.</div>
+        <div class="result-sentence" id="sentence">1,000.00 erre nő: 1,647.01 -ban 10 év ekkor 5.00% évente, kamatos kamattal 12 alkalommal évente, saját pénznemben.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,22 +137,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Az Ön eredménye, lerajzolva</h2>
       <p>Ez a sáv és táblázat a fent beírt számokból készül. Változtasson meg egy számot, és velük együtt változnak.</p>
-      <div class="bar" role="img" id="bar" aria-label="Sáv: megkeresett kamat 647.01 az 1,647.01 jövőbeli értékből">
+      <div class="bar" role="img" id="bar" aria-label="Sáv, amely a megkeresett kamatot mutatja: 647.01 a jövőbeli értékből 1,647.01">
         <div class="seg-a" style="width:39.28%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Megszerzett kamat: 647.01</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Kezdőösszeg: 1,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Megkeresett kamat: 647.01</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Kiinduló összeg: 1,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Az összeg része</th><th scope="col" class="num">Érték</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Kezdőösszeg</td><td class="num">1,000.00</td></tr>
-            <tr><td>Megszerzett kamat</td><td class="num">647.01</td></tr>
+            <tr><td>Kiinduló összeg</td><td class="num">1,000.00</td></tr>
+            <tr><td>Megkeresett kamat</td><td class="num">647.01</td></tr>
             <tr><td>Jövőbeli érték (az Ön eredménye)</td><td class="num">1,647.01</td></tr>
-            <tr><td>Tényleges éves kamatláb</td><td class="num">5.12%</td></tr>
+            <tr><td>Effektív éves kamatláb</td><td class="num">5.12%</td></tr>
           </tbody>
         </table>
       </div>
@@ -194,6 +194,9 @@
         <li><a href="/hu/money/simple-interest-calculator/">Egyszerű Kamat Kalkulátor<span class="d">Számolja ki az egyszerű kamatot egy összegre az idő múlásával.</span><span class="u mono">calculatorly.online/money/simple-interest-calculator/</span></a></li>
         <li><a href="/hu/money/savings-goal-calculator/">Megtakarítási Cél Kalkulátor<span class="d">Számolja ki, mennyit takarítson meg havonta, hogy elérjen egy célt.</span><span class="u mono">calculatorly.online/money/savings-goal-calculator/</span></a></li>
         <li><a href="/hu/money/retirement-calculator/">Nyugdíj Kalkulátor<span class="d">Számolja ki, mennyit érhet a nyugdíj-megtakarítása.</span><span class="u mono">calculatorly.online/money/retirement-calculator/</span></a></li>
+        <li><a href="/hu/money/iul-compound-interest-calculator/">IUL kamatos kamat kalkulátor<span class="d">Szemléltesse az indexhez kötött jóváírást felső korláttal, alsó korláttal és részvételi aránnyal.</span><span class="u mono">calculatorly.online/money/iul-compound-interest-calculator/</span></a></li>
+        <li><a href="/hu/money/reverse-compound-interest-calculator/">Fordított kamatos kamat kalkulátor<span class="d">Oldja meg a kezdő összeget, a kamatlábat vagy az időt, amelyre egy célnak szüksége van.</span><span class="u mono">calculatorly.online/money/reverse-compound-interest-calculator/</span></a></li>
+        <li><a href="/hu/money/compound-interest-with-withdrawals-calculator/">Kamatos kamat kalkulátor kivonásokkal<span class="d">Növekedés, miközben minden időszakban pénzt vesz ki.</span><span class="u mono">calculatorly.online/money/compound-interest-with-withdrawals-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -234,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Terv ehhez az eszközhöz:</strong> csak egy oldal, a Pénz központban, a megosztott sablonból építve, könyvtárak és szerver nélkül. A szervert igénylő biztonsági tételek (bejelentkezés, adatbázis, jelszószabályok) N/A — ez egy statikus oldal bejelentkezés és tárolt adatok nélkül.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-table", "tests": [{"label": "1,000 5%-kal 10 évre, havonta tőkésítve", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "5,000 4%-kal 20 évre, évente egyszer tőkésítve", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Nulla kamat: 2,000 0%-on 5 évig 2,000 marad", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Üres bevitel: a kezdő összeg mező üresen maradt", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "empty", "expect_text": "Állam: üres"}, {"label": "Nagyon nagy érték: 999,999,999,999 5%-kal 10 évig, havonta", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["principal", "rate", "év", "times"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-table", "tests": [{"label": "1,000 5%-kal 10 évre, havonta tőkésítve", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "5,000 4%-kal 20 évre, évente egyszer tőkésítve", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Nulla kamat: 2,000 0%-on 5 évig 2,000 marad", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Üres bevitel: a kezdő összeg mező üresen maradt", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "empty", "expect_text": "Állam: üres"}, {"label": "Nagyon nagy érték: 999,999,999,999 5%-kal 10 évig, havonta", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["principal", "rate", "years", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

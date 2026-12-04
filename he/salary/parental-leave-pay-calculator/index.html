@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">$13,846.15</div>
-        <div class="result-sentence" id="sentence">שכר שבועי $1,153.85 למשך 12.00 שבועות ב-100.00% נותן $13,846.15 לחופשה.</div>
+        <div class="result-sentence" id="sentence">שכר שבועי $1,153.85 עבור 12.00 שבועות ב-100.00% נותן $13,846.15 עבור החופשה.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,12 +133,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="פס המראה את דמי החופשה מתוך המשכורת השנתית">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את שכר החופשה מתוך השכר השנתי">
         <div class="seg-a" style="width:23.08%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">דמי חופשה: $13,846.15</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">שכר חופשה: $13,846.15</span></span>
         <span><span class="swatch b"></span><span id="legend-b">שכר שנתי: $60,000.00</span></span>
       </div>
       <div class="table-scroll">
@@ -148,8 +148,8 @@
             <tr><td>שכר שנתי</td><td class="num">$60,000.00</td></tr>
             <tr><td>שכר שבועי</td><td class="num">$1,153.85</td></tr>
             <tr><td>שבועות חופשה</td><td class="num">12.00</td></tr>
-            <tr><td>שיעור תשלום</td><td class="num">100.00%</td></tr>
-            <tr><td>תשלום חופשה כולל (התוצאה שלכם)</td><td class="num">$13,846.15</td></tr>
+            <tr><td>שיעור שכר</td><td class="num">100.00%</td></tr>
+            <tr><td>שכר חופשה כולל (התוצאה שלכם)</td><td class="num">$13,846.15</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז השכר והמס, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "דמי חופשת הורים", "chart": "בר-שולחן", "tests": [{"label": "שכר של $60,000 12 שבועות ב-100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "שכר של $52,000 10 שבועות ב-50%", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "שכר של $78,000 26 שבועות ב-80%", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "קלט ריק: שבועות נותרו ריק", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "ריק", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "שיעור תשלום מעל 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "לנוע", "expect_text": "שיעור השכר לא יכול להיות יותר מ-100%."}], "fields": ["משכורת", "weeks", "pay_rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "בר-שולחן", "tests": [{"label": "שכר של $60,000 12 שבועות ב-100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "שכר של $52,000 10 שבועות ב-50%", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "שכר של $78,000 26 שבועות ב-80%", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "קלט ריק: שבועות נותרו ריק", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "empty", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "שיעור תשלום מעל 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "range", "expect_text": "שיעור השכר לא יכול להיות יותר מ-100%."}], "fields": ["salary", "weeks", "pay_rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">23:15</div>
-        <div class="result-sentence" id="sentence">כדי להתעורר ב-07:00 אחרי 5 מחזורי שינה של 90 דקות, לכו לישון ב-23:15. ל-6 מחזורים לכו לישון ב-21:45, ול-4 מחזורים ב-00:45.</div>
+        <div class="result-sentence" id="sentence">כדי להתעורר ב-07:00 אחרי 5 מחזורי שינה של 90 דקות, לכו לישון ב-23:15. עבור 6 מחזורים לכו לישון ב-21:45, ועבור 4 מחזורים ב-00:45.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,13 +129,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג 7.5 שעות שינה מתוך 9 שעות">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג 7.5 שעות שינה מתוך 9 שעות">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">שעת השינה הטובה ביותר (5 מחזורים, 7.5 שעות): 23:15</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">6 מחזורים (9 שעות): 21:45 | 4 מחזורים (6 שעות): 00:45</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">6 מחזורים (9 שעות): 21:45  |  4 מחזורים (6 שעות): 00:45</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -143,9 +143,9 @@
           <tbody id="break-body">
             <tr><td>שעת התעוררות</td><td class="num">07:00</td></tr>
             <tr><td>דקות להירדם</td><td class="num">15</td></tr>
-            <tr><td>זמן שינה למשך 6 מחזורים (9 שעות)</td><td class="num">21:45</td></tr>
-            <tr><td>זמן שינה למשך 5 מחזורים (7.5 שעות, התוצאה שלך)</td><td class="num">23:15</td></tr>
-            <tr><td>זמן שינה למשך 4 מחזורים (6 שעות)</td><td class="num">00:45</td></tr>
+            <tr><td>שעת שינה ל-6 מחזורים (9 שעות)</td><td class="num">21:45</td></tr>
+            <tr><td>שעת שינה ל-5 מחזורים (7.5 שעות, התוצאה שלכם)</td><td class="num">23:15</td></tr>
+            <tr><td>שעת שינה ל-4 מחזורים (6 שעות)</td><td class="num">00:45</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז הבריאות והכושר, שנבנה מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "לישון", "chart": "בר-שולחן", "tests": [{"label": "התעוררות 07:00, 15 דקות להירדם", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "התעוררות 06:00, 30 דקות להירדם", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "התעוררות 08:30, ללא זמן להירדם", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "קלט ריק: זמן ההתעוררות נותר ריק", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "ריק", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "ערך גדול מאוד: 999 דקות להירדם", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "לנוע", "expect_text": "דקות להירדם חייבות להיות בין 0 ל-120."}], "fields": ["wake", "fall_asleep"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "בר-שולחן", "tests": [{"label": "התעוררות 07:00, 15 דקות להירדם", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "התעוררות 06:00, 30 דקות להירדם", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "התעוררות 08:30, ללא זמן להירדם", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "קלט ריק: זמן ההתעוררות נותר ריק", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "empty", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "ערך גדול מאוד: 999 דקות להירדם", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "דקות להירדם חייבות להיות בין 0 ל-120."}], "fields": ["wake", "fall_asleep"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

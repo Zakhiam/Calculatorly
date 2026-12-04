@@ -105,7 +105,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">$280.00</div>
-        <div class="result-sentence" id="sentence">Dagsløn $160.00 + natteløn $120.00 + weekendløn $0.00 = $280.00 for vagten.</div>
+        <div class="result-sentence" id="sentence">Dagløn $160.00 + natløn $120.00 + weekendløn $0.00 = $280.00 for vagten.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -150,17 +150,17 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Dagsløn: $160.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Nat- + weekendtillæg: $120.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Dagløn: $160.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Nat- og weekendløn: $120.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Dagsløn (8.00 timer)</td><td class="num">$160.00</td></tr>
+            <tr><td>Dagløn (8.00 timer)</td><td class="num">$160.00</td></tr>
             <tr><td>Natløn (4.00 timer)</td><td class="num">$120.00</td></tr>
             <tr><td>Weekendløn (0.00 timer)</td><td class="num">$0.00</td></tr>
-            <tr><td>Løn i alt (dit resultat)</td><td class="num">$280.00</td></tr>
+            <tr><td>Samlet løn (dit resultat)</td><td class="num">$280.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -242,7 +242,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Løn og skat-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "shift-pay", "chart": "bar-table", "tests": [{"label": "8 dagtimer til $20, 4 nattimer til $30", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$280.00"}, {"label": "Kun dagarbejde: 8 timer til $20", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$160.00"}, {"label": "Kun weekend: 5 timer til $40", "inputs": {"day_hours": "0", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "5", "weekend_rate": "40"}, "expect": "$200.00"}, {"label": "Tomt input: dagssats efterladt tom", "inputs": {"day_hours": "8", "day_rate": "", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget stor værdi: 999,999,999,999 dagtimer", "inputs": {"day_hours": "999999999999", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$19,999,999,999,980.00"}], "fields": ["day_hours", "day_rate", "night_hours", "night_rate", "weekend_hours", "weekend_rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "shift-pay", "chart": "bar-table", "tests": [{"label": "8 dagtimer til $20, 4 nattimer til $30", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$280.00"}, {"label": "Kun dagarbejde: 8 timer til $20", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$160.00"}, {"label": "Kun weekend: 5 timer til $40", "inputs": {"day_hours": "0", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "5", "weekend_rate": "40"}, "expect": "$200.00"}, {"label": "Tomt input: dagssats efterladt tom", "inputs": {"day_hours": "8", "day_rate": "", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget stor værdi: 999,999,999,999 dagtimer", "inputs": {"day_hours": "999999999999", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$19,999,999,999,980.00"}], "fields": ["day_hours", "day_rate", "night_hours", "night_rate", "weekend_hours", "weekend_rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

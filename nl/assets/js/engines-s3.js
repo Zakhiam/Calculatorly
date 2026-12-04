@@ -233,8 +233,8 @@ return { state: "ok", aTotal: at, bTotal: bt, a: v, b: v };
 },
 format: function (r) {
 if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "Beide aanbiedingen zijn gelijk: $" + fmtNum(r.aTotal, 2) + " elk.";
-if (r.aTotal > r.bTotal) return "Aanbod A is beter met $" + fmtNum(r.aTotal - r.bTotal, 2);
-return "Aanbod B is beter met $" + fmtNum(r.bTotal - r.aTotal, 2);
+if (r.aTotal > r.bTotal) return "Aanbieding A is beter met $" + fmtNum(r.aTotal - r.bTotal, 2);
+return "Aanbieding B is beter met $" + fmtNum(r.bTotal - r.aTotal, 2);
 },
 render: function (ctx, r) {
 var better = Math.max(r.aTotal, r.bTotal);
@@ -427,7 +427,7 @@ if (/[0-9]/.test(pw)) { pool += 10; hasDigit = true; }
 if (/[^a-zA-Z0-9]/.test(pw)) { pool += 33; hasSymbol = true; }
 var entropy = pw.length * Math.log(pool) / Math.log(2);
 var bits = wholeHalfUp(entropy);
-var band = entropy < 28 ? "Zeer zwak" : (entropy < 36 ? "Weak" : (entropy < 60 ? "Fair" : (entropy < 80 ? "Strong" : "Zeer sterk")));
+var band = entropy < 28 ? "Zeer zwak" : (entropy < 36 ? "Zwak" : (entropy < 60 ? "Redelijk" : (entropy < 80 ? "Sterk" : "Zeer sterk")));
 var crackSec = Math.pow(2, entropy - 1) / 10000000000;
 return { state: "ok", length: pw.length, pool: pool, bits: bits, band: band,
 crackSec: crackSec, hasLower: hasLower, hasUpper: hasUpper,
@@ -577,7 +577,7 @@ var uk = s - ukTax(s) - ukNI(s);
 var us = s - usTax(s) - usFica(s).total;
 var au = s - auTax(s) - auLevy(s);
 var ca = s - caTax(s) - caCpp(s).total - caEi(s);
-var rows = [["UK", "£", uk], ["USA", "$", us], ["Australia", "A$", au], ["Canada", "C$", ca]];
+var rows = [["UK", "£", uk], ["VS", "$", us], ["Australië", "A$", au], ["Canada", "C$", ca]];
 var best = rows[0];
 for (var i = 1; i < rows.length; i++) if (rows[i][2] > best[2]) best = rows[i];
 return { state: "ok", salary: s, uk: uk, us: us, au: au, ca: ca, best: best };
@@ -990,3 +990,90 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "Leeftijd van de hond (jaren)", min: 0, allowZero: false, max: 30 }
+        ], "Typ de leeftijd van uw hond in jaren en het mensenjaren-equivalent verschijnt hier \u2014 geen knop om in te drukken.");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "Volgens de logaritmische formule een " + fmtSci(r.age) + "-jarige hond is ongeveer " + fmtNum(r.log, 0) + " in mensenjaren. De groottetabel geeft " + fmtNum(r.table, 0) + " voor een " + r.size + " hond. De oude regel \u201Cvermenigvuldig met 7\u201D zou zeggen " + fmtNum(r.myth, 0) + " \u2014 het is een mythe, omdat honden door hun eerste twee jaar racen en daarna veel langzamer verouderen."
+          : "Een puppy van " + fmtSci(r.age) + " jaren is ongeveer " + fmtNum(r.table, 0) + " in mensenjaren op de groottetabel (het eerste jaar van een hondenleven is grofweg 15 mensenjaren). De logaritmische formule geldt alleen vanaf leeftijd 1. De oude regel \u201Cvermenigvuldig met 7\u201D zou zeggen " + fmtNum(r.myth, 0) + " \u2014 het is een mythe, omdat honden vroeg veel sneller volwassen worden dan dat.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + " mensenjaren",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "Mensenjaren: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "Hondenjaren: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "Balk die toont " + fmtNum(r.value, 0) + " mensenjaren op een schaal tot 100");
+        var rows = [
+          ["Leeftijd van de hond", fmtSci(r.age) + pluralWord(r.age, " jaar", " jaren")],
+          ["Mensenjaren, logaritmische formule (uw resultaat)", r.log !== null ? fmtNum(r.log, 0) : "Geldt vanaf leeftijd 1"],
+          ["Mensenjaren, groottetabel \u2014 kleine hond", fmtNum(r.small, 0)],
+          ["Mensenjaren, groottetabel \u2014 middelgrote hond", fmtNum(r.medium, 0)],
+          ["Mensenjaren, groottetabel \u2014 grote hond", fmtNum(r.large, 0)],
+          ["De oude 7-jaarsregel (een mythe)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "Kies hierboven een datum en de maanfase voor die nacht verschijnt hier \u2014 geen knop om in te drukken." };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "Die datum kon niet worden gelezen. Kies de datum opnieuw." };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["Nieuwe Maan", "Wassende Sikkel", "Eerste kwartier", "Wassende Bolle Maan", "Volle Maan", "Afnemende Bolle Maan", "Laatste Kwartier", "Afnemende Sikkel"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "Op " + fmtDateLong(r.date) + " de maan is een " + r.name + ", " + fmtNum(r.age, 1) + " dagen in zijn cyclus van 29.53 dagen en " + fmtNum(r.illum, 0) + "% verlicht. De volgende nieuwe maan is " + fmtDateLong(r.nextNew) + " en de volgende volle maan is " + fmtDateLong(r.nextFull) + "."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "Door de zon verlicht: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "Maanleeftijd: " + fmtNum(r.age, 1) + " dagen";
+        ctx.bar.setAttribute("aria-label", "Balk die toont " + fmtNum(r.illum, 0) + " procent van de maan verlicht");
+        renderTable(ctx.breakBody, [
+          ["Maanfase (uw resultaat)", r.name],
+          ["Verlichting", fmtNum(r.illum, 1) + "%"],
+          ["Maanleeftijd", fmtNum(r.age, 1) + " dagen"],
+          ["Volgende nieuwe maan", fmtDateLong(r.nextNew)],
+          ["Volgende volle maan", fmtDateLong(r.nextFull)],
+          ["Datum gecontroleerd", fmtDateLong(r.date)]
+        ]);
+      }
+    };
+

@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">$341,841.20</div>
-        <div class="result-sentence" id="sentence">En büyük aylık taksit $1,566.67, $291,841.20 tutarında bir krediyi destekler; $50,000.00 peşinatınızla en yüksek fiyat $341,841.20 olur.</div>
+        <div class="result-sentence" id="sentence">En büyük aylık ödeme $1,566.67 kredi destekler: $291,841.20; sizin $50,000.00 peşinatla en yüksek fiyat $341,841.20.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: $341,841.20 en yüksek fiyattan $291,841.20 en büyük kredi">
+      <div class="bar" role="img" id="bar" aria-label="En büyük krediyi gösteren çubuk $291,841.20 en yüksek fiyattan $341,841.20">
         <div class="seg-a" style="width:85.37%"></div>
         <div class="seg-b"></div>
       </div>
@@ -154,10 +154,10 @@
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Aylık gelir</td><td class="num">$6,666.67</td></tr>
-            <tr><td>Aylık gelirin %28'i</td><td class="num">$1,866.67</td></tr>
-            <tr><td>En büyük aylık taksit (borçlardan sonra)</td><td class="num">$1,566.67</td></tr>
+            <tr><td>aylık gelirin %28'i</td><td class="num">$1,866.67</td></tr>
+            <tr><td>En büyük aylık ödeme (borçlardan sonra)</td><td class="num">$1,566.67</td></tr>
             <tr><td>En büyük kredi</td><td class="num">$291,841.20</td></tr>
-            <tr><td>Peşinat</td><td class="num">$50,000.00</td></tr>
+            <tr><td>Deposit</td><td class="num">$50,000.00</td></tr>
             <tr><td>En yüksek ev fiyatı</td><td class="num">$341,841.20</td></tr>
           </tbody>
         </table>
@@ -240,7 +240,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Para merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "house-affordability", "chart": "çubuk", "tests": [{"label": "Gelir $80,000, peşinat $50,000, borç $300, %5, 30 yıl", "inputs": {"income": "80000", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect": "$341,841.20"}, {"label": "Gelir $120,000, peşinat $20,000, borç yok, %6, 30 yıl", "inputs": {"income": "120000", "deposit": "20000", "debts": "0", "rate": "6", "years": "30"}, "expect": "$487,016.52"}, {"label": "Gelir $60,000, peşinat $10,000, borç $1,200, %5, 30 yıl", "inputs": {"income": "60000", "deposit": "10000", "debts": "1200", "rate": "5", "years": "30"}, "expect": "$47,256.32"}, {"label": "Boş girdi: gelir kutusu boş bırakıldı", "inputs": {"income": "", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük gelir: yılda $1,000,000,000", "inputs": {"income": "1000000000", "deposit": "50000000", "debts": "0", "rate": "5", "years": "30"}, "expect": "$4,396,571,064.41"}], "fields": ["gelir", "peşinat", "borçlar", "oran", "yıl"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "house-affordability", "chart": "çubuk", "tests": [{"label": "Gelir $80,000, peşinat $50,000, borç $300, %5, 30 yıl", "inputs": {"income": "80000", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect": "$341,841.20"}, {"label": "Gelir $120,000, peşinat $20,000, borç yok, %6, 30 yıl", "inputs": {"income": "120000", "deposit": "20000", "debts": "0", "rate": "6", "years": "30"}, "expect": "$487,016.52"}, {"label": "Gelir $60,000, peşinat $10,000, borç $1,200, %5, 30 yıl", "inputs": {"income": "60000", "deposit": "10000", "debts": "1200", "rate": "5", "years": "30"}, "expect": "$47,256.32"}, {"label": "Boş girdi: gelir kutusu boş bırakıldı", "inputs": {"income": "", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük gelir: yılda $1,000,000,000", "inputs": {"income": "1000000000", "deposit": "50000000", "debts": "0", "rate": "5", "years": "30"}, "expect": "$4,396,571,064.41"}], "fields": ["income", "deposit", "debts", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">แพ็ค B คุ้มค่ากว่า</div>
-        <div class="result-sentence" id="sentence">แพ็ค A: $0.0060 ต่อหน่วย แพ็ค B: $0.0050 ต่อหน่วย แพ็ค B ประหยัด $0.0010 ต่อหน่วย</div>
+        <div class="result-sentence" id="sentence">แพ็ก A: $0.0060 บวก 0.0050 ต่อหน่วย แพ็ก B: $แพ็ก B ประหยัด $0.0010 ต่อหน่วย </div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -149,8 +149,8 @@
         <table>
           <thead><tr><th scope="col">ส่วนของผลรวมของคุณ</th><th scope="col" class="num">มูลค่า</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>ราคาต่อหน่วยแพ็ค A</td><td class="num">$0.0060 ต่อหน่วย</td></tr>
-            <tr><td>ราคาต่อหน่วยแพ็ค B</td><td class="num">$0.0050 ต่อหน่วย</td></tr>
+            <tr><td>ราคาต่อหน่วยแพ็ก A</td><td class="num">$0.0060 ต่อหน่วย</td></tr>
+            <tr><td>ราคาต่อหน่วยแพ็ก B</td><td class="num">$0.0050 ต่อหน่วย</td></tr>
             <tr><td>ส่วนต่างต่อหน่วย</td><td class="num">$0.0010</td></tr>
             <tr><td>คุ้มค่ากว่า (ผลลัพธ์ของคุณ)</td><td class="num">แพ็ค B คุ้มค่ากว่า</td></tr>
           </tbody>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมเรื่องประจำวัน สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "แถบ", "tests": [{"label": "แพ็ค A $3.00 สำหรับ 500 แพ็ค B $5.00 สำหรับ 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "แพ็ค B คุ้มค่ากว่า"}, {"label": "แพ็ค A $1.00 สำหรับ 100 แพ็ค B $3.00 สำหรับ 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "แพ็ค A คุ้มค่ากว่า"}, {"label": "ขนาดแพ็คศูนย์: ขนาดแพ็ค A คือ 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "ขนาดแพ็กต้องไม่เป็นศูนย์"}, {"label": "ข้อมูลว่าง: ราคาแพ็ก A ปล่อยว่างไว้", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "ว่างเปล่า", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "แพ็กที่ใหญ่มาก: $999,999,999,999 สำหรับ 1,000,000 เทียบกับ $5 สำหรับ 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "แพ็ค B คุ้มค่ากว่า"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "แถบ", "tests": [{"label": "แพ็ค A $3.00 สำหรับ 500 แพ็ค B $5.00 สำหรับ 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "แพ็ค B คุ้มค่ากว่า"}, {"label": "แพ็ค A $1.00 สำหรับ 100 แพ็ค B $3.00 สำหรับ 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "แพ็ค A คุ้มค่ากว่า"}, {"label": "ขนาดแพ็คศูนย์: ขนาดแพ็ค A คือ 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "ขนาดแพ็กต้องไม่เป็นศูนย์"}, {"label": "ข้อมูลว่าง: ราคาแพ็ก A ปล่อยว่างไว้", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "แพ็กที่ใหญ่มาก: $999,999,999,999 สำหรับ 1,000,000 เทียบกับ $5 สำหรับ 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "แพ็ค B คุ้มค่ากว่า"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

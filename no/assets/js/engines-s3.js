@@ -427,7 +427,7 @@ if (/[0-9]/.test(pw)) { pool += 10; hasDigit = true; }
 if (/[^a-zA-Z0-9]/.test(pw)) { pool += 33; hasSymbol = true; }
 var entropy = pw.length * Math.log(pool) / Math.log(2);
 var bits = wholeHalfUp(entropy);
-var band = entropy < 28 ? "Veldig svak" : (entropy < 36 ? "Weak" : (entropy < 60 ? "Fair" : (entropy < 80 ? "Strong" : "Veldig sterk")));
+var band = entropy < 28 ? "Veldig svak" : (entropy < 36 ? "Svak" : (entropy < 60 ? "Middels" : (entropy < 80 ? "Sterk" : "Veldig sterk")));
 var crackSec = Math.pow(2, entropy - 1) / 10000000000;
 return { state: "ok", length: pw.length, pool: pool, bits: bits, band: band,
 crackSec: crackSec, hasLower: hasLower, hasUpper: hasUpper,
@@ -718,7 +718,7 @@ loanSaved: loanSaved, savInt: savInt };
 format: function (r) {
 if (Math.abs(r.loanSaved - r.savInt) < 0.005) return "Begge valgene er like: $" + fmtNum(r.loanSaved, 2) + " vunnet uansett.";
 if (r.loanSaved > r.savInt) return "Å betale lånet vinner med $" + fmtNum(r.loanSaved - r.savInt, 2);
-return "Sparer gevinster med $" + fmtNum(r.savInt - r.loanSaved, 2);
+return "Sparing vinner med $" + fmtNum(r.savInt - r.loanSaved, 2);
 },
 render: function (ctx, r) {
 var winner = Math.max(r.loanSaved, r.savInt);
@@ -990,3 +990,90 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "Hundens alder (\u00e5r)", min: 0, allowZero: false, max: 30 }
+        ], "Skriv inn hundens alder i \u00e5r, s\u00e5 vises menneske\u00e5rsekvivalenten her \u2014 ingen knapp \u00e5 trykke p\u00e5.");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "Etter den logaritmiske formelen er en " + fmtSci(r.age) + "\u00e5r gammel hund er omtrent " + fmtNum(r.log, 0) + " i menneske\u00e5r. St\u00f8rrelsestabellen gir " + fmtNum(r.table, 0) + " for en " + r.size + " hund. Den gamle \u00abgang med 7\u00bb-regelen ville sagt " + fmtNum(r.myth, 0) + " \u2014 det er en myte, fordi hunder raser gjennom de to f\u00f8rste \u00e5rene sine og deretter eldes mye saktere."
+          : "En valp p\u00e5 " + fmtSci(r.age) + "\u00e5r er omtrent " + fmtNum(r.table, 0) + " i menneske\u00e5r p\u00e5 st\u00f8rrelsestabellen (det f\u00f8rste \u00e5ret av en hunds liv er omtrent 15 menneske\u00e5r). Den logaritmiske formelen gjelder bare fra alder 1 og opp. Den gamle \u00abgang med 7\u00bb-regelen ville sagt " + fmtNum(r.myth, 0) + " \u2014 det er en myte, fordi hunder modnes langt raskere enn det tidlig.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + " menneske\u00e5r",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "Menneske\u00e5r: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "Hunde\u00e5r: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "S\u00f8yle som viser " + fmtNum(r.value, 0) + " menneske\u00e5r p\u00e5 en skala til 100");
+        var rows = [
+          ["Hundens alder", fmtSci(r.age) + pluralWord(r.age, " \u00e5r", " \u00e5r")],
+          ["Menneske\u00e5r, logaritmisk formel (resultatet ditt)", r.log !== null ? fmtNum(r.log, 0) : "Gjelder fra alder 1 og opp"],
+          ["Menneske\u00e5r, st\u00f8rrelsestabell \u2014 liten hund", fmtNum(r.small, 0)],
+          ["Menneske\u00e5r, st\u00f8rrelsestabell \u2014 middels hund", fmtNum(r.medium, 0)],
+          ["Menneske\u00e5r, st\u00f8rrelsestabell \u2014 stor hund", fmtNum(r.large, 0)],
+          ["Den gamle 7-\u00e5rsregelen (en myte)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "Velg en dato ovenfor, s\u00e5 vises m\u00e5nefasen for den natten her \u2014 ingen knapp \u00e5 trykke p\u00e5." };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "Den datoen kunne ikke leses. Vennligst velg datoen p\u00e5 nytt." };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["Nym\u00e5ne", "Voksende sigd", "F\u00f8rste kvarter", "Voksende m\u00e5ne", "Fullm\u00e5ne", "Avtagende m\u00e5ne", "Siste kvarter", "Avtagende sigd"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "Den " + fmtDateLong(r.date) + " m\u00e5nen er en " + r.name + ", " + fmtNum(r.age, 1) + " dager inn i sin 29,53-dagers syklus og " + fmtNum(r.illum, 0) + "% opplyst. Den neste nym\u00e5nen er " + fmtDateLong(r.nextNew) + " og den neste fullm\u00e5nen er " + fmtDateLong(r.nextFull) + "."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "Opplyst av solen: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "M\u00e5nealder: " + fmtNum(r.age, 1) + " dager";
+        ctx.bar.setAttribute("aria-label", "S\u00f8yle som viser " + fmtNum(r.illum, 0) + " prosent av m\u00e5nen opplyst");
+        renderTable(ctx.breakBody, [
+          ["M\u00e5nefase (resultatet ditt)", r.name],
+          ["Belysning", fmtNum(r.illum, 1) + "%"],
+          ["M\u00e5nealder", fmtNum(r.age, 1) + " dager"],
+          ["Neste nym\u00e5ne", fmtDateLong(r.nextNew)],
+          ["Neste fullm\u00e5ne", fmtDateLong(r.nextFull)],
+          ["Dato sjekket", fmtDateLong(r.date)]
+        ]);
+      }
+    };
+

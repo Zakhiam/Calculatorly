@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">25.00</div>
-        <div class="result-sentence" id="sentence">52 ہفتے سالانہ، ہفتے میں 40 گھنٹے، 52,000.00 سالانہ تنخواہ پر آپ کی فی گھنٹہ شرح 25.00 ہے، آپ کی اپنی کرنسی میں۔</div>
+        <div class="result-sentence" id="sentence">آپ کی فی گھنٹہ کی شرح ہے۔ 25.00 کی سالانہ تنخواہ کے لیے 52,000.00 پر 40 ہفتے میں گھنٹے 52 ہفتے میں ایک سال، آپ کی اپنی کرنسی میں۔</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,13 +133,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>آپ کا نتیجہ، خاکے میں</h2>
       <p>یہ بار اور ٹیبل آپ کے اوپر ٹائپ کردہ نمبروں سے تیار کیے گئے ہیں۔ ایک نمبر تبدیل کریں اور وہ اس کے ساتھ بدل جاتے ہیں۔</p>
-      <div class="bar" role="img" id="bar" aria-label="بار جو فی گھنٹہ کی شرح 25.00 دکھا رہا ہے۔">
+      <div class="bar" role="img" id="bar" aria-label="بار فی گھنٹہ کی شرح دکھا رہا ہے۔ 25.00">
         <div class="seg-a" style="width:25%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">فی گھنٹہ کی شرح: 25.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">سال میں گھنٹے: 2,080</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">گھنٹے ایک سال: 2,080</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، تنخواہ اور ٹیکس کے مرکز میں، مشترکہ ٹیمپلیٹ سے بنایا گیا ہے جس میں کوئی لائبریری اور کوئی سرور نہیں ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "تنخواہ فی گھنٹہ", "chart": "بار ٹیبل", "tests": [{"label": "گھنٹہ کی شرح: 52,000 ایک سال، ہفتے میں 40 گھنٹے، 52 ہفتے", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "گھنٹہ کی شرح: 60,000 ایک سال، 37.5 گھنٹے ایک ہفتہ، 52 ہفتے", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "گھنٹہ کی شرح: 30,000 ایک سال، ہفتے میں 20 گھنٹے، 48 ہفتے", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "خالی ان پٹ: تنخواہ کا خانہ خالی چھوڑ دیا گیا۔", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "خالی", "expect_text": "ریاست: خالی"}, {"label": "صفر گھنٹے: 0 گھنٹے ہفتہ وار پر سالانہ 52,000", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "غلط", "expect_text": "گھنٹے صفر نہیں ہو سکتے، کوئی نتیجہ نہیں۔"}], "fields": ["تنخواہ", "گھنٹے", "ہفتے"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "بار ٹیبل", "tests": [{"label": "گھنٹہ کی شرح: 52,000 ایک سال، ہفتے میں 40 گھنٹے، 52 ہفتے", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "گھنٹہ کی شرح: 60,000 ایک سال، 37.5 گھنٹے ایک ہفتہ، 52 ہفتے", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "گھنٹہ کی شرح: 30,000 ایک سال، ہفتے میں 20 گھنٹے، 48 ہفتے", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "خالی ان پٹ: تنخواہ کا خانہ خالی چھوڑ دیا گیا۔", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "empty", "expect_text": "ریاست: خالی"}, {"label": "صفر گھنٹے: 0 گھنٹے ہفتہ وار پر سالانہ 52,000", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "invalid", "expect_text": "گھنٹے صفر نہیں ہو سکتے، کوئی نتیجہ نہیں۔"}], "fields": ["salary", "hours", "weeks"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

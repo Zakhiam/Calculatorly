@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Disemak ✓</div>
         <div class="result-label">Keputusan</div>
         <div class="result" id="result">$111.78</div>
-        <div class="result-sentence" id="sentence">Selepas diskaun $10.00, cukai $7.20 dan tip $14.58, jumlahnya ialah $111.78.</div>
+        <div class="result-sentence" id="sentence">Selepas $10.00 diskaun, $7.20 cukai dan $14.58 tip, jumlahnya ialah $111.78.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -152,7 +152,7 @@
             <tr><td>Harga sebelum diskaun</td><td class="num">$100.00</td></tr>
             <tr><td>Diskaun (10.00%)</td><td class="num">−$10.00</td></tr>
             <tr><td>Harga selepas diskaun</td><td class="num">$90.00</td></tr>
-            <tr><td>Cukai</td><td class="num">$7.20</td></tr>
+            <tr><td>Tax</td><td class="num">$7.20</td></tr>
             <tr><td>Tip</td><td class="num">$14.58</td></tr>
             <tr><td>Jumlah akhir (keputusan anda)</td><td class="num">$111.78</td></tr>
           </tbody>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Harian, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "bar", "tests": [{"label": "$100 dengan diskaun 10%, cukai 8%, tip 15%", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "$50 tanpa diskaun, cukai 20%, tip 10%", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "$80 dengan diskaun 25%, tanpa cukai, tanpa tip", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "Input kosong: kotak harga dibiarkan kosong", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "kosong", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Harga sangat besar: $999,999,999,999 dengan 10%, 8%, 15%", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["harga", "diskaun", "cukai", "tip"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "bar", "tests": [{"label": "$100 dengan diskaun 10%, cukai 8%, tip 15%", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "$50 tanpa diskaun, cukai 20%, tip 10%", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "$80 dengan diskaun 25%, tanpa cukai, tanpa tip", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "Input kosong: kotak harga dibiarkan kosong", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "empty", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Harga sangat besar: $999,999,999,999 dengan 10%, 8%, 15%", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["price", "discount", "tax", "tip"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

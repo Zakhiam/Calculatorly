@@ -149,7 +149,7 @@
             <tr><td>Gaji kasar</td><td class="num">$60,000.00</td></tr>
             <tr><td>Cukai pendapatan persekutuan</td><td class="num">−$5,020.00</td></tr>
             <tr><td>Keselamatan Sosial (6.2%)</td><td class="num">−$3,720.00</td></tr>
-            <tr><td>Medicare (1.45% campur tambahan 0.9% jika terpakai)</td><td class="num">−$870.00</td></tr>
+            <tr><td>Medicare (1.45% ditambah 0.9% tambahan jika terpakai)</td><td class="num">−$870.00</td></tr>
             <tr><td>Gaji bersih setahun (keputusan anda)</td><td class="num">$50,390.00</td></tr>
             <tr><td>Gaji bersih sebulan</td><td class="num">$4,199.17</td></tr>
           </tbody>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Gaji dan Cukai, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "take-home-pay-us", "chart": "bar-table", "tests": [{"label": "Gaji bersih: pemfail bujang atas $60,000 pada 2026", "inputs": {"salary": "60000", "status": "bujang"}, "expect": "$50,390.00"}, {"label": "Gaji bersih: pemfail bujang atas $30,000 pada 2026", "inputs": {"salary": "30000", "status": "bujang"}, "expect": "$26,285.00"}, {"label": "Gaji bersih: berkahwin memfail bersama atas $100,000 pada 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$84,710.00"}, {"label": "Input kosong: kotak gaji dibiarkan kosong", "inputs": {"salary": "", "status": "bujang"}, "expect_state": "kosong", "expect_text": "Negeri: kosong"}, {"label": "Nilai sangat besar: pemfail bujang pada $999,999,999,999 pada 2026", "inputs": {"salary": "999999999999", "status": "bujang"}, "expect": "$606,500,040,360.14"}], "fields": ["gaji", "status"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-us", "chart": "bar-table", "tests": [{"label": "Gaji bersih: pemfail bujang atas $60,000 pada 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$50,390.00"}, {"label": "Gaji bersih: pemfail bujang atas $30,000 pada 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$26,285.00"}, {"label": "Gaji bersih: berkahwin memfail bersama atas $100,000 pada 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$84,710.00"}, {"label": "Input kosong: kotak gaji dibiarkan kosong", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "Negeri: kosong"}, {"label": "Nilai sangat besar: pemfail bujang pada $999,999,999,999 pada 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$606,500,040,360.14"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

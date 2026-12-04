@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>जाँचा गया ✓</div>
         <div class="result-label">परिणाम</div>
         <div class="result" id="result">1.0000</div>
-        <div class="result-sentence" id="sentence">75.00 के माध्य और 10.00 के मानक विचलन के साथ 85.00 के मान का z-स्कोर 1.0000 है।</div>
+        <div class="result-sentence" id="sentence">मान 85.00 माध्य के साथ 75.00 और मानक विचलन 10.00 का z-score है 1.0000.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>आपका परिणाम, चित्र में</h2>
       <p>यह बार और तालिका ऊपर डाली गई संख्याओं से बनाई गई हैं। कोई संख्या बदलें और वे उसके साथ बदल जाएँगी।</p>
-      <div class="bar" role="img" id="bar" aria-label="बार -3 से +3 के पैमाने पर z-स्कोर दिखाता है">
+      <div class="bar" role="img" id="bar" aria-label="-3 से +3 के पैमाने पर z-score दिखाता बार">
         <div class="seg-a" style="width:66.67%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,8 +145,8 @@
         <table>
           <thead><tr><th scope="col">आपके हिसाब का हिस्सा</th><th scope="col" class="num">मान</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>मान</td><td class="num">85.00</td></tr>
-            <tr><td>माध्य</td><td class="num">75.00</td></tr>
+            <tr><td>Value</td><td class="num">85.00</td></tr>
+            <tr><td>Mean</td><td class="num">75.00</td></tr>
             <tr><td>मानक विचलन</td><td class="num">10.00</td></tr>
             <tr><td>माध्य से अंतर</td><td class="num">10.00</td></tr>
             <tr><td>Z-score</td><td class="num">1.0000</td></tr>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>इस टूल की योजना:</strong> सिर्फ़ एक पेज, गणित हब में, साझा टेम्पलेट से बनाया गया, बिना लाइब्रेरी और बिना सर्वर। सुरक्षा चीज़ें जिनके लिए सर्वर चाहिए (लॉगिन, डेटाबेस, पासवर्ड नियम) N/A हैं — यह बिना लॉगिन और बिना सहेजे डेटा वाला स्थिर पेज है।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "z-score", "chart": "z-score", "tests": [{"label": "मान 85, माध्य 75, मानक विचलन 10", "inputs": {"v": "85", "m": "75", "s": "10"}, "expect": "1.0000"}, {"label": "माध्य से नीचे: मान 70, माध्य 75, मानक विचलन 10", "inputs": {"v": "70", "m": "75", "s": "10"}, "expect": "-0.5000"}, {"label": "माध्य पर: मान 75, माध्य 75, मानक विचलन 10", "inputs": {"v": "75", "m": "75", "s": "10"}, "expect": "0.0000"}, {"label": "मान 100, माध्य 80, मानक विचलन 5", "inputs": {"v": "100", "m": "80", "s": "5"}, "expect": "4.0000"}, {"label": "शून्य जाँच: मानक विचलन शून्य है", "inputs": {"v": "50", "m": "50", "s": "0"}, "expect_state": "शून्य", "expect_text": "स्पष्ट संदेश: शून्य से भाग नहीं दे सकते"}], "fields": ["v", "m", "s"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "z-score", "chart": "z-score", "tests": [{"label": "मान 85, माध्य 75, मानक विचलन 10", "inputs": {"v": "85", "m": "75", "s": "10"}, "expect": "1.0000"}, {"label": "माध्य से नीचे: मान 70, माध्य 75, मानक विचलन 10", "inputs": {"v": "70", "m": "75", "s": "10"}, "expect": "-0.5000"}, {"label": "माध्य पर: मान 75, माध्य 75, मानक विचलन 10", "inputs": {"v": "75", "m": "75", "s": "10"}, "expect": "0.0000"}, {"label": "मान 100, माध्य 80, मानक विचलन 5", "inputs": {"v": "100", "m": "80", "s": "5"}, "expect": "4.0000"}, {"label": "शून्य जाँच: मानक विचलन शून्य है", "inputs": {"v": "50", "m": "50", "s": "0"}, "expect_state": "zero", "expect_text": "स्पष्ट संदेश: शून्य से भाग नहीं दे सकते"}], "fields": ["v", "m", "s"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

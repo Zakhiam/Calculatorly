@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">$500.00</div>
-        <div class="result-sentence" id="sentence">Ang mga benta na $5,000.00 sa commission rate na 10.00% ay kumikita ng $500.00 na komisyon.</div>
+        <div class="result-sentence" id="sentence">Sales na $5,000.00 sa commission rate na 10.00% kumikita ng $500.00 sa komisyon.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,22 +129,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng komisyon bilang bahagi ng benta">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng komisyon bilang bahagi ng sales">
         <div class="seg-a" style="width:10%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Komisyon: $500.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Mga benta: $5,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Sales: $5,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Kabuuang benta</td><td class="num">$5,000.00</td></tr>
+            <tr><td>Kabuuang sales</td><td class="num">$5,000.00</td></tr>
             <tr><td>Commission rate</td><td class="num">10.00%</td></tr>
             <tr><td>Komisyong kinita</td><td class="num">$500.00</td></tr>
-            <tr><td>Komisyon bawat $1,000 ng benta</td><td class="num">$100.00</td></tr>
+            <tr><td>Komisyon kada $1,000 ng sales</td><td class="num">$100.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -225,7 +225,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Money hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "commission", "chart": "commission", "tests": [{"label": "Mga benta na $5,000.00 sa 10%", "inputs": {"s": "5000", "r": "10"}, "expect": "$500.00"}, {"label": "Mga benta na $12,500.00 sa 8%", "inputs": {"s": "12500", "r": "8"}, "expect": "$1,000.00"}, {"label": "Zero-sales check: $0.00 sa 15%", "inputs": {"s": "0", "r": "15"}, "expect": "$0.00"}, {"label": "Rounding check: mga benta na $9,999.99 sa 7.5%", "inputs": {"s": "9999.99", "r": "7.5"}, "expect": "$750.00"}, {"label": "Bakanteng input: blangko ang kahon ng benta", "inputs": {"s": "", "r": "10"}, "expect_state": "bakante", "expect_text": "Prompt message, walang resulta, walang NaN"}], "fields": ["s", "r"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "commission", "chart": "commission", "tests": [{"label": "Mga benta na $5,000.00 sa 10%", "inputs": {"s": "5000", "r": "10"}, "expect": "$500.00"}, {"label": "Mga benta na $12,500.00 sa 8%", "inputs": {"s": "12500", "r": "8"}, "expect": "$1,000.00"}, {"label": "Zero-sales check: $0.00 sa 15%", "inputs": {"s": "0", "r": "15"}, "expect": "$0.00"}, {"label": "Rounding check: mga benta na $9,999.99 sa 7.5%", "inputs": {"s": "9999.99", "r": "7.5"}, "expect": "$750.00"}, {"label": "Bakanteng input: blangko ang kahon ng benta", "inputs": {"s": "", "r": "10"}, "expect_state": "empty", "expect_text": "Prompt message, walang resulta, walang NaN"}], "fields": ["s", "r"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

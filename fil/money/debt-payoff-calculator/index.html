@@ -109,7 +109,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">Snowball: 11 buwan, $614.09 interes. Avalanche: 11 buwan, $584.66 interes.</div>
-        <div class="result-sentence" id="sentence">Kabuuang utang $10,000.00. Snowball order: Debt 3, Debt 1, Debt 2. Avalanche order: Debt 1, Debt 3, Debt 2.</div>
+        <div class="result-sentence" id="sentence">Kabuuang utang $10,000.00. Snowball order: Utang 3, Utang 1, Utang 2. Avalanche order: Utang 1, Utang 3, Utang 2.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -149,13 +149,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng kabuuang utang na $10,000.00 sa utang plus interes ng avalanche">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng kabuuang utang $10,000.00 mula sa utang kasama ang avalanche interest">
         <div class="seg-a" style="width:94.48%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Kabuuang utang: $10,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Interes ng Avalanche: $584.66</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Avalanche interest: $584.66</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -165,10 +165,10 @@
             <tr><td>Buwanang bayad</td><td class="num">$1,000.00</td></tr>
             <tr><td>Snowball months</td><td class="num">11 buwan</td></tr>
             <tr><td>Snowball interest</td><td class="num">$614.09</td></tr>
-            <tr><td>Mga buwan ng Avalanche</td><td class="num">11 buwan</td></tr>
-            <tr><td>Interes ng Avalanche</td><td class="num">$584.66</td></tr>
+            <tr><td>Avalanche months</td><td class="num">11 buwan</td></tr>
+            <tr><td>Avalanche interest</td><td class="num">$584.66</td></tr>
             <tr><td>Snowball order</td><td class="num">Utang 3, Utang 1, Utang 2</td></tr>
-            <tr><td>Order ng Avalanche</td><td class="num">Utang 1, Utang 3, Utang 2</td></tr>
+            <tr><td>Avalanche order</td><td class="num">Utang 1, Utang 3, Utang 2</td></tr>
           </tbody>
         </table>
       </div>
@@ -250,7 +250,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Money hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "bar", "tests": [{"label": "Mga Utang na $3,000 sa 20%, $5,000 sa 10%, $2,000 sa 15%, $1,000 kada buwan", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "Snowball: 11 buwan, $614.09 interes. Avalanche: 11 buwan, $584.66 interes."}, {"label": "Mga Utang na $1,000 sa 5% at $2,000 sa 25%, $500 kada buwan", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "Snowball: 7 buwan, $211.02 interes. Avalanche: 7 buwan, $135.04 interes."}, {"label": "Masyadong maliit ang bayad: $50 bawat buwan sa $5,000 sa 20%", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "invalid", "expect_text": "Hindi sakop ng bayad ang buwanang interes, kaya hindi kailanman bababa ang mga utang"}, {"label": "Bakanteng input: blangko ang kahon ng buwanang bayad", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "bakante", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking mga utang: $999,999,999,999 sa 12% at $500,000,000,000 sa 8%", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "Snowball: 154 buwan, $1,477,698,345,013.24 interes. Avalanche: 125 buwan, $884,107,241,256.08 interes."}], "fields": ["payment", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "bar", "tests": [{"label": "Mga Utang na $3,000 sa 20%, $5,000 sa 10%, $2,000 sa 15%, $1,000 kada buwan", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "Snowball: 11 buwan, $614.09 interes. Avalanche: 11 buwan, $584.66 interes."}, {"label": "Mga Utang na $1,000 sa 5% at $2,000 sa 25%, $500 kada buwan", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "Snowball: 7 buwan, $211.02 interes. Avalanche: 7 buwan, $135.04 interes."}, {"label": "Masyadong maliit ang bayad: $50 bawat buwan sa $5,000 sa 20%", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "invalid", "expect_text": "Hindi sakop ng bayad ang buwanang interes, kaya hindi kailanman bababa ang mga utang"}, {"label": "Bakanteng input: blangko ang kahon ng buwanang bayad", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "empty", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking mga utang: $999,999,999,999 sa 12% at $500,000,000,000 sa 8%", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "Snowball: 154 buwan, $1,477,698,345,013.24 interes. Avalanche: 125 buwan, $884,107,241,256.08 interes."}], "fields": ["payment", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

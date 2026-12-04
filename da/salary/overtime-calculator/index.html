@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">$187.50</div>
-        <div class="result-sentence" id="sentence">I USA betaler 5.00 overarbejdstimer til $37.50 i timen (1.5 × $25.00) $187.50.</div>
+        <div class="result-sentence" id="sentence">I USA, 5.00 overarbejdstimer til $37.50 an hour (1.5 × $25.00) betaler $187.50.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Dit resultat, tegnet</h2>
       <p>Denne søjle og tabel er tegnet ud fra de tal, du skrev ovenfor. Ændr et tal, og de ændrer sig med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Søjle, der viser overtimer ud af de arbejdede timer">
+      <div class="bar" role="img" id="bar" aria-label="Søjle, der viser overarbejdstimer ud af de arbejdede timer">
         <div class="seg-a" style="width:11.11%"></div>
         <div class="seg-b"></div>
       </div>
@@ -146,8 +146,8 @@
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Timeløn</td><td class="num">$25.00</td></tr>
-            <tr><td>Overarbejdssats</td><td class="num">$37.50 i timen (1.5 × $25.00)</td></tr>
-            <tr><td>Arbejdstimer i alt</td><td class="num">45.00</td></tr>
+            <tr><td>Overarbejdssats</td><td class="num">$37.50 an hour (1.5 × $25.00)</td></tr>
+            <tr><td>Samlede arbejdede timer</td><td class="num">45.00</td></tr>
             <tr><td>Almindelige timer</td><td class="num">40.00</td></tr>
             <tr><td>Overarbejdstimer</td><td class="num">5.00</td></tr>
             <tr><td>Overarbejdsløn (dit resultat)</td><td class="num">$187.50</td></tr>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Løn og skat-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "overarbejde", "chart": "bar-table", "tests": [{"label": "USA: $25 i timen, 45 timer", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Australien: $25 i timen, 45 timer", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "USA: $20 i timen, 40 timer (ingen overarbejde)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Tomt input: timeløn efterladt tom", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget stor værdi: $999,999,999,999 i timen", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["land", "sats", "timer"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "bar-table", "tests": [{"label": "USA: $25 i timen, 45 timer", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Australien: $25 i timen, 45 timer", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "USA: $20 i timen, 40 timer (ingen overarbejde)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Tomt input: timeløn efterladt tom", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget stor værdi: $999,999,999,999 i timen", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["country", "rate", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

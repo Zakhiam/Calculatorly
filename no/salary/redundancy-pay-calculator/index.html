@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">£7,200.00</div>
-        <div class="result-sentence" id="sentence">12.00 ukers lønn på £600.00 i uken gir lovfestet permitteringslønn på £7,200.00.</div>
+        <div class="result-sentence" id="sentence">12.00 ukers lønn kl £600.00 en uke gir lovpålagt permitteringslønn på £7,200.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i lønns- og skattehuben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "permitteringslønn", "chart": "bar-bord", "tests": [{"label": "Alder 45, 10 år, £600 i uken", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "Alder 30, 8 år, £800 i uken (avgrenset til £751)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "Alder 20, 2 år, £400 i uken", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "Tomt inndata: år står tomme", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Mindre enn 2 års tjeneste", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "periode", "expect_text": "Lovpålagt permitteringslønn krever minst 2 hele års opptjening."}], "fields": ["alder", "år", "ukentlig_lønn"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "bar-bord", "tests": [{"label": "Alder 45, 10 år, £600 i uken", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "Alder 30, 8 år, £800 i uken (avgrenset til £751)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "Alder 20, 2 år, £400 i uken", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "Tomt inndata: år står tomme", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Mindre enn 2 års tjeneste", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "range", "expect_text": "Lovpålagt permitteringslønn krever minst 2 hele års opptjening."}], "fields": ["age", "years", "weekly_pay"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">8時間15分</div>
-        <div class="result-sentence" id="sentence">09:30から17:45までの時間は8時間15分です。09:30に2時間30分を加えると12:00です。</div>
+        <div class="result-sentence" id="sentence">の間の時間 09:30 と 17:45 は 8時間15分. 09:30 プラス 2時間30分 は 12:00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,21 +141,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：1日のうち8時間15分">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ： 8時間15分 1日全体のうち">
         <div class="seg-a" style="width:34.38%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">2つの時刻の間の時間：8時間15分</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">09:30に2時間30分を足すと12:00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">2つの時刻の間の時間： 8時間15分</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">09:30 プラス 2時間30分: 12:00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
             <tr><td>2つの時刻の間の時間（あなたの結果）</td><td class="num">8時間15分</td></tr>
-            <tr><td>09:30に2時間30分を足す</td><td class="num">12:00</td></tr>
-            <tr><td>09:30から2時間30分を引く</td><td class="num">07:00</td></tr>
+            <tr><td>09:30 プラス 2時間30分</td><td class="num">12:00</td></tr>
+            <tr><td>09:30 マイナス 2時間30分</td><td class="num">07:00</td></tr>
           </tbody>
         </table>
       </div>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 日付と時刻のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "09:30から17:45までの時間", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "足す"}, "expect": "8時間15分"}, {"label": "夜勤：22:00から06:30までの時間", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "足す"}, "expect": "8時間30分"}, {"label": "同じ時刻を2回：12:00から12:00まで", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0時間0分"}, {"label": "空の入力：開始時刻の欄が空欄です", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "足す"}, "expect_state": "空", "expect_text": "州：空欄"}, {"label": "範囲外です。加える75分", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "足す"}, "expect_state": "invalid", "expect_text": "59分を超えた分、結果はありません"}], "fields": ["start", "終了", "時間", "minutes", "方向"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "09:30から17:45までの時間", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect": "8時間15分"}, {"label": "夜勤：22:00から06:30までの時間", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "add"}, "expect": "8時間30分"}, {"label": "同じ時刻を2回：12:00から12:00まで", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0時間0分"}, {"label": "空の入力：開始時刻の欄が空欄です", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect_state": "empty", "expect_text": "州：空欄"}, {"label": "範囲外です。加える75分", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "add"}, "expect_state": "invalid", "expect_text": "59分を超えた分、結果はありません"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

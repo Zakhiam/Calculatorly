@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificat ✓</div>
         <div class="result-label">Rezultat</div>
         <div class="result" id="result">0.99 m³</div>
-        <div class="result-sentence" id="sentence">Placa are nevoie de 0.99 m³ de beton, cu pierderi incluse, adică 80 de saci de 25 kg și cântărește 2,376.00 kg.</div>
+        <div class="result-sentence" id="sentence">Placa are nevoie de 0.99 m³ de beton cu pierderile incluse, adică 80 saci de 25 kg și cântărește 2,376.00 kg.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -151,7 +151,7 @@
           <tbody id="break-body">
             <tr><td>Volumul fără pierderi</td><td class="num">0.90 m³</td></tr>
             <tr><td>Volumul cu pierderi (rezultatul tău)</td><td class="num">0.99 m³</td></tr>
-            <tr><td>Saci de 25 kg necesari</td><td class="num">80</td></tr>
+            <tr><td>25 kg saci necesari</td><td class="num">80</td></tr>
             <tr><td>Greutatea betonului</td><td class="num">2,376.00 kg</td></tr>
           </tbody>
         </table>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Casă și DIY, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "beton", "chart": "bar-table", "tests": [{"label": "3 m pe 2 m, adâncime 0.15 m, pierderi 10%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m pe 1 m, adâncime 0.10 m, fără pierderi", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m pe 4 m, adâncime 0.20 m, pierderi 5%", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "Intrare goală: lungimea lăsată goală", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "gol", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Pierderi peste 100%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "interval", "expect_text": "Pierderile trebuie să fie între 0% și 100%."}], "fields": ["lungime", "width", "adâncime", "waste"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "concrete", "chart": "bar-table", "tests": [{"label": "3 m pe 2 m, adâncime 0.15 m, pierderi 10%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m pe 1 m, adâncime 0.10 m, fără pierderi", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m pe 4 m, adâncime 0.20 m, pierderi 5%", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "Intrare goală: lungimea lăsată goală", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "empty", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Pierderi peste 100%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "Pierderile trebuie să fie între 0% și 100%."}], "fields": ["length", "width", "depth", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

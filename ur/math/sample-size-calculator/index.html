@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">278</div>
-        <div class="result-sentence" id="sentence">1,000 کی آبادی میں سے 278 لوگوں کا سروے کریں تاکہ 5.00% غلطی کے مارجن کے ساتھ 95% اعتماد کی سطح حاصل کی جا سکے۔</div>
+        <div class="result-sentence" id="sentence">سروے 278 people کی آبادی میں سے 1,000 ایک حاصل کرنے کے لئے 95a کے ساتھ % اعتماد کی سطح 5.00غلطی کا % مارجن۔</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -139,14 +139,14 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">نمونہ کی ضرورت ہے: 278 افراد</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">نمونہ کی ضرورت ہے: 278 لوگ</span></span>
         <span><span class="swatch b"></span><span id="legend-b">آبادی کے حصہ کے طور پر نمونہ</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">آپ کی رقم کا حصہ</th><th scope="col" class="num">قدر</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>آبادی</td><td class="num">1,000</td></tr>
+            <tr><td>Population</td><td class="num">1,000</td></tr>
             <tr><td>اعتماد کی سطح</td><td class="num">95%</td></tr>
             <tr><td>غلطی کا مارجن</td><td class="num">5.00%</td></tr>
             <tr><td>غیر ایڈجسٹ سائز</td><td class="num">385</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، ریاضی کے مرکز میں، مشترکہ ٹیمپلیٹ سے بنایا گیا جس میں کوئی لائبریری اور کوئی سرور نہیں ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "نمونہ سائز", "chart": "نمونہ سائز", "tests": [{"label": "آبادی 1,000,000، 95% اعتماد، 5% مارجن", "inputs": {"pop": "1000000", "conf": "95", "e": "5"}, "expect": "385"}, {"label": "آبادی 1,000، 95% اعتماد، 5% مارجن", "inputs": {"pop": "1000", "conf": "95", "e": "5"}, "expect": "278"}, {"label": "آبادی 500، 90% اعتماد، 5% مارجن", "inputs": {"pop": "500", "conf": "90", "e": "5"}, "expect": "176"}, {"label": "آبادی 10,000، 99% اعتماد، 3% مارجن", "inputs": {"pop": "10000", "conf": "99", "e": "3"}, "expect": "1557"}, {"label": "بہت چھوٹا: آبادی 5 ہے۔", "inputs": {"pop": "5", "conf": "95", "e": "5"}, "expect_state": "غلطی", "expect_text": "واضح پیغام: آبادی کم از کم 10 ہونی چاہیے۔"}], "fields": ["پاپ", "conf", "e"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sample-size", "chart": "نمونہ سائز", "tests": [{"label": "آبادی 1,000,000، 95% اعتماد، 5% مارجن", "inputs": {"pop": "1000000", "conf": "95", "e": "5"}, "expect": "385"}, {"label": "آبادی 1,000، 95% اعتماد، 5% مارجن", "inputs": {"pop": "1000", "conf": "95", "e": "5"}, "expect": "278"}, {"label": "آبادی 500، 90% اعتماد، 5% مارجن", "inputs": {"pop": "500", "conf": "90", "e": "5"}, "expect": "176"}, {"label": "آبادی 10,000، 99% اعتماد، 3% مارجن", "inputs": {"pop": "10000", "conf": "99", "e": "3"}, "expect": "1557"}, {"label": "بہت چھوٹا: آبادی 5 ہے۔", "inputs": {"pop": "5", "conf": "95", "e": "5"}, "expect_state": "error", "expect_text": "واضح پیغام: آبادی کم از کم 10 ہونی چاہیے۔"}], "fields": ["pop", "conf", "e"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

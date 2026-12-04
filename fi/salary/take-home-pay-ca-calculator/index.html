@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">C$56,677.45</div>
-        <div class="result-sentence" id="sentence">Käteen jäävä palkkasi on C$56,677.45 vuodessa (C$4,723.12 kuukaudessa) C$70,000.00 palkasta liittovaltion tuloveron, CPP:n ja EI:n jälkeen. Provinssivero ei sisälly, eikä Quebec ole katettu.</div>
+        <div class="result-sentence" id="sentence">Käteen jäävä palkkasi on C$56,677.45 vuodessa (C$4,723.12 kuukaudessa) palkasta C$70,000.00 liittovaltion tuloveron, CPP:n ja EI:n jälkeen. Provinssivero ei sisälly, eikä Quebec ole katettu.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -136,7 +136,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Käteen jäävä palkka: C$56,677.45</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Liittovaltion vero, CPP ja EI vähennetty: C$13,322.55</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Liittovaltion vero, CPP ja EI pois otettuna: C$13,322.55</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -145,8 +145,8 @@
             <tr><td>Bruttopalkka</td><td class="num">C$70,000.00</td></tr>
             <tr><td>Liittovaltion tulovero</td><td class="num">−C$8,242.73</td></tr>
             <tr><td>CPP</td><td class="num">−C$3,956.75</td></tr>
-            <tr><td>CPP2 (toinen lisämaksu)</td><td class="num">−C$0.00</td></tr>
-            <tr><td>Työllisyysvakuutus (EI)</td><td class="num">−C$1,123.07</td></tr>
+            <tr><td>CPP2 (toinen lisäosuus)</td><td class="num">−C$0.00</td></tr>
+            <tr><td>Employment Insurance (EI)</td><td class="num">−C$1,123.07</td></tr>
             <tr><td>Käteen jäävä palkka vuodessa (tuloksesi)</td><td class="num">C$56,677.45</td></tr>
             <tr><td>Käteen jäävä palkka kuukaudessa</td><td class="num">C$4,723.12</td></tr>
           </tbody>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Palkka ja vero -keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "take-home-pay-ca", "chart": "bar-table", "tests": [{"label": "Käteen jäävä palkka: C$70,000 vuonna 2026", "inputs": {"salary": "70000"}, "expect": "C$56,677.45"}, {"label": "Käteen jäävä palkka: C$40,000 vuonna 2026", "inputs": {"salary": "40000"}, "expect": "C$33,879.53"}, {"label": "Käteen jäävä palkka: C$150,000 vuonna 2026 (CPP ja EI katoillaan)", "inputs": {"salary": "150000"}, "expect": "C$117,775.23"}, {"label": "Tyhjä syöte: palkkalaatikko jätetty tyhjäksi", "inputs": {"salary": ""}, "expect_state": "tyhjä", "expect_text": "Osavaltio: tyhjä"}, {"label": "Erittäin suuri arvo: C$999,999,999,999 vuonna 2026", "inputs": {"salary": "999999999999"}, "expect": "C$670,000,022,329.82"}], "fields": ["palkka"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-ca", "chart": "bar-table", "tests": [{"label": "Käteen jäävä palkka: C$70,000 vuonna 2026", "inputs": {"salary": "70000"}, "expect": "C$56,677.45"}, {"label": "Käteen jäävä palkka: C$40,000 vuonna 2026", "inputs": {"salary": "40000"}, "expect": "C$33,879.53"}, {"label": "Käteen jäävä palkka: C$150,000 vuonna 2026 (CPP ja EI katoillaan)", "inputs": {"salary": "150000"}, "expect": "C$117,775.23"}, {"label": "Tyhjä syöte: palkkalaatikko jätetty tyhjäksi", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Osavaltio: tyhjä"}, {"label": "Erittäin suuri arvo: C$999,999,999,999 vuonna 2026", "inputs": {"salary": "999999999999"}, "expect": "C$670,000,022,329.82"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">$111.78</div>
-        <div class="result-sentence" id="sentence">$10.00 indirim, $7.20 vergi ve $14.58 bahşişten sonra toplam $111.78'dir.</div>
+        <div class="result-sentence" id="sentence">Sonra $10.00 indirim, $7.20 vergi ve $14.58 bahşiş; toplam $111.78.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: $100.00 başlangıç fiyatına karşı $111.78 son toplam">
+      <div class="bar" role="img" id="bar" aria-label="Son toplamı gösteren çubuk $111.78 başlangıç fiyatına karşı $100.00">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
@@ -150,10 +150,10 @@
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
             <tr><td>İndirim öncesi fiyat</td><td class="num">$100.00</td></tr>
-            <tr><td>İndirim (%10.00)</td><td class="num">−$10.00</td></tr>
+            <tr><td>İndirim (10.00%)</td><td class="num">−$10.00</td></tr>
             <tr><td>İndirim sonrası fiyat</td><td class="num">$90.00</td></tr>
-            <tr><td>Vergi</td><td class="num">$7.20</td></tr>
-            <tr><td>Bahşiş</td><td class="num">$14.58</td></tr>
+            <tr><td>Tax</td><td class="num">$7.20</td></tr>
+            <tr><td>Tip</td><td class="num">$14.58</td></tr>
             <tr><td>Son toplam (sonucunuz)</td><td class="num">$111.78</td></tr>
           </tbody>
         </table>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Günlük Hayat merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "çubuk", "tests": [{"label": "%10 indirim, %8 vergi, %15 bahşiş ile $100", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "İndirimsiz, %20 vergi, %10 bahşiş ile $50", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "%25 indirim, vergisiz, bahşişsiz $80", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "Boş girdi: fiyat kutusu boş bırakıldı", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük fiyat: %10, %8, %15 ile $999,999,999,999", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["fiyat", "indirim", "vergi", "bahşiş"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "çubuk", "tests": [{"label": "%10 indirim, %8 vergi, %15 bahşiş ile $100", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "İndirimsiz, %20 vergi, %10 bahşiş ile $50", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "%25 indirim, vergisiz, bahşişsiz $80", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "Boş girdi: fiyat kutusu boş bırakıldı", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük fiyat: %10, %8, %15 ile $999,999,999,999", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["price", "discount", "tax", "tip"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

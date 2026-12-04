@@ -129,7 +129,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">37.50 timer</div>
-        <div class="result-sentence" id="sentence">Denne uken: 37.50 timer totalt, inkludert 0.00 timer med overtid, til $25.00 en time — betal $937.50.</div>
+        <div class="result-sentence" id="sentence">Denne uken: 37.50 timer totalt, inkludert 0.00 timer overtid, kl $25.00 an hour — pay $937.50.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -170,7 +170,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar som viser totale timer mot en 40-timers uke">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser totale timer mot en 40-timers uke">
         <div class="seg-a" style="width:93.75%"></div>
         <div class="seg-b"></div>
       </div>
@@ -182,11 +182,11 @@
         <table>
           <thead><tr><th scope="col">En del av summen din</th><th scope="col" class="num">Verdi</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>mandag</td><td class="num">7.50</td></tr>
+            <tr><td>Monday</td><td class="num">7.50</td></tr>
             <tr><td>Tuesday</td><td class="num">7.50</td></tr>
-            <tr><td>onsdag</td><td class="num">7.50</td></tr>
-            <tr><td>torsdag</td><td class="num">7.50</td></tr>
-            <tr><td>fredag</td><td class="num">7.50</td></tr>
+            <tr><td>Wednesday</td><td class="num">7.50</td></tr>
+            <tr><td>Thursday</td><td class="num">7.50</td></tr>
+            <tr><td>Friday</td><td class="num">7.50</td></tr>
             <tr><td>Totalt antall timer</td><td class="num">37.50</td></tr>
             <tr><td>Overtidstimer</td><td class="num">0.00</td></tr>
             <tr><td>Timepris</td><td class="num">$25.00</td></tr>
@@ -270,7 +270,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Date and Time-hubben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tidskort", "chart": "tidskort", "tests": [{"label": "09:00-17:00, 30-minutters pause, $25.00 en time", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect": "37.50 timer"}, {"label": "08:00-18:00, 60-minutters pause, $20.00 en time (overtidsuke)", "inputs": {"mon_in": "08:00", "mon_out": "18:00", "tue_in": "08:00", "tue_out": "18:00", "wed_in": "08:00", "wed_out": "18:00", "thu_in": "08:00", "thu_out": "18:00", "fri_in": "08:00", "fri_out": "18:00", "brk": "60", "rate": "20"}, "expect": "45.00 timer"}, {"label": "Korte dager: 09:00-13:00, ingen pause, $15.00 en time", "inputs": {"mon_in": "09:00", "mon_out": "13:00", "tue_in": "09:00", "tue_out": "13:00", "wed_in": "09:00", "wed_out": "13:00", "thu_in": "09:00", "thu_out": "13:00", "fri_in": "09:00", "fri_out": "13:00", "brk": "0", "rate": "15"}, "expect": "20.00 timer"}, {"label": "Null lønnssats: 09:00-17:00, 30-minutters pause, $0.00 en time", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "0"}, "expect": "37.50 timer"}, {"label": "Klokkeslett før innkjøring mandag", "inputs": {"mon_in": "17:00", "mon_out": "09:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect_state": "feil", "expect_text": "Klar melding: utklokke må være etter innkjøring på mandag"}], "fields": ["man_in", "mon_out", "tue_in", "tue_out", "wed_in", "wed_out", "tor_in", "tor_ut", "fre_in", "fre_ut", "brk", "sats"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time-card", "chart": "tidskort", "tests": [{"label": "09:00-17:00, 30-minutters pause, $25.00 en time", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect": "37.50 timer"}, {"label": "08:00-18:00, 60-minutters pause, $20.00 en time (overtidsuke)", "inputs": {"mon_in": "08:00", "mon_out": "18:00", "tue_in": "08:00", "tue_out": "18:00", "wed_in": "08:00", "wed_out": "18:00", "thu_in": "08:00", "thu_out": "18:00", "fri_in": "08:00", "fri_out": "18:00", "brk": "60", "rate": "20"}, "expect": "45.00 timer"}, {"label": "Korte dager: 09:00-13:00, ingen pause, $15.00 en time", "inputs": {"mon_in": "09:00", "mon_out": "13:00", "tue_in": "09:00", "tue_out": "13:00", "wed_in": "09:00", "wed_out": "13:00", "thu_in": "09:00", "thu_out": "13:00", "fri_in": "09:00", "fri_out": "13:00", "brk": "0", "rate": "15"}, "expect": "20.00 timer"}, {"label": "Null lønnssats: 09:00-17:00, 30-minutters pause, $0.00 en time", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "0"}, "expect": "37.50 timer"}, {"label": "Klokkeslett før innkjøring mandag", "inputs": {"mon_in": "17:00", "mon_out": "09:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect_state": "error", "expect_text": "Klar melding: utklokke må være etter innkjøring på mandag"}], "fields": ["mon_in", "mon_out", "tue_in", "tue_out", "wed_in", "wed_out", "thu_in", "thu_out", "fri_in", "fri_out", "brk", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

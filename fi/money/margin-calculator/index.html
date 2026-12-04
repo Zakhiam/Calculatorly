@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">33.33% kate</div>
-        <div class="result-sentence" id="sentence">Kustannus $60.00 ja hinta $90.00 tuottavat $30.00 voittoa: kate 33.33% ja hinnoittelulisä 50.00%.</div>
+        <div class="result-sentence" id="sentence">Kustannus $60.00 ja hinta $90.00 antaa voittoa $30.00: kate 33.33% ja hinnoittelulisä 50.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,11 +142,11 @@
         <table>
           <thead><tr><th scope="col">Osa laskustasi</th><th scope="col" class="num">Arvo</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Kustannus</td><td class="num">$60.00</td></tr>
+            <tr><td>Cost</td><td class="num">$60.00</td></tr>
             <tr><td>Myyntihinta</td><td class="num">$90.00</td></tr>
-            <tr><td>Voitto</td><td class="num">$30.00</td></tr>
-            <tr><td>Kate</td><td class="num">33.33%</td></tr>
-            <tr><td>Hinnoittelulisä</td><td class="num">50.00%</td></tr>
+            <tr><td>Profit</td><td class="num">$30.00</td></tr>
+            <tr><td>Margin</td><td class="num">33.33%</td></tr>
+            <tr><td>Markup</td><td class="num">50.00%</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Raha-keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "kate", "chart": "kate", "tests": [{"label": "Kustannus $60.00, hinta $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "33.33% kate"}, {"label": "Kustannus $40.00, hinta $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "60.00% kate"}, {"label": "Nollakustannustarkistus: kustannus $0.00, hinta $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "100.00% kate"}, {"label": "Ei-voiton tarkistus: kustannus $80.00, hinta $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "0.00% kate"}, {"label": "Nollatarkistus: myyntihinta on nolla", "inputs": {"c": "50", "p": "0"}, "expect_state": "nolla", "expect_text": "Selkeä viesti: nollalla ei voi jakaa"}], "fields": ["c", "p"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "margin", "chart": "kate", "tests": [{"label": "Kustannus $60.00, hinta $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "33.33% kate"}, {"label": "Kustannus $40.00, hinta $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "60.00% kate"}, {"label": "Nollakustannustarkistus: kustannus $0.00, hinta $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "100.00% kate"}, {"label": "Ei-voiton tarkistus: kustannus $80.00, hinta $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "0.00% kate"}, {"label": "Nollatarkistus: myyntihinta on nolla", "inputs": {"c": "50", "p": "0"}, "expect_state": "zero", "expect_text": "Selkeä viesti: nollalla ei voi jakaa"}], "fields": ["c", "p"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

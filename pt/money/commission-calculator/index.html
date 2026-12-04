@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">$500.00</div>
-        <div class="result-sentence" id="sentence">Vendas de $5,000.00 a uma taxa de comissão de 10.00% rendem $500.00 de comissão.</div>
+        <div class="result-sentence" id="sentence">Vendas de $5,000.00 com uma taxa de comissão de 10.00% ganham $500.00 em comissão.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -144,7 +144,7 @@
             <tr><td>Vendas totais</td><td class="num">$5,000.00</td></tr>
             <tr><td>Taxa de comissão</td><td class="num">10.00%</td></tr>
             <tr><td>Comissão ganha</td><td class="num">$500.00</td></tr>
-            <tr><td>Comissão por $1,000 de vendas</td><td class="num">$100.00</td></tr>
+            <tr><td>Comissão por cada $1,000 de vendas</td><td class="num">$100.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -225,7 +225,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Dinheiro, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "comissão", "chart": "comissão", "tests": [{"label": "Vendas de $5,000.00 a 10%", "inputs": {"s": "5000", "r": "10"}, "expect": "$500.00"}, {"label": "Vendas de $12,500.00 a 8%", "inputs": {"s": "12500", "r": "8"}, "expect": "$1,000.00"}, {"label": "Verificação de zero vendas: $0.00 a 15%", "inputs": {"s": "0", "r": "15"}, "expect": "$0.00"}, {"label": "Verificação de arredondamento: vendas de $9,999.99 a 7.5%", "inputs": {"s": "9999.99", "r": "7.5"}, "expect": "$750.00"}, {"label": "Entrada vazia: a caixa das vendas deixada em branco", "inputs": {"s": "", "r": "10"}, "expect_state": "vazio", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}], "fields": ["s", "r"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "commission", "chart": "comissão", "tests": [{"label": "Vendas de $5,000.00 a 10%", "inputs": {"s": "5000", "r": "10"}, "expect": "$500.00"}, {"label": "Vendas de $12,500.00 a 8%", "inputs": {"s": "12500", "r": "8"}, "expect": "$1,000.00"}, {"label": "Verificação de zero vendas: $0.00 a 15%", "inputs": {"s": "0", "r": "15"}, "expect": "$0.00"}, {"label": "Verificação de arredondamento: vendas de $9,999.99 a 7.5%", "inputs": {"s": "9999.99", "r": "7.5"}, "expect": "$750.00"}, {"label": "Entrada vazia: a caixa das vendas deixada em branco", "inputs": {"s": "", "r": "10"}, "expect_state": "empty", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}], "fields": ["s", "r"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">5 рабочих дней</div>
-        <div class="result-sentence" id="sentence">С 2 November 2026 по 6 November 2026 — всего 5 дней, 0 из них выходные, остаётся 5 рабочих дней.</div>
+        <div class="result-sentence" id="sentence">От 2 November 2026 до 6 November 2026 есть 5 дней в итоге, 0 из них выходных дней, остаётся 5 рабочих дней.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,22 +129,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ваш результат, нарисованный</h2>
       <p>Эта полоса и таблица нарисованы из введённых вами чисел выше. Измените число, и они изменятся вместе с ним.</p>
-      <div class="bar" role="img" id="bar" aria-label="Полоса показывает рабочие дни из общего числа дней">
+      <div class="bar" role="img" id="bar" aria-label="Полоса показывает рабочие дни из всех дней">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Рабочие дни: 5</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Дней выходных: 0</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Выходные дни: 0</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Дата начала</td><td class="num">2 ноября 2026</td></tr>
-            <tr><td>Дата окончания</td><td class="num">6 ноября 2026</td></tr>
-            <tr><td>Всего дней (считая обе конечные даты)</td><td class="num">5</td></tr>
-            <tr><td>Дни выходных</td><td class="num">0</td></tr>
+            <tr><td>Дата начала</td><td class="num">2 November 2026</td></tr>
+            <tr><td>Дата окончания</td><td class="num">6 November 2026</td></tr>
+            <tr><td>Всего дней (оба конца посчитаны)</td><td class="num">5</td></tr>
+            <tr><td>Выходные дни</td><td class="num">0</td></tr>
             <tr><td>Рабочие дни (ваш результат)</td><td class="num">5</td></tr>
           </tbody>
         </table>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Дата и время», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "business-days", "chart": "bar-table", "tests": [{"label": "Понедельник 2 November — пятница 6 November 2026", "inputs": {"start": "2026-11-02", "end": "2026-11-06"}, "expect": "5 рабочих дней"}, {"label": "Суббота 7 November — воскресенье 8 November 2026", "inputs": {"start": "2026-11-07", "end": "2026-11-08"}, "expect": "0 рабочих дней"}, {"label": "Понедельник 9 November — пятница 13 November 2026", "inputs": {"start": "2026-11-09", "end": "2026-11-13"}, "expect": "5 рабочих дней"}, {"label": "Пустой ввод: конечная дата не заполнена", "inputs": {"start": "2026-11-02", "end": ""}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Дата начала позже даты окончания", "inputs": {"start": "2026-11-06", "end": "2026-11-02"}, "expect_state": "range", "expect_text": "Дата начала позже даты окончания."}], "fields": ["start", "end"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "business-days", "chart": "bar-table", "tests": [{"label": "Понедельник 2 November — пятница 6 November 2026", "inputs": {"start": "2026-11-02", "end": "2026-11-06"}, "expect": "5 рабочих дней"}, {"label": "Суббота 7 November — воскресенье 8 November 2026", "inputs": {"start": "2026-11-07", "end": "2026-11-08"}, "expect": "0 рабочих дней"}, {"label": "Понедельник 9 November — пятница 13 November 2026", "inputs": {"start": "2026-11-09", "end": "2026-11-13"}, "expect": "5 рабочих дней"}, {"label": "Пустой ввод: конечная дата не заполнена", "inputs": {"start": "2026-11-02", "end": ""}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Дата начала позже даты окончания", "inputs": {"start": "2026-11-06", "end": "2026-11-02"}, "expect_state": "range", "expect_text": "Дата начала позже даты окончания."}], "fields": ["start", "end"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

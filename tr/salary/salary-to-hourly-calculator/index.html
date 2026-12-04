@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">25.00</div>
-        <div class="result-sentence" id="sentence">Saatlik ücretiniz, haftada 40 saat ve yılda 52 hafta ile 52,000.00 yıllık maaş için 25.00'dir; kendi para biriminizde.</div>
+        <div class="result-sentence" id="sentence">Saatlik ücretiniz 25.00 yıllık maaş için 52,000.00 40 haftada saat, 52 hafta yılda; kendi para biriminizde.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,12 +133,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: 25.00 saatlik oran">
+      <div class="bar" role="img" id="bar" aria-label="Saatlik ücreti gösteren çubuk 25.00">
         <div class="seg-a" style="width:25%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Saatlik oran: 25.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Saatlik ücret: 25.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Yılda saat: 2,080</span></span>
       </div>
       <div class="table-scroll">
@@ -147,9 +147,9 @@
           <tbody id="break-body">
             <tr><td>Yıllık maaş</td><td class="num">52,000.00</td></tr>
             <tr><td>Haftada saat</td><td class="num">40</td></tr>
-            <tr><td>Yılda hafta</td><td class="num">52</td></tr>
+            <tr><td>Yılda haftalar</td><td class="num">52</td></tr>
             <tr><td>Yılda saat</td><td class="num">2,080</td></tr>
-            <tr><td>Saatlik oran (sonucunuz)</td><td class="num">25.00</td></tr>
+            <tr><td>Saatlik ücret (sonucunuz)</td><td class="num">25.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Maaş ve Vergi merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "bar-table", "tests": [{"label": "Saatlik oran: yılda 52,000, haftada 40 saat, 52 hafta", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "Saatlik oran: yılda 60,000, haftada 37.5 saat, 52 hafta", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "Saatlik oran: yılda 30,000, haftada 20 saat, 48 hafta", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "Boş girdi: maaş kutusu boş bırakıldı", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "boş", "expect_text": "Eyalet: boş"}, {"label": "Sıfır saat: haftada 0 saat ile yılda 52,000", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "geçersiz", "expect_text": "Saatler sıfır olamaz, sonuç yok"}], "fields": ["maaş", "hours", "hafta"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "bar-table", "tests": [{"label": "Saatlik oran: yılda 52,000, haftada 40 saat, 52 hafta", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "Saatlik oran: yılda 60,000, haftada 37.5 saat, 52 hafta", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "Saatlik oran: yılda 30,000, haftada 20 saat, 48 hafta", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "Boş girdi: maaş kutusu boş bırakıldı", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "empty", "expect_text": "Eyalet: boş"}, {"label": "Sıfır saat: haftada 0 saat ile yılda 52,000", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "invalid", "expect_text": "Saatler sıfır olamaz, sonuç yok"}], "fields": ["salary", "hours", "weeks"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

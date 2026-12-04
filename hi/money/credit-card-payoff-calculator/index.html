@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>जाँचा गया ✓</div>
         <div class="result-label">परिणाम</div>
         <div class="result" id="result">33 महीने, $1,522.10 ब्याज</div>
-        <div class="result-sentence" id="sentence">33 महीनों में कुल $6,522.10 भुगतान। पहले महीने का ब्याज $83.33।</div>
+        <div class="result-sentence" id="sentence">कुल भुगतान $6,522.10 से अधिक 33 महीने। पहले महीने का ब्याज $83.33.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>आपका परिणाम, चित्र में</h2>
       <p>यह बार और तालिका ऊपर डाली गई संख्याओं से बनाई गई हैं। कोई संख्या बदलें और वे उसके साथ बदल जाएँगी।</p>
-      <div class="bar" role="img" id="bar" aria-label="बार कुल भुगतान $6,522.10 में से कार्ड शेष $5,000.00 दिखाता है">
+      <div class="bar" role="img" id="bar" aria-label="कार्ड शेष दिखाता बार $5,000.00 कुल भुगतान में से $6,522.10">
         <div class="seg-a" style="width:76.66%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,7 +145,7 @@
         <table>
           <thead><tr><th scope="col">आपके हिसाब का हिस्सा</th><th scope="col" class="num">मान</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>कार्ड साफ़ होने के महीने</td><td class="num">33 महीने</td></tr>
+            <tr><td>कार्ड साफ करने के महीने</td><td class="num">33 महीने</td></tr>
             <tr><td>कुल भुगतान</td><td class="num">$6,522.10</td></tr>
             <tr><td>कुल ब्याज (आपका परिणाम)</td><td class="num">$1,522.10</td></tr>
             <tr><td>पहले महीने का ब्याज</td><td class="num">$83.33</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>इस टूल की योजना:</strong> सिर्फ़ एक पेज, पैसा हब में, साझा टेम्पलेट से बनाया गया, बिना लाइब्रेरी और बिना सर्वर। सुरक्षा चीज़ें जिनके लिए सर्वर चाहिए (लॉगिन, डेटाबेस, पासवर्ड नियम) N/A हैं — यह बिना लॉगिन और बिना सहेजे डेटा वाला स्थिर पेज है।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "बार", "tests": [{"label": "20% पर $5,000, हर महीने $200 चुकाते हुए", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 महीने, $1,522.10 ब्याज"}, {"label": "15% पर $1,000, हर महीने $100 चुकाते हुए", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 महीने, $75.03 ब्याज"}, {"label": "भुगतान बहुत छोटा: 20% पर $5,000 पर महीने में $50", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "भुगतान मासिक ब्याज कवर नहीं करता, इसलिए शेष कभी घटता नहीं"}, {"label": "खाली इनपुट: शेष बॉक्स खाली छोड़ा गया", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "empty", "expect_text": "प्रॉम्प्ट संदेश, कोई परिणाम नहीं, कोई NaN नहीं"}, {"label": "बहुत बड़ा शेष: 12% पर $999,999,999,999, $20,000,000,000 प्रति माह भुगतान", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 महीने, $393,236,631,603.61 ब्याज"}], "fields": ["शेष", "rate", "payment"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "बार", "tests": [{"label": "20% पर $5,000, हर महीने $200 चुकाते हुए", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 महीने, $1,522.10 ब्याज"}, {"label": "15% पर $1,000, हर महीने $100 चुकाते हुए", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 महीने, $75.03 ब्याज"}, {"label": "भुगतान बहुत छोटा: 20% पर $5,000 पर महीने में $50", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "भुगतान मासिक ब्याज कवर नहीं करता, इसलिए शेष कभी घटता नहीं"}, {"label": "खाली इनपुट: शेष बॉक्स खाली छोड़ा गया", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "empty", "expect_text": "प्रॉम्प्ट संदेश, कोई परिणाम नहीं, कोई NaN नहीं"}, {"label": "बहुत बड़ा शेष: 12% पर $999,999,999,999, $20,000,000,000 प्रति माह भुगतान", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 महीने, $393,236,631,603.61 ब्याज"}], "fields": ["balance", "rate", "payment"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -21,10 +21,10 @@ var totalDays = Math.round((asof - dob) / 86400000);
 return { state: "ok", value: y, years: y, months: m, days: d, totalDays: totalDays, totalMonths: y * 12 + m, totalWeeks: Math.floor(totalDays / 7) };
 },
 format: function (r) {
-return r.years + (r.years === 1 ? " 年、 " : " 年、 ") + r.months + (r.months === 1 ? " か月、 " : " か月、 ") + r.days + (r.days === 1 ? " 日" : " 日");
+return r.years + (r.years === 1 ? "年" : "年") + r.months + (r.months === 1 ? "か月" : "か月") + r.days + (r.days === 1 ? "日" : "日");
 },
 render: function (ctx, r) {
-var text = r.years + (r.years === 1 ? " 年、 " : " 年、 ") + r.months + (r.months === 1 ? " か月、 " : " か月、 ") + r.days + (r.days === 1 ? " 日" : " 日");
+var text = r.years + (r.years === 1 ? "年" : "年") + r.months + (r.months === 1 ? "か月" : "か月") + r.days + (r.days === 1 ? "日" : "日");
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: text,
@@ -235,14 +235,14 @@ var shifted = new Date(start.getTime() + (dir === "before" ? -days : days) * 864
 var other = new Date(start.getTime() + (dir === "before" ? days : -days) * 86400000);
 return { state: "ok", value: between, start: start, second: second, days: days, dir: dir, shifted: shifted, other: other };
 },
-format: function (r) { return r.value + (r.value === 1 ? " 日" : " 日"); },
+format: function (r) { return r.value + "日"; },
 render: function (ctx, r) {
-var betweenText = r.value + (r.value === 1 ? " 日" : " 日");
+var betweenText = r.value + "日";
 var shiftLabel = (r.dir === "before" ? fmtNum(r.days, 0) + " 日前 " : fmtNum(r.days, 0) + " 日後 ");
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: betweenText,
-sentenceText: " あります " + betweenText + " の間 " + fmtDateLong(r.start) + " と " + fmtDateLong(r.second) + ". " +
+sentenceText: "あります " + betweenText + " の間 " + fmtDateLong(r.start) + " と " + fmtDateLong(r.second) + ". " +
 shiftLabel + fmtDateLong(r.start) + " は " + fmtDateLong(r.shifted) + "."
 });
 renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 365 * 100)));
@@ -575,8 +575,8 @@ if (s.a === 0) return { state: "zero" };
 return { state: "ok", value: ((s.b - s.a) / s.a) * 100, a: s.a, b: s.b };
 },
 format: function (r) {
-var w = r.value > 0 ? " 増加" : (r.value < 0 ? "減少" : " 変化なし");
-return (r.value >= 0 ? "+" : "") + fmtPct(r.value) + w;
+var w = r.value > 0 ? " 増加" : (r.value < 0 ? " 減少" : " 変化なし");
+return (r.value >= 0 ? "＋" + fmtPct(r.value) : fmtPct(r.value).replace("-", "−")) + w;
 },
 render: function (ctx, r) {
 var diff = r.b - r.a;
@@ -584,7 +584,7 @@ var word = r.value > 0 ? "増加" : (r.value < 0 ? "減少" : "変化なし");
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: (r.value >= 0 ? "+" : "") + fmtPct(r.value),
-sentenceText: " から " + fmtNum(r.a, 2) + " へ " + fmtNum(r.b, 2) + " は " + word + " の " + fmtNum(Math.abs(r.value), 2) + "%."
+sentenceText: "から " + fmtNum(r.a, 2) + " へ " + fmtNum(r.b, 2) + " は " + word + " の " + fmtNum(Math.abs(r.value), 2) + "%."
 });
 var maxV = Math.max(Math.abs(r.a), Math.abs(r.b));
 renderBar(ctx.bar, maxV > 0 ? Math.abs(r.b) / maxV * 100 : 0);
@@ -841,7 +841,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 4),
-sentenceText: " あなたの標準偏差 " + r.nums.length + " 数値は " + fmtNum(r.value, 4) +
+sentenceText: "あなたの標準偏差 " + r.nums.length + " 数値は " + fmtNum(r.value, 4) +
 " （母集団の標準偏差、平均 " + fmtNum(r.mean, 4) + ")."
 });
 renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
@@ -1017,7 +1017,7 @@ var shiftLabel = (r.dir === "subtract" ? "マイナス " : "プラス ") + fmtDu
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: durText,
-sentenceText: " の間の時間 " + fmtClock(r.start) + " と " + fmtClock(r.end) + " は " + durText +
+sentenceText: "の間の時間 " + fmtClock(r.start) + " と " + fmtClock(r.end) + " は " + durText +
 ". " + fmtClock(r.start) + " " + shiftLabel + " は " + fmtClock(r.shifted) + "."
 });
 renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 1440 * 100)));
@@ -1125,3 +1125,669 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+ENGINES["dividend"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "shares", label: "株式数", min: 0, allowZero: false }, { id: "price", label: "株価", min: 0, allowZero: false }, { id: "div", label: "1株あたりの年間配当", min: 0 }, { id: "divgrowth", label: "年間配当成長率", min: -90, max: 100 }, { id: "pricegrowth", label: "年間株価成長率", min: -90, max: 100 }, { id: "years", label: "年数", min: 0, allowZero: false, max: 50 }, { id: "tax", label: "配当税率", min: 0, max: 100 }],
+          "株式数、価格、配当、年数を入力すると、予測がここに表示されます \u2014 ボタンを押す必要はありません。");
+        if (!g.ok) return g;
+        var shares = g.values.shares, price = g.values.price, div = g.values.div;
+        var dg = g.values.divgrowth, pg = g.values.pricegrowth, years = g.values.years, tax = g.values.tax;
+        if (years !== Math.floor(years)) {
+          return { state: "invalid", message: "「年数」は整数の年でなければなりません。ここの配当は年に一度支払われるためです。整数を入力してください。" };
+        }
+        var reinvest = (v.reinvest || "reinvest") !== "cash";
+        var startShares = shares, startPrice = price, startValue = shares * price;
+        var totalDiv = 0, finalYearDiv = 0, rows = [];
+        for (var y = 1; y <= years; y++) {
+          var gross = shares * div;
+          var net = gross * (1 - tax / 100);
+          totalDiv += net;
+          finalYearDiv = gross;
+          if (reinvest) shares += net / price;
+          rows.push({ year: y, gross: gross, net: net, sharesEnd: shares });
+          div *= (1 + dg / 100);
+          price *= (1 + pg / 100);
+        }
+        var endValue = shares * price;
+        var yoc = startValue > 0 ? finalYearDiv / startValue * 100 : 0;
+        return { state: "ok", value: endValue, startShares: startShares, startPrice: startPrice, startValue: startValue,
+                 endShares: shares, endPrice: price, totalDiv: totalDiv, finalYearDiv: finalYearDiv, yoc: yoc,
+                 years: years, reinvest: reinvest, tax: tax, rows: rows };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: fmtNum(r.startShares, 2) + " 株を " + fmtNum(r.startValue, 2) + " で買うと、価値は " + fmtNum(r.value, 2) +
+            "（期間 " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "年", "年") + " 年）、その過程で " + fmtNum(r.totalDiv, 2) +
+            " の税引後配当を、あなたの通貨で支払います。配当と価格はあなた自身の想定であり、約束ではありません。"
+        });
+        var growth = r.value - r.startValue;
+        renderBar(ctx.bar, r.value > 0 ? Math.max(0, growth) / r.value * 100 : 0);
+        ctx.legendA.textContent = "価値の増加：" + fmtNum(growth, 2);
+        ctx.legendB.textContent = "開始価値：" + fmtNum(r.startValue, 2);
+        ctx.bar.setAttribute("aria-label", "価値の増加 " + fmtNum(growth, 2) + " を最終価値 " + fmtNum(r.value, 2));
+        var rows = [
+          ["開始価値（" + fmtNum(r.startShares, 2) + " 株、" + fmtNum(r.startPrice, 2) + ")", fmtNum(r.startValue, 2)],
+          ["受け取った配当の合計（税引後）", fmtNum(r.totalDiv, 2)],
+          ["終了時の株式数", fmtNum(r.endShares, 2)],
+          ["終了時の株価", fmtNum(r.endPrice, 2)],
+          ["最終ポートフォリオ価値（あなたの結果）", fmtNum(r.value, 2)],
+          ["最終年の配当収入（税引前）", fmtNum(r.finalYearDiv, 2)],
+          ["取得原価利回り（最終年の配当 \u00F7 開始価値）", fmtPct(r.yoc)]
+        ];
+        r.rows.forEach(function (row) {
+          rows.push(["" + row.year + "年目の配当（税引後）", fmtNum(row.net, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-yield"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "div", label: "1株あたりの年間配当", min: 0 }, { id: "price", label: "株価", min: 0, allowZero: false }],
+          "1株あたりの年間配当と株価を入力すると、利回りがここに表示されます \u2014 ボタンを押す必要はありません。");
+        if (!g.ok) return g;
+        var div = g.values.div, price = g.values.price;
+        var y = div / price * 100;
+        return { state: "ok", value: y, div: div, price: price, yearly100: div * 100, monthly100: div * 100 / 12 };
+      },
+      format: function (r) { return fmtPct(r.value); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtPct(r.value),
+          sentenceText: "配当 " + fmtNum(r.div, 2) + "、株価 " + fmtNum(r.price, 2) +
+            " の株式の配当利回りは " + fmtPct(r.value) + " です。100株なら年間 " + fmtNum(r.yearly100, 2) +
+            "、月あたり約 " + fmtNum(r.monthly100, 2) + " を、あなたの通貨で支払います。"
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 10 * 100)));
+        ctx.legendA.textContent = "配当利回り：" + fmtPct(r.value);
+        ctx.legendB.textContent = "株価：" + fmtNum(r.price, 2);
+        ctx.bar.setAttribute("aria-label", "配当利回り " + fmtPct(r.value) + " を10%までのスケールで示すバー");
+        var rows = [
+          ["1株あたりの年間配当", fmtNum(r.div, 2)],
+          ["株価", fmtNum(r.price, 2)],
+          ["配当利回り（あなたの結果）", fmtPct(r.value)],
+          ["100株からの年間配当", fmtNum(r.yearly100, 2)],
+          ["100株からの平均月収", fmtNum(r.monthly100, 2)]
+        ];
+        [2, 4, 6, 8, 10].forEach(function (target) {
+          rows.push(["利回り " + target + "%に必要な1株あたり配当（この価格）", fmtNum(r.price * target / 100, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-tax"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "amount", label: "配当額", min: 0, allowZero: false }],
+          "配当額を入力し、国と税率を選ぶと、税がここに表示されます \u2014 ボタンを押す必要はありません。");
+        if (!g.ok) return g;
+        var amount = g.values.amount;
+        var country = (v.country || "us") === "ca" ? "ca" : "us";
+        if (country === "us") {
+          var rate = Number(v.usrate) || 0;
+          var qualified = (v.ustype || "qualified") !== "nonqualified";
+          var base = amount * rate / 100;
+          var niit = (v.niit || "no") === "yes" ? amount * 0.038 : 0;
+          var tax = base + niit;
+          return { state: "ok", value: tax, country: country, amount: amount, tax: tax, after: amount - tax,
+                   rate: rate, qualified: qualified, niit: niit };
+        }
+        var eligible = String(v.catype || "eligible") !== "noneligible";
+        var crate = Number(v.carate) || 0;
+        var factor = eligible ? 1.38 : 1.15;
+        var taxable = amount * factor;
+        var fed = taxable * crate / 100;
+        var credit = taxable * (eligible ? 0.150198 : 0.090301);
+        var net = Math.max(0, fed - credit);
+        return { state: "ok", value: net, country: country, amount: amount, tax: net, after: amount - net,
+                 eligible: eligible, crate: crate, taxable: taxable, fed: fed, credit: credit };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var rows;
+        if (r.country === "us") {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "米国の連邦税：配当 " + fmtNum(r.amount, 2) + " " + (r.qualified ? "適格" : "非適格") +
+              "、税率 " + fmtNum(r.rate, 2) + "%" + (r.niit > 0 ? "、さらに3.8%の純投資所得税" : "") +
+              " で、税は " + fmtNum(r.tax, 2) + "、税引後の残りは " + fmtNum(r.after, 2) + "、米ドル建てです。州税は含まれていません。"
+          });
+          rows = [
+            ["配当額", fmtNum(r.amount, 2)],
+            ["配当の種類", r.qualified ? "適格" : "非適格"],
+            ["あなたが選んだ連邦税率", fmtPct(r.rate)],
+            ["その税率での連邦税", fmtNum(r.amount * r.rate / 100, 2)],
+            ["純投資所得税（3.8%）", fmtNum(r.niit, 2)],
+            ["連邦税の合計（あなたの結果）", fmtNum(r.tax, 2)],
+            ["税引後の配当", fmtNum(r.after, 2)]
+          ];
+        } else {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "カナダの連邦税：配当 " + fmtNum(r.amount, 2) + " " + (r.eligible ? "適格" : "非適格") +
+              "、連邦限界税率 " + fmtNum(r.crate, 2) + "%で、税は " + fmtNum(r.tax, 2) +
+              "（連邦配当税額控除の後）、税引後の残りは " + fmtNum(r.after, 2) + "、カナダドル建てです。州税と州の控除は含まれていません。"
+          });
+          rows = [
+            ["配当額", fmtNum(r.amount, 2)],
+            ["配当の種類", r.eligible ? "適格" : "非適格"],
+            ["グロスアップ額（課税対象）", fmtNum(r.taxable, 2)],
+            ["控除前の連邦税", fmtNum(r.fed, 2)],
+            ["連邦配当税額控除", "\u2212" + fmtNum(r.credit, 2)],
+            ["純連邦税（あなたの結果）", fmtNum(r.tax, 2)],
+            ["連邦税引後の配当", fmtNum(r.after, 2)]
+          ];
+        }
+        renderBar(ctx.bar, r.amount > 0 ? r.tax / r.amount * 100 : 0);
+        ctx.legendA.textContent = "税：" + fmtNum(r.tax, 2);
+        ctx.legendB.textContent = "あなたの手元に残る額：" + fmtNum(r.after, 2);
+        ctx.bar.setAttribute("aria-label", "税 " + fmtNum(r.tax, 2) + " を配当 " + fmtNum(r.amount, 2));
+        renderTable(ctx.breakBody, rows);
+      },
+      init: function (ctx) {
+        var countryEl = ctx.inputs.country;
+        if (!countryEl) return;
+        var groups = { us: ["ustype", "usrate", "niit"], ca: ["catype", "carate"] };
+        var sync = function () {
+          var c = countryEl.value === "ca" ? "ca" : "us";
+          ["us", "ca"].forEach(function (k) {
+            groups[k].forEach(function (id) {
+              var el = ctx.inputs[id];
+              if (!el) return;
+              var wrap = el.closest ? el.closest(".field") : null;
+              if (wrap) wrap.style.display = (k === c) ? "" : "none";
+            });
+          });
+        };
+        countryEl.addEventListener("change", function () { sync(); if (ctx.rerender) ctx.rerender(); });
+        sync();
+      }
+    };
+    ENGINES["boat-loan"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "ボート価格", min: 0, allowZero: false },
+          { id: "down", label: "頭金", min: 0 },
+          { id: "years", label: "借入期間（年）", min: 0, allowZero: false, max: 30 },
+          { id: "apr", label: "金利（APR）", min: 0, max: 40 }
+        ], "ボート価格、頭金、期間、金利を入力すると、毎月の支払額がここに表示されます — ボタンを押す必要はありません。");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, years = g.values.years, apr = g.values.apr;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "「借入期間（年）」は5や10のような整数の年数で入力してください。整数を入力してください。" };
+        if (down >= price) return { state: "invalid", message: "頭金はボート価格より少なくなければ、借りるものが残りません。もう少し少ない頭金を入力してください。" };
+        if (price > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var s = amortSchedule(loan, apr, years);
+        var totalPayments = s.payment * years * 12;
+        return { state: "ok", value: s.payment, price: price, down: down, loan: loan, years: years, apr: apr,
+                 totalInterest: s.totalInterest, totalPayments: totalPayments, totalCost: down + totalPayments, yearly: s.yearly };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "" + fmtNum(r.loan, 2) + "を" + r.years + pluralWord(r.years, "年で借りると、金利", "年で借りると、金利") + "" + fmtNum(r.apr, 2) + "%で、毎月の支払額は" + fmtNum(r.value, 2) + "です。利息だけでも" + fmtNum(r.totalInterest, 2) + "になり、頭金を含む総額は" + fmtNum(r.totalCost, 2) + "です。"
+        });
+        var ipct = r.totalPayments > 0 ? r.totalInterest / r.totalPayments * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "利息：" + fmtNum(r.totalInterest, 2);
+        ctx.legendB.textContent = "返済済み：" + fmtNum(r.loan, 2);
+        ctx.bar.setAttribute("aria-label", "利息が貸し手への支払総額の" + fmtNum(ipct, 1) + "パーセントであることを示すバー");
+        var rows = [
+          ["ボート価格", fmtNum(r.price, 2)],
+          ["頭金", fmtNum(r.down, 2)],
+          ["借入額", fmtNum(r.loan, 2)],
+          ["毎月の支払額（あなたの結果）", fmtNum(r.value, 2)],
+          ["ローン期間中の利息総額", fmtNum(r.totalInterest, 2)],
+          ["支払総額", fmtNum(r.totalPayments, 2)],
+          ["頭金を含む総コスト", fmtNum(r.totalCost, 2)]
+        ];
+        r.yearly.forEach(function (y) { rows.push(["年次残高 " + y.year, fmtNum(y.balance, 2)]); });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["savings-bond"] = {
+      compute: function (v) {
+        var series = (v.series || "i") === "ee" ? "ee" : "i";
+        var g = readNums(v, [
+          { id: "amount", label: "購入金額", min: 0, allowZero: false },
+          { id: "rate", label: "金利", min: 0, max: 20 },
+          { id: "years", label: "保有年数", min: 0, allowZero: false, max: 30 }
+        ], "シリーズを選び、金額、金利、保有期間を入力すると、価値がここに表示されます — ボタンを押す必要はありません。");
+        if (!g.ok) return g;
+        var amount = g.values.amount, rate = g.values.rate, years = g.values.years;
+        var per = years * 2;
+        if (Math.abs(per - Math.round(per)) > 1e-9) return { state: "invalid", message: "「保有年数」は0.5年単位（0.5、1、1.5、2 …）で入力してください。貯蓄債券の利息は6か月ごとに加算されるためです。調整してください。" };
+        if (amount > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var value = amount * Math.pow(1 + rate / 200, per);
+        var guaranteed = false;
+        if (series === "ee" && years >= 20 && value < amount * 2) { value = amount * 2; guaranteed = true; }
+        var redeem = value, penalty = 0;
+        if (years < 5) {
+          redeem = amount * Math.pow(1 + rate / 200, Math.max(0, per - 0.5));
+          if (series === "ee" && years >= 20) redeem = value;
+          penalty = value - redeem;
+        }
+        return { state: "ok", value: value, amount: amount, rate: rate, years: years, series: series,
+                 interest: value - amount, redeem: redeem, penalty: penalty, guaranteed: guaranteed };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var name = r.series === "ee" ? " Series EE" : " Series I";
+        var sentence = "" + fmtNum(r.amount, 2) + "" + name + "債券は、金利" + fmtNum(r.rate, 2) + "%で、" + fmtNum(r.value, 2) + "（" + fmtSci(r.years) + pluralWord(r.years, "年後）になり、", "年後）になり、") + "そのうち" + fmtNum(r.interest, 2) + "が利息です。";
+        if (r.guaranteed) sentence += " この金額には、シリーズEE債券が20年後に購入価格の少なくとも2倍の価値になるという財務省の保証が適用されています。金利だけではそこまで届かないためです。";
+        if (r.penalty > 0) sentence += " 5年未満で換金すると、最後の3か月分の利息が差し引かれ、" + fmtNum(r.redeem, 2) + "になります。";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2), sentenceText: sentence
+        });
+        var ipct = r.value > 0 ? r.interest / r.value * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "得られる利息：" + fmtNum(r.interest, 2);
+        ctx.legendB.textContent = "あなたの投資額：" + fmtNum(r.amount, 2);
+        ctx.bar.setAttribute("aria-label", "利息が債券価値の" + fmtNum(ipct, 1) + "パーセントであることを示すバー");
+        var rows = [
+          ["債券シリーズ", name],
+          ["購入金額", fmtNum(r.amount, 2)],
+          ["使用した金利", fmtNum(r.rate, 2) + "%"],
+          ["保有年数", fmtSci(r.years)],
+          ["得た利息", fmtNum(r.interest, 2)],
+          ["現在の価値（あなたの結果）", fmtNum(r.value, 2)]
+        ];
+        if (r.guaranteed) rows.push(["20年で2倍保証の適用", "はい — 価値は次に引き上げられました：" + fmtNum(r.amount * 2, 2)]);
+        if (r.penalty > 0) rows.push(["今日換金した場合の価値（3か月分の利息は没収）", fmtNum(r.redeem, 2)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["self-employed-mortgage"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "住宅価格", min: 0, allowZero: false },
+          { id: "down", label: "頭金", min: 0 },
+          { id: "income", label: "自営業収入（2年平均）", min: 0, allowZero: false },
+          { id: "debts", label: "毎月の負債", min: 0 },
+          { id: "rate", label: "金利", min: 0, max: 30 },
+          { id: "years", label: "借入期間（年）", min: 0, allowZero: false, max: 40 }
+        ], "住宅価格、頭金、平均自営業収入、負債、金利、期間を入力すると、支払額と比率がここに表示されます — ボタンを押す必要はありません。");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, income = g.values.income, debts = g.values.debts, rate = g.values.rate, years = g.values.years;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "「借入期間（年）」は15や30のような整数の年数で入力してください。整数を入力してください。" };
+        if (down >= price) return { state: "invalid", message: "頭金は住宅価格より少なくなければ、借りるものが残りません。もう少し少ない頭金を入力してください。" };
+        if (price > LIMIT || income > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var pmt = monthlyPayment(loan, rate, years);
+        var mi = income / 12;
+        var front = pmt / mi * 100, back = (pmt + debts) / mi * 100;
+        var maxPmt = Math.min(0.28 * mi, 0.43 * mi - debts);
+        if (maxPmt < 0) maxPmt = 0;
+        var maxLoan = 0;
+        if (maxPmt > 0) {
+          if (rate === 0) maxLoan = maxPmt * years * 12;
+          else { var mr = rate / 100 / 12, n = years * 12; maxLoan = maxPmt * (1 - Math.pow(1 + mr, -n)) / mr; }
+        }
+        return { state: "ok", value: pmt, price: price, down: down, loan: loan, income: income, debts: debts,
+                 rate: rate, years: years, mi: mi, front: front, back: back, maxPmt: maxPmt,
+                 maxLoan: maxLoan, maxPrice: maxLoan + down, within: pmt <= maxPmt + 1e-9 };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var verdict = r.within
+          ? "この支払額は、貸し手が一般的に使う28/43ガイドラインの範囲内です。"
+          : "この支払額は、貸し手が一般的に使う28/43ガイドラインを上回っています — これらの数値では、ガイドライン内の最大の支払額は" + fmtNum(r.maxPmt, 2) + "で、これにより頭金と合わせておよそ" + fmtNum(r.maxPrice, 2) + "の住宅が対象になります。";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "" + fmtNum(r.loan, 2) + "に対する支払額は、金利" + fmtNum(r.rate, 2) + "%、" + r.years + "年で、毎月の支払額は" + fmtNum(r.value, 2) + "です。平均月収" + fmtNum(r.mi, 2) + "に対して、フロントエンド比率は" + fmtNum(r.front, 2) + "%、バックエンド比率は" + fmtNum(r.back, 2) + "%。 " + verdict
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.back / 43 * 100)));
+        ctx.legendA.textContent = "バックエンド比率：" + fmtNum(r.back, 2) + "%";
+        ctx.legendB.textContent = "一般的なガイドライン上限：43%";
+        ctx.bar.setAttribute("aria-label", "バックエンド比率" + fmtNum(r.back, 2) + "パーセント（ガイドライン上限43パーセントとの比較）を示すバー");
+        renderTable(ctx.breakBody, [
+          ["住宅価格", fmtNum(r.price, 2)],
+          ["頭金", fmtNum(r.down, 2)],
+          ["借入額", fmtNum(r.loan, 2)],
+          ["毎月の支払額（あなたの結果）", fmtNum(r.value, 2)],
+          ["平均月収（2年平均 ÷ 12）", fmtNum(r.mi, 2)],
+          ["フロントエンド比率（支払額のみ）", fmtNum(r.front, 2) + "%"],
+          ["バックエンド比率（支払額＋負債）", fmtNum(r.back, 2) + "%"],
+          ["28/43ガイドライン内の最大の支払額", fmtNum(r.maxPmt, 2)],
+          ["ガイドライン内で最も高額な住宅（あなたの頭金を含む）", fmtNum(r.maxPrice, 2)],
+          ["28/43ガイドラインの範囲内ですか？", r.within ? "はい" : "いいえ"]
+        ]);
+      }
+    };
+
+    ENGINES["simplify"] = {
+      compute: function (v) {
+        var mode = v.mode || "fraction";
+        var raw = (v.expr == null ? "" : String(v.expr)).trim();
+        if (raw === "") return { state: "empty", message: "上に式を入力してください — 例：36/48、7/4、12:18、2x+3x — すると、最も簡単な形がここに表示されます。まず式の種類を選んでください。" };
+        function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+        var result = null, steps = [], barPct = 100, kindLabel = "";
+        var i, m;
+        if (mode === "fraction" || mode === "mixed") {
+          m = raw.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+          var single = raw.match(/^(-?\d+)$/);
+          if (!m && !single) return { state: "invalid", message: "\u201C" + raw + "”はこのツールで読み取れる分数ではありません。36/48のように、整数を使った分子/分母の形で入力してください。" };
+          var num = single ? parseInt(single[1], 10) : parseInt(m[1], 10);
+          var den = single ? 1 : parseInt(m[2], 10);
+          if (den === 0) return { state: "invalid", message: "分数の分母を0にすることはできません — 0で割る計算には答えがありません。分母の数を変更してください。" };
+          var d = gcd(num, den);
+          var rn = num / d, rd = den / d;
+          steps.push("" + Math.abs(num) + "と" + den + "の最大公約数は" + d + "です。");
+          if (d > 1) steps.push("分子と分母を" + d + "で割ります：" + num + " \u00F7 " + d + " = " + rn + "、" + den + " \u00F7 " + d + " = " + rd + ".");
+          else steps.push("分子と分母には1より大きい公約数がありません。そのため、この分数はすでに最も簡単な形です。");
+          if (mode === "fraction") {
+            result = rd === 1 ? String(rn) : rn + "/" + rd;
+            barPct = rd !== 0 ? Math.max(0, Math.min(100, rn / rd * 100)) : 100;
+            kindLabel = "分数";
+          } else {
+            kindLabel = "帯分数";
+            if (rd === 1) { result = String(rn); steps.push("分母は分子を割り切れるため、答えは整数の" + rn + "です。"); }
+            else if (Math.abs(rn) < rd) { result = rn + "/" + rd; steps.push("分子は分母より小さいため、そのまま真分数になります：" + result + "です。"); }
+            else {
+              var whole = Math.trunc(rn / rd), rem = Math.abs(rn) % rd;
+              result = whole + " " + rem + "/" + rd;
+              steps.push("" + rn + "を" + rd + "で割ると、商は" + whole + "で、余りは" + rem + "となり、帯分数は" + result + "です。");
+              barPct = Math.max(0, Math.min(100, (rn / rd - Math.floor(rn / rd)) * 100));
+            }
+            if (mode === "mixed" && rd !== 1 && Math.abs(rn) >= rd) { /* bar set above */ }
+            else if (mode === "mixed") barPct = Math.max(0, Math.min(100, rn / rd * 100));
+          }
+        } else if (mode === "ratio") {
+          var parts = raw.split(":");
+          if (parts.length !== 2) return { state: "invalid", message: "\u201C" + raw + "”はこのツールで読み取れる比率ではありません。12:18のように、a:bの形で入力してください。" };
+          var a = parseFloat(parts[0]), b = parseFloat(parts[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(parts[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(parts[1]).trim()) || !isFinite(a) || !isFinite(b)) return { state: "invalid", message: "\u201C" + raw + "”はこのツールで読み取れる比率ではありません。a:bの両側は12:18のような数でなければなりません。" };
+          if (b === 0) return { state: "invalid", message: "比率の2番目の数を0にすることはできません。変更してください。" };
+          if (a < 0 || b < 0) return { state: "invalid", message: "この比率ツールは正の数で動作します。マイナス記号を削除してください。" };
+          var scale = 1;
+          while ((Math.abs(a * scale - Math.round(a * scale)) > 1e-9 || Math.abs(b * scale - Math.round(b * scale)) > 1e-9) && scale < 1e6) scale *= 10;
+          var ai = Math.round(a * scale), bi = Math.round(b * scale);
+          var g2 = gcd(ai, bi);
+          if (scale > 1) steps.push("小数点を消すために、両側に" + scale + "を掛けます：" + ai + ":" + bi + ".");
+          steps.push("" + ai + "と" + bi + "の最大公約数は" + g2 + "です。");
+          if (g2 > 1) steps.push("両側を" + g2 + "で割ります：" + ai + " \u00F7 " + g2 + " = " + (ai / g2) + "、" + bi + " \u00F7 " + g2 + " = " + (bi / g2) + ".");
+          result = (ai / g2) + ":" + (bi / g2);
+          barPct = (ai + bi) > 0 ? ai / (ai + bi) * 100 : 100;
+          kindLabel = "比率";
+        } else {
+          kindLabel = "代数";
+          var slash = raw.match(/^([+-]?[^\/]+)\/(\d+)$/);
+          if (slash) {
+            var tm = slash[1].trim().match(/^(\d+(?:\.\d+)?)?([a-zA-Z]+)$/);
+            if (!tm) return { state: "invalid", message: "\u201C" + raw + "”はこのツールで読み取れる代数分数ではありません。6x/9のように、整数の上に項がある形で入力してください。" };
+            var coef = tm[1] === undefined || tm[1] === "" ? 1 : parseFloat(tm[1]);
+            var vars = tm[2], dn = parseInt(slash[2], 10);
+            if (dn === 0) return { state: "invalid", message: "分数の分母を0にすることはできません。変更してください。" };
+            if (Math.abs(coef - Math.round(coef)) > 1e-9) return { state: "invalid", message: "このツールは整数の係数を簡単にします。変数の前に整数を使ってください。" };
+            var ci = Math.round(coef), gg = gcd(ci, dn);
+            steps.push("" + ci + "と" + dn + "の最大公約数は" + gg + "です。");
+            if (gg > 1) steps.push("係数と分母を" + gg + "で割ります：" + ci + " \u00F7 " + gg + " = " + (ci / gg) + "、" + dn + " \u00F7 " + gg + " = " + (dn / gg) + ".");
+            result = (dn / gg) === 1 ? (ci / gg) + vars : (ci / gg) + vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) !== 1) result = vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) === 1) result = vars;
+          } else {
+            var tokens = raw.replace(/\s+/g, "").match(/[+-]?[^+-]+/g);
+            if (!tokens) return { state: "invalid", message: "\u201C" + raw + "”はこのツールで読み取れる式ではありません。2x+3xや10x-4xのような項を使ってください。" };
+            var groups = {}, order = [], bad = null;
+            for (i = 0; i < tokens.length; i++) {
+              var tk = tokens[i], sign = 1;
+              if (tk.charAt(0) === "+") tk = tk.slice(1);
+              else if (tk.charAt(0) === "-") { sign = -1; tk = tk.slice(1); }
+              var mm = tk.match(/^(\d+(?:\.\d+)?)?([a-zA-Z]*)$/);
+              if (!mm || (mm[1] === undefined && mm[2] === "")) { bad = tokens[i]; break; }
+              var cf = mm[1] === undefined || mm[1] === "" ? 1 : parseFloat(mm[1]);
+              var key = mm[2] || "";
+              if (!(key in groups)) { groups[key] = 0; order.push(key); }
+              groups[key] += sign * cf;
+            }
+            if (bad !== null) return { state: "invalid", message: "\u201C" + raw + "”はこのツールで読み取れる式ではありません。2x+3x、10x-4x、3x+2yのような簡単な項を使ってください — 項ごとに変数は1つ、括弧や累乗はなしです。" };
+            var keys = order.filter(function (k) { return Math.abs(groups[k]) > 1e-12; });
+            keys.sort(function (x, y) { if (x === "") return 1; if (y === "") return -1; return x < y ? -1 : 1; });
+            if (!keys.length) result = "0";
+            else {
+              result = keys.map(function (k, ix) {
+                var c = groups[k], ac = Math.abs(c);
+                var term = k === "" ? fmtSci(ac) : (ac === 1 ? k : fmtSci(ac) + k);
+                if (ix === 0) return (c < 0 ? "-" : "") + term;
+                return (c < 0 ? " - " : " + ") + term;
+              }).join("");
+            }
+            var combined = order.filter(function (k) { return true; }).length;
+            steps.push("同類項をまとめます — 変数部分がまったく同じ項です。");
+            steps.push("各グループ内の係数を足し、変数部分はそのままにします。");
+            if (keys.length < combined) steps.push("合計がゼロになるグループは完全になくなります。");
+          }
+          barPct = 100;
+        }
+        return { state: "ok", value: result, result: result, steps: steps, barPct: barPct, kindLabel: kindLabel, typed: raw };
+      },
+      format: function (r) { return r.result; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.result,
+          sentenceText: r.typed + "を簡単にすると" + r.result + "になります。以下の手順で、どのようにしてその形になるかが正確に示されます — 丸めたり隠したりしている部分はありません。"
+        });
+        renderBar(ctx.bar, r.barPct);
+        ctx.legendA.textContent = "簡単にすると：" + r.result;
+        ctx.legendB.textContent = "入力した式：" + r.typed;
+        ctx.bar.setAttribute("aria-label", "最も簡単な結果" + r.result);
+        var rows = r.steps.map(function (s, ix) { return ["手順" + (ix + 1), s]; });
+        rows.push([r.kindLabel + "（最も簡単な形、あなたの結果）", r.result]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+
+
+ENGINES["iul-compound-interest"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "開始金額", min: 0 }, { id: "contribution", label: "年間の積立", min: 0 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }, { id: "index", label: "想定年間指数リターン", min: -100, max: 100 }, { id: "cap", label: "Cap", min: 0, max: 100 }, { id: "floor", label: "Floor", min: 0, max: 100 }, { id: "participation", label: "参加率", min: 0, max: 1000 }],
+          "Type the starting amount, yearly contribution, 年 and the crediting rules and the illustrated value appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var p = g.values.principal, contrib = g.values.contribution, years = g.values.years;
+        var idx = g.values.index, cap = g.values.cap, floor = g.values.floor, part = g.values.participation;
+        if (floor > cap) return { state: "invalid", message: "フロアはキャップより上にできません。フロアを下げるかキャップを上げると、試算がここに表示されます。" };
+        var credited = Math.min(cap, Math.max(floor, idx * part / 100));
+        var fullYears = Math.floor(years), frac = years - fullYears;
+        var bal = p, paidIn = p, y;
+        for (y = 0; y < fullYears; y++) { bal = bal * (1 + credited / 100) + contrib; paidIn += contrib; }
+        if (frac > 0) { bal = bal * (1 + credited / 100 * frac) + contrib * frac; paidIn += contrib * frac; }
+        return { state: "ok", value: bal, principal: p, contrib: contrib, years: years, credited: credited, paidIn: paidIn, growth: bal - paidIn };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "付与率 " + fmtPct(r.credited) + " 年間、" + fmtNum(r.principal, 2) + " に加えて " + fmtNum(r.contrib, 2) +
+            " 年間が増えます " + fmtNum(r.value, 2) + " で " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            ". これはインデックス付与の仕組みの試算です — 保険の見積もりでも保険のアドバイスでもありません。"
+        });
+        renderBar(ctx.bar, r.value > 0 ? r.growth / r.value * 100 : 0);
+        ctx.legendA.textContent = "付与された成長分： " + fmtNum(r.growth, 2);
+        ctx.legendB.textContent = "投入したお金： " + fmtNum(r.paidIn, 2);
+        ctx.bar.setAttribute("aria-label", "棒グラフ：付与された成長分 " + fmtNum(r.growth, 2) + " 最終価値から " + fmtNum(r.value, 2));
+        renderTable(ctx.breakBody, [
+          ["開始金額", fmtNum(r.principal, 2)],
+          ["追加された積立", fmtNum(r.paidIn - r.principal, 2)],
+          ["投入した合計", fmtNum(r.paidIn, 2)],
+          ["付与された成長分", fmtNum(r.growth, 2)],
+          ["毎年の付与率", fmtPct(r.credited)],
+          ["最終価値（あなたの結果）", fmtNum(r.value, 2)]
+        ]);
+      }
+    };
+ENGINES["reverse-compound-interest"] = {
+      compute: function (v) {
+        var mode = v.solve || "principal";
+        var emptyMsg = "Type the target amount and the figures you know, pick what to solve for, and the missing figure appears here \u2014 no button to press.";
+        var gF = readNums(v, [{ id: "futureValue", label: "目標の将来価値", min: 0, allowZero: false }], emptyMsg);
+        if (!gF.ok) return gF;
+        var fv = gF.values.futureValue;
+        var n = Number(v.times) || 12;
+        var p, rate, years, g;
+        if (mode === "principal") {
+          g = readNums(v, [{ id: "rate", label: "年利", min: 0, max: 100 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          rate = g.values.rate; years = g.values.years;
+          p = fv / Math.pow(1 + rate / 100 / n, n * years);
+          return { state: "ok", mode: mode, value: p, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        if (mode === "rate") {
+          g = readNums(v, [{ id: "principal", label: "開始金額", min: 0, allowZero: false }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          p = g.values.principal; years = g.values.years;
+          rate = n * (Math.pow(fv / p, 1 / (n * years)) - 1) * 100;
+          return { state: "ok", mode: mode, value: rate, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        g = readNums(v, [{ id: "principal", label: "開始金額", min: 0, allowZero: false }, { id: "rate", label: "年利", min: 0, max: 100 }], emptyMsg);
+        if (!g.ok) return g;
+        p = g.values.principal; rate = g.values.rate;
+        if (rate <= 0) return { state: "invalid", message: "金利がゼロではお金は決して増えないため、時間は計算できません。ゼロより大きい金利を入力してください。" };
+        if (fv <= p) return { state: "invalid", message: "目標が開始金額を上回っていないため、成長する時間は計算できません。開始金額より大きい目標を入力してください。" };
+        years = Math.log(fv / p) / (n * Math.log(1 + rate / 100 / n));
+        return { state: "ok", mode: mode, value: years, principal: p, rate: rate, years: years, fv: fv, n: n };
+      },
+      format: function (r) { return r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var nText = r.n === 1 ? "年1回" : r.n + " 年に回";
+        var sentence;
+        if (r.mode === "principal") {
+          sentence = "到達するために " + fmtNum(r.fv, 2) + " で " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " で " + fmtPct(r.rate) +
+            " a year、複利は " + nText + "、開始に必要なのは " + fmtNum(r.principal, 2) + ".";
+        } else if (r.mode === "rate") {
+          sentence = fmtNum(r.principal, 2) + " に増えます " + fmtNum(r.fv, 2) + " で " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            " 年率が次の場合のみ " + fmtPct(r.rate) + "、複利は " + nText + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " が必要です " + fmtNum(r.years, 2) + " 年で増えるために " + fmtNum(r.fv, 2) + " で " + fmtPct(r.rate) +
+            " a year、複利は " + nText + ".";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        if (r.mode === "principal") {
+          renderBar(ctx.bar, r.fv > 0 ? r.principal / r.fv * 100 : 0);
+          ctx.legendA.textContent = "開始金額（あなたの結果）： " + fmtNum(r.principal, 2);
+          ctx.legendB.textContent = "目標の将来価値： " + fmtNum(r.fv, 2);
+          ctx.bar.setAttribute("aria-label", "棒グラフ：開始金額 " + fmtNum(r.principal, 2) + " 目標の将来価値から " + fmtNum(r.fv, 2));
+        } else {
+          renderBar(ctx.bar, r.fv > 0 ? (r.fv - r.principal) / r.fv * 100 : 0);
+          ctx.legendA.textContent = "必要な成長： " + fmtNum(r.fv - r.principal, 2);
+          ctx.legendB.textContent = "開始金額: " + fmtNum(r.principal, 2);
+          ctx.bar.setAttribute("aria-label", "棒グラフ：必要な成長 " + fmtNum(r.fv - r.principal, 2) + " 目標の将来価値から " + fmtNum(r.fv, 2));
+        }
+        renderTable(ctx.breakBody, [
+          ["目標の将来価値", fmtNum(r.fv, 2)],
+          ["開始金額" + (r.mode === "principal" ? " (your result)" : ""), fmtNum(r.principal, 2)],
+          ["年率" + (r.mode === "rate" ? " (your result)" : ""), fmtPct(r.rate)],
+          ["Years" + (r.mode === "years" ? " (your result)" : ""), fmtNum(r.years, 2)],
+          ["複利計算", r.n === 1 ? "年1回" : r.n + " 年に回"]
+        ]);
+      }
+    };
+ENGINES["compound-withdrawals"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "開始金額", min: 0 }, { id: "rate", label: "年利", min: 0, max: 100 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }, { id: "withdrawal", label: "期間ごとに引き出す金額", min: 0 }],
+          "Type the starting amount, yearly rate, 年 and the amount you take out and the balance left appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var p = g.values.principal, rate = g.values.rate, years = g.values.years, w = g.values.withdrawal;
+        var n = Number(v.times) || 12;
+        var i = rate / 100 / n, periods = Math.round(n * years);
+        var bal = p, totW = 0, totI = 0, depPeriod = 0, k, interest, taken;
+        for (k = 1; k <= periods; k++) {
+          interest = bal * i; bal += interest; totI += interest;
+          taken = Math.min(w, bal); bal -= taken; totW += taken;
+          if (bal <= 0) { bal = 0; depPeriod = k; break; }
+        }
+        return { state: "ok", value: bal, principal: p, rate: rate, years: years, n: n, withdrawal: w, totW: totW, totI: totI, depPeriod: depPeriod, periods: periods };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var freq = r.n === 1 ? "毎年" : r.n === 2 ? "半年ごと" : r.n === 4 ? "四半期ごと" : r.n === 12 ? "毎月" : "各期間";
+        var sentence;
+        if (r.depPeriod > 0) {
+          sentence = fmtNum(r.principal, 2) + " で " + fmtPct(r.rate) + " 年間、引き出しは " + fmtNum(r.withdrawal, 2) + " " + freq +
+            "、なくなるのは年目 " + Math.ceil(r.depPeriod / r.n) + " \u2014 その後引き出すものは何も残りません。合計で引き出したのは " + fmtNum(r.totW, 2) + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " で " + fmtPct(r.rate) + " 年間、引き出しは " + fmtNum(r.withdrawal, 2) + " " + freq +
+            "、残ります " + fmtNum(r.value, 2) + " 後 " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            "。引き出したのは " + fmtNum(r.totW, 2) + " 途中で。";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, (r.totI + r.principal) > 0 ? r.totI / (r.totI + r.principal) * 100 : 0);
+        ctx.legendA.textContent = "得られる利息： " + fmtNum(r.totI, 2);
+        ctx.legendB.textContent = "開始金額: " + fmtNum(r.principal, 2);
+        ctx.bar.setAttribute("aria-label", "棒グラフ：得られる利息 " + fmtNum(r.totI, 2) + " 開始金額に対して " + fmtNum(r.principal, 2));
+        var rows = [
+          ["開始金額", fmtNum(r.principal, 2)],
+          ["得られる利息", fmtNum(r.totI, 2)],
+          ["引き出した合計", fmtNum(r.totW, 2)],
+          ["最終残高（あなたの結果）", fmtNum(r.value, 2)]
+        ];
+        if (r.depPeriod > 0) rows.push(["お金がなくなる", "年目 " + Math.ceil(r.depPeriod / r.n)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["metabolic-age"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "age", label: "年齢（年）", min: 10, max: 100 }, { id: "weight", label: "体重（キログラム）", min: 30, max: 300 }, { id: "height", label: "身長（センチメートル）", min: 100, max: 250 }],
+          "Type your age, weight and height and your metabolic age appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var age = g.values.age, w = g.values.weight, h = g.values.height;
+        var sex = v.sex || "male";
+        var bfRaw = (v.bodyfat === undefined || v.bodyfat === null) ? "" : String(v.bodyfat).trim();
+        var bf = null;
+        if (bfRaw !== "") {
+          bf = Number(bfRaw);
+          if (!isFinite(bf) || bf < 1 || bf > 70) return { state: "invalid", message: "\u201C体脂肪\u201Dは1から70の間のパーセンテージか、欄を空欄にする必要があります。数値を確認して再試行してください。" };
+        }
+        var c = 10 * w + 6.25 * h + (sex === "female" ? -161 : 5);
+        var bmr, method;
+        if (bf !== null) { bmr = 370 + 21.6 * (w * (1 - bf / 100)); method = "katch"; }
+        else { bmr = c - 5 * age; method = "msj"; }
+        var rawAge = (c - bmr) / 5;
+        var met = roundHalfUp(Math.max(10, Math.min(90, rawAge)), 0);
+        return { state: "ok", value: met, bmr: bmr, age: age, sex: sex, bf: bf, method: method, weight: w, height: h };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var diff = r.value - r.age;
+        var diffText = diff === 0 ? "実年齢と同じ" :
+          Math.abs(diff) + (Math.abs(diff) === 1 ? " 年 " : " 年 ") + (diff > 0 ? "実年齢より上" : "実年齢より若い");
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0),
+          sentenceText: "あなたの安静時消費量（BMR）は約 " + fmtNum(r.bmr, 0) + " カロリー/日です。Mifflin-St Jeor年齢曲線では、それは次の年齢の消費量です " +
+            fmtNum(r.value, 0) + "歳、あなたの体格で、したがって代謝年齢は約 " + fmtNum(r.value, 0) + " \u2014 " + diffText +
+            "。これは推定のみで、医学的測定ではありません。"
+        });
+        renderBar(ctx.bar, r.value / 90 * 100);
+        ctx.legendA.textContent = "代謝年齢： " + fmtNum(r.value, 0) + " 年";
+        ctx.legendB.textContent = "あなたの実年齢： " + fmtNum(r.age, 0) + " 年";
+        ctx.bar.setAttribute("aria-label", "棒グラフ：代謝年齢 " + fmtNum(r.value, 0) + " 90年までの尺度で");
+        renderTable(ctx.breakBody, [
+          ["あなたの実年齢", fmtNum(r.age, 0) + " 年"],
+          ["安静時消費量（BMR）", fmtNum(r.bmr, 0) + " カロリー/日"],
+          ["BMRの方法", r.method === "katch" ? "Katch-McArdle（体脂肪を使用）" : "Mifflin-St Jeor式"],
+          ["代謝年齢（あなたの結果）", fmtNum(r.value, 0) + " 年"],
+          ["実年齢との比較", diff === 0 ? "同じ" : Math.abs(diff) + (Math.abs(diff) === 1 ? " 年 " : " 年 ") + (diff > 0 ? "上" : "若い")]
+        ]);
+      }
+    };

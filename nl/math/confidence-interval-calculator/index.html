@@ -138,20 +138,20 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Staaf die de foutmarge weergeeft als percentage van het gemiddelde">
+      <div class="bar" role="img" id="bar" aria-label="Balk met de foutmarge als aandeel van het gemiddelde">
         <div class="seg-a" style="width:3.92%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Foutmarge: 1.9600</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Marge als deel van het gemiddelde</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Marge als aandeel van het gemiddelde</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Steekproefgemiddelde</td><td class="num">50.0000</td></tr>
-            <tr><td>Standaard fout</td><td class="num">1.0000</td></tr>
+            <tr><td>Standaardfout</td><td class="num">1.0000</td></tr>
             <tr><td>Foutmarge</td><td class="num">1.9600</td></tr>
             <tr><td>Ondergrens</td><td class="num">48.0400</td></tr>
             <tr><td>Bovengrens</td><td class="num">51.9600</td></tr>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Wiskunde, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "betrouwbaarheidsinterval", "chart": "betrouwbaarheidsinterval", "tests": [{"label": "Gemiddelde 50, standaardafwijking 5, steekproef 25, 95%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "95"}, "expect": "48.0400 tot 51.9600"}, {"label": "Gemiddelde 100, standaardafwijking 10, steekproef 100, 95%", "inputs": {"m": "100", "s": "10", "n": "100", "conf": "95"}, "expect": "98.0400 tot 101.9600"}, {"label": "Gemiddelde 50, standaardafwijking 5, monster 25, 99%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "99"}, "expect": "47.4240 tot 52.5760"}, {"label": "Gemiddelde 20, standaardafwijking 2, steekproef 16, 90%", "inputs": {"m": "20", "s": "2", "n": "16", "conf": "90"}, "expect": "19.1775 tot 20.8225"}, {"label": "Te klein: steekproefomvang is 1", "inputs": {"m": "50", "s": "5", "n": "1", "conf": "95"}, "expect_state": "fout", "expect_text": "Duidelijke boodschap: de steekproefomvang moet minimaal 2 zijn"}], "fields": ["m", "s", "N", "conf"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "confidence-interval", "chart": "betrouwbaarheidsinterval", "tests": [{"label": "Gemiddelde 50, standaardafwijking 5, steekproef 25, 95%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "95"}, "expect": "48.0400 tot 51.9600"}, {"label": "Gemiddelde 100, standaardafwijking 10, steekproef 100, 95%", "inputs": {"m": "100", "s": "10", "n": "100", "conf": "95"}, "expect": "98.0400 tot 101.9600"}, {"label": "Gemiddelde 50, standaardafwijking 5, monster 25, 99%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "99"}, "expect": "47.4240 tot 52.5760"}, {"label": "Gemiddelde 20, standaardafwijking 2, steekproef 16, 90%", "inputs": {"m": "20", "s": "2", "n": "16", "conf": "90"}, "expect": "19.1775 tot 20.8225"}, {"label": "Te klein: steekproefomvang is 1", "inputs": {"m": "50", "s": "5", "n": "1", "conf": "95"}, "expect_state": "error", "expect_text": "Duidelijke boodschap: de steekproefomvang moet minimaal 2 zijn"}], "fields": ["m", "s", "n", "conf"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

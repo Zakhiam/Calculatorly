@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">120.00</div>
-        <div class="result-sentence" id="sentence">El precio con IVA es 120.00: IVA de 20.00 al 20.00% sobre 100.00.</div>
+        <div class="result-sentence" id="sentence">El precio con IVA es 120.00: IVA de 20.00 a 20.00% sobre 100.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de dinero, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-table", "tests": [{"label": "Añadir un 20% de IVA a 100", "inputs": {"price": "100", "rate": "20", "mode": "sumar"}, "expect": "120.00"}, {"label": "Quita el 20% de IVA de 120", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "Añadir un 5% de IVA a 50", "inputs": {"price": "50", "rate": "5", "mode": "sumar"}, "expect": "52.50"}, {"label": "Entrada vacía: la casilla de precio en blanco", "inputs": {"price": "", "rate": "20", "mode": "sumar"}, "expect_state": "vacío", "expect_text": "Estado: vacío"}, {"label": "Valor muy grande: añadir 20% de IVA a 999,999,999,999", "inputs": {"price": "999999999999", "rate": "20", "mode": "sumar"}, "expect": "1,199,999,999,998.80"}], "fields": ["price", "rate", "mode"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-table", "tests": [{"label": "Añadir un 20% de IVA a 100", "inputs": {"price": "100", "rate": "20", "mode": "add"}, "expect": "120.00"}, {"label": "Quita el 20% de IVA de 120", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "Añadir un 5% de IVA a 50", "inputs": {"price": "50", "rate": "5", "mode": "add"}, "expect": "52.50"}, {"label": "Entrada vacía: la casilla de precio en blanco", "inputs": {"price": "", "rate": "20", "mode": "add"}, "expect_state": "empty", "expect_text": "Estado: vacío"}, {"label": "Valor muy grande: añadir 20% de IVA a 999,999,999,999", "inputs": {"price": "999999999999", "rate": "20", "mode": "add"}, "expect": "1,199,999,999,998.80"}], "fields": ["price", "rate", "mode"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

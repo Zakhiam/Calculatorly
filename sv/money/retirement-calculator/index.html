@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">261,128.76</div>
-        <div class="result-sentence" id="sentence">Dina besparingar kan vara värda 261,128.76 om 30 år om de växer med 6.00 % om året och du sparar 200.00 i månaden, i din egen valuta. Tillväxttakten är ditt eget antagande, inte ett löfte.</div>
+        <div class="result-sentence" id="sentence">Dina besparingar kan vara värda 261,128.76 i 30 år om de växer med 6.00 % om året och du sparar 200.00 i månaden, i din egen valuta. Tillväxttakten är ditt eget antagande, inte ett löfte.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -149,10 +149,10 @@
         <table>
           <thead><tr><th scope="col">Del av din summa</th><th scope="col" class="num">Värde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Nuvarande besparingar</td><td class="num">10,000.00</td></tr>
+            <tr><td>Aktuella besparingar</td><td class="num">10,000.00</td></tr>
             <tr><td>Månatligt sparande</td><td class="num">200.00</td></tr>
             <tr><td>Total du betalar in</td><td class="num">82,000.00</td></tr>
-            <tr><td>Tillväxt med 6.00 % om året</td><td class="num">179,128.76</td></tr>
+            <tr><td>Tillväxt vid 6.00 % om året</td><td class="num">179,128.76</td></tr>
             <tr><td>Beräknad pott (ditt resultat)</td><td class="num">261,128.76</td></tr>
           </tbody>
         </table>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i pengahubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "retirement", "chart": "bar-table", "tests": [{"label": "10,000 nu plus 200 i månaden till 6 % i 30 år", "inputs": {"current": "10000", "monthly": "200", "rate": "6", "years": "30"}, "expect": "261,128.76"}, {"label": "Inget aktuellt sparande: 100 i månaden till 5 % i 20 år", "inputs": {"current": "0", "monthly": "100", "rate": "5", "years": "20"}, "expect": "41,103.37"}, {"label": "Inget månatligt sparande: 50,000 till 4 % i 10 år", "inputs": {"current": "50000", "monthly": "0", "rate": "4", "years": "10"}, "expect": "74,541.63"}, {"label": "Tom inmatning: rutan för nuvarande besparingar lämnas tom", "inputs": {"current": "", "monthly": "200", "rate": "6", "years": "30"}, "expect_state": "tom", "expect_text": "Delstat: tom"}, {"label": "Mycket stort värde: 999,999,999,999 nu till 6 % i 30 år", "inputs": {"current": "999999999999", "monthly": "0", "rate": "6", "years": "30"}, "expect": "6,022,575,212,256.96"}], "fields": ["nuvarande", "monthly", "rate", "years"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "retirement", "chart": "bar-table", "tests": [{"label": "10,000 nu plus 200 i månaden till 6 % i 30 år", "inputs": {"current": "10000", "monthly": "200", "rate": "6", "years": "30"}, "expect": "261,128.76"}, {"label": "Inget aktuellt sparande: 100 i månaden till 5 % i 20 år", "inputs": {"current": "0", "monthly": "100", "rate": "5", "years": "20"}, "expect": "41,103.37"}, {"label": "Inget månatligt sparande: 50,000 till 4 % i 10 år", "inputs": {"current": "50000", "monthly": "0", "rate": "4", "years": "10"}, "expect": "74,541.63"}, {"label": "Tom inmatning: rutan för nuvarande besparingar lämnas tom", "inputs": {"current": "", "monthly": "200", "rate": "6", "years": "30"}, "expect_state": "empty", "expect_text": "Delstat: tom"}, {"label": "Mycket stort värde: 999,999,999,999 nu till 6 % i 30 år", "inputs": {"current": "999999999999", "monthly": "0", "rate": "6", "years": "30"}, "expect": "6,022,575,212,256.96"}], "fields": ["current", "monthly", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

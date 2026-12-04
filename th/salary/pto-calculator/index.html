@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">12.50 วัน</div>
-        <div class="result-sentence" id="sentence">ด้วย 130.00 จาก 260.00 วันทำงานที่ทำไปแล้ว คุณได้รับวันหยุด 12.50 วันจากวันหยุด 25.00 วันของคุณ</div>
+        <div class="result-sentence" id="sentence">ด้วย 130.00 ของดอกเบี้ยธรรมดาที่ 260.00 วันทำงานที่ทำไปแล้ว คุณได้รับ 12.50 วันจาก 25.00-วันของวันหยุด</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>ผลลัพธ์ของคุณ วาดไว้</h2>
       <p>แถบและตารางนี้วาดจากตัวเลขที่คุณกรอกด้านบน เปลี่ยนตัวเลขแล้วมันจะเปลี่ยนตาม</p>
-      <div class="bar" role="img" id="bar" aria-label="แถบแสดงวันที่ได้รับจากจำนวนวันหยุดประจำปี">
+      <div class="bar" role="img" id="bar" aria-label="แถบแสดงวันที่ได้รับจากวันหยุดรายปี">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,9 +145,9 @@
         <table>
           <thead><tr><th scope="col">ส่วนของผลรวมของคุณ</th><th scope="col" class="num">มูลค่า</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>วันหยุดรายปี</td><td class="num">25.00 วัน</td></tr>
-            <tr><td>วันทำงานที่ทำไปแล้ว</td><td class="num">130.00</td></tr>
-            <tr><td>วันทำงานในปี</td><td class="num">260.00</td></tr>
+            <tr><td>เงินช่วยเหลือรายปี</td><td class="num">25.00 วัน</td></tr>
+            <tr><td>วันทำงานที่ทำแล้ว</td><td class="num">130.00</td></tr>
+            <tr><td>วันทำงานในหนึ่งปี</td><td class="num">260.00</td></tr>
             <tr><td>วันที่ได้รับ (ผลลัพธ์ของคุณ)</td><td class="num">12.50 วัน</td></tr>
             <tr><td>วันที่ยังต้องได้รับ</td><td class="num">12.50 วัน</td></tr>
           </tbody>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมเงินเดือนและภาษี สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 วัน ทำไปแล้ว 130 จาก 260 วัน", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 วัน"}, {"label": "20 วัน ทำไปแล้ว 65 จาก 260 วัน", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 วัน"}, {"label": "28 วัน ครบปีพอดี", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 วัน"}, {"label": "ข้อมูลว่าง: เงินช่วยเหลือปล่อยว่างไว้", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "ว่างเปล่า", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "วันที่ทำงานมากกว่าจำนวนวันในปี", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "ช่วง", "expect_text": "วันที่ทำงานต้องไม่มากกว่าวันทำงานในหนึ่งปี"}], "fields": ["เงินช่วยเหลือ", "worked", "year_days"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 วัน ทำไปแล้ว 130 จาก 260 วัน", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 วัน"}, {"label": "20 วัน ทำไปแล้ว 65 จาก 260 วัน", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 วัน"}, {"label": "28 วัน ครบปีพอดี", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 วัน"}, {"label": "ข้อมูลว่าง: เงินช่วยเหลือปล่อยว่างไว้", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "วันที่ทำงานมากกว่าจำนวนวันในปี", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "วันที่ทำงานต้องไม่มากกว่าวันทำงานในหนึ่งปี"}], "fields": ["allowance", "worked", "year_days"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

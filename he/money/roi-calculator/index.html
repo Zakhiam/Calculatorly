@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">25.00%</div>
-        <div class="result-sentence" id="sentence">השקעה של $1,000.00 וקבלת $1,250.00 היא רווח של $250.00, תשואה של 25.00%.</div>
+        <div class="result-sentence" id="sentence">השקעה של $1,000.00 וקבלת $1,250.00 הוא gain מתוך $250.00, תשואה של 25.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,13 +130,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את הסכום שהתקבל מול הסכומים הגדולים מבין שניים">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את הסכום שהתקבל מול הגדול מבין שני הסכומים">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">קיבל: $1,250.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">מושקע: $1,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">התקבל: $1,250.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">הושקע: $1,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -145,7 +145,7 @@
             <tr><td>סכום שהושקע</td><td class="num">$1,000.00</td></tr>
             <tr><td>סכום שהתקבל</td><td class="num">$1,250.00</td></tr>
             <tr><td>רווח או הפסד</td><td class="num">$250.00</td></tr>
-            <tr><td>החזר על ההשקעה</td><td class="num">25.00%</td></tr>
+            <tr><td>תשואה על השקעה</td><td class="num">25.00%</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, ב-Money hub, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "רועי", "chart": "רועי", "tests": [{"label": "השקיעו $1,000.00, קבל $1,250.00", "inputs": {"c": "1000", "v": "1250"}, "expect": "25.00%"}, {"label": "המחאת הפסד: השקיעו $2,000.00, קבל $1,800.00", "inputs": {"c": "2000", "v": "1800"}, "expect": "-10.00%"}, {"label": "המחאה ללא שינוי: השקיעו $500.00, קבל $500.00", "inputs": {"c": "500", "v": "500"}, "expect": "0.00%"}, {"label": "צ'ק כפול: השקיע 500.00, $, קבל 1,500.00 $", "inputs": {"c": "500", "v": "1500"}, "expect": "200.00%"}, {"label": "בדיקת אפס: הסכום שהושקע הוא אפס", "inputs": {"c": "0", "v": "100"}, "expect_state": "אפס", "expect_text": "הודעה ברורה: לא ניתן לחלק באפס"}], "fields": ["ג", "v"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "roi", "chart": "רועי", "tests": [{"label": "השקיעו $1,000.00, קבל $1,250.00", "inputs": {"c": "1000", "v": "1250"}, "expect": "25.00%"}, {"label": "המחאת הפסד: השקיעו $2,000.00, קבל $1,800.00", "inputs": {"c": "2000", "v": "1800"}, "expect": "-10.00%"}, {"label": "המחאה ללא שינוי: השקיעו $500.00, קבל $500.00", "inputs": {"c": "500", "v": "500"}, "expect": "0.00%"}, {"label": "צ'ק כפול: השקיע 500.00, $, קבל 1,500.00 $", "inputs": {"c": "500", "v": "1500"}, "expect": "200.00%"}, {"label": "בדיקת אפס: הסכום שהושקע הוא אפס", "inputs": {"c": "0", "v": "100"}, "expect_state": "zero", "expect_text": "הודעה ברורה: לא ניתן לחלק באפס"}], "fields": ["c", "v"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

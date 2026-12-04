@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">$25,381.91</div>
-        <div class="result-sentence" id="sentence">Placení $100.00 navíc měsíčně ušetří $25,381.91 na úroku a ukončí úvěr o 35 měsíců dříve.</div>
+        <div class="result-sentence" id="sentence">Placení $100.00 navíc měsíčně ušetří $25,381.91 na úrocích a ukončí půjčku 35 měsíců dříve.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,24 +137,24 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující ušetřený úrok z úroku bez mimořádných splátek">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující ušetřené úroky z úroků bez mimořádných splátek">
         <div class="seg-a" style="width:13.47%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Ušetřený úrok: $25,381.91</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Úrok bez mimořádných splátek: $188,442.53</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Ušetřené úroky: $25,381.91</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Úroky bez mimořádných splátek: $188,442.53</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Normální měsíční splátka</td><td class="num">$1,461.48</td></tr>
+            <tr><td>Běžná měsíční splátka</td><td class="num">$1,461.48</td></tr>
             <tr><td>Měsíce bez mimořádných splátek</td><td class="num">300</td></tr>
-            <tr><td>Úrok bez mimořádných splátek</td><td class="num">$188,442.53</td></tr>
+            <tr><td>Úroky bez mimořádných splátek</td><td class="num">$188,442.53</td></tr>
             <tr><td>Měsíce s mimořádnými splátkami</td><td class="num">265</td></tr>
-            <tr><td>Úrok s mimořádnými splátkami</td><td class="num">$163,060.62</td></tr>
-            <tr><td>Ušetřený úrok (váš výsledek)</td><td class="num">$25,381.91</td></tr>
+            <tr><td>Úroky s mimořádnými splátkami</td><td class="num">$163,060.62</td></tr>
+            <tr><td>Ušetřené úroky (váš výsledek)</td><td class="num">$25,381.91</td></tr>
             <tr><td>Ušetřené měsíce</td><td class="num">35</td></tr>
           </tbody>
         </table>
@@ -237,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Peníze, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "mortgage-overpayment", "chart": "bar-table", "tests": [{"label": "$250,000 při 5%, 25 let, $100 navíc", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "$250,000 při 5%, 25 let, $500 navíc", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000 při 5%, 25 let, bez mimořádné splátky", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "Prázdný vstup: mimořádná splátka nevyplněna", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velká hodnota: úvěr $999,999,999,999", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["loan", "rate", "term", "extra"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "mortgage-overpayment", "chart": "bar-table", "tests": [{"label": "$250,000 při 5%, 25 let, $100 navíc", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "$250,000 při 5%, 25 let, $500 navíc", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000 při 5%, 25 let, bez mimořádné splátky", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "Prázdný vstup: mimořádná splátka nevyplněna", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velká hodnota: úvěr $999,999,999,999", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["loan", "rate", "term", "extra"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

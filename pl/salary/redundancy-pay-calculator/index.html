@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sprawdzone ✓</div>
         <div class="result-label">Wynik</div>
         <div class="result" id="result">£7,200.00</div>
-        <div class="result-sentence" id="sentence">12.00 tygodni wynagrodzenia przy £600.00 tygodniowo daje ustawową odprawę w wysokości £7,200.00.</div>
+        <div class="result-sentence" id="sentence">12.00 tygodni wypłaty przy £600.00 tygodniowo daje ustawową odprawę w wysokości £7,200.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Twój wynik, narysowany</h2>
       <p>Ten pasek i tabela są rysowane z liczb, które wpisałeś powyżej. Zmień liczbę, a zmienią się wraz z nią.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pasek pokazujący tygodnie wynagrodzenia z 30-tygodniowego maksimum">
+      <div class="bar" role="img" id="bar" aria-label="Pasek pokazujący tygodnie wypłaty z 30-tygodniowego maksimum">
         <div class="seg-a" style="width:40%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Tygodnie wypłaty: 12.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Najwięcej, co może dostać większość osób: 30 tygodni</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Najwięcej, ile ktokolwiek może dostać: 30 tygodni</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Część Twojej sumy</th><th scope="col" class="num">Wartość</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Lata poniżej 22 lat (0.5 tygodnia każdy)</td><td class="num">0</td></tr>
-            <tr><td>Lata w wieku 22 do 40 lat (1 tydzień każdy)</td><td class="num">6</td></tr>
-            <tr><td>Lata w wieku 41 lat lub więcej (1.5 tygodnia każdy)</td><td class="num">4</td></tr>
-            <tr><td>Całkowite tygodnie wypłaty</td><td class="num">12.00</td></tr>
-            <tr><td>Użyta tygodniowa wypłata (ograniczona do £751.00)</td><td class="num">£600.00</td></tr>
+            <tr><td>Lata poniżej 22 (0.5 tygodnia każdy)</td><td class="num">0</td></tr>
+            <tr><td>Lata w wieku 22 do 40 (1 tydzień każdy)</td><td class="num">6</td></tr>
+            <tr><td>Lata w wieku 41 lub więcej (1.5 tygodnia każdy)</td><td class="num">4</td></tr>
+            <tr><td>Całkowita liczba tygodni wypłaty</td><td class="num">12.00</td></tr>
+            <tr><td>Wykorzystane tygodniowe wynagrodzenie (ograniczone do £751.00)</td><td class="num">£600.00</td></tr>
             <tr><td>Ustawowa odprawa (Twój wynik)</td><td class="num">£7,200.00</td></tr>
           </tbody>
         </table>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan tego narzędzia:</strong> tylko jedna strona, w dziale Pensja i podatki, zbudowana ze wspólnego szablonu bez bibliotek i bez serwera. Elementy bezpieczeństwa wymagające serwera (logowanie, baza danych, zasady haseł) nie dotyczą — to statyczna strona bez logowania i bez przechowywanych danych.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "bar-table", "tests": [{"label": "Wiek 45, 10 lat, £600 tygodniowo", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "Wiek 30, 8 lat, £800 tygodniowo (limit £751)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "Wiek 20, 2 lata, £400 tygodniowo", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "Puste dane: lata pozostawione puste", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "empty", "expect_text": "Komunikat zachęty, brak wyniku, brak NaN"}, {"label": "Mniej niż 2 lata stażu", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "range", "expect_text": "Ustawowa odprawa wymaga co najmniej 2 pełnych lat stażu."}], "fields": ["wiek", "years", "weekly_pay"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "bar-table", "tests": [{"label": "Wiek 45, 10 lat, £600 tygodniowo", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "Wiek 30, 8 lat, £800 tygodniowo (limit £751)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "Wiek 20, 2 lata, £400 tygodniowo", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "Puste dane: lata pozostawione puste", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "empty", "expect_text": "Komunikat zachęty, brak wyniku, brak NaN"}, {"label": "Mniej niż 2 lata stażu", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "range", "expect_text": "Ustawowa odprawa wymaga co najmniej 2 pełnych lat stażu."}], "fields": ["age", "years", "weekly_pay"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

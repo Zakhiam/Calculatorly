@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">$13,846.15</div>
-        <div class="result-sentence" id="sentence">Veckolön $1,153.85 i 12.00 veckor till 100.00 % ger $13,846.15 för ledigheten.</div>
+        <div class="result-sentence" id="sentence">Veckolön $1,153.85 för 12.00 veckor till 100.00 % ger $13,846.15 för ledigheten.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ditt resultat, ritat</h2>
       <p>Den här stapeln och tabellen ritas från talen du skrev in ovan. Ändra ett tal så ändras de med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Stapel som visar ledighetsersättningen av årslönen">
+      <div class="bar" role="img" id="bar" aria-label="Stapel som visar ledighetslönen av årslönen">
         <div class="seg-a" style="width:23.08%"></div>
         <div class="seg-b"></div>
       </div>
@@ -147,9 +147,9 @@
           <tbody id="break-body">
             <tr><td>Årslön</td><td class="num">$60,000.00</td></tr>
             <tr><td>Veckolön</td><td class="num">$1,153.85</td></tr>
-            <tr><td>Veckor med ledighet</td><td class="num">12.00</td></tr>
+            <tr><td>Veckor ledighet</td><td class="num">12.00</td></tr>
             <tr><td>Lönesats</td><td class="num">100.00%</td></tr>
-            <tr><td>Total semesterlön (ditt resultat)</td><td class="num">$13,846.15</td></tr>
+            <tr><td>Total ledighetslön (ditt resultat)</td><td class="num">$13,846.15</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i löne- och skattehubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "bar-table", "tests": [{"label": "$60,000 i lön, 12 veckor till 100 %", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "$52,000 i lön, 10 veckor till 50 %", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "$78,000 i lön, 26 veckor till 80 %", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "Tom inmatning: veckorna lämnas tomma", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Lönesats över 100 %", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "range", "expect_text": "Lönesatsen kan inte vara mer än 100 %."}], "fields": ["salary", "weeks", "pay_rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "bar-table", "tests": [{"label": "$60,000 i lön, 12 veckor till 100 %", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "$52,000 i lön, 10 veckor till 50 %", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "$78,000 i lön, 26 veckor till 80 %", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "Tom inmatning: veckorna lämnas tomma", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "empty", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Lönesats över 100 %", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "range", "expect_text": "Lönesatsen kan inte vara mer än 100 %."}], "fields": ["salary", "weeks", "pay_rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">$60,000.00</div>
-        <div class="result-sentence" id="sentence">$300,000.00 گھر پر $60,000.00 جمع کرنے سے $240,000.00 کا قرض نکلتا ہے۔</div>
+        <div class="result-sentence" id="sentence">جمع $60,000.00 ایک پر $300,000.00 گھر کا قرض چھوڑتا ہے۔ $240,000.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,13 +129,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>آپ کا نتیجہ، خاکے میں</h2>
       <p>یہ بار اور ٹیبل آپ کے اوپر ٹائپ کردہ نمبروں سے تیار کیے گئے ہیں۔ ایک نمبر تبدیل کریں اور وہ اس کے ساتھ بدل جاتے ہیں۔</p>
-      <div class="bar" role="img" id="bar" aria-label="بار گھر کی قیمت $300,000.00 سے باہر جمع $60,000.00 دکھا رہا ہے۔">
+      <div class="bar" role="img" id="bar" aria-label="بار جمع دکھا رہا ہے $60,000.00 گھر کی قیمت سے باہر $300,000.00">
         <div class="seg-a" style="width:20%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">جمع: $60,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">قرض لینا باقی ہے: $240,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">قرض لینے کے لیے رہ گیا قرض: $240,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، منی ہب میں، بغیر کسی لائبریری اور سرور کے مشترکہ ٹیمپلیٹ سے بنایا گیا ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "نیچے کی ادائیگی", "chart": "بار", "tests": [{"label": "$300,000 گھر پر 20% ڈپازٹ", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "$450,000 گھر پر 10% ڈپازٹ", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "$250,000 گھر پر 5% ڈپازٹ", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "خالی ان پٹ: گھر کی قیمت کا باکس خالی چھوڑ دیا گیا۔", "inputs": {"price": "", "percent": "20"}, "expect_state": "خالی", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑی قیمت: 20% پر $999,999,999,999", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["قیمت", "فیصد"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "down-payment", "chart": "بار", "tests": [{"label": "$300,000 گھر پر 20% ڈپازٹ", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "$450,000 گھر پر 10% ڈپازٹ", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "$250,000 گھر پر 5% ڈپازٹ", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "خالی ان پٹ: گھر کی قیمت کا باکس خالی چھوڑ دیا گیا۔", "inputs": {"price": "", "percent": "20"}, "expect_state": "empty", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑی قیمت: 20% پر $999,999,999,999", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["price", "percent"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

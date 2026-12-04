@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">60.00</div>
-        <div class="result-sentence" id="sentence">Цена продажи равна 60.00 после экономии 20.00 (25.00% от цены 80.00).</div>
+        <div class="result-sentence" id="sentence">Цена продажи — 60.00 после сбережения 20.00 (25.00 % скидки от цены 80.00).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ваш результат, нарисованный</h2>
       <p>Эта полоса и таблица нарисованы из введённых вами чисел выше. Измените число, и они изменятся вместе с ним.</p>
-      <div class="bar" role="img" id="bar" aria-label="Полоса показывает цену со скидкой 60.00 из полной цены 80.00">
+      <div class="bar" role="img" id="bar" aria-label="Полоса показывает цену продажи 60.00 из полной цены 80.00">
         <div class="seg-a" style="width:75%"></div>
         <div class="seg-b"></div>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Деньги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "discount", "chart": "bar-table", "tests": [{"label": "Какова цена продажи 80 со скидкой 25%?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "Какова цена продажи 120 со скидкой 10%?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Проверка округления: скидка 50% от 49.99 (половина 49.99 — это 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Пустой ввод: поле цены не заполнено", "inputs": {"price": "", "pct": "25"}, "expect_state": "пусто", "expect_text": "Штат: пусто"}, {"label": "Очень большая сумма: скидка 50% с 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "discount", "chart": "bar-table", "tests": [{"label": "Какова цена продажи 80 со скидкой 25%?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "Какова цена продажи 120 со скидкой 10%?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Проверка округления: скидка 50% от 49.99 (половина 49.99 — это 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Пустой ввод: поле цены не заполнено", "inputs": {"price": "", "pct": "25"}, "expect_state": "empty", "expect_text": "Штат: пусто"}, {"label": "Очень большая сумма: скидка 50% с 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">$7.25</div>
-        <div class="result-sentence" id="sentence">Với mua hàng $100.00 ở California thuế bán hàng cơ bản là $7.25, vì vậy tổng là $107.25. Thuế quận và thành phố có thể cộng thêm.</div>
+        <div class="result-sentence" id="sentence">Vào $100.00 mua trong California thuế bán hàng cơ bản là $7.25, vì vậy tổng là $107.25. Thuế quận và thành phố có thể cộng thêm.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị thuế bán hàng cơ bản trên tổng số tiền phải trả">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị thuế bán hàng cơ bản trên tổng cần trả">
         <div class="seg-a" style="width:6.76%"></div>
         <div class="seg-b"></div>
       </div>
@@ -142,7 +142,7 @@
           <thead><tr><th scope="col">Phần của phép tính của bạn</th><th scope="col" class="num">Giá trị</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Giá trước thuế</td><td class="num">$100.00</td></tr>
-            <tr><td>Mức thuế cơ bản ở California</td><td class="num">7.250%</td></tr>
+            <tr><td>Mức cơ bản ở California</td><td class="num">7.250%</td></tr>
             <tr><td>Thuế bán hàng cơ bản (kết quả của bạn)</td><td class="num">$7.25</td></tr>
             <tr><td>Tổng cần trả</td><td class="num">$107.25</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Tiền bạc, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "$100 ở California (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 ở Texas (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 ở Oregon (không có thuế bán hàng)", "inputs": {"price": "100", "state": "hoặc"}, "expect": "$0.00"}, {"label": "$100 ở Ontario, Canada (13%)", "inputs": {"price": "100", "state": "bật"}, "expect": "$13.00"}, {"label": "Nhập trống: giá bị bỏ trống", "inputs": {"price": "", "state": "ca"}, "expect_state": "trống", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}], "fields": ["giá", "tiểu bang"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "$100 ở California (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 ở Texas (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 ở Oregon (không có thuế bán hàng)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "$100 ở Ontario, Canada (13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "Nhập trống: giá bị bỏ trống", "inputs": {"price": "", "state": "ca"}, "expect_state": "empty", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}], "fields": ["price", "state"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

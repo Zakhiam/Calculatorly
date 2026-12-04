@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">261,128.76</div>
-        <div class="result-sentence" id="sentence">Khoản tiết kiệm của bạn có thể trị giá 261,128.76 trong 30 năm nếu chúng tăng trưởng 6.00% mỗi năm và bạn tiết kiệm 200.00 mỗi tháng, theo tiền tệ của bạn. Tỷ lệ tăng trưởng là giả định của riêng bạn, không phải lời hứa.</div>
+        <div class="result-sentence" id="sentence">Khoản tiết kiệm của bạn có thể trị giá 261,128.76 trong 30 years nếu chúng tăng trưởng ở mức 6.00% mỗi năm và bạn tiết kiệm 200.00 mỗi tháng, theo tiền tệ của bạn. Tỷ lệ tăng trưởng là giả định của riêng bạn, không phải lời hứa.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,19 +137,19 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị mức tăng trưởng 179,128.76 trên quỹ dự kiến 261,128.76">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị tăng trưởng 179,128.76 trên quỹ dự kiến 261,128.76">
         <div class="seg-a" style="width:68.6%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Tăng trưởng: 179,128.76</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Số bạn đóng vào: 82,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Số tiền bạn đóng vào: 82,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Phần của phép tính của bạn</th><th scope="col" class="num">Giá trị</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Tiền tiết kiệm hiện tại</td><td class="num">10,000.00</td></tr>
+            <tr><td>Tiết kiệm hiện tại</td><td class="num">10,000.00</td></tr>
             <tr><td>Khoản tiết kiệm hàng tháng</td><td class="num">200.00</td></tr>
             <tr><td>Tổng bạn đóng vào</td><td class="num">82,000.00</td></tr>
             <tr><td>Tăng trưởng ở mức 6.00% mỗi năm</td><td class="num">179,128.76</td></tr>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Tiền bạc, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "hưu trí", "chart": "bar-table", "tests": [{"label": "10,000 ngay bây giờ cộng 200 mỗi tháng với lãi suất 6% trong 30 năm", "inputs": {"current": "10000", "monthly": "200", "rate": "6", "years": "30"}, "expect": "261,128.76"}, {"label": "Không có tiền tiết kiệm hiện tại: 100 mỗi tháng ở mức 5% trong 20 năm", "inputs": {"current": "0", "monthly": "100", "rate": "5", "years": "20"}, "expect": "41,103.37"}, {"label": "Không tiết kiệm hàng tháng: 50,000 ở mức 4% trong 10 năm", "inputs": {"current": "50000", "monthly": "0", "rate": "4", "years": "10"}, "expect": "74,541.63"}, {"label": "Nhập trống: ô tiền tiết kiệm hiện tại bị bỏ trống", "inputs": {"current": "", "monthly": "200", "rate": "6", "years": "30"}, "expect_state": "trống", "expect_text": "Tiểu bang: trống"}, {"label": "Giá trị rất lớn: 999,999,999,999 hiện tại ở mức 6% trong 30 năm", "inputs": {"current": "999999999999", "monthly": "0", "rate": "6", "years": "30"}, "expect": "6,022,575,212,256.96"}], "fields": ["hiện tại", "hàng tháng", "mức", "năm"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "retirement", "chart": "bar-table", "tests": [{"label": "10,000 ngay bây giờ cộng 200 mỗi tháng với lãi suất 6% trong 30 năm", "inputs": {"current": "10000", "monthly": "200", "rate": "6", "years": "30"}, "expect": "261,128.76"}, {"label": "Không có tiền tiết kiệm hiện tại: 100 mỗi tháng ở mức 5% trong 20 năm", "inputs": {"current": "0", "monthly": "100", "rate": "5", "years": "20"}, "expect": "41,103.37"}, {"label": "Không tiết kiệm hàng tháng: 50,000 ở mức 4% trong 10 năm", "inputs": {"current": "50000", "monthly": "0", "rate": "4", "years": "10"}, "expect": "74,541.63"}, {"label": "Nhập trống: ô tiền tiết kiệm hiện tại bị bỏ trống", "inputs": {"current": "", "monthly": "200", "rate": "6", "years": "30"}, "expect_state": "empty", "expect_text": "Tiểu bang: trống"}, {"label": "Giá trị rất lớn: 999,999,999,999 hiện tại ở mức 6% trong 30 năm", "inputs": {"current": "999999999999", "monthly": "0", "rate": "6", "years": "30"}, "expect": "6,022,575,212,256.96"}], "fields": ["current", "monthly", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

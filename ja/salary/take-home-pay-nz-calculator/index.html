@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">NZ$62,322.50</div>
-        <div class="result-sentence" id="sentence">手取りは、年収NZ$80,000.00から所得税とACC労働者負担金を引いた年NZ$62,322.50（月NZ$5,193.54）です。</div>
+        <div class="result-sentence" id="sentence">手取りは NZ$62,322.50 年間（NZ$5,193.54 か月） 給与 NZ$80,000.00 所得税とACC労働者負担金の後。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,23 +130,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：給与NZ$80,000.00のうち手取りNZ$62,322.50">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：手取り NZ$62,322.50 給与から NZ$80,000.00">
         <div class="seg-a" style="width:77.9%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">手取り：NZ$62,322.50</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">所得税とACC負担金を差し引いた額：NZ$17,677.50</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">手取り： NZ$62,322.50</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">所得税とACC負担金の差し引き： NZ$17,677.50</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>総支給額</td><td class="num">NZ$80,000.00</td></tr>
+            <tr><td>総給与</td><td class="num">NZ$80,000.00</td></tr>
             <tr><td>所得税</td><td class="num">−NZ$16,277.50</td></tr>
-            <tr><td>ACC所得者賦課金</td><td class="num">−NZ$1,400.00</td></tr>
-            <tr><td>年間の手取り（あなたの結果）</td><td class="num">NZ$62,322.50</td></tr>
-            <tr><td>月々の手取り</td><td class="num">NZ$5,193.54</td></tr>
+            <tr><td>ACC労働者負担金</td><td class="num">−NZ$1,400.00</td></tr>
+            <tr><td>年あたりの手取り（あなたの結果）</td><td class="num">NZ$62,322.50</td></tr>
+            <tr><td>月あたりの手取り</td><td class="num">NZ$5,193.54</td></tr>
           </tbody>
         </table>
       </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 給与と税金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "take-home-pay-nz", "chart": "bar-table", "tests": [{"label": "手取り：NZ$80,000（2026-27年度）", "inputs": {"salary": "80000"}, "expect": "NZ$62,322.50"}, {"label": "手取り：NZ$50,000（2026-27年度）", "inputs": {"salary": "50000"}, "expect": "NZ$41,467.00"}, {"label": "手取り：NZ$120,000（2026-27年度）", "inputs": {"salary": "120000"}, "expect": "NZ$88,422.50"}, {"label": "空の入力：給与の欄が空欄です", "inputs": {"salary": ""}, "expect_state": "空", "expect_text": "州：空欄"}, {"label": "非常に大きな値：2026-27年度のNZ$999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "NZ$610,000,018,180.67"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-nz", "chart": "bar-table", "tests": [{"label": "手取り：NZ$80,000（2026-27年度）", "inputs": {"salary": "80000"}, "expect": "NZ$62,322.50"}, {"label": "手取り：NZ$50,000（2026-27年度）", "inputs": {"salary": "50000"}, "expect": "NZ$41,467.00"}, {"label": "手取り：NZ$120,000（2026-27年度）", "inputs": {"salary": "120000"}, "expect": "NZ$88,422.50"}, {"label": "空の入力：給与の欄が空欄です", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "州：空欄"}, {"label": "非常に大きな値：2026-27年度のNZ$999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "NZ$610,000,018,180.67"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

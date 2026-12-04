@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">한 달에 $256.96 절약</div>
-        <div class="result-sentence" id="sentence">이전 결제 $1,330.60, 새 결제 $1,073.64. $4,000.00의 수수료는 16개월 내에 지불됩니다.</div>
+        <div class="result-sentence" id="sentence">이전 결제 $1,330.60, 새 결제 $1,073.64. 는 $4,000.00 수수료는 스스로 지불합니다. 16 개월.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,13 +141,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="이전 결제액 $1,330.60에 대한 월간 절감액 $256.96을 보여주는 막대">
+      <div class="bar" role="img" id="bar" aria-label="월간 절감액을 표시하는 막대 $256.96 이전 지불에 대해 $1,330.60">
         <div class="seg-a" style="width:19.31%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">월간 절약: $256.96</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">이전 월별 결제액: $1,330.60</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">기존 월별 결제액: $1,330.60</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -157,7 +157,7 @@
             <tr><td>새로운 월별 결제</td><td class="num">$1,073.64</td></tr>
             <tr><td>월간 절약(결과)</td><td class="num">$256.96</td></tr>
             <tr><td>재융자 수수료</td><td class="num">$4,000.00</td></tr>
-            <tr><td>손익분기</td><td class="num">16개월</td></tr>
+            <tr><td>손익분기 월</td><td class="num">16 개월</td></tr>
             <tr><td>전체 기간 동안 절약(수수료 제외)</td><td class="num">$88,506.23</td></tr>
           </tbody>
         </table>
@@ -240,7 +240,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Money 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "재융자 비교", "chart": "바", "tests": [{"label": "7%에서 5%로 $200,000, 30년, 수수료 $4,000", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "한 달에 $256.96 절약"}, {"label": "6.5%에서 5%로 $150,000, 20년, 수수료 $3,000", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "한 달에 $128.43 절약"}, {"label": "새로운 요율 인상: 30년 동안 5%에서 6%로 $200,000", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "한 달에 $125.46 추가 비용"}, {"label": "빈 입력: 잔액 상자가 비어 있습니다.", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 잔고: 7%에서 5%로 $999,999,999,999", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "한 달에 $1,284,808,721.67 절약"}], "fields": ["균형", "현재_비율", "new_rate", "년", "비용"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "refinance-comparison", "chart": "바", "tests": [{"label": "7%에서 5%로 $200,000, 30년, 수수료 $4,000", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "한 달에 $256.96 절약"}, {"label": "6.5%에서 5%로 $150,000, 20년, 수수료 $3,000", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "한 달에 $128.43 절약"}, {"label": "새로운 요율 인상: 30년 동안 5%에서 6%로 $200,000", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "한 달에 $125.46 추가 비용"}, {"label": "빈 입력: 잔액 상자가 비어 있습니다.", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 잔고: 7%에서 5%로 $999,999,999,999", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "한 달에 $1,284,808,721.67 절약"}], "fields": ["balance", "current_rate", "new_rate", "years", "costs"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">469.70</div>
-        <div class="result-sentence" id="sentence">6.00% سالانہ پر 4 سال کے لیے 20,000.00 قرض لینے پر آپ کی ماہانہ ادائیگی 469.70 ہے (25,000.00 قیمت والی گاڑی منفی 5,000.00 جمع رقم)، آپ کی اپنی کرنسی میں۔</div>
+        <div class="result-sentence" id="sentence">آپ کی ماہانہ ادائیگی ہے۔ 469.70 قرض لینے کے لیے 20,000.00 (ایک کار جس کی قیمت ہے۔ 25,000.00 کی کم جمع 5,000.00) ختم 4 years پر 6.00% ایک سال، آپ کی اپنی کرنسی میں۔</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>آپ کا نتیجہ، خاکے میں</h2>
       <p>یہ بار اور ٹیبل آپ کے اوپر ٹائپ کردہ نمبروں سے تیار کیے گئے ہیں۔ ایک نمبر تبدیل کریں اور وہ اس کے ساتھ بدل جاتے ہیں۔</p>
-      <div class="bar" role="img" id="bar" aria-label="بار جو کل ادا شدہ 22,545.63 میں سے کل سود 2,545.63 دکھا رہا ہے۔">
+      <div class="bar" role="img" id="bar" aria-label="بار کل سود دکھا رہا ہے۔ 2,545.63 کل ادائیگی میں سے 22,545.63">
         <div class="seg-a" style="width:11.29%"></div>
         <div class="seg-b"></div>
       </div>
@@ -150,11 +150,11 @@
           <thead><tr><th scope="col">آپ کی رقم کا حصہ</th><th scope="col" class="num">قدر</th></tr></thead>
           <tbody id="break-body">
             <tr><td>کار کی قیمت</td><td class="num">25,000.00</td></tr>
-            <tr><td>جمع</td><td class="num">−5,000.00</td></tr>
+            <tr><td>Deposit</td><td class="num">−5,000.00</td></tr>
             <tr><td>ادھار کی رقم</td><td class="num">20,000.00</td></tr>
             <tr><td>ماہانہ ادائیگی (آپ کا نتیجہ)</td><td class="num">469.70</td></tr>
             <tr><td>کل سود</td><td class="num">2,545.63</td></tr>
-            <tr><td>4 سالوں میں کل ادائیگی</td><td class="num">22,545.63</td></tr>
+            <tr><td>کل ادا کی گئی۔ 4 سال</td><td class="num">22,545.63</td></tr>
           </tbody>
         </table>
       </div>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، منی ہب میں، بغیر کسی لائبریری اور سرور کے مشترکہ ٹیمپلیٹ سے بنایا گیا ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "خودکار قرض", "chart": "بار ٹیبل", "tests": [{"label": "ماہانہ ادائیگی: 25,000 کار، 5,000 ڈپازٹ، 4 سال کے دوران 6%", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "ماہانہ ادائیگی: 20,000 کار، کوئی ڈپازٹ نہیں، 5 سال میں 5%", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "ڈپازٹ پوری قیمت کا احاطہ کرتا ہے: 30,000 کار، 30,000 ڈپازٹ", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "خالی ان پٹ: کار کی قیمت کا باکس خالی چھوڑ دیا گیا۔", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "خالی", "expect_text": "ریاست: خالی"}, {"label": "قیمت سے زیادہ جمع کروائیں: 20,000 کار، 25,000 ڈپازٹ", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "غلط", "expect_text": "قیمت سے زیادہ جمع کروائیں، کوئی نتیجہ نہیں۔"}], "fields": ["قیمت", "جمع", "شرح", "سال"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "بار ٹیبل", "tests": [{"label": "ماہانہ ادائیگی: 25,000 کار، 5,000 ڈپازٹ، 4 سال کے دوران 6%", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "ماہانہ ادائیگی: 20,000 کار، کوئی ڈپازٹ نہیں، 5 سال میں 5%", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "ڈپازٹ پوری قیمت کا احاطہ کرتا ہے: 30,000 کار، 30,000 ڈپازٹ", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "خالی ان پٹ: کار کی قیمت کا باکس خالی چھوڑ دیا گیا۔", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "empty", "expect_text": "ریاست: خالی"}, {"label": "قیمت سے زیادہ جمع کروائیں: 20,000 کار، 25,000 ڈپازٹ", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "invalid", "expect_text": "قیمت سے زیادہ جمع کروائیں، کوئی نتیجہ نہیں۔"}], "fields": ["price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

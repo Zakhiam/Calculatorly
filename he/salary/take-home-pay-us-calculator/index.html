@@ -134,12 +134,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג תשלום של $50,390.00 מתוך המשכורת של $60,000.00">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג שכר נטו $50,390.00 מתוך השכר $60,000.00">
         <div class="seg-a" style="width:83.98%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">שכר קבלה הביתה: $50,390.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">שכר נטו: $50,390.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">מס ו-FICA שהורדו: $9,610.00</span></span>
       </div>
       <div class="table-scroll">
@@ -149,9 +149,9 @@
             <tr><td>שכר ברוטו</td><td class="num">$60,000.00</td></tr>
             <tr><td>מס הכנסה פדרלי</td><td class="num">−$5,020.00</td></tr>
             <tr><td>ביטוח לאומי (6.2%)</td><td class="num">−$3,720.00</td></tr>
-            <tr><td>Medicare (1.45% ועוד 0.9% אם זה רלוונטי)</td><td class="num">−$870.00</td></tr>
-            <tr><td>שכר קבלה לשנה (התוצאה שלך)</td><td class="num">$50,390.00</td></tr>
-            <tr><td>שכר קבלה לחודש</td><td class="num">$4,199.17</td></tr>
+            <tr><td>Medicare (1.45% ועוד 0.9% נוספים אם חל)</td><td class="num">−$870.00</td></tr>
+            <tr><td>שכר נטו בשנה (התוצאה שלכם)</td><td class="num">$50,390.00</td></tr>
+            <tr><td>שכר נטו בחודש</td><td class="num">$4,199.17</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז השכר והמס, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "לקחת-הביתה-שלם-לנו", "chart": "בר-שולחן", "tests": [{"label": "שכר קבלה הביתה: מגיש יחיד על $60,000 בשנת 2026", "inputs": {"salary": "60000", "status": "אחד"}, "expect": "$50,390.00"}, {"label": "שכר קבלה הביתה: מגיש יחיד ב-$30,000 ב-2026", "inputs": {"salary": "30000", "status": "אחד"}, "expect": "$26,285.00"}, {"label": "משכורת לקחת הביתה: נשואים מגישים במשותף על 100,000 $ בשנת 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$84,710.00"}, {"label": "קלט ריק: תיבת השכר נותרה ריקה", "inputs": {"salary": "", "status": "אחד"}, "expect_state": "ריק", "expect_text": "מצב: ריק"}, {"label": "ערך גדול מאוד: מגיש יחיד על $999,999,999,999 בשנת 2026", "inputs": {"salary": "999999999999", "status": "אחד"}, "expect": "$606,500,040,360.14"}], "fields": ["משכורת", "סטטוס"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-us", "chart": "בר-שולחן", "tests": [{"label": "שכר קבלה הביתה: מגיש יחיד על $60,000 בשנת 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$50,390.00"}, {"label": "שכר קבלה הביתה: מגיש יחיד ב-$30,000 ב-2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$26,285.00"}, {"label": "משכורת לקחת הביתה: נשואים מגישים במשותף על 100,000 $ בשנת 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$84,710.00"}, {"label": "קלט ריק: תיבת השכר נותרה ריקה", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "מצב: ריק"}, {"label": "ערך גדול מאוד: מגיש יחיד על $999,999,999,999 בשנת 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$606,500,040,360.14"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

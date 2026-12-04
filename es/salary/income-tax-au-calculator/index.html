@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">A$14,520.00</div>
-        <div class="result-sentence" id="sentence">Tu impuesto sobre la renta es A$14,520.00 al año con un salario de A$80,000.00, calculado sin deducciones ni compensaciones reclamadas. La tasa Medicare no está incluida.</div>
+        <div class="result-sentence" id="sentence">Tu impuesto sobre la renta es A$14,520.00 al año con un salario de A$80,000.00, calculado sin deducciones ni compensaciones reclamadas. No se incluye la tasa de Medicare.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -146,7 +146,7 @@
             <tr><td>Umbral libre de impuestos</td><td class="num">A$18,200</td></tr>
             <tr><td>Impuesto sobre la renta (tu resultado)</td><td class="num">A$14,520.00</td></tr>
             <tr><td>Impuesto sobre la renta al mes</td><td class="num">A$1,210.00</td></tr>
-            <tr><td>Tipo impositivo efectivo</td><td class="num">18.15%</td></tr>
+            <tr><td>Tasa impositiva efectiva</td><td class="num">18.15%</td></tr>
           </tbody>
         </table>
       </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de salario e impuestos, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-au", "chart": "bar-table", "tests": [{"label": "Impuesto sobre la renta: A$80,000 en 2026-27", "inputs": {"salary": "80000"}, "expect": "A$14,520.00"}, {"label": "Impuesto sobre la renta: A$45,000 en 2026-27", "inputs": {"salary": "45000"}, "expect": "A$4,020.00"}, {"label": "Impuesto sobre la renta: A$200,000 en 2026-27", "inputs": {"salary": "200000"}, "expect": "A$55,870.00"}, {"label": "Entrada vacía: la casilla de salario en blanco", "inputs": {"salary": ""}, "expect_state": "vacío", "expect_text": "Estado: vacío"}, {"label": "Valor muy grande: A$999,999,999,999 en 2026-27", "inputs": {"salary": "999999999999"}, "expect": "A$449,999,965,869.55"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-au", "chart": "bar-table", "tests": [{"label": "Impuesto sobre la renta: A$80,000 en 2026-27", "inputs": {"salary": "80000"}, "expect": "A$14,520.00"}, {"label": "Impuesto sobre la renta: A$45,000 en 2026-27", "inputs": {"salary": "45000"}, "expect": "A$4,020.00"}, {"label": "Impuesto sobre la renta: A$200,000 en 2026-27", "inputs": {"salary": "200000"}, "expect": "A$55,870.00"}, {"label": "Entrada vacía: la casilla de salario en blanco", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Estado: vacío"}, {"label": "Valor muy grande: A$999,999,999,999 en 2026-27", "inputs": {"salary": "999999999999"}, "expect": "A$449,999,965,869.55"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

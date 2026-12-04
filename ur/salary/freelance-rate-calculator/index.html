@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">$60.00 فی گھنٹہ</div>
-        <div class="result-sentence" id="sentence">$72,000.00 کو 1,200.00 بل کے قابل اوقات میں کور کرنے کے لئے، $60.00 ایک گھنٹہ چارج کریں۔</div>
+        <div class="result-sentence" id="sentence">ڈھانپنا $72,000.00 ختم 1,200.00 بل کے قابل گھنٹے، چارج $60.00 ایک گھنٹہ</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -147,8 +147,8 @@
           <tbody id="break-body">
             <tr><td>ہدف سالانہ آمدنی</td><td class="num">$60,000.00</td></tr>
             <tr><td>سالانہ کاروباری اخراجات</td><td class="num">$12,000.00</td></tr>
-            <tr><td>پورا کرنے کے لیے سالانہ کل</td><td class="num">$72,000.00</td></tr>
-            <tr><td>بل والے گھنٹے</td><td class="num">1,200.00</td></tr>
+            <tr><td>کور کرنے کے لیے سالانہ کل</td><td class="num">$72,000.00</td></tr>
+            <tr><td>بل کے قابل اوقات</td><td class="num">1,200.00</td></tr>
             <tr><td>گھنٹہ کی شرح (آپ کا نتیجہ)</td><td class="num">$60.00 فی گھنٹہ</td></tr>
           </tbody>
         </table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، تنخواہ اور ٹیکس کے مرکز میں، مشترکہ ٹیمپلیٹ سے بنایا گیا ہے جس میں کوئی لائبریری اور کوئی سرور نہیں ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "فری لانس کی شرح", "chart": "بار ٹیبل", "tests": [{"label": "$60,000 آمدنی، $12,000 اخراجات، 1,200 گھنٹے", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 فی گھنٹہ"}, {"label": "$80,000 آمدنی، $10,000 اخراجات، 1,500 گھنٹے", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 فی گھنٹہ"}, {"label": "$50,000 آمدنی، $5,000 اخراجات، 1,000 گھنٹے", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 فی گھنٹہ"}, {"label": "خالی ان پٹ: بل کے قابل گھنٹے خالی رہ گئے ہیں۔", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "خالی", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "صفر بل والے گھنٹے", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "صفر", "expect_text": "صفر سے تقسیم نہیں کیا جا سکتا۔"}], "fields": ["تنخواہ", "اخراجات", "گھنٹے"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "بار ٹیبل", "tests": [{"label": "$60,000 آمدنی، $12,000 اخراجات، 1,200 گھنٹے", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 فی گھنٹہ"}, {"label": "$80,000 آمدنی، $10,000 اخراجات، 1,500 گھنٹے", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 فی گھنٹہ"}, {"label": "$50,000 آمدنی، $5,000 اخراجات، 1,000 گھنٹے", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 فی گھنٹہ"}, {"label": "خالی ان پٹ: بل کے قابل گھنٹے خالی رہ گئے ہیں۔", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "empty", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "صفر بل والے گھنٹے", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "zero", "expect_text": "صفر سے تقسیم نہیں کیا جا سکتا۔"}], "fields": ["salary", "costs", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

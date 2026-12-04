@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">$25,381.91</div>
-        <div class="result-sentence" id="sentence">한 달에 $100.00를 추가로 지불하면 $25,381.91의 이자가 절약되고 대출이 35개월 일찍 종료됩니다.</div>
+        <div class="result-sentence" id="sentence">지불 중 $100.00 한 달 더 절약 $25,381.91 이자를 받고 대출을 종료합니다. 35 몇 달 일찍.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -237,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Money 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "주택담보대출 초과 지불", "chart": "바 테이블", "tests": [{"label": "5% $250,000, 25년, $100 추가", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "5%로 $250,000, 25년, $500 추가", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000 5%, 25년, 추가 지불 없음", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "빈 입력: 추가 지불이 비어 있습니다.", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 가치: $999,999,999,999 대출", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["대출", "비율", "용어", "추가"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "mortgage-overpayment", "chart": "바 테이블", "tests": [{"label": "5% $250,000, 25년, $100 추가", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "5%로 $250,000, 25년, $500 추가", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000 5%, 25년, 추가 지불 없음", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "빈 입력: 추가 지불이 비어 있습니다.", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 가치: $999,999,999,999 대출", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["loan", "rate", "term", "extra"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

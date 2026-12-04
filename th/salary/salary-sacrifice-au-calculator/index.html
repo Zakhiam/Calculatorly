@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">A$3,200.00</div>
-        <div class="result-sentence" id="sentence">การสละ A$10,000.00 ช่วยประหยัดภาษี A$3,200.00; เงินรับสุทธิลดลงเหลือ A$70,680.00 และ A$8,500.00 เข้ากองทุน super</div>
+        <div class="result-sentence" id="sentence">การสละ A$10,000.00 วินาทีA$3,200.00 เป็นภาษี เงินที่ได้รับจริงลดลงเหลือ A$70,680.00 และ A$8,500.00 เข้า super</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -140,18 +140,18 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">ภาษีที่ประหยัดได้: A$3,200.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">เงินที่สละ: A$10,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">สละ: A$10,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">ส่วนของผลรวมของคุณ</th><th scope="col" class="num">มูลค่า</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>ภาษีของเงินเดือนเต็ม</td><td class="num">A$22,520.00</td></tr>
+            <tr><td>ภาษีบนเงินเดือนเต็ม</td><td class="num">A$22,520.00</td></tr>
             <tr><td>ภาษีหลังการสละ</td><td class="num">A$19,320.00</td></tr>
             <tr><td>ภาษีที่ประหยัดได้ (ผลลัพธ์ของคุณ)</td><td class="num">A$3,200.00</td></tr>
-            <tr><td>เงินรับสุทธิก่อน</td><td class="num">A$77,480.00</td></tr>
-            <tr><td>เงินรับสุทธิหลัง</td><td class="num">A$70,680.00</td></tr>
-            <tr><td>จำนวนเงินที่เข้า super (หลังหักภาษีกองทุน 15%)</td><td class="num">A$8,500.00</td></tr>
+            <tr><td>เงินที่ได้รับจริงก่อน</td><td class="num">A$77,480.00</td></tr>
+            <tr><td>เงินที่ได้รับจริงหลังจาก</td><td class="num">A$70,680.00</td></tr>
+            <tr><td>จำนวนเงินเข้า super (หลังภาษีกองทุน 15%)</td><td class="num">A$8,500.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมเงินเดือนและภาษี สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-au", "chart": "bar-table", "tests": [{"label": "เงินเดือน A$100,000 สละ A$10,000", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "เงินเดือน A$60,000 สละ A$5,000", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "เงินเดือน A$45,000 สละ A$5,000", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "ข้อมูลว่าง: จำนวนที่สละปล่อยว่างไว้", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "ว่างเปล่า", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "ค่าที่ใหญ่มาก: เงินเดือน A$999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["เงินเดือน", "sacrifice"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-au", "chart": "bar-table", "tests": [{"label": "เงินเดือน A$100,000 สละ A$10,000", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "เงินเดือน A$60,000 สละ A$5,000", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "เงินเดือน A$45,000 สละ A$5,000", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "ข้อมูลว่าง: จำนวนที่สละปล่อยว่างไว้", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "empty", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "ค่าที่ใหญ่มาก: เงินเดือน A$999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

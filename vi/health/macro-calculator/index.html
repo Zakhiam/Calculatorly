@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">Protein 150 g, Carbs 200 g, Chất béo 67 g</div>
-        <div class="result-sentence" id="sentence">Protein cho 600 calo, carbs 800 và chất béo 603, từ số gam đã làm tròn.</div>
+        <div class="result-sentence" id="sentence">Protein cho 600 calo, carbs 800 và chất béo 603, từ gam đã làm tròn.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,13 +137,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị calo protein trên tổng số">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị calo protein trên tổng">
         <div class="seg-a" style="width:29.96%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Calo protein: 600</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Calo từ carbs và chất béo: 1403</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Calo Carbs và chất béo: 1403</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -151,7 +151,7 @@
           <tbody id="break-body">
             <tr><td>Protein</td><td class="num">150 g (600 calo)</td></tr>
             <tr><td>Carbs</td><td class="num">200 g (800 calo)</td></tr>
-            <tr><td>Chất béo</td><td class="num">67 g (603 calo)</td></tr>
+            <tr><td>Fat</td><td class="num">67 g (603 calo)</td></tr>
             <tr><td>Tổng từ gam đã làm tròn</td><td class="num">2003 calo</td></tr>
           </tbody>
         </table>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Sức khỏe và thể hình, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "thanh", "tests": [{"label": "2,000 calo, 30% protein, 40% carb, 30% chất béo", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Protein 150 g, Carbs 200 g, Chất béo 67 g"}, {"label": "2,500 calo, 25% protein, 50% carb, 25% chất béo", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Protein 156 g, Carbs 313 g, Chất béo 69 g"}, {"label": "Chia cộng lại bằng 90, không phải 100", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "không hợp lệ", "expect_text": "Protein, carbs và chất béo phải cộng lại bằng 100%"}, {"label": "Nhập trống: ô calo bị bỏ trống", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "trống", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Calo rất lớn: 100,000 mỗi ngày, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Protein 7500 g, Carbs 10000 g, Chất béo 3333 g"}], "fields": ["calo", "protein", "carbs", "chất béo"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "thanh", "tests": [{"label": "2,000 calo, 30% protein, 40% carb, 30% chất béo", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Protein 150 g, Carbs 200 g, Chất béo 67 g"}, {"label": "2,500 calo, 25% protein, 50% carb, 25% chất béo", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Protein 156 g, Carbs 313 g, Chất béo 69 g"}, {"label": "Chia cộng lại bằng 90, không phải 100", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "invalid", "expect_text": "Protein, carbs và chất béo phải cộng lại bằng 100%"}, {"label": "Nhập trống: ô calo bị bỏ trống", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "empty", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Calo rất lớn: 100,000 mỗi ngày, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Protein 7500 g, Carbs 10000 g, Chất béo 3333 g"}], "fields": ["calories", "protein", "carbs", "fat"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

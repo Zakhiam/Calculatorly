@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
-        <div class="result" id="result">33.33 % margin</div>
-        <div class="result-sentence" id="sentence">Kostnad $60.00 og pris $90.00 gir en fortjeneste på $30.00: en margin på 33.33% og en markup på 50.00%.</div>
+        <div class="result" id="result">33.33% margin</div>
+        <div class="result-sentence" id="sentence">Kostnad $60.00 og pris $90.00 gi en fortjeneste på $30.00: en margin på 33.33% og en markering av 50.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,21 +130,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser kostnaden som andel av salgsprisen">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser kostnaden som andel av salgsprisen">
         <div class="seg-a" style="width:66.67%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Pris: $60.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Kostnad: $60.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Fortjeneste: $30.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">En del av summen din</th><th scope="col" class="num">Verdi</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Kostnad</td><td class="num">$60.00</td></tr>
+            <tr><td>Cost</td><td class="num">$60.00</td></tr>
             <tr><td>Salgspris</td><td class="num">$90.00</td></tr>
-            <tr><td>Fortjeneste</td><td class="num">$30.00</td></tr>
+            <tr><td>Profit</td><td class="num">$30.00</td></tr>
             <tr><td>Margin</td><td class="num">33.33%</td></tr>
             <tr><td>Markup</td><td class="num">50.00%</td></tr>
           </tbody>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Money-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "margin", "chart": "margin", "tests": [{"label": "Pris $60.00, pris $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "33.33 % margin"}, {"label": "Pris $40.00, pris $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "60.00 % margin"}, {"label": "Nullkostnadssjekk: kostnad $0.00, pris $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "100.00 % margin"}, {"label": "No-profit sjekk: kostnad $80.00, pris $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "0.00 % margin"}, {"label": "Nullsjekk: salgsprisen er null", "inputs": {"c": "50", "p": "0"}, "expect_state": "null", "expect_text": "Tydelig melding: kan ikke dividere med null"}], "fields": ["c", "s"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "margin", "chart": "margin", "tests": [{"label": "Pris $60.00, pris $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "33.33% margin"}, {"label": "Pris $40.00, pris $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "60.00% margin"}, {"label": "Nullkostnadssjekk: kostnad $0.00, pris $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "100.00% margin"}, {"label": "No-profit sjekk: kostnad $80.00, pris $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "0.00% margin"}, {"label": "Nullsjekk: salgsprisen er null", "inputs": {"c": "50", "p": "0"}, "expect_state": "zero", "expect_text": "Tydelig melding: kan ikke dividere med null"}], "fields": ["c", "p"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

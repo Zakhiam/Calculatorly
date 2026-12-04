@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">108.00</div>
-        <div class="result-sentence" id="sentence">Totalen at betale er 108.00: prisen på 100.00 plus moms på 8.00 ved 8.00%, i din egen valuta.</div>
+        <div class="result-sentence" id="sentence">Totalen, der skal betales, er 108.00: prisen på 100.00 plus moms på 8.00 til 8.00%, i din egen valuta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Penge-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Moms: 8% på 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Moms: 20% på 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Ingen skat: 0% på 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Tomt input: prisfeltet efterladt tomt", "inputs": {"price": "", "rate": "8"}, "expect_state": "tom", "expect_text": "Stat: tom"}, {"label": "Sats over 100%: 150% på 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "ugyldig", "expect_text": "Sats over 100%, intet resultat"}], "fields": ["pris", "sats"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Moms: 8% på 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Moms: 20% på 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Ingen skat: 0% på 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Tomt input: prisfeltet efterladt tomt", "inputs": {"price": "", "rate": "8"}, "expect_state": "empty", "expect_text": "Stat: tom"}, {"label": "Sats over 100%: 150% på 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "Sats over 100%, intet resultat"}], "fields": ["price", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

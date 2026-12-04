@@ -109,7 +109,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">Schneeball: 11 Monate, $614.09 Zinsen. Lawine: 11 Monate, $584.66 Zinsen.</div>
-        <div class="result-sentence" id="sentence">Gesamtschulden $10,000.00. Schneeball-Reihenfolge: Schuld 3, Schuld 1, Schuld 2. Lawinen-Reihenfolge: Schuld 1, Schuld 3, Schuld 2.</div>
+        <div class="result-sentence" id="sentence">Gesamtschulden $10,000.00. Schneeball-Reihenfolge: Schulden 3, Schulden 1, Schulden 2. Lawinen-Reihenfolge: Schulden 1, Schulden 3, Schulden 2.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -149,26 +149,26 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die Gesamtschuld $10,000.00 von Schuld plus Lawinen-Zinsen">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die Gesamtschulden $10,000.00 aus den Schulden plus Lawinenzinsen">
         <div class="seg-a" style="width:94.48%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Gesamtschulden: $10,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Lawinen-Zinsen: $584.66</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Lawinenzinsen: $584.66</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Gesamtschulden</td><td class="num">$10,000.00</td></tr>
-            <tr><td>Monatszahlung</td><td class="num">$1,000.00</td></tr>
-            <tr><td>Schneeball-Monate</td><td class="num">11 Monate</td></tr>
-            <tr><td>Schneeball-Zinsen</td><td class="num">$614.09</td></tr>
-            <tr><td>Lawinen-Monate</td><td class="num">11 Monate</td></tr>
-            <tr><td>Lawinen-Zinsen</td><td class="num">$584.66</td></tr>
-            <tr><td>Schneeball-Reihenfolge</td><td class="num">Schuld 3, Schuld 1, Schuld 2</td></tr>
-            <tr><td>Lawinen-Reihenfolge</td><td class="num">Schuld 1, Schuld 3, Schuld 2</td></tr>
+            <tr><td>Monatsrate</td><td class="num">$1,000.00</td></tr>
+            <tr><td>Schneeballmonate</td><td class="num">11 Monate</td></tr>
+            <tr><td>Schneeballzinsen</td><td class="num">$614.09</td></tr>
+            <tr><td>Lawinenmonate</td><td class="num">11 Monate</td></tr>
+            <tr><td>Lawinenzinsen</td><td class="num">$584.66</td></tr>
+            <tr><td>Schneeball-Reihenfolge</td><td class="num">Schulden 3, Schulden 1, Schulden 2</td></tr>
+            <tr><td>Lawinen-Reihenfolge</td><td class="num">Schulden 1, Schulden 3, Schulden 2</td></tr>
           </tbody>
         </table>
       </div>
@@ -250,7 +250,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Geld“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "Balken", "tests": [{"label": "Schulden $3,000 bei 20%, $5,000 bei 10%, $2,000 bei 15%, $1,000 pro Monat", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "Schneeball: 11 Monate, $614.09 Zinsen. Lawine: 11 Monate, $584.66 Zinsen."}, {"label": "Schulden $1,000 bei 5% und $2,000 bei 25%, $500 pro Monat", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "Schneeball: 7 Monate, $211.02 Zinsen. Lawine: 7 Monate, $135.04 Zinsen."}, {"label": "Zahlung zu klein: $50 pro Monat auf $5,000 bei 20 %", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "invalid", "expect_text": "Die Zahlung deckt die Monatszinsen nicht, sodass die Schulden niemals sinken"}, {"label": "Leere Eingabe: das Monatsraten-Feld leer gelassen", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr große Schulden: $999,999,999,999 zu 12% und $500,000,000,000 zu 8%", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "Schneeball: 154 Monate, $1,477,698,345,013.24 Zinsen. Lawine: 125 Monate, $884,107,241,256.08 Zinsen."}], "fields": ["payment", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "Balken", "tests": [{"label": "Schulden $3,000 bei 20%, $5,000 bei 10%, $2,000 bei 15%, $1,000 pro Monat", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "Schneeball: 11 Monate, $614.09 Zinsen. Lawine: 11 Monate, $584.66 Zinsen."}, {"label": "Schulden $1,000 bei 5% und $2,000 bei 25%, $500 pro Monat", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "Schneeball: 7 Monate, $211.02 Zinsen. Lawine: 7 Monate, $135.04 Zinsen."}, {"label": "Zahlung zu klein: $50 pro Monat auf $5,000 bei 20 %", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "invalid", "expect_text": "Die Zahlung deckt die Monatszinsen nicht, sodass die Schulden niemals sinken"}, {"label": "Leere Eingabe: das Monatsraten-Feld leer gelassen", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr große Schulden: $999,999,999,999 zu 12% und $500,000,000,000 zu 8%", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "Schneeball: 154 Monate, $1,477,698,345,013.24 Zinsen. Lawine: 125 Monate, $884,107,241,256.08 Zinsen."}], "fields": ["payment", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

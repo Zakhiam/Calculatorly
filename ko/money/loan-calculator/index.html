@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">198.01</div>
-        <div class="result-sentence" id="sentence">귀하의 월 지불액은 연 7.00%로 5년간 10,000.00 대출에 대해 자국 통화로 198.01입니다.</div>
+        <div class="result-sentence" id="sentence">귀하의 월별 지불액은 다음과 같습니다. 198.01 대출을 위해 10,000.00 이상 5 years ~에 7.00연간 %, 자국 통화로 표시됩니다.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,13 +133,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="총 지급액 11,880.72 중 총 이자가 1,880.72임을 보여주는 바">
+      <div class="bar" role="img" id="bar" aria-label="총 이자를 표시하는 막대 1,880.72 지불한 총액 중에서 11,880.72">
         <div class="seg-a" style="width:15.83%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">총 이자: 1,880.72</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">차입금액 : 10,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">빌린 금액: 10,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -148,7 +148,7 @@
             <tr><td>빌린 금액</td><td class="num">10,000.00</td></tr>
             <tr><td>월별 결제(결과)</td><td class="num">198.01</td></tr>
             <tr><td>총이자</td><td class="num">1,880.72</td></tr>
-            <tr><td>5년간 지불한 총액</td><td class="num">11,880.72</td></tr>
+            <tr><td>지불한 총액 5 년</td><td class="num">11,880.72</td></tr>
           </tbody>
         </table>
       </div>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Money 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "대출", "chart": "바 테이블", "tests": [{"label": "5년간 7%로 월 10,000불 지불", "inputs": {"loan": "10000", "rate": "7", "years": "5"}, "expect": "198.01"}, {"label": "무이자 : 2년 5,000 = 5,000 / 24개월", "inputs": {"loan": "5000", "rate": "0", "years": "2"}, "expect": "208.33"}, {"label": "7년간 9.5%로 월 20,000불 지급", "inputs": {"loan": "20000", "rate": "9.5", "years": "7"}, "expect": "326.88"}, {"label": "빈 입력: 대출 금액 상자가 비어 있습니다.", "inputs": {"loan": "", "rate": "7", "years": "5"}, "expect_state": "비어 있음", "expect_text": "상태: 비어 있음"}, {"label": "매우 큰 값: 5년 동안 7%로 999,999,999,999", "inputs": {"loan": "999999999999", "rate": "7", "years": "5"}, "expect": "19,801,198,540.33"}], "fields": ["대출", "비율", "년"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "loan", "chart": "바 테이블", "tests": [{"label": "5년간 7%로 월 10,000불 지불", "inputs": {"loan": "10000", "rate": "7", "years": "5"}, "expect": "198.01"}, {"label": "무이자 : 2년 5,000 = 5,000 / 24개월", "inputs": {"loan": "5000", "rate": "0", "years": "2"}, "expect": "208.33"}, {"label": "7년간 9.5%로 월 20,000불 지급", "inputs": {"loan": "20000", "rate": "9.5", "years": "7"}, "expect": "326.88"}, {"label": "빈 입력: 대출 금액 상자가 비어 있습니다.", "inputs": {"loan": "", "rate": "7", "years": "5"}, "expect_state": "empty", "expect_text": "상태: 비어 있음"}, {"label": "매우 큰 값: 5년 동안 7%로 999,999,999,999", "inputs": {"loan": "999999999999", "rate": "7", "years": "5"}, "expect": "19,801,198,540.33"}], "fields": ["loan", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

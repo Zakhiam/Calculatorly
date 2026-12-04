@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Disemak ✓</div>
         <div class="result-label">Keputusan</div>
         <div class="result" id="result">30 hari</div>
-        <div class="result-sentence" id="sentence">Terdapat 30 hari antara 11 November 2026 dan 11 Disember 2026. 30 hari selepas 11 November 2026 ialah 11 Disember 2026.</div>
+        <div class="result-sentence" id="sentence">Terdapat 30 hari antara 11 November 2026 dan 11 December 2026. 30 hari selepas 11 November 2026 ialah 11 December 2026.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,21 +137,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Keputusan anda, dilukis</h2>
       <p>Bar dan jadual ini dilukis daripada nombor yang anda taip di atas. Ubah nombor dan ia berubah bersamanya.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar menunjukkan 30 hari pada skala hingga setahun">
+      <div class="bar" role="img" id="bar" aria-label="Bar menunjukkan 30 hari pada skala hingga satu tahun">
         <div class="seg-a" style="width:8.22%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Hari antara tarikh: 30 hari</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">30 hari selepas 11 November 2026: 11 Disember 2026</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">30 hari selepas 11 November 2026: 11 December 2026</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Sebahagian daripada jumlah anda</th><th scope="col" class="num">Nilai</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Hari antara dua tarikh (keputusan anda)</td><td class="num">30 hari</td></tr>
-            <tr><td>30 hari selepas 11 November 2026</td><td class="num">11 Disember 2026</td></tr>
-            <tr><td>30 hari sebelum 11 November 2026</td><td class="num">12 Oktober 2026</td></tr>
+            <tr><td>30 hari selepas 11 November 2026</td><td class="num">11 December 2026</td></tr>
+            <tr><td>30 hari sebelum 11 November 2026</td><td class="num">12 October 2026</td></tr>
           </tbody>
         </table>
       </div>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Tarikh dan Masa, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tarikh", "chart": "bar-table", "tests": [{"label": "Hari antara 11 November 2026 dan 11 Disember 2026", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "30", "direction": "selepas"}, "expect": "30 hari"}, {"label": "Hari antara 1 Januari 2026 dan 31 Januari 2026", "inputs": {"start": "2026-01-01", "second": "2026-01-31", "days": "30", "direction": "selepas"}, "expect": "30 hari"}, {"label": "Tahun lompat: hari antara 28 Februari 2024 dan 1 Mac 2024", "inputs": {"start": "2024-02-28", "second": "2024-03-01", "days": "2", "direction": "selepas"}, "expect": "2 hari"}, {"label": "Input kosong: kotak tarikh pertama dibiarkan kosong", "inputs": {"start": "", "second": "2026-12-11", "days": "30", "direction": "selepas"}, "expect_state": "kosong", "expect_text": "Negeri: kosong"}, {"label": "Terlalu banyak hari: 40,000 hari untuk ditambah", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "40000", "direction": "selepas"}, "expect_state": "tidak sah", "expect_text": "Hari melebihi had, tiada keputusan"}], "fields": ["mula", "saat", "hari", "arah"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "date", "chart": "bar-table", "tests": [{"label": "Hari antara 11 November 2026 dan 11 Disember 2026", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "30", "direction": "after"}, "expect": "30 hari"}, {"label": "Hari antara 1 Januari 2026 dan 31 Januari 2026", "inputs": {"start": "2026-01-01", "second": "2026-01-31", "days": "30", "direction": "after"}, "expect": "30 hari"}, {"label": "Tahun lompat: hari antara 28 Februari 2024 dan 1 Mac 2024", "inputs": {"start": "2024-02-28", "second": "2024-03-01", "days": "2", "direction": "after"}, "expect": "2 hari"}, {"label": "Input kosong: kotak tarikh pertama dibiarkan kosong", "inputs": {"start": "", "second": "2026-12-11", "days": "30", "direction": "after"}, "expect_state": "empty", "expect_text": "Negeri: kosong"}, {"label": "Terlalu banyak hari: 40,000 hari untuk ditambah", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "40000", "direction": "after"}, "expect_state": "invalid", "expect_text": "Hari melebihi had, tiada keputusan"}], "fields": ["start", "second", "days", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

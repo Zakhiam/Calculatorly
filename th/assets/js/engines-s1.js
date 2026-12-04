@@ -450,7 +450,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
 sentenceText: "ภาษีเงินได้ของรัฐบาลกลางของคุณคือ " + fmtMoney("USD", r.value) + " ต่อปีจากเงินเดือน " + fmtMoney("USD", r.salary) +
-", หลัง " + fmtMoney("USD", r.ded) + " ก้าวที่ "
+", หลัง " + fmtMoney("USD", r.ded) + " ก้าวที่"
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "ภาษีเงินได้ของรัฐบาลกลาง: " + fmtMoney("USD", r.value);
@@ -575,7 +575,7 @@ if (s.a === 0) return { state: "zero" };
 return { state: "ok", value: ((s.b - s.a) / s.a) * 100, a: s.a, b: s.b };
 },
 format: function (r) {
-var w = r.value > 0 ? " เพิ่มขึ้น" : (r.value < 0 ? " ลดลง" : " ตัวเลข: ");
+var w = r.value > 0 ? " เพิ่มขึ้น" : (r.value < 0 ? " ลดลง" : " ไม่เปลี่ยนแปลง");
 return (r.value >= 0 ? "+" : "") + fmtPct(r.value) + w;
 },
 render: function (ctx, r) {
@@ -1125,3 +1125,669 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+ENGINES["dividend"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "shares", label: "จำนวนหุ้น", min: 0, allowZero: false }, { id: "price", label: "ราคาหุ้น", min: 0, allowZero: false }, { id: "div", label: "เงินปันผลต่อหุ้นต่อปี", min: 0 }, { id: "divgrowth", label: "การเติบโตของเงินปันผลต่อปี", min: -90, max: 100 }, { id: "pricegrowth", label: "การเติบโตของราคาหุ้นต่อปี", min: -90, max: 100 }, { id: "years", label: "จำนวนปี", min: 0, allowZero: false, max: 50 }, { id: "tax", label: "อัตราภาษีเงินปันผล", min: 0, max: 100 }],
+          "พิมพ์จำนวนหุ้น ราคา เงินปันผล และจำนวนปี แล้วการประมาณการจะปรากฏที่นี่ \u2014 ไม่ต้องกดปุ่ม");
+        if (!g.ok) return g;
+        var shares = g.values.shares, price = g.values.price, div = g.values.div;
+        var dg = g.values.divgrowth, pg = g.values.pricegrowth, years = g.values.years, tax = g.values.tax;
+        if (years !== Math.floor(years)) {
+          return { state: "invalid", message: "\u201Cจำนวนปี\u201D ต้องเป็นจำนวนปีเต็ม เพราะเงินปันผลที่นี่จ่ายปีละครั้ง โปรดป้อนจำนวนเต็ม" };
+        }
+        var reinvest = (v.reinvest || "reinvest") !== "cash";
+        var startShares = shares, startPrice = price, startValue = shares * price;
+        var totalDiv = 0, finalYearDiv = 0, rows = [];
+        for (var y = 1; y <= years; y++) {
+          var gross = shares * div;
+          var net = gross * (1 - tax / 100);
+          totalDiv += net;
+          finalYearDiv = gross;
+          if (reinvest) shares += net / price;
+          rows.push({ year: y, gross: gross, net: net, sharesEnd: shares });
+          div *= (1 + dg / 100);
+          price *= (1 + pg / 100);
+        }
+        var endValue = shares * price;
+        var yoc = startValue > 0 ? finalYearDiv / startValue * 100 : 0;
+        return { state: "ok", value: endValue, startShares: startShares, startPrice: startPrice, startValue: startValue,
+                 endShares: shares, endPrice: price, totalDiv: totalDiv, finalYearDiv: finalYearDiv, yoc: yoc,
+                 years: years, reinvest: reinvest, tax: tax, rows: rows };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: fmtNum(r.startShares, 2) + " หุ้นที่ซื้อในราคา " + fmtNum(r.startValue, 2) + " อาจมีมูลค่า " + fmtNum(r.value, 2) +
+            " ใน " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "ปี", "ปี") + ", โดยจ่าย " + fmtNum(r.totalDiv, 2) +
+            " เป็นเงินปันผลหลังภาษีระหว่างทาง ในสกุลเงินของคุณเอง เงินปันผลและราคาเป็นสมมติฐานของคุณเอง ไม่ใช่คำสัญญา"
+        });
+        var growth = r.value - r.startValue;
+        renderBar(ctx.bar, r.value > 0 ? Math.max(0, growth) / r.value * 100 : 0);
+        ctx.legendA.textContent = "การเติบโตของมูลค่า: " + fmtNum(growth, 2);
+        ctx.legendB.textContent = "มูลค่าเริ่มต้น: " + fmtNum(r.startValue, 2);
+        ctx.bar.setAttribute("aria-label", "แถบแสดงการเติบโตของมูลค่า " + fmtNum(growth, 2) + " จากมูลค่าสุดท้าย " + fmtNum(r.value, 2));
+        var rows = [
+          ["มูลค่าเริ่มต้น (" + fmtNum(r.startShares, 2) + " หุ้นที่ " + fmtNum(r.startPrice, 2) + ")", fmtNum(r.startValue, 2)],
+          ["เงินปันผลรวมที่ได้รับ (หลังภาษี)", fmtNum(r.totalDiv, 2)],
+          ["หุ้น ณ สิ้นสุด", fmtNum(r.endShares, 2)],
+          ["ราคาหุ้น ณ สิ้นสุด", fmtNum(r.endPrice, 2)],
+          ["มูลค่าพอร์ตสุดท้าย (ผลลัพธ์ของคุณ)", fmtNum(r.value, 2)],
+          ["รายได้เงินปันผลในปีสุดท้าย (ก่อนภาษี)", fmtNum(r.finalYearDiv, 2)],
+          ["ผลตอบแทนต่อต้นทุน (เงินปันผลปีสุดท้าย \u00F7 มูลค่าเริ่มต้น)", fmtPct(r.yoc)]
+        ];
+        r.rows.forEach(function (row) {
+          rows.push(["ปีที่ " + row.year + " เงินปันผล (หลังภาษี)", fmtNum(row.net, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-yield"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "div", label: "เงินปันผลต่อหุ้นต่อปี", min: 0 }, { id: "price", label: "ราคาหุ้น", min: 0, allowZero: false }],
+          "พิมพ์เงินปันผลต่อหุ้นต่อปีและราคาหุ้น แล้วอัตราผลตอบแทนจะปรากฏที่นี่ \u2014 ไม่ต้องกดปุ่ม");
+        if (!g.ok) return g;
+        var div = g.values.div, price = g.values.price;
+        var y = div / price * 100;
+        return { state: "ok", value: y, div: div, price: price, yearly100: div * 100, monthly100: div * 100 / 12 };
+      },
+      format: function (r) { return fmtPct(r.value); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtPct(r.value),
+          sentenceText: "เงินปันผล " + fmtNum(r.div, 2) + " ต่อปีบนหุ้นราคา " + fmtNum(r.price, 2) +
+            " ให้อัตราเงินปันผลตอบแทน " + fmtPct(r.value) + " หนึ่งร้อยหุ้นจะจ่าย " + fmtNum(r.yearly100, 2) +
+            " ต่อปี ประมาณ " + fmtNum(r.monthly100, 2) + " ต่อเดือน ในสกุลเงินของคุณเอง"
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 10 * 100)));
+        ctx.legendA.textContent = "อัตราเงินปันผลตอบแทน: " + fmtPct(r.value);
+        ctx.legendB.textContent = "ราคาหุ้น: " + fmtNum(r.price, 2);
+        ctx.bar.setAttribute("aria-label", "แถบแสดงอัตราเงินปันผลตอบแทน " + fmtPct(r.value) + " บนสเกลถึง 10%");
+        var rows = [
+          ["เงินปันผลต่อหุ้นต่อปี", fmtNum(r.div, 2)],
+          ["ราคาหุ้น", fmtNum(r.price, 2)],
+          ["อัตราเงินปันผลตอบแทน (ผลลัพธ์ของคุณ)", fmtPct(r.value)],
+          ["เงินปันผลต่อปีจาก 100 หุ้น", fmtNum(r.yearly100, 2)],
+          ["รายได้เฉลี่ยต่อเดือนจาก 100 หุ้น", fmtNum(r.monthly100, 2)]
+        ];
+        [2, 4, 6, 8, 10].forEach(function (target) {
+          rows.push(["เงินปันผลต่อหุ้นที่ต้องใช้สำหรับผลตอบแทน " + target + "% ที่ราคานี้", fmtNum(r.price * target / 100, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-tax"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "amount", label: "จำนวนเงินปันผล", min: 0, allowZero: false }],
+          "พิมพ์จำนวนเงินปันผลและเลือกประเทศและอัตรา แล้วภาษีจะปรากฏที่นี่ \u2014 ไม่ต้องกดปุ่ม");
+        if (!g.ok) return g;
+        var amount = g.values.amount;
+        var country = (v.country || "us") === "ca" ? "ca" : "us";
+        if (country === "us") {
+          var rate = Number(v.usrate) || 0;
+          var qualified = (v.ustype || "qualified") !== "nonqualified";
+          var base = amount * rate / 100;
+          var niit = (v.niit || "no") === "yes" ? amount * 0.038 : 0;
+          var tax = base + niit;
+          return { state: "ok", value: tax, country: country, amount: amount, tax: tax, after: amount - tax,
+                   rate: rate, qualified: qualified, niit: niit };
+        }
+        var eligible = String(v.catype || "eligible") !== "noneligible";
+        var crate = Number(v.carate) || 0;
+        var factor = eligible ? 1.38 : 1.15;
+        var taxable = amount * factor;
+        var fed = taxable * crate / 100;
+        var credit = taxable * (eligible ? 0.150198 : 0.090301);
+        var net = Math.max(0, fed - credit);
+        return { state: "ok", value: net, country: country, amount: amount, tax: net, after: amount - net,
+                 eligible: eligible, crate: crate, taxable: taxable, fed: fed, credit: credit };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var rows;
+        if (r.country === "us") {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "ภาษีรัฐบาลกลางของสหรัฐฯ บนเงินปันผล " + fmtNum(r.amount, 2) + " " + (r.qualified ? "ผ่านเกณฑ์" : "ไม่ผ่านเกณฑ์") +
+              " ที่ " + fmtNum(r.rate, 2) + "%" + (r.niit > 0 ? ", บวกภาษีเงินได้จากการลงทุนสุทธิ 3.8%," : "") +
+              " คือ " + fmtNum(r.tax, 2) + ", เหลือ " + fmtNum(r.after, 2) + " หลังภาษี เป็นดอลลาร์สหรัฐฯ ไม่รวมภาษีรัฐ"
+          });
+          rows = [
+            ["จำนวนเงินปันผล", fmtNum(r.amount, 2)],
+            ["ประเภทเงินปันผล", r.qualified ? "ผ่านเกณฑ์" : "ไม่ผ่านเกณฑ์"],
+            ["อัตรารัฐบาลกลางที่คุณเลือก", fmtPct(r.rate)],
+            ["ภาษีรัฐบาลกลางที่อัตรานั้น", fmtNum(r.amount * r.rate / 100, 2)],
+            ["ภาษีเงินได้จากการลงทุนสุทธิ (3.8%)", fmtNum(r.niit, 2)],
+            ["ภาษีรัฐบาลกลางรวม (ผลลัพธ์ของคุณ)", fmtNum(r.tax, 2)],
+            ["เงินปันผลที่เหลือหลังภาษี", fmtNum(r.after, 2)]
+          ];
+        } else {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "ภาษีรัฐบาลกลางของแคนาดาบนเงินปันผล " + fmtNum(r.amount, 2) + " " + (r.eligible ? "ผ่านเกณฑ์" : "ไม่ผ่านเกณฑ์") +
+              " ที่อัตราส่วนเพิ่มของรัฐบาลกลาง " + fmtNum(r.crate, 2) + "% คือ " + fmtNum(r.tax, 2) +
+              " หลังเครดิตภาษีเงินปันผลของรัฐบาลกลาง เหลือ " + fmtNum(r.after, 2) + " หลังภาษีรัฐบาลกลาง เป็นดอลลาร์แคนาดา ไม่รวมภาษีจังหวัดและเครดิตระดับจังหวัด"
+          });
+          rows = [
+            ["จำนวนเงินปันผล", fmtNum(r.amount, 2)],
+            ["ประเภทเงินปันผล", r.eligible ? "ผ่านเกณฑ์" : "ไม่ผ่านเกณฑ์"],
+            ["จำนวนที่บวกเพิ่ม (ที่ต้องเสียภาษี)", fmtNum(r.taxable, 2)],
+            ["ภาษีรัฐบาลกลางก่อนเครดิต", fmtNum(r.fed, 2)],
+            ["เครดิตภาษีเงินปันผลของรัฐบาลกลาง", "\u2212" + fmtNum(r.credit, 2)],
+            ["ภาษีรัฐบาลกลางสุทธิ (ผลลัพธ์ของคุณ)", fmtNum(r.tax, 2)],
+            ["เงินปันผลที่เหลือหลังภาษีรัฐบาลกลาง", fmtNum(r.after, 2)]
+          ];
+        }
+        renderBar(ctx.bar, r.amount > 0 ? r.tax / r.amount * 100 : 0);
+        ctx.legendA.textContent = "ภาษี: " + fmtNum(r.tax, 2);
+        ctx.legendB.textContent = "คุณเก็บไว้: " + fmtNum(r.after, 2);
+        ctx.bar.setAttribute("aria-label", "แถบแสดงภาษี " + fmtNum(r.tax, 2) + " จากเงินปันผล " + fmtNum(r.amount, 2));
+        renderTable(ctx.breakBody, rows);
+      },
+      init: function (ctx) {
+        var countryEl = ctx.inputs.country;
+        if (!countryEl) return;
+        var groups = { us: ["ustype", "usrate", "niit"], ca: ["catype", "carate"] };
+        var sync = function () {
+          var c = countryEl.value === "ca" ? "ca" : "us";
+          ["us", "ca"].forEach(function (k) {
+            groups[k].forEach(function (id) {
+              var el = ctx.inputs[id];
+              if (!el) return;
+              var wrap = el.closest ? el.closest(".field") : null;
+              if (wrap) wrap.style.display = (k === c) ? "" : "none";
+            });
+          });
+        };
+        countryEl.addEventListener("change", function () { sync(); if (ctx.rerender) ctx.rerender(); });
+        sync();
+      }
+    };
+    ENGINES["boat-loan"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "ราคาเรือ", min: 0, allowZero: false },
+          { id: "down", label: "เงินดาวน์", min: 0 },
+          { id: "years", label: "ระยะเวลาเงินกู้ (ปี)", min: 0, allowZero: false, max: 30 },
+          { id: "apr", label: "อัตราดอกเบี้ย (APR)", min: 0, max: 40 }
+        ], "พิมพ์ราคาเรือ เงินดาวน์ ระยะเวลา และอัตราดอกเบี้ย แล้วการชำระเงินรายเดือนจะปรากฏที่นี่ — ไม่ต้องกดปุ่ม");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, years = g.values.years, apr = g.values.apr;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "“ระยะเวลาเงินกู้ (ปี)” ต้องเป็นจำนวนปีเต็ม เช่น 5 หรือ 10 โปรดป้อนจำนวนเต็ม" };
+        if (down >= price) return { state: "invalid", message: "เงินดาวน์ต้องน้อยกว่าราคาเรือ มิฉะนั้นจะไม่มีอะไรเหลือให้กู้ โปรดป้อนเงินดาวน์ที่น้อยลง" };
+        if (price > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var s = amortSchedule(loan, apr, years);
+        var totalPayments = s.payment * years * 12;
+        return { state: "ok", value: s.payment, price: price, down: down, loan: loan, years: years, apr: apr,
+                 totalInterest: s.totalInterest, totalPayments: totalPayments, totalCost: down + totalPayments, yearly: s.yearly };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "การกู้ยืม " + fmtNum(r.loan, 2) + " ในระยะเวลา " + r.years + pluralWord(r.years, " ปี", " ปี") + " ที่อัตรา " + fmtNum(r.apr, 2) + "% มีค่าใช้จ่าย " + fmtNum(r.value, 2) + " ต่อเดือน ดอกเบี้ยเพียงอย่างเดียวเท่ากับ " + fmtNum(r.totalInterest, 2) + " ดังนั้นเรือมีราคารวม " + fmtNum(r.totalCost, 2) + " รวมทั้งหมดรวมเงินดาวน์ของคุณ"
+        });
+        var ipct = r.totalPayments > 0 ? r.totalInterest / r.totalPayments * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "ดอกเบี้ย: " + fmtNum(r.totalInterest, 2);
+        ctx.legendB.textContent = "เงินกู้ที่ชำระแล้ว: " + fmtNum(r.loan, 2);
+        ctx.bar.setAttribute("aria-label", "แถบแสดงดอกเบี้ยคือ " + fmtNum(ipct, 1) + " เปอร์เซ็นต์ของทุกสิ่งที่คุณจ่ายให้ผู้ให้กู้");
+        var rows = [
+          ["ราคาเรือ", fmtNum(r.price, 2)],
+          ["เงินดาวน์", fmtNum(r.down, 2)],
+          ["จำนวนเงินที่กู้", fmtNum(r.loan, 2)],
+          ["การชำระเงินรายเดือน (ผลลัพธ์ของคุณ)", fmtNum(r.value, 2)],
+          ["ดอกเบี้ยรวมตลอดเงินกู้", fmtNum(r.totalInterest, 2)],
+          ["ยอดการชำระเงินทั้งหมด", fmtNum(r.totalPayments, 2)],
+          ["ค่าใช้จ่ายรวมรวมเงินดาวน์", fmtNum(r.totalCost, 2)]
+        ];
+        r.yearly.forEach(function (y) { rows.push(["ยอดคงเหลือหลังปีที่ " + y.year, fmtNum(y.balance, 2)]); });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["savings-bond"] = {
+      compute: function (v) {
+        var series = (v.series || "i") === "ee" ? "ee" : "i";
+        var g = readNums(v, [
+          { id: "amount", label: "จำนวนเงินที่ซื้อ", min: 0, allowZero: false },
+          { id: "rate", label: "อัตราดอกเบี้ย", min: 0, max: 20 },
+          { id: "years", label: "จำนวนปีที่ถือครอง", min: 0, allowZero: false, max: 30 }
+        ], "เลือกซีรีส์ พิมพ์จำนวนเงิน อัตราดอกเบี้ย และระยะเวลาที่ถือพันธบัตร แล้วมูลค่าจะปรากฏที่นี่ — ไม่ต้องกดปุ่ม");
+        if (!g.ok) return g;
+        var amount = g.values.amount, rate = g.values.rate, years = g.values.years;
+        var per = years * 2;
+        if (Math.abs(per - Math.round(per)) > 1e-9) return { state: "invalid", message: "“จำนวนปีที่ถือครอง” ต้องเป็นครึ่งปีเต็ม (0.5, 1, 1.5, 2 …) เนื่องจากดอกเบี้ยพันธบัตรออมทรัพย์จะเพิ่มทุกหกเดือน โปรดปรับ" };
+        if (amount > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var value = amount * Math.pow(1 + rate / 200, per);
+        var guaranteed = false;
+        if (series === "ee" && years >= 20 && value < amount * 2) { value = amount * 2; guaranteed = true; }
+        var redeem = value, penalty = 0;
+        if (years < 5) {
+          redeem = amount * Math.pow(1 + rate / 200, Math.max(0, per - 0.5));
+          if (series === "ee" && years >= 20) redeem = value;
+          penalty = value - redeem;
+        }
+        return { state: "ok", value: value, amount: amount, rate: rate, years: years, series: series,
+                 interest: value - amount, redeem: redeem, penalty: penalty, guaranteed: guaranteed };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var name = r.series === "ee" ? " Series EE" : " Series I";
+        var sentence = "" + fmtNum(r.amount, 2) + " " + name + " พันธบัตรที่ให้ดอกเบี้ย " + fmtNum(r.rate, 2) + "% จะมีมูลค่า " + fmtNum(r.value, 2) + " หลังจาก " + fmtSci(r.years) + pluralWord(r.years, " ปี", " ปี") + " — " + fmtNum(r.interest, 2) + " ในนั้นเป็นดอกเบี้ย";
+        if (r.guaranteed) sentence += " ตัวเลขนี้ใช้การรับประกันของกระทรวงการคลังว่าพันธบัตร Series EE จะมีมูลค่าอย่างน้อยสองเท่าของราคาซื้อเมื่อครบ 20 ปี เนื่องจากอัตราดอกเบี้ยเพียงอย่างเดียวไม่สามารถไปถึงจุดนั้นได้";
+        if (r.penalty > 0) sentence += " การไถ่ถอนก่อน 5 ปีจะสูญเสียดอกเบี้ย 3 เดือนสุดท้าย ทำให้ได้ " + fmtNum(r.redeem, 2) + " แทน";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2), sentenceText: sentence
+        });
+        var ipct = r.value > 0 ? r.interest / r.value * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "ดอกเบี้ยที่ได้รับ: " + fmtNum(r.interest, 2);
+        ctx.legendB.textContent = "คุณลงทุน: " + fmtNum(r.amount, 2);
+        ctx.bar.setAttribute("aria-label", "แถบแสดงดอกเบี้ยคือ " + fmtNum(ipct, 1) + " เปอร์เซ็นต์ของมูลค่าพันธบัตร");
+        var rows = [
+          ["ซีรีส์พันธบัตร", name],
+          ["จำนวนเงินที่ซื้อ", fmtNum(r.amount, 2)],
+          ["อัตราดอกเบี้ยที่ใช้", fmtNum(r.rate, 2) + "%"],
+          ["จำนวนปีที่ถือครอง", fmtSci(r.years)],
+          ["ดอกเบี้ยที่ได้รับ", fmtNum(r.interest, 2)],
+          ["มูลค่าปัจจุบัน (ผลลัพธ์ของคุณ)", fmtNum(r.value, 2)]
+        ];
+        if (r.guaranteed) rows.push(["ใช้การรับประกันสองเท่าใน 20 ปี", "ใช่ — มูลค่าถูกยกขึ้นเป็น " + fmtNum(r.amount * 2, 2)]);
+        if (r.penalty > 0) rows.push(["มูลค่าหากไถ่ถอนวันนี้ (สูญเสียดอกเบี้ย 3 เดือน)", fmtNum(r.redeem, 2)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["self-employed-mortgage"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "ราคาบ้าน", min: 0, allowZero: false },
+          { id: "down", label: "เงินดาวน์", min: 0 },
+          { id: "income", label: "รายได้จากการประกอบอาชีพอิสระ (เฉลี่ย 2 ปี)", min: 0, allowZero: false },
+          { id: "debts", label: "หนี้รายเดือน", min: 0 },
+          { id: "rate", label: "อัตราดอกเบี้ย", min: 0, max: 30 },
+          { id: "years", label: "ระยะเวลาเงินกู้ (ปี)", min: 0, allowZero: false, max: 40 }
+        ], "พิมพ์ราคาบ้าน เงินดาวน์ รายได้เฉลี่ยจากการประกอบอาชีพอิสระ หนี้ อัตราดอกเบี้ย และระยะเวลา แล้วการชำระเงินและอัตราส่วนจะปรากฏที่นี่ — ไม่ต้องกดปุ่ม");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, income = g.values.income, debts = g.values.debts, rate = g.values.rate, years = g.values.years;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "“ระยะเวลาเงินกู้ (ปี)” ต้องเป็นจำนวนปีเต็ม เช่น 15 หรือ 30 โปรดป้อนจำนวนเต็ม" };
+        if (down >= price) return { state: "invalid", message: "เงินดาวน์ต้องน้อยกว่าราคาบ้าน มิฉะนั้นจะไม่มีอะไรเหลือให้กู้ โปรดป้อนเงินดาวน์ที่น้อยลง" };
+        if (price > LIMIT || income > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var pmt = monthlyPayment(loan, rate, years);
+        var mi = income / 12;
+        var front = pmt / mi * 100, back = (pmt + debts) / mi * 100;
+        var maxPmt = Math.min(0.28 * mi, 0.43 * mi - debts);
+        if (maxPmt < 0) maxPmt = 0;
+        var maxLoan = 0;
+        if (maxPmt > 0) {
+          if (rate === 0) maxLoan = maxPmt * years * 12;
+          else { var mr = rate / 100 / 12, n = years * 12; maxLoan = maxPmt * (1 - Math.pow(1 + mr, -n)) / mr; }
+        }
+        return { state: "ok", value: pmt, price: price, down: down, loan: loan, income: income, debts: debts,
+                 rate: rate, years: years, mi: mi, front: front, back: back, maxPmt: maxPmt,
+                 maxLoan: maxLoan, maxPrice: maxLoan + down, within: pmt <= maxPmt + 1e-9 };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var verdict = r.within
+          ? "การชำระเงินนั้นอยู่ในแนวทาง 28/43 ที่ผู้ให้กู้ใช้กันทั่วไป"
+          : "การชำระเงินนั้นสูงกว่าแนวทาง 28/43 ที่ผู้ให้กู้ใช้กันทั่วไป — จากตัวเลขเหล่านี้ การชำระเงินสูงสุดภายในแนวทางคือ " + fmtNum(r.maxPmt, 2) + " ซึ่งรองรับบ้านราคาราว " + fmtNum(r.maxPrice, 2) + " รวมกับเงินดาวน์ของคุณ";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "การชำระเงินสำหรับ " + fmtNum(r.loan, 2) + " ที่อัตรา " + fmtNum(r.rate, 2) + "% ในระยะเวลา " + r.years + " ปี คือ " + fmtNum(r.value, 2) + " ต่อเดือน เทียบกับรายได้เฉลี่ยต่อเดือน " + fmtNum(r.mi, 2) + " นั่นคืออัตราส่วน front-end " + fmtNum(r.front, 2) + "% และอัตราส่วน back-end " + fmtNum(r.back, 2) + "%. " + verdict
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.back / 43 * 100)));
+        ctx.legendA.textContent = "อัตราส่วน back-end: " + fmtNum(r.back, 2) + "%";
+        ctx.legendB.textContent = "ขีดจำกัดแนวทางทั่วไป: 43%";
+        ctx.bar.setAttribute("aria-label", "แถบแสดงอัตราส่วน back-end " + fmtNum(r.back, 2) + " เปอร์เซ็นต์เทียบกับขีดจำกัดแนวทาง 43 เปอร์เซ็นต์");
+        renderTable(ctx.breakBody, [
+          ["ราคาบ้าน", fmtNum(r.price, 2)],
+          ["เงินดาวน์", fmtNum(r.down, 2)],
+          ["จำนวนเงินที่กู้", fmtNum(r.loan, 2)],
+          ["การชำระเงินรายเดือน (ผลลัพธ์ของคุณ)", fmtNum(r.value, 2)],
+          ["รายได้เฉลี่ยต่อเดือน (เฉลี่ย 2 ปี ÷ 12)", fmtNum(r.mi, 2)],
+          ["อัตราส่วน front-end (เฉพาะการชำระเงิน)", fmtNum(r.front, 2) + "%"],
+          ["อัตราส่วน back-end (การชำระเงิน + หนี้)", fmtNum(r.back, 2) + "%"],
+          ["การชำระเงินสูงสุดภายในแนวทาง 28/43", fmtNum(r.maxPmt, 2)],
+          ["บ้านที่แพงที่สุดภายในแนวทาง (รวมเงินดาวน์ของคุณ)", fmtNum(r.maxPrice, 2)],
+          ["อยู่ในแนวทาง 28/43 หรือไม่?", r.within ? "ใช่" : "ไม่"]
+        ]);
+      }
+    };
+
+    ENGINES["simplify"] = {
+      compute: function (v) {
+        var mode = v.mode || "fraction";
+        var raw = (v.expr == null ? "" : String(v.expr)).trim();
+        if (raw === "") return { state: "empty", message: "พิมพ์นิพจน์ด้านบน — ตัวอย่างเช่น 36/48, 7/4, 12:18 หรือ 2x+3x — แล้วรูปอย่างง่ายจะปรากฏที่นี่ เลือกประเภทของนิพจน์ก่อน" };
+        function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+        var result = null, steps = [], barPct = 100, kindLabel = "";
+        var i, m;
+        if (mode === "fraction" || mode === "mixed") {
+          m = raw.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+          var single = raw.match(/^(-?\d+)$/);
+          if (!m && !single) return { state: "invalid", message: "\u201C" + raw + "” ไม่ใช่เศษส่วนที่เครื่องมือนี้อ่านได้ ใช้รูปแบบ บน/ล่าง ด้วยจำนวนเต็ม เช่น 36/48" };
+          var num = single ? parseInt(single[1], 10) : parseInt(m[1], 10);
+          var den = single ? 1 : parseInt(m[2], 10);
+          if (den === 0) return { state: "invalid", message: "ล่างของเศษส่วนไม่สามารถเป็น 0 ได้ — การหารด้วยศูนย์ไม่มีคำตอบ โปรดเปลี่ยนตัวเลขด้านล่าง" };
+          var d = gcd(num, den);
+          var rn = num / d, rd = den / d;
+          steps.push("ตัวหารร่วมมากของ " + Math.abs(num) + " และ " + den + " คือ " + d + ".");
+          if (d > 1) steps.push("หารบนและล่างด้วย " + d + ": " + num + " \u00F7 " + d + " = " + rn + " และ " + den + " \u00F7 " + d + " = " + rd + ".");
+          else steps.push("บนและล่างไม่มีตัวประกอบร่วมที่มากกว่า 1 ดังนั้นเศษส่วนอยู่ในรูปอย่างต่ำอยู่แล้ว");
+          if (mode === "fraction") {
+            result = rd === 1 ? String(rn) : rn + "/" + rd;
+            barPct = rd !== 0 ? Math.max(0, Math.min(100, rn / rd * 100)) : 100;
+            kindLabel = "เศษส่วน";
+          } else {
+            kindLabel = "จำนวนคละ";
+            if (rd === 1) { result = String(rn); steps.push("ล่างหารบนลงตัวพอดี ดังนั้นคำตอบคือจำนวนเต็ม " + rn + "."); }
+            else if (Math.abs(rn) < rd) { result = rn + "/" + rd; steps.push("บนน้อยกว่าล่าง ดังนั้นยังคงเป็นเศษส่วนแท้: " + result + "."); }
+            else {
+              var whole = Math.trunc(rn / rd), rem = Math.abs(rn) % rd;
+              result = whole + " " + rem + "/" + rd;
+              steps.push("หาร " + rn + " ด้วย " + rd + ": นั่นคือ " + whole + " จำนวนเต็ม เหลือ " + rem + " ทำให้ได้จำนวนคละ " + result + ".");
+              barPct = Math.max(0, Math.min(100, (rn / rd - Math.floor(rn / rd)) * 100));
+            }
+            if (mode === "mixed" && rd !== 1 && Math.abs(rn) >= rd) { /* bar set above */ }
+            else if (mode === "mixed") barPct = Math.max(0, Math.min(100, rn / rd * 100));
+          }
+        } else if (mode === "ratio") {
+          var parts = raw.split(":");
+          if (parts.length !== 2) return { state: "invalid", message: "\u201C" + raw + "” ไม่ใช่อัตราส่วนที่เครื่องมือนี้อ่านได้ ใช้รูปแบบ a:b เช่น 12:18" };
+          var a = parseFloat(parts[0]), b = parseFloat(parts[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(parts[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(parts[1]).trim()) || !isFinite(a) || !isFinite(b)) return { state: "invalid", message: "\u201C" + raw + "” ไม่ใช่อัตราส่วนที่เครื่องมือนี้อ่านได้ ทั้งสองข้างของ a:b ต้องเป็นตัวเลข เช่น 12:18" };
+          if (b === 0) return { state: "invalid", message: "ตัวเลขที่สองของอัตราส่วนไม่สามารถเป็น 0 ได้ โปรดเปลี่ยน" };
+          if (a < 0 || b < 0) return { state: "invalid", message: "เครื่องมืออัตราส่วนนี้ใช้กับจำนวนบวก โปรดลบเครื่องหมายลบออก" };
+          var scale = 1;
+          while ((Math.abs(a * scale - Math.round(a * scale)) > 1e-9 || Math.abs(b * scale - Math.round(b * scale)) > 1e-9) && scale < 1e6) scale *= 10;
+          var ai = Math.round(a * scale), bi = Math.round(b * scale);
+          var g2 = gcd(ai, bi);
+          if (scale > 1) steps.push("คูณทั้งสองข้างด้วย " + scale + " เพื่อกำจัดทศนิยม: " + ai + ":" + bi + ".");
+          steps.push("ตัวหารร่วมมากของ " + ai + " และ " + bi + " คือ " + g2 + ".");
+          if (g2 > 1) steps.push("หารทั้งสองข้างด้วย " + g2 + ": " + ai + " \u00F7 " + g2 + " = " + (ai / g2) + " และ " + bi + " \u00F7 " + g2 + " = " + (bi / g2) + ".");
+          result = (ai / g2) + ":" + (bi / g2);
+          barPct = (ai + bi) > 0 ? ai / (ai + bi) * 100 : 100;
+          kindLabel = "อัตราส่วน";
+        } else {
+          kindLabel = "พีชคณิต";
+          var slash = raw.match(/^([+-]?[^\/]+)\/(\d+)$/);
+          if (slash) {
+            var tm = slash[1].trim().match(/^(\d+(?:\.\d+)?)?([a-zA-Z]+)$/);
+            if (!tm) return { state: "invalid", message: "\u201C" + raw + "” ไม่ใช่เศษส่วนพีชคณิตที่เครื่องมือนี้อ่านได้ ใช้รูปแบบ 6x/9 — พจน์เหนือจำนวนเต็ม" };
+            var coef = tm[1] === undefined || tm[1] === "" ? 1 : parseFloat(tm[1]);
+            var vars = tm[2], dn = parseInt(slash[2], 10);
+            if (dn === 0) return { state: "invalid", message: "ล่างของเศษส่วนไม่สามารถเป็น 0 ได้ โปรดเปลี่ยน" };
+            if (Math.abs(coef - Math.round(coef)) > 1e-9) return { state: "invalid", message: "เครื่องมือนี้ทำสัมประสิทธิ์จำนวนเต็มให้ง่าย โปรดใช้จำนวนเต็มหน้าตัวแปร" };
+            var ci = Math.round(coef), gg = gcd(ci, dn);
+            steps.push("ตัวหารร่วมมากของ " + ci + " และ " + dn + " คือ " + gg + ".");
+            if (gg > 1) steps.push("หารสัมประสิทธิ์และล่างด้วย " + gg + ": " + ci + " \u00F7 " + gg + " = " + (ci / gg) + " และ " + dn + " \u00F7 " + gg + " = " + (dn / gg) + ".");
+            result = (dn / gg) === 1 ? (ci / gg) + vars : (ci / gg) + vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) !== 1) result = vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) === 1) result = vars;
+          } else {
+            var tokens = raw.replace(/\s+/g, "").match(/[+-]?[^+-]+/g);
+            if (!tokens) return { state: "invalid", message: "\u201C" + raw + "” ไม่ใช่นิพจน์ที่เครื่องมือนี้อ่านได้ ใช้พจน์เช่น 2x+3x หรือ 10x-4x" };
+            var groups = {}, order = [], bad = null;
+            for (i = 0; i < tokens.length; i++) {
+              var tk = tokens[i], sign = 1;
+              if (tk.charAt(0) === "+") tk = tk.slice(1);
+              else if (tk.charAt(0) === "-") { sign = -1; tk = tk.slice(1); }
+              var mm = tk.match(/^(\d+(?:\.\d+)?)?([a-zA-Z]*)$/);
+              if (!mm || (mm[1] === undefined && mm[2] === "")) { bad = tokens[i]; break; }
+              var cf = mm[1] === undefined || mm[1] === "" ? 1 : parseFloat(mm[1]);
+              var key = mm[2] || "";
+              if (!(key in groups)) { groups[key] = 0; order.push(key); }
+              groups[key] += sign * cf;
+            }
+            if (bad !== null) return { state: "invalid", message: "\u201C" + raw + "” ไม่ใช่นิพจน์ที่เครื่องมือนี้อ่านได้ ใช้พจน์ง่ายๆ เช่น 2x+3x, 10x-4x หรือ 3x+2y — หนึ่งตัวแปรต่อพจน์ ไม่มีวงเล็บหรือเลขยกกำลัง" };
+            var keys = order.filter(function (k) { return Math.abs(groups[k]) > 1e-12; });
+            keys.sort(function (x, y) { if (x === "") return 1; if (y === "") return -1; return x < y ? -1 : 1; });
+            if (!keys.length) result = "0";
+            else {
+              result = keys.map(function (k, ix) {
+                var c = groups[k], ac = Math.abs(c);
+                var term = k === "" ? fmtSci(ac) : (ac === 1 ? k : fmtSci(ac) + k);
+                if (ix === 0) return (c < 0 ? "-" : "") + term;
+                return (c < 0 ? " - " : " + ") + term;
+              }).join("");
+            }
+            var combined = order.filter(function (k) { return true; }).length;
+            steps.push("จัดกลุ่มพจน์ที่เหมือนกัน — พจน์ที่มีส่วนตัวแปรเหมือนกันทุกประการ");
+            steps.push("บวกสัมประสิทธิ์ภายในแต่ละกลุ่มและคงส่วนตัวแปรไว้ไม่เปลี่ยนแปลง");
+            if (keys.length < combined) steps.push("กลุ่มที่รวมกันเป็นศูนย์จะหายไปทั้งหมด");
+          }
+          barPct = 100;
+        }
+        return { state: "ok", value: result, result: result, steps: steps, barPct: barPct, kindLabel: kindLabel, typed: raw };
+      },
+      format: function (r) { return r.result; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.result,
+          sentenceText: r.typed + " ทำให้ง่ายเป็น " + r.result + ". ขั้นตอนด้านล่างแสดงให้เห็นอย่างชัดเจนว่ามันไปถึงจุดนั้นได้อย่างไร — ไม่มีการปัดเศษหรือซ่อนอะไร"
+        });
+        renderBar(ctx.bar, r.barPct);
+        ctx.legendA.textContent = "รูปอย่างง่าย: " + r.result;
+        ctx.legendB.textContent = "คุณพิมพ์: " + r.typed;
+        ctx.bar.setAttribute("aria-label", "แถบสำหรับผลลัพธ์ที่ทำให้ง่าย " + r.result);
+        var rows = r.steps.map(function (s, ix) { return ["ขั้นตอน " + (ix + 1), s]; });
+        rows.push([r.kindLabel + " ในรูปอย่างต่ำ (ผลลัพธ์ของคุณ)", r.result]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+
+
+ENGINES["iul-compound-interest"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "จำนวนเงินเริ่มต้น", min: 0 }, { id: "contribution", label: "เงินสมทบรายปี", min: 0 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }, { id: "index", label: "ผลตอบแทนดัชนีรายปีที่สมมติ", min: -100, max: 100 }, { id: "cap", label: "Cap", min: 0, max: 100 }, { id: "floor", label: "Floor", min: 0, max: 100 }, { id: "participation", label: "อัตราการมีส่วนร่วม", min: 0, max: 1000 }],
+          "Type the starting amount, yearly contribution, ปี and the crediting rules and the illustrated value appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var p = g.values.principal, contrib = g.values.contribution, years = g.values.years;
+        var idx = g.values.index, cap = g.values.cap, floor = g.values.floor, part = g.values.participation;
+        if (floor > cap) return { state: "invalid", message: "พื้นไม่สามารถสูงกว่าเพดานได้ ลดพื้นลงหรือเพิ่มเพดานขึ้น แล้วภาพประกอบจะปรากฏที่นี่" };
+        var credited = Math.min(cap, Math.max(floor, idx * part / 100));
+        var fullYears = Math.floor(years), frac = years - fullYears;
+        var bal = p, paidIn = p, y;
+        for (y = 0; y < fullYears; y++) { bal = bal * (1 + credited / 100) + contrib; paidIn += contrib; }
+        if (frac > 0) { bal = bal * (1 + credited / 100 * frac) + contrib * frac; paidIn += contrib * frac; }
+        return { state: "ok", value: bal, principal: p, contrib: contrib, years: years, credited: credited, paidIn: paidIn, growth: bal - paidIn };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "ด้วยอัตราที่ได้รับเครดิต " + fmtPct(r.credited) + " ต่อปี " + fmtNum(r.principal, 2) + " บวก " + fmtNum(r.contrib, 2) +
+            " ต่อปีเติบโตเป็น " + fmtNum(r.value, 2) + " ใน " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            ". นี่คือภาพประกอบว่าการเครดิตตามดัชนีทำงานอย่างไร \u2014 ไม่ใช่ใบเสนอราคากรมธรรม์และไม่ใช่คำแนะนำด้านประกัน"
+        });
+        renderBar(ctx.bar, r.value > 0 ? r.growth / r.value * 100 : 0);
+        ctx.legendA.textContent = "การเติบโตที่ได้รับเครดิต: " + fmtNum(r.growth, 2);
+        ctx.legendB.textContent = "เงินที่คุณใส่เข้าไป: " + fmtNum(r.paidIn, 2);
+        ctx.bar.setAttribute("aria-label", "แถบแสดงการเติบโตที่ได้รับเครดิต " + fmtNum(r.growth, 2) + " จากมูลค่าสุดท้าย " + fmtNum(r.value, 2));
+        renderTable(ctx.breakBody, [
+          ["จำนวนเงินเริ่มต้น", fmtNum(r.principal, 2)],
+          ["เงินสมทบที่เพิ่มเข้าไป", fmtNum(r.paidIn - r.principal, 2)],
+          ["ยอดรวมที่คุณใส่เข้าไป", fmtNum(r.paidIn, 2)],
+          ["การเติบโตที่ได้รับเครดิต", fmtNum(r.growth, 2)],
+          ["อัตราที่ได้รับเครดิตในแต่ละปี", fmtPct(r.credited)],
+          ["มูลค่าสุดท้าย (ผลลัพธ์ของคุณ)", fmtNum(r.value, 2)]
+        ]);
+      }
+    };
+ENGINES["reverse-compound-interest"] = {
+      compute: function (v) {
+        var mode = v.solve || "principal";
+        var emptyMsg = "Type the target amount and the figures you know, pick what to solve for, and the missing figure appears here \u2014 no button to press.";
+        var gF = readNums(v, [{ id: "futureValue", label: "มูลค่าในอนาคตเป้าหมาย", min: 0, allowZero: false }], emptyMsg);
+        if (!gF.ok) return gF;
+        var fv = gF.values.futureValue;
+        var n = Number(v.times) || 12;
+        var p, rate, years, g;
+        if (mode === "principal") {
+          g = readNums(v, [{ id: "rate", label: "อัตราดอกเบี้ยรายปี", min: 0, max: 100 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          rate = g.values.rate; years = g.values.years;
+          p = fv / Math.pow(1 + rate / 100 / n, n * years);
+          return { state: "ok", mode: mode, value: p, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        if (mode === "rate") {
+          g = readNums(v, [{ id: "principal", label: "จำนวนเงินเริ่มต้น", min: 0, allowZero: false }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          p = g.values.principal; years = g.values.years;
+          rate = n * (Math.pow(fv / p, 1 / (n * years)) - 1) * 100;
+          return { state: "ok", mode: mode, value: rate, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        g = readNums(v, [{ id: "principal", label: "จำนวนเงินเริ่มต้น", min: 0, allowZero: false }, { id: "rate", label: "อัตราดอกเบี้ยรายปี", min: 0, max: 100 }], emptyMsg);
+        if (!g.ok) return g;
+        p = g.values.principal; rate = g.values.rate;
+        if (rate <= 0) return { state: "invalid", message: "ด้วยอัตราศูนย์ เงินจะไม่มีวันเติบโต ดังนั้นจึงไม่สามารถคำนวณเวลาได้ กรอกอัตราที่สูงกว่าศูนย์" };
+        if (fv <= p) return { state: "invalid", message: "เป้าหมายไม่ได้สูงกว่าจำนวนเงินเริ่มต้น ดังนั้นจึงไม่มีเวลาการเติบโตให้คำนวณ กรอกเป้าหมายที่สูงกว่าจำนวนเงินเริ่มต้น" };
+        years = Math.log(fv / p) / (n * Math.log(1 + rate / 100 / n));
+        return { state: "ok", mode: mode, value: years, principal: p, rate: rate, years: years, fv: fv, n: n };
+      },
+      format: function (r) { return r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var nText = r.n === 1 ? "ปีละครั้ง" : r.n + " ครั้งต่อปี";
+        var sentence;
+        if (r.mode === "principal") {
+          sentence = "เพื่อให้ถึง " + fmtNum(r.fv, 2) + " ใน " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " ที่ " + fmtPct(r.rate) +
+            " a ปี ทบต้น " + nText + " คุณต้องเริ่มต้นด้วย " + fmtNum(r.principal, 2) + ".";
+        } else if (r.mode === "rate") {
+          sentence = fmtNum(r.principal, 2) + " เติบโตเป็น " + fmtNum(r.fv, 2) + " ใน " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            " เฉพาะเมื่ออัตรารายปีเป็น " + fmtPct(r.rate) + " ทบต้น " + nText + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " ต้องการ " + fmtNum(r.years, 2) + " ปีจึงจะเติบโตเป็น " + fmtNum(r.fv, 2) + " ที่ " + fmtPct(r.rate) +
+            " a ปี ทบต้น " + nText + ".";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        if (r.mode === "principal") {
+          renderBar(ctx.bar, r.fv > 0 ? r.principal / r.fv * 100 : 0);
+          ctx.legendA.textContent = "จำนวนเงินเริ่มต้น (ผลลัพธ์ของคุณ): " + fmtNum(r.principal, 2);
+          ctx.legendB.textContent = "มูลค่าในอนาคตเป้าหมาย: " + fmtNum(r.fv, 2);
+          ctx.bar.setAttribute("aria-label", "แถบแสดงจำนวนเงินเริ่มต้น " + fmtNum(r.principal, 2) + " จากมูลค่าในอนาคตเป้าหมาย " + fmtNum(r.fv, 2));
+        } else {
+          renderBar(ctx.bar, r.fv > 0 ? (r.fv - r.principal) / r.fv * 100 : 0);
+          ctx.legendA.textContent = "การเติบโตที่ต้องการ: " + fmtNum(r.fv - r.principal, 2);
+          ctx.legendB.textContent = "จำนวนเงินเริ่มต้น: " + fmtNum(r.principal, 2);
+          ctx.bar.setAttribute("aria-label", "แถบแสดงการเติบโตที่ต้องการ " + fmtNum(r.fv - r.principal, 2) + " จากมูลค่าในอนาคตเป้าหมาย " + fmtNum(r.fv, 2));
+        }
+        renderTable(ctx.breakBody, [
+          ["มูลค่าในอนาคตเป้าหมาย", fmtNum(r.fv, 2)],
+          ["จำนวนเงินเริ่มต้น" + (r.mode === "principal" ? " (your result)" : ""), fmtNum(r.principal, 2)],
+          ["อัตรารายปี" + (r.mode === "rate" ? " (your result)" : ""), fmtPct(r.rate)],
+          ["Years" + (r.mode === "years" ? " (your result)" : ""), fmtNum(r.years, 2)],
+          ["การทบต้น", r.n === 1 ? "ปีละครั้ง" : r.n + " ครั้งต่อปี"]
+        ]);
+      }
+    };
+ENGINES["compound-withdrawals"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "จำนวนเงินเริ่มต้น", min: 0 }, { id: "rate", label: "อัตราดอกเบี้ยรายปี", min: 0, max: 100 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }, { id: "withdrawal", label: "จำนวนเงินที่ถอนออกในแต่ละงวด", min: 0 }],
+          "Type the starting amount, yearly rate, ปี and the amount you take out and the balance left appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var p = g.values.principal, rate = g.values.rate, years = g.values.years, w = g.values.withdrawal;
+        var n = Number(v.times) || 12;
+        var i = rate / 100 / n, periods = Math.round(n * years);
+        var bal = p, totW = 0, totI = 0, depPeriod = 0, k, interest, taken;
+        for (k = 1; k <= periods; k++) {
+          interest = bal * i; bal += interest; totI += interest;
+          taken = Math.min(w, bal); bal -= taken; totW += taken;
+          if (bal <= 0) { bal = 0; depPeriod = k; break; }
+        }
+        return { state: "ok", value: bal, principal: p, rate: rate, years: years, n: n, withdrawal: w, totW: totW, totI: totI, depPeriod: depPeriod, periods: periods };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var freq = r.n === 1 ? "ทุกปี" : r.n === 2 ? "ทุกครึ่งปี" : r.n === 4 ? "ทุกไตรมาส" : r.n === 12 ? "ทุกเดือน" : "ทุกงวด";
+        var sentence;
+        if (r.depPeriod > 0) {
+          sentence = fmtNum(r.principal, 2) + " ที่ " + fmtPct(r.rate) + " ต่อปี โดยถอนออก " + fmtNum(r.withdrawal, 2) + " " + freq +
+            " จะหมดในปีที่ " + Math.ceil(r.depPeriod / r.n) + " \u2014 หลังจากนั้นจะไม่มีอะไรเหลือให้ถอนอีก โดยรวมคุณถอนออกไป " + fmtNum(r.totW, 2) + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " ที่ " + fmtPct(r.rate) + " ต่อปี โดยถอนออก " + fmtNum(r.withdrawal, 2) + " " + freq +
+            " จะเหลือ " + fmtNum(r.value, 2) + " หลังจาก " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            " คุณถอนออกไป " + fmtNum(r.totW, 2) + " ระหว่างทาง";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, (r.totI + r.principal) > 0 ? r.totI / (r.totI + r.principal) * 100 : 0);
+        ctx.legendA.textContent = "ดอกเบี้ยที่ได้รับ: " + fmtNum(r.totI, 2);
+        ctx.legendB.textContent = "จำนวนเงินเริ่มต้น: " + fmtNum(r.principal, 2);
+        ctx.bar.setAttribute("aria-label", "แถบแสดงดอกเบี้ยที่ได้ " + fmtNum(r.totI, 2) + " เทียบกับจำนวนเงินเริ่มต้น " + fmtNum(r.principal, 2));
+        var rows = [
+          ["จำนวนเงินเริ่มต้น", fmtNum(r.principal, 2)],
+          ["ดอกเบี้ยที่ได้รับ", fmtNum(r.totI, 2)],
+          ["ยอดรวมที่ถอนออก", fmtNum(r.totW, 2)],
+          ["ยอดคงเหลือสุดท้าย (ผลลัพธ์ของคุณ)", fmtNum(r.value, 2)]
+        ];
+        if (r.depPeriod > 0) rows.push(["เงินหมด", "ปีที่ " + Math.ceil(r.depPeriod / r.n)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["metabolic-age"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "age", label: "อายุเป็นปี", min: 10, max: 100 }, { id: "weight", label: "น้ำหนักเป็นกิโลกรัม", min: 30, max: 300 }, { id: "height", label: "ส่วนสูงเป็นเซนติเมตร", min: 100, max: 250 }],
+          "Type your age, weight and height and your metabolic age appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var age = g.values.age, w = g.values.weight, h = g.values.height;
+        var sex = v.sex || "male";
+        var bfRaw = (v.bodyfat === undefined || v.bodyfat === null) ? "" : String(v.bodyfat).trim();
+        var bf = null;
+        if (bfRaw !== "") {
+          bf = Number(bfRaw);
+          if (!isFinite(bf) || bf < 1 || bf > 70) return { state: "invalid", message: "\u201Cไขมันในร่างกาย\u201D ต้องเป็นเปอร์เซ็นต์ระหว่าง 1 ถึง 70 หรือปล่อยช่องว่างไว้ ตรวจสอบตัวเลขและลองอีกครั้ง" };
+        }
+        var c = 10 * w + 6.25 * h + (sex === "female" ? -161 : 5);
+        var bmr, method;
+        if (bf !== null) { bmr = 370 + 21.6 * (w * (1 - bf / 100)); method = "katch"; }
+        else { bmr = c - 5 * age; method = "msj"; }
+        var rawAge = (c - bmr) / 5;
+        var met = roundHalfUp(Math.max(10, Math.min(90, rawAge)), 0);
+        return { state: "ok", value: met, bmr: bmr, age: age, sex: sex, bf: bf, method: method, weight: w, height: h };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var diff = r.value - r.age;
+        var diffText = diff === 0 ? "เท่ากับอายุจริงของคุณ" :
+          Math.abs(diff) + (Math.abs(diff) === 1 ? " ปี " : " ปี ") + (diff > 0 ? "แก่กว่าอายุจริงของคุณ" : "อ่อนกว่าอายุจริงของคุณ");
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0),
+          sentenceText: "การเผาผลาญขณะพักของคุณ (BMR) อยู่ที่ประมาณ " + fmtNum(r.bmr, 0) + " แคลอรีต่อวัน บนเส้นโค้งอายุ Mifflin-St Jeor นั่นคือการเผาผลาญของคนอายุ " +
+            fmtNum(r.value, 0) + " ปีที่มีรูปร่างของคุณ ดังนั้นอายุเมตาบอลิซึมของคุณอยู่ที่ประมาณ " + fmtNum(r.value, 0) + " \u2014 " + diffText +
+            " นี่เป็นเพียงการประมาณการ ไม่ใช่การวัดทางการแพทย์"
+        });
+        renderBar(ctx.bar, r.value / 90 * 100);
+        ctx.legendA.textContent = "อายุเมตาบอลิซึม: " + fmtNum(r.value, 0) + " ปี";
+        ctx.legendB.textContent = "อายุจริงของคุณ: " + fmtNum(r.age, 0) + " ปี";
+        ctx.bar.setAttribute("aria-label", "แถบแสดงอายุเมตาบอลิซึม " + fmtNum(r.value, 0) + " บนสเกลถึง 90 ปี");
+        renderTable(ctx.breakBody, [
+          ["อายุจริงของคุณ", fmtNum(r.age, 0) + " ปี"],
+          ["การเผาผลาญขณะพัก (BMR)", fmtNum(r.bmr, 0) + " แคลอรีต่อวัน"],
+          ["วิธี BMR", r.method === "katch" ? "Katch-McArdle (ใช้ไขมันในร่างกายของคุณ)" : "สมการ Mifflin-St Jeor"],
+          ["อายุเมตาบอลิซึม (ผลลัพธ์ของคุณ)", fmtNum(r.value, 0) + " ปี"],
+          ["เปรียบเทียบกับอายุจริงของคุณ", diff === 0 ? "เท่ากัน" : Math.abs(diff) + (Math.abs(diff) === 1 ? " ปี " : " ปี ") + (diff > 0 ? "แก่กว่า" : "อ่อนกว่า")]
+        ]);
+      }
+    };

@@ -9,7 +9,7 @@ var business = businessDaysBetween(s, e);
 return { state: "ok", start: s, end: e, total: total,
 business: business, weekend: total - business };
 },
-format: function (r) { return r.business + (r.business === 1 ? " pracovní den" : " pracovní dny"); },
+format: function (r) { return r.business + (r.business === 1 ? " pracovní den" : (r.business >= 2 && r.business <= 4 ? " pracovní dny" : " pracovních dnů")); },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -363,7 +363,7 @@ return { state: "ok", area: v.area, coats: v.coats, coverage: v.coverage,
 litres: litres, perCoat: v.area / v.coverage,
 tins: Math.ceil(litres / 5 - 1e-9) };
 },
-format: function (r) { return fmtNum(r.litres, 2) + " litrů"; },
+format: function (r) { return fmtNum(r.litres, 2) + " litru"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -427,7 +427,7 @@ if (/[0-9]/.test(pw)) { pool += 10; hasDigit = true; }
 if (/[^a-zA-Z0-9]/.test(pw)) { pool += 33; hasSymbol = true; }
 var entropy = pw.length * Math.log(pool) / Math.log(2);
 var bits = wholeHalfUp(entropy);
-var band = entropy < 28 ? "Velmi slabé" : (entropy < 36 ? "Weak" : (entropy < 60 ? "Fair" : (entropy < 80 ? "Strong" : "Velmi silné")));
+var band = entropy < 28 ? "Velmi slabé" : (entropy < 36 ? "Slabé" : (entropy < 60 ? "Průměrné" : (entropy < 80 ? "Silné" : "Velmi silné")));
 var crackSec = Math.pow(2, entropy - 1) / 10000000000;
 return { state: "ok", length: pw.length, pool: pool, bits: bits, band: band,
 crackSec: crackSec, hasLower: hasLower, hasUpper: hasUpper,
@@ -506,7 +506,7 @@ var earned = v.allowance * v.worked / v.year_days;
 return { state: "ok", allowance: v.allowance, worked: v.worked,
 yearDays: v.year_days, earned: earned };
 },
-format: function (r) { return fmtNum(r.earned, 2) + " dnů"; },
+format: function (r) { return fmtNum(r.earned, 2) + " dne"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -577,7 +577,7 @@ var uk = s - ukTax(s) - ukNI(s);
 var us = s - usTax(s) - usFica(s).total;
 var au = s - auTax(s) - auLevy(s);
 var ca = s - caTax(s) - caCpp(s).total - caEi(s);
-var rows = [["UK", "£", uk], ["USA", "$", us], ["Australia", "A$", au], ["Canada", "C$", ca]];
+var rows = [["UK", "£", uk], ["USA", "$", us], ["Austrálie", "A$", au], ["Kanada", "C$", ca]];
 var best = rows[0];
 for (var i = 1; i < rows.length; i++) if (rows[i][2] > best[2]) best = rows[i];
 return { state: "ok", salary: s, uk: uk, us: us, au: au, ca: ca, best: best };
@@ -934,15 +934,15 @@ var litres = v.weight * 0.035 + v.activity * 0.4;
 return { state: "ok", weight: v.weight, activity: v.activity, litres: litres,
 base: v.weight * 0.035, extra: v.activity * 0.4 };
 },
-format: function (r) { return fmtNum(r.litres, 1) + " litrů"; },
+format: function (r) { return fmtNum(r.litres, 1) + (r.litres % 1 !== 0 ? " litru" : (r.litres === 1 ? " litr" : (r.litres >= 2 && r.litres <= 4 ? " litry" : " litrů"))); },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "V " + fmtNum(r.weight, 2) + " kg s " + fmtNum(r.activity, 2) + " aktivních hodin, snažte se o " + fmtNum(r.litres, 1) + " litrů vody denně. Toto je pouze obecný návod, ne lékařská rada."
+sentenceText: "V " + fmtNum(r.weight, 2) + " kg s " + fmtNum(r.activity, 2) + " aktivních hodin, snažte se o " + fmtNum(r.litres, 1) + (r.litres % 1 !== 0 ? " litru vody denně. Toto je pouze obecný návod, ne lékařská rada." : " litrů vody denně. Toto je pouze obecný návod, ne lékařská rada.")
 });
 renderBar(ctx.bar, Math.min(100, r.litres / 4 * 100));
-ctx.legendA.textContent = "Denní příjem: " + fmtNum(r.litres, 1) + " litrů";
+ctx.legendA.textContent = "Denní příjem: " + fmtNum(r.litres, 1) + (r.litres % 1 !== 0 ? " litru" : " litrů");
 ctx.legendB.textContent = "Návod: nejvýše asi 4 litry denně";
 ctx.bar.setAttribute("aria-label", "Sloupec zobrazující denní příjem ze 4 litrů");
 renderTable(ctx.breakBody, [
@@ -968,7 +968,7 @@ if (hol > business) return { state: "range", message: "Svátky nemohou být víc
 return { state: "ok", start: s, end: e, total: total, business: business,
 weekend: total - business, holidays: hol, working: business - hol };
 },
-format: function (r) { return r.working + (r.working === 1 ? " pracovní den" : " pracovních dnů"); },
+format: function (r) { return r.working + (r.working === 1 ? " pracovní den" : (r.working >= 2 && r.working <= 4 ? " pracovní dny" : " pracovních dnů")); },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -990,3 +990,91 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "Věk psa (roky)", min: 0, allowZero: false, max: 30 }
+        ], "Zadejte věk psa v letech a ekvivalent v lidských letech se zobrazí zde — bez tlačítka.");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "Podle logaritmického vzorce je pes starý " + fmtSci(r.age) + " let zhruba " + fmtNum(r.log, 0) + " v lidských letech. Tabulka podle velikosti dává " + fmtNum(r.table, 0) + " pro psa velikosti " + r.size + ". Staré pravidlo „násobit sedmi“ by řeklo " + fmtNum(r.myth, 0) + " — je to mýtus, protože psi profrčí první dva roky a pak stárnou mnohem pomaleji."
+          : "Štěně staré " + fmtSci(r.age) + " let má zhruba " + fmtNum(r.table, 0) + " v lidských letech podle tabulky velikostí (první rok života psa je zhruba 15 lidských let). Logaritmický vzorec platí až od 1 roku. Staré pravidlo „násobit sedmi“ by řeklo " + fmtNum(r.myth, 0) + " — je to mýtus, protože psi na začátku dospívají mnohem rychleji.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + " lidských let",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "Lidské roky: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "Psí roky: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "Sloupec ukazující " + fmtNum(r.value, 0) + " lidských let na stupnici do 100");
+        var rows = [
+          ["Věk psa", fmtSci(r.age) + pluralWord(r.age, " rok", " let")],
+          ["Lidské roky, logaritmický vzorec (váš výsledek)", r.log !== null ? fmtNum(r.log, 0) : "Platí od 1 roku výše"],
+          ["Lidské roky, tabulka velikostí — malý pes", fmtNum(r.small, 0)],
+          ["Lidské roky, tabulka velikostí — střední pes", fmtNum(r.medium, 0)],
+          ["Lidské roky, tabulka velikostí — velký pes", fmtNum(r.large, 0)],
+          ["Staré pravidlo 7 let (mýtus)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "Vyberte datum výše a fáze Měsíce pro tu noc se zobrazí zde — bez tlačítka." };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "Toto datum se nepodařilo přečíst. Vyberte prosím datum znovu." };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["Nov", "Dorůstající srpek", "První čtvrť", "Dorůstající měsíc", "Úplněk", "Ubývající měsíc", "Poslední čtvrť", "Ubývající srpek"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "Dne " + fmtDateLong(r.date) + " je Měsíc ve fázi " + r.name + ", " + fmtNum(r.age, 1) + " dnů do svého 29,53denního cyklu a je osvětlen z " + fmtNum(r.illum, 0) + " %. Další nov je " + fmtDateLong(r.nextNew) + " a další úplněk je " + fmtDateLong(r.nextFull) + "."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "Osvětleno sluncem: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "Stáří Měsíce: " + fmtNum(r.age, 1) + " dnů";
+        ctx.bar.setAttribute("aria-label", "Sloupec ukazující " + fmtNum(r.illum, 0) + " procent osvětleného Měsíce");
+        renderTable(ctx.breakBody, [
+          ["Fáze Měsíce (váš výsledek)", r.name],
+          ["Osvětlení", fmtNum(r.illum, 1) + "%"],
+          ["Stáří Měsíce", fmtNum(r.age, 1) + " dnů"],
+          ["Další nov", fmtDateLong(r.nextNew)],
+          ["Další úplněk", fmtDateLong(r.nextFull)],
+          ["Kontrolované datum", fmtDateLong(r.date)]
+        ]);
+      }
+    };
+

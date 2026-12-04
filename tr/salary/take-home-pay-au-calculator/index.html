@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">A$63,880.00</div>
-        <div class="result-sentence" id="sentence">Eve götürülen ücretiniz, gelir vergisi ve Medicare vergisi sonrası A$80,000.00 maaştan yılda A$63,880.00'dir (ayda A$5,323.33). İşvereniniz ayrıca maaşınızın üstüne A$9,600.00 super öder — ücretinizden kesilmez.</div>
+        <div class="result-sentence" id="sentence">Eve götürülen ücretiniz A$63,880.00 yılda (A$5,323.33 ay) maaşından A$80,000.00 gelir vergisi ve Medicare vergisi sonrası. İşvereniniz ayrıca öder A$9,600.00 of super on top of your salary — it is not taken out of your pay.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,13 +130,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: A$80,000.00 maaştan A$63,880.00 ele geçen ücret">
+      <div class="bar" role="img" id="bar" aria-label="Eve götürülen ücreti gösteren çubuk A$63,880.00 maaştan A$80,000.00">
         <div class="seg-a" style="width:79.85%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Eve götürülen ücret: A$63,880.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Alınan vergi ve vergi: A$16,120.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Vergi ve harç düşüldü: A$16,120.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -147,7 +147,7 @@
             <tr><td>Medicare vergisi (%2)</td><td class="num">−A$1,600.00</td></tr>
             <tr><td>Yıllık eve götürülen ücret (sonucunuz)</td><td class="num">A$63,880.00</td></tr>
             <tr><td>Aylık eve götürülen ücret</td><td class="num">A$5,323.33</td></tr>
-            <tr><td>İşvereniniz tarafından ödenen super (%12, üzerine)</td><td class="num">A$9,600.00</td></tr>
+            <tr><td>İşvereninizce ödenen emeklilik (%12, üstüne)</td><td class="num">A$9,600.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Maaş ve Vergi merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "take-home-pay-au", "chart": "bar-table", "tests": [{"label": "Eve götürülen ücret: 2026-27'de A$80,000", "inputs": {"salary": "80000"}, "expect": "A$63,880.00"}, {"label": "Eve götürülen ücret: 2026-27'de A$50,000", "inputs": {"salary": "50000"}, "expect": "A$43,480.00"}, {"label": "Eve götürülen ücret: 2026-27'de A$30,000 (azaltılmış Medicare vergisi)", "inputs": {"salary": "30000"}, "expect": "A$28,031.10"}, {"label": "Boş girdi: maaş kutusu boş bırakıldı", "inputs": {"salary": ""}, "expect_state": "boş", "expect_text": "Eyalet: boş"}, {"label": "Çok büyük değer: 2026-27'de A$999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "A$530,000,034,129.47"}], "fields": ["maaş"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-au", "chart": "bar-table", "tests": [{"label": "Eve götürülen ücret: 2026-27'de A$80,000", "inputs": {"salary": "80000"}, "expect": "A$63,880.00"}, {"label": "Eve götürülen ücret: 2026-27'de A$50,000", "inputs": {"salary": "50000"}, "expect": "A$43,480.00"}, {"label": "Eve götürülen ücret: 2026-27'de A$30,000 (azaltılmış Medicare vergisi)", "inputs": {"salary": "30000"}, "expect": "A$28,031.10"}, {"label": "Boş girdi: maaş kutusu boş bırakıldı", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Eyalet: boş"}, {"label": "Çok büyük değer: 2026-27'de A$999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "A$530,000,034,129.47"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

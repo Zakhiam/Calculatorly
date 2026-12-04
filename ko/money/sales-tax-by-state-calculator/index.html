@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">$7.25</div>
-        <div class="result-sentence" id="sentence">캘리포니아에서 $100.00 구매 시 기본 판매세가 $7.25이므로 총액은 $107.25입니다. 카운티 및 도시 세금이 더 추가될 수 있습니다.</div>
+        <div class="result-sentence" id="sentence">에 $100.00 에서 구입하다 California 기본 판매세는 $7.25이므로 총계는 다음과 같습니다. $107.25. 카운티 및 도시 세금이 더 추가될 수 있습니다.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,7 +142,7 @@
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
             <tr><td>세금 전 가격</td><td class="num">$100.00</td></tr>
-            <tr><td>캘리포니아의 기본 요율</td><td class="num">7.250%</td></tr>
+            <tr><td>기본 요율 California</td><td class="num">7.250%</td></tr>
             <tr><td>기본 판매세(결과)</td><td class="num">$7.25</td></tr>
             <tr><td>지불할 총액</td><td class="num">$107.25</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Money 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "주별 판매세", "chart": "바 테이블", "tests": [{"label": "캘리포니아 $100 (7.25%)", "inputs": {"price": "100", "state": "캘리포니아"}, "expect": "$7.25"}, {"label": "텍사스에서 $200 (6.25%)", "inputs": {"price": "200", "state": "텍사스"}, "expect": "$12.50"}, {"label": "오레곤에서는 $100(판매세 없음)", "inputs": {"price": "100", "state": "또는"}, "expect": "$0.00"}, {"label": "캐나다 온타리오에서 $100(13%)", "inputs": {"price": "100", "state": "에"}, "expect": "$13.00"}, {"label": "빈 입력: 가격이 비어 있습니다.", "inputs": {"price": "", "state": "캘리포니아"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}], "fields": ["가격", "상태"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "바 테이블", "tests": [{"label": "캘리포니아 $100 (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "텍사스에서 $200 (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "오레곤에서는 $100(판매세 없음)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "캐나다 온타리오에서 $100(13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "빈 입력: 가격이 비어 있습니다.", "inputs": {"price": "", "state": "ca"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}], "fields": ["price", "state"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

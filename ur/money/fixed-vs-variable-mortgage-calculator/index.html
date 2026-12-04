@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">متغیر $25,196.07 سے سستا ہے۔</div>
-        <div class="result-sentence" id="sentence">مقررہ لاگت $500,249.23 کل اور متغیر لاگت $475,053.16 مجموعی طور پر 300 مہینوں میں، اگر متغیر کی شرح کبھی بھی حرکت میں نہ آئے۔</div>
+        <div class="result-sentence" id="sentence">مقررہ اخراجات $500,249.23 کل اور متغیر اخراجات میں $475,053.16 مجموعی طور پر 300 مہینوں، اگر متغیر شرح کبھی حرکت نہیں کرتی ہے۔</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,7 +142,7 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">فکسڈ کل: $500,249.23</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">مقررہ کل: $500,249.23</span></span>
         <span><span class="swatch b"></span><span id="legend-b">متغیر کل: $475,053.16</span></span>
       </div>
       <div class="table-scroll">
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، منی ہب میں، بغیر کسی لائبریری اور سرور کے مشترکہ ٹیمپلیٹ سے بنایا گیا ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "فکسڈ بمقابلہ متغیر رہن", "chart": "بار ٹیبل", "tests": [{"label": "$300,000, فکسڈ 4.5%، متغیر 4%، 25 سال", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "متغیر $25,196.07 سے سستا ہے۔"}, {"label": "$200,000, طے شدہ 3%، متغیر 5%، 20 سال", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "فکسڈ $50,571.91 سے سستا ہے۔"}, {"label": "دونوں طریقوں سے ایک ہی شرح: $100,000 4%، 10 سال", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "دونوں قرضوں کی لاگت یکساں ہے: مجموعی طور پر $121,494.17۔"}, {"label": "خالی ان پٹ: قرض خالی چھوڑ دیا گیا۔", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "خالی", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑی قیمت: $999,999,999,999 قرض", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "متغیر $83,986,912,992.59 سے سستا ہے۔"}], "fields": ["قرض", "فکسڈ_ریٹ", "متغیر_ریٹ", "مدت"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "بار ٹیبل", "tests": [{"label": "$300,000, فکسڈ 4.5%، متغیر 4%، 25 سال", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "متغیر $25,196.07 سے سستا ہے۔"}, {"label": "$200,000, طے شدہ 3%، متغیر 5%، 20 سال", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "فکسڈ $50,571.91 سے سستا ہے۔"}, {"label": "دونوں طریقوں سے ایک ہی شرح: $100,000 4%، 10 سال", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "دونوں قرضوں کی لاگت یکساں ہے: مجموعی طور پر $121,494.17۔"}, {"label": "خالی ان پٹ: قرض خالی چھوڑ دیا گیا۔", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "empty", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑی قیمت: $999,999,999,999 قرض", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "متغیر $83,986,912,992.59 سے سستا ہے۔"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

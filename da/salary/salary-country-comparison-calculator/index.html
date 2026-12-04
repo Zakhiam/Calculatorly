@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">USA: $50,390.00</div>
-        <div class="result-sentence" id="sentence">Ved 60,000.00 i hver valuta lader Storbritannien £45,357.40 blive tilbage, USA lader $50,390.00 blive tilbage, Australien lader A$50,280.00 blive tilbage, og Canada lader C$49,467.52 blive tilbage. Dette er kun et estimat, ikke professionel rådgivning.</div>
+        <div class="result-sentence" id="sentence">Den 60,000.00 i hver valuta, Storbritannien giver £45,357.40, USA giver $50,390.00, Australien giver A$50,280.00 og Canada giver C$49,467.52. Dette er kun et skøn, ikke professionel rådgivning.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -224,7 +224,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Løn og skat-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-country-comparison", "chart": "bar-table", "tests": [{"label": "Løn 60,000", "inputs": {"salary": "60000"}, "expect": "USA: $50,390.00"}, {"label": "Løn 30,000", "inputs": {"salary": "30000"}, "expect": "Australien: A$28,031.10"}, {"label": "Løn 120,000", "inputs": {"salary": "120000"}, "expect": "Canada: C$95,575.23"}, {"label": "Tomt input: løn efterladt tom", "inputs": {"salary": ""}, "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget stor værdi: løn 999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "Canada: C$670,000,022,329.82"}], "fields": ["løn"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-country-comparison", "chart": "bar-table", "tests": [{"label": "Løn 60,000", "inputs": {"salary": "60000"}, "expect": "USA: $50,390.00"}, {"label": "Løn 30,000", "inputs": {"salary": "30000"}, "expect": "Australien: A$28,031.10"}, {"label": "Løn 120,000", "inputs": {"salary": "120000"}, "expect": "Canada: C$95,575.23"}, {"label": "Tomt input: løn efterladt tom", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget stor værdi: løn 999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "Canada: C$670,000,022,329.82"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

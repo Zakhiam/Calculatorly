@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">ארה״ב: $50,390.00</div>
-        <div class="result-sentence" id="sentence">ב-60,000.00 בכל מטבע, בריטניה משאירה £45,357.40, ארה"ב משאירה $50,390.00, אוסטרליה משאירה A$50,280.00 וקנדה משאירה C$49,467.52. זוהי הערכה בלבד, לא ייעוץ מקצועי.</div>
+        <div class="result-sentence" id="sentence">ב-60,000.00 בכל מטבע, בריטניה משאירה £45,357.40, ארה״ב משאירה $50,390.00, אוסטרליה משאירה A$50,280.00 וקנדה משאירה C$49,467.52. זו רק הערכה, לא ייעוץ מקצועי.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -126,12 +126,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את שכר נטו הטוב ביותר מתוך השכר ברוטו">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את שכר הנטו הטוב ביותר מתוך השכר ברוטו">
         <div class="seg-a" style="width:83.98%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">הכי טוב לקחת הביתה: ארה"ב $50,390.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">שכר נטו הטוב ביותר: ארה״ב $50,390.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">שכר ברוטו: 60,000.00 בכל מטבע</span></span>
       </div>
       <div class="table-scroll">
@@ -140,9 +140,9 @@
           <tbody id="break-body">
             <tr><td>שכר נטו בבריטניה</td><td class="num">£45,357.40</td></tr>
             <tr><td>שכר נטו בארה״ב</td><td class="num">$50,390.00</td></tr>
-            <tr><td>אוסטרליה משכורת הביתה</td><td class="num">A$50,280.00</td></tr>
-            <tr><td>שכר קנדה הביתה</td><td class="num">C$49,467.52</td></tr>
-            <tr><td>ההחזר הגבוה ביותר (התוצאה שלך)</td><td class="num">ארה״ב: $50,390.00</td></tr>
+            <tr><td>שכר נטו באוסטרליה</td><td class="num">A$50,280.00</td></tr>
+            <tr><td>שכר נטו בקנדה</td><td class="num">C$49,467.52</td></tr>
+            <tr><td>שכר נטו הגבוה ביותר (התוצאה שלכם)</td><td class="num">ארה״ב: $50,390.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -224,7 +224,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז השכר והמס, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "שכר-מדינה-השוואה", "chart": "בר-שולחן", "tests": [{"label": "שכר 60,000", "inputs": {"salary": "60000"}, "expect": "ארה״ב: $50,390.00"}, {"label": "שכר 30,000", "inputs": {"salary": "30000"}, "expect": "אוסטרליה: A$28,031.10"}, {"label": "שכר 120,000", "inputs": {"salary": "120000"}, "expect": "קנדה: C$95,575.23"}, {"label": "קלט ריק: משכורת נותרה ריקה", "inputs": {"salary": ""}, "expect_state": "ריק", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "ערך גדול מאוד: משכורת 999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "קנדה: C$670,000,022,329.82"}], "fields": ["משכורת"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-country-comparison", "chart": "בר-שולחן", "tests": [{"label": "שכר 60,000", "inputs": {"salary": "60000"}, "expect": "ארה״ב: $50,390.00"}, {"label": "שכר 30,000", "inputs": {"salary": "30000"}, "expect": "אוסטרליה: A$28,031.10"}, {"label": "שכר 120,000", "inputs": {"salary": "120000"}, "expect": "קנדה: C$95,575.23"}, {"label": "קלט ריק: משכורת נותרה ריקה", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "ערך גדול מאוד: משכורת 999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "קנדה: C$670,000,022,329.82"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -109,7 +109,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">18.4%</div>
-        <div class="result-sentence" id="sentence">Graisse corporelle d'environ 18.4% (méthode de l'US Navy). Catégorie : Moyenne.</div>
+        <div class="result-sentence" id="sentence">Masse grasse environ 18.4% (méthode de la marine américaine). Catégorie : Average.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -149,25 +149,25 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Votre résultat, en graphique</h2>
       <p>Cette barre et ce tableau sont établis à partir des chiffres que vous avez saisis ci-dessus. Changez un chiffre et ils changent avec lui.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barre montrant la graisse corporelle 18.4%">
+      <div class="bar" role="img" id="bar" aria-label="Barre montrant la masse grasse 18.4%">
         <div class="seg-a" style="width:18.37%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Votre masse grasse : 18.4 %</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Catégorie : Moyenne</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Votre masse grasse : 18.4%</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Catégorie : Average</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Pourcentage de graisse corporelle (votre résultat)</td><td class="num">18.4%</td></tr>
-            <tr><td>Catégorie</td><td class="num">Moyenne</td></tr>
-            <tr><td>Poids</td><td class="num">80.00 kg</td></tr>
+            <tr><td>Pourcentage de masse grasse (votre résultat)</td><td class="num">18.4%</td></tr>
+            <tr><td>Category</td><td class="num">Average</td></tr>
+            <tr><td>Weight</td><td class="num">80.00 kg</td></tr>
             <tr><td>Masse grasse</td><td class="num">14.7 kg</td></tr>
             <tr><td>Masse maigre</td><td class="num">65.3 kg</td></tr>
-            <tr><td>Tour de taille moins tour de cou</td><td class="num">50.00 cm</td></tr>
-            <tr><td>Taille</td><td class="num">180.00 cm</td></tr>
+            <tr><td>Tour de taille moins cou</td><td class="num">50.00 cm</td></tr>
+            <tr><td>Height</td><td class="num">180.00 cm</td></tr>
           </tbody>
         </table>
       </div>
@@ -249,7 +249,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Santé et forme, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "body-fat", "chart": "barre", "tests": [{"label": "Homme, 180 cm, tour de taille 90 cm, tour de cou 40 cm", "inputs": {"sex": "homme", "age": "30", "height": "180", "waist": "90", "neck": "40", "hip": "0", "weight": "80"}, "expect": "18.4%"}, {"label": "Femme, 165 cm, tour de taille 75 cm, tour de cou 32 cm, tour de hanches 100 cm", "inputs": {"sex": "femme", "age": "30", "height": "165", "waist": "75", "neck": "32", "hip": "100", "weight": "65"}, "expect": "29.9%"}, {"label": "Tour de taille inférieur au tour de cou : taille de 35 cm, cou de 40 cm", "inputs": {"sex": "homme", "age": "30", "height": "180", "waist": "35", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "invalide", "expect_text": "Le tour de taille doit être supérieur au tour de cou pour cette formule"}, {"label": "Saisie vide : la case du tour de taille laissée vide", "inputs": {"sex": "homme", "age": "30", "height": "180", "waist": "", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Taille hors limites : 300 cm", "inputs": {"sex": "homme", "age": "30", "height": "300", "waist": "90", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "invalide", "expect_text": "La taille doit être entre 100 et 250 cm"}], "fields": ["sex", "âge", "taille", "tour de taille", "cou", "hanches", "poids"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "body-fat", "chart": "barre", "tests": [{"label": "Homme, 180 cm, tour de taille 90 cm, tour de cou 40 cm", "inputs": {"sex": "male", "age": "30", "height": "180", "waist": "90", "neck": "40", "hip": "0", "weight": "80"}, "expect": "18.4%"}, {"label": "Femme, 165 cm, tour de taille 75 cm, tour de cou 32 cm, tour de hanches 100 cm", "inputs": {"sex": "female", "age": "30", "height": "165", "waist": "75", "neck": "32", "hip": "100", "weight": "65"}, "expect": "29.9%"}, {"label": "Tour de taille inférieur au tour de cou : taille de 35 cm, cou de 40 cm", "inputs": {"sex": "male", "age": "30", "height": "180", "waist": "35", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "invalid", "expect_text": "Le tour de taille doit être supérieur au tour de cou pour cette formule"}, {"label": "Saisie vide : la case du tour de taille laissée vide", "inputs": {"sex": "male", "age": "30", "height": "180", "waist": "", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Taille hors limites : 300 cm", "inputs": {"sex": "male", "age": "30", "height": "300", "waist": "90", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "invalid", "expect_text": "La taille doit être entre 100 et 250 cm"}], "fields": ["sex", "age", "height", "waist", "neck", "hip", "weight"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

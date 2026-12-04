@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">2.0000</div>
-        <div class="result-sentence" id="sentence">Směrodatná odchylka vašich 8 čísel je 2.0000 (populační směrodatná odchylka, spočítaná z průměru 5.0000).</div>
+        <div class="result-sentence" id="sentence">Směrodatná odchylka vašeho 8 čísel je 2.0000 (směrodatná odchylka základního souboru, vypočtená z průměru 5.0000).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -125,7 +125,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující směrodatnou odchylku 2.0000">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující směrodatnou odchylku 2.0000">
         <div class="seg-a" style="width:2%"></div>
         <div class="seg-b"></div>
       </div>
@@ -138,8 +138,8 @@
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Kolik čísel</td><td class="num">8</td></tr>
-            <tr><td>Průměr</td><td class="num">5.0000</td></tr>
-            <tr><td>Rozptyl</td><td class="num">4.0000</td></tr>
+            <tr><td>Mean</td><td class="num">5.0000</td></tr>
+            <tr><td>Variance</td><td class="num">4.0000</td></tr>
             <tr><td>Směrodatná odchylka (váš výsledek)</td><td class="num">2.0000</td></tr>
           </tbody>
         </table>
@@ -222,7 +222,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Matematika, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "standard-deviation", "chart": "bar-table", "tests": [{"label": "Směrodatná odchylka 2, 4, 4, 4, 5, 5, 7, 9", "inputs": {"list": "2, 4, 4, 4, 5, 5, 7, 9"}, "expect": "2.0000"}, {"label": "Směrodatná odchylka 10, 20, 30", "inputs": {"list": "10, 20, 30"}, "expect": "8.1650"}, {"label": "Směrodatná odchylka 5, 5, 5, 5 (žádný rozptyl)", "inputs": {"list": "5, 5, 5, 5"}, "expect": "0.0000"}, {"label": "Prázdný vstup: políčko s čísly nevyplněno", "inputs": {"list": ""}, "expect_state": "prázdné", "expect_text": "Stát: prázdný"}, {"label": "Pouze jedno číslo: 7", "inputs": {"list": "7"}, "expect_state": "neplatný", "expect_text": "Jsou potřeba nejméně dvě čísla, žádný výsledek"}], "fields": ["list"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "standard-deviation", "chart": "bar-table", "tests": [{"label": "Směrodatná odchylka 2, 4, 4, 4, 5, 5, 7, 9", "inputs": {"list": "2, 4, 4, 4, 5, 5, 7, 9"}, "expect": "2.0000"}, {"label": "Směrodatná odchylka 10, 20, 30", "inputs": {"list": "10, 20, 30"}, "expect": "8.1650"}, {"label": "Směrodatná odchylka 5, 5, 5, 5 (žádný rozptyl)", "inputs": {"list": "5, 5, 5, 5"}, "expect": "0.0000"}, {"label": "Prázdný vstup: políčko s čísly nevyplněno", "inputs": {"list": ""}, "expect_state": "empty", "expect_text": "Stát: prázdný"}, {"label": "Pouze jedno číslo: 7", "inputs": {"list": "7"}, "expect_state": "invalid", "expect_text": "Jsou potřeba nejméně dvě čísla, žádný výsledek"}], "fields": ["list"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

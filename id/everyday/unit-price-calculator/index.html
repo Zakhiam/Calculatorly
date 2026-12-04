@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Hasil Anda, digambarkan</h2>
       <p>Diagram batang dan tabel ini digambar dari angka-angka yang Anda ketik di atas. Ubah suatu bilangan dan keduanya berubah bersamanya.</p>
-      <div class="bar" role="img" id="bar" aria-label="Diagram batang menunjukkan harga per unit yang lebih murah dibanding yang paling mahal">
+      <div class="bar" role="img" id="bar" aria-label="Diagram batang menunjukkan harga satuan yang lebih murah terhadap yang termahal">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rencana untuk alat ini:</strong> satu halaman saja, di hub Sehari-hari, dibangun dari templat bersama tanpa pustaka dan tanpa server. Item keamanan yang membutuhkan server (login, basis data, aturan kata sandi) adalah N/A — ini adalah halaman statis tanpa login dan tanpa data yang disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "batang", "tests": [{"label": "Paket A $3.00 untuk 500, Paket B $5.00 untuk 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Paket B lebih bernilai"}, {"label": "Paket A $1.00 untuk 100, Paket B $3.00 untuk 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Paket A lebih bernilai"}, {"label": "Ukuran paket nol: ukuran Paket A adalah 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "nol", "expect_text": "Ukuran paket tidak boleh nol"}, {"label": "Masukan kosong: harga Paket A dibiarkan kosong", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "Pesan perintah, tanpa hasil, tanpa NaN"}, {"label": "Paket yang sangat besar: $999,999,999,999 untuk 1,000,000 vs $5 untuk 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Paket B lebih bernilai"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "batang", "tests": [{"label": "Paket A $3.00 untuk 500, Paket B $5.00 untuk 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Paket B lebih bernilai"}, {"label": "Paket A $1.00 untuk 100, Paket B $3.00 untuk 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Paket A lebih bernilai"}, {"label": "Ukuran paket nol: ukuran Paket A adalah 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "Ukuran paket tidak boleh nol"}, {"label": "Masukan kosong: harga Paket A dibiarkan kosong", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "Pesan perintah, tanpa hasil, tanpa NaN"}, {"label": "Paket yang sangat besar: $999,999,999,999 untuk 1,000,000 vs $5 untuk 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Paket B lebih bernilai"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">2,556</div>
-        <div class="result-sentence" id="sentence">Ang iyong pang-araw-araw na pangangailangan sa calorie (TDEE) ay mga 2,556 calories kada araw. Iyan ang iyong resting burn na 1,649 calories na pinarami sa activity factor na 1.55. Gabay lang ito, hindi diet plan.</div>
+        <div class="result-sentence" id="sentence">Ang iyong araw-araw na pangangailangan sa calorie (TDEE) ay mga 2,556 calories sa isang araw. Iyan ang iyong resting burn na 1,649 calories na pinarami ng activity factor na 1.55. Ito ay gabay lamang, hindi diet plan.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,23 +141,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng pang-araw-araw na calories na 2,556 sa scale hanggang 4,000">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng daily calories 2,556 sa scale hanggang 4,000">
         <div class="seg-a" style="width:63.9%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Pang-araw-araw na calories (TDEE): 2,556</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Araw-araw na calories (TDEE): 2,556</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Resting burn (BMR): 1,649</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Resting burn (BMR)</td><td class="num">1,649 calories kada araw</td></tr>
+            <tr><td>Resting burn (BMR)</td><td class="num">1,649 calories sa isang araw</td></tr>
             <tr><td>Activity factor</td><td class="num">1.55</td></tr>
-            <tr><td>Pang-araw-araw na calories, TDEE (ang iyong resulta)</td><td class="num">2,556 calories kada araw</td></tr>
-            <tr><td>Para mabawasan ng humigit-kumulang kalahating kilo kada linggo</td><td class="num">2,056 calories kada araw</td></tr>
-            <tr><td>Para dahan-dahang tumaba</td><td class="num">3,056 calories kada araw</td></tr>
+            <tr><td>Araw-araw na calories, TDEE (ang iyong resulta)</td><td class="num">2,556 calories sa isang araw</td></tr>
+            <tr><td>Para magbawas ng mga kalahating kilo sa isang linggo</td><td class="num">2,056 calories sa isang araw</td></tr>
+            <tr><td>Para dahan-dahang tumaba</td><td class="num">3,056 calories sa isang araw</td></tr>
           </tbody>
         </table>
       </div>
@@ -198,6 +198,7 @@
         <li><a href="../../guides/bmr-tdee-guide/">Alamin kung paano: BMR at TDEE Guide: Resting Burn at Pang-araw-araw na Calories<span class="d">Alamin kung paano kinukuwenta ang resting burn at pang-araw-araw na pangangailangan sa calories, at kung paano binabago ng activity ang sagot.</span><span class="u mono">calculatorly.online/guides/bmr-tdee-guide/</span></a></li>
         <li><a href="/fil/health/bmr-calculator/">BMR Calculator<span class="d">Kwenta ang iyong basal metabolic rate, ang mga calories na sinusunog mo habang nagpapahinga.</span><span class="u mono">calculatorly.online/health/bmr-calculator/</span></a></li>
         <li><a href="/fil/health/bmi-calculator/">BMI Calculator<span class="d">Kwenta ang iyong Body Mass Index mula sa taas at timbang.</span><span class="u mono">calculatorly.online/health/bmi-calculator/</span></a></li>
+        <li><a href="/fil/health/metabolic-age-calculator/">Metabolic Age Calculator<span class="d">Ang edad na tumutugma sa iyong resting burn, mayroon man o walang body fat.</span><span class="u mono">calculatorly.online/health/metabolic-age-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -238,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Health and Fitness hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "calorie-tdee", "chart": "bar-table", "tests": [{"label": "TDEE: lalaki, 30 taon, 70 kg, 175 cm, katamtamang aktibo", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect": "2,556"}, {"label": "TDEE: babae, 25 taon, 60 kg, 165 cm, bahagyang aktibo", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "female", "activity": "1.375"}, "expect": "1,850"}, {"label": "TDEE: lalaki, 45 taon, 90 kg, 180 cm, sedentary", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "male", "activity": "1.2"}, "expect": "2,166"}, {"label": "Bakanteng input: blangko ang kahon ng timbang", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect_state": "bakante", "expect_text": "Estado: blangko"}, {"label": "Out of range: edad na 5 taon", "inputs": {"weight": "70", "height": "175", "age": "5", "sex": "male", "activity": "1.55"}, "expect_state": "invalid", "expect_text": "Edad na out of range, walang resulta"}], "fields": ["weight", "height", "edad", "sex", "activity"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "calorie-tdee", "chart": "bar-table", "tests": [{"label": "TDEE: lalaki, 30 taon, 70 kg, 175 cm, katamtamang aktibo", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect": "2,556"}, {"label": "TDEE: babae, 25 taon, 60 kg, 165 cm, bahagyang aktibo", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "female", "activity": "1.375"}, "expect": "1,850"}, {"label": "TDEE: lalaki, 45 taon, 90 kg, 180 cm, sedentary", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "male", "activity": "1.2"}, "expect": "2,166"}, {"label": "Bakanteng input: blangko ang kahon ng timbang", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect_state": "empty", "expect_text": "Estado: blangko"}, {"label": "Out of range: edad na 5 taon", "inputs": {"weight": "70", "height": "175", "age": "5", "sex": "male", "activity": "1.55"}, "expect_state": "invalid", "expect_text": "Edad na out of range, walang resulta"}], "fields": ["weight", "height", "age", "sex", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

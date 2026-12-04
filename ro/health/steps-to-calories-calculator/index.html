@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificat ✓</div>
         <div class="result-label">Rezultat</div>
         <div class="result" id="result">400 de calorii</div>
-        <div class="result-sentence" id="sentence">10,000 de pași la 70.00 kg ard aproximativ 400 de calorii. Acesta este doar un ghid general, nu un sfat medical.</div>
+        <div class="result-sentence" id="sentence">10,000 pași la 70.00 kg ard aproximativ 400 calorii. Acesta este doar un ghid general, nu un sfat medical.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,12 +141,12 @@
         <table>
           <thead><tr><th scope="col">Partea din suma ta</th><th scope="col" class="num">Valoare</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Pași</td><td class="num">10,000</td></tr>
+            <tr><td>Steps</td><td class="num">10,000</td></tr>
             <tr><td>Greutatea corporală</td><td class="num">70.00 kg</td></tr>
             <tr><td>Calorii pentru 5,000 de pași</td><td class="num">200</td></tr>
             <tr><td>Calorii pentru 10,000 de pași</td><td class="num">400</td></tr>
             <tr><td>Calorii pentru 15,000 de pași</td><td class="num">600</td></tr>
-            <tr><td>Calorii arse (rezultatul tău)</td><td class="num">400 de calorii</td></tr>
+            <tr><td>Calorii arse (rezultatul tău)</td><td class="num">400 calorii</td></tr>
           </tbody>
         </table>
       </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Sănătate și fitness, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "steps-to-calories", "chart": "bar-table", "tests": [{"label": "10,000 de pași la 70 kg", "inputs": {"steps": "10000", "weight": "70"}, "expect": "400 de calorii"}, {"label": "5,000 de pași la 70 kg", "inputs": {"steps": "5000", "weight": "70"}, "expect": "200 de calorii"}, {"label": "10,000 de pași la 84 kg", "inputs": {"steps": "10000", "weight": "84"}, "expect": "480 de calorii"}, {"label": "Intrare goală: pașii lăsați goi", "inputs": {"steps": "", "weight": "70"}, "expect_state": "gol", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Pași peste limită: 150,000 de pași", "inputs": {"steps": "150000", "weight": "70"}, "expect_state": "interval", "expect_text": "Pașii trebuie să fie între 0 și 100,000 pe zi."}], "fields": ["steps", "weight"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "steps-to-calories", "chart": "bar-table", "tests": [{"label": "10,000 de pași la 70 kg", "inputs": {"steps": "10000", "weight": "70"}, "expect": "400 de calorii"}, {"label": "5,000 de pași la 70 kg", "inputs": {"steps": "5000", "weight": "70"}, "expect": "200 de calorii"}, {"label": "10,000 de pași la 84 kg", "inputs": {"steps": "10000", "weight": "84"}, "expect": "480 de calorii"}, {"label": "Intrare goală: pașii lăsați goi", "inputs": {"steps": "", "weight": "70"}, "expect_state": "empty", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Pași peste limită: 150,000 de pași", "inputs": {"steps": "150000", "weight": "70"}, "expect_state": "range", "expect_text": "Pașii trebuie să fie între 0 și 100,000 pe zi."}], "fields": ["steps", "weight"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

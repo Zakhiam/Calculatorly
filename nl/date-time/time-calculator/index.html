@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">8 uren 15 minuten</div>
-        <div class="result-sentence" id="sentence">De tijd tussen 09:30 en 17:45 is 8 uur 15 minuten. 09:30 plus 2 uur 30 minuten is 12:00.</div>
+        <div class="result-sentence" id="sentence">De tijd tussen 09:30 en 17:45 is 8 uren 15 minuten. 09:30 plus 2 uren 30 minuten is 12:00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,12 +141,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk met 8 uren 15 minuten van een volledige dag">
+      <div class="bar" role="img" id="bar" aria-label="Balk met 8 uren 15 minuten van een hele dag">
         <div class="seg-a" style="width:34.38%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Tijd tussen de twee tijden: 8 uur 15 minuten</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Tijd tussen de twee tijden: 8 uren 15 minuten</span></span>
         <span><span class="swatch b"></span><span id="legend-b">09:30 plus 2 uren 30 minuten: 12:00</span></span>
       </div>
       <div class="table-scroll">
@@ -155,7 +155,7 @@
           <tbody id="break-body">
             <tr><td>Tijd tussen de twee tijden (uw resultaat)</td><td class="num">8 uren 15 minuten</td></tr>
             <tr><td>09:30 plus 2 uren 30 minuten</td><td class="num">12:00</td></tr>
-            <tr><td>09:30 min 2 uur 30 minuten</td><td class="num">07:00</td></tr>
+            <tr><td>09:30 min 2 uren 30 minuten</td><td class="num">07:00</td></tr>
           </tbody>
         </table>
       </div>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Datum en tijd, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-tafel", "tests": [{"label": "Tijd tussen 09:30 en 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "toevoegen"}, "expect": "8 uren 15 minuten"}, {"label": "Nachtdienst: tijd tussen 22:00 en 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "toevoegen"}, "expect": "8 uren 30 minuten"}, {"label": "Dezelfde tijd twee keer: 12:00 tot 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "aftrekken"}, "expect": "0 uren 0 minuten"}, {"label": "Lege invoer: het starttijdvak is leeg gelaten", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "toevoegen"}, "expect_state": "leeg", "expect_text": "Staat: leeg"}, {"label": "Buiten bereik: 75 minuten om op te tellen", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "toevoegen"}, "expect_state": "ongeldig", "expect_text": "Minuten boven 59, geen resultaat"}], "fields": ["begin", "einde", "uur", "minuten", "richting"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-tafel", "tests": [{"label": "Tijd tussen 09:30 en 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect": "8 uren 15 minuten"}, {"label": "Nachtdienst: tijd tussen 22:00 en 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "add"}, "expect": "8 uren 30 minuten"}, {"label": "Dezelfde tijd twee keer: 12:00 tot 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 uren 0 minuten"}, {"label": "Lege invoer: het starttijdvak is leeg gelaten", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect_state": "empty", "expect_text": "Staat: leeg"}, {"label": "Buiten bereik: 75 minuten om op te tellen", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "add"}, "expect_state": "invalid", "expect_text": "Minuten boven 59, geen resultaat"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

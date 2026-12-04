@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificat ✓</div>
         <div class="result-label">Rezultat</div>
         <div class="result" id="result">$5,020.00</div>
-        <div class="result-sentence" id="sentence">Impozitul tău federal pe venit este de $5,020.00 pe an pe un salariu de $60,000.00, după deducerea standard de $16,100.00. Impozitul de stat și FICA nu sunt incluse.</div>
+        <div class="result-sentence" id="sentence">Impozitul tău federal pe venit este $5,020.00 pe an pe un salariu de $60,000.00, după $16,100.00 deducerea standard. Impozitul de stat și FICA nu sunt incluse.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,7 +134,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Rezultatul tău, desenat</h2>
       <p>Această bară și acest tabel sunt desenate din numerele pe care le-ai tastat de mai sus. Schimbă un număr și se schimbă odată cu el.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bară care arată impozitul federal pe venit $5,020.00 din salariul $60,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Bară care arată impozitul federal pe venit $5,020.00 din salariu $60,000.00">
         <div class="seg-a" style="width:8.37%"></div>
         <div class="seg-b"></div>
       </div>
@@ -151,7 +151,7 @@
             <tr><td>Venitul impozabil</td><td class="num">$43,900.00</td></tr>
             <tr><td>Impozitul federal pe venit (rezultatul tău)</td><td class="num">$5,020.00</td></tr>
             <tr><td>Impozitul federal pe lună</td><td class="num">$418.33</td></tr>
-            <tr><td>Cota efectivă de impozit</td><td class="num">8.37%</td></tr>
+            <tr><td>Rata efectivă de impozit</td><td class="num">8.37%</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Salariu și impozite, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "Impozit federal: persoană singură pe $60,000 în 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "Impozit federal: persoană singură pe $30,000 în 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "Impozit federal: căsătoriți care declară împreună pe $100,000 în 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "Intrare goală: caseta salariului lăsată goală", "inputs": {"salary": "", "status": "single"}, "expect_state": "gol", "expect_text": "Statul: gol"}, {"label": "Valoare foarte mare: declarant singur pe $999,999,999,999 în 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["salariu", "status"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "Impozit federal: persoană singură pe $60,000 în 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "Impozit federal: persoană singură pe $30,000 în 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "Impozit federal: căsătoriți care declară împreună pe $100,000 în 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "Intrare goală: caseta salariului lăsată goală", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "Statul: gol"}, {"label": "Valoare foarte mare: declarant singur pe $999,999,999,999 în 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

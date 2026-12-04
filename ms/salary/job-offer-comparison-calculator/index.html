@@ -145,7 +145,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Keputusan anda, dilukis</h2>
       <p>Bar dan jadual ini dilukis daripada nombor yang anda taip di atas. Ubah nombor dan ia berubah bersamanya.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar menunjukkan tawaran yang lebih baik daripada dua jumlah itu">
+      <div class="bar" role="img" id="bar" aria-label="Bar menunjukkan tawaran yang lebih baik daripada kedua-dua jumlah">
         <div class="seg-a" style="width:51.08%"></div>
         <div class="seg-b"></div>
       </div>
@@ -163,7 +163,7 @@
             <tr><td>Tawaran B: gaji</td><td class="num">$58,000.00</td></tr>
             <tr><td>Tawaran B: bonus + faedah</td><td class="num">$13,000.00</td></tr>
             <tr><td>Jumlah Tawaran B</td><td class="num">$71,000.00</td></tr>
-            <tr><td>Perbezaan</td><td class="num">$3,000.00</td></tr>
+            <tr><td>Difference</td><td class="num">$3,000.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -245,7 +245,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Gaji dan Cukai, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "job-offer-comparison", "chart": "bar-table", "tests": [{"label": "Tawaran A $68,000 lawan Tawaran B $71,000", "inputs": {"a_salary": "60000", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect": "Tawaran B lebih baik sebanyak $3,000.00"}, {"label": "Tawaran A menang: $70,000 lawan $60,000", "inputs": {"a_salary": "70000", "a_bonus": "0", "a_benefits": "0", "b_salary": "60000", "b_bonus": "0", "b_benefits": "0"}, "expect": "Tawaran A lebih baik sebanyak $10,000.00"}, {"label": "Kedua-dua tawaran sama pada $50,000", "inputs": {"a_salary": "50000", "a_bonus": "0", "a_benefits": "0", "b_salary": "45000", "b_bonus": "5000", "b_benefits": "0"}, "expect": "Kedua-dua tawaran sama: $50,000.00 setiap satu."}, {"label": "Input kosong: gaji Tawaran A dibiarkan kosong", "inputs": {"a_salary": "", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect_state": "kosong", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Nilai sangat besar: kedua-dua tawaran hampir satu trilion", "inputs": {"a_salary": "999999999999", "a_bonus": "0", "a_benefits": "0", "b_salary": "999999999998", "b_bonus": "0", "b_benefits": "0"}, "expect": "Tawaran A lebih baik sebanyak $1.00"}], "fields": ["a_salary", "a_bonus", "a_benefits", "b_salary", "b_bonus", "b_benefits"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "job-offer-comparison", "chart": "bar-table", "tests": [{"label": "Tawaran A $68,000 lawan Tawaran B $71,000", "inputs": {"a_salary": "60000", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect": "Tawaran B lebih baik sebanyak $3,000.00"}, {"label": "Tawaran A menang: $70,000 lawan $60,000", "inputs": {"a_salary": "70000", "a_bonus": "0", "a_benefits": "0", "b_salary": "60000", "b_bonus": "0", "b_benefits": "0"}, "expect": "Tawaran A lebih baik sebanyak $10,000.00"}, {"label": "Kedua-dua tawaran sama pada $50,000", "inputs": {"a_salary": "50000", "a_bonus": "0", "a_benefits": "0", "b_salary": "45000", "b_bonus": "5000", "b_benefits": "0"}, "expect": "Kedua-dua tawaran sama: $50,000.00 setiap satu."}, {"label": "Input kosong: gaji Tawaran A dibiarkan kosong", "inputs": {"a_salary": "", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect_state": "empty", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Nilai sangat besar: kedua-dua tawaran hampir satu trilion", "inputs": {"a_salary": "999999999999", "a_bonus": "0", "a_benefits": "0", "b_salary": "999999999998", "b_bonus": "0", "b_benefits": "0"}, "expect": "Tawaran A lebih baik sebanyak $1.00"}], "fields": ["a_salary", "a_bonus", "a_benefits", "b_salary", "b_bonus", "b_benefits"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

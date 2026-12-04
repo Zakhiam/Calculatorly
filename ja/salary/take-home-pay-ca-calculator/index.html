@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">C$56,677.45</div>
-        <div class="result-sentence" id="sentence">手取りは、年収C$70,000.00から連邦所得税、CPP、EIを引いた年C$56,677.45（月C$4,723.12）です。州税は含まれていません。ケベック州は対象外です。</div>
+        <div class="result-sentence" id="sentence">手取りは C$56,677.45 年間（C$4,723.12 か月） 給与 C$70,000.00 連邦所得税、CPP、EIの後。州税は含まれていません。ケベック州は対象外です。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,25 +130,25 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：給与C$70,000.00のうち手取りC$56,677.45">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：手取り C$56,677.45 給与から C$70,000.00">
         <div class="seg-a" style="width:80.97%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">手取り：C$56,677.45</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">連邦税、CPP、EIの差し引き：C$13,322.55</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">手取り： C$56,677.45</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">連邦税、CPP、EIの差し引き： C$13,322.55</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>総支給額</td><td class="num">C$70,000.00</td></tr>
+            <tr><td>総給与</td><td class="num">C$70,000.00</td></tr>
             <tr><td>連邦所得税</td><td class="num">−C$8,242.73</td></tr>
             <tr><td>CPP</td><td class="num">−C$3,956.75</td></tr>
-            <tr><td>CPP2（第2の追加拠出）</td><td class="num">−C$0.00</td></tr>
-            <tr><td>雇用保険（EI）</td><td class="num">−C$1,123.07</td></tr>
-            <tr><td>年間の手取り（あなたの結果）</td><td class="num">C$56,677.45</td></tr>
-            <tr><td>月々の手取り</td><td class="num">C$4,723.12</td></tr>
+            <tr><td>CPP2（2番目の追加拠出）</td><td class="num">−C$0.00</td></tr>
+            <tr><td>雇用保険 (EI)</td><td class="num">−C$1,123.07</td></tr>
+            <tr><td>年あたりの手取り（あなたの結果）</td><td class="num">C$56,677.45</td></tr>
+            <tr><td>月あたりの手取り</td><td class="num">C$4,723.12</td></tr>
           </tbody>
         </table>
       </div>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 給与と税金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "take-home-pay-ca", "chart": "bar-table", "tests": [{"label": "手取り：C$70,000（2026年）", "inputs": {"salary": "70000"}, "expect": "C$56,677.45"}, {"label": "手取り：C$40,000（2026年）", "inputs": {"salary": "40000"}, "expect": "C$33,879.53"}, {"label": "手取り：C$150,000（2026年、CPPとEIは上限）", "inputs": {"salary": "150000"}, "expect": "C$117,775.23"}, {"label": "空の入力：給与の欄が空欄です", "inputs": {"salary": ""}, "expect_state": "空", "expect_text": "州：空欄"}, {"label": "非常に大きな値：2026年のC$999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "C$670,000,022,329.82"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-ca", "chart": "bar-table", "tests": [{"label": "手取り：C$70,000（2026年）", "inputs": {"salary": "70000"}, "expect": "C$56,677.45"}, {"label": "手取り：C$40,000（2026年）", "inputs": {"salary": "40000"}, "expect": "C$33,879.53"}, {"label": "手取り：C$150,000（2026年、CPPとEIは上限）", "inputs": {"salary": "150000"}, "expect": "C$117,775.23"}, {"label": "空の入力：給与の欄が空欄です", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "州：空欄"}, {"label": "非常に大きな値：2026年のC$999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "C$670,000,022,329.82"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

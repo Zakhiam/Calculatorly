@@ -134,7 +134,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị số tiền tiết kiệm được trên số tiền hy sinh">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị khoản tiết kiệm trên số tiền hy sinh">
         <div class="seg-a" style="width:42%"></div>
         <div class="seg-b"></div>
       </div>
@@ -152,7 +152,7 @@
             <tr><td>Bảo hiểm Quốc gia sau</td><td class="num">£3,110.60</td></tr>
             <tr><td>Tổng đã tiết kiệm (kết quả của bạn)</td><td class="num">£2,100.00</td></tr>
             <tr><td>Lương thực nhận sau</td><td class="num">£42,457.40</td></tr>
-            <tr><td>Số tiền đóng vào lương hưu</td><td class="num">£5,000.00</td></tr>
+            <tr><td>Số tiền vào lương hưu</td><td class="num">£5,000.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Lương và thuế, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-uk", "chart": "bar-table", "tests": [{"label": "Lương £60,000, £5,000 đã hy sinh", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "Lương £40,000, £4,000 đã hy sinh", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "Lương £30,000, £2,000 đã hy sinh", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "Nhập trống: lương bị bỏ trống", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "trống", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Giá trị rất lớn: lương £999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["lương", "hy sinh"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-uk", "chart": "bar-table", "tests": [{"label": "Lương £60,000, £5,000 đã hy sinh", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "Lương £40,000, £4,000 đã hy sinh", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "Lương £30,000, £2,000 đã hy sinh", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "Nhập trống: lương bị bỏ trống", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "empty", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Giá trị rất lớn: lương £999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

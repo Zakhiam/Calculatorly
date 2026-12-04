@@ -145,8 +145,8 @@
             <tr><td>Mặt nạ mạng con</td><td class="num">255.255.255.0</td></tr>
             <tr><td>Địa chỉ mạng (kết quả của bạn)</td><td class="num">192.168.1.0/24</td></tr>
             <tr><td>Địa chỉ broadcast</td><td class="num">192.168.1.255</td></tr>
-            <tr><td>Máy chủ đầu tiên có thể dùng</td><td class="num">192.168.1.1</td></tr>
-            <tr><td>Máy chủ cuối cùng có thể dùng</td><td class="num">192.168.1.254</td></tr>
+            <tr><td>Máy chủ có thể dùng đầu tiên</td><td class="num">192.168.1.1</td></tr>
+            <tr><td>Máy chủ có thể dùng cuối cùng</td><td class="num">192.168.1.254</td></tr>
             <tr><td>Máy chủ có thể dùng</td><td class="num">254</td></tr>
           </tbody>
         </table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Hàng ngày, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "mạng con", "chart": "bar-table", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "Nhập trống: địa chỉ bị bỏ trống", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "trống", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Không phải địa chỉ hợp lệ: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "không hợp lệ", "expect_text": "Đó không phải địa chỉ IPv4 hợp lệ."}], "fields": ["ip", "tiền tố"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "subnet", "chart": "bar-table", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "Nhập trống: địa chỉ bị bỏ trống", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "empty", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Không phải địa chỉ hợp lệ: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "invalid", "expect_text": "Đó không phải địa chỉ IPv4 hợp lệ."}], "fields": ["ip", "prefix"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -286,7 +286,7 @@ function fmtDuration(mins) {
 var neg = mins < 0;
 var a = Math.abs(mins);
 var h = Math.floor(a / 60), mi = a % 60;
-var s = h + (h === 1 ? " 시간 " : " 시간 ") + mi + (mi === 1 ? " 분" : " 분");
+var s = h + (h === 1 ? "시간 " : "시간 ") + mi + (mi === 1 ? "분" : "분");
 return (neg ? "마이너스 " : "") + s;
 }
 

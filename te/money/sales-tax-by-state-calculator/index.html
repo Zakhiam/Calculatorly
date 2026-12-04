@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>తనిఖీ చేయబడింది ✓</div>
         <div class="result-label">ఫలితం</div>
         <div class="result" id="result">$7.25</div>
-        <div class="result-sentence" id="sentence">Californiaలో $100.00 కొనుగోలుపై base అమ్మకపు పన్ను $7.25, కాబట్టి మొత్తం $107.25. కౌంటీ, నగర పన్ను ఎక్కువ జోడించవచ్చు.</div>
+        <div class="result-sentence" id="sentence">పై ఒక $100.00 కొనుగోలు California base sales tax $7.25, కాబట్టి మొత్తం $107.25. County, city పన్ను మరింత జోడించవచ్చు.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,12 +129,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>మీ ఫలితం, గీయబడింది</h2>
       <p>ఈ బార్, పట్టిక మీరు పైన టైప్ చేసిన సంఖ్యల నుంచి గీయబడ్డాయి. సంఖ్యను మార్చండి, అవి దానితో మారుతాయి.</p>
-      <div class="bar" role="img" id="bar" aria-label="చెల్లించాల్సిన మొత్తంలో ప్రాథమిక అమ్మకపు పన్నును చూపే బార్">
+      <div class="bar" role="img" id="bar" aria-label="చెల్లించాల్సిన మొత్తంలో base sales taxను చూపే బార్">
         <div class="seg-a" style="width:6.76%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">ప్రాథమిక అమ్మకపు పన్ను: $7.25</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Base sales tax: $7.25</span></span>
         <span><span class="swatch b"></span><span id="legend-b">పన్నుకు ముందు ధర: $100.00</span></span>
       </div>
       <div class="table-scroll">
@@ -142,8 +142,8 @@
           <thead><tr><th scope="col">మీ మొత్తంలో భాగం</th><th scope="col" class="num">విలువ</th></tr></thead>
           <tbody id="break-body">
             <tr><td>పన్నుకు ముందు ధర</td><td class="num">$100.00</td></tr>
-            <tr><td>Californiaలో ప్రాథమిక రేటు</td><td class="num">7.250%</td></tr>
-            <tr><td>ప్రాథమిక అమ్మకపు పన్ను (మీ ఫలితం)</td><td class="num">$7.25</td></tr>
+            <tr><td>Base రేటు California</td><td class="num">7.250%</td></tr>
+            <tr><td>Base sales tax (మీ ఫలితం)</td><td class="num">$7.25</td></tr>
             <tr><td>చెల్లించాల్సిన మొత్తం</td><td class="num">$107.25</td></tr>
           </tbody>
         </table>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>ఈ టూల్ కోసం ప్రణాళిక:</strong> ఒక పేజీ మాత్రమే, Money hubలో, లైబ్రరీలు లేకుండా, సర్వర్ లేకుండా భాగస్వామ్య టెంప్లేట్ నుంచి నిర్మించబడింది. సర్వర్ అవసరమైన భద్రతా అంశాలు (login, database, password నియమాలు) N/A — ఇది లాగిన్ లేకుండా, నిల్వ చేసిన డేటా లేకుండా static పేజీ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "కాలిఫోర్నియాలో $100 (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "టెక్సాస్‌లో $200 (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "ఒరెగాన్‌లో $100 (అమ్మకపు పన్ను లేదు)", "inputs": {"price": "100", "state": "లేదా"}, "expect": "$0.00"}, {"label": "కెనడాలోని అంటారియోలో $100 (13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "ఖాళీ ఇన్‌పుట్: ధర ఖాళీగా వదిలేయబడింది", "inputs": {"price": "", "state": "ca"}, "expect_state": "empty", "expect_text": "Prompt సందేశం, ఫలితం లేదు, NaN లేదు"}], "fields": ["price", "state"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "కాలిఫోర్నియాలో $100 (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "టెక్సాస్‌లో $200 (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "ఒరెగాన్‌లో $100 (అమ్మకపు పన్ను లేదు)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "కెనడాలోని అంటారియోలో $100 (13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "ఖాళీ ఇన్‌పుట్: ధర ఖాళీగా వదిలేయబడింది", "inputs": {"price": "", "state": "ca"}, "expect_state": "empty", "expect_text": "Prompt సందేశం, ఫలితం లేదు, NaN లేదు"}], "fields": ["price", "state"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

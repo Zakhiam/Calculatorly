@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">$111.78</div>
-        <div class="result-sentence" id="sentence">할인 $10.00, 세금 $7.20, 팁 $14.58을 더한 총 금액은 $111.78입니다.</div>
+        <div class="result-sentence" id="sentence">이후 $10.00 할인, $7.20 세금과 $14.58 팁, 총액은 $111.78.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,12 +137,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="시작 가격 $100.00 대비 최종 총액 $111.78을 보여주는 막대">
+      <div class="bar" role="img" id="bar" aria-label="최종 합계를 표시하는 막대 $111.78 시작가 대비 $100.00">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">최종 총액: $111.78</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">최종 합계: $111.78</span></span>
         <span><span class="swatch b"></span><span id="legend-b">할인 전 가격: $100.00</span></span>
       </div>
       <div class="table-scroll">
@@ -152,8 +152,8 @@
             <tr><td>할인 전 가격</td><td class="num">$100.00</td></tr>
             <tr><td>할인(10.00%)</td><td class="num">−$10.00</td></tr>
             <tr><td>할인 후 가격</td><td class="num">$90.00</td></tr>
-            <tr><td>세금</td><td class="num">$7.20</td></tr>
-            <tr><td>팁</td><td class="num">$14.58</td></tr>
+            <tr><td>Tax</td><td class="num">$7.20</td></tr>
+            <tr><td>Tip</td><td class="num">$14.58</td></tr>
             <tr><td>최종 합계(결과)</td><td class="num">$111.78</td></tr>
           </tbody>
         </table>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Everyday 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "팁-세금-할인", "chart": "바", "tests": [{"label": "$100 + 10% 할인, 8% 세금, 15% 팁", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "할인 없이 $50, 세금 20%, 팁 10%", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "$80 25% 할인, 세금 없음, 팁 없음", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "빈 입력: 가격 상자가 비어 있습니다.", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 가격: $999,999,999,999(10%, 8%, 15% 포함)", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["가격", "할인", "세금", "팁"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "바", "tests": [{"label": "$100 + 10% 할인, 8% 세금, 15% 팁", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "할인 없이 $50, 세금 20%, 팁 10%", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "$80 25% 할인, 세금 없음, 팁 없음", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "빈 입력: 가격 상자가 비어 있습니다.", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 가격: $999,999,999,999(10%, 8%, 15% 포함)", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["price", "discount", "tax", "tip"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

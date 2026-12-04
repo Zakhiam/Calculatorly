@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">25.00</div>
-        <div class="result-sentence" id="sentence">Timeprisen din er 25.00 for en årslønn på 52,000.00 på 40 timer i uken i 52 uker i året, i din egen valuta.</div>
+        <div class="result-sentence" id="sentence">Timeprisen din er 25.00 for en årslønn på 52,000.00 kl 40 timer i uken for 52 uker i året, i din egen valuta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser timeprisen 25.00">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser timeprisen 25.00">
         <div class="seg-a" style="width:25%"></div>
         <div class="seg-b"></div>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i lønns- og skattehuben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "lønn til time", "chart": "bar-bord", "tests": [{"label": "Timepris: 52,000 i året, 40 timer i uken, 52 uker", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "Timepris: 60,000 i året, 37.5 timer i uken, 52 uker", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "Timepris: 30,000 i året, 20 timer i uken, 48 uker", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "Tom input: lønnsboksen stå tom", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "tømme", "expect_text": "Tilstand: tom"}, {"label": "Null timer: 52,000 i året med 0 timer i uken", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "ugyldig", "expect_text": "Timer kan ikke være null, ingen resultater"}], "fields": ["lønn", "timer", "uker"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "bar-bord", "tests": [{"label": "Timepris: 52,000 i året, 40 timer i uken, 52 uker", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "Timepris: 60,000 i året, 37.5 timer i uken, 52 uker", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "Timepris: 30,000 i året, 20 timer i uken, 48 uker", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "Tom input: lønnsboksen stå tom", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "empty", "expect_text": "Tilstand: tom"}, {"label": "Null timer: 52,000 i året med 0 timer i uken", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "invalid", "expect_text": "Timer kan ikke være null, ingen resultater"}], "fields": ["salary", "hours", "weeks"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

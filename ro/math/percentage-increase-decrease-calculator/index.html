@@ -130,22 +130,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Rezultatul tău, desenat</h2>
       <p>Această bară și acest tabel sunt desenate din numerele pe care le-ai tastat de mai sus. Schimbă un număr și se schimbă odată cu el.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bară care arată valoarea nouă 100.00 față de valoarea veche 80.00">
+      <div class="bar" role="img" id="bar" aria-label="Bară care arată noua valoare 100.00 față de vechea valoare 80.00">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Valoarea nouă: 100.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Noua valoare: 100.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Măsurat față de cea mai mare dintre cele două valori</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partea din suma ta</th><th scope="col" class="num">Valoare</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Valoarea veche</td><td class="num">80.00</td></tr>
-            <tr><td>Valoarea nouă</td><td class="num">100.00</td></tr>
+            <tr><td>Vechea valoare</td><td class="num">80.00</td></tr>
+            <tr><td>Noua valoare</td><td class="num">100.00</td></tr>
             <tr><td>Diferența (100.00 − 80.00)</td><td class="num">20.00</td></tr>
-            <tr><td>Modificarea (rezultatul tău)</td><td class="num">+25.00%</td></tr>
+            <tr><td>Restul (rezultatul tău)</td><td class="num">+25.00%</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Matematică, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "percentage-increase-decrease", "chart": "modificare", "tests": [{"label": "Modificarea de la 80 la 100", "a": "80", "b": "100", "expect": "+25.00% creștere"}, {"label": "Modificarea de la 100 la 80", "a": "100", "b": "80", "expect": "-20.00% scădere"}, {"label": "Verificare fără schimbare: de la 60 la 60", "a": "60", "b": "60", "expect": "+0.00% fără modificare"}, {"label": "Verificare zero: schimbarea de la 0 la 50", "a": "0", "b": "50", "expect_state": "zero", "expect_text": "Mesaj clar „nu se poate împărți la zero”"}, {"label": "Intrare goală: caseta valorii vechi lăsată goală", "a": "", "b": "100", "expect_state": "gol", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}], "fields": ["a", "b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "percentage-increase-decrease", "chart": "modificare", "tests": [{"label": "Modificarea de la 80 la 100", "a": "80", "b": "100", "expect": "+25.00% creștere"}, {"label": "Modificarea de la 100 la 80", "a": "100", "b": "80", "expect": "-20.00% scădere"}, {"label": "Verificare fără schimbare: de la 60 la 60", "a": "60", "b": "60", "expect": "+0.00% fără schimbare"}, {"label": "Verificare zero: schimbarea de la 0 la 50", "a": "0", "b": "50", "expect_state": "zero", "expect_text": "Mesaj clar „nu se poate împărți la zero”"}, {"label": "Intrare goală: caseta valorii vechi lăsată goală", "a": "", "b": "100", "expect_state": "empty", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}], "fields": ["a", "b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>తనిఖీ చేయబడింది ✓</div>
         <div class="result-label">ఫలితం</div>
         <div class="result" id="result">1.0000</div>
-        <div class="result-sentence" id="sentence">75.00 సగటు, 10.00 ప్రామాణిక విచలనంతో 85.00 విలువకు z-score 1.0000.</div>
+        <div class="result-sentence" id="sentence">విలువ 85.00 meanతో 75.00 మరియు standard deviation 10.00 కు z-score ఉంది 1.0000.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -139,16 +139,16 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Z-score: 1.0000</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">-3 నుంచి +3 వరకు స్కేల్‌పై చూపబడింది</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">-3 నుంచి +3 స్కేల్‌పై చూపబడింది</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">మీ మొత్తంలో భాగం</th><th scope="col" class="num">విలువ</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>విలువ</td><td class="num">85.00</td></tr>
-            <tr><td>సగటు</td><td class="num">75.00</td></tr>
+            <tr><td>Value</td><td class="num">85.00</td></tr>
+            <tr><td>Mean</td><td class="num">75.00</td></tr>
             <tr><td>Standard deviation</td><td class="num">10.00</td></tr>
-            <tr><td>సగటు నుంచి తేడా</td><td class="num">10.00</td></tr>
+            <tr><td>mean నుంచి తేడా</td><td class="num">10.00</td></tr>
             <tr><td>Z-score</td><td class="num">1.0000</td></tr>
           </tbody>
         </table>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>ఈ టూల్ కోసం ప్రణాళిక:</strong> ఒక పేజీ మాత్రమే, Math hubలో, లైబ్రరీలు లేకుండా, సర్వర్ లేకుండా భాగస్వామ్య టెంప్లేట్ నుంచి నిర్మించబడింది. సర్వర్ అవసరమైన భద్రతా అంశాలు (login, database, password నియమాలు) N/A — ఇది లాగిన్ లేకుండా, నిల్వ చేసిన డేటా లేకుండా static పేజీ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "z-score", "chart": "z-score", "tests": [{"label": "విలువ 85, mean 75, standard deviation 10", "inputs": {"v": "85", "m": "75", "s": "10"}, "expect": "1.0000"}, {"label": "సగటు కంటే తక్కువ: విలువ 70, సగటు 75, ప్రామాణిక విచలనం 10", "inputs": {"v": "70", "m": "75", "s": "10"}, "expect": "-0.5000"}, {"label": "సగటు వద్ద: విలువ 75, సగటు 75, ప్రామాణిక విచలనం 10", "inputs": {"v": "75", "m": "75", "s": "10"}, "expect": "0.0000"}, {"label": "విలువ 100, mean 80, standard deviation 5", "inputs": {"v": "100", "m": "80", "s": "5"}, "expect": "4.0000"}, {"label": "సున్నా తనిఖీ: standard deviation సున్నా", "inputs": {"v": "50", "m": "50", "s": "0"}, "expect_state": "సున్నా", "expect_text": "స్పష్టమైన సందేశం: సున్నాతో భాగించలేరు"}], "fields": ["v", "m", "s"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "z-score", "chart": "z-score", "tests": [{"label": "విలువ 85, mean 75, standard deviation 10", "inputs": {"v": "85", "m": "75", "s": "10"}, "expect": "1.0000"}, {"label": "సగటు కంటే తక్కువ: విలువ 70, సగటు 75, ప్రామాణిక విచలనం 10", "inputs": {"v": "70", "m": "75", "s": "10"}, "expect": "-0.5000"}, {"label": "సగటు వద్ద: విలువ 75, సగటు 75, ప్రామాణిక విచలనం 10", "inputs": {"v": "75", "m": "75", "s": "10"}, "expect": "0.0000"}, {"label": "విలువ 100, mean 80, standard deviation 5", "inputs": {"v": "100", "m": "80", "s": "5"}, "expect": "4.0000"}, {"label": "సున్నా తనిఖీ: standard deviation సున్నా", "inputs": {"v": "50", "m": "50", "s": "0"}, "expect_state": "zero", "expect_text": "స్పష్టమైన సందేశం: సున్నాతో భాగించలేరు"}], "fields": ["v", "m", "s"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

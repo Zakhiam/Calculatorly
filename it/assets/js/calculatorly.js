@@ -132,11 +132,11 @@ message: "\u201C" + spec.label + "\u201D is not a number. Type digits only, for 
 if (Math.abs(v) > LIMIT) return { ok: false, state: "limit" };
 if (spec.min !== undefined && v < spec.min) {
 return { ok: false, state: "invalid",
-message: "\u201C" + spec.label + "\u201D cannot be below " + fmtNum(spec.min, 2) + "  . Per favore inserisci un numero più grande." };
+message: "\u201C" + spec.label + "\u201D cannot be below " + fmtNum(spec.min, 2) + ". Per favore inserisci un numero più grande." };
 }
 if (spec.max !== undefined && v > spec.max) {
 return { ok: false, state: "invalid",
-message: "\u201C" + spec.label + "\u201D cannot be above " + fmtNum(spec.max, 2) + "  . Per favore inserisci un numero più piccolo." };
+message: "\u201C" + spec.label + "\u201D cannot be above " + fmtNum(spec.max, 2) + ". Per favore inserisci un numero più piccolo." };
 }
 if (spec.allowZero === false && v === 0) {
 return { ok: false, state: "invalid",
@@ -286,7 +286,7 @@ function fmtDuration(mins) {
 var neg = mins < 0;
 var a = Math.abs(mins);
 var h = Math.floor(a / 60), mi = a % 60;
-var s = h + (h === 1 ? "  ora " : "  ore ") + mi + (mi === 1 ? "  minuto" : "  minuti");
+var s = h + (h === 1 ? " ora " : " ore ") + mi + (mi === 1 ? " minuto" : " minuti");
 return (neg ? "meno " : "") + s;
 }
 
@@ -321,12 +321,12 @@ var label = o.label || "Questo numero";
 var s = (raw === null || raw === undefined) ? "" : String(raw).trim();
 if (s === "") return { ok: false, state: "empty" };
 var value = Number(s);
-if (!isFinite(value)) return { ok: false, state: "invalid", message: label + "  deve essere un numero. Digita solo cifre, per esempio 100." };
+if (!isFinite(value)) return { ok: false, state: "invalid", message: label + " deve essere un numero. Digita solo cifre, per esempio 100." };
 if (Math.abs(value) > LIMIT) return { ok: false, state: "limit" };
 var min = (typeof o.min === "number") ? o.min : 0;
 var max = (typeof o.max === "number") ? o.max : LIMIT;
-if (value < min) return { ok: false, state: "invalid", message: label + "  non può essere inferiore a " + fmtNum(min, 2) + "." };
-if (value > max) return { ok: false, state: "invalid", message: label + "  non può essere superiore a " + fmtNum(max, 2) + "." };
+if (value < min) return { ok: false, state: "invalid", message: label + " non può essere inferiore a " + fmtNum(min, 2) + "." };
+if (value > max) return { ok: false, state: "invalid", message: label + " non può essere superiore a " + fmtNum(max, 2) + "." };
 return { ok: true, value: value };
 }
 
@@ -519,12 +519,12 @@ return { months: months, interest: interest };
 function crackTimeText(sec) {
 if (!isFinite(sec)) return "Più lungo dell'età dell'universo";
 if (sec < 1) return "Meno di un secondo";
-if (sec < 60) return "Circa " + wholeHalfUp(sec) + "  secondi";
-if (sec < 3600) return "Circa " + wholeHalfUp(sec / 60) + "  minuti";
-if (sec < 86400) return "Circa " + wholeHalfUp(sec / 3600) + "  ore";
-if (sec < 31557600) return "Circa " + wholeHalfUp(sec / 86400) + "  giorni";
-if (sec < 31557600 * 100) return "Circa " + wholeHalfUp(sec / 31557600) + "  anni";
-return "Circa " + fmtNum(sec / 31557600, 0) + "  anni";
+if (sec < 60) return "Circa " + wholeHalfUp(sec) + " secondi";
+if (sec < 3600) return "Circa " + wholeHalfUp(sec / 60) + " minuti";
+if (sec < 86400) return "Circa " + wholeHalfUp(sec / 3600) + " ore";
+if (sec < 31557600) return "Circa " + wholeHalfUp(sec / 86400) + " giorni";
+if (sec < 31557600 * 100) return "Circa " + wholeHalfUp(sec / 31557600) + " anni";
+return "Circa " + fmtNum(sec / 31557600, 0) + " anni";
 }
 
 function ipText(v) {
@@ -997,7 +997,7 @@ if (ok) passed++;
 });
 var summary = document.getElementById("test-summary");
 if (summary) {
-summary.textContent = "Risultato del test live su questo caricamento: " + passed + "  di " + tests.length + "  test superati" +
+summary.textContent = "Risultato del test live su questo caricamento: " + passed + " di " + tests.length + " test superati" +
 (passed === tests.length ? " \u2014 all Pass." : " \u2014 see the Fail rows above; this page is not finished until every row passes.");
 }
 }
@@ -1031,7 +1031,7 @@ var anyVisible = sec.querySelectorAll("[data-tool-item]:not([hidden])").length >
 sec.hidden = q ? !anyVisible : false;
 });
 if (countEl) {
-countEl.textContent = q ? (shown + (shown === 1 ? "  strumento corrisponde " : "  strumenti corrispondono ") + "\u201C" + input.value.trim() + "\u201D.") : "";
+countEl.textContent = q ? (shown + (shown === 1 ? " strumento corrisponde " : " strumenti corrispondono ") + "\u201C" + input.value.trim() + "\u201D.") : "";
 }
 return shown;
 }

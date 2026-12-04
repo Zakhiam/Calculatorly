@@ -84,8 +84,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>जाँचा गया ✓</div>
         <div class="result-label">परिणाम</div>
-        <div class="result" id="result">ज़रूरतें $2,000.00, इच्छाएँ $1,200.00, बचत $800.00</div>
-        <div class="result-sentence" id="sentence">टैक्स के बाद $4,000.00 प्रति माह से 50% ज़रूरतों के लिए, 30% चाहतों के लिए और 20% बचत के लिए।</div>
+        <div class="result" id="result">ज़रूरतें $2,000.00, चाहत $1,200.00, बचत $800.00</div>
+        <div class="result-sentence" id="sentence">50% ज़रूरतों के लिए, 30% चाहतों के लिए और 20% बचत के लिए, $4,000.00 कर के बाद प्रति माह।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -125,21 +125,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>आपका परिणाम, चित्र में</h2>
       <p>यह बार और तालिका ऊपर डाली गई संख्याओं से बनाई गई हैं। कोई संख्या बदलें और वे उसके साथ बदल जाएँगी।</p>
-      <div class="bar" role="img" id="bar" aria-label="बार आय के 50% पर ज़रूरतें दिखाता है">
+      <div class="bar" role="img" id="bar" aria-label="आय के 50% पर ज़रूरतें दिखाता बार">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">ज़रूरतें (50%): $2,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">इच्छाएँ (30%) और बचत (20%): $2,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">चाहतें (30%) और बचत (20%): $2,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">आपके हिसाब का हिस्सा</th><th scope="col" class="num">मान</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>टैक्स के बाद मासिक आय</td><td class="num">$4,000.00</td></tr>
+            <tr><td>कर के बाद मासिक आय</td><td class="num">$4,000.00</td></tr>
             <tr><td>ज़रूरतें (50%)</td><td class="num">$2,000.00</td></tr>
-            <tr><td>इच्छाएँ (30%)</td><td class="num">$1,200.00</td></tr>
+            <tr><td>चाहतें (30%)</td><td class="num">$1,200.00</td></tr>
             <tr><td>बचत (20%)</td><td class="num">$800.00</td></tr>
           </tbody>
         </table>
@@ -222,7 +222,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>इस टूल की योजना:</strong> सिर्फ़ एक पेज, पैसा हब में, साझा टेम्पलेट से बनाया गया, बिना लाइब्रेरी और बिना सर्वर। सुरक्षा चीज़ें जिनके लिए सर्वर चाहिए (लॉगिन, डेटाबेस, पासवर्ड नियम) N/A हैं — यह बिना लॉगिन और बिना सहेजे डेटा वाला स्थिर पेज है।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "बार", "tests": [{"label": "टैक्स के बाद मासिक आय $4,000", "inputs": {"income": "4000"}, "expect": "ज़रूरतें $2,000.00, इच्छाएँ $1,200.00, बचत $800.00"}, {"label": "टैक्स के बाद मासिक आय $3,000", "inputs": {"income": "3000"}, "expect": "ज़रूरतें $1,500.00, इच्छाएँ $900.00, बचत $600.00"}, {"label": "शून्य आय: प्रति माह $0", "inputs": {"income": "0"}, "expect": "ज़रूरतें $0.00, इच्छाएँ $0.00, बचत $0.00"}, {"label": "खाली इनपुट: आय बॉक्स खाली छोड़ा गया", "inputs": {"income": ""}, "expect_state": "empty", "expect_text": "प्रॉम्प्ट संदेश, कोई परिणाम नहीं, कोई NaN नहीं"}, {"label": "बहुत बड़ी आय: प्रति माह $999,999,999,999", "inputs": {"income": "999999999999"}, "expect": "ज़रूरतें $499,999,999,999.50, इच्छाएँ $299,999,999,999.70, बचत $199,999,999,999.80"}], "fields": ["income"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "बार", "tests": [{"label": "टैक्स के बाद मासिक आय $4,000", "inputs": {"income": "4000"}, "expect": "ज़रूरतें $2,000.00, चाहत $1,200.00, बचत $800.00"}, {"label": "टैक्स के बाद मासिक आय $3,000", "inputs": {"income": "3000"}, "expect": "ज़रूरतें $1,500.00, चाहत $900.00, बचत $600.00"}, {"label": "शून्य आय: प्रति माह $0", "inputs": {"income": "0"}, "expect": "ज़रूरतें $0.00, चाहत $0.00, बचत $0.00"}, {"label": "खाली इनपुट: आय बॉक्स खाली छोड़ा गया", "inputs": {"income": ""}, "expect_state": "empty", "expect_text": "प्रॉम्प्ट संदेश, कोई परिणाम नहीं, कोई NaN नहीं"}, {"label": "बहुत बड़ी आय: प्रति माह $999,999,999,999", "inputs": {"income": "999999999999"}, "expect": "ज़रूरतें $499,999,999,999.50, चाहत $299,999,999,999.70, बचत $199,999,999,999.80"}], "fields": ["income"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

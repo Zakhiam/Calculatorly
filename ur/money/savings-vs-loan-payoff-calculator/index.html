@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
-        <div class="result" id="result">قرض کی ادائیگی $383.77 کے ذریعے جیت جاتی ہے۔</div>
-        <div class="result-sentence" id="sentence">12 مہینوں میں، قرض کی ادائیگی سے سود میں $495.00 کی بچت ہوتی ہے اور بچت کرنے سے سود میں $111.23 حاصل ہوتا ہے۔</div>
+        <div class="result" id="result">قرض کی ادائیگی $383.77 سے جیت جاتی ہے۔</div>
+        <div class="result-sentence" id="sentence">ختم 12 مہینوں، قرض کی ادائیگی سے بچت ہوتی ہے۔ $495.00 سود اور بچت کی آمدنی میں $111.23 سود میں</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,8 +142,8 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">قرض کا سود بچ گیا: $495.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">بچت کا سود حاصل کیا گیا: $111.23</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">قرض کی سود بچ گئی: $495.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">بچت سے حاصل کردہ سود: $111.23</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -153,7 +153,7 @@
             <tr><td>مہینوں کا موازنہ</td><td class="num">12</td></tr>
             <tr><td>قرض کا سود بچ گیا۔</td><td class="num">$495.00</td></tr>
             <tr><td>بچت پر سود حاصل ہوا۔</td><td class="num">$111.23</td></tr>
-            <tr><td>فاتح (آپ کا نتیجہ)</td><td class="num">قرض کی ادائیگی $383.77 کے ذریعے جیت جاتی ہے۔</td></tr>
+            <tr><td>فاتح (آپ کا نتیجہ)</td><td class="num">قرض کی ادائیگی $383.77 سے جیت جاتی ہے۔</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، منی ہب میں، بغیر کسی لائبریری اور سرور کے مشترکہ ٹیمپلیٹ سے بنایا گیا ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "بچت بمقابلہ قرض کی ادائیگی", "chart": "بار ٹیبل", "tests": [{"label": "$500 ایک ماہ، قرض 18%، بچت 4%، 12 ماہ", "inputs": {"amount": "500", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "قرض کی ادائیگی $383.77 کے ذریعے جیت جاتی ہے۔"}, {"label": "$500 ایک ماہ، قرض 5%، بچت 4%، 12 ماہ", "inputs": {"amount": "500", "loan_rate": "5", "savings_rate": "4", "months": "12"}, "expect": "قرض کی ادائیگی $26.27 کے ذریعے جیت جاتی ہے۔"}, {"label": "$500 ایک ماہ، قرض 3%، بچت 5%، 12 ماہ", "inputs": {"amount": "500", "loan_rate": "3", "savings_rate": "5", "months": "12"}, "expect": "$56.93 کے ذریعے جیتنے کی بچت"}, {"label": "خالی ان پٹ: ماہانہ رقم خالی رہ گئی۔", "inputs": {"amount": "", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect_state": "خالی", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑی قیمت: $999,999,999,999 ایک ماہ", "inputs": {"amount": "999999999999", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "قرض کی ادائیگی $767,537,124,062.05 کے ذریعے جیت جاتی ہے۔"}], "fields": ["رقم", "قرض_کی شرح", "بچت_کی شرح", "مہینے"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "savings-vs-loan-payoff", "chart": "بار ٹیبل", "tests": [{"label": "$500 ایک ماہ، قرض 18%، بچت 4%، 12 ماہ", "inputs": {"amount": "500", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "قرض کی ادائیگی $383.77 سے جیت جاتی ہے۔"}, {"label": "$500 ایک ماہ، قرض 5%، بچت 4%، 12 ماہ", "inputs": {"amount": "500", "loan_rate": "5", "savings_rate": "4", "months": "12"}, "expect": "قرض کی ادائیگی $26.27 سے جیت جاتی ہے۔"}, {"label": "$500 ایک ماہ، قرض 3%، بچت 5%، 12 ماہ", "inputs": {"amount": "500", "loan_rate": "3", "savings_rate": "5", "months": "12"}, "expect": "بچت $56.93 سے جیت جاتی ہے۔"}, {"label": "خالی ان پٹ: ماہانہ رقم خالی رہ گئی۔", "inputs": {"amount": "", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect_state": "empty", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑی قیمت: $999,999,999,999 ایک ماہ", "inputs": {"amount": "999999999999", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "قرض کی ادائیگی $767,537,124,062.05 سے جیت جاتی ہے۔"}], "fields": ["amount", "loan_rate", "savings_rate", "months"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">12.50 jours</div>
-        <div class="result-sentence" id="sentence">Avec 130.00 jours de travail sur 260.00 effectués, vous avez gagné 12.50 jours de votre allocation de 25.00 jours.</div>
+        <div class="result-sentence" id="sentence">Avec 130.00 de 260.00 jours ouvrés effectués, vous avez gagné 12.50 jours de vos 25.00 jour(s) de congé.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Votre résultat, en graphique</h2>
       <p>Cette barre et ce tableau sont établis à partir des chiffres que vous avez saisis ci-dessus. Changez un chiffre et ils changent avec lui.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barre montrant les jours gagnés sur l&amp;#x27;allocation annuelle">
+      <div class="bar" role="img" id="bar" aria-label="Barre montrant les jours gagnés sur le congé annuel">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Jours acquis : 12.50</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Jours restant à acquérir : 12.50</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Jours gagnés : 12.50</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Jours encore à gagner : 12.50</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Allocation annuelle</td><td class="num">25.00 jours</td></tr>
-            <tr><td>Jours de travail effectués</td><td class="num">130.00</td></tr>
-            <tr><td>Jours de travail dans l'année</td><td class="num">260.00</td></tr>
-            <tr><td>Jours acquis (votre résultat)</td><td class="num">12.50 jours</td></tr>
-            <tr><td>Jours restant à acquérir</td><td class="num">12.50 jours</td></tr>
+            <tr><td>Congé annuel</td><td class="num">25.00 jours</td></tr>
+            <tr><td>Jours ouvrés effectués</td><td class="num">130.00</td></tr>
+            <tr><td>Jours ouvrés dans l'année</td><td class="num">260.00</td></tr>
+            <tr><td>Jours gagnés (votre résultat)</td><td class="num">12.50 jours</td></tr>
+            <tr><td>Jours encore à gagner</td><td class="num">12.50 jours</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Salaire et impôt, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 jours, 130 jours sur 260 effectués", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 jours"}, {"label": "20 jours, 65 jours sur 260 effectués", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 jours"}, {"label": "28 jours, année complète effectuée", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 jours"}, {"label": "Saisie vide : allocation laissée vide", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Plus de jours travaillés que dans l'année", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "Plage", "expect_text": "Les jours travaillés ne peuvent pas dépasser les jours ouvrés de l'année."}], "fields": ["allocation", "travaillé", "year_days"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 jours, 130 jours sur 260 effectués", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 jours"}, {"label": "20 jours, 65 jours sur 260 effectués", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 jours"}, {"label": "28 jours, année complète effectuée", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 jours"}, {"label": "Saisie vide : allocation laissée vide", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Plus de jours travaillés que dans l'année", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "Les jours travaillés ne peuvent pas dépasser les jours ouvrés de l'année."}], "fields": ["allowance", "worked", "year_days"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

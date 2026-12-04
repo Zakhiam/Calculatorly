@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">23:15</div>
-        <div class="result-sentence" id="sentence">Om om 07:00 wakker te worden na 5 slaapcycli van 90 minuten, gaat u om 23:15 naar bed. Voor 6 cycli gaat u om 21:45 naar bed en voor 4 cycli om 00:45.</div>
+        <div class="result-sentence" id="sentence">Om wakker te worden om 07:00 na 5 slaapcycli van 90 minuten, ga naar bed om 23:15. Ga voor 6 cycli naar bed om 21:45, en voor 4 cycli om 00:45.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,13 +129,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk die 7.5 uren slaap toont buiten 9 uren">
+      <div class="bar" role="img" id="bar" aria-label="Balk met 7.5 uur slaap van 9 uur">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Beste bedtijd (5-cycli, 7.5-uren): 23:15</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">6-cycli (9-uren): 21:45 | 4-cycli (6-uren): 00:45</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Beste bedtijd (5 cycli, 7.5 uur): 23:15</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">6 cycli (9 uur): 21:45  |  4 cycli (6 uur): 00:45</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -143,9 +143,9 @@
           <tbody id="break-body">
             <tr><td>Wektijd</td><td class="num">07:00</td></tr>
             <tr><td>Minuten om in slaap te vallen</td><td class="num">15</td></tr>
-            <tr><td>Bedtijd voor 6-cycli (9-uren)</td><td class="num">21:45</td></tr>
-            <tr><td>Bedtijd voor 5-cycli (7.5-uren, uw resultaat)</td><td class="num">23:15</td></tr>
-            <tr><td>Bedtijd voor 4-cycli (6-uren)</td><td class="num">00:45</td></tr>
+            <tr><td>Bedtijd voor 6 cycli (9 uur)</td><td class="num">21:45</td></tr>
+            <tr><td>Bedtijd voor 5 cycli (7.5 uur, uw resultaat)</td><td class="num">23:15</td></tr>
+            <tr><td>Bedtijd voor 4 cycli (6 uur)</td><td class="num">00:45</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Gezondheid en fitness, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "slaap", "chart": "bar-tafel", "tests": [{"label": "Wakker worden 07:00, 15 minuten om in slaap te vallen", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Wakker worden 06:00, 30 minuten om in slaap te vallen", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Wakker worden 08:30, geen tijd om in slaap te vallen", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Lege invoer: wektijd blanco gelaten", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer grote waarde: 999 minuten om in slaap te vallen", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "bereik", "expect_text": "Het aantal minuten voordat u in slaap valt, moet tussen 0 en 120. liggen"}], "fields": ["wake", "in slaap vallen"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-tafel", "tests": [{"label": "Wakker worden 07:00, 15 minuten om in slaap te vallen", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Wakker worden 06:00, 30 minuten om in slaap te vallen", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Wakker worden 08:30, geen tijd om in slaap te vallen", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Lege invoer: wektijd blanco gelaten", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer grote waarde: 999 minuten om in slaap te vallen", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "Het aantal minuten voordat u in slaap valt, moet tussen 0 en 120. liggen"}], "fields": ["wake", "fall_asleep"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

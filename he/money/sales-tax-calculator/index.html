@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="פס המציג מס מכירה 8.00 מתוך סך 108.00">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג מס מכירה 8.00 מתוך הסכום הכולל 108.00">
         <div class="seg-a" style="width:7.41%"></div>
         <div class="seg-b"></div>
       </div>
@@ -144,7 +144,7 @@
             <tr><td>מחיר לפני מס</td><td class="num">100.00</td></tr>
             <tr><td>שיעור מס מכירה</td><td class="num">8.00%</td></tr>
             <tr><td>מס מכירה</td><td class="num">8.00</td></tr>
-            <tr><td>סכום לתשלום (התוצאה שלכם)</td><td class="num">108.00</td></tr>
+            <tr><td>סכום כולל לתשלום (התוצאה שלכם)</td><td class="num">108.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, ב-Money hub, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "מס מכירה", "chart": "בר-שולחן", "tests": [{"label": "מס מכירה: 8% על 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "מס מכירה: 20% על 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "ללא מס: 0% על 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "קלט ריק: תיבת המחיר נותרה ריקה", "inputs": {"price": "", "rate": "8"}, "expect_state": "ריק", "expect_text": "מצב: ריק"}, {"label": "דירוג מעל 100%: 150% על 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "לא בתוקף", "expect_text": "דרג מעל 100%, ללא תוצאה"}], "fields": ["מחיר", "קצב"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "בר-שולחן", "tests": [{"label": "מס מכירה: 8% על 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "מס מכירה: 20% על 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "ללא מס: 0% על 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "קלט ריק: תיבת המחיר נותרה ריקה", "inputs": {"price": "", "rate": "8"}, "expect_state": "empty", "expect_text": "מצב: ריק"}, {"label": "דירוג מעל 100%: 150% על 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "דרג מעל 100%, ללא תוצאה"}], "fields": ["price", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

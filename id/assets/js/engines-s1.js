@@ -1125,3 +1125,670 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+
+ENGINES["dividend"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "shares", label: "Jumlah saham", min: 0, allowZero: false }, { id: "price", label: "Harga saham", min: 0, allowZero: false }, { id: "div", label: "Dividen tahunan per saham", min: 0 }, { id: "divgrowth", label: "Pertumbuhan dividen per tahun", min: -90, max: 100 }, { id: "pricegrowth", label: "Pertumbuhan harga saham per tahun", min: -90, max: 100 }, { id: "years", label: "Tahun", min: 0, allowZero: false, max: 50 }, { id: "tax", label: "Tarif pajak dividen", min: 0, max: 100 }],
+          "Ketik saham, harga, dividen dan tahun dan proyeksi muncul di sini — tidak ada tombol untuk ditekan.");
+        if (!g.ok) return g;
+        var shares = g.values.shares, price = g.values.price, div = g.values.div;
+        var dg = g.values.divgrowth, pg = g.values.pricegrowth, years = g.values.years, tax = g.values.tax;
+        if (years !== Math.floor(years)) {
+          return { state: "invalid", message: "“Tahun” harus berupa angka bulat tahun, karena dividen di sini dibayar sekali setahun. Silakan masukkan angka bulat." };
+        }
+        var reinvest = (v.reinvest || "reinvest") !== "cash";
+        var startShares = shares, startPrice = price, startValue = shares * price;
+        var totalDiv = 0, finalYearDiv = 0, rows = [];
+        for (var y = 1; y <= years; y++) {
+          var gross = shares * div;
+          var net = gross * (1 - tax / 100);
+          totalDiv += net;
+          finalYearDiv = gross;
+          if (reinvest) shares += net / price;
+          rows.push({ year: y, gross: gross, net: net, sharesEnd: shares });
+          div *= (1 + dg / 100);
+          price *= (1 + pg / 100);
+        }
+        var endValue = shares * price;
+        var yoc = startValue > 0 ? finalYearDiv / startValue * 100 : 0;
+        return { state: "ok", value: endValue, startShares: startShares, startPrice: startPrice, startValue: startValue,
+                 endShares: shares, endPrice: price, totalDiv: totalDiv, finalYearDiv: finalYearDiv, yoc: yoc,
+                 years: years, reinvest: reinvest, tax: tax, rows: rows };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: fmtNum(r.startShares, 2) + " saham dibeli seharga " + fmtNum(r.startValue, 2) + " dapat bernilai " + fmtNum(r.value, 2) +
+            " dalam " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "tahun", "tahun") + ", membayar " + fmtNum(r.totalDiv, 2) +
+            " dalam dividen setelah pajak di sepanjang jalan, dalam mata uang Anda sendiri. Dividen dan harga adalah asumsi Anda sendiri, bukan janji."
+        });
+        var growth = r.value - r.startValue;
+        renderBar(ctx.bar, r.value > 0 ? Math.max(0, growth) / r.value * 100 : 0);
+        ctx.legendA.textContent = "Pertumbuhan nilai: " + fmtNum(growth, 2);
+        ctx.legendB.textContent = "Nilai awal: " + fmtNum(r.startValue, 2);
+        ctx.bar.setAttribute("aria-label", "Bilah menunjukkan pertumbuhan nilai " + fmtNum(growth, 2) + " dari nilai akhir " + fmtNum(r.value, 2));
+        var rows = [
+          ["Nilai awal (" + fmtNum(r.startShares, 2) + " saham pada " + fmtNum(r.startPrice, 2) + ")", fmtNum(r.startValue, 2)],
+          ["Total dividen yang diterima (setelah pajak)", fmtNum(r.totalDiv, 2)],
+          ["Saham di akhir", fmtNum(r.endShares, 2)],
+          ["Harga saham di akhir", fmtNum(r.endPrice, 2)],
+          ["Nilai portofolio akhir (hasil Anda)", fmtNum(r.value, 2)],
+          ["Pendapatan dividen di tahun terakhir (sebelum pajak)", fmtNum(r.finalYearDiv, 2)],
+          ["Hasil atas biaya (dividen tahun terakhir ÷ nilai awal)", fmtPct(r.yoc)]
+        ];
+        r.rows.forEach(function (row) {
+          rows.push(["Tahun " + row.year + " dividen (setelah pajak)", fmtNum(row.net, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-yield"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "div", label: "Dividen tahunan per saham", min: 0 }, { id: "price", label: "Harga saham", min: 0, allowZero: false }],
+          "Ketik dividen tahunan per saham dan harga saham dan hasil muncul di sini — tidak ada tombol untuk ditekan.");
+        if (!g.ok) return g;
+        var div = g.values.div, price = g.values.price;
+        var y = div / price * 100;
+        return { state: "ok", value: y, div: div, price: price, yearly100: div * 100, monthly100: div * 100 / 12 };
+      },
+      format: function (r) { return fmtPct(r.value); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtPct(r.value),
+          sentenceText: "Dividen sebesar " + fmtNum(r.div, 2) + " per tahun pada saham berharga " + fmtNum(r.price, 2) +
+            " adalah hasil dividen " + fmtPct(r.value) + ". Seratus saham akan membayar " + fmtNum(r.yearly100, 2) +
+            " per tahun, sekitar " + fmtNum(r.monthly100, 2) + " per bulan, dalam mata uang Anda sendiri."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 10 * 100)));
+        ctx.legendA.textContent = "Hasil dividen: " + fmtPct(r.value);
+        ctx.legendB.textContent = "Harga saham: " + fmtNum(r.price, 2);
+        ctx.bar.setAttribute("aria-label", "Bilah menunjukkan hasil dividen " + fmtPct(r.value) + " pada skala hingga 10%");
+        var rows = [
+          ["Dividen tahunan per saham", fmtNum(r.div, 2)],
+          ["Harga saham", fmtNum(r.price, 2)],
+          ["Hasil dividen (hasil Anda)", fmtPct(r.value)],
+          ["Dividen tahunan dari 100 saham", fmtNum(r.yearly100, 2)],
+          ["Rata-rata pendapatan bulanan dari 100 saham", fmtNum(r.monthly100, 2)]
+        ];
+        [2, 4, 6, 8, 10].forEach(function (target) {
+          rows.push(["Dividen per saham yang dibutuhkan untuk hasil " + target + "% pada harga ini", fmtNum(r.price * target / 100, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-tax"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "amount", label: "Jumlah dividen", min: 0, allowZero: false }],
+          "Ketik jumlah dividen dan pilih negara dan tarif, dan pajak muncul di sini — tidak ada tombol untuk ditekan.");
+        if (!g.ok) return g;
+        var amount = g.values.amount;
+        var country = (v.country || "us") === "ca" ? "ca" : "us";
+        if (country === "us") {
+          var rate = Number(v.usrate) || 0;
+          var qualified = (v.ustype || "qualified") !== "nonqualified";
+          var base = amount * rate / 100;
+          var niit = (v.niit || "no") === "yes" ? amount * 0.038 : 0;
+          var tax = base + niit;
+          return { state: "ok", value: tax, country: country, amount: amount, tax: tax, after: amount - tax,
+                   rate: rate, qualified: qualified, niit: niit };
+        }
+        var eligible = String(v.catype || "eligible") !== "noneligible";
+        var crate = Number(v.carate) || 0;
+        var factor = eligible ? 1.38 : 1.15;
+        var taxable = amount * factor;
+        var fed = taxable * crate / 100;
+        var credit = taxable * (eligible ? 0.150198 : 0.090301);
+        var net = Math.max(0, fed - credit);
+        return { state: "ok", value: net, country: country, amount: amount, tax: net, after: amount - net,
+                 eligible: eligible, crate: crate, taxable: taxable, fed: fed, credit: credit };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var rows;
+        if (r.country === "us") {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "Pajak federal AS atas " + fmtNum(r.amount, 2) + " " + (r.qualified ? "qualified" : "non-qualified") +
+              " dividen pada " + fmtNum(r.rate, 2) + "%" + (r.niit > 0 ? ", ditambah pajak pendapatan investasi bersih 3,8%," : "") +
+              " adalah " + fmtNum(r.tax, 2) + ", menyisakan " + fmtNum(r.after, 2) + " setelah pajak, dalam dolar AS. Pajak negara bagian tidak termasuk."
+          });
+          rows = [
+            ["Jumlah dividen", fmtNum(r.amount, 2)],
+            ["Jenis dividen", r.qualified ? "Berkualifikasi" : "Tidak berkualifikasi"],
+            ["Tarif federal yang Anda pilih", fmtPct(r.rate)],
+            ["Pajak federal pada tarif itu", fmtNum(r.amount * r.rate / 100, 2)],
+            ["Pajak pendapatan investasi bersih (3,8%)", fmtNum(r.niit, 2)],
+            ["Total pajak federal (hasil Anda)", fmtNum(r.tax, 2)],
+            ["Dividen yang tersisa setelah pajak", fmtNum(r.after, 2)]
+          ];
+        } else {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "Pajak federal Kanada atas " + fmtNum(r.amount, 2) + " " + (r.eligible ? "eligible" : "non-eligible") +
+              " dividen pada tarif marjinal federal " + fmtNum(r.crate, 2) + "% adalah " + fmtNum(r.tax, 2) +
+              " setelah kredit pajak dividen federal, menyisakan " + fmtNum(r.after, 2) + " setelah pajak federal, dalam dolar Kanada. Pajak provinsi dan kredit provinsi tidak termasuk."
+          });
+          rows = [
+            ["Jumlah dividen", fmtNum(r.amount, 2)],
+            ["Jenis dividen", r.eligible ? "Memenuhi syarat" : "Tidak memenuhi syarat"],
+            ["Jumlah yang di-gross-up (kena pajak)", fmtNum(r.taxable, 2)],
+            ["Pajak federal sebelum kredit", fmtNum(r.fed, 2)],
+            ["Kredit pajak dividen federal", "\u2212" + fmtNum(r.credit, 2)],
+            ["Pajak federal bersih (hasil Anda)", fmtNum(r.tax, 2)],
+            ["Dividen yang tersisa setelah pajak federal", fmtNum(r.after, 2)]
+          ];
+        }
+        renderBar(ctx.bar, r.amount > 0 ? r.tax / r.amount * 100 : 0);
+        ctx.legendA.textContent = "Pajak: " + fmtNum(r.tax, 2);
+        ctx.legendB.textContent = "Anda menyimpan: " + fmtNum(r.after, 2);
+        ctx.bar.setAttribute("aria-label", "Bilah menunjukkan pajak " + fmtNum(r.tax, 2) + " dari dividen " + fmtNum(r.amount, 2));
+        renderTable(ctx.breakBody, rows);
+      },
+      init: function (ctx) {
+        var countryEl = ctx.inputs.country;
+        if (!countryEl) return;
+        var groups = { us: ["ustype", "usrate", "niit"], ca: ["catype", "carate"] };
+        var sync = function () {
+          var c = countryEl.value === "ca" ? "ca" : "us";
+          ["us", "ca"].forEach(function (k) {
+            groups[k].forEach(function (id) {
+              var el = ctx.inputs[id];
+              if (!el) return;
+              var wrap = el.closest ? el.closest(".field") : null;
+              if (wrap) wrap.style.display = (k === c) ? "" : "none";
+            });
+          });
+        };
+        countryEl.addEventListener("change", function () { sync(); if (ctx.rerender) ctx.rerender(); });
+        sync();
+      }
+    };
+
+
+    ENGINES["boat-loan"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "Harga kapal", min: 0, allowZero: false },
+          { id: "down", label: "Uang muka", min: 0 },
+          { id: "years", label: "Jangka waktu pinjaman (tahun)", min: 0, allowZero: false, max: 30 },
+          { id: "apr", label: "Suku bunga (APR)", min: 0, max: 40 }
+        ], "Ketik harga kapal, uang muka, jangka waktu, dan suku bunga dan pembayaran bulanan muncul di sini — tidak ada tombol yang ditekan.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, years = g.values.years, apr = g.values.apr;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "“Jangka waktu pinjaman (tahun)” harus bilangan bulat tahun, seperti 5 atau 10. Silakan masukkan bilangan bulat." };
+        if (down >= price) return { state: "invalid", message: "Uang muka harus kurang dari harga kapal, atau tidak ada yang tersisa untuk dipinjam. Silakan masukkan uang muka yang lebih kecil." };
+        if (price > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var s = amortSchedule(loan, apr, years);
+        var totalPayments = s.payment * years * 12;
+        return { state: "ok", value: s.payment, price: price, down: down, loan: loan, years: years, apr: apr,
+                 totalInterest: s.totalInterest, totalPayments: totalPayments, totalCost: down + totalPayments, yearly: s.yearly };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Meminjam " + fmtNum(r.loan, 2) + " selama " + r.years + pluralWord(r.years, " tahun", " tahun") + " pada " + fmtNum(r.apr, 2) + "% biayanya " + fmtNum(r.value, 2) + " per bulan. Bunganya saja mencapai " + fmtNum(r.totalInterest, 2) + ", jadi kapal berharga " + fmtNum(r.totalCost, 2) + " total termasuk uang muka Anda."
+        });
+        var ipct = r.totalPayments > 0 ? r.totalInterest / r.totalPayments * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "Bunga: " + fmtNum(r.totalInterest, 2);
+        ctx.legendB.textContent = "Pinjaman dilunasi: " + fmtNum(r.loan, 2);
+        ctx.bar.setAttribute("aria-label", "Bilah yang menunjukkan bunga adalah " + fmtNum(ipct, 1) + " persen dari semua yang Anda bayar kepada pemberi pinjaman");
+        var rows = [
+          ["Harga kapal", fmtNum(r.price, 2)],
+          ["Uang muka", fmtNum(r.down, 2)],
+          ["Jumlah yang dipinjam", fmtNum(r.loan, 2)],
+          ["Pembayaran bulanan (hasil Anda)", fmtNum(r.value, 2)],
+          ["Total bunga selama pinjaman", fmtNum(r.totalInterest, 2)],
+          ["Total semua pembayaran", fmtNum(r.totalPayments, 2)],
+          ["Total biaya termasuk uang muka", fmtNum(r.totalCost, 2)]
+        ];
+        r.yearly.forEach(function (y) { rows.push(["Saldo tersisa setelah tahun " + y.year, fmtNum(y.balance, 2)]); });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["savings-bond"] = {
+      compute: function (v) {
+        var series = (v.series || "i") === "ee" ? "ee" : "i";
+        var g = readNums(v, [
+          { id: "amount", label: "Jumlah pembelian", min: 0, allowZero: false },
+          { id: "rate", label: "Suku bunga", min: 0, max: 20 },
+          { id: "years", label: "Tahun kepemilikan", min: 0, allowZero: false, max: 30 }
+        ], "Pilih seri, ketik jumlah, suku bunga, dan berapa lama obligasi dipegang dan nilai muncul di sini — tidak ada tombol yang ditekan.");
+        if (!g.ok) return g;
+        var amount = g.values.amount, rate = g.values.rate, years = g.values.years;
+        var per = years * 2;
+        if (Math.abs(per - Math.round(per)) > 1e-9) return { state: "invalid", message: "“Tahun kepemilikan” harus dalam setengah tahun penuh (0,5, 1, 1,5, 2 …) karena bunga obligasi tabungan ditambahkan setiap enam bulan. Silakan sesuaikan." };
+        if (amount > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var value = amount * Math.pow(1 + rate / 200, per);
+        var guaranteed = false;
+        if (series === "ee" && years >= 20 && value < amount * 2) { value = amount * 2; guaranteed = true; }
+        var redeem = value, penalty = 0;
+        if (years < 5) {
+          redeem = amount * Math.pow(1 + rate / 200, Math.max(0, per - 0.5));
+          if (series === "ee" && years >= 20) redeem = value;
+          penalty = value - redeem;
+        }
+        return { state: "ok", value: value, amount: amount, rate: rate, years: years, series: series,
+                 interest: value - amount, redeem: redeem, penalty: penalty, guaranteed: guaranteed };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var name = r.series === "ee" ? "Series EE" : "Series I";
+        var sentence = "Sebuah " + fmtNum(r.amount, 2) + " " + name + " obligasi yang menghasilkan " + fmtNum(r.rate, 2) + "% akan bernilai " + fmtNum(r.value, 2) + " setelah " + fmtSci(r.years) + pluralWord(r.years, " tahun", " tahun") + " \u2014 " + fmtNum(r.interest, 2) + " dari jumlah itu adalah bunga.";
+        if (r.guaranteed) sentence += " Angka ini menggunakan jaminan Departemen Keuangan bahwa obligasi Seri EE bernilai setidaknya dua kali harga belinya pada 20 tahun, karena suku bunga saja tidak mencapainya.";
+        if (r.penalty > 0) sentence += " Mencairkan sebelum 5 tahun akan menghilangkan bunga 3 bulan terakhir, menghasilkan " + fmtNum(r.redeem, 2) + " sebagai gantinya.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2), sentenceText: sentence
+        });
+        var ipct = r.value > 0 ? r.interest / r.value * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "Bunga yang diperoleh: " + fmtNum(r.interest, 2);
+        ctx.legendB.textContent = "Anda memasukkan: " + fmtNum(r.amount, 2);
+        ctx.bar.setAttribute("aria-label", "Bilah yang menunjukkan bunga adalah " + fmtNum(ipct, 1) + " persen dari nilai obligasi");
+        var rows = [
+          ["Seri obligasi", name],
+          ["Jumlah pembelian", fmtNum(r.amount, 2)],
+          ["Suku bunga yang digunakan", fmtNum(r.rate, 2) + "%"],
+          ["Tahun kepemilikan", fmtSci(r.years)],
+          ["Interest earned", fmtNum(r.interest, 2)],
+          ["Nilai saat ini (hasil Anda)", fmtNum(r.value, 2)]
+        ];
+        if (r.guaranteed) rows.push(["Jaminan pelipatgandaan 20 tahun diterapkan", "Ya — nilai dinaikkan menjadi " + fmtNum(r.amount * 2, 2)]);
+        if (r.penalty > 0) rows.push(["Nilai jika dicairkan hari ini (bunga 3 bulan hilang)", fmtNum(r.redeem, 2)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["self-employed-mortgage"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "Harga rumah", min: 0, allowZero: false },
+          { id: "down", label: "Uang muka", min: 0 },
+          { id: "income", label: "Pendapatan wiraswasta (rata-rata 2 tahun)", min: 0, allowZero: false },
+          { id: "debts", label: "Utang bulanan", min: 0 },
+          { id: "rate", label: "Suku bunga", min: 0, max: 30 },
+          { id: "years", label: "Jangka waktu pinjaman (tahun)", min: 0, allowZero: false, max: 40 }
+        ], "Ketik harga rumah, uang muka, pendapatan wiraswasta rata-rata Anda, utang, suku bunga, dan jangka waktu dan pembayaran serta rasio muncul di sini — tidak ada tombol yang ditekan.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, income = g.values.income, debts = g.values.debts, rate = g.values.rate, years = g.values.years;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "“Jangka waktu pinjaman (tahun)” harus bilangan bulat tahun, seperti 15 atau 30. Silakan masukkan bilangan bulat." };
+        if (down >= price) return { state: "invalid", message: "Uang muka harus kurang dari harga rumah, atau tidak ada yang tersisa untuk dipinjam. Silakan masukkan uang muka yang lebih kecil." };
+        if (price > LIMIT || income > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var pmt = monthlyPayment(loan, rate, years);
+        var mi = income / 12;
+        var front = pmt / mi * 100, back = (pmt + debts) / mi * 100;
+        var maxPmt = Math.min(0.28 * mi, 0.43 * mi - debts);
+        if (maxPmt < 0) maxPmt = 0;
+        var maxLoan = 0;
+        if (maxPmt > 0) {
+          if (rate === 0) maxLoan = maxPmt * years * 12;
+          else { var mr = rate / 100 / 12, n = years * 12; maxLoan = maxPmt * (1 - Math.pow(1 + mr, -n)) / mr; }
+        }
+        return { state: "ok", value: pmt, price: price, down: down, loan: loan, income: income, debts: debts,
+                 rate: rate, years: years, mi: mi, front: front, back: back, maxPmt: maxPmt,
+                 maxLoan: maxLoan, maxPrice: maxLoan + down, within: pmt <= maxPmt + 1e-9 };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var verdict = r.within
+          ? "Pembayaran itu berada di dalam panduan 28/43 yang umum digunakan pemberi pinjaman."
+          : "Pembayaran itu di atas panduan 28/43 yang umum digunakan pemberi pinjaman — pada angka ini pembayaran terbesar di dalam panduan adalah " + fmtNum(r.maxPmt, 2) + ", yang mendukung rumah sekitar " + fmtNum(r.maxPrice, 2) + " dengan uang muka Anda.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Pembayaran atas " + fmtNum(r.loan, 2) + " pada " + fmtNum(r.rate, 2) + "% selama " + r.years + " tahun adalah " + fmtNum(r.value, 2) + " per bulan. Terhadap pendapatan bulanan rata-rata sebesar " + fmtNum(r.mi, 2) + " yaitu rasio front-end sebesar " + fmtNum(r.front, 2) + "% dan rasio back-end sebesar " + fmtNum(r.back, 2) + "%. " + verdict
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.back / 43 * 100)));
+        ctx.legendA.textContent = "Rasio back-end: " + fmtNum(r.back, 2) + "%";
+        ctx.legendB.textContent = "Batas panduan umum: 43%";
+        ctx.bar.setAttribute("aria-label", "Bilah yang menunjukkan rasio back-end " + fmtNum(r.back, 2) + " persen terhadap batas panduan 43 persen");
+        renderTable(ctx.breakBody, [
+          ["Harga rumah", fmtNum(r.price, 2)],
+          ["Uang muka", fmtNum(r.down, 2)],
+          ["Jumlah yang dipinjam", fmtNum(r.loan, 2)],
+          ["Pembayaran bulanan (hasil Anda)", fmtNum(r.value, 2)],
+          ["Pendapatan bulanan rata-rata (rata-rata 2 tahun ÷ 12)", fmtNum(r.mi, 2)],
+          ["Rasio front-end (pembayaran saja)", fmtNum(r.front, 2) + "%"],
+          ["Rasio back-end (pembayaran + utang)", fmtNum(r.back, 2) + "%"],
+          ["Pembayaran terbesar di dalam panduan 28/43", fmtNum(r.maxPmt, 2)],
+          ["Rumah termahal di dalam panduan (dengan uang muka Anda)", fmtNum(r.maxPrice, 2)],
+          ["Di dalam panduan 28/43?", r.within ? "Ya" : "No"]
+        ]);
+      }
+    };
+
+    ENGINES["simplify"] = {
+      compute: function (v) {
+        var mode = v.mode || "fraction";
+        var raw = (v.expr == null ? "" : String(v.expr)).trim();
+        if (raw === "") return { state: "empty", message: "Ketik ekspresi di atas — misalnya 36/48, 7/4, 12:18 atau 2x+3x — dan bentuk yang disederhanakan muncul di sini. Pilih dulu jenis ekspresinya." };
+        function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+        var result = null, steps = [], barPct = 100, kindLabel = "";
+        var i, m;
+        if (mode === "fraction" || mode === "mixed") {
+          m = raw.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+          var single = raw.match(/^(-?\d+)$/);
+          if (!m && !single) return { state: "invalid", message: "\u201C" + raw + "” bukan pecahan yang dapat dibaca alat ini. Gunakan bentuk atas/bawah dengan bilangan bulat, seperti 36/48." };
+          var num = single ? parseInt(single[1], 10) : parseInt(m[1], 10);
+          var den = single ? 1 : parseInt(m[2], 10);
+          if (den === 0) return { state: "invalid", message: "Bagian bawah pecahan tidak boleh 0 — pembagian dengan nol tidak memiliki jawaban. Silakan ubah bilangan bawah." };
+          var d = gcd(num, den);
+          var rn = num / d, rd = den / d;
+          steps.push("Faktor persekutuan terbesar dari " + Math.abs(num) + " dan " + den + " adalah " + d + ".");
+          if (d > 1) steps.push("Bagi atas dan bawah dengan " + d + ": " + num + " \u00F7 " + d + " = " + rn + " dan " + den + " \u00F7 " + d + " = " + rd + ".");
+          else steps.push("Atas dan bawah tidak memiliki faktor bersama yang lebih besar dari 1, jadi pecahan sudah dalam bentuk paling sederhana.");
+          if (mode === "fraction") {
+            result = rd === 1 ? String(rn) : rn + "/" + rd;
+            barPct = rd !== 0 ? Math.max(0, Math.min(100, rn / rd * 100)) : 100;
+            kindLabel = "Pecahan";
+          } else {
+            kindLabel = "Bilangan campuran";
+            if (rd === 1) { result = String(rn); steps.push("Bagian bawah membagi bagian atas secara tepat, jadi jawabannya adalah bilangan bulat " + rn + "."); }
+            else if (Math.abs(rn) < rd) { result = rn + "/" + rd; steps.push("Bagian atas lebih kecil dari bagian bawah, jadi ia tetap pecahan wajar: " + result + "."); }
+            else {
+              var whole = Math.trunc(rn / rd), rem = Math.abs(rn) % rd;
+              result = whole + " " + rem + "/" + rd;
+              steps.push("Bagi " + rn + " dengan " + rd + ": yaitu " + whole + " bulat dengan " + rem + " tersisa, menghasilkan bilangan campuran " + result + ".");
+              barPct = Math.max(0, Math.min(100, (rn / rd - Math.floor(rn / rd)) * 100));
+            }
+            if (mode === "mixed" && rd !== 1 && Math.abs(rn) >= rd) { /* bar set above */ }
+            else if (mode === "mixed") barPct = Math.max(0, Math.min(100, rn / rd * 100));
+          }
+        } else if (mode === "ratio") {
+          var parts = raw.split(":");
+          if (parts.length !== 2) return { state: "invalid", message: "\u201C" + raw + "” bukan rasio yang dapat dibaca alat ini. Gunakan bentuk a:b, seperti 12:18." };
+          var a = parseFloat(parts[0]), b = parseFloat(parts[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(parts[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(parts[1]).trim()) || !isFinite(a) || !isFinite(b)) return { state: "invalid", message: "\u201C" + raw + "” bukan rasio yang dapat dibaca alat ini. Kedua sisi a:b harus bilangan, seperti 12:18." };
+          if (b === 0) return { state: "invalid", message: "Bilangan kedua dari rasio tidak boleh 0. Silakan ubah." };
+          if (a < 0 || b < 0) return { state: "invalid", message: "Alat rasio ini bekerja dengan bilangan positif. Silakan hapus tanda minus." };
+          var scale = 1;
+          while ((Math.abs(a * scale - Math.round(a * scale)) > 1e-9 || Math.abs(b * scale - Math.round(b * scale)) > 1e-9) && scale < 1e6) scale *= 10;
+          var ai = Math.round(a * scale), bi = Math.round(b * scale);
+          var g2 = gcd(ai, bi);
+          if (scale > 1) steps.push("Kalikan kedua sisi dengan " + scale + " untuk menghilangkan desimal: " + ai + ":" + bi + ".");
+          steps.push("Faktor persekutuan terbesar dari " + ai + " dan " + bi + " adalah " + g2 + ".");
+          if (g2 > 1) steps.push("Bagi kedua sisi dengan " + g2 + ": " + ai + " \u00F7 " + g2 + " = " + (ai / g2) + " dan " + bi + " \u00F7 " + g2 + " = " + (bi / g2) + ".");
+          result = (ai / g2) + ":" + (bi / g2);
+          barPct = (ai + bi) > 0 ? ai / (ai + bi) * 100 : 100;
+          kindLabel = "Rasio";
+        } else {
+          kindLabel = "Aljabar";
+          var slash = raw.match(/^([+-]?[^\/]+)\/(\d+)$/);
+          if (slash) {
+            var tm = slash[1].trim().match(/^(\d+(?:\.\d+)?)?([a-zA-Z]+)$/);
+            if (!tm) return { state: "invalid", message: "\u201C" + raw + "” bukan pecahan aljabar yang dapat dibaca alat ini. Gunakan bentuk 6x/9 — suku atas bilangan bulat." };
+            var coef = tm[1] === undefined || tm[1] === "" ? 1 : parseFloat(tm[1]);
+            var vars = tm[2], dn = parseInt(slash[2], 10);
+            if (dn === 0) return { state: "invalid", message: "Bagian bawah pecahan tidak boleh 0. Silakan ubah." };
+            if (Math.abs(coef - Math.round(coef)) > 1e-9) return { state: "invalid", message: "Alat ini menyederhanakan koefisien bilangan bulat. Silakan gunakan bilangan bulat di depan variabel." };
+            var ci = Math.round(coef), gg = gcd(ci, dn);
+            steps.push("Faktor persekutuan terbesar dari " + ci + " dan " + dn + " adalah " + gg + ".");
+            if (gg > 1) steps.push("Bagi koefisien dan bagian bawah dengan " + gg + ": " + ci + " \u00F7 " + gg + " = " + (ci / gg) + " dan " + dn + " \u00F7 " + gg + " = " + (dn / gg) + ".");
+            result = (dn / gg) === 1 ? (ci / gg) + vars : (ci / gg) + vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) !== 1) result = vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) === 1) result = vars;
+          } else {
+            var tokens = raw.replace(/\s+/g, "").match(/[+-]?[^+-]+/g);
+            if (!tokens) return { state: "invalid", message: "\u201C" + raw + "” bukan ekspresi yang dapat dibaca alat ini. Gunakan suku seperti 2x+3x atau 10x-4x." };
+            var groups = {}, order = [], bad = null;
+            for (i = 0; i < tokens.length; i++) {
+              var tk = tokens[i], sign = 1;
+              if (tk.charAt(0) === "+") tk = tk.slice(1);
+              else if (tk.charAt(0) === "-") { sign = -1; tk = tk.slice(1); }
+              var mm = tk.match(/^(\d+(?:\.\d+)?)?([a-zA-Z]*)$/);
+              if (!mm || (mm[1] === undefined && mm[2] === "")) { bad = tokens[i]; break; }
+              var cf = mm[1] === undefined || mm[1] === "" ? 1 : parseFloat(mm[1]);
+              var key = mm[2] || "";
+              if (!(key in groups)) { groups[key] = 0; order.push(key); }
+              groups[key] += sign * cf;
+            }
+            if (bad !== null) return { state: "invalid", message: "\u201C" + raw + "” bukan ekspresi yang dapat dibaca alat ini. Gunakan suku sederhana seperti 2x+3x, 10x-4x atau 3x+2y — satu variabel per suku, tanpa kurung atau pangkat." };
+            var keys = order.filter(function (k) { return Math.abs(groups[k]) > 1e-12; });
+            keys.sort(function (x, y) { if (x === "") return 1; if (y === "") return -1; return x < y ? -1 : 1; });
+            if (!keys.length) result = "0";
+            else {
+              result = keys.map(function (k, ix) {
+                var c = groups[k], ac = Math.abs(c);
+                var term = k === "" ? fmtSci(ac) : (ac === 1 ? k : fmtSci(ac) + k);
+                if (ix === 0) return (c < 0 ? "-" : "") + term;
+                return (c < 0 ? " - " : " + ") + term;
+              }).join("");
+            }
+            var combined = order.filter(function (k) { return true; }).length;
+            steps.push("Kelompokkan suku sejenis — suku dengan bagian variabel yang persis sama.");
+            steps.push("Tambahkan koefisien di dalam setiap kelompok dan pertahankan bagian variabel tidak berubah.");
+            if (keys.length < combined) steps.push("Kelompok yang berjumlah nol hilang sepenuhnya.");
+          }
+          barPct = 100;
+        }
+        return { state: "ok", value: result, result: result, steps: steps, barPct: barPct, kindLabel: kindLabel, typed: raw };
+      },
+      format: function (r) { return r.result; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.result,
+          sentenceText: r.typed + " menyederhanakan menjadi " + r.result + ". Langkah-langkah di bawah menunjukkan persis bagaimana hasilnya diperoleh — tidak ada yang dibulatkan atau disembunyikan."
+        });
+        renderBar(ctx.bar, r.barPct);
+        ctx.legendA.textContent = "Disederhanakan: " + r.result;
+        ctx.legendB.textContent = "Anda mengetik: " + r.typed;
+        ctx.bar.setAttribute("aria-label", "Bilah untuk hasil yang disederhanakan " + r.result);
+        var rows = r.steps.map(function (s, ix) { return ["Langkah " + (ix + 1), s]; });
+        rows.push([r.kindLabel + " dalam bentuk paling sederhana (hasil Anda)", r.result]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+ENGINES["iul-compound-interest"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "Jumlah awal", min: 0 }, { id: "contribution", label: "Kontribusi tahunan", min: 0 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }, { id: "index", label: "Asumsi imbal hasil indeks tahunan", min: -100, max: 100 }, { id: "cap", label: "Batas atas (cap)", min: 0, max: 100 }, { id: "floor", label: "Batas bawah (floor)", min: 0, max: 100 }, { id: "participation", label: "Tingkat partisipasi", min: 0, max: 1000 }],
+          "Type the starting amount, yearly contribution, years and the crediting rules and the illustrated value appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var p = g.values.principal, contrib = g.values.contribution, years = g.values.years;
+        var idx = g.values.index, cap = g.values.cap, floor = g.values.floor, part = g.values.participation;
+        if (floor > cap) return { state: "invalid", message: "Batas bawah tidak boleh di atas batas atas. Turunkan batas bawah atau naikkan batas atas dan ilustrasi akan muncul di sini." };
+        var credited = Math.min(cap, Math.max(floor, idx * part / 100));
+        var fullYears = Math.floor(years), frac = years - fullYears;
+        var bal = p, paidIn = p, y;
+        for (y = 0; y < fullYears; y++) { bal = bal * (1 + credited / 100) + contrib; paidIn += contrib; }
+        if (frac > 0) { bal = bal * (1 + credited / 100 * frac) + contrib * frac; paidIn += contrib * frac; }
+        return { state: "ok", value: bal, principal: p, contrib: contrib, years: years, credited: credited, paidIn: paidIn, growth: bal - paidIn };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Dengan tingkat yang dikreditkan sebesar " + fmtPct(r.credited) + " setahun, " + fmtNum(r.principal, 2) + " ditambah " + fmtNum(r.contrib, 2) +
+            " setahun bertumbuh menjadi " + fmtNum(r.value, 2) + " dalam " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            ". Ini adalah ilustrasi cara kerja pengkreditan indeks \u2014 bukan penawaran polis dan bukan nasihat asuransi."
+        });
+        renderBar(ctx.bar, r.value > 0 ? r.growth / r.value * 100 : 0);
+        ctx.legendA.textContent = "Pertumbuhan yang dikreditkan: " + fmtNum(r.growth, 2);
+        ctx.legendB.textContent = "Uang yang Anda masukkan: " + fmtNum(r.paidIn, 2);
+        ctx.bar.setAttribute("aria-label", "Diagram batang menunjukkan pertumbuhan yang dikreditkan " + fmtNum(r.growth, 2) + " dari nilai akhir " + fmtNum(r.value, 2));
+        renderTable(ctx.breakBody, [
+          ["Jumlah awal", fmtNum(r.principal, 2)],
+          ["Kontribusi yang ditambahkan", fmtNum(r.paidIn - r.principal, 2)],
+          ["Total yang Anda masukkan", fmtNum(r.paidIn, 2)],
+          ["Pertumbuhan yang dikreditkan", fmtNum(r.growth, 2)],
+          ["Tingkat yang dikreditkan setiap tahun", fmtPct(r.credited)],
+          ["Nilai akhir (hasil Anda)", fmtNum(r.value, 2)]
+        ]);
+      }
+    };
+ENGINES["reverse-compound-interest"] = {
+      compute: function (v) {
+        var mode = v.solve || "principal";
+        var emptyMsg = "Type the target amount and the figures you know, pick what to solve for, and the missing figure appears here \u2014 no button to press.";
+        var gF = readNums(v, [{ id: "futureValue", label: "Target nilai masa depan", min: 0, allowZero: false }], emptyMsg);
+        if (!gF.ok) return gF;
+        var fv = gF.values.futureValue;
+        var n = Number(v.times) || 12;
+        var p, rate, years, g;
+        if (mode === "principal") {
+          g = readNums(v, [{ id: "rate", label: "Suku bunga tahunan", min: 0, max: 100 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          rate = g.values.rate; years = g.values.years;
+          p = fv / Math.pow(1 + rate / 100 / n, n * years);
+          return { state: "ok", mode: mode, value: p, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        if (mode === "rate") {
+          g = readNums(v, [{ id: "principal", label: "Jumlah awal", min: 0, allowZero: false }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          p = g.values.principal; years = g.values.years;
+          rate = n * (Math.pow(fv / p, 1 / (n * years)) - 1) * 100;
+          return { state: "ok", mode: mode, value: rate, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        g = readNums(v, [{ id: "principal", label: "Jumlah awal", min: 0, allowZero: false }, { id: "rate", label: "Suku bunga tahunan", min: 0, max: 100 }], emptyMsg);
+        if (!g.ok) return g;
+        p = g.values.principal; rate = g.values.rate;
+        if (rate <= 0) return { state: "invalid", message: "Dengan tingkat nol, uang tidak pernah bertumbuh, jadi waktunya tidak dapat dihitung. Masukkan tingkat di atas nol." };
+        if (fv <= p) return { state: "invalid", message: "Target tidak berada di atas jumlah awal, jadi tidak ada waktu pertumbuhan untuk dihitung. Masukkan target di atas jumlah awal." };
+        years = Math.log(fv / p) / (n * Math.log(1 + rate / 100 / n));
+        return { state: "ok", mode: mode, value: years, principal: p, rate: rate, years: years, fv: fv, n: n };
+      },
+      format: function (r) { return r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var nText = r.n === 1 ? "setahun sekali" : r.n + " kali setahun";
+        var sentence;
+        if (r.mode === "principal") {
+          sentence = "Untuk mencapai " + fmtNum(r.fv, 2) + " dalam " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " pada " + fmtPct(r.rate) +
+            " setahun, dimajemukkan " + nText + ", Anda perlu memulai dengan " + fmtNum(r.principal, 2) + ".";
+        } else if (r.mode === "rate") {
+          sentence = fmtNum(r.principal, 2) + " bertumbuh menjadi " + fmtNum(r.fv, 2) + " dalam " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            " hanya jika suku bunga tahunannya adalah " + fmtPct(r.rate) + ", dimajemukkan " + nText + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " membutuhkan " + fmtNum(r.years, 2) + " tahun untuk bertumbuh menjadi " + fmtNum(r.fv, 2) + " pada " + fmtPct(r.rate) +
+            " setahun, dimajemukkan " + nText + ".";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        if (r.mode === "principal") {
+          renderBar(ctx.bar, r.fv > 0 ? r.principal / r.fv * 100 : 0);
+          ctx.legendA.textContent = "Jumlah awal (hasil Anda): " + fmtNum(r.principal, 2);
+          ctx.legendB.textContent = "Target nilai masa depan: " + fmtNum(r.fv, 2);
+          ctx.bar.setAttribute("aria-label", "Diagram batang menunjukkan jumlah awal " + fmtNum(r.principal, 2) + " dari target nilai masa depan " + fmtNum(r.fv, 2));
+        } else {
+          renderBar(ctx.bar, r.fv > 0 ? (r.fv - r.principal) / r.fv * 100 : 0);
+          ctx.legendA.textContent = "Pertumbuhan yang dibutuhkan: " + fmtNum(r.fv - r.principal, 2);
+          ctx.legendB.textContent = "Jumlah awal: " + fmtNum(r.principal, 2);
+          ctx.bar.setAttribute("aria-label", "Diagram batang menunjukkan pertumbuhan yang dibutuhkan " + fmtNum(r.fv - r.principal, 2) + " dari target nilai masa depan " + fmtNum(r.fv, 2));
+        }
+        renderTable(ctx.breakBody, [
+          ["Target nilai masa depan", fmtNum(r.fv, 2)],
+          ["Jumlah awal" + (r.mode === "principal" ? " (your result)" : ""), fmtNum(r.principal, 2)],
+          ["Suku bunga tahunan" + (r.mode === "rate" ? " (your result)" : ""), fmtPct(r.rate)],
+          ["Tahun" + (r.mode === "years" ? " (your result)" : ""), fmtNum(r.years, 2)],
+          ["Pemajemukan", r.n === 1 ? "Setahun sekali" : r.n + " kali setahun"]
+        ]);
+      }
+    };
+ENGINES["compound-withdrawals"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "Jumlah awal", min: 0 }, { id: "rate", label: "Suku bunga tahunan", min: 0, max: 100 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }, { id: "withdrawal", label: "Jumlah yang diambil setiap periode", min: 0 }],
+          "Type the starting amount, yearly rate, years and the amount you take out and the balance left appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var p = g.values.principal, rate = g.values.rate, years = g.values.years, w = g.values.withdrawal;
+        var n = Number(v.times) || 12;
+        var i = rate / 100 / n, periods = Math.round(n * years);
+        var bal = p, totW = 0, totI = 0, depPeriod = 0, k, interest, taken;
+        for (k = 1; k <= periods; k++) {
+          interest = bal * i; bal += interest; totI += interest;
+          taken = Math.min(w, bal); bal -= taken; totW += taken;
+          if (bal <= 0) { bal = 0; depPeriod = k; break; }
+        }
+        return { state: "ok", value: bal, principal: p, rate: rate, years: years, n: n, withdrawal: w, totW: totW, totI: totI, depPeriod: depPeriod, periods: periods };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var freq = r.n === 1 ? "setiap tahun" : r.n === 2 ? "setiap setengah tahun" : r.n === 4 ? "setiap kuartal" : r.n === 12 ? "setiap bulan" : "setiap periode";
+        var sentence;
+        if (r.depPeriod > 0) {
+          sentence = fmtNum(r.principal, 2) + " pada " + fmtPct(r.rate) + " setahun, dengan mengambil " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", habis pada tahun " + Math.ceil(r.depPeriod / r.n) + " \u2014 setelah itu tidak ada lagi yang bisa diambil. Total yang Anda ambil adalah " + fmtNum(r.totW, 2) + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " pada " + fmtPct(r.rate) + " setahun, dengan mengambil " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", menyisakan " + fmtNum(r.value, 2) + " setelah " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            ". Anda mengambil " + fmtNum(r.totW, 2) + " di sepanjang jalan.";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, (r.totI + r.principal) > 0 ? r.totI / (r.totI + r.principal) * 100 : 0);
+        ctx.legendA.textContent = "Bunga yang diperoleh: " + fmtNum(r.totI, 2);
+        ctx.legendB.textContent = "Jumlah awal: " + fmtNum(r.principal, 2);
+        ctx.bar.setAttribute("aria-label", "Diagram batang menunjukkan bunga yang diperoleh " + fmtNum(r.totI, 2) + " terhadap jumlah awal sebesar " + fmtNum(r.principal, 2));
+        var rows = [
+          ["Jumlah awal", fmtNum(r.principal, 2)],
+          ["Bunga yang diperoleh", fmtNum(r.totI, 2)],
+          ["Total yang diambil", fmtNum(r.totW, 2)],
+          ["Saldo akhir (hasil Anda)", fmtNum(r.value, 2)]
+        ];
+        if (r.depPeriod > 0) rows.push(["Uang habis", "Tahun " + Math.ceil(r.depPeriod / r.n)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["metabolic-age"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "age", label: "Usia dalam tahun", min: 10, max: 100 }, { id: "weight", label: "Berat dalam kilogram", min: 30, max: 300 }, { id: "height", label: "Tinggi dalam sentimeter", min: 100, max: 250 }],
+          "Type your age, weight and height and your metabolic age appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var age = g.values.age, w = g.values.weight, h = g.values.height;
+        var sex = v.sex || "male";
+        var bfRaw = (v.bodyfat === undefined || v.bodyfat === null) ? "" : String(v.bodyfat).trim();
+        var bf = null;
+        if (bfRaw !== "") {
+          bf = Number(bfRaw);
+          if (!isFinite(bf) || bf < 1 || bf > 70) return { state: "invalid", message: "\u201CLemak tubuh\u201D harus berupa persentase antara 1 dan 70, atau kotaknya dibiarkan kosong. Periksa angkanya dan coba lagi." };
+        }
+        var c = 10 * w + 6.25 * h + (sex === "female" ? -161 : 5);
+        var bmr, method;
+        if (bf !== null) { bmr = 370 + 21.6 * (w * (1 - bf / 100)); method = "katch"; }
+        else { bmr = c - 5 * age; method = "msj"; }
+        var rawAge = (c - bmr) / 5;
+        var met = roundHalfUp(Math.max(10, Math.min(90, rawAge)), 0);
+        return { state: "ok", value: met, bmr: bmr, age: age, sex: sex, bf: bf, method: method, weight: w, height: h };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var diff = r.value - r.age;
+        var diffText = diff === 0 ? "sama dengan usia Anda yang sebenarnya" :
+          Math.abs(diff) + (Math.abs(diff) === 1 ? " tahun " : " tahun ") + (diff > 0 ? "lebih tua dari usia Anda yang sebenarnya" : "lebih muda dari usia Anda yang sebenarnya");
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0),
+          sentenceText: "Pembakaran istirahat Anda (BMR) adalah sekitar " + fmtNum(r.bmr, 0) + " kalori sehari. Pada kurva usia Mifflin-St Jeor, itu adalah pembakaran seseorang berusia " +
+            fmtNum(r.value, 0) + " tahun dengan postur Anda, jadi usia metabolik Anda adalah sekitar " + fmtNum(r.value, 0) + " \u2014 " + diffText +
+            ". Ini hanya perkiraan, bukan pengukuran medis."
+        });
+        renderBar(ctx.bar, r.value / 90 * 100);
+        ctx.legendA.textContent = "Usia metabolik: " + fmtNum(r.value, 0) + " tahun";
+        ctx.legendB.textContent = "Usia Anda yang sebenarnya: " + fmtNum(r.age, 0) + " tahun";
+        ctx.bar.setAttribute("aria-label", "Diagram batang menunjukkan usia metabolik " + fmtNum(r.value, 0) + " pada skala hingga 90 tahun");
+        renderTable(ctx.breakBody, [
+          ["Usia Anda yang sebenarnya", fmtNum(r.age, 0) + " tahun"],
+          ["Pembakaran istirahat (BMR)", fmtNum(r.bmr, 0) + " kalori sehari"],
+          ["Metode BMR", r.method === "katch" ? "Katch-McArdle (menggunakan lemak tubuh Anda)" : "Persamaan Mifflin-St Jeor"],
+          ["Usia metabolik (hasil Anda)", fmtNum(r.value, 0) + " tahun"],
+          ["Dibandingkan dengan usia Anda yang sebenarnya", diff === 0 ? "Sama" : Math.abs(diff) + (Math.abs(diff) === 1 ? " tahun " : " tahun ") + (diff > 0 ? "lebih tua" : "lebih muda")]
+        ]);
+      }
+    };

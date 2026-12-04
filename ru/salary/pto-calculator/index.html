@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">12.50 дней</div>
-        <div class="result-sentence" id="sentence">При 130.00 из 260.00 отработанных рабочих дней вы заработали 12.50 дней из вашего отпуска 25.00 дней.</div>
+        <div class="result-sentence" id="sentence">С 130.00 из 260.00 рабочих дней отработано, вы заработали 12.50 дней вашего 25.00 -дневный минимум.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ваш результат, нарисованный</h2>
       <p>Эта полоса и таблица нарисованы из введённых вами чисел выше. Измените число, и они изменятся вместе с ним.</p>
-      <div class="bar" role="img" id="bar" aria-label="Полоса показывает заработанные дни из годовой нормы">
+      <div class="bar" role="img" id="bar" aria-label="Полоса показывает заработанные дни из годового лимита">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Заработанные дни: 12.50</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Дней осталось заработать: 12.50</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Дней ещё заработать: 12.50</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Годовой отпуск</td><td class="num">25.00 дней</td></tr>
+            <tr><td>Годовой лимит</td><td class="num">25.00 дней</td></tr>
             <tr><td>Отработанные рабочие дни</td><td class="num">130.00</td></tr>
-            <tr><td>Рабочие дни в году</td><td class="num">260.00</td></tr>
+            <tr><td>Рабочих дней в году</td><td class="num">260.00</td></tr>
             <tr><td>Заработанные дни (ваш результат)</td><td class="num">12.50 дней</td></tr>
-            <tr><td>Дней осталось заработать</td><td class="num">12.50 дней</td></tr>
+            <tr><td>Дней ещё заработать</td><td class="num">12.50 дней</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Зарплата и налоги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 дней, выполнено 130 из 260 дней", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 дней"}, {"label": "20 дней, выполнено 65 из 260 дней", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 дней"}, {"label": "28 дней, полный год выполнен", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 дней"}, {"label": "Пустой ввод: надбавка не заполнена", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Отработано дней больше, чем в году", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "Отработанные дни не могут быть больше рабочих дней в году."}], "fields": ["льгота", "worked", "year_days"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 дней, выполнено 130 из 260 дней", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 дней"}, {"label": "20 дней, выполнено 65 из 260 дней", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 дней"}, {"label": "28 дней, полный год выполнен", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 дней"}, {"label": "Пустой ввод: надбавка не заполнена", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Отработано дней больше, чем в году", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "Отработанные дни не могут быть больше рабочих дней в году."}], "fields": ["allowance", "worked", "year_days"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">1,024.0000</div>
-        <div class="result-sentence" id="sentence">2.00の10.00乗は1,024.0000です。</div>
+        <div class="result-sentence" id="sentence">2.00 乗10.00 は 1,024.0000.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,21 +129,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：100を上限とした結果">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：結果（上限100）">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">結果：1,024.0000</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">100で上限を設けて表示</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">結果： 1,024.0000</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">上限100で表示</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>基本額</td><td class="num">2.00</td></tr>
-            <tr><td>指数</td><td class="num">10.00</td></tr>
-            <tr><td>結果</td><td class="num">1,024.0000</td></tr>
+            <tr><td>Base</td><td class="num">2.00</td></tr>
+            <tr><td>Exponent</td><td class="num">10.00</td></tr>
+            <tr><td>Result</td><td class="num">1,024.0000</td></tr>
             <tr><td>底の2乗</td><td class="num">4.0000</td></tr>
             <tr><td>底の平方根</td><td class="num">1.4142</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 数学のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "指数", "chart": "指数", "tests": [{"label": "2の10乗", "inputs": {"a": "2", "b": "10"}, "expect": "1,024.0000"}, {"label": "5の3乗", "inputs": {"a": "5", "b": "3"}, "expect": "125.0000"}, {"label": "平方根の確認：9の0.5乗", "inputs": {"a": "9", "b": "0.5"}, "expect": "3.0000"}, {"label": "負の指数：2の-2乗", "inputs": {"a": "2", "b": "-2"}, "expect": "0.2500"}, {"label": "定義されていません：0の0乗", "inputs": {"a": "0", "b": "0"}, "expect_state": "エラー", "expect_text": "分かりやすいメッセージ：0の0乗は定義されていません"}], "fields": ["a", "b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "exponent", "chart": "指数", "tests": [{"label": "2の10乗", "inputs": {"a": "2", "b": "10"}, "expect": "1,024.0000"}, {"label": "5の3乗", "inputs": {"a": "5", "b": "3"}, "expect": "125.0000"}, {"label": "平方根の確認：9の0.5乗", "inputs": {"a": "9", "b": "0.5"}, "expect": "3.0000"}, {"label": "負の指数：2の-2乗", "inputs": {"a": "2", "b": "-2"}, "expect": "0.2500"}, {"label": "定義されていません：0の0乗", "inputs": {"a": "0", "b": "0"}, "expect_state": "error", "expect_text": "分かりやすいメッセージ：0の0乗は定義されていません"}], "fields": ["a", "b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

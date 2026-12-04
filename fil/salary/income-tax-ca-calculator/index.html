@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">C$8,242.73</div>
-        <div class="result-sentence" id="sentence">Ang iyong federal income tax ay C$8,242.73 kada taon sa sahod na C$70,000.00, pagkatapos ng basic personal amount credit na C$2,303.28. Hindi kasama ang provincial tax.</div>
+        <div class="result-sentence" id="sentence">Ang iyong federal income tax ay C$8,242.73 sa isang taon sa sahod na C$70,000.00, pagkatapos ng basic personal amount credit na C$2,303.28. Hindi kasama ang provincial tax.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,7 +130,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng federal income tax na C$8,242.73 sa sahod na C$70,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng federal income tax C$8,242.73 mula sa sahod C$70,000.00">
         <div class="seg-a" style="width:11.78%"></div>
         <div class="seg-b"></div>
       </div>
@@ -143,11 +143,11 @@
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Gross salary</td><td class="num">C$70,000.00</td></tr>
-            <tr><td>Tax sa mga bracket, bago ang mga credit</td><td class="num">C$10,546.01</td></tr>
+            <tr><td>Buwis sa mga bracket, bago ang credits</td><td class="num">C$10,546.01</td></tr>
             <tr><td>Basic personal amount</td><td class="num">C$16,452.00</td></tr>
-            <tr><td>Credit sa 14% (basic personal amount × 14%)</td><td class="num">−C$2,303.28</td></tr>
+            <tr><td>Credit at 14% (basic personal amount × 14%)</td><td class="num">−C$2,303.28</td></tr>
             <tr><td>Federal income tax (ang iyong resulta)</td><td class="num">C$8,242.73</td></tr>
-            <tr><td>Federal tax kada buwan</td><td class="num">C$686.89</td></tr>
+            <tr><td>Federal tax sa isang buwan</td><td class="num">C$686.89</td></tr>
             <tr><td>Effective tax rate</td><td class="num">11.78%</td></tr>
           </tbody>
         </table>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Salary and Tax hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-ca", "chart": "bar-table", "tests": [{"label": "Federal tax: C$70,000 noong 2026", "inputs": {"salary": "70000"}, "expect": "C$8,242.73"}, {"label": "Federal tax: C$40,000 noong 2026", "inputs": {"salary": "40000"}, "expect": "C$3,296.72"}, {"label": "Federal tax: C$150,000 noong 2026", "inputs": {"salary": "150000"}, "expect": "C$26,455.25"}, {"label": "Bakanteng input: blangko ang kahon ng sahod", "inputs": {"salary": ""}, "expect_state": "bakante", "expect_text": "Estado: blangko"}, {"label": "Napakalaking halaga: C$999,999,999,999 sa 2026", "inputs": {"salary": "999999999999"}, "expect": "C$329,999,971,899.66"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-ca", "chart": "bar-table", "tests": [{"label": "Federal tax: C$70,000 noong 2026", "inputs": {"salary": "70000"}, "expect": "C$8,242.73"}, {"label": "Federal tax: C$40,000 noong 2026", "inputs": {"salary": "40000"}, "expect": "C$3,296.72"}, {"label": "Federal tax: C$150,000 noong 2026", "inputs": {"salary": "150000"}, "expect": "C$26,455.25"}, {"label": "Bakanteng input: blangko ang kahon ng sahod", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Estado: blangko"}, {"label": "Napakalaking halaga: C$999,999,999,999 sa 2026", "inputs": {"salary": "999999999999"}, "expect": "C$329,999,971,899.66"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Dicentang ✓</div>
         <div class="result-label">Hasil</div>
-        <div class="result" id="result">margin 33.33%</div>
-        <div class="result-sentence" id="sentence">Biaya $60.00 dan harga $90.00 menghasilkan laba $30.00: margin 33.33% dan markup 50.00%.</div>
+        <div class="result" id="result">33.33% margin</div>
+        <div class="result-sentence" id="sentence">Biaya $60.00 dan harga $90.00 memberi laba sebesar $30.00: margin sebesar 33.33% dan markup sebesar 50.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,9 +142,9 @@
         <table>
           <thead><tr><th scope="col">Bagian dari jumlah Anda</th><th scope="col" class="num">Nilai</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Biaya</td><td class="num">$60.00</td></tr>
+            <tr><td>Cost</td><td class="num">$60.00</td></tr>
             <tr><td>Harga jual</td><td class="num">$90.00</td></tr>
-            <tr><td>Laba</td><td class="num">$30.00</td></tr>
+            <tr><td>Profit</td><td class="num">$30.00</td></tr>
             <tr><td>Margin</td><td class="num">33.33%</td></tr>
             <tr><td>Markup</td><td class="num">50.00%</td></tr>
           </tbody>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rencana untuk alat ini:</strong> satu halaman saja, di hub Uang, dibangun dari templat bersama tanpa pustaka dan tanpa server. Item keamanan yang membutuhkan server (login, basis data, aturan kata sandi) adalah N/A — ini adalah halaman statis tanpa login dan tanpa data yang disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "margin", "chart": "margin", "tests": [{"label": "Biaya $60.00, harga $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "margin 33.33%"}, {"label": "Biaya $40.00, harga $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "margin 60.00%"}, {"label": "Pemeriksaan nol biaya: biaya $0.00, harga $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "margin 100.00%"}, {"label": "Pemeriksaan tanpa laba: biaya $80.00, harga $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "margin 0.00%"}, {"label": "Pemeriksaan nol: harga jual adalah nol", "inputs": {"c": "50", "p": "0"}, "expect_state": "nol", "expect_text": "Pesan yang jelas: tidak dapat membagi dengan nol"}], "fields": ["c", "p"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "margin", "chart": "margin", "tests": [{"label": "Biaya $60.00, harga $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "33.33% margin"}, {"label": "Biaya $40.00, harga $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "60.00% margin"}, {"label": "Pemeriksaan nol biaya: biaya $0.00, harga $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "100.00% margin"}, {"label": "Pemeriksaan tanpa laba: biaya $80.00, harga $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "0.00% margin"}, {"label": "Pemeriksaan nol: harga jual adalah nol", "inputs": {"c": "50", "p": "0"}, "expect_state": "zero", "expect_text": "Pesan yang jelas: tidak dapat membagi dengan nol"}], "fields": ["c", "p"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

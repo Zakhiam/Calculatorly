@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">$5,020.00</div>
-        <div class="result-sentence" id="sentence">Ваш федеральный подоходный налог равен $5,020.00 в год при зарплате $60,000.00, после стандартного вычета $16,100.00. Налог штата и FICA не включены.</div>
+        <div class="result-sentence" id="sentence">Ваш федеральный подоходный налог — $5,020.00 в год при зарплате $60,000.00 , после $16,100.00 стандартный вычет. Налог штата и FICA не включены.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -146,7 +146,7 @@
         <table>
           <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Валовая зарплата</td><td class="num">$60,000.00</td></tr>
+            <tr><td>Зарплата брутто</td><td class="num">$60,000.00</td></tr>
             <tr><td>Стандартный вычет</td><td class="num">−$16,100.00</td></tr>
             <tr><td>Налогооблагаемый доход</td><td class="num">$43,900.00</td></tr>
             <tr><td>Федеральный подоходный налог (ваш результат)</td><td class="num">$5,020.00</td></tr>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Зарплата и налоги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "Федеральный налог: одинокий налогоплательщик с доходом $60,000 в 2026 году", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "Федеральный налог: одинокий налогоплательщик с доходом $30,000 в 2026 году", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "Федеральный налог: совместная подача супругов с доходом $100,000 в 2026 году", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "Пустой ввод: поле зарплаты не заполнено", "inputs": {"salary": "", "status": "single"}, "expect_state": "пусто", "expect_text": "Штат: пусто"}, {"label": "Очень большая сумма: одинокий налогоплательщик на $999,999,999,999 в 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["salary", "status"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "Федеральный налог: одинокий налогоплательщик с доходом $60,000 в 2026 году", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "Федеральный налог: одинокий налогоплательщик с доходом $30,000 в 2026 году", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "Федеральный налог: совместная подача супругов с доходом $100,000 в 2026 году", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "Пустой ввод: поле зарплаты не заполнено", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "Штат: пусто"}, {"label": "Очень большая сумма: одинокий налогоплательщик на $999,999,999,999 в 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

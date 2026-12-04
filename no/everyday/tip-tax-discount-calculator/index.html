@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">$111.78</div>
-        <div class="result-sentence" id="sentence">Etter en $10.00-rabatt, $7.20-avgift og et $14.58-tips, er totalen $111.78.</div>
+        <div class="result-sentence" id="sentence">Etter en $10.00 rabatt, $7.20 skatt og a $14.58 tips, totalen er $111.78.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,12 +137,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser den endelige totalen $111.78 mot startprisen $100.00">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser den endelige totalen $111.78 mot startprisen $100.00">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Sluttsum: $111.78</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Endelig totalsum: $111.78</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Pris før rabatt: $100.00</span></span>
       </div>
       <div class="table-scroll">
@@ -150,10 +150,10 @@
           <thead><tr><th scope="col">En del av summen din</th><th scope="col" class="num">Verdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Pris før rabatt</td><td class="num">$100.00</td></tr>
-            <tr><td>Rabatt (10.00%)</td><td class="num">−$10.00</td></tr>
+            <tr><td>rabatt (10.00%)</td><td class="num">−$10.00</td></tr>
             <tr><td>Pris etter rabatt</td><td class="num">$90.00</td></tr>
-            <tr><td>Avgift</td><td class="num">$7.20</td></tr>
-            <tr><td>Tupp</td><td class="num">$14.58</td></tr>
+            <tr><td>Tax</td><td class="num">$7.20</td></tr>
+            <tr><td>Tip</td><td class="num">$14.58</td></tr>
             <tr><td>Endelig totalsum (ditt resultat)</td><td class="num">$111.78</td></tr>
           </tbody>
         </table>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Everyday-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tips-skatt-rabatt", "chart": "bar", "tests": [{"label": "$100 med 10% rabatt, 8% skatt, 15% tips", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "$50 uten rabatt, 20 % skatt, 10 % tips", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "$80 med 25% rabatt, ingen skatt, ingen tips", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "Tom inntasting: prisboksen er tom", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Veldig høy pris: $999,999,999,999 med 10 %, 8 %, 15 %", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["pris", "rabatt", "avgift", "tupp"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "bar", "tests": [{"label": "$100 med 10% rabatt, 8% skatt, 15% tips", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "$50 uten rabatt, 20 % skatt, 10 % tips", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "$80 med 25% rabatt, ingen skatt, ingen tips", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "Tom inntasting: prisboksen er tom", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Veldig høy pris: $999,999,999,999 med 10 %, 8 %, 15 %", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["price", "discount", "tax", "tip"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

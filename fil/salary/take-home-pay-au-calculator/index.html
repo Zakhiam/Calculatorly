@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">A$63,880.00</div>
-        <div class="result-sentence" id="sentence">Ang iyong take-home pay ay A$63,880.00 kada taon (A$5,323.33 kada buwan) mula sa sahod na A$80,000.00 pagkatapos ng income tax at Medicare levy. Nagbabayad din ang iyong employer ng A$9,600.00 na super sa ibabaw ng iyong sahod — hindi ito binabawas sa iyong sahod.</div>
+        <div class="result-sentence" id="sentence">Ang iyong take-home pay ay A$63,880.00 sa isang taon (A$5,323.33 sa isang buwan) mula sa sahod na A$80,000.00 pagkatapos ng income tax at ng Medicare levy. Nagbabayad din ang iyong employer ng A$9,600.00 of super on top of your salary — it is not taken out of your pay.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,13 +130,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng take-home pay na A$63,880.00 sa sahod na A$80,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng take-home pay A$63,880.00 mula sa sahod A$80,000.00">
         <div class="seg-a" style="width:79.85%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Take-home pay: A$63,880.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Tax at levy na ibinawas: A$16,120.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Buwis at levy na ibinawas: A$16,120.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -145,9 +145,9 @@
             <tr><td>Gross salary</td><td class="num">A$80,000.00</td></tr>
             <tr><td>Income tax</td><td class="num">−A$14,520.00</td></tr>
             <tr><td>Medicare levy (2%)</td><td class="num">−A$1,600.00</td></tr>
-            <tr><td>Take-home pay bawat taon (ang iyong resulta)</td><td class="num">A$63,880.00</td></tr>
-            <tr><td>Take-home pay bawat buwan</td><td class="num">A$5,323.33</td></tr>
-            <tr><td>Super na binabayaran ng iyong employer (12%, sa ibabaw)</td><td class="num">A$9,600.00</td></tr>
+            <tr><td>Take-home pay sa isang taon (ang iyong resulta)</td><td class="num">A$63,880.00</td></tr>
+            <tr><td>Take-home pay sa isang buwan</td><td class="num">A$5,323.33</td></tr>
+            <tr><td>Super na binayaran ng iyong employer (12%, bukod pa)</td><td class="num">A$9,600.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Salary and Tax hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "take-home-pay-au", "chart": "bar-table", "tests": [{"label": "Take-home pay: A$80,000 sa 2026-27", "inputs": {"salary": "80000"}, "expect": "A$63,880.00"}, {"label": "Take-home pay: A$50,000 sa 2026-27", "inputs": {"salary": "50000"}, "expect": "A$43,480.00"}, {"label": "Take-home pay: A$30,000 sa 2026-27 (nabawasang Medicare levy)", "inputs": {"salary": "30000"}, "expect": "A$28,031.10"}, {"label": "Bakanteng input: blangko ang kahon ng sahod", "inputs": {"salary": ""}, "expect_state": "bakante", "expect_text": "Estado: blangko"}, {"label": "Napakalaking halaga: A$999,999,999,999 sa 2026-27", "inputs": {"salary": "999999999999"}, "expect": "A$530,000,034,129.47"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-au", "chart": "bar-table", "tests": [{"label": "Take-home pay: A$80,000 sa 2026-27", "inputs": {"salary": "80000"}, "expect": "A$63,880.00"}, {"label": "Take-home pay: A$50,000 sa 2026-27", "inputs": {"salary": "50000"}, "expect": "A$43,480.00"}, {"label": "Take-home pay: A$30,000 sa 2026-27 (nabawasang Medicare levy)", "inputs": {"salary": "30000"}, "expect": "A$28,031.10"}, {"label": "Bakanteng input: blangko ang kahon ng sahod", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Estado: blangko"}, {"label": "Napakalaking halaga: A$999,999,999,999 sa 2026-27", "inputs": {"salary": "999999999999"}, "expect": "A$530,000,034,129.47"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

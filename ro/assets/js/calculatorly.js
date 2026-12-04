@@ -89,8 +89,8 @@ tbody.appendChild(tr);
 
 
 var EMPTY_MSG = "Type both numbers and the answer appears here \u2014 no button to press.";
-var LIMIT_MSG = " Acel număr este peste limita de 1,000,000,000,000 (un trilion). Te rugăm să introduci un număr mai mic.";
-var ZERO_MSG = " Această sumă nu poate fi calculată: se împarte la zero, iar împărțirea la zero nu are răspuns. Schimbă zero cu orice alt număr.";
+var LIMIT_MSG = "Acel număr este peste limita de 1,000,000,000,000 (un trilion). Te rugăm să introduci un număr mai mic.";
+var ZERO_MSG = "Această sumă nu poate fi calculată: se împarte la zero, iar împărțirea la zero nu are răspuns. Schimbă zero cu orice alt număr.";
 
 
 function baseState(aRaw, bRaw) {
@@ -132,11 +132,11 @@ message: "\u201C" + spec.label + "\u201D is not a number. Type digits only, for 
 if (Math.abs(v) > LIMIT) return { ok: false, state: "limit" };
 if (spec.min !== undefined && v < spec.min) {
 return { ok: false, state: "invalid",
-message: "\u201C" + spec.label + "\u201D cannot be below " + fmtNum(spec.min, 2) + "  . Te rugăm să introduci un număr mai mare." };
+message: "\u201C" + spec.label + "\u201D cannot be below " + fmtNum(spec.min, 2) + ". Te rugăm să introduci un număr mai mare." };
 }
 if (spec.max !== undefined && v > spec.max) {
 return { ok: false, state: "invalid",
-message: "\u201C" + spec.label + "\u201D cannot be above " + fmtNum(spec.max, 2) + "  . Te rugăm să introduci un număr mai mic." };
+message: "\u201C" + spec.label + "\u201D cannot be above " + fmtNum(spec.max, 2) + ". Te rugăm să introduci un număr mai mic." };
 }
 if (spec.allowZero === false && v === 0) {
 return { ok: false, state: "invalid",
@@ -157,7 +157,7 @@ if ((ch >= "0" && ch <= "9") || ch === ".") {
 var j = i;
 while (j < n && ((src[j] >= "0" && src[j] <= "9") || src[j] === ".")) j++;
 var num = Number(src.slice(i, j));
-if (!isFinite(num)) throw new Error(" acel număr este prea mare pentru a fi citit");
+if (!isFinite(num)) throw new Error("acel număr este prea mare pentru a fi citit");
 tokens.push({ t: "num", v: num }); i = j; continue;
 }
 if ((ch >= "a" && ch <= "z") || (ch >= "A" && ch <= "Z")) {
@@ -166,7 +166,7 @@ while (k < n && ((src[k] >= "a" && src[k] <= "z") || (src[k] >= "A" && src[k] <=
 tokens.push({ t: "id", v: src.slice(i, k).toLowerCase() }); i = k; continue;
 }
 if ("+-*/^%()".indexOf(ch) !== -1) { tokens.push({ t: "op", v: ch }); i++; continue; }
-throw new Error(" are un caracter care nu este un număr, o paranteză sau un semn cunoscut");
+throw new Error("are un caracter care nu este un număr, o paranteză sau un semn cunoscut");
 }
 tokens.push({ t: "end" });
 var pos = 0;
@@ -185,7 +185,7 @@ var v = parseFactor();
 while (peek().t === "op" && (peek().v === "*" || peek().v === "/")) {
 var op = next().v; var r = parseFactor();
 if (op === "*") v = v * r;
-else { if (r === 0) throw new Error(" se împarte la zero"); v = v / r; }
+else { if (r === 0) throw new Error("se împarte la zero"); v = v / r; }
 }
 return v;
 }
@@ -215,11 +215,11 @@ if (tok.t === "id") {
 if (tok.v === "pi") return Math.PI;
 if (tok.v === "e") return Math.E;
 var fns = { sin: 1, cos: 1, tan: 1, asin: 1, acos: 1, atan: 1, log: 1, ln: 1, sqrt: 1, abs: 1 };
-if (!fns[tok.v]) throw new Error(" folosește un cuvânt care nu este o funcție cunoscută (încearcă sin, cos, log, ln sau sqrt)");
-if (peek().t !== "op" || peek().v !== "(") throw new Error(" o funcție are nevoie de paranteze, de exemplu sin(30)");
+if (!fns[tok.v]) throw new Error("folosește un cuvânt care nu este o funcție cunoscută (încearcă sin, cos, log, ln sau sqrt)");
+if (peek().t !== "op" || peek().v !== "(") throw new Error("o funcție are nevoie de paranteze, de exemplu sin(30)");
 next();
 var arg = parseExpr();
-if (peek().t !== "op" || peek().v !== ")") throw new Error(" o paranteză de închidere lipsește");
+if (peek().t !== "op" || peek().v !== ")") throw new Error("o paranteză de închidere lipsește");
 next();
 if (tok.v === "sin") return Math.sin(arg * Math.PI / 180);
 if (tok.v === "cos") return Math.cos(arg * Math.PI / 180);
@@ -227,21 +227,21 @@ if (tok.v === "tan") return Math.tan(arg * Math.PI / 180);
 if (tok.v === "asin") return Math.asin(arg) * 180 / Math.PI;
 if (tok.v === "acos") return Math.acos(arg) * 180 / Math.PI;
 if (tok.v === "atan") return Math.atan(arg) * 180 / Math.PI;
-if (tok.v === "log") { if (arg <= 0) throw new Error(" log are nevoie de un număr peste zero"); return Math.log10 ? Math.log10(arg) : Math.log(arg) / Math.LN10; }
-if (tok.v === "ln") { if (arg <= 0) throw new Error(" ln are nevoie de un număr peste zero"); return Math.log(arg); }
-if (tok.v === "sqrt") { if (arg < 0) throw new Error(" o rădăcină pătrată are nevoie de un număr de zero sau mai mult"); return Math.sqrt(arg); }
+if (tok.v === "log") { if (arg <= 0) throw new Error("log are nevoie de un număr peste zero"); return Math.log10 ? Math.log10(arg) : Math.log(arg) / Math.LN10; }
+if (tok.v === "ln") { if (arg <= 0) throw new Error("ln are nevoie de un număr peste zero"); return Math.log(arg); }
+if (tok.v === "sqrt") { if (arg < 0) throw new Error("o rădăcină pătrată are nevoie de un număr de zero sau mai mult"); return Math.sqrt(arg); }
 return Math.abs(arg);
 }
 if (tok.t === "op" && tok.v === "(") {
 var v = parseExpr();
-if (peek().t !== "op" || peek().v !== ")") throw new Error(" o paranteză de închidere lipsește");
+if (peek().t !== "op" || peek().v !== ")") throw new Error("o paranteză de închidere lipsește");
 next();
 return v;
 }
-throw new Error(" nu poate fi citit ca o sumă");
+throw new Error("nu poate fi citit ca o sumă");
 }
 var out = parseExpr();
-if (peek().t !== "end") throw new Error(" există text în plus după sfârșitul sumei");
+if (peek().t !== "end") throw new Error("există text în plus după sfârșitul sumei");
 return out;
 }
 
@@ -286,8 +286,8 @@ function fmtDuration(mins) {
 var neg = mins < 0;
 var a = Math.abs(mins);
 var h = Math.floor(a / 60), mi = a % 60;
-var s = h + (h === 1 ? "  oră " : "  ore ") + mi + (mi === 1 ? "  minut" : "  minute");
-return (neg ? " minus " : "") + s;
+var s = h + (h === 1 ? " oră " : ((h >= 20 && (h % 100 === 0 || h % 100 >= 20)) ? " de ore " : " ore ")) + mi + (mi === 1 ? " minut" : ((mi >= 20 && (mi % 100 === 0 || mi % 100 >= 20)) ? " de minute" : " minute"));
+return (neg ? "minus " : "") + s;
 }
 
 
@@ -317,16 +317,16 @@ return d.getUTCDate() + " " + MONTH_NAMES[d.getUTCMonth()] + " " + d.getUTCFullY
 
 function numVal(raw, opts) {
 var o = opts || {};
-var label = o.label || " Acest număr";
+var label = o.label || "Acest număr";
 var s = (raw === null || raw === undefined) ? "" : String(raw).trim();
 if (s === "") return { ok: false, state: "empty" };
 var value = Number(s);
-if (!isFinite(value)) return { ok: false, state: "invalid", message: label + "  trebuie să fie un număr. Tastează doar cifre, de exemplu 100." };
+if (!isFinite(value)) return { ok: false, state: "invalid", message: label + " trebuie să fie un număr. Tastează doar cifre, de exemplu 100." };
 if (Math.abs(value) > LIMIT) return { ok: false, state: "limit" };
 var min = (typeof o.min === "number") ? o.min : 0;
 var max = (typeof o.max === "number") ? o.max : LIMIT;
-if (value < min) return { ok: false, state: "invalid", message: label + "  nu poate fi mai mic decât " + fmtNum(min, 2) + "." };
-if (value > max) return { ok: false, state: "invalid", message: label + "  nu poate fi mai mare decât " + fmtNum(max, 2) + "." };
+if (value < min) return { ok: false, state: "invalid", message: label + " nu poate fi mai mic decât " + fmtNum(min, 2) + "." };
+if (value > max) return { ok: false, state: "invalid", message: label + " nu poate fi mai mare decât " + fmtNum(max, 2) + "." };
 return { ok: true, value: value };
 }
 
@@ -429,18 +429,18 @@ return value * factors[from] / factors[to];
 var UNIT_FACTORS = {
 length: { m: 1, km: 1000, cm: 0.01, mm: 0.001, mi: 1609.34, yd: 0.9144, ft: 0.3048, in: 0.0254 },
 weight: { kg: 1, g: 0.001, lb: 0.453592, oz: 0.0283495, t: 1000 },
-volume: { L: 1, mL: 0.001, gal: 3.78541, pt: 0.473176, cup: 0.236588, " fl oz": 0.0295735 },
+volume: { L: 1, mL: 0.001, gal: 3.78541, pt: 0.473176, cup: 0.236588, "fl oz": 0.0295735 },
 area: { "m\u00B2": 1, "km\u00B2": 1000000, ha: 10000, acre: 4046.86, "ft\u00B2": 0.092903, "mi\u00B2": 2589988.11 },
 speed: { "km/h": 1, mph: 1.60934, "m/s": 3.6, kn: 1.852 }
 };
 
 var UNIT_OPTIONS = {
-length: [["m", " Metri (m)"], ["km", " Kilometri (km)"], ["cm", " Centimetri (cm)"], ["mm", " Milimetri (mm)"], ["mi", " Mile (mi)"], ["yd", " Yarzi (yd)"], ["ft", " Picioare (ft)"], ["in", " Inci (in)"]],
-weight: [["kg", " Kilograme (kg)"], ["g", " Grame (g)"], ["lb", " Livre (lb)"], ["oz", " Uncii (oz)"], ["t", " Tone (t)"]],
-volume: [["L", " Litri (L)"], ["mL", " Mililitri (mL)"], ["gal", " Galoane (SUA)"], ["pt", " Pinte (SUA)"], ["cup", " Cești (SUA)"], [" fl oz", " Uncii lichide (SUA)"]],
-temperature: [["\u00B0C", "Celsius (\u00B0C)"], ["\u00B0F", "Fahrenheit (\u00B0F)"], ["K", " Kelvin (K)"]],
-area: [["m\u00B2", "Square metres (m\u00B2)"], ["km\u00B2", "Square kilometres (km\u00B2)"], ["ha", " Hectare (ha)"], ["acre", "Acres"], ["ft\u00B2", "Square feet (ft\u00B2)"], ["mi\u00B2", "Square miles (mi\u00B2)"]],
-speed: [["km/h", " Kilometri pe oră (km/h)"], ["mph", " Mile pe oră (mph)"], ["m/s", " Metri pe secundă (m/s)"], ["kn", " Noduri (kn)"]]
+length: [["m", "Metri (m)"], ["km", "Kilometri (km)"], ["cm", "Centimetri (cm)"], ["mm", "Milimetri (mm)"], ["mi", "Mile (mi)"], ["yd", "Yarzi (yd)"], ["ft", "Picioare (ft)"], ["in", "Inci (in)"]],
+weight: [["kg", "Kilograme (kg)"], ["g", "Grame (g)"], ["lb", "Livre (lb)"], ["oz", "Uncii (oz)"], ["t", "Tone (t)"]],
+volume: [["L", "Litri (L)"], ["mL", "Mililitri (mL)"], ["gal", "Galoane (SUA)"], ["pt", "Pinte (SUA)"], ["cup", "Cești (SUA)"], ["fl oz", "Uncii lichide (SUA)"]],
+temperature: [["\u00B0C", "Celsius (\u00B0C)"], ["\u00B0F", "Fahrenheit (\u00B0F)"], ["K", "Kelvin (K)"]],
+area: [["m\u00B2", "Square metres (m\u00B2)"], ["km\u00B2", "Square kilometres (km\u00B2)"], ["ha", "Hectare (ha)"], ["acre", "Acres"], ["ft\u00B2", "Square feet (ft\u00B2)"], ["mi\u00B2", "Square miles (mi\u00B2)"]],
+speed: [["km/h", "Kilometri pe oră (km/h)"], ["mph", "Mile pe oră (mph)"], ["m/s", "Metri pe secundă (m/s)"], ["kn", "Noduri (kn)"]]
 };
 
 function numField(vals, id, opts) {
@@ -448,10 +448,10 @@ var o = opts || {};
 var raw = vals[id] == null ? "" : String(vals[id]).trim();
 if (raw === "") return { ok: false, state: "empty" };
 var v = Number(raw);
-if (!isFinite(v)) return { ok: false, state: "invalid", message: " Asta nu este un număr. Tastează doar cifre." };
+if (!isFinite(v)) return { ok: false, state: "invalid", message: "Asta nu este un număr. Tastează doar cifre." };
 if (Math.abs(v) > LIMIT) return { ok: false, state: "limit" };
-if (typeof o.min === "number" && v < o.min) return { ok: false, state: "range", message: o.rangeMsg || " Acel număr este în afara intervalului pentru acest instrument." };
-if (typeof o.max === "number" && v > o.max) return { ok: false, state: "range", message: o.rangeMsg || " Acel număr este în afara intervalului pentru acest instrument." };
+if (typeof o.min === "number" && v < o.min) return { ok: false, state: "range", message: o.rangeMsg || "Acel număr este în afara intervalului pentru acest instrument." };
+if (typeof o.max === "number" && v > o.max) return { ok: false, state: "range", message: o.rangeMsg || "Acel număr este în afara intervalului pentru acest instrument." };
 return { ok: true, value: v };
 }
 
@@ -469,7 +469,7 @@ function dateField(vals, id) {
 var raw = vals[id] == null ? "" : String(vals[id]).trim();
 if (raw === "") return { ok: false, state: "empty" };
 var d = parseDate(raw);
-if (!d) return { ok: false, state: "invalid", message: " Acea dată nu este validă. Folosește selectorul de dată." };
+if (!d) return { ok: false, state: "invalid", message: "Acea dată nu este validă. Folosește selectorul de dată." };
 return { ok: true, value: d };
 }
 
@@ -517,14 +517,14 @@ return { months: months, interest: interest };
 }
 
 function crackTimeText(sec) {
-if (!isFinite(sec)) return " Mai mult decât vârsta universului";
-if (sec < 1) return " Mai puțin de o secundă";
-if (sec < 60) return " Aproximativ " + wholeHalfUp(sec) + "  secunde";
-if (sec < 3600) return " Aproximativ " + wholeHalfUp(sec / 60) + "  minute";
-if (sec < 86400) return " Aproximativ " + wholeHalfUp(sec / 3600) + "  ore";
-if (sec < 31557600) return " Aproximativ " + wholeHalfUp(sec / 86400) + "  zile";
-if (sec < 31557600 * 100) return " Aproximativ " + wholeHalfUp(sec / 31557600) + "  ani";
-return " Aproximativ " + fmtNum(sec / 31557600, 0) + "  ani";
+if (!isFinite(sec)) return "Mai mult decât vârsta universului";
+if (sec < 1) return "Mai puțin de o secundă";
+if (sec < 60) return "Aproximativ " + wholeHalfUp(sec) + " secunde";
+if (sec < 3600) return "Aproximativ " + wholeHalfUp(sec / 60) + " minute";
+if (sec < 86400) return "Aproximativ " + wholeHalfUp(sec / 3600) + " ore";
+if (sec < 31557600) return "Aproximativ " + wholeHalfUp(sec / 86400) + " zile";
+if (sec < 31557600 * 100) return "Aproximativ " + wholeHalfUp(sec / 31557600) + " ani";
+return "Aproximativ " + fmtNum(sec / 31557600, 0) + " ani";
 }
 
 function ipText(v) {
@@ -534,27 +534,27 @@ return ((v >>> 24) & 255) + "." + ((v >>> 16) & 255) + "." + ((v >>> 8) & 255) +
 var SALES_RATES = {
 al: ["Alabama", 4], ak: ["Alaska", 0], az: ["Arizona", 5.6], ar: ["Arkansas", 6.5],
 ca: ["California", 7.25], co: ["Colorado", 2.9], ct: ["Connecticut", 6.35],
-de: ["Delaware", 0], dc: [" Districtul Columbia", 6], fl: ["Florida", 6],
+de: ["Delaware", 0], dc: ["Districtul Columbia", 6], fl: ["Florida", 6],
 ga: ["Georgia", 4], hi: ["Hawaii", 4], id: ["Idaho", 6], il: ["Illinois", 6.25],
 "in": ["Indiana", 7], ia: ["Iowa", 6], ks: ["Kansas", 6.5], ky: ["Kentucky", 6],
 la: ["Louisiana", 4.45], me: ["Maine", 5.5], md: ["Maryland", 6],
 ma: ["Massachusetts", 6.25], mi: ["Michigan", 6], mn: ["Minnesota", 6.875],
 ms: ["Mississippi", 7], mo: ["Missouri", 4.225], mt: ["Montana", 0],
-ne: ["Nebraska", 5.5], nv: ["Nevada", 6.85], nh: [" New Hampshire", 0],
-nj: [" New Jersey", 6.625], nm: [" New Mexico", 4.875], ny: [" New York", 4],
-nc: [" North Carolina", 4.75], nd: [" North Dakota", 5], oh: ["Ohio", 5.75],
+ne: ["Nebraska", 5.5], nv: ["Nevada", 6.85], nh: ["New Hampshire", 0],
+nj: ["New Jersey", 6.625], nm: ["New Mexico", 4.875], ny: ["New York", 4],
+nc: ["North Carolina", 4.75], nd: ["North Dakota", 5], oh: ["Ohio", 5.75],
 ok: ["Oklahoma", 4.5], or: ["Oregon", 0], pa: ["Pennsylvania", 6],
-ri: [" Rhode Island", 7], sc: [" South Carolina", 6], sd: [" South Dakota", 4.2],
+ri: ["Rhode Island", 7], sc: ["South Carolina", 6], sd: ["South Dakota", 4.2],
 tn: ["Tennessee", 7], tx: ["Texas", 6.25], ut: ["Utah", 6.1], vt: ["Vermont", 6],
-va: ["Virginia", 5.3], wa: ["Washington", 6.5], wv: [" West Virginia", 6],
+va: ["Virginia", 5.3], wa: ["Washington", 6.5], wv: ["West Virginia", 6],
 wi: ["Wisconsin", 5], wy: ["Wyoming", 4],
-ab: [" Alberta, Canada", 5], bc: [" British Columbia, Canada", 12],
-mb: [" Manitoba, Canada", 12], nb: [" New Brunswick, Canada", 15],
-nl: [" Newfoundland și Labrador, Canada", 15], ns: [" Nova Scotia, Canada", 15],
-nt: [" Teritoriile de Nord-Vest, Canada", 5], nu: [" Nunavut, Canada", 5],
-on: [" Ontario, Canada", 13], pe: [" Insula Prințului Eduard, Canada", 15],
-qc: [" Quebec, Canada", 14.975], sk: [" Saskatchewan, Canada", 11],
-yt: [" Yukon, Canada", 5]
+ab: ["Alberta, Canada", 5], bc: ["British Columbia, Canada", 12],
+mb: ["Manitoba, Canada", 12], nb: ["New Brunswick, Canada", 15],
+nl: ["Newfoundland și Labrador, Canada", 15], ns: ["Nova Scotia, Canada", 15],
+nt: ["Teritoriile de Nord-Vest, Canada", 5], nu: ["Nunavut, Canada", 5],
+on: ["Ontario, Canada", 13], pe: ["Insula Prințului Eduard, Canada", 15],
+qc: ["Quebec, Canada", 14.975], sk: ["Saskatchewan, Canada", 11],
+yt: ["Yukon, Canada", 5]
 };
 
 function loanPayment(principal, annualRate, months) {
@@ -625,14 +625,14 @@ return utc;
 }
 
 function fmtDiffMinutes(minutes) {
-if (minutes === 0) return "the same time";
+if (minutes === 0) return "aceeași oră";
 var ahead = minutes > 0;
 var m = Math.abs(minutes);
 var h = Math.floor(m / 60), mm = m % 60;
 var parts = [];
-if (h) parts.push(h + " " + pluralWord(h, "hour", "hours"));
-if (mm) parts.push(mm + " " + pluralWord(mm, "minute", "minutes"));
-return parts.join(" ") + (ahead ? " ahead" : " behind");
+if (h) parts.push(h + " " + pluralWord(h, "oră", "ore"));
+if (mm) parts.push(mm + " " + pluralWord(mm, "minut", "minute"));
+return parts.join(" ") + (ahead ? " înainte" : " în urmă");
 }
 
 function parseHHMM(raw) {
@@ -922,11 +922,11 @@ function updateQuick() {
 if (!ctx.quick) return;
 var s = ctx.sentence ? ctx.sentence.textContent : "";
 var skip = (config.tool === "countdown" || config.tool === "dice-random");
-if (skip || !s || s === " Tastează numerele tale de mai sus, iar răspunsul apare aici.") {
+if (skip || !s || s === "Tastează numerele tale de mai sus, iar răspunsul apare aici.") {
 ctx.quick.textContent = ctx.quickStatic;
 return;
 }
-ctx.quick.textContent = " Răspunsul tău: " + s + " " + ctx.quickStatic;
+ctx.quick.textContent = "Răspunsul tău: " + s + " " + ctx.quickStatic;
 }
 
 function render() {
@@ -983,9 +983,9 @@ var r = engine.computeInputs ? engine.computeInputs(vals) : engine.compute(vals)
 var ok, gotText;
 if (t.expect_state) {
 ok = (r.state === t.expect_state);
-gotText = ok ? (t.expect_text || (" Statul: " + r.state)) : (" Stare neașteptată: " + r.state);
+gotText = ok ? (t.expect_text || ("Statul: " + r.state)) : ("Stare neașteptată: " + r.state);
 } else {
-gotText = (r.state === "ok") ? engine.format(r) : (" Niciun rezultat (" + r.state + ")");
+gotText = (r.state === "ok") ? engine.format(r) : ("Niciun rezultat (" + r.state + ")");
 ok = (gotText === t.expect);
 }
 if (gotCell) gotCell.textContent = gotText;
@@ -997,7 +997,7 @@ if (ok) passed++;
 });
 var summary = document.getElementById("test-summary");
 if (summary) {
-summary.textContent = " Rezultatul testului live la această încărcare: " + passed + "  de " + tests.length + "  teste trecute" +
+summary.textContent = "Rezultatul testului live la această încărcare: " + passed + " de " + tests.length + " teste trecute" +
 (passed === tests.length ? " \u2014 all Pass." : " \u2014 see the Fail rows above; this page is not finished until every row passes.");
 }
 }
@@ -1031,7 +1031,7 @@ var anyVisible = sec.querySelectorAll("[data-tool-item]:not([hidden])").length >
 sec.hidden = q ? !anyVisible : false;
 });
 if (countEl) {
-countEl.textContent = q ? (shown + (shown === 1 ? "  instrument se potrivește " : "  instrumente se potrivesc ") + "\u201C" + input.value.trim() + "\u201D.") : "";
+countEl.textContent = q ? (shown + (shown === 1 ? " instrument se potrivește " : " instrumente se potrivesc ") + "\u201C" + input.value.trim() + "\u201D.") : "";
 }
 return shown;
 }

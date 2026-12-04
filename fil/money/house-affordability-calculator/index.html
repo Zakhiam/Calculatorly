@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">$341,841.20</div>
-        <div class="result-sentence" id="sentence">Ang pinakamalaking buwanang bayad na $1,566.67 ay sumusuporta sa pautang na $291,841.20; sa iyong $50,000.00 na deposit, ang pinakamataas na presyo ay $341,841.20.</div>
+        <div class="result-sentence" id="sentence">Pinakamalaking buwanang bayad $1,566.67 ay sumusuporta sa loan na $291,841.20; kasama ang iyong $50,000.00 deposito ang pinakamataas na presyo ay $341,841.20.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,22 +141,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng pinakamalaking pautang na $291,841.20 sa pinakamataas na presyo na $341,841.20">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng pinakamalaking loan $291,841.20 mula sa pinakamataas na presyo $341,841.20">
         <div class="seg-a" style="width:85.37%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Pinakamalaking pautang: $291,841.20</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Deposit: $50,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Pinakamalaking loan: $291,841.20</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Deposito: $50,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Buwanang kita</td><td class="num">$6,666.67</td></tr>
-            <tr><td>28% ng monthly income</td><td class="num">$1,866.67</td></tr>
+            <tr><td>28% ng buwanang kita</td><td class="num">$1,866.67</td></tr>
             <tr><td>Pinakamalaking buwanang bayad (pagkatapos ng mga utang)</td><td class="num">$1,566.67</td></tr>
-            <tr><td>Pinakamalaking pautang</td><td class="num">$291,841.20</td></tr>
+            <tr><td>Pinakamalaking loan</td><td class="num">$291,841.20</td></tr>
             <tr><td>Deposit</td><td class="num">$50,000.00</td></tr>
             <tr><td>Pinakamataas na presyo ng bahay</td><td class="num">$341,841.20</td></tr>
           </tbody>
@@ -240,7 +240,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Money hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "house-affordability", "chart": "bar", "tests": [{"label": "Kita $80,000, deposit $50,000, utang $300, 5%, 30 taon", "inputs": {"income": "80000", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect": "$341,841.20"}, {"label": "Kita $120,000, deposit $20,000, walang utang, 6%, 30 taon", "inputs": {"income": "120000", "deposit": "20000", "debts": "0", "rate": "6", "years": "30"}, "expect": "$487,016.52"}, {"label": "Kita $60,000, deposit $10,000, utang $1,200, 5%, 30 taon", "inputs": {"income": "60000", "deposit": "10000", "debts": "1200", "rate": "5", "years": "30"}, "expect": "$47,256.32"}, {"label": "Bakanteng input: blangko ang kahon ng kita", "inputs": {"income": "", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect_state": "bakante", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking kita: $1,000,000,000 kada taon", "inputs": {"income": "1000000000", "deposit": "50000000", "debts": "0", "rate": "5", "years": "30"}, "expect": "$4,396,571,064.41"}], "fields": ["income", "deposit", "mga utang", "rate", "years"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "house-affordability", "chart": "bar", "tests": [{"label": "Kita $80,000, deposit $50,000, utang $300, 5%, 30 taon", "inputs": {"income": "80000", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect": "$341,841.20"}, {"label": "Kita $120,000, deposit $20,000, walang utang, 6%, 30 taon", "inputs": {"income": "120000", "deposit": "20000", "debts": "0", "rate": "6", "years": "30"}, "expect": "$487,016.52"}, {"label": "Kita $60,000, deposit $10,000, utang $1,200, 5%, 30 taon", "inputs": {"income": "60000", "deposit": "10000", "debts": "1200", "rate": "5", "years": "30"}, "expect": "$47,256.32"}, {"label": "Bakanteng input: blangko ang kahon ng kita", "inputs": {"income": "", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect_state": "empty", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking kita: $1,000,000,000 kada taon", "inputs": {"income": "1000000000", "deposit": "50000000", "debts": "0", "rate": "5", "years": "30"}, "expect": "$4,396,571,064.41"}], "fields": ["income", "deposit", "debts", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

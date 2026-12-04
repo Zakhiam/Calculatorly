@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">23:15</div>
-        <div class="result-sentence" id="sentence">Para despertarte a las 07:00 después de 5 ciclos de sueño de 90 minutos, acuéstate a las 23:15. Para 6 ciclos acuéstate a las 21:45, y para 4 ciclos a las 00:45.</div>
+        <div class="result-sentence" id="sentence">Para despertarse a las 07:00 después de 5 ciclos de sueño de 90 minutos, acuéstate a las 23:15. Para 6 ciclos, acuéstate a las 21:45, y para 4 ciclos a las 00:45.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,13 +135,13 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Mejor hora de acostarse (5 ciclos, 7.5 horas): 23:15</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">6 ciclos (9 horas): 21:45 | 4 ciclos (6 horas): 00:45</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">6 ciclos (9 horas): 21:45  |  4 ciclos (6 horas): 00:45</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte de tu suma</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Hora de despertarse</td><td class="num">07:00</td></tr>
+            <tr><td>Hora de despertar</td><td class="num">07:00</td></tr>
             <tr><td>Minutos para quedarse dormido</td><td class="num">15</td></tr>
             <tr><td>Hora de acostarse para 6 ciclos (9 horas)</td><td class="num">21:45</td></tr>
             <tr><td>Hora de acostarse para 5 ciclos (7.5 horas, tu resultado)</td><td class="num">23:15</td></tr>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de salud y forma física, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "Despertar 07:00, 15 minutos para quedarse dormido", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Despertar 06:00, 30 minutos para quedarse dormido", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Despertar 08:30, sin tiempo para quedarse dormido", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Entrada vacía: hora de despertarse en blanco", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "vacío", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Valor muy grande: 999 minutos para quedarse dormido", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "Los minutos para quedarse dormido deben estar entre 0 y 120."}], "fields": ["wake", "fall_asleep"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "Despertar 07:00, 15 minutos para quedarse dormido", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Despertar 06:00, 30 minutos para quedarse dormido", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Despertar 08:30, sin tiempo para quedarse dormido", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Entrada vacía: hora de despertarse en blanco", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "empty", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Valor muy grande: 999 minutos para quedarse dormido", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "Los minutos para quedarse dormido deben estar entre 0 y 120."}], "fields": ["wake", "fall_asleep"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

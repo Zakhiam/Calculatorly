@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">469.70</div>
-        <div class="result-sentence" id="sentence">Aylık ödemeniz, yılda %6.00 ile 4 yıl boyunca 20,000.00 borçlanmak için (25,000.00 fiyatlı bir arabadan 5,000.00 peşinat çıkarılmış) 469.70'tir; kendi para biriminizde.</div>
+        <div class="result-sentence" id="sentence">Aylık ödemeniz 469.70 borç almak için 20,000.00 (fiyatı 25,000.00 peşinat düşüldükten sonra 5,000.00) 4 years 6.00% yılda; kendi para biriminizde.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,24 +137,24 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: 22,545.63 toplam ödemeden 2,545.63 toplam faiz">
+      <div class="bar" role="img" id="bar" aria-label="Toplam faizi gösteren çubuk 2,545.63 ödenen toplamdan 22,545.63">
         <div class="seg-a" style="width:11.29%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Toplam faiz: 2,545.63</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Ödünç alınan tutar: 20,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Alınan borç tutarı: 20,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Araç fiyatı</td><td class="num">25,000.00</td></tr>
-            <tr><td>Peşinat</td><td class="num">−5,000.00</td></tr>
-            <tr><td>Ödünç alınan tutar</td><td class="num">20,000.00</td></tr>
-            <tr><td>Aylık taksit (sonucunuz)</td><td class="num">469.70</td></tr>
+            <tr><td>Araba fiyatı</td><td class="num">25,000.00</td></tr>
+            <tr><td>Deposit</td><td class="num">−5,000.00</td></tr>
+            <tr><td>Alınan borç tutarı</td><td class="num">20,000.00</td></tr>
+            <tr><td>Aylık ödeme (sonucunuz)</td><td class="num">469.70</td></tr>
             <tr><td>Toplam faiz</td><td class="num">2,545.63</td></tr>
-            <tr><td>4 yıl boyunca ödenen toplam</td><td class="num">22,545.63</td></tr>
+            <tr><td>Toplam ödenen: 4 yıl</td><td class="num">22,545.63</td></tr>
           </tbody>
         </table>
       </div>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Para merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "Aylık taksit: 25,000 araç, 5,000 peşinat, 4 yılda %6", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "Aylık taksit: 20,000 araç, peşinat yok, 5 yılda %5", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "Peşinat tüm fiyatı karşılar: 30,000 araç, 30,000 peşinat", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "Boş girdi: araç fiyatı kutusu boş bırakıldı", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "boş", "expect_text": "Eyalet: boş"}, {"label": "Fiyattan fazla peşinat: 20,000 araç, 25,000 peşinat", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "geçersiz", "expect_text": "Fiyattan fazla peşinat, sonuç yok"}], "fields": ["fiyat", "peşinat", "oran", "yıl"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "Aylık taksit: 25,000 araç, 5,000 peşinat, 4 yılda %6", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "Aylık taksit: 20,000 araç, peşinat yok, 5 yılda %5", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "Peşinat tüm fiyatı karşılar: 30,000 araç, 30,000 peşinat", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "Boş girdi: araç fiyatı kutusu boş bırakıldı", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "empty", "expect_text": "Eyalet: boş"}, {"label": "Fiyattan fazla peşinat: 20,000 araç, 25,000 peşinat", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "invalid", "expect_text": "Fiyattan fazla peşinat, sonuç yok"}], "fields": ["price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

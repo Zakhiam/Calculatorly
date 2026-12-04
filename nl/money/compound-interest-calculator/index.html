@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">1,647.01</div>
-        <div class="result-sentence" id="sentence">1,000.00 groeit naar 1,647.01 in 10-jaren met 5.00% per jaar, samengesteld uit 12 keer per jaar, in uw eigen valuta.</div>
+        <div class="result-sentence" id="sentence">1,000.00 groeit naar 1,647.01 in 10 jaren tegen 5.00% per jaar, samengesteld 12 keer per jaar, in uw eigen valuta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="De staaf die de rente weergeeft, verdiende 647.01 uit de toekomstige waarde 1,647.01">
+      <div class="bar" role="img" id="bar" aria-label="Balk met verdiende rente 647.01 van de toekomstige waarde 1,647.01">
         <div class="seg-a" style="width:39.28%"></div>
         <div class="seg-b"></div>
       </div>
@@ -150,8 +150,8 @@
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Startbedrag</td><td class="num">1,000.00</td></tr>
-            <tr><td>Rente verdiend</td><td class="num">647.01</td></tr>
-            <tr><td>Toekomstwaarde (uw resultaat)</td><td class="num">1,647.01</td></tr>
+            <tr><td>Verdiende rente</td><td class="num">647.01</td></tr>
+            <tr><td>Toekomstige waarde (uw resultaat)</td><td class="num">1,647.01</td></tr>
             <tr><td>Effectief jaartarief</td><td class="num">5.12%</td></tr>
           </tbody>
         </table>
@@ -194,6 +194,9 @@
         <li><a href="/nl/money/simple-interest-calculator/">Eenvoudige rentecalculator<span class="d">Bereken enkelvoudige rente op een bedrag over tijd.</span><span class="u mono">calculatorly.online/money/simple-interest-calculator/</span></a></li>
         <li><a href="/nl/money/savings-goal-calculator/">Spaardoelcalculator<span class="d">Bereken hoeveel u elke maand moet sparen om een doel te bereiken.</span><span class="u mono">calculatorly.online/geld/besparingsdoelcalculator/</span></a></li>
         <li><a href="/nl/money/retirement-calculator/">Pensioencalculator<span class="d">Bereken hoeveel uw pensioenspaargeld waard zou kunnen zijn.</span><span class="u mono">calculatorly.online/geld/pensioen-calculator/</span></a></li>
+<li><a href="/nl/money/iul-compound-interest-calculator/">IUL Samengestelde Rentecalculator<span class="d">Illustreer geïndexeerde bijschrijving met een maximum, een bodem en een deelnamepercentage.</span><span class="u mono">calculatorly.online/money/iul-compound-interest-calculator/</span></a></li>
+        <li><a href="/nl/money/reverse-compound-interest-calculator/">Omgekeerde Samengestelde Rentecalculator<span class="d">Los op voor het startbedrag, het percentage of de tijd die een doel nodig heeft.</span><span class="u mono">calculatorly.online/money/reverse-compound-interest-calculator/</span></a></li>
+        <li><a href="/nl/money/compound-interest-with-withdrawals-calculator/">Samengestelde Rentecalculator met Opnames<span class="d">Groei terwijl u elke periode geld opneemt.</span><span class="u mono">calculatorly.online/money/compound-interest-with-withdrawals-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -234,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Geld, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "samengestelde rente", "chart": "bar-tafel", "tests": [{"label": "1,000 tegen 5% voor 10-jaren, maandelijks samengesteld", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "5,000 op 4% voor 20-jaren, eenmaal per jaar samengesteld", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Nul rente: 2,000 tegen 0% gedurende 5 jaar blijft 2,000", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Lege invoer: het vak startbedrag blijft leeg", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "leeg", "expect_text": "Staat: leeg"}, {"label": "Zeer grote waarde: 999,999,999,999 tegen 5% gedurende 10 jaar, maandelijks", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["opdrachtgever", "tarief", "years", "times"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-tafel", "tests": [{"label": "1,000 tegen 5% voor 10-jaren, maandelijks samengesteld", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "5,000 op 4% voor 20-jaren, eenmaal per jaar samengesteld", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Nul rente: 2,000 tegen 0% gedurende 5 jaar blijft 2,000", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Lege invoer: het vak startbedrag blijft leeg", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "empty", "expect_text": "Staat: leeg"}, {"label": "Zeer grote waarde: 999,999,999,999 tegen 5% gedurende 10 jaar, maandelijks", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["principal", "rate", "years", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

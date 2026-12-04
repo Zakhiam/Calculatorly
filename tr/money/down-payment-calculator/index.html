@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">$60,000.00</div>
-        <div class="result-sentence" id="sentence">$300,000.00 tutarındaki bir evde $60,000.00 peşinat $240,000.00 kredi bırakır.</div>
+        <div class="result-sentence" id="sentence">Peşinat $60,000.00 $300,000.00 ev, kredi bırakır: $240,000.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,13 +129,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: $300,000.00 ev fiyatından $60,000.00 peşinat">
+      <div class="bar" role="img" id="bar" aria-label="Peşinatı gösteren çubuk $60,000.00 ev fiyatından $300,000.00">
         <div class="seg-a" style="width:20%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Peşinat: $60,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Borçlanılacak kalan kredi: $240,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Alınacak kalan kredi: $240,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -144,10 +144,10 @@
             <tr><td>Ev fiyatı</td><td class="num">$300,000.00</td></tr>
             <tr><td>Peşinat yüzdesi</td><td class="num">20.00%</td></tr>
             <tr><td>Peşinat (sonucunuz)</td><td class="num">$60,000.00</td></tr>
-            <tr><td>Borçlanılacak kalan kredi</td><td class="num">$240,000.00</td></tr>
+            <tr><td>Alınacak kalan kredi</td><td class="num">$240,000.00</td></tr>
             <tr><td>%5 peşinat</td><td class="num">$15,000.00</td></tr>
             <tr><td>%10 peşinat</td><td class="num">$30,000.00</td></tr>
-            <tr><td>Deposit at 20%</td><td class="num">$60,000.00</td></tr>
+            <tr><td>%20 peşinat</td><td class="num">$60,000.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Para merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "down-payment", "chart": "çubuk", "tests": [{"label": "$300,000 tutarındaki ev için %20 peşinat", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "$450,000 tutarındaki ev için %10 peşinat", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "$250,000 tutarındaki ev için %5 peşinat", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "Boş girdi: ev fiyatı kutusu boş bırakıldı", "inputs": {"price": "", "percent": "20"}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük fiyat: %20 ile $999,999,999,999", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["fiyat", "yüzde"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "down-payment", "chart": "çubuk", "tests": [{"label": "$300,000 tutarındaki ev için %20 peşinat", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "$450,000 tutarındaki ev için %10 peşinat", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "$250,000 tutarındaki ev için %5 peşinat", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "Boş girdi: ev fiyatı kutusu boş bırakıldı", "inputs": {"price": "", "percent": "20"}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük fiyat: %20 ile $999,999,999,999", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["price", "percent"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

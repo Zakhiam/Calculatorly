@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">8 Stunden 15 Minuten</div>
-        <div class="result-sentence" id="sentence">Die Zeit zwischen 09:30 und 17:45 beträgt 8 Stunden 15 Minuten. 09:30 plus 2 Stunden 30 Minuten ist 12:00.</div>
+        <div class="result-sentence" id="sentence">Die Zeit zwischen 09:30 und 17:45 ist 8 Stunden 15 Minuten. 09:30 plus 2 Stunden 30 Minuten ist 12:00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -146,14 +146,14 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Zeit zwischen den beiden Uhrzeiten: 8 Stunden 15 Minuten</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Zeit zwischen den beiden Zeiten: 8 Stunden 15 Minuten</span></span>
         <span><span class="swatch b"></span><span id="legend-b">09:30 plus 2 Stunden 30 Minuten: 12:00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Zeit zwischen den beiden Uhrzeiten (Ihr Ergebnis)</td><td class="num">8 Stunden 15 Minuten</td></tr>
+            <tr><td>Zeit zwischen den beiden Zeiten (Ihr Ergebnis)</td><td class="num">8 Stunden 15 Minuten</td></tr>
             <tr><td>09:30 plus 2 Stunden 30 Minuten</td><td class="num">12:00</td></tr>
             <tr><td>09:30 minus 2 Stunden 30 Minuten</td><td class="num">07:00</td></tr>
           </tbody>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Datum und Uhrzeit“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "Zeit", "chart": "bar-table", "tests": [{"label": "Zeit zwischen 09:30 und 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "addieren"}, "expect": "8 Stunden 15 Minuten"}, {"label": "Nachtschicht: Zeit zwischen 22:00 und 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "addieren"}, "expect": "8 Stunden 30 Minuten"}, {"label": "Dieselbe Zeit zweimal: 12:00 bis 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 Stunden 0 Minuten"}, {"label": "Leere Eingabe: das Startzeit-Feld leer gelassen", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "addieren"}, "expect_state": "leer", "expect_text": "Bundesstaat: leer"}, {"label": "Außerhalb des Bereichs: 75 Minuten zum Addieren", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "addieren"}, "expect_state": "invalid", "expect_text": "Minuten über 59, kein Ergebnis"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "Zeit zwischen 09:30 und 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect": "8 Stunden 15 Minuten"}, {"label": "Nachtschicht: Zeit zwischen 22:00 und 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "add"}, "expect": "8 Stunden 30 Minuten"}, {"label": "Dieselbe Zeit zweimal: 12:00 bis 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 Stunden 0 Minuten"}, {"label": "Leere Eingabe: das Startzeit-Feld leer gelassen", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect_state": "empty", "expect_text": "Bundesstaat: leer"}, {"label": "Außerhalb des Bereichs: 75 Minuten zum Addieren", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "add"}, "expect_state": "invalid", "expect_text": "Minuten über 59, kein Ergebnis"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

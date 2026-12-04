@@ -134,12 +134,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג תשלום של £28,719.60 מתוך השכר ל-£35,000.00">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג שכר נטו £28,719.60 מתוך השכר £35,000.00">
         <div class="seg-a" style="width:82.06%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">תשלום לקחת הביתה: £28,719.60</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">שכר נטו: £28,719.60</span></span>
         <span><span class="swatch b"></span><span id="legend-b">מס וביטוח לאומי שהורדו: £6,280.40</span></span>
       </div>
       <div class="table-scroll">
@@ -148,9 +148,9 @@
           <tbody id="break-body">
             <tr><td>שכר ברוטו</td><td class="num">£35,000.00</td></tr>
             <tr><td>מס הכנסה</td><td class="num">−£4,486.00</td></tr>
-            <tr><td>ביטוח לאומי (סוג 1)</td><td class="num">−£1,794.40</td></tr>
-            <tr><td>שכר קבלה לשנה (התוצאה שלך)</td><td class="num">£28,719.60</td></tr>
-            <tr><td>שכר קבלה לחודש</td><td class="num">£2,393.30</td></tr>
+            <tr><td>ביטוח לאומי (מדרגה 1)</td><td class="num">−£1,794.40</td></tr>
+            <tr><td>שכר נטו בשנה (התוצאה שלכם)</td><td class="num">£28,719.60</td></tr>
+            <tr><td>שכר נטו בחודש</td><td class="num">£2,393.30</td></tr>
           </tbody>
         </table>
       </div>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז השכר והמס, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "נטו-pay-uk", "chart": "בר-שולחן", "tests": [{"label": "שכר קבלה הביתה: £35,000 ב-2026/27, קוד 1257L", "inputs": {"salary": "35000", "code": "1257"}, "expect": "£28,719.60"}, {"label": "שכר קבלה הביתה: £60,000 ב-2026/27, קוד 1257L", "inputs": {"salary": "60000", "code": "1257"}, "expect": "£45,357.40"}, {"label": "שכר קבלה הביתה: £120,000 ב-2026/27, קוד 1257L (הקצבה מופחתת)", "inputs": {"salary": "120000", "code": "1257"}, "expect": "£76,157.40"}, {"label": "קלט ריק: תיבת השכר נותרה ריקה", "inputs": {"salary": "", "code": "1257"}, "expect_state": "ריק", "expect_text": "מצב: ריק"}, {"label": "ערך גדול מאוד: £999,999,999,999 בשנים 2026/27, קוד 1257L", "inputs": {"salary": "999999999999", "code": "1257"}, "expect": "£530,000,011,785.87"}], "fields": ["משכורת", "קוד"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-uk", "chart": "בר-שולחן", "tests": [{"label": "שכר קבלה הביתה: £35,000 ב-2026/27, קוד 1257L", "inputs": {"salary": "35000", "code": "1257"}, "expect": "£28,719.60"}, {"label": "שכר קבלה הביתה: £60,000 ב-2026/27, קוד 1257L", "inputs": {"salary": "60000", "code": "1257"}, "expect": "£45,357.40"}, {"label": "שכר קבלה הביתה: £120,000 ב-2026/27, קוד 1257L (הקצבה מופחתת)", "inputs": {"salary": "120000", "code": "1257"}, "expect": "£76,157.40"}, {"label": "קלט ריק: תיבת השכר נותרה ריקה", "inputs": {"salary": "", "code": "1257"}, "expect_state": "empty", "expect_text": "מצב: ריק"}, {"label": "ערך גדול מאוד: £999,999,999,999 בשנים 2026/27, קוד 1257L", "inputs": {"salary": "999999999999", "code": "1257"}, "expect": "£530,000,011,785.87"}], "fields": ["salary", "code"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
         <div class="result" id="result">+25.00%</div>
-        <div class="result-sentence" id="sentence">80.00 থেকে 100.00-এ 25.00% বৃদ্ধি হয়।</div>
+        <div class="result-sentence" id="sentence">থেকে 80.00 পর্যন্ত 100.00 হল একটি বৃদ্ধি এর 25.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,13 +130,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: পুরনো মান 80.00-এর সাথে নতুন মান 100.00">
+      <div class="bar" role="img" id="bar" aria-label="নতুন মানের বার 100.00 পুরনো মানের বিপরীতে 80.00">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">নতুন মান: 100.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">দুটি মানের বড়টির বিপরীতে মাপা</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">দুটি মানের মধ্যে বড়টির বিপরীতে মাপা</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -145,7 +145,7 @@
             <tr><td>পুরনো মান</td><td class="num">80.00</td></tr>
             <tr><td>নতুন মান</td><td class="num">100.00</td></tr>
             <tr><td>পার্থক্য (100.00 − 80.00)</td><td class="num">20.00</td></tr>
-            <tr><td>পরিবর্তন (আপনার ফলাফল)</td><td class="num">+25.00%</td></tr>
+            <tr><td>ফেরত (আপনার ফলাফল)</td><td class="num">+25.00%</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, গণিত হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "percentage-increase-decrease", "chart": "পরিবর্তন", "tests": [{"label": "80 থেকে 100-এ পরিবর্তন", "a": "80", "b": "100", "expect": "+25.00% বৃদ্ধি"}, {"label": "100 থেকে 80-এ পরিবর্তন", "a": "100", "b": "80", "expect": "-20.00% হ্রাস"}, {"label": "পরিবর্তন নেই যাচাই: 60 থেকে 60", "a": "60", "b": "60", "expect": "+0.00% কোনো পরিবর্তন নেই"}, {"label": "শূন্য যাচাই: 0 থেকে 50-এ পরিবর্তন", "a": "0", "b": "50", "expect_state": "zero", "expect_text": "পরিষ্কার “শূন্য দিয়ে ভাগ করা যায় না” বার্তা"}, {"label": "খালি লেখা: পুরনো মানের ঘর খালি রাখা হয়েছে", "a": "", "b": "100", "expect_state": "খালি", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}], "fields": ["a", "b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "percentage-increase-decrease", "chart": "পরিবর্তন", "tests": [{"label": "80 থেকে 100-এ পরিবর্তন", "a": "80", "b": "100", "expect": "+25.00% বাড়ে"}, {"label": "100 থেকে 80-এ পরিবর্তন", "a": "100", "b": "80", "expect": "-20.00% কমে"}, {"label": "পরিবর্তন নেই যাচাই: 60 থেকে 60", "a": "60", "b": "60", "expect": "+0.00% কোনো পরিবর্তন নেই"}, {"label": "শূন্য যাচাই: 0 থেকে 50-এ পরিবর্তন", "a": "0", "b": "50", "expect_state": "zero", "expect_text": "পরিষ্কার “শূন্য দিয়ে ভাগ করা যায় না” বার্তা"}, {"label": "খালি লেখা: পুরনো মানের ঘর খালি রাখা হয়েছে", "a": "", "b": "100", "expect_state": "empty", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}], "fields": ["a", "b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

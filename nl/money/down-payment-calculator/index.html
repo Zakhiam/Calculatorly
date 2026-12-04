@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">$60,000.00</div>
-        <div class="result-sentence" id="sentence">Als u $60,000.00 op een huis van $300,000.00 stort, blijft er een lening over van $240,000.00.</div>
+        <div class="result-sentence" id="sentence">Aanbetaling $60,000.00 op een $300,000.00 woning laat een lening over van $240,000.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,25 +129,25 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk met de aanbetaling van $60,000.00 van de huizenprijs $300,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Balk met de aanbetaling $60,000.00 van de woningprijs $300,000.00">
         <div class="seg-a" style="width:20%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Borg: $60,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Nog te lenen lening: $240,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Aanbetaling: $60,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Lening die nog te lenen is: $240,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Prijs thuis</td><td class="num">$300,000.00</td></tr>
-            <tr><td>Stortingspercentage</td><td class="num">20.00%</td></tr>
-            <tr><td>Storting (uw resultaat)</td><td class="num">$60,000.00</td></tr>
-            <tr><td>Lening die nog moet worden geleend</td><td class="num">$240,000.00</td></tr>
-            <tr><td>Storting bij 5%</td><td class="num">$15,000.00</td></tr>
-            <tr><td>Storting bij 10%</td><td class="num">$30,000.00</td></tr>
-            <tr><td>Storting bij 20%</td><td class="num">$60,000.00</td></tr>
+            <tr><td>Woningprijs</td><td class="num">$300,000.00</td></tr>
+            <tr><td>Aanbetalingspercentage</td><td class="num">20.00%</td></tr>
+            <tr><td>Aanbetaling (uw resultaat)</td><td class="num">$60,000.00</td></tr>
+            <tr><td>Lening die nog te lenen is</td><td class="num">$240,000.00</td></tr>
+            <tr><td>Aanbetaling van 5%</td><td class="num">$15,000.00</td></tr>
+            <tr><td>Aanbetaling van 10%</td><td class="num">$30,000.00</td></tr>
+            <tr><td>Aanbetaling van 20%</td><td class="num">$60,000.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Geld, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "aanbetaling", "chart": "balk", "tests": [{"label": "20% aanbetaling op een huis van $300,000", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "10% aanbetaling op een huis van $450,000", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "5% aanbetaling op een huis van $250,000", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "Lege invoer: het vak met de huizenprijs is leeg gelaten", "inputs": {"price": "", "percent": "20"}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer grote prijs: $999,999,999,999 tegen 20%", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["prijs", "procent"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "down-payment", "chart": "balk", "tests": [{"label": "20% aanbetaling op een huis van $300,000", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "10% aanbetaling op een huis van $450,000", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "5% aanbetaling op een huis van $250,000", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "Lege invoer: het vak met de huizenprijs is leeg gelaten", "inputs": {"price": "", "percent": "20"}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer grote prijs: $999,999,999,999 tegen 20%", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["price", "percent"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

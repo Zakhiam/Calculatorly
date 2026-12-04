@@ -143,7 +143,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Συνολικοί τόκοι: £150,754.02</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Ηνωμένο Βασίλειο — δόση σε λίβρες (£). Δανειστής έξοδα και ασφάλιση δεν περιλαμβάνονται.</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">United Kingdom — payment in pounds (£). Lender fees and insurance are not included.</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο χρήματα κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "Στεγαστικό δάνειο", "chart": "bar-table", "tests": [{"label": "Μηνιαία δόση σε 200,000 σε 5% για 25 χρόνια (Ηνωμένο Βασίλειο)", "inputs": {"loan": "200000", "rate": "5", "years": "25", "country": "Ηνωμένο Βασίλειο"}, "expect": "£1,169.18"}, {"label": "Μηνιαία δόση σε 150,000 σε 4% για 20 χρόνια (ΗΠΑ)", "inputs": {"loan": "150000", "rate": "4", "years": "20", "country": "ΗΠΑ"}, "expect": "$908.97"}, {"label": "Μηδέν τόκος: 100,000 για 10 χρόνια είναι 100,000 / 120 μήνες", "inputs": {"loan": "100000", "rate": "0", "years": "10", "country": "Ηνωμένο Βασίλειο"}, "expect": "£833.33"}, {"label": "Κενός είσοδος: το δάνειο ποσό κουτί απομένει κενό", "inputs": {"loan": "", "rate": "5", "years": "25", "country": "Ηνωμένο Βασίλειο"}, "expect_state": "Κενός", "expect_text": "Πολιτεία: κενός"}, {"label": "Πολύ μεγάλο τιμή: 999,999,999,999 σε 5% για 25 χρόνια", "inputs": {"loan": "999999999999", "rate": "5", "years": "25", "country": "Ηνωμένο Βασίλειο"}, "expect": "£5,845,900,415.07"}], "fields": ["Δάνειο", "Επιτόκιο", "Χρόνια", "Χώρα"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "mortgage", "chart": "bar-table", "tests": [{"label": "Μηνιαία δόση σε 200,000 σε 5% για 25 χρόνια (Ηνωμένο Βασίλειο)", "inputs": {"loan": "200000", "rate": "5", "years": "25", "country": "uk"}, "expect": "£1,169.18"}, {"label": "Μηνιαία δόση σε 150,000 σε 4% για 20 χρόνια (ΗΠΑ)", "inputs": {"loan": "150000", "rate": "4", "years": "20", "country": "us"}, "expect": "$908.97"}, {"label": "Μηδέν τόκος: 100,000 για 10 χρόνια είναι 100,000 / 120 μήνες", "inputs": {"loan": "100000", "rate": "0", "years": "10", "country": "uk"}, "expect": "£833.33"}, {"label": "Κενός είσοδος: το δάνειο ποσό κουτί απομένει κενό", "inputs": {"loan": "", "rate": "5", "years": "25", "country": "uk"}, "expect_state": "empty", "expect_text": "Πολιτεία: κενός"}, {"label": "Πολύ μεγάλο τιμή: 999,999,999,999 σε 5% για 25 χρόνια", "inputs": {"loan": "999999999999", "rate": "5", "years": "25", "country": "uk"}, "expect": "£5,845,900,415.07"}], "fields": ["loan", "rate", "years", "country"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">60.00</div>
-        <div class="result-sentence" id="sentence">Myyntihinta on 60.00 säästettyäsi 20.00 (25.00% alennus 80.00:n hinnasta).</div>
+        <div class="result-sentence" id="sentence">Myyntihinta on 60.00 säästämisen jälkeen 20.00 (25.00% pois hinnasta 80.00).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Raha-keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "alennus", "chart": "bar-table", "tests": [{"label": "Mikä on 80:n myyntihinta 25%:n alennuksella?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "Mikä on 120:n myyntihinta 10%:n alennuksella?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Pyöristystarkistus: 50% alennus 49.99:stä (puolet 49.99:stä on 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Tyhjä syöte: hintalaatikko jätetty tyhjäksi", "inputs": {"price": "", "pct": "25"}, "expect_state": "tyhjä", "expect_text": "Osavaltio: tyhjä"}, {"label": "Erittäin suuri arvo: 50% pois 999,999,999,999:stä", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["hinta", "pct"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "discount", "chart": "bar-table", "tests": [{"label": "Mikä on 80:n myyntihinta 25%:n alennuksella?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "Mikä on 120:n myyntihinta 10%:n alennuksella?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Pyöristystarkistus: 50% alennus 49.99:stä (puolet 49.99:stä on 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Tyhjä syöte: hintalaatikko jätetty tyhjäksi", "inputs": {"price": "", "pct": "25"}, "expect_state": "empty", "expect_text": "Osavaltio: tyhjä"}, {"label": "Erittäin suuri arvo: 50% pois 999,999,999,999:stä", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

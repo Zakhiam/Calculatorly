@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">192.168.1.0/24</div>
-        <div class="result-sentence" id="sentence">네트워크 192.168.1.0, 브로드캐스트 192.168.1.255, 254개의 사용 가능한 호스트.</div>
+        <div class="result-sentence" id="sentence">네트워크 192.168.1.0, 방송 192.168.1.255, 254 사용 가능한 호스트.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Everyday 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "서브넷", "chart": "바 테이블", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "빈 입력: 주소가 비어 있습니다.", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "유효한 주소가 아닙니다: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "유효하지 않은", "expect_text": "유효한 IPv4 주소가 아닙니다."}], "fields": ["아이피", "접두사"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "subnet", "chart": "바 테이블", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "빈 입력: 주소가 비어 있습니다.", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "유효한 주소가 아닙니다: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "invalid", "expect_text": "유효한 IPv4 주소가 아닙니다."}], "fields": ["ip", "prefix"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

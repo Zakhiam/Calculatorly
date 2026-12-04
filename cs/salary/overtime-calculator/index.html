@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">$187.50</div>
-        <div class="result-sentence" id="sentence">V USA platí 5.00 hodin přesčasů při $37.50 za hodinu (1.5 × $25.00) $187.50.</div>
+        <div class="result-sentence" id="sentence">V USA, 5.00 hodin přesčasů při $37.50 an hour (1.5 × $25.00) platí $187.50.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující hodiny přesčasů z odpracovaných hodin">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující hodiny přesčasů z odpracovaných hodin">
         <div class="seg-a" style="width:11.11%"></div>
         <div class="seg-b"></div>
       </div>
@@ -146,8 +146,8 @@
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Hodinová sazba</td><td class="num">$25.00</td></tr>
-            <tr><td>Sazba přesčasů</td><td class="num">$37.50 za hodinu (1.5 × $25.00)</td></tr>
-            <tr><td>Celkem odpracovaných hodin</td><td class="num">45.00</td></tr>
+            <tr><td>Sazba za přesčasy</td><td class="num">$37.50 an hour (1.5 × $25.00)</td></tr>
+            <tr><td>Celkový počet odpracovaných hodin</td><td class="num">45.00</td></tr>
             <tr><td>Běžné hodiny</td><td class="num">40.00</td></tr>
             <tr><td>Hodiny přesčasů</td><td class="num">5.00</td></tr>
             <tr><td>Mzda za přesčasy (váš výsledek)</td><td class="num">$187.50</td></tr>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Mzda a daně, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "bar-table", "tests": [{"label": "USA: $25 za hodinu, 45 hodin", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Austrálie: $25 za hodinu, 45 hodin", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "USA: $20 za hodinu, 40 hodin (bez přesčasů)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Prázdný vstup: hodinová sazba nevyplněna", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velká hodnota: $999,999,999,999 za hodinu", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["země", "rate", "hodiny"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "bar-table", "tests": [{"label": "USA: $25 za hodinu, 45 hodin", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Austrálie: $25 za hodinu, 45 hodin", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "USA: $20 za hodinu, 40 hodin (bez přesčasů)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Prázdný vstup: hodinová sazba nevyplněna", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velká hodnota: $999,999,999,999 za hodinu", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["country", "rate", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

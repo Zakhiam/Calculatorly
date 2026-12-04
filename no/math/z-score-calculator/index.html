@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">1.0000</div>
-        <div class="result-sentence" id="sentence">En verdi på 85.00 med et gjennomsnitt på 75.00 og et standardavvik på 10.00 har en z-score på 1.0000.</div>
+        <div class="result-sentence" id="sentence">En verdi på 85.00 med et middel av 75.00 og et standardavvik på 10.00 har en z-score på 1.0000.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -145,8 +145,8 @@
         <table>
           <thead><tr><th scope="col">En del av summen din</th><th scope="col" class="num">Verdi</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Verdi</td><td class="num">85.00</td></tr>
-            <tr><td>gjennomsnittlig</td><td class="num">75.00</td></tr>
+            <tr><td>Value</td><td class="num">85.00</td></tr>
+            <tr><td>Mean</td><td class="num">75.00</td></tr>
             <tr><td>Standardavvik</td><td class="num">10.00</td></tr>
             <tr><td>Forskjell fra gjennomsnittet</td><td class="num">10.00</td></tr>
             <tr><td>Z-score</td><td class="num">1.0000</td></tr>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Math-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "z-score", "chart": "z-score", "tests": [{"label": "Verdi 85, gjennomsnitt 75, standardavvik 10", "inputs": {"v": "85", "m": "75", "s": "10"}, "expect": "1.0000"}, {"label": "Under gjennomsnittet: verdi 70, gjennomsnitt 75, standardavvik 10", "inputs": {"v": "70", "m": "75", "s": "10"}, "expect": "-0.5000"}, {"label": "Ved gjennomsnitt: verdi 75, gjennomsnitt 75, standardavvik 10", "inputs": {"v": "75", "m": "75", "s": "10"}, "expect": "0.0000"}, {"label": "Verdi 100, gjennomsnitt 80, standardavvik 5", "inputs": {"v": "100", "m": "80", "s": "5"}, "expect": "4.0000"}, {"label": "Nullkontroll: Standardavviket er null", "inputs": {"v": "50", "m": "50", "s": "0"}, "expect_state": "null", "expect_text": "Tydelig melding: kan ikke dividere med null"}], "fields": ["v", "m", "s"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "z-score", "chart": "z-score", "tests": [{"label": "Verdi 85, gjennomsnitt 75, standardavvik 10", "inputs": {"v": "85", "m": "75", "s": "10"}, "expect": "1.0000"}, {"label": "Under gjennomsnittet: verdi 70, gjennomsnitt 75, standardavvik 10", "inputs": {"v": "70", "m": "75", "s": "10"}, "expect": "-0.5000"}, {"label": "Ved gjennomsnitt: verdi 75, gjennomsnitt 75, standardavvik 10", "inputs": {"v": "75", "m": "75", "s": "10"}, "expect": "0.0000"}, {"label": "Verdi 100, gjennomsnitt 80, standardavvik 5", "inputs": {"v": "100", "m": "80", "s": "5"}, "expect": "4.0000"}, {"label": "Nullkontroll: Standardavviket er null", "inputs": {"v": "50", "m": "50", "s": "0"}, "expect_state": "zero", "expect_text": "Tydelig melding: kan ikke dividere med null"}], "fields": ["v", "m", "s"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

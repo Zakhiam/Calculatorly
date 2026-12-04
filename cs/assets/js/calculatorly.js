@@ -262,9 +262,9 @@ return y + "-" + mo + "-" + da;
 }
 
 function fmtDateLong(d) {
-var months = ["January", "February", "March", "April", "May", "June",
-"July", "August", "September", "October", "November", "December"];
-return d.getUTCDate() + " " + months[d.getUTCMonth()] + " " + d.getUTCFullYear();
+var months = ["ledna", "února", "března", "dubna", "května", "června",
+"července", "srpna", "září", "října", "listopadu", "prosince"];
+return d.getUTCDate() + ". " + months[d.getUTCMonth()] + " " + d.getUTCFullYear();
 }
 
 
@@ -308,11 +308,11 @@ function cents(v) { return roundHalfUp(v, 2); }
 
 
 
-var MONTH_NAMES = ["January", "February", "March", "April", "May", "June",
-"July", "August", "September", "October", "November", "December"];
+var MONTH_NAMES = ["ledna", "února", "března", "dubna", "května", "června",
+"července", "srpna", "září", "října", "listopadu", "prosince"];
 
 function fmtDate(d) {
-return d.getUTCDate() + " " + MONTH_NAMES[d.getUTCMonth()] + " " + d.getUTCFullYear();
+return d.getUTCDate() + ". " + MONTH_NAMES[d.getUTCMonth()] + " " + d.getUTCFullYear();
 }
 
 function numVal(raw, opts) {
@@ -625,14 +625,14 @@ return utc;
 }
 
 function fmtDiffMinutes(minutes) {
-if (minutes === 0) return "the same time";
+if (minutes === 0) return "stejný čas";
 var ahead = minutes > 0;
 var m = Math.abs(minutes);
 var h = Math.floor(m / 60), mm = m % 60;
 var parts = [];
-if (h) parts.push(h + " " + pluralWord(h, "hour", "hours"));
-if (mm) parts.push(mm + " " + pluralWord(mm, "minute", "minutes"));
-return parts.join(" ") + (ahead ? " ahead" : " behind");
+if (h) parts.push(h + " " + pluralWord(h, "hodina", "hodin"));
+if (mm) parts.push(mm + " " + pluralWord(mm, "minuta", "minut"));
+return parts.join(" ") + (ahead ? " napřed" : " pozadu");
 }
 
 function parseHHMM(raw) {

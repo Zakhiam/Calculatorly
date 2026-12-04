@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">108.00</div>
-        <div class="result-sentence" id="sentence">Tổng cần trả là 108.00: giá 100.00 cộng thuế bán hàng 8.00 ở mức 8.00%, theo tiền tệ của bạn.</div>
+        <div class="result-sentence" id="sentence">Tổng cần trả là 108.00: giá của 100.00 cộng thuế bán hàng 8.00 lúc 8.00%, theo tiền tệ của bạn.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị thuế bán hàng 8.00 trên tổng số 108.00">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị thuế bán hàng 8.00 trên tổng 108.00">
         <div class="seg-a" style="width:7.41%"></div>
         <div class="seg-b"></div>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Tiền bạc, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Thuế bán hàng: 8% trên 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Thuế bán hàng: 20% trên 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Không thuế: 0% trên 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Nhập trống: ô giá bị bỏ trống", "inputs": {"price": "", "rate": "8"}, "expect_state": "trống", "expect_text": "Tiểu bang: trống"}, {"label": "Mức trên 100%: 150% trên 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "không hợp lệ", "expect_text": "Mức trên 100%, không có kết quả"}], "fields": ["giá", "mức"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Thuế bán hàng: 8% trên 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Thuế bán hàng: 20% trên 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Không thuế: 0% trên 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Nhập trống: ô giá bị bỏ trống", "inputs": {"price": "", "rate": "8"}, "expect_state": "empty", "expect_text": "Tiểu bang: trống"}, {"label": "Mức trên 100%: 150% trên 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "Mức trên 100%, không có kết quả"}], "fields": ["price", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

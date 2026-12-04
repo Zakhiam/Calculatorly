@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">2,556</div>
-        <div class="result-sentence" id="sentence">Vaše denní kalorická potřeba (TDEE) je asi 2,556 kalorií denně. To je vaše klidové spalování 1,649 kalorií krát faktor aktivity 1.55. Je to pouze návod, ne dietní plán.</div>
+        <div class="result-sentence" id="sentence">Vaše denní potřeba kalorií (TDEE) je asi 2,556 kalorií denně. To je váš klidový výdej ve výši 1,649 kalorií krát faktor aktivity ve výši 1.55. Je to pouze orientační, ne dietní plán.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,23 +141,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující denní kalorie 2,556 na stupnici do 4,000">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující denní kalorie 2,556 na stupnici do 4,000">
         <div class="seg-a" style="width:63.9%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Denní kalorie (TDEE): 2,556</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Klidové spalování (BMR): 1,649</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Klidový výdej (BMR): 1,649</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Klidové spalování (BMR)</td><td class="num">1,649 kalorií denně</td></tr>
+            <tr><td>Klidový výdej (BMR)</td><td class="num">1,649 kalorií denně</td></tr>
             <tr><td>Faktor aktivity</td><td class="num">1.55</td></tr>
             <tr><td>Denní kalorie, TDEE (váš výsledek)</td><td class="num">2,556 kalorií denně</td></tr>
-            <tr><td>Abyste zhubli asi půl kilogramu týdně</td><td class="num">2,056 kalorií denně</td></tr>
-            <tr><td>Abyste pomalu přibrali</td><td class="num">3,056 kalorií denně</td></tr>
+            <tr><td>K hubnutí asi o půl kilogramu týdně</td><td class="num">2,056 kalorií denně</td></tr>
+            <tr><td>K pomalému přibírání na váze</td><td class="num">3,056 kalorií denně</td></tr>
           </tbody>
         </table>
       </div>
@@ -198,6 +198,7 @@
         <li><a href="../../guides/bmr-tdee-guide/">Naučte se, jak: Průvodce BMR a TDEE: Klidové spalování a denní kalorie<span class="d">Naučte se, jak se počítá klidové spalování a denní potřeba kalorií a jak aktivita mění odpověď.</span><span class="u mono">calculatorly.online/guides/bmr-tdee-guide/</span></a></li>
         <li><a href="/cs/health/bmr-calculator/">Kalkulačka BMR<span class="d">Spočítejte svou bazální metabolickou rychlost, kalorie, které spálíte v klidu.</span><span class="u mono">calculatorly.online/health/bmr-calculator/</span></a></li>
         <li><a href="/cs/health/bmi-calculator/">BMI kalkulačka<span class="d">Spočítejte svůj index tělesné hmotnosti z výšky a váhy.</span><span class="u mono">calculatorly.online/health/bmi-calculator/</span></a></li>
+        <li><a href="/cs/health/metabolic-age-calculator/">Kalkulačka metabolického věku<span class="d">Věk, kterému odpovídá vaše klidové spalování, s tělesným tukem nebo bez něj.</span><span class="u mono">calculatorly.online/health/metabolic-age-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -238,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Zdraví a fitness, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "calorie-tdee", "chart": "bar-table", "tests": [{"label": "TDEE: muž, 30 let, 70 kg, 175 cm, středně aktivní", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect": "2,556"}, {"label": "TDEE: žena, 25 let, 60 kg, 165 cm, lehce aktivní", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "žena", "activity": "1.375"}, "expect": "1,850"}, {"label": "TDEE: muž, 45 let, 90 kg, 180 cm, sedavý", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "male", "activity": "1.2"}, "expect": "2,166"}, {"label": "Prázdný vstup: políčko s váhou nevyplněno", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect_state": "prázdné", "expect_text": "Stát: prázdný"}, {"label": "Mimo rozsah: věk 5 let", "inputs": {"weight": "70", "height": "175", "age": "5", "sex": "male", "activity": "1.55"}, "expect_state": "neplatný", "expect_text": "Věk mimo rozsah, žádný výsledek"}], "fields": ["weight", "výška", "věk", "sex", "aktivita"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "calorie-tdee", "chart": "bar-table", "tests": [{"label": "TDEE: muž, 30 let, 70 kg, 175 cm, středně aktivní", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect": "2,556"}, {"label": "TDEE: žena, 25 let, 60 kg, 165 cm, lehce aktivní", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "female", "activity": "1.375"}, "expect": "1,850"}, {"label": "TDEE: muž, 45 let, 90 kg, 180 cm, sedavý", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "male", "activity": "1.2"}, "expect": "2,166"}, {"label": "Prázdný vstup: políčko s váhou nevyplněno", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect_state": "empty", "expect_text": "Stát: prázdný"}, {"label": "Mimo rozsah: věk 5 let", "inputs": {"weight": "70", "height": "175", "age": "5", "sex": "male", "activity": "1.55"}, "expect_state": "invalid", "expect_text": "Věk mimo rozsah, žádný výsledek"}], "fields": ["weight", "height", "age", "sex", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

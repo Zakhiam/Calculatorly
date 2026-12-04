@@ -63,7 +63,7 @@ resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.sta
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Az Ön havi fizetése " + fmtNum(r.value, 2) + " ekkora összeg felvételéhez: " + fmtNum(r.borrowed, 2) +
 " (egy autó, amelynek ára " + fmtNum(r.price, 2) + " kevesebb egy ekkora befizetéssel: " + fmtNum(r.deposit, 2) + ") több mint " +
-fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " ekkor " + fmtNum(r.rate, 2) + "% évente, saját pénznemben."
+fmtNum(r.years, 0) + " " + pluralWord(r.years, "év", "év") + " ekkor " + fmtNum(r.rate, 2) + "% évente, saját pénznemben."
 });
 renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
 ctx.legendA.textContent = "Összes kamat: " + fmtNum(r.interest, 2);
@@ -199,7 +199,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
-sentenceText: fmtNum(r.principal, 2) + " erre nő: " + fmtNum(r.value, 2) + " -ban " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+sentenceText: fmtNum(r.principal, 2) + " erre nő: " + fmtNum(r.value, 2) + " -ban " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "év", "év") +
 " ekkor " + fmtNum(r.rate, 2) + "% évente, kamatos kamattal " + (r.n === 1 ? "évente egyszer" : r.n + " alkalommal évente") + ", saját pénznemben."
 });
 renderBar(ctx.bar, r.value > 0 ? r.interest / r.value * 100 : 0);
@@ -512,7 +512,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Az Ön havi fizetése " + fmtNum(r.value, 2) + " ekkora hitelhez: " + fmtNum(r.loan, 2) +
-" alatt " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " ekkor " + fmtNum(r.rate, 2) + "% évente, saját pénznemben."
+" alatt " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "év", "év") + " ekkor " + fmtNum(r.rate, 2) + "% évente, saját pénznemben."
 });
 renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
 ctx.legendA.textContent = "Összes kamat: " + fmtNum(r.interest, 2);
@@ -553,7 +553,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney(cur, r.value),
 sentenceText: "Az Ön havi fizetése " + fmtMoney(cur, r.value) + " ekkora hitelhez: " + fmtMoney(cur, r.loan) +
-" alatt " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " ekkor " + fmtNum(r.rate, 2) + "% évente."
+" alatt " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "év", "év") + " ekkor " + fmtNum(r.rate, 2) + "% évente."
 });
 renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
 ctx.legendA.textContent = "Összes kamat: " + fmtMoney(cur, r.interest);
@@ -644,7 +644,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
-sentenceText: "Az Ön megtakarítása érhet " + fmtNum(r.value, 2) + " -ban " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+sentenceText: "Az Ön megtakarítása érhet " + fmtNum(r.value, 2) + " -ban " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "év", "év") +
 " ha évi " + fmtNum(r.rate, 2) + "% évente, és megtakarít " + fmtNum(r.monthly, 2) +
 " havonta, saját pénznemben. A növekedési ütem az Ön saját feltételezése, nem ígéret."
 });
@@ -737,7 +737,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Megtakarítás " + fmtNum(r.value, 2) + " havonta, " + fmtNum(r.months, 0) + " hónap az eléréséhez: " +
-fmtNum(r.target, 2) + " -ban " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " ekkor " + fmtNum(r.rate, 2) + "% évente, saját pénznemben."
+fmtNum(r.target, 2) + " -ban " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "év", "év") + " ekkor " + fmtNum(r.rate, 2) + "% évente, saját pénznemben."
 });
 renderBar(ctx.bar, r.target > 0 ? r.paid / r.target * 100 : 0);
 ctx.legendA.textContent = "Ön befizet: " + fmtNum(r.paid, 2);
@@ -799,7 +799,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Az összeg " + fmtNum(r.value, 2) + ": " + fmtNum(r.principal, 2) + " plusz " + fmtNum(r.interest, 2) +
-" egyszerű kamat, " + fmtNum(r.rate, 2) + "% évente, " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + ", saját pénznemben."
+" egyszerű kamat, " + fmtNum(r.rate, 2) + "% évente, " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "év", "év") + ", saját pénznemben."
 });
 renderBar(ctx.bar, r.value > 0 ? r.interest / r.value * 100 : 0);
 ctx.legendA.textContent = "Megkeresett kamat: " + fmtNum(r.interest, 2);
@@ -1125,3 +1125,667 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+ENGINES["dividend"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "shares", label: "Részvények száma", min: 0, allowZero: false }, { id: "price", label: "Részvényárfolyam", min: 0, allowZero: false }, { id: "div", label: "Éves osztalék részvényenként", min: 0 }, { id: "divgrowth", label: "Osztaléknövekedés évente", min: -90, max: 100 }, { id: "pricegrowth", label: "Részvényárfolyam-növekedés évente", min: -90, max: 100 }, { id: "years", label: "Évek", min: 0, allowZero: false, max: 50 }, { id: "tax", label: "Osztalékadókulcs", min: 0, max: 100 }],
+          "Írja be a részvényeket, az árfolyamot, az osztalékot és az éveket, és a becslés itt jelenik meg \u2014 nincs gomb, amit meg kellene nyomnia.");
+        if (!g.ok) return g;
+        var shares = g.values.shares, price = g.values.price, div = g.values.div;
+        var dg = g.values.divgrowth, pg = g.values.pricegrowth, years = g.values.years, tax = g.values.tax;
+        if (years !== Math.floor(years)) {
+          return { state: "invalid", message: "\u201CAz Évek\u201D értéknek egész számú évnek kell lennie, mert az osztalékokat itt évente egyszer fizetik. Kérjük, adjon meg egész számot." };
+        }
+        var reinvest = (v.reinvest || "reinvest") !== "cash";
+        var startShares = shares, startPrice = price, startValue = shares * price;
+        var totalDiv = 0, finalYearDiv = 0, rows = [];
+        for (var y = 1; y <= years; y++) {
+          var gross = shares * div;
+          var net = gross * (1 - tax / 100);
+          totalDiv += net;
+          finalYearDiv = gross;
+          if (reinvest) shares += net / price;
+          rows.push({ year: y, gross: gross, net: net, sharesEnd: shares });
+          div *= (1 + dg / 100);
+          price *= (1 + pg / 100);
+        }
+        var endValue = shares * price;
+        var yoc = startValue > 0 ? finalYearDiv / startValue * 100 : 0;
+        return { state: "ok", value: endValue, startShares: startShares, startPrice: startPrice, startValue: startValue,
+                 endShares: shares, endPrice: price, totalDiv: totalDiv, finalYearDiv: finalYearDiv, yoc: yoc,
+                 years: years, reinvest: reinvest, tax: tax, rows: rows };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: fmtNum(r.startShares, 2) + " részvény, amelyet " + fmtNum(r.startValue, 2) + "-ért vásároltak, " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "év", "év") + " alatt " + fmtNum(r.value, 2) + "-t érhet, és útközben " + fmtNum(r.totalDiv, 2) +
+            " osztalékot fizet adó után, az Ön pénznemében. Az osztalékok és az árfolyamok az Ön saját feltételezései, nem ígéret."
+        });
+        var growth = r.value - r.startValue;
+        renderBar(ctx.bar, r.value > 0 ? Math.max(0, growth) / r.value * 100 : 0);
+        ctx.legendA.textContent = "Érték növekedése: " + fmtNum(growth, 2);
+        ctx.legendB.textContent = "Kezdő érték: " + fmtNum(r.startValue, 2);
+        ctx.bar.setAttribute("aria-label", "Sáv: érték növekedése " + fmtNum(growth, 2) + " a " + fmtNum(r.value, 2) + " végső értékből");
+        var rows = [
+          ["Kezdő érték (" + fmtNum(r.startShares, 2) + " részvény " + fmtNum(r.startPrice, 2) + "-ért)", fmtNum(r.startValue, 2)],
+          ["Kapott osztalékok összesen (adó után)", fmtNum(r.totalDiv, 2)],
+          ["Részvények a végén", fmtNum(r.endShares, 2)],
+          ["Részvényárfolyam a végén", fmtNum(r.endPrice, 2)],
+          ["Portfólió végső értéke (az Ön eredménye)", fmtNum(r.value, 2)],
+          ["Osztalékjövedelem az utolsó évben (adó előtt)", fmtNum(r.finalYearDiv, 2)],
+          ["Bekerülési hozam (utolsó évi osztalék \u00F7 kezdő érték)", fmtPct(r.yoc)]
+        ];
+        r.rows.forEach(function (row) {
+          rows.push([row.year + ". év osztaléka (adó után)", fmtNum(row.net, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-yield"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "div", label: "Éves osztalék részvényenként", min: 0 }, { id: "price", label: "Részvényárfolyam", min: 0, allowZero: false }],
+          "Írja be az éves részvényenkénti osztalékot és a részvényárfolyamot, és a hozam itt jelenik meg \u2014 nincs gomb, amit meg kellene nyomnia.");
+        if (!g.ok) return g;
+        var div = g.values.div, price = g.values.price;
+        var y = div / price * 100;
+        return { state: "ok", value: y, div: div, price: price, yearly100: div * 100, monthly100: div * 100 / 12 };
+      },
+      format: function (r) { return fmtPct(r.value); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtPct(r.value),
+          sentenceText: "Egy évi " + fmtNum(r.div, 2) + " osztalék egy " + fmtNum(r.price, 2) +
+            " árfolyamú részvényen " + fmtPct(r.value) + " osztalékhozam. Száz részvény évi " + fmtNum(r.yearly100, 2) +
+            " osztalékot fizetne, havonta körülbelül " + fmtNum(r.monthly100, 2) + "-t, az Ön pénznemében."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 10 * 100)));
+        ctx.legendA.textContent = "Osztalékhozam: " + fmtPct(r.value);
+        ctx.legendB.textContent = "Részvényárfolyam: " + fmtNum(r.price, 2);
+        ctx.bar.setAttribute("aria-label", "Sáv: " + fmtPct(r.value) + " osztalékhozam egy 10%-ig terjedő skálán");
+        var rows = [
+          ["Éves osztalék részvényenként", fmtNum(r.div, 2)],
+          ["Részvényárfolyam", fmtNum(r.price, 2)],
+          ["Osztalékhozam (az Ön eredménye)", fmtPct(r.value)],
+          ["Éves osztalék 100 részvényből", fmtNum(r.yearly100, 2)],
+          ["Átlagos havi jövedelem 100 részvényből", fmtNum(r.monthly100, 2)]
+        ];
+        [2, 4, 6, 8, 10].forEach(function (target) {
+          rows.push(["Részvényenkénti osztalék, amely " + target + "% hozamhoz kell ezen az árfolyamon", fmtNum(r.price * target / 100, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-tax"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "amount", label: "Osztalék összege", min: 0, allowZero: false }],
+          "Írja be az osztalék összegét, és válassza ki az országot és a kulcsokat, és az adó itt jelenik meg \u2014 nincs gomb, amit meg kellene nyomnia.");
+        if (!g.ok) return g;
+        var amount = g.values.amount;
+        var country = (v.country || "us") === "ca" ? "ca" : "us";
+        if (country === "us") {
+          var rate = Number(v.usrate) || 0;
+          var qualified = (v.ustype || "qualified") !== "nonqualified";
+          var base = amount * rate / 100;
+          var niit = (v.niit || "no") === "yes" ? amount * 0.038 : 0;
+          var tax = base + niit;
+          return { state: "ok", value: tax, country: country, amount: amount, tax: tax, after: amount - tax,
+                   rate: rate, qualified: qualified, niit: niit };
+        }
+        var eligible = String(v.catype || "eligible") !== "noneligible";
+        var crate = Number(v.carate) || 0;
+        var factor = eligible ? 1.38 : 1.15;
+        var taxable = amount * factor;
+        var fed = taxable * crate / 100;
+        var credit = taxable * (eligible ? 0.150198 : 0.090301);
+        var net = Math.max(0, fed - credit);
+        return { state: "ok", value: net, country: country, amount: amount, tax: net, after: amount - net,
+                 eligible: eligible, crate: crate, taxable: taxable, fed: fed, credit: credit };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var rows;
+        if (r.country === "us") {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "Az USA szövetségi adója egy " + fmtNum(r.amount, 2) + " " + (r.qualified ? "minősített" : "nem minősített") +
+              " osztalékra " + fmtNum(r.rate, 2) + "%-kal" + (r.niit > 0 ? ", plusz a 3.8% nettó befektetési jövedelemadó," : "") +
+              " " + fmtNum(r.tax, 2) + ", így adó után " + fmtNum(r.after, 2) + " marad, amerikai dollárban. Az állami adó nincs benne."
+          });
+          rows = [
+            ["Osztalék összege", fmtNum(r.amount, 2)],
+            ["Osztalék típusa", r.qualified ? "Minősített" : "Nem minősített"],
+            ["Az Ön által választott szövetségi kulcs", fmtPct(r.rate)],
+            ["Szövetségi adó azon a kulcson", fmtNum(r.amount * r.rate / 100, 2)],
+            ["Nettó befektetési jövedelemadó (3.8%)", fmtNum(r.niit, 2)],
+            ["Teljes szövetségi adó (az Ön eredménye)", fmtNum(r.tax, 2)],
+            ["Adó után maradó osztalék", fmtNum(r.after, 2)]
+          ];
+        } else {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "A kanadai szövetségi adó egy " + fmtNum(r.amount, 2) + " " + (r.eligible ? "jogosult" : "nem jogosult") +
+              " osztalékra " + fmtNum(r.crate, 2) + "% szövetségi marginális kulccsal " + fmtNum(r.tax, 2) +
+              " a szövetségi osztalékadó-jóváírás után, így szövetségi adó után " + fmtNum(r.after, 2) + " marad, kanadai dollárban. A tartományi adó és a tartományi jóváírás nincs benne."
+          });
+          rows = [
+            ["Osztalék összege", fmtNum(r.amount, 2)],
+            ["Osztalék típusa", r.eligible ? "Jogosult" : "Nem jogosult"],
+            ["Felbruttósított (adóköteles) összeg", fmtNum(r.taxable, 2)],
+            ["Szövetségi adó a jóváírás előtt", fmtNum(r.fed, 2)],
+            ["Szövetségi osztalékadó-jóváírás", "\u2212" + fmtNum(r.credit, 2)],
+            ["Nettó szövetségi adó (az Ön eredménye)", fmtNum(r.tax, 2)],
+            ["Szövetségi adó után maradó osztalék", fmtNum(r.after, 2)]
+          ];
+        }
+        renderBar(ctx.bar, r.amount > 0 ? r.tax / r.amount * 100 : 0);
+        ctx.legendA.textContent = "Adó: " + fmtNum(r.tax, 2);
+        ctx.legendB.textContent = "Ön megtart: " + fmtNum(r.after, 2);
+        ctx.bar.setAttribute("aria-label", "Sáv: " + fmtNum(r.tax, 2) + " adó a " + fmtNum(r.amount, 2) + " osztalékból");
+        renderTable(ctx.breakBody, rows);
+      },
+      init: function (ctx) {
+        var countryEl = ctx.inputs.country;
+        if (!countryEl) return;
+        var groups = { us: ["ustype", "usrate", "niit"], ca: ["catype", "carate"] };
+        var sync = function () {
+          var c = countryEl.value === "ca" ? "ca" : "us";
+          ["us", "ca"].forEach(function (k) {
+            groups[k].forEach(function (id) {
+              var el = ctx.inputs[id];
+              if (!el) return;
+              var wrap = el.closest ? el.closest(".field") : null;
+              if (wrap) wrap.style.display = (k === c) ? "" : "none";
+            });
+          });
+        };
+        countryEl.addEventListener("change", function () { sync(); if (ctx.rerender) ctx.rerender(); });
+        sync();
+      }
+    };
+
+    ENGINES["boat-loan"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "Hajó ára", min: 0, allowZero: false },
+          { id: "down", label: "Önrész", min: 0 },
+          { id: "years", label: "Futamidő (év)", min: 0, allowZero: false, max: 30 },
+          { id: "apr", label: "Kamatláb (THM)", min: 0, max: 40 }
+        ], "Írja be a hajó árát, az önrészt, a futamidőt és a kamatot, és a havi törlesztés megjelenik itt \u2014 nem kell gombot megnyomni.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, years = g.values.years, apr = g.values.apr;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "\u201CFutamidő (év)\u201D egész számú év legyen, például 5 vagy 10. Kérjük, egész számot adjon meg." };
+        if (down >= price) return { state: "invalid", message: "Az önrésznek kisebbnek kell lennie a hajó áránál, különben nem marad mit felvenni. Kérjük, adjon meg kisebb önrészt." };
+        if (price > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var s = amortSchedule(loan, apr, years);
+        var totalPayments = s.payment * years * 12;
+        return { state: "ok", value: s.payment, price: price, down: down, loan: loan, years: years, apr: apr,
+                 totalInterest: s.totalInterest, totalPayments: totalPayments, totalCost: down + totalPayments, yearly: s.yearly };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Ha felvesz " + fmtNum(r.loan, 2) + " összeget " + r.years + pluralWord(r.years, " év", " év") + " futamidőre, " + fmtNum(r.apr, 2) + "% kamattal, a havi törlesztés " + fmtNum(r.value, 2) + ". Csak a kamat " + fmtNum(r.totalInterest, 2) + ", így a hajó teljes költsége " + fmtNum(r.totalCost, 2) + " az önrésszel együtt."
+        });
+        var ipct = r.totalPayments > 0 ? r.totalInterest / r.totalPayments * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "Kamat: " + fmtNum(r.totalInterest, 2);
+        ctx.legendB.textContent = "Visszafizetett hitel: " + fmtNum(r.loan, 2);
+        ctx.bar.setAttribute("aria-label", "Sáv: a kamat az összes kifizetés " + fmtNum(ipct, 1) + " százaléka, amelyet a hitelezőnek fizet");
+        var rows = [
+          ["Hajó ára", fmtNum(r.price, 2)],
+          ["Önrész", fmtNum(r.down, 2)],
+          ["Felvenni kívánt összeg", fmtNum(r.loan, 2)],
+          ["Havi törlesztés (az Ön eredménye)", fmtNum(r.value, 2)],
+          ["Teljes kamat a hitel alatt", fmtNum(r.totalInterest, 2)],
+          ["Összes kifizetés", fmtNum(r.totalPayments, 2)],
+          ["Teljes költség önrésszel együtt", fmtNum(r.totalCost, 2)]
+        ];
+        r.yearly.forEach(function (y) { rows.push(["Hátralévő egyenleg ennyi év után: " + y.year, fmtNum(y.balance, 2)]); });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["savings-bond"] = {
+      compute: function (v) {
+        var series = (v.series || "i") === "ee" ? "ee" : "i";
+        var g = readNums(v, [
+          { id: "amount", label: "Vásárlási összeg", min: 0, allowZero: false },
+          { id: "rate", label: "Kamatláb", min: 0, max: 20 },
+          { id: "years", label: "Tartási idő (év)", min: 0, allowZero: false, max: 30 }
+        ], "Válasszon sorozatot, írja be az összeget, a kamatot és a tartási időt, és az érték megjelenik itt \u2014 nem kell gombot megnyomni.");
+        if (!g.ok) return g;
+        var amount = g.values.amount, rate = g.values.rate, years = g.values.years;
+        var per = years * 2;
+        if (Math.abs(per - Math.round(per)) > 1e-9) return { state: "invalid", message: "\u201CTartási idő (év)\u201D egész félévekben adandó meg (0.5, 1, 1.5, 2 \u2026), mert a takarékkötvény kamatát félévente írják jóvá. Kérjük, módosítsa." };
+        if (amount > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var value = amount * Math.pow(1 + rate / 200, per);
+        var guaranteed = false;
+        if (series === "ee" && years >= 20 && value < amount * 2) { value = amount * 2; guaranteed = true; }
+        var redeem = value, penalty = 0;
+        if (years < 5) {
+          redeem = amount * Math.pow(1 + rate / 200, Math.max(0, per - 0.5));
+          if (series === "ee" && years >= 20) redeem = value;
+          penalty = value - redeem;
+        }
+        return { state: "ok", value: value, amount: amount, rate: rate, years: years, series: series,
+                 interest: value - amount, redeem: redeem, penalty: penalty, guaranteed: guaranteed };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var name = r.series === "ee" ? "Series EE" : "Series I";
+        var sentence = "Egy " + fmtNum(r.amount, 2) + " " + name + " kötvény " + fmtNum(r.rate, 2) + "% kamattal " + fmtNum(r.value, 2) + " értéket érne " + fmtSci(r.years) + pluralWord(r.years, " év", " év") + " után \u2014 " + fmtNum(r.interest, 2) + " ebből kamat.";
+        if (r.guaranteed) sentence += " Az érték a Kincstár garanciáját használja, miszerint egy Series EE kötvény 20 évnél legalább a vételára dupláját éri, mert a kamat önmagában nem juttatja oda.";
+        if (r.penalty > 0) sentence += " Az 5 év előtti beváltás az utolsó 3 hónap kamatának elvesztésével járna, így " + fmtNum(r.redeem, 2) + " lenne helyette.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2), sentenceText: sentence
+        });
+        var ipct = r.value > 0 ? r.interest / r.value * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "Megszerzett kamat: " + fmtNum(r.interest, 2);
+        ctx.legendB.textContent = "Ön befizetett: " + fmtNum(r.amount, 2);
+        ctx.bar.setAttribute("aria-label", "Sáv: a kamat az összes kifizetés " + fmtNum(ipct, 1) + " százaléka");
+        var rows = [
+          ["Kötvénysorozat", name],
+          ["Vásárlási összeg", fmtNum(r.amount, 2)],
+          ["Alkalmazott kamatláb", fmtNum(r.rate, 2) + "%"],
+          ["Tartási idő (év)", fmtSci(r.years)],
+          ["Megszerzett kamat", fmtNum(r.interest, 2)],
+          ["Jelenlegi érték (az Ön eredménye)", fmtNum(r.value, 2)]
+        ];
+        if (r.guaranteed) rows.push(["20 éves duplázási garancia alkalmazva", "Igen \u2014 az érték erre emelve: " + fmtNum(r.amount * 2, 2)]);
+        if (r.penalty > 0) rows.push(["Érték mai beváltás esetén (3 hónap kamata elveszik)", fmtNum(r.redeem, 2)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["self-employed-mortgage"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "Ingatlan ára", min: 0, allowZero: false },
+          { id: "down", label: "Önrész", min: 0 },
+          { id: "income", label: "Önálló vállalkozói jövedelem (2 éves átlag)", min: 0, allowZero: false },
+          { id: "debts", label: "Havi adósságok", min: 0 },
+          { id: "rate", label: "Kamatláb", min: 0, max: 30 },
+          { id: "years", label: "Futamidő (év)", min: 0, allowZero: false, max: 40 }
+        ], "Írja be az ingatlan árát, az önrészt, az átlagos önálló vállalkozói jövedelmét, az adósságait, a kamatot és a futamidőt, és a törlesztés és az arányok megjelennek itt \u2014 nem kell gombot megnyomni.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, income = g.values.income, debts = g.values.debts, rate = g.values.rate, years = g.values.years;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "\u201CFutamidő (év)\u201D egész számú év legyen, például 15 vagy 30. Kérjük, egész számot adjon meg." };
+        if (down >= price) return { state: "invalid", message: "Az önrésznek kisebbnek kell lennie az ingatlan áránál, különben nem marad mit felvenni. Kérjük, adjon meg kisebb önrészt." };
+        if (price > LIMIT || income > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var pmt = monthlyPayment(loan, rate, years);
+        var mi = income / 12;
+        var front = pmt / mi * 100, back = (pmt + debts) / mi * 100;
+        var maxPmt = Math.min(0.28 * mi, 0.43 * mi - debts);
+        if (maxPmt < 0) maxPmt = 0;
+        var maxLoan = 0;
+        if (maxPmt > 0) {
+          if (rate === 0) maxLoan = maxPmt * years * 12;
+          else { var mr = rate / 100 / 12, n = years * 12; maxLoan = maxPmt * (1 - Math.pow(1 + mr, -n)) / mr; }
+        }
+        return { state: "ok", value: pmt, price: price, down: down, loan: loan, income: income, debts: debts,
+                 rate: rate, years: years, mi: mi, front: front, back: back, maxPmt: maxPmt,
+                 maxLoan: maxLoan, maxPrice: maxLoan + down, within: pmt <= maxPmt + 1e-9 };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var verdict = r.within
+          ? "Ez a törlesztés belefér a hitelezők által általánosan használt 28/43 irányelvbe."
+          : "Ez a törlesztés meghaladja a hitelezők által általánosan használt 28/43 irányelvet \u2014 ezekkel a számokkal az irányelvben maradó legnagyobb törlesztés " + fmtNum(r.maxPmt, 2) + ", amely körülbelül ekkora ingatlant támogat: " + fmtNum(r.maxPrice, 2) + " az Ön önrészével.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "A törlesztés erre: " + fmtNum(r.loan, 2) + ", kamat: " + fmtNum(r.rate, 2) + "%, futamidő: " + r.years + " év, összege " + fmtNum(r.value, 2) + " havonta. Az átlagos havi jövedelem (" + fmtNum(r.mi, 2) + ") mellett az elülső arány " + fmtNum(r.front, 2) + "%, a hátsó arány " + fmtNum(r.back, 2) + "%. " + verdict
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.back / 43 * 100)));
+        ctx.legendA.textContent = "Hátsó arány: " + fmtNum(r.back, 2) + "%";
+        ctx.legendB.textContent = "Általános irányadó korlát: 43%";
+        ctx.bar.setAttribute("aria-label", "Sáv: a hátsó arány " + fmtNum(r.back, 2) + " százalék a 43 százalékos irányadó korláthoz képest");
+        renderTable(ctx.breakBody, [
+          ["Ingatlan ára", fmtNum(r.price, 2)],
+          ["Önrész", fmtNum(r.down, 2)],
+          ["Felvenni kívánt összeg", fmtNum(r.loan, 2)],
+          ["Havi törlesztés (az Ön eredménye)", fmtNum(r.value, 2)],
+          ["Átlagos havi jövedelem (2 éves átlag \u00F7 12)", fmtNum(r.mi, 2)],
+          ["Elülső arány (csak a törlesztés)", fmtNum(r.front, 2) + "%"],
+          ["Hátsó arány (törlesztés + adósságok)", fmtNum(r.back, 2) + "%"],
+          ["Legnagyobb törlesztés a 28/43 irányelvben", fmtNum(r.maxPmt, 2)],
+          ["Legdrágább ingatlan az irányelvben (az Ön önrészével)", fmtNum(r.maxPrice, 2)],
+          ["A 28/43 irányelvben van?", r.within ? "Igen" : "Nem"]
+        ]);
+      }
+    };
+
+    ENGINES["simplify"] = {
+      compute: function (v) {
+        var mode = v.mode || "fraction";
+        var raw = (v.expr == null ? "" : String(v.expr)).trim();
+        if (raw === "") return { state: "empty", message: "Írjon be egy kifejezést fent \u2014 például 36/48, 7/4, 12:18 vagy 2x+3x \u2014 és az egyszerűsített alak megjelenik itt. Először válassza ki, milyen kifejezésről van szó." };
+        function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+        var result = null, steps = [], barPct = 100, kindLabel = "";
+        var i, m;
+        if (mode === "fraction" || mode === "mixed") {
+          m = raw.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+          var single = raw.match(/^(-?\d+)$/);
+          if (!m && !single) return { state: "invalid", message: "\u201C" + raw + "\u201D nem olyan tört, amelyet ez az eszköz olvasni tud. Használja a számláló/nevező alakot egész számokkal, például 36/48." };
+          var num = single ? parseInt(single[1], 10) : parseInt(m[1], 10);
+          var den = single ? 1 : parseInt(m[2], 10);
+          if (den === 0) return { state: "invalid", message: "A tört nevezője nem lehet 0 \u2014 a nullával való osztásnak nincs válasza. Kérjük, változtassa meg a nevezőt." };
+          var d = gcd(num, den);
+          var rn = num / d, rd = den / d;
+          steps.push("A(z) " + Math.abs(num) + " és " + den + " legnagyobb közös osztója: " + d + ".");
+          if (d > 1) steps.push("Ossza el a számlálót és a nevezőt ezzel: " + d + ": " + num + " \u00F7 " + d + " = " + rn + " és " + den + " \u00F7 " + d + " = " + rd + ".");
+          else steps.push("A számlálónak és a nevezőnek nincs 1-nél nagyobb közös osztója, így a tört már a legegyszerűbb alakjában van.");
+          if (mode === "fraction") {
+            result = rd === 1 ? String(rn) : rn + "/" + rd;
+            barPct = rd !== 0 ? Math.max(0, Math.min(100, rn / rd * 100)) : 100;
+            kindLabel = "Tört";
+          } else {
+            kindLabel = "Vegyes szám";
+            if (rd === 1) { result = String(rn); steps.push("A nevező pontosan osztja a számlálót, így a válasz az egész szám: " + rn + "."); }
+            else if (Math.abs(rn) < rd) { result = rn + "/" + rd; steps.push("A számláló kisebb, mint a nevező, így valódi tört marad: " + result + "."); }
+            else {
+              var whole = Math.trunc(rn / rd), rem = Math.abs(rn) % rd;
+              result = whole + " " + rem + "/" + rd;
+              steps.push("Számítás: " + rn + " \u00F7 " + rd + ": ez " + whole + " egész, " + rem + " maradékkal, így a vegyes szám: " + result + ".");
+              barPct = Math.max(0, Math.min(100, (rn / rd - Math.floor(rn / rd)) * 100));
+            }
+            if (mode === "mixed" && rd !== 1 && Math.abs(rn) >= rd) { /* bar set above */ }
+            else if (mode === "mixed") barPct = Math.max(0, Math.min(100, rn / rd * 100));
+          }
+        } else if (mode === "ratio") {
+          var parts = raw.split(":");
+          if (parts.length !== 2) return { state: "invalid", message: "\u201C" + raw + "\u201D nem olyan arány, amelyet ez az eszköz olvasni tud. Használja az a:b alakot, például 12:18." };
+          var a = parseFloat(parts[0]), b = parseFloat(parts[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(parts[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(parts[1]).trim()) || !isFinite(a) || !isFinite(b)) return { state: "invalid", message: "\u201C" + raw + "\u201D nem olyan arány, amelyet ez az eszköz olvasni tud. Az a:b mindkét oldalának számnak kell lennie, például 12:18." };
+          if (b === 0) return { state: "invalid", message: "Az arány második száma nem lehet 0. Kérjük, változtassa meg." };
+          if (a < 0 || b < 0) return { state: "invalid", message: "Ez az arányeszköz pozitív számokkal dolgozik. Kérjük, távolítsa el a mínuszjelet." };
+          var scale = 1;
+          while ((Math.abs(a * scale - Math.round(a * scale)) > 1e-9 || Math.abs(b * scale - Math.round(b * scale)) > 1e-9) && scale < 1e6) scale *= 10;
+          var ai = Math.round(a * scale), bi = Math.round(b * scale);
+          var g2 = gcd(ai, bi);
+          if (scale > 1) steps.push("Szorozza meg mindkét oldalt ezzel: " + scale + ", hogy eltűnjenek a tizedesek: " + ai + ":" + bi + ".");
+          steps.push("A(z) " + ai + " és " + bi + " legnagyobb közös osztója: " + g2 + ".");
+          if (g2 > 1) steps.push("Ossza el mindkét oldalt ezzel: " + g2 + ": " + ai + " \u00F7 " + g2 + " = " + (ai / g2) + " és " + bi + " \u00F7 " + g2 + " = " + (bi / g2) + ".");
+          result = (ai / g2) + ":" + (bi / g2);
+          barPct = (ai + bi) > 0 ? ai / (ai + bi) * 100 : 100;
+          kindLabel = "Arány";
+        } else {
+          kindLabel = "Algebra";
+          var slash = raw.match(/^([+-]?[^\/]+)\/(\d+)$/);
+          if (slash) {
+            var tm = slash[1].trim().match(/^(\d+(?:\.\d+)?)?([a-zA-Z]+)$/);
+            if (!tm) return { state: "invalid", message: "\u201C" + raw + "\u201D nem olyan algebrai tört, amelyet ez az eszköz olvasni tud. Használja a 6x/9 alakot \u2014 egy tag egy egész szám felett." };
+            var coef = tm[1] === undefined || tm[1] === "" ? 1 : parseFloat(tm[1]);
+            var vars = tm[2], dn = parseInt(slash[2], 10);
+            if (dn === 0) return { state: "invalid", message: "A tört nevezője nem lehet 0. Kérjük, változtassa meg." };
+            if (Math.abs(coef - Math.round(coef)) > 1e-9) return { state: "invalid", message: "Ez az eszköz egész számú együtthatókat egyszerűsít. Kérjük, egész számot írjon a változó elé." };
+            var ci = Math.round(coef), gg = gcd(ci, dn);
+            steps.push("A(z) " + ci + " és " + dn + " legnagyobb közös osztója: " + gg + ".");
+            if (gg > 1) steps.push("Ossza el az együtthatót és a nevezőt ezzel: " + gg + ": " + ci + " \u00F7 " + gg + " = " + (ci / gg) + " és " + dn + " \u00F7 " + gg + " = " + (dn / gg) + ".");
+            result = (dn / gg) === 1 ? (ci / gg) + vars : (ci / gg) + vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) !== 1) result = vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) === 1) result = vars;
+          } else {
+            var tokens = raw.replace(/\s+/g, "").match(/[+-]?[^+-]+/g);
+            if (!tokens) return { state: "invalid", message: "\u201C" + raw + "\u201D nem olyan kifejezés, amelyet ez az eszköz olvasni tud. Használjon olyan tagokat, mint 2x+3x vagy 10x-4x." };
+            var groups = {}, order = [], bad = null;
+            for (i = 0; i < tokens.length; i++) {
+              var tk = tokens[i], sign = 1;
+              if (tk.charAt(0) === "+") tk = tk.slice(1);
+              else if (tk.charAt(0) === "-") { sign = -1; tk = tk.slice(1); }
+              var mm = tk.match(/^(\d+(?:\.\d+)?)?([a-zA-Z]*)$/);
+              if (!mm || (mm[1] === undefined && mm[2] === "")) { bad = tokens[i]; break; }
+              var cf = mm[1] === undefined || mm[1] === "" ? 1 : parseFloat(mm[1]);
+              var key = mm[2] || "";
+              if (!(key in groups)) { groups[key] = 0; order.push(key); }
+              groups[key] += sign * cf;
+            }
+            if (bad !== null) return { state: "invalid", message: "\u201C" + raw + "\u201D nem olyan kifejezés, amelyet ez az eszköz olvasni tud. Használjon egyszerű tagokat, mint 2x+3x, 10x-4x vagy 3x+2y \u2014 tagonként egy változó, zárójelek és hatványok nélkül." };
+            var keys = order.filter(function (k) { return Math.abs(groups[k]) > 1e-12; });
+            keys.sort(function (x, y) { if (x === "") return 1; if (y === "") return -1; return x < y ? -1 : 1; });
+            if (!keys.length) result = "0";
+            else {
+              result = keys.map(function (k, ix) {
+                var c = groups[k], ac = Math.abs(c);
+                var term = k === "" ? fmtSci(ac) : (ac === 1 ? k : fmtSci(ac) + k);
+                if (ix === 0) return (c < 0 ? "-" : "") + term;
+                return (c < 0 ? " - " : " + ") + term;
+              }).join("");
+            }
+            var combined = order.filter(function (k) { return true; }).length;
+            steps.push("Csoportosítsa az egynemű tagokat \u2014 azokat, amelyeknek pontosan ugyanaz a változórésze.");
+            steps.push("Adja össze az együtthatókat minden csoportban, és hagyja a változórészt változatlanul.");
+            if (keys.length < combined) steps.push("Azok a csoportok, amelyek összege nulla, teljesen kiesnek.");
+          }
+          barPct = 100;
+        }
+        return { state: "ok", value: result, result: result, steps: steps, barPct: barPct, kindLabel: kindLabel, typed: raw };
+      },
+      format: function (r) { return r.result; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.result,
+          sentenceText: r.typed + " egyszerűsítve: " + r.result + ". Az alábbi lépések pontosan megmutatják, hogyan jutunk ide \u2014 semmi sincs kerekítve vagy elrejtve."
+        });
+        renderBar(ctx.bar, r.barPct);
+        ctx.legendA.textContent = "Egyszerűsítve: " + r.result;
+        ctx.legendB.textContent = "Ön ezt írta: " + r.typed;
+        ctx.bar.setAttribute("aria-label", "Sáv az egyszerűsített eredményhez: " + r.result);
+        var rows = r.steps.map(function (s, ix) { return ["Lépés " + (ix + 1), s]; });
+        rows.push([r.kindLabel + " a legegyszerűbb alakban (az Ön eredménye)", r.result]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["iul-compound-interest"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "Kezdő összeg", min: 0 }, { id: "contribution", label: "Éves hozzájárulás", min: 0 }, { id: "years", label: "Évek", min: 0, allowZero: false, max: 100 }, { id: "index", label: "Feltételezett éves indexhozam", min: -100, max: 100 }, { id: "cap", label: "Felső korlát", min: 0, max: 100 }, { id: "floor", label: "Alsó korlát", min: 0, max: 100 }, { id: "participation", label: "Részvételi arány", min: 0, max: 1000 }],
+          "Írja be a kezdő összeget, az éves hozzájárulást, az éveket és a jóváírási szabályokat, és a szemléltetett érték itt jelenik meg \u2014 gomb nélkül.");
+        if (!g.ok) return g;
+        var p = g.values.principal, contrib = g.values.contribution, years = g.values.years;
+        var idx = g.values.index, cap = g.values.cap, floor = g.values.floor, part = g.values.participation;
+        if (floor > cap) return { state: "invalid", message: "Az alsó korlát nem lehet a felső korlát felett. Csökkentse az alsó korlátot vagy emelje a felső korlátot, és a szemléltetés itt jelenik meg." };
+        var credited = Math.min(cap, Math.max(floor, idx * part / 100));
+        var fullYears = Math.floor(years), frac = years - fullYears;
+        var bal = p, paidIn = p, y;
+        for (y = 0; y < fullYears; y++) { bal = bal * (1 + credited / 100) + contrib; paidIn += contrib; }
+        if (frac > 0) { bal = bal * (1 + credited / 100 * frac) + contrib * frac; paidIn += contrib * frac; }
+        return { state: "ok", value: bal, principal: p, contrib: contrib, years: years, credited: credited, paidIn: paidIn, growth: bal - paidIn };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Jóváírt kamatlábbal: " + fmtPct(r.credited) + " évente, " + fmtNum(r.principal, 2) + " plusz " + fmtNum(r.contrib, 2) +
+            " évente erre nő: " + fmtNum(r.value, 2) + " ennyi idő alatt: " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "év", "év") +
+            ". Ez annak szemléltetése, hogyan működik az indexhez kötött jóváírás \u2014 nem kötvényajánlat és nem biztosítási tanácsadás."
+        });
+        renderBar(ctx.bar, r.value > 0 ? r.growth / r.value * 100 : 0);
+        ctx.legendA.textContent = "Jóváírt növekedés: " + fmtNum(r.growth, 2);
+        ctx.legendB.textContent = "Az Ön által befizetett pénz: " + fmtNum(r.paidIn, 2);
+        ctx.bar.setAttribute("aria-label", "Sáv, amely a jóváírt növekedést mutatja: " + fmtNum(r.growth, 2) + " a végső értékből " + fmtNum(r.value, 2));
+        renderTable(ctx.breakBody, [
+          ["Kezdő összeg", fmtNum(r.principal, 2)],
+          ["Hozzáadott hozzájárulások", fmtNum(r.paidIn - r.principal, 2)],
+          ["Összesen befizetett", fmtNum(r.paidIn, 2)],
+          ["Jóváírt növekedés", fmtNum(r.growth, 2)],
+          ["Jóváírt kamatláb minden évben", fmtPct(r.credited)],
+          ["Végső érték (az Ön eredménye)", fmtNum(r.value, 2)]
+        ]);
+      }
+    };
+ENGINES["reverse-compound-interest"] = {
+      compute: function (v) {
+        var mode = v.solve || "principal";
+        var emptyMsg = "Írja be a célösszeget és az ismert adatokat, válassza ki, mit kell megoldani, és a hiányzó adat itt jelenik meg \u2014 gomb nélkül.";
+        var gF = readNums(v, [{ id: "futureValue", label: "Cél jövőbeli érték", min: 0, allowZero: false }], emptyMsg);
+        if (!gF.ok) return gF;
+        var fv = gF.values.futureValue;
+        var n = Number(v.times) || 12;
+        var p, rate, years, g;
+        if (mode === "principal") {
+          g = readNums(v, [{ id: "rate", label: "Éves kamatláb", min: 0, max: 100 }, { id: "years", label: "Évek", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          rate = g.values.rate; years = g.values.years;
+          p = fv / Math.pow(1 + rate / 100 / n, n * years);
+          return { state: "ok", mode: mode, value: p, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        if (mode === "rate") {
+          g = readNums(v, [{ id: "principal", label: "Kezdő összeg", min: 0, allowZero: false }, { id: "years", label: "Évek", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          p = g.values.principal; years = g.values.years;
+          rate = n * (Math.pow(fv / p, 1 / (n * years)) - 1) * 100;
+          return { state: "ok", mode: mode, value: rate, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        g = readNums(v, [{ id: "principal", label: "Kezdő összeg", min: 0, allowZero: false }, { id: "rate", label: "Éves kamatláb", min: 0, max: 100 }], emptyMsg);
+        if (!g.ok) return g;
+        p = g.values.principal; rate = g.values.rate;
+        if (rate <= 0) return { state: "invalid", message: "Nulla kamatlábbal a pénz sosem nő, így az idő nem számítható ki. Adjon meg nullánál nagyobb kamatlábat." };
+        if (fv <= p) return { state: "invalid", message: "A cél nem haladja meg a kezdő összeget, így nincs növekedési idő, amit ki lehetne számítani. Adjon meg a kezdő összegnél nagyobb célt." };
+        years = Math.log(fv / p) / (n * Math.log(1 + rate / 100 / n));
+        return { state: "ok", mode: mode, value: years, principal: p, rate: rate, years: years, fv: fv, n: n };
+      },
+      format: function (r) { return r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var nText = r.n === 1 ? "évente egyszer" : r.n + " alkalommal évente";
+        var sentence;
+        if (r.mode === "principal") {
+          sentence = "Ahhoz, hogy elérje: " + fmtNum(r.fv, 2) + " ennyi idő alatt: " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "év", "év") + " kamatlábbal: " + fmtPct(r.rate) +
+            " a year,, kamatos kamattal " + nText + ", ezzel kell kezdenie: " + fmtNum(r.principal, 2) + ".";
+        } else if (r.mode === "rate") {
+          sentence = fmtNum(r.principal, 2) + " erre nő: " + fmtNum(r.fv, 2) + " ennyi idő alatt: " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "év", "év") +
+            " csak akkor, ha az éves kamatláb " + fmtPct(r.rate) + ",, kamatos kamattal " + nText + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " számára szükséges " + fmtNum(r.years, 2) + " év, hogy erre nőjön: " + fmtNum(r.fv, 2) + " kamatlábbal: " + fmtPct(r.rate) +
+            " a year,, kamatos kamattal " + nText + ".";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        if (r.mode === "principal") {
+          renderBar(ctx.bar, r.fv > 0 ? r.principal / r.fv * 100 : 0);
+          ctx.legendA.textContent = "Kezdő összeg (az Ön eredménye): " + fmtNum(r.principal, 2);
+          ctx.legendB.textContent = "Cél jövőbeli érték: " + fmtNum(r.fv, 2);
+          ctx.bar.setAttribute("aria-label", "Sáv, amely a kezdő összeget mutatja: " + fmtNum(r.principal, 2) + " a cél jövőbeli értékből " + fmtNum(r.fv, 2));
+        } else {
+          renderBar(ctx.bar, r.fv > 0 ? (r.fv - r.principal) / r.fv * 100 : 0);
+          ctx.legendA.textContent = "Szükséges növekedés: " + fmtNum(r.fv - r.principal, 2);
+          ctx.legendB.textContent = "Kezdő összeg: " + fmtNum(r.principal, 2);
+          ctx.bar.setAttribute("aria-label", "Sáv, amely a szükséges növekedést mutatja: " + fmtNum(r.fv - r.principal, 2) + " a cél jövőbeli értékből " + fmtNum(r.fv, 2));
+        }
+        renderTable(ctx.breakBody, [
+          ["Cél jövőbeli érték", fmtNum(r.fv, 2)],
+          ["Kezdő összeg" + (r.mode === "principal" ? " (your result)" : ""), fmtNum(r.principal, 2)],
+          ["Éves kamatláb" + (r.mode === "rate" ? " (your result)" : ""), fmtPct(r.rate)],
+          ["Évek" + (r.mode === "years" ? " (your result)" : ""), fmtNum(r.years, 2)],
+          ["Kamatozás", r.n === 1 ? "Évente egyszer" : r.n + " alkalommal évente"]
+        ]);
+      }
+    };
+ENGINES["compound-withdrawals"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "Kezdő összeg", min: 0 }, { id: "rate", label: "Éves kamatláb", min: 0, max: 100 }, { id: "years", label: "Évek", min: 0, allowZero: false, max: 100 }, { id: "withdrawal", label: "Minden időszakban kivett összeg", min: 0 }],
+          "Írja be a kezdő összeget, az éves kamatlábat, az éveket és a kivett összeget, és a megmaradó egyenleg itt jelenik meg \u2014 gomb nélkül.");
+        if (!g.ok) return g;
+        var p = g.values.principal, rate = g.values.rate, years = g.values.years, w = g.values.withdrawal;
+        var n = Number(v.times) || 12;
+        var i = rate / 100 / n, periods = Math.round(n * years);
+        var bal = p, totW = 0, totI = 0, depPeriod = 0, k, interest, taken;
+        for (k = 1; k <= periods; k++) {
+          interest = bal * i; bal += interest; totI += interest;
+          taken = Math.min(w, bal); bal -= taken; totW += taken;
+          if (bal <= 0) { bal = 0; depPeriod = k; break; }
+        }
+        return { state: "ok", value: bal, principal: p, rate: rate, years: years, n: n, withdrawal: w, totW: totW, totI: totI, depPeriod: depPeriod, periods: periods };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var freq = r.n === 1 ? "minden évben" : r.n === 2 ? "minden félévben" : r.n === 4 ? "minden negyedévben" : r.n === 12 ? "minden hónapban" : "minden időszakban";
+        var sentence;
+        if (r.depPeriod > 0) {
+          sentence = fmtNum(r.principal, 2) + " kamatlábbal: " + fmtPct(r.rate) + " évente, kivonással: " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", elfogy ebben az évben: " + Math.ceil(r.depPeriod / r.n) + " \u2014 ezután már nincs mit kivenni. Összesen kivett: " + fmtNum(r.totW, 2) + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " kamatlábbal: " + fmtPct(r.rate) + " évente, kivonással: " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", megmarad: " + fmtNum(r.value, 2) + " után: " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "év", "év") +
+            ". Kivett összesen: " + fmtNum(r.totW, 2) + " útközben.";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, (r.totI + r.principal) > 0 ? r.totI / (r.totI + r.principal) * 100 : 0);
+        ctx.legendA.textContent = "Megkeresett kamat: " + fmtNum(r.totI, 2);
+        ctx.legendB.textContent = "Kezdő összeg: " + fmtNum(r.principal, 2);
+        ctx.bar.setAttribute("aria-label", "Sáv, amely a megkeresett kamatot mutatja: " + fmtNum(r.totI, 2) + " egy ekkora kezdő összeggel szemben: " + fmtNum(r.principal, 2));
+        var rows = [
+          ["Kezdő összeg", fmtNum(r.principal, 2)],
+          ["Megkeresett kamat", fmtNum(r.totI, 2)],
+          ["Összesen kivéve", fmtNum(r.totW, 2)],
+          ["Végső egyenleg (az Ön eredménye)", fmtNum(r.value, 2)]
+        ];
+        if (r.depPeriod > 0) rows.push(["A pénz elfogy", "Év: " + Math.ceil(r.depPeriod / r.n)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["metabolic-age"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "age", label: "Életkor években", min: 10, max: 100 }, { id: "weight", label: "Testsúly kilogrammban", min: 30, max: 300 }, { id: "height", label: "Magasság centiméterben", min: 100, max: 250 }],
+          "Írja be az életkorát, testsúlyát és magasságát, és a metabolikus életkora itt jelenik meg \u2014 gomb nélkül.");
+        if (!g.ok) return g;
+        var age = g.values.age, w = g.values.weight, h = g.values.height;
+        var sex = v.sex || "male";
+        var bfRaw = (v.bodyfat === undefined || v.bodyfat === null) ? "" : String(v.bodyfat).trim();
+        var bf = null;
+        if (bfRaw !== "") {
+          bf = Number(bfRaw);
+          if (!isFinite(bf) || bf < 1 || bf > 70) return { state: "invalid", message: "A \u201Ctestzsírnak\u201D 1 és 70 közötti százaléknak kell lennie, vagy hagyja üresen a mezőt. Ellenőrizze az adatot, és próbálja újra." };
+        }
+        var c = 10 * w + 6.25 * h + (sex === "female" ? -161 : 5);
+        var bmr, method;
+        if (bf !== null) { bmr = 370 + 21.6 * (w * (1 - bf / 100)); method = "katch"; }
+        else { bmr = c - 5 * age; method = "msj"; }
+        var rawAge = (c - bmr) / 5;
+        var met = roundHalfUp(Math.max(10, Math.min(90, rawAge)), 0);
+        return { state: "ok", value: met, bmr: bmr, age: age, sex: sex, bf: bf, method: method, weight: w, height: h };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var diff = r.value - r.age;
+        var diffText = diff === 0 ? "ugyanannyi, mint a valós életkora" :
+          Math.abs(diff) + (Math.abs(diff) === 1 ? " évvel " : " évvel ") + (diff > 0 ? "idősebb a valós életkoránál" : "fiatalabb a valós életkoránál");
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0),
+          sentenceText: "A nyugalmi égetése (BMR) körülbelül " + fmtNum(r.bmr, 0) + " kalória naponta. A Mifflin-St Jeor életkor-görbén ez egy " +
+            fmtNum(r.value, 0) + " éves, az Ön testalkatával rendelkező személy égetése, tehát a metabolikus életkora körülbelül " + fmtNum(r.value, 0) + " \u2014 " + diffText +
+            ". Ez csak becslés, nem orvosi mérés."
+        });
+        renderBar(ctx.bar, r.value / 90 * 100);
+        ctx.legendA.textContent = "Metabolikus életkor: " + fmtNum(r.value, 0) + " év";
+        ctx.legendB.textContent = "Az Ön valós életkora: " + fmtNum(r.age, 0) + " év";
+        ctx.bar.setAttribute("aria-label", "Sáv, amely a metabolikus életkort mutatja: " + fmtNum(r.value, 0) + " 90 éves skálán");
+        renderTable(ctx.breakBody, [
+          ["Az Ön valós életkora", fmtNum(r.age, 0) + " év"],
+          ["Nyugalmi égetés (BMR)", fmtNum(r.bmr, 0) + " kalória naponta"],
+          ["BMR módszer", r.method === "katch" ? "Katch-McArdle (a testzsírját használja)" : "Mifflin-St Jeor egyenlet"],
+          ["Metabolikus életkor (az Ön eredménye)", fmtNum(r.value, 0) + " év"],
+          ["A valós életkorához képest", diff === 0 ? "Ugyanannyi" : Math.abs(diff) + (Math.abs(diff) === 1 ? " évvel " : " évvel ") + (diff > 0 ? "older" : "younger")]
+        ]);
+      }
+    };
+

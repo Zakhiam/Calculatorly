@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">198.01</div>
-        <div class="result-sentence" id="sentence">Tu pago mensual es 198.01 para un préstamo de 10,000.00 en 5 años al 7.00% al año, en tu propia moneda.</div>
+        <div class="result-sentence" id="sentence">Tu pago mensual es 198.01 para un préstamo de 10,000.00 durante 5 años a 7.00% al año, en tu propia moneda.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -139,16 +139,16 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Interés total: 1,880.72</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Cantidad pedida: 10,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Cantidad prestada: 10,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte de tu suma</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Cantidad pedida</td><td class="num">10,000.00</td></tr>
-            <tr><td>Cuota mensual (tu resultado)</td><td class="num">198.01</td></tr>
+            <tr><td>Cantidad prestada</td><td class="num">10,000.00</td></tr>
+            <tr><td>Pago mensual (tu resultado)</td><td class="num">198.01</td></tr>
             <tr><td>Interés total</td><td class="num">1,880.72</td></tr>
-            <tr><td>Total pagado en 5 años</td><td class="num">11,880.72</td></tr>
+            <tr><td>Total pagado durante 5 años</td><td class="num">11,880.72</td></tr>
           </tbody>
         </table>
       </div>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de dinero, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "loan", "chart": "bar-table", "tests": [{"label": "Cuota mensual de 10,000 al 7% a 5 años", "inputs": {"loan": "10000", "rate": "7", "years": "5"}, "expect": "198.01"}, {"label": "Cero intereses: 5,000 en 2 años son 5,000 / 24 meses", "inputs": {"loan": "5000", "rate": "0", "years": "2"}, "expect": "208.33"}, {"label": "Cuota mensual de 20,000 al 9.5% a 7 años", "inputs": {"loan": "20000", "rate": "9.5", "years": "7"}, "expect": "326.88"}, {"label": "Entrada vacía: la casilla de importe del préstamo en blanco", "inputs": {"loan": "", "rate": "7", "years": "5"}, "expect_state": "vacío", "expect_text": "Estado: vacío"}, {"label": "Valor muy grande: 999,999,999,999 al 7% en 5 años", "inputs": {"loan": "999999999999", "rate": "7", "years": "5"}, "expect": "19,801,198,540.33"}], "fields": ["loan", "rate", "years"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "loan", "chart": "bar-table", "tests": [{"label": "Cuota mensual de 10,000 al 7% a 5 años", "inputs": {"loan": "10000", "rate": "7", "years": "5"}, "expect": "198.01"}, {"label": "Cero intereses: 5,000 en 2 años son 5,000 / 24 meses", "inputs": {"loan": "5000", "rate": "0", "years": "2"}, "expect": "208.33"}, {"label": "Cuota mensual de 20,000 al 9.5% a 7 años", "inputs": {"loan": "20000", "rate": "9.5", "years": "7"}, "expect": "326.88"}, {"label": "Entrada vacía: la casilla de importe del préstamo en blanco", "inputs": {"loan": "", "rate": "7", "years": "5"}, "expect_state": "empty", "expect_text": "Estado: vacío"}, {"label": "Valor muy grande: 999,999,999,999 al 7% en 5 años", "inputs": {"loan": "999999999999", "rate": "7", "years": "5"}, "expect": "19,801,198,540.33"}], "fields": ["loan", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

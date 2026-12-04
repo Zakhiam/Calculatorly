@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">At leje er billigere med $34,604.63</div>
-        <div class="result-sentence" id="sentence">At købe koster $214,604.63 over 10 år; at leje koster $180,000.00. De to totaler mødes efter ca. 23.63 år.</div>
+        <div class="result-sentence" id="sentence">Køb koster $214,604.63 over 10 år; leje koster $180,000.00. De to totaler mødes efter omkring 23.63 år.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -153,11 +153,11 @@
         <table>
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Månedlig realkreditlånsydelse (30-års løbetid)</td><td class="num">$1,288.37</td></tr>
-            <tr><td>Samlede omkostninger ved at købe over 10 år</td><td class="num">$214,604.63</td></tr>
-            <tr><td>Samlede omkostninger ved at leje over 10 år</td><td class="num">$180,000.00</td></tr>
-            <tr><td>Forskel</td><td class="num">$34,604.63</td></tr>
-            <tr><td>Break-even-år</td><td class="num">Ca. 23.63 år</td></tr>
+            <tr><td>Månedlig realkreditbetaling (30-årig løbetid)</td><td class="num">$1,288.37</td></tr>
+            <tr><td>Samlet omkostning ved køb over 10 år</td><td class="num">$214,604.63</td></tr>
+            <tr><td>Samlet omkostning ved leje over 10 år</td><td class="num">$180,000.00</td></tr>
+            <tr><td>Difference</td><td class="num">$34,604.63</td></tr>
+            <tr><td>Break-even-år</td><td class="num">Omkring 23.63 år</td></tr>
           </tbody>
         </table>
       </div>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Penge-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "søjle", "tests": [{"label": "Husleje $1,500, hjem $300,000, udbetaling $60,000, 5%, 10 år", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "At leje er billigere med $34,604.63"}, {"label": "Husleje $2,500, hjem $200,000, udbetaling $40,000, 4%, 20 år", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "At købe er billigere med $376,672.53"}, {"label": "Husleje $1,200, hjem $150,000, udbetaling $30,000, 6%, 5 år", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "At leje er billigere med $1,167.64"}, {"label": "Tomt input: huslejefeltet efterladt tomt", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget store værdier: husleje $50,000, hjem $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "At leje er billigere med $71,528,875,809.17"}], "fields": ["leje", "pris", "udbetaling", "sats", "år"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "søjle", "tests": [{"label": "Husleje $1,500, hjem $300,000, udbetaling $60,000, 5%, 10 år", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "At leje er billigere med $34,604.63"}, {"label": "Husleje $2,500, hjem $200,000, udbetaling $40,000, 4%, 20 år", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "At købe er billigere med $376,672.53"}, {"label": "Husleje $1,200, hjem $150,000, udbetaling $30,000, 6%, 5 år", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "At leje er billigere med $1,167.64"}, {"label": "Tomt input: huslejefeltet efterladt tomt", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget store værdier: husleje $50,000, hjem $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "At leje er billigere med $71,528,875,809.17"}], "fields": ["rent", "price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

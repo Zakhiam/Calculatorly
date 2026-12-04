@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">$7.25</div>
-        <div class="result-sentence" id="sentence">کیلیفورنیا میں ایک $100.00 خریداری پر بنیادی سیلز ٹیکس $7.25 ہے، لہذا کل $107.25 ہے۔ کاؤنٹی اور سٹی ٹیکس میں مزید اضافہ ہو سکتا ہے۔</div>
+        <div class="result-sentence" id="sentence">پر a $100.00 میں خریدیں California بیس سیلز ٹیکس ہے $7.25، تو کل ہے۔ $107.25. کاؤنٹی اور سٹی ٹیکس میں مزید اضافہ ہو سکتا ہے۔</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,15 +134,15 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">بنیادی سیلز ٹیکس: $7.25</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">ٹیکس سے پہلے کی قیمت: $100.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">بیس سیلز ٹیکس: $7.25</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">ٹیکس سے پہلے قیمت: $100.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">آپ کی رقم کا حصہ</th><th scope="col" class="num">قدر</th></tr></thead>
           <tbody id="break-body">
             <tr><td>ٹیکس سے پہلے کی قیمت</td><td class="num">$100.00</td></tr>
-            <tr><td>کیلیفورنیا میں بنیادی شرح</td><td class="num">7.250%</td></tr>
+            <tr><td>میں بنیادی شرح California</td><td class="num">7.250%</td></tr>
             <tr><td>بیس سیلز ٹیکس (آپ کا نتیجہ)</td><td class="num">$7.25</td></tr>
             <tr><td>ادا کرنے کے لیے کل</td><td class="num">$107.25</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، منی ہب میں، بغیر کسی لائبریری اور سرور کے مشترکہ ٹیمپلیٹ سے بنایا گیا ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "سیلز ٹیکس بہ ریاست", "chart": "بار ٹیبل", "tests": [{"label": "کیلیفورنیا میں $100 (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "ٹیکساس میں $200 (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "اوریگون میں $100 (کوئی سیلز ٹیکس نہیں)", "inputs": {"price": "100", "state": "یا"}, "expect": "$0.00"}, {"label": "اونٹاریو، کینیڈا میں $100 (13%)", "inputs": {"price": "100", "state": "پر"}, "expect": "$13.00"}, {"label": "خالی ان پٹ: قیمت خالی چھوڑ دی گئی۔", "inputs": {"price": "", "state": "ca"}, "expect_state": "خالی", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}], "fields": ["قیمت", "ریاست"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "بار ٹیبل", "tests": [{"label": "کیلیفورنیا میں $100 (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "ٹیکساس میں $200 (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "اوریگون میں $100 (کوئی سیلز ٹیکس نہیں)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "اونٹاریو، کینیڈا میں $100 (13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "خالی ان پٹ: قیمت خالی چھوڑ دی گئی۔", "inputs": {"price": "", "state": "ca"}, "expect_state": "empty", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}], "fields": ["price", "state"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

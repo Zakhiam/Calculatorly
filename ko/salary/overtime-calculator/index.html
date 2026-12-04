@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">$187.50</div>
-        <div class="result-sentence" id="sentence">미국에서는 시간당 $37.50(1.5 × $25.00)의 5.00 초과 근무에 대해 $187.50를 지불합니다.</div>
+        <div class="result-sentence" id="sentence">미국에서는 5.00 초과 근무 시간 $37.50 an hour (1.5 × $25.00) 지불 $187.50.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -146,7 +146,7 @@
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
             <tr><td>시간당 요금</td><td class="num">$25.00</td></tr>
-            <tr><td>초과근무수당</td><td class="num">시간당 $37.50 (1.5 × $25.00)</td></tr>
+            <tr><td>초과근무수당</td><td class="num">$37.50 an hour (1.5 × $25.00)</td></tr>
             <tr><td>총 근무 시간</td><td class="num">45.00</td></tr>
             <tr><td>평상시</td><td class="num">40.00</td></tr>
             <tr><td>초과 근무 시간</td><td class="num">5.00</td></tr>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 급여 및 세금 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "초과근무", "chart": "바 테이블", "tests": [{"label": "미국: 시간당 $25, 45시간", "inputs": {"country": "우리", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "호주: 시간당 $25, 45시간", "inputs": {"country": "오", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "미국: 시간당 $20, 40시간(초과근무 없음)", "inputs": {"country": "우리", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "빈 입력: 시간당 요율이 비어 있습니다.", "inputs": {"country": "우리", "rate": "", "hours": "45"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 가치: 시간당 $999,999,999,999", "inputs": {"country": "우리", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["국가", "비율", "시간"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "바 테이블", "tests": [{"label": "미국: 시간당 $25, 45시간", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "호주: 시간당 $25, 45시간", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "미국: 시간당 $20, 40시간(초과근무 없음)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "빈 입력: 시간당 요율이 비어 있습니다.", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 가치: 시간당 $999,999,999,999", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["country", "rate", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

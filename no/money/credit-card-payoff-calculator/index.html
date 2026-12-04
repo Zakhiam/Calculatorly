@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser kortsaldoen $5,000.00 av totalt betalte $6,522.10">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser kortsaldoen $5,000.00 av totalt betalt $6,522.10">
         <div class="seg-a" style="width:76.66%"></div>
         <div class="seg-b"></div>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Money-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "kredittkort-utbetaling", "chart": "bar", "tests": [{"label": "$5,000 på 20%, betaler $200 i måneden", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 måneder, $1,522.10 rente"}, {"label": "$1,000 på 15%, betaler $100 i måneden", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 måneder, $75.03 rente"}, {"label": "Betalingen er for liten: $50 i måneden på $5,000 på 20 %", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "ugyldig", "expect_text": "Betalingen dekker ikke den månedlige renten, så saldoen faller aldri"}, {"label": "Tom inntasting: balanseboksen er tom", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Veldig stor saldo: $999,999,999,999 på 12%, betaler $20,000,000,000 i måneden", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 måneder, $393,236,631,603.61 rente"}], "fields": ["balanse", "sats", "betaling"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "bar", "tests": [{"label": "$5,000 på 20%, betaler $200 i måneden", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 måneder, $1,522.10 rente"}, {"label": "$1,000 på 15%, betaler $100 i måneden", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 måneder, $75.03 rente"}, {"label": "Betalingen er for liten: $50 i måneden på $5,000 på 20 %", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "Betalingen dekker ikke den månedlige renten, så saldoen faller aldri"}, {"label": "Tom inntasting: balanseboksen er tom", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Veldig stor saldo: $999,999,999,999 på 12%, betaler $20,000,000,000 i måneden", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 måneder, $393,236,631,603.61 rente"}], "fields": ["balance", "rate", "payment"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

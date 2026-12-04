@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">1,024.0000</div>
-        <div class="result-sentence" id="sentence">2.00 ยกกำลัง 10.00 ได้ 1,024.0000</div>
+        <div class="result-sentence" id="sentence">2.00 ทอยได้ 10.00 คือ 1,024.0000.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,21 +129,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>ผลลัพธ์ของคุณ วาดไว้</h2>
       <p>แถบและตารางนี้วาดจากตัวเลขที่คุณกรอกด้านบน เปลี่ยนตัวเลขแล้วมันจะเปลี่ยนตาม</p>
-      <div class="bar" role="img" id="bar" aria-label="แถบแสดงผลลัพธ์ โดยจำกัดที่ 100">
+      <div class="bar" role="img" id="bar" aria-label="แถบแสดงผลลัพธ์ จำกัดที่ 100">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">ผลลัพธ์: 1,024.0000</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">แสดงจำกัดที่ 100</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">แสดงโดยจำกัดที่ 100</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">ส่วนของผลรวมของคุณ</th><th scope="col" class="num">มูลค่า</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>ฐาน</td><td class="num">2.00</td></tr>
-            <tr><td>เลขชี้กำลัง</td><td class="num">10.00</td></tr>
-            <tr><td>ผลลัพธ์</td><td class="num">1,024.0000</td></tr>
+            <tr><td>Base</td><td class="num">2.00</td></tr>
+            <tr><td>Exponent</td><td class="num">10.00</td></tr>
+            <tr><td>Result</td><td class="num">1,024.0000</td></tr>
             <tr><td>กำลังสองของฐาน</td><td class="num">4.0000</td></tr>
             <tr><td>รากที่สองของฐาน</td><td class="num">1.4142</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมคณิตศาสตร์ สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "เลขชี้กำลัง", "chart": "เลขชี้กำลัง", "tests": [{"label": "2 ยกกำลัง 10", "inputs": {"a": "2", "b": "10"}, "expect": "1,024.0000"}, {"label": "5 ยกกำลัง 3", "inputs": {"a": "5", "b": "3"}, "expect": "125.0000"}, {"label": "ตรวจสอบรากที่สอง: 9 ยกกำลัง 0.5", "inputs": {"a": "9", "b": "0.5"}, "expect": "3.0000"}, {"label": "เลขยกกำลังติดลบ: 2 ยกกำลัง -2", "inputs": {"a": "2", "b": "-2"}, "expect": "0.2500"}, {"label": "ไม่ได้ถูกนิยาม: 0 ยกกำลัง 0", "inputs": {"a": "0", "b": "0"}, "expect_state": "ข้อผิดพลาด", "expect_text": "ข้อความที่ชัดเจน: 0 ยกกำลัง 0 ไม่ได้นิยามไว้"}], "fields": ["a", "b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "exponent", "chart": "เลขชี้กำลัง", "tests": [{"label": "2 ยกกำลัง 10", "inputs": {"a": "2", "b": "10"}, "expect": "1,024.0000"}, {"label": "5 ยกกำลัง 3", "inputs": {"a": "5", "b": "3"}, "expect": "125.0000"}, {"label": "ตรวจสอบรากที่สอง: 9 ยกกำลัง 0.5", "inputs": {"a": "9", "b": "0.5"}, "expect": "3.0000"}, {"label": "เลขยกกำลังติดลบ: 2 ยกกำลัง -2", "inputs": {"a": "2", "b": "-2"}, "expect": "0.2500"}, {"label": "ไม่ได้ถูกนิยาม: 0 ยกกำลัง 0", "inputs": {"a": "0", "b": "0"}, "expect_state": "error", "expect_text": "ข้อความที่ชัดเจน: 0 ยกกำลัง 0 ไม่ได้นิยามไว้"}], "fields": ["a", "b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

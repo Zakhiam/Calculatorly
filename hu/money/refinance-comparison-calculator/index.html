@@ -100,8 +100,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ellenőrizve ✓</div>
         <div class="result-label">Eredmény</div>
-        <div class="result" id="result">Takarítson meg havi $256.96-t</div>
-        <div class="result-sentence" id="sentence">Régi törlesztés $1,330.60, új törlesztés $1,073.64. A $4,000.00 díjak 16 hónap alatt térülnek meg.</div>
+        <div class="result" id="result">Megtakarítás $256.96 havonta</div>
+        <div class="result-sentence" id="sentence">Régi fizetés $1,330.60, új fizetés $1,073.64. A(z) $4,000.00 díjak megtérülnek 16 hónap.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,20 +141,20 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Az Ön eredménye, lerajzolva</h2>
       <p>Ez a sáv és táblázat a fent beírt számokból készül. Változtasson meg egy számot, és velük együtt változnak.</p>
-      <div class="bar" role="img" id="bar" aria-label="Sáv: a havi megtakarítás $256.96 a régi $1,330.60 törlesztéssel szemben">
+      <div class="bar" role="img" id="bar" aria-label="Sáv, amely a havi megtakarítást mutatja: $256.96 a régi fizetéshez képest $1,330.60">
         <div class="seg-a" style="width:19.31%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Havi megtakarítás: $256.96</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Régi havi törlesztés: $1,330.60</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Régi havi fizetés: $1,330.60</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Az összeg része</th><th scope="col" class="num">Érték</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Régi havi törlesztés</td><td class="num">$1,330.60</td></tr>
-            <tr><td>Új havi törlesztés</td><td class="num">$1,073.64</td></tr>
+            <tr><td>Régi havi fizetés</td><td class="num">$1,330.60</td></tr>
+            <tr><td>Új havi fizetés</td><td class="num">$1,073.64</td></tr>
             <tr><td>Havi megtakarítás (az Ön eredménye)</td><td class="num">$256.96</td></tr>
             <tr><td>Refinanszírozási díjak</td><td class="num">$4,000.00</td></tr>
             <tr><td>Megtérülési hónap</td><td class="num">16 hónap</td></tr>
@@ -240,7 +240,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Terv ehhez az eszközhöz:</strong> csak egy oldal, a Pénz központban, a megosztott sablonból építve, könyvtárak és szerver nélkül. A szervert igénylő biztonsági tételek (bejelentkezés, adatbázis, jelszószabályok) N/A — ez egy statikus oldal bejelentkezés és tárolt adatok nélkül.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "refinance-comparison", "chart": "sáv", "tests": [{"label": "$200,000 7%-ról 5%-ra, 30 évre, $4,000 díjjal", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Takarítson meg havi $256.96-t"}, {"label": "$150,000 6.5%-ról 5%-ra, 20 évre, $3,000 díjjal", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "Takarítson meg havi $128.43-t"}, {"label": "Magasabb új kamatláb: $200,000 5%-ról 6%-ra, 30 év", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "Havi $125.46-tal többe kerül"}, {"label": "Üres bevitel: az egyenleg mező üresen maradt", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nagyon nagy egyenleg: $999,999,999,999 7%-ról 5%-ra", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Takarítson meg havi $1,284,808,721.67-t"}], "fields": ["egyenleg", "current_rate", "new_rate", "év", "költségek"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "refinance-comparison", "chart": "sáv", "tests": [{"label": "$200,000 7%-ról 5%-ra, 30 évre, $4,000 díjjal", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Megtakarítás $256.96 havonta"}, {"label": "$150,000 6.5%-ról 5%-ra, 20 évre, $3,000 díjjal", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "Megtakarítás $128.43 havonta"}, {"label": "Magasabb új kamatláb: $200,000 5%-ról 6%-ra, 30 év", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "Költségek $125.46 több havonta"}, {"label": "Üres bevitel: az egyenleg mező üresen maradt", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nagyon nagy egyenleg: $999,999,999,999 7%-ról 5%-ra", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Megtakarítás $1,284,808,721.67 havonta"}], "fields": ["balance", "current_rate", "new_rate", "years", "costs"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

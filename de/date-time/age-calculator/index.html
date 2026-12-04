@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">36 Jahre, 4 Monate, 27 Tage</div>
-        <div class="result-sentence" id="sentence">Ihr Alter beträgt 36 Jahre, 4 Monate, 27 Tage – das sind insgesamt 13,298 Tage.</div>
+        <div class="result-sentence" id="sentence">Ihr Alter ist 36 Jahre, 4 Monate, 27 Tage — that is 13,298 Tage insgesamt.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt das Alter in Jahren 36 auf einer Skala bis 100">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt Alter in Jahren 36 auf einer Skala bis 100">
         <div class="seg-a" style="width:36%"></div>
         <div class="seg-b"></div>
       </div>
@@ -144,7 +144,7 @@
             <tr><td>Alter (Ihr Ergebnis)</td><td class="num">36 Jahre, 4 Monate, 27 Tage</td></tr>
             <tr><td>Monate gesamt</td><td class="num">436</td></tr>
             <tr><td>Wochen gesamt</td><td class="num">1,899</td></tr>
-            <tr><td>Tage insgesamt</td><td class="num">13,298</td></tr>
+            <tr><td>Tage gesamt</td><td class="num">13,298</td></tr>
           </tbody>
         </table>
       </div>
@@ -225,7 +225,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Datum und Uhrzeit“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "Alter", "chart": "bar-table", "tests": [{"label": "Alter: geboren am 15 June 1990, gemessen am 11 November 2026", "inputs": {"dob": "1990-06-15", "asof": "2026-11-11"}, "expect": "36 Jahre, 4 Monate, 27 Tage"}, {"label": "Alter: geboren am 1 January 2000, gemessen am 11 November 2026", "inputs": {"dob": "2000-01-01", "asof": "2026-11-11"}, "expect": "26 Jahre, 10 Monate, 10 Tage"}, {"label": "Alter: geboren am 15 June 1990, gemessen am 15 June 2026 (genauer Geburtstag)", "inputs": {"dob": "1990-06-15", "asof": "2026-06-15"}, "expect": "36 Jahre, 0 Monate, 0 Tage"}, {"label": "Leere Eingabe: das Geburtsdatums-Feld leer gelassen", "inputs": {"dob": "", "asof": "2026-11-11"}, "expect_state": "leer", "expect_text": "Bundesstaat: leer"}, {"label": "Geburtsdatum nach dem Messdatum: geboren 2027, gemessen 2026", "inputs": {"dob": "2027-01-01", "asof": "2026-11-11"}, "expect_state": "invalid", "expect_text": "Geburtsdatum nach dem Messdatum, kein Ergebnis"}], "fields": ["dob", "asof"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "age", "chart": "bar-table", "tests": [{"label": "Alter: geboren am 15 June 1990, gemessen am 11 November 2026", "inputs": {"dob": "1990-06-15", "asof": "2026-11-11"}, "expect": "36 Jahre, 4 Monate, 27 Tage"}, {"label": "Alter: geboren am 1 January 2000, gemessen am 11 November 2026", "inputs": {"dob": "2000-01-01", "asof": "2026-11-11"}, "expect": "26 Jahre, 10 Monate, 10 Tage"}, {"label": "Alter: geboren am 15 June 1990, gemessen am 15 June 2026 (genauer Geburtstag)", "inputs": {"dob": "1990-06-15", "asof": "2026-06-15"}, "expect": "36 Jahre, 0 Monate, 0 Tage"}, {"label": "Leere Eingabe: das Geburtsdatums-Feld leer gelassen", "inputs": {"dob": "", "asof": "2026-11-11"}, "expect_state": "empty", "expect_text": "Bundesstaat: leer"}, {"label": "Geburtsdatum nach dem Messdatum: geboren 2027, gemessen 2026", "inputs": {"dob": "2027-01-01", "asof": "2026-11-11"}, "expect_state": "invalid", "expect_text": "Geburtsdatum nach dem Messdatum, kein Ergebnis"}], "fields": ["dob", "asof"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

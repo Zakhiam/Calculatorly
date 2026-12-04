@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">2.9 litros</div>
-        <div class="result-sentence" id="sentence">Com 70.00 kg e 1.00 horas ativas, aponte para 2.9 litros de água por dia. Isto é apenas uma orientação geral, não um conselho médico.</div>
+        <div class="result-sentence" id="sentence">A 70.00 kg com 1.00 horas ativas, tente atingir 2.9 litros de água por dia. Isto é apenas um guia geral, não um conselho médico.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,14 +135,14 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Ingestão diária: 2.9 litros</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Guia: cerca de 4 litros por dia, no máximo</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Guia: cerca de 4 litros por dia no máximo</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte da sua conta</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Montante base (35 ml por kg)</td><td class="num">2.45 litros</td></tr>
-            <tr><td>Extra por atividade (400 ml por hora)</td><td class="num">0.40 litros</td></tr>
+            <tr><td>Extra para atividade (400 ml por hora)</td><td class="num">0.40 litros</td></tr>
             <tr><td>Ingestão diária de água (o seu resultado)</td><td class="num">2.9 litros</td></tr>
             <tr><td>Em mililitros</td><td class="num">2,850 ml</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Saúde e Forma Física, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 hora ativa", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 litros"}, {"label": "80 kg, sem atividade", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 litros"}, {"label": "60 kg, 2 horas ativas", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 litros"}, {"label": "Entrada vazia: peso deixado em branco", "inputs": {"weight": "", "activity": "1"}, "expect_state": "vazio", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Peso abaixo do intervalo: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "O peso tem de estar entre 20 e 300 kg."}], "fields": ["weight", "atividade"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 hora ativa", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 litros"}, {"label": "80 kg, sem atividade", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 litros"}, {"label": "60 kg, 2 horas ativas", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 litros"}, {"label": "Entrada vazia: peso deixado em branco", "inputs": {"weight": "", "activity": "1"}, "expect_state": "empty", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Peso abaixo do intervalo: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "O peso tem de estar entre 20 e 300 kg."}], "fields": ["weight", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

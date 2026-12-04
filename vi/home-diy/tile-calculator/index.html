@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">147 viên gạch</div>
-        <div class="result-sentence" id="sentence">Với 12.00 m² bạn cần 147 viên gạch, tức là 15 hộp, mỗi hộp 10 viên.</div>
+        <div class="result-sentence" id="sentence">Cho 12.00 m² bạn cần 147 gạch, tức là 15 hộp 10 viên.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị số gạch cần thiết trên 500 viên gạch">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị gạch cần trên 500 viên gạch">
         <div class="seg-a" style="width:29.4%"></div>
         <div class="seg-b"></div>
       </div>
@@ -151,9 +151,9 @@
           <tbody id="break-body">
             <tr><td>Diện tích sàn</td><td class="num">12.00 m²</td></tr>
             <tr><td>Diện tích một viên gạch</td><td class="num">0.0900 m²</td></tr>
-            <tr><td>Gạch không hao phí</td><td class="num">134</td></tr>
+            <tr><td>Gạch không tính hao phí</td><td class="num">134</td></tr>
             <tr><td>Gạch cần (kết quả của bạn)</td><td class="num">147</td></tr>
-            <tr><td>Số hộp 10 viên cần thiết</td><td class="num">15</td></tr>
+            <tr><td>Hộp 10 viên cần</td><td class="num">15</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Nhà ở và DIY, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "gạch", "chart": "bar-table", "tests": [{"label": "12 m², gạch 0.3 m x 0.3 m, hao hụt 10%", "inputs": {"area": "12", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect": "147 viên gạch"}, {"label": "10 m², gạch 0.5 m x 0.5 m, không hao hụt", "inputs": {"area": "10", "tile_length": "0.5", "tile_width": "0.5", "waste": "0"}, "expect": "40 viên gạch"}, {"label": "20 m², gạch 0.6 m x 0.3 m, hao hụt 5%", "inputs": {"area": "20", "tile_length": "0.6", "tile_width": "0.3", "waste": "5"}, "expect": "117 viên gạch"}, {"label": "Nhập trống: diện tích bị bỏ trống", "inputs": {"area": "", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect_state": "trống", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Chiều dài gạch bằng 0", "inputs": {"area": "12", "tile_length": "0", "tile_width": "0.3", "waste": "10"}, "expect_state": "0", "expect_text": "Không thể chia cho 0."}], "fields": ["diện tích", "tile_length", "tile_width", "hao phí"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tile", "chart": "bar-table", "tests": [{"label": "12 m², gạch 0.3 m x 0.3 m, hao hụt 10%", "inputs": {"area": "12", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect": "147 viên gạch"}, {"label": "10 m², gạch 0.5 m x 0.5 m, không hao hụt", "inputs": {"area": "10", "tile_length": "0.5", "tile_width": "0.5", "waste": "0"}, "expect": "40 viên gạch"}, {"label": "20 m², gạch 0.6 m x 0.3 m, hao hụt 5%", "inputs": {"area": "20", "tile_length": "0.6", "tile_width": "0.3", "waste": "5"}, "expect": "117 viên gạch"}, {"label": "Nhập trống: diện tích bị bỏ trống", "inputs": {"area": "", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect_state": "empty", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Chiều dài gạch bằng 0", "inputs": {"area": "12", "tile_length": "0", "tile_width": "0.3", "waste": "10"}, "expect_state": "zero", "expect_text": "Không thể chia cho 0."}], "fields": ["area", "tile_length", "tile_width", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">S$1,110.00</div>
-        <div class="result-sentence" id="sentence">O seu imposto sobre o rendimento é S$1,110.00 por ano sobre um salário de S$60,000.00, calculado sobre o seu rendimento tributável (salário menos CPF). Nenhum outro alívio é reclamado.</div>
+        <div class="result-sentence" id="sentence">O seu imposto sobre o rendimento é S$1,110.00 por ano com um salário de S$60,000.00, calculado sobre o seu rendimento tributável (salário menos CPF). Não são reclamados outros abatimentos.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Salário e Impostos, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-sg", "chart": "bar-table", "tests": [{"label": "Imposto sobre o rendimento: S$60,000 em 2026", "inputs": {"salary": "60000"}, "expect": "S$1,110.00"}, {"label": "Imposto sobre o rendimento: S$120,000 em 2026", "inputs": {"salary": "120000"}, "expect": "S$5,742.00"}, {"label": "Imposto sobre o rendimento: S$30,000 em 2026", "inputs": {"salary": "30000"}, "expect": "S$80.00"}, {"label": "Entrada vazia: a caixa do salário deixada em branco", "inputs": {"salary": ""}, "expect_state": "vazio", "expect_text": "Estado: vazio"}, {"label": "Valor muito grande: S$999,999,999,999 em 2026", "inputs": {"salary": "999999999999"}, "expect": "S$239,999,954,541.76"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-sg", "chart": "bar-table", "tests": [{"label": "Imposto sobre o rendimento: S$60,000 em 2026", "inputs": {"salary": "60000"}, "expect": "S$1,110.00"}, {"label": "Imposto sobre o rendimento: S$120,000 em 2026", "inputs": {"salary": "120000"}, "expect": "S$5,742.00"}, {"label": "Imposto sobre o rendimento: S$30,000 em 2026", "inputs": {"salary": "30000"}, "expect": "S$80.00"}, {"label": "Entrada vazia: a caixa do salário deixada em branco", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Estado: vazio"}, {"label": "Valor muito grande: S$999,999,999,999 em 2026", "inputs": {"salary": "999999999999"}, "expect": "S$239,999,954,541.76"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

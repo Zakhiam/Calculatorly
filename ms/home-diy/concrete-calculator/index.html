@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Disemak ✓</div>
         <div class="result-label">Keputusan</div>
         <div class="result" id="result">0.99 m³</div>
-        <div class="result-sentence" id="sentence">Pap itu memerlukan 0.99 m³ konkrit termasuk lebihan, iaitu 80 beg 25 kg dan beratnya 2,376.00 kg.</div>
+        <div class="result-sentence" id="sentence">Pap memerlukan 0.99 m³ konkrit termasuk lebihan, iaitu 80 beg 25 kg dan beratnya 2,376.00 kg.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,15 +142,15 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Isipadu untuk ditempah: 0.99 m³</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Isipadu tanpa lebihan: 0.90 m³</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Isi padu untuk dipesan: 0.99 m³</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Isi padu tanpa lebihan: 0.90 m³</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Sebahagian daripada jumlah anda</th><th scope="col" class="num">Nilai</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Isipadu tanpa lebihan</td><td class="num">0.90 m³</td></tr>
-            <tr><td>Isipadu dengan lebihan (keputusan anda)</td><td class="num">0.99 m³</td></tr>
+            <tr><td>Isi padu tanpa lebihan</td><td class="num">0.90 m³</td></tr>
+            <tr><td>Isi padu dengan lebihan (keputusan anda)</td><td class="num">0.99 m³</td></tr>
             <tr><td>Beg 25 kg diperlukan</td><td class="num">80</td></tr>
             <tr><td>Berat konkrit</td><td class="num">2,376.00 kg</td></tr>
           </tbody>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Rumah dan DIY, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "konkrit", "chart": "bar-table", "tests": [{"label": "3 m kali 2 m, 0.15 m dalam, 10% lebihan", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m kali 1 m, 0.10 m dalam, tiada lebihan", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m kali 4 m, 0.20 m dalam, 5% lebihan", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "Input kosong: panjang dibiarkan kosong", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "kosong", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Lebihan melebihi 100%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "julat", "expect_text": "Lebihan mestilah antara 0% dan 100%."}], "fields": ["panjang", "lebar", "dalam", "lebihan"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "concrete", "chart": "bar-table", "tests": [{"label": "3 m kali 2 m, 0.15 m dalam, 10% lebihan", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m kali 1 m, 0.10 m dalam, tiada lebihan", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m kali 4 m, 0.20 m dalam, 5% lebihan", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "Input kosong: panjang dibiarkan kosong", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "empty", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Lebihan melebihi 100%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "Lebihan mestilah antara 0% dan 100%."}], "fields": ["length", "width", "depth", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

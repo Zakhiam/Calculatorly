@@ -129,13 +129,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die Geschwindigkeit 12.00 km/h von 20 km/h">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt Geschwindigkeit 12.00 km/h von 20 km/h">
         <div class="seg-a" style="width:60%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Tempo pro km: 5:00 min/km</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Tempo pro Meile: 8:03 min/mile</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Tempo pro Meile: 8:03 min/Meile</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -143,10 +143,10 @@
           <tbody id="break-body">
             <tr><td>Tempo pro Kilometer</td><td class="num">5:00 min/km</td></tr>
             <tr><td>Tempo pro Meile</td><td class="num">8:03 min/Meile</td></tr>
-            <tr><td>Geschwindigkeit</td><td class="num">12.00 km/h</td></tr>
-            <tr><td>Geschwindigkeit</td><td class="num">7.46 mph</td></tr>
-            <tr><td>Entfernung</td><td class="num">10.00 km</td></tr>
-            <tr><td>Zeit</td><td class="num">50.00 Minuten</td></tr>
+            <tr><td>Speed</td><td class="num">12.00 km/h</td></tr>
+            <tr><td>Speed</td><td class="num">7.46 mph</td></tr>
+            <tr><td>Distance</td><td class="num">10.00 km</td></tr>
+            <tr><td>Time</td><td class="num">50.00 Minuten</td></tr>
           </tbody>
         </table>
       </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Gesundheit und Fitness“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pace", "chart": "Balken", "tests": [{"label": "10 km in 50 Minuten", "inputs": {"distance": "10", "time": "50"}, "expect": "5:00 min/km, 8:03 min/Meile"}, {"label": "Marathon: 42.195 km in 240 Minuten", "inputs": {"distance": "42.195", "time": "240"}, "expect": "5:41 min/km, 9:09 min/Meile"}, {"label": "3 km in 18 Minuten", "inputs": {"distance": "3", "time": "18"}, "expect": "6:00 min/km, 9:39 min/Meile"}, {"label": "Leere Eingabe: das Entfernungs-Feld leer gelassen", "inputs": {"distance": "", "time": "50"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr große Strecke: 100,000 km in 500,000 Minuten", "inputs": {"distance": "100000", "time": "500000"}, "expect": "5:00 min/km, 8:03 min/Meile"}], "fields": ["distance", "Zeit"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pace", "chart": "Balken", "tests": [{"label": "10 km in 50 Minuten", "inputs": {"distance": "10", "time": "50"}, "expect": "5:00 min/km, 8:03 min/Meile"}, {"label": "Marathon: 42.195 km in 240 Minuten", "inputs": {"distance": "42.195", "time": "240"}, "expect": "5:41 min/km, 9:09 min/Meile"}, {"label": "3 km in 18 Minuten", "inputs": {"distance": "3", "time": "18"}, "expect": "6:00 min/km, 9:39 min/Meile"}, {"label": "Leere Eingabe: das Entfernungs-Feld leer gelassen", "inputs": {"distance": "", "time": "50"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr große Strecke: 100,000 km in 500,000 Minuten", "inputs": {"distance": "100000", "time": "500000"}, "expect": "5:00 min/km, 8:03 min/Meile"}], "fields": ["distance", "time"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

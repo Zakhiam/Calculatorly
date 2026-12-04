@@ -104,8 +104,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
-        <div class="result" id="result">پیشکش B $3,000.00 کی طرف سے بہتر ہے۔</div>
-        <div class="result-sentence" id="sentence">پیشکش A کی قیمت $68,000.00 ایک سال ہے اور پیشکش B کی قیمت $71,000.00 ایک سال ہے۔</div>
+        <div class="result" id="result">پیشکش B $3,000.00 سے بہتر ہے۔</div>
+        <div class="result-sentence" id="sentence">پیشکش A کی قیمت $ ہے۔68,000.00 ایک سال اور پیشکش B کی قیمت $ ہے۔71,000.00 ایک سال</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -163,7 +163,7 @@
             <tr><td>پیشکش B: تنخواہ</td><td class="num">$58,000.00</td></tr>
             <tr><td>پیشکش B: بونس + فوائد</td><td class="num">$13,000.00</td></tr>
             <tr><td>B کل پیش کریں۔</td><td class="num">$71,000.00</td></tr>
-            <tr><td>فرق</td><td class="num">$3,000.00</td></tr>
+            <tr><td>Difference</td><td class="num">$3,000.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -245,7 +245,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، تنخواہ اور ٹیکس کے مرکز میں، مشترکہ ٹیمپلیٹ سے بنایا گیا ہے جس میں کوئی لائبریری اور کوئی سرور نہیں ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ملازمت کی پیشکش کا موازنہ", "chart": "بار ٹیبل", "tests": [{"label": "پیشکش B $71,000 کے مقابلے میں A $68,000 پیش کریں۔", "inputs": {"a_salary": "60000", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect": "پیشکش B $3,000.00 کی طرف سے بہتر ہے۔"}, {"label": "پیشکش A جیتیں: $60,000 کے خلاف $70,000", "inputs": {"a_salary": "70000", "a_bonus": "0", "a_benefits": "0", "b_salary": "60000", "b_bonus": "0", "b_benefits": "0"}, "expect": "پیشکش A $10,000.00 کی طرف سے بہتر ہے۔"}, {"label": "دونوں پیشکشیں $50,000 پر برابر ہیں۔", "inputs": {"a_salary": "50000", "a_bonus": "0", "a_benefits": "0", "b_salary": "45000", "b_bonus": "5000", "b_benefits": "0"}, "expect": "دونوں پیشکشیں برابر ہیں: $50,000.00 ہر ایک۔"}, {"label": "خالی ان پٹ: خالی چھوڑی ہوئی تنخواہ کی پیشکش کریں۔", "inputs": {"a_salary": "", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect_state": "خالی", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑی قیمت: دونوں پیشکشیں ایک ٹریلین کے قریب ہیں۔", "inputs": {"a_salary": "999999999999", "a_bonus": "0", "a_benefits": "0", "b_salary": "999999999998", "b_bonus": "0", "b_benefits": "0"}, "expect": "پیشکش A $1.00 کی طرف سے بہتر ہے۔"}], "fields": ["ایک_تنخواہ", "a_bonus", "ایک_فائدے", "b_تنخواہ", "b_bonus", "ب_فائدے"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "job-offer-comparison", "chart": "بار ٹیبل", "tests": [{"label": "پیشکش B $71,000 کے مقابلے میں A $68,000 پیش کریں۔", "inputs": {"a_salary": "60000", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect": "پیشکش B $3,000.00 سے بہتر ہے۔"}, {"label": "پیشکش A جیتیں: $60,000 کے خلاف $70,000", "inputs": {"a_salary": "70000", "a_bonus": "0", "a_benefits": "0", "b_salary": "60000", "b_bonus": "0", "b_benefits": "0"}, "expect": "پیشکش A $10,000.00 سے بہتر ہے۔"}, {"label": "دونوں پیشکشیں $50,000 پر برابر ہیں۔", "inputs": {"a_salary": "50000", "a_bonus": "0", "a_benefits": "0", "b_salary": "45000", "b_bonus": "5000", "b_benefits": "0"}, "expect": "دونوں پیشکشیں برابر ہیں: $50,000.00 ہر ایک۔"}, {"label": "خالی ان پٹ: خالی چھوڑی ہوئی تنخواہ کی پیشکش کریں۔", "inputs": {"a_salary": "", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect_state": "empty", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑی قیمت: دونوں پیشکشیں ایک ٹریلین کے قریب ہیں۔", "inputs": {"a_salary": "999999999999", "a_bonus": "0", "a_benefits": "0", "b_salary": "999999999998", "b_bonus": "0", "b_benefits": "0"}, "expect": "پیشکش A $1.00 سے بہتر ہے۔"}], "fields": ["a_salary", "a_bonus", "a_benefits", "b_salary", "b_bonus", "b_benefits"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

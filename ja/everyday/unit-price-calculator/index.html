@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">パックBの方がお得</div>
-        <div class="result-sentence" id="sentence">パックA：1単位あたり$0.0060。パックB：1単位あたり$0.0050。パックBは1単位あたり$0.0010節約できます。</div>
+        <div class="result-sentence" id="sentence">パックA：$0.0060 1単位あたり。パックB：$0.0050 1単位あたり。 パックBの節約額は$0.0010 1単位あたり。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,22 +137,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：最も高い単価に対する最も安い単価">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：最も高いものに対する安い方の単価">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">安いほうのパック：1単位あたり$0.0050</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">最も高いパック：1単位あたり$0.0060</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">安い方のパック：$0.0050 1単位あたり</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">高い方のパック：$0.0060 1単位あたり</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>パックAの単価</td><td class="num">1単位あたり$0.0060</td></tr>
-            <tr><td>パックBの単価</td><td class="num">1単位あたり$0.0050</td></tr>
-            <tr><td>1単位あたりの差</td><td class="num">$0.0010</td></tr>
-            <tr><td>よりお得（あなたの結果）</td><td class="num">パックBの方がお得</td></tr>
+            <tr><td>パックAの単価</td><td class="num">$0.0060 1単位あたり</td></tr>
+            <tr><td>パックBの単価</td><td class="num">$0.0050 1単位あたり</td></tr>
+            <tr><td>1単位あたりの差額</td><td class="num">$0.0010</td></tr>
+            <tr><td>お得な方（あなたの結果）</td><td class="num">パックBの方がお得</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 日常のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "バー", "tests": [{"label": "パックA $3.00で500個、パックB $5.00で1,000個", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "パックBの方がお得"}, {"label": "パックA $1.00で100個、パックB $3.00で200個", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "パックAの方がお得"}, {"label": "パックのサイズが0：パックAのサイズは0です", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "パックのサイズをゼロにすることはできません"}, {"label": "空の入力：パックAの価格が空欄です", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "空", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きなパック：1,000,000個で$999,999,999,999 vs 1,000個で$5", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "パックBの方がお得"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "バー", "tests": [{"label": "パックA $3.00で500個、パックB $5.00で1,000個", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "パックBの方がお得"}, {"label": "パックA $1.00で100個、パックB $3.00で200個", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "パックAの方がお得"}, {"label": "パックのサイズが0：パックAのサイズは0です", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "パックのサイズをゼロにすることはできません"}, {"label": "空の入力：パックAの価格が空欄です", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きなパック：1,000,000個で$999,999,999,999 vs 1,000個で$5", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "パックBの方がお得"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

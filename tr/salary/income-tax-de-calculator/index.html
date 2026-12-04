@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">€9,321.04</div>
-        <div class="result-sentence" id="sentence">Gelir verginiz, temel ödenek ve iş giderleri ödeneği sonrası hesaplanmış olarak €60,000.00 maaş üzerinden yılda €9,321.04'tür. Sosyal sigorta ve dayanışma ek vergisi dahil değildir.</div>
+        <div class="result-sentence" id="sentence">Gelir verginiz €9,321.04 yılda, maaşı €60,000.00, temel ödenek ve iş giderleri ödeneği sonrası hesaplanmıştır. Sosyal sigorta ve dayanışma ek vergisi dahil değildir.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,7 +130,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: €60,000.00 maaştan €9,321.04 gelir vergisi">
+      <div class="bar" role="img" id="bar" aria-label="Gelir vergisi gösteren çubuk €9,321.04 maaştan €60,000.00">
         <div class="seg-a" style="width:15.54%"></div>
         <div class="seg-b"></div>
       </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Maaş ve Vergi merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-de", "chart": "bar-table", "tests": [{"label": "Gelir vergisi: 2026'da €60,000", "inputs": {"salary": "60000"}, "expect": "€9,321.04"}, {"label": "Gelir vergisi: 2026'da €40,000", "inputs": {"salary": "40000"}, "expect": "€3,233.71"}, {"label": "Gelir vergisi: 2026'da €120,000", "inputs": {"salary": "120000"}, "expect": "€33,570.24"}, {"label": "Boş girdi: maaş kutusu boş bırakıldı", "inputs": {"salary": ""}, "expect_state": "boş", "expect_text": "Eyalet: boş"}, {"label": "Çok büyük değer: 2026'da €999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "€884,999,847,666.96"}], "fields": ["maaş"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-de", "chart": "bar-table", "tests": [{"label": "Gelir vergisi: 2026'da €60,000", "inputs": {"salary": "60000"}, "expect": "€9,321.04"}, {"label": "Gelir vergisi: 2026'da €40,000", "inputs": {"salary": "40000"}, "expect": "€3,233.71"}, {"label": "Gelir vergisi: 2026'da €120,000", "inputs": {"salary": "120000"}, "expect": "€33,570.24"}, {"label": "Boş girdi: maaş kutusu boş bırakıldı", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Eyalet: boş"}, {"label": "Çok büyük değer: 2026'da €999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "€884,999,847,666.96"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

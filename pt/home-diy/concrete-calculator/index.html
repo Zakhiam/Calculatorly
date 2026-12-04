@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">0.99 m³</div>
-        <div class="result-sentence" id="sentence">A laje precisa de 0.99 m³ de betão com o desperdício incluído, que são 80 sacos de 25 kg e pesam 2,376.00 kg.</div>
+        <div class="result-sentence" id="sentence">A laje precisa de 0.99 m³ de betão com desperdício incluído, o que é 80 sacos de 25 kg e pesa 2,376.00 kg.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Casa e Bricolage, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "betão", "chart": "bar-table", "tests": [{"label": "3 m por 2 m, 0.15 m de profundidade, 10% de desperdício", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m por 1 m, 0.10 m de profundidade, sem desperdício", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m por 4 m, 0.20 m de profundidade, 5% de desperdício", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "Entrada vazia: comprimento deixado em branco", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "vazio", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Desperdício acima de 100%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "O desperdício tem de estar entre 0% e 100%."}], "fields": ["length", "width", "profundidade", "waste"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "concrete", "chart": "bar-table", "tests": [{"label": "3 m por 2 m, 0.15 m de profundidade, 10% de desperdício", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m por 1 m, 0.10 m de profundidade, sem desperdício", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m por 4 m, 0.20 m de profundidade, 5% de desperdício", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "Entrada vazia: comprimento deixado em branco", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "empty", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Desperdício acima de 100%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "O desperdício tem de estar entre 0% e 100%."}], "fields": ["length", "width", "depth", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

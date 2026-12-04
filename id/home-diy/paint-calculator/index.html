@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Dicentang ✓</div>
         <div class="result-label">Hasil</div>
         <div class="result" id="result">7.33 liter</div>
-        <div class="result-sentence" id="sentence">Untuk 40.00 m² dengan 2.00 lapis Anda membutuhkan 7.33 liter cat, yaitu 2 kaleng berisi 5 liter.</div>
+        <div class="result-sentence" id="sentence">Untuk 40.00 m² dengan 2.00 lapis yang Anda butuhkan 7.33 liter cat, yaitu 2 kaleng 5 liter.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -150,10 +150,10 @@
           <thead><tr><th scope="col">Bagian dari jumlah Anda</th><th scope="col" class="num">Nilai</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Luas dinding</td><td class="num">40.00 m²</td></tr>
-            <tr><td>Lapis</td><td class="num">2.00</td></tr>
+            <tr><td>Coats</td><td class="num">2.00</td></tr>
             <tr><td>Cat untuk satu lapis</td><td class="num">3.33 liter</td></tr>
             <tr><td>Cat yang dibutuhkan (hasil Anda)</td><td class="num">7.33 liter</td></tr>
-            <tr><td>dibutuhkan kaleng 5 liter</td><td class="num">2</td></tr>
+            <tr><td>Kaleng 5 liter dibutuhkan</td><td class="num">2</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rencana untuk alat ini:</strong> satu halaman saja, di hub Rumah dan DIY, dibangun dari templat bersama tanpa pustaka dan tanpa server. Item keamanan yang membutuhkan server (login, basis data, aturan kata sandi) adalah N/A — ini adalah halaman statis tanpa login dan tanpa data yang disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "paint", "chart": "bar-table", "tests": [{"label": "40 m², 2 lapis, 12 m² per liter, sisa 10%", "inputs": {"area": "40", "coats": "2", "coverage": "12", "waste": "10"}, "expect": "7.33 liter"}, {"label": "24 m², 1 lapis, 12 m² per liter, tanpa sisa", "inputs": {"area": "24", "coats": "1", "coverage": "12", "waste": "0"}, "expect": "2.00 liter"}, {"label": "100 m², 2 lapis, 10 m² per liter, sisa 10%", "inputs": {"area": "100", "coats": "2", "coverage": "10", "waste": "10"}, "expect": "22.00 liter"}, {"label": "Masukan kosong: luas dibiarkan kosong", "inputs": {"area": "", "coats": "2", "coverage": "12", "waste": "10"}, "expect_state": "empty", "expect_text": "Pesan perintah, tanpa hasil, tanpa NaN"}, {"label": "Nol cakupan per liter", "inputs": {"area": "40", "coats": "2", "coverage": "0", "waste": "10"}, "expect_state": "nol", "expect_text": "Tidak dapat membagi dengan nol."}], "fields": ["luas", "lapis", "coverage", "waste"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "paint", "chart": "bar-table", "tests": [{"label": "40 m², 2 lapis, 12 m² per liter, sisa 10%", "inputs": {"area": "40", "coats": "2", "coverage": "12", "waste": "10"}, "expect": "7.33 liter"}, {"label": "24 m², 1 lapis, 12 m² per liter, tanpa sisa", "inputs": {"area": "24", "coats": "1", "coverage": "12", "waste": "0"}, "expect": "2.00 liter"}, {"label": "100 m², 2 lapis, 10 m² per liter, sisa 10%", "inputs": {"area": "100", "coats": "2", "coverage": "10", "waste": "10"}, "expect": "22.00 liter"}, {"label": "Masukan kosong: luas dibiarkan kosong", "inputs": {"area": "", "coats": "2", "coverage": "12", "waste": "10"}, "expect_state": "empty", "expect_text": "Pesan perintah, tanpa hasil, tanpa NaN"}, {"label": "Nol cakupan per liter", "inputs": {"area": "40", "coats": "2", "coverage": "0", "waste": "10"}, "expect_state": "zero", "expect_text": "Tidak dapat membagi dengan nol."}], "fields": ["area", "coats", "coverage", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

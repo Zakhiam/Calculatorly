@@ -141,13 +141,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את התשובה 5/6 כחלק של 1">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את התשובה 5/6 כחלק מ-1">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">תשובה: 5/6</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">בתור עשרוני: 0.83</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">כעשרוני: 0.83</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -155,8 +155,8 @@
           <tbody id="break-body">
             <tr><td>שבר ראשון</td><td class="num">1/2</td></tr>
             <tr><td>שבר שני</td><td class="num">1/3</td></tr>
-            <tr><td>ענה כשבריר (התוצאה שלך)</td><td class="num">5/6</td></tr>
-            <tr><td>ענה בתור עשרוני</td><td class="num">0.83</td></tr>
+            <tr><td>תשובה כשבר (התוצאה שלכם)</td><td class="num">5/6</td></tr>
+            <tr><td>תשובה כעשרוני</td><td class="num">0.83</td></tr>
           </tbody>
         </table>
       </div>
@@ -198,7 +198,8 @@
         <li><a href="/he/math/scientific-calculator/">מחשבון מדעי<span class="d">חשבו חזקות, שורשים, לוגריתמים וטריגונומטריה במחשבון אחד.</span><span class="u mono">calculatorly.online/math/scientific-calculator/</span></a></li>
         <li><a href="/he/math/standard-deviation-calculator/">מחשבון סטיית תקן<span class="d">חשבו את סטיית התקן של קבוצת מספרים.</span><span class="u mono">calculatorly.online/math/standard-deviation-calculator/</span></a></li>
         <li><a href="/he/math/percentage-increase-decrease-calculator/">מחשבון הגדלה/הקטנה באחוזים<span class="d">חשבו עלייה או ירידה באחוזים בין שני ערכים.</span><span class="u mono">calculatorly.online/math/percentage-increase-decrease-calculator/</span></a></li>
-      </ul>
+              <li><a href="https://calculatorly.online/he/math/simplify-calculator/">מחשבון צמצום<span class="d">פשטו שברים, יחסים וביטויי אלגברה פשוטים.</span><span class="u mono">calculatorly.online/math/simplify-calculator/</span></a></li>
+</ul>
     </section>
 
     <section class="part" aria-labelledby="testsH">
@@ -238,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז Math, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "חלק", "chart": "בר-שולחן", "tests": [{"label": "1/2 + 1/3", "inputs": {"n1": "1", "d1": "2", "op": "להוסיף", "n2": "1", "d2": "3"}, "expect": "5/6"}, {"label": "3/4 - 1/4", "inputs": {"n1": "3", "d1": "4", "op": "לחסר", "n2": "1", "d2": "4"}, "expect": "1/2"}, {"label": "2/3 על 3/4", "inputs": {"n1": "2", "d1": "3", "op": "להכפיל", "n2": "3", "d2": "4"}, "expect": "1/2"}, {"label": "1/2 חלקי 1/4", "inputs": {"n1": "1", "d1": "2", "op": "לחלק", "n2": "1", "d2": "4"}, "expect": "2"}, {"label": "קלט ריק: תיבת המספר העליון הראשונה נותרה ריקה", "inputs": {"n1": "", "d1": "2", "op": "להוסיף", "n2": "1", "d2": "3"}, "expect_state": "ריק", "expect_text": "מצב: ריק"}], "fields": ["n1", "ד1", "אופ", "n2", "ד2"]}</script>
+    <script type="application/json" id="tool-config">{"tool":"fraction","chart":"בר-שולחן","tests":[{"label":"1/2 + 1/3","inputs":{"n1":"1","d1":"2","op":"add","n2":"1","d2":"3"},"expect":"5/6"},{"label":"3/4 - 1/4","inputs":{"n1":"3","d1":"4","op":"subtract","n2":"1","d2":"4"},"expect":"1/2"},{"label":"2/3 על 3/4","inputs":{"n1":"2","d1":"3","op":"multiply","n2":"3","d2":"4"},"expect":"1/2"},{"label":"1/2 חלקי 1/4","inputs":{"n1":"1","d1":"2","op":"divide","n2":"1","d2":"4"},"expect":"2"},{"label":"קלט ריק: תיבת המספר העליון הראשונה נותרה ריקה","inputs":{"n1":"","d1":"2","op":"add","n2":"1","d2":"3"},"expect_state":"empty","expect_text":"מצב: ריק"}],"fields":["n1","d1","op","n2","d2"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

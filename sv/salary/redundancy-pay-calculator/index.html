@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">£7,200.00</div>
-        <div class="result-sentence" id="sentence">12.00 veckors lön à £600.00 i veckan ger lagstadgad uppsägningsersättning på £7,200.00.</div>
+        <div class="result-sentence" id="sentence">12.00 veckors lön till £600.00 i veckan ger lagstadgad uppsägningsersättning på £7,200.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,13 +133,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ditt resultat, ritat</h2>
       <p>Den här stapeln och tabellen ritas från talen du skrev in ovan. Ändra ett tal så ändras de med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Stapel som visar veckorna av lön av 30-veckorsmaximumet">
+      <div class="bar" role="img" id="bar" aria-label="Stapel som visar veckorna med lön av 30-veckorsmaximumet">
         <div class="seg-a" style="width:40%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Veckor med lön: 12.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">De flesta kan få: 30 veckor</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Mest någon kan få: 30 veckor</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -149,7 +149,7 @@
             <tr><td>År i åldern 22 till 40 (1 vecka vardera)</td><td class="num">6</td></tr>
             <tr><td>År i åldern 41 eller äldre (1.5 veckor vardera)</td><td class="num">4</td></tr>
             <tr><td>Totala veckor med lön</td><td class="num">12.00</td></tr>
-            <tr><td>Veckolön som används (begränsad till £751.00)</td><td class="num">£600.00</td></tr>
+            <tr><td>Veckolön använd (begränsad till £751.00)</td><td class="num">£600.00</td></tr>
             <tr><td>Lagstadgad uppsägningsersättning (ditt resultat)</td><td class="num">£7,200.00</td></tr>
           </tbody>
         </table>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i löne- och skattehubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "bar-table", "tests": [{"label": "Ålder 45, 10 år, £600 i veckan", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "Ålder 30, 8 år, £800 i veckan (begränsat till £751)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "Ålder 20, 2 år, £400 i veckan", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "Tom inmatning: åren lämnas tomma", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mindre än 2 års tjänst", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "range", "expect_text": "Lagstadgad uppsägningsersättning kräver minst 2 hela års tjänst."}], "fields": ["ålder", "years", "weekly_pay"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "bar-table", "tests": [{"label": "Ålder 45, 10 år, £600 i veckan", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "Ålder 30, 8 år, £800 i veckan (begränsat till £751)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "Ålder 20, 2 år, £400 i veckan", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "Tom inmatning: åren lämnas tomma", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "empty", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mindre än 2 års tjänst", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "range", "expect_text": "Lagstadgad uppsägningsersättning kräver minst 2 hela års tjänst."}], "fields": ["age", "years", "weekly_pay"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

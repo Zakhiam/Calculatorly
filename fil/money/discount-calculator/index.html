@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">60.00</div>
-        <div class="result-sentence" id="sentence">Ang presyo ng sale ay 60.00 pagkatapos makatipid ng 20.00 (25.00% off sa presyong 80.00).</div>
+        <div class="result-sentence" id="sentence">Ang sale price ay 60.00 pagkatapos mag-ipon ng 20.00 (25.00% na diskwento sa presyo ng 80.00).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,21 +129,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng sale price na 60.00 sa buong presyo na 80.00">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng sale price 60.00 mula sa buong presyo 80.00">
         <div class="seg-a" style="width:75%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Sale price: 60.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Nakatipid ka: 20.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Nakakatipid ka: 20.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Buong presyo</td><td class="num">80.00</td></tr>
-            <tr><td>Discount (25.00%)</td><td class="num">−20.00</td></tr>
-            <tr><td>Nakatipid ka</td><td class="num">20.00</td></tr>
+            <tr><td>Diskwento (25.00%)</td><td class="num">−20.00</td></tr>
+            <tr><td>Nakakatipid ka</td><td class="num">20.00</td></tr>
             <tr><td>Sale price (ang iyong resulta)</td><td class="num">60.00</td></tr>
           </tbody>
         </table>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Money hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "discount", "chart": "bar-table", "tests": [{"label": "Magkano ang sale price ng 80 na may 25% off?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "Magkano ang sale price ng 120 na may 10% off?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Rounding check: 50% off 49.99 (ang kalahati ng 49.99 ay 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Bakanteng input: blangko ang kahon ng presyo", "inputs": {"price": "", "pct": "25"}, "expect_state": "bakante", "expect_text": "Estado: blangko"}, {"label": "Napakalaking halaga: 50% off sa 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "discount", "chart": "bar-table", "tests": [{"label": "Magkano ang sale price ng 80 na may 25% off?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "Magkano ang sale price ng 120 na may 10% off?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Rounding check: 50% off 49.99 (ang kalahati ng 49.99 ay 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Bakanteng input: blangko ang kahon ng presyo", "inputs": {"price": "", "pct": "25"}, "expect_state": "empty", "expect_text": "Estado: blangko"}, {"label": "Napakalaking halaga: 50% off sa 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

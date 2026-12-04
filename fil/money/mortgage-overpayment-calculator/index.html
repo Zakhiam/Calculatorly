@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">$25,381.91</div>
-        <div class="result-sentence" id="sentence">Ang pagbayad ng $100.00 na dagdag bawat buwan ay nakakatipid ng $25,381.91 sa interes at nagtatapos sa pautang nang 35 buwan nang mas maaga.</div>
+        <div class="result-sentence" id="sentence">Pagbabayad ng $100.00 sobra sa isang buwan ay nakakatipid ng $25,381.91 sa interes at tinatapos ang loan 35 buwan nang mas maaga.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,23 +137,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng interes na natipid sa interes na walang dagdag na bayad">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng interes na natipid mula sa interes nang walang extra payments">
         <div class="seg-a" style="width:13.47%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Interes na natipid: $25,381.91</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Interes na walang dagdag na bayad: $188,442.53</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Interes nang walang extra payments: $188,442.53</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Karaniwang buwanang bayad</td><td class="num">$1,461.48</td></tr>
-            <tr><td>Mga buwan na walang dagdag na bayad</td><td class="num">300</td></tr>
-            <tr><td>Interes na walang dagdag na bayad</td><td class="num">$188,442.53</td></tr>
-            <tr><td>Mga buwan na may dagdag na bayad</td><td class="num">265</td></tr>
-            <tr><td>Interes na may dagdag na bayad</td><td class="num">$163,060.62</td></tr>
+            <tr><td>Mga buwan nang walang extra payments</td><td class="num">300</td></tr>
+            <tr><td>Interes nang walang extra payments</td><td class="num">$188,442.53</td></tr>
+            <tr><td>Mga buwan na may extra payments</td><td class="num">265</td></tr>
+            <tr><td>Interes na may extra payments</td><td class="num">$163,060.62</td></tr>
             <tr><td>Interes na natipid (ang iyong resulta)</td><td class="num">$25,381.91</td></tr>
             <tr><td>Mga buwang natipid</td><td class="num">35</td></tr>
           </tbody>
@@ -237,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Money hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "mortgage-overpayment", "chart": "bar-table", "tests": [{"label": "$250,000 sa 5%, 25 taon, $100 na dagdag", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "$250,000 sa 5%, 25 taon, $500 na dagdag", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000 sa 5%, 25 taon, walang dagdag na bayad", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "Bakanteng input: blangko ang dagdag na bayad", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "bakante", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking halaga: $999,999,999,999 loan", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["loan", "rate", "term", "extra"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "mortgage-overpayment", "chart": "bar-table", "tests": [{"label": "$250,000 sa 5%, 25 taon, $100 na dagdag", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "$250,000 sa 5%, 25 taon, $500 na dagdag", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000 sa 5%, 25 taon, walang dagdag na bayad", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "Bakanteng input: blangko ang dagdag na bayad", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "empty", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking halaga: $999,999,999,999 loan", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["loan", "rate", "term", "extra"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
-        <div class="result" id="result">대출금을 지불하면 $383.77이 승리합니다.</div>
-        <div class="result-sentence" id="sentence">12개월 동안 대출금을 지불하면 $495.00의 이자가 절약되고 저축하면 $111.23의 이자가 발생합니다.</div>
+        <div class="result" id="result">대출금을 지불하면 $383.77만큼 유리합니다.</div>
+        <div class="result-sentence" id="sentence">오버 12 개월, 대출금을 지불하면 절약됩니다. $495.00 이자와 저축으로 수익을 얻습니다. $111.23 이자가 있습니다.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,8 +142,8 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">대출이자 절약: $495.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">저축 이자 적립: $111.23</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">대출이자 절감: $495.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">저축 이자 획득: $111.23</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -151,9 +151,9 @@
           <tbody id="break-body">
             <tr><td>월별 금액</td><td class="num">$500.00</td></tr>
             <tr><td>개월 비교</td><td class="num">12</td></tr>
-            <tr><td>대출이자 절감</td><td class="num">$495.00</td></tr>
+            <tr><td>대출 이자 절감</td><td class="num">$495.00</td></tr>
             <tr><td>저축이자 적립</td><td class="num">$111.23</td></tr>
-            <tr><td>승자(귀하의 결과)</td><td class="num">대출금을 지불하면 $383.77이 승리합니다.</td></tr>
+            <tr><td>승자(귀하의 결과)</td><td class="num">대출금을 지불하면 $383.77만큼 유리합니다.</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Money 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "저축 대 대출 상환", "chart": "바 테이블", "tests": [{"label": "월 $500, 대출 18%, 저축 4%, 12개월", "inputs": {"amount": "500", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "대출금을 지불하면 $383.77이 승리합니다."}, {"label": "월 $500, 대출 5%, 저축 4%, 12개월", "inputs": {"amount": "500", "loan_rate": "5", "savings_rate": "4", "months": "12"}, "expect": "대출금을 지불하면 $26.27만큼 유리합니다."}, {"label": "월 $500, 대출 3%, 저축 5%, 12개월", "inputs": {"amount": "500", "loan_rate": "3", "savings_rate": "5", "months": "12"}, "expect": "$56.93 절약 승리"}, {"label": "빈 입력: 월별 금액이 비어 있습니다.", "inputs": {"amount": "", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 가치: 월 $999,999,999,999", "inputs": {"amount": "999999999999", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "대출금을 지불하면 $767,537,124,062.05만큼 유리합니다."}], "fields": ["금액", "대출 금리", "저축률", "개월"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "savings-vs-loan-payoff", "chart": "바 테이블", "tests": [{"label": "월 $500, 대출 18%, 저축 4%, 12개월", "inputs": {"amount": "500", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "대출금을 지불하면 $383.77만큼 유리합니다."}, {"label": "월 $500, 대출 5%, 저축 4%, 12개월", "inputs": {"amount": "500", "loan_rate": "5", "savings_rate": "4", "months": "12"}, "expect": "대출금을 지불하면 $26.27만큼 유리합니다."}, {"label": "월 $500, 대출 3%, 저축 5%, 12개월", "inputs": {"amount": "500", "loan_rate": "3", "savings_rate": "5", "months": "12"}, "expect": "저축하면 $56.93만큼 유리합니다."}, {"label": "빈 입력: 월별 금액이 비어 있습니다.", "inputs": {"amount": "", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 가치: 월 $999,999,999,999", "inputs": {"amount": "999999999999", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "대출금을 지불하면 $767,537,124,062.05만큼 유리합니다."}], "fields": ["amount", "loan_rate", "savings_rate", "months"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

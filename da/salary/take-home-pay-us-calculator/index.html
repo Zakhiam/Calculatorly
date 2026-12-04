@@ -149,7 +149,7 @@
             <tr><td>Bruttoløn</td><td class="num">$60,000.00</td></tr>
             <tr><td>Føderal indkomstskat</td><td class="num">−$5,020.00</td></tr>
             <tr><td>Social Security (6.2%)</td><td class="num">−$3,720.00</td></tr>
-            <tr><td>Medicare (1.45% plus ekstra 0.9%, hvis det gælder)</td><td class="num">−$870.00</td></tr>
+            <tr><td>Medicare (1.45% plus ekstra 0.9% hvis det gælder)</td><td class="num">−$870.00</td></tr>
             <tr><td>Nettoløn om året (dit resultat)</td><td class="num">$50,390.00</td></tr>
             <tr><td>Nettoløn om måneden</td><td class="num">$4,199.17</td></tr>
           </tbody>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Løn og skat-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "take-home-pay-us", "chart": "bar-table", "tests": [{"label": "Nettoløn: enlig indgiver på $60,000 i 2026", "inputs": {"salary": "60000", "status": "enlig"}, "expect": "$50,390.00"}, {"label": "Nettoløn: enlig indgiver på $30,000 i 2026", "inputs": {"salary": "30000", "status": "enlig"}, "expect": "$26,285.00"}, {"label": "Nettoløn: gift, der indgiver sammen, på $100,000 i 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$84,710.00"}, {"label": "Tomt input: lønfeltet efterladt tomt", "inputs": {"salary": "", "status": "enlig"}, "expect_state": "tom", "expect_text": "Stat: tom"}, {"label": "Meget stor værdi: enlig indgiver på $999,999,999,999 i 2026", "inputs": {"salary": "999999999999", "status": "enlig"}, "expect": "$606,500,040,360.14"}], "fields": ["løn", "status"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-us", "chart": "bar-table", "tests": [{"label": "Nettoløn: enlig indgiver på $60,000 i 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$50,390.00"}, {"label": "Nettoløn: enlig indgiver på $30,000 i 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$26,285.00"}, {"label": "Nettoløn: gift, der indgiver sammen, på $100,000 i 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$84,710.00"}, {"label": "Tomt input: lønfeltet efterladt tomt", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "Stat: tom"}, {"label": "Meget stor værdi: enlig indgiver på $999,999,999,999 i 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$606,500,040,360.14"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

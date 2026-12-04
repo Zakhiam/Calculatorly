@@ -575,8 +575,9 @@ if (s.a === 0) return { state: "zero" };
 return { state: "ok", value: ((s.b - s.a) / s.a) * 100, a: s.a, b: s.b };
 },
 format: function (r) {
-var w = r.value > 0 ? " increase" : (r.value < 0 ? " decrease" : " no change");
-return (r.value >= 0 ? "+" : "") + fmtPct(r.value) + w;
+if (r.value > 0) return "עלייה של +" + fmtPct(r.value) + ".";
+if (r.value < 0) return fmtPct(r.value) + " ירידה";
+return "+" + fmtPct(r.value) + " ללא שינוי";
 },
 render: function (ctx, r) {
 var diff = r.b - r.a;
@@ -1125,3 +1126,671 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+ENGINES["dividend"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "shares", label: "מספר מניות", min: 0, allowZero: false }, { id: "price", label: "מחיר מניה", min: 0, allowZero: false }, { id: "div", label: "דיבידנד שנתי למניה", min: 0 }, { id: "divgrowth", label: "גידול דיבידנד בשנה", min: -90, max: 100 }, { id: "pricegrowth", label: "גידול מחיר מניה בשנה", min: -90, max: 100 }, { id: "years", label: "שנים", min: 0, allowZero: false, max: 50 }, { id: "tax", label: "שיעור מס דיבידנד", min: 0, max: 100 }],
+          "הקלד את המניות, המחיר, הדיבידנד והשנים וההקרנה מופיעה כאן — ללא כפתור ללחוץ.");
+        if (!g.ok) return g;
+        var shares = g.values.shares, price = g.values.price, div = g.values.div;
+        var dg = g.values.divgrowth, pg = g.values.pricegrowth, years = g.values.years, tax = g.values.tax;
+        if (years !== Math.floor(years)) {
+          return { state: "invalid", message: "“שנים” חייב להיות מספר שלם של שנים, כי דיבידנדים כאן משולמים פעם בשנה. הזן מספר שלם." };
+        }
+        var reinvest = (v.reinvest || "reinvest") !== "cash";
+        var startShares = shares, startPrice = price, startValue = shares * price;
+        var totalDiv = 0, finalYearDiv = 0, rows = [];
+        for (var y = 1; y <= years; y++) {
+          var gross = shares * div;
+          var net = gross * (1 - tax / 100);
+          totalDiv += net;
+          finalYearDiv = gross;
+          if (reinvest) shares += net / price;
+          rows.push({ year: y, gross: gross, net: net, sharesEnd: shares });
+          div *= (1 + dg / 100);
+          price *= (1 + pg / 100);
+        }
+        var endValue = shares * price;
+        var yoc = startValue > 0 ? finalYearDiv / startValue * 100 : 0;
+        return { state: "ok", value: endValue, startShares: startShares, startPrice: startPrice, startValue: startValue,
+                 endShares: shares, endPrice: price, totalDiv: totalDiv, finalYearDiv: finalYearDiv, yoc: yoc,
+                 years: years, reinvest: reinvest, tax: tax, rows: rows };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: fmtNum(r.startShares, 2) + " מניות שנקנו ב-" + fmtNum(r.startValue, 2) + " יכולות להיות שוות " + fmtNum(r.value, 2) +
+            " בעוד " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "שנה", "שנים") + ", ומשלמות " + fmtNum(r.totalDiv, 2) +
+            " בדיבידנדים אחרי מס לאורך הדרך, במטבע שלך. דיבידנדים ומחירים הם ההנחות שלך, לא הבטחה."
+        });
+        var growth = r.value - r.startValue;
+        renderBar(ctx.bar, r.value > 0 ? Math.max(0, growth) / r.value * 100 : 0);
+        ctx.legendA.textContent = "גידול בערך: " + fmtNum(growth, 2);
+        ctx.legendB.textContent = "ערך התחלתי: " + fmtNum(r.startValue, 2);
+        ctx.bar.setAttribute("aria-label", "סרגל המראה גידול בערך " + fmtNum(growth, 2) + " מתוך הערך הסופי " + fmtNum(r.value, 2));
+        var rows = [
+          ["ערך התחלתי (" + fmtNum(r.startShares, 2) + " מניות ב-" + fmtNum(r.startPrice, 2) + ")", fmtNum(r.startValue, 2)],
+          ["סך הדיבידנדים שהתקבלו (אחרי מס)", fmtNum(r.totalDiv, 2)],
+          ["מניות בסוף", fmtNum(r.endShares, 2)],
+          ["מחיר מניה בסוף", fmtNum(r.endPrice, 2)],
+          ["ערך תיק סופי (התוצאה שלך)", fmtNum(r.value, 2)],
+          ["הכנסת דיבידנד בשנה האחרונה (לפני מס)", fmtNum(r.finalYearDiv, 2)],
+          ["תשואה על עלות (דיבידנד שנה אחרונה ÷ ערך התחלתי)", fmtPct(r.yoc)]
+        ];
+        r.rows.forEach(function (row) {
+          rows.push(["שנה " + row.year + " דיבידנד (אחרי מס)", fmtNum(row.net, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-yield"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "div", label: "דיבידנד שנתי למניה", min: 0 }, { id: "price", label: "מחיר מניה", min: 0, allowZero: false }],
+          "הקלד את הדיבידנד השנתי למניה ואת מחיר המניה והתשואה מופיעה כאן — ללא כפתור ללחוץ.");
+        if (!g.ok) return g;
+        var div = g.values.div, price = g.values.price;
+        var y = div / price * 100;
+        return { state: "ok", value: y, div: div, price: price, yearly100: div * 100, monthly100: div * 100 / 12 };
+      },
+      format: function (r) { return fmtPct(r.value); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtPct(r.value),
+          sentenceText: "דיבידנד של " + fmtNum(r.div, 2) + " בשנה על מניה במחיר " + fmtNum(r.price, 2) +
+            " הוא תשואת דיבידנד של " + fmtPct(r.value) + ". מאה מניות ישלמו " + fmtNum(r.yearly100, 2) +
+            " בשנה, בערך " + fmtNum(r.monthly100, 2) + " בחודש, במטבע שלך."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 10 * 100)));
+        ctx.legendA.textContent = "תשואת דיבידנד: " + fmtPct(r.value);
+        ctx.legendB.textContent = "מחיר מניה: " + fmtNum(r.price, 2);
+        ctx.bar.setAttribute("aria-label", "סרגל המראה תשואת דיבידנד של " + fmtPct(r.value) + " בסולם עד 10%");
+        var rows = [
+          ["דיבידנד שנתי למניה", fmtNum(r.div, 2)],
+          ["מחיר מניה", fmtNum(r.price, 2)],
+          ["תשואת דיבידנד (התוצאה שלך)", fmtPct(r.value)],
+          ["דיבידנד שנתי מ-100 מניות", fmtNum(r.yearly100, 2)],
+          ["הכנסה חודשית ממוצעת מ-100 מניות", fmtNum(r.monthly100, 2)]
+        ];
+        [2, 4, 6, 8, 10].forEach(function (target) {
+          rows.push(["דיבידנד למניה הדרוש לתשואה של " + target + "% במחיר זה", fmtNum(r.price * target / 100, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-tax"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "amount", label: "סכום דיבידנד", min: 0, allowZero: false }],
+          "הקלד את סכום הדיבידנד ובחר את המדינה והשיעורים, והמס מופיע כאן — ללא כפתור ללחוץ.");
+        if (!g.ok) return g;
+        var amount = g.values.amount;
+        var country = (v.country || "us") === "ca" ? "ca" : "us";
+        if (country === "us") {
+          var rate = Number(v.usrate) || 0;
+          var qualified = (v.ustype || "qualified") !== "nonqualified";
+          var base = amount * rate / 100;
+          var niit = (v.niit || "no") === "yes" ? amount * 0.038 : 0;
+          var tax = base + niit;
+          return { state: "ok", value: tax, country: country, amount: amount, tax: tax, after: amount - tax,
+                   rate: rate, qualified: qualified, niit: niit };
+        }
+        var eligible = String(v.catype || "eligible") !== "noneligible";
+        var crate = Number(v.carate) || 0;
+        var factor = eligible ? 1.38 : 1.15;
+        var taxable = amount * factor;
+        var fed = taxable * crate / 100;
+        var credit = taxable * (eligible ? 0.150198 : 0.090301);
+        var net = Math.max(0, fed - credit);
+        return { state: "ok", value: net, country: country, amount: amount, tax: net, after: amount - net,
+                 eligible: eligible, crate: crate, taxable: taxable, fed: fed, credit: credit };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var rows;
+        if (r.country === "us") {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "המס הפדרלי האמריקאי על " + fmtNum(r.amount, 2) + " " + (r.qualified ? "qualified" : "לא מועדף") +
+              " דיבידנד ב-" + fmtNum(r.rate, 2) + "%" + (r.niit > 0 ? ", בתוספת מס ההכנסה מהשקעות נטו של 3.8%," : "") +
+              " הוא " + fmtNum(r.tax, 2) + ", ומשאיר " + fmtNum(r.after, 2) + " אחרי מס, בדולרים אמריקאיים. מס מדינה לא כלול."
+          });
+          rows = [
+            ["סכום דיבידנד", fmtNum(r.amount, 2)],
+            ["סוג דיבידנד", r.qualified ? "מועדף" : "לא מועדף"],
+            ["השיעור הפדרלי שבחרת", fmtPct(r.rate)],
+            ["מס פדרלי באותו שיעור", fmtNum(r.amount * r.rate / 100, 2)],
+            ["מס הכנסה מהשקעות נטו (3.8%)", fmtNum(r.niit, 2)],
+            ["סך מס פדרלי (התוצאה שלך)", fmtNum(r.tax, 2)],
+            ["דיבידנד שנשאר אחרי מס", fmtNum(r.after, 2)]
+          ];
+        } else {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "המס הפדרלי הקנדי על " + fmtNum(r.amount, 2) + " " + (r.eligible ? "eligible" : "לא זכאי") +
+              " דיבידנד בשיעור שולי פדרלי של " + fmtNum(r.crate, 2) + "% הוא " + fmtNum(r.tax, 2) +
+              " אחרי זיכוי מס הדיבידנד הפדרלי, ומשאיר " + fmtNum(r.after, 2) + " אחרי מס פדרלי, בדולרים קנדיים. מס מחוזי וזיכוי מחוזי לא כלולים."
+          });
+          rows = [
+            ["סכום דיבידנד", fmtNum(r.amount, 2)],
+            ["סוג דיבידנד", r.eligible ? "זכאי" : "לא זכאי"],
+            ["סכום מוגדל (חייב במס)", fmtNum(r.taxable, 2)],
+            ["מס פדרלי לפני הזיכוי", fmtNum(r.fed, 2)],
+            ["זיכוי מס דיבידנד פדרלי", "\u2212" + fmtNum(r.credit, 2)],
+            ["מס פדרלי נטו (התוצאה שלך)", fmtNum(r.tax, 2)],
+            ["דיבידנד שנשאר אחרי מס פדרלי", fmtNum(r.after, 2)]
+          ];
+        }
+        renderBar(ctx.bar, r.amount > 0 ? r.tax / r.amount * 100 : 0);
+        ctx.legendA.textContent = "מס: " + fmtNum(r.tax, 2);
+        ctx.legendB.textContent = "נשאר לך: " + fmtNum(r.after, 2);
+        ctx.bar.setAttribute("aria-label", "סרגל המראה מס של " + fmtNum(r.tax, 2) + " מתוך הדיבידנד של " + fmtNum(r.amount, 2));
+        renderTable(ctx.breakBody, rows);
+      },
+      init: function (ctx) {
+        var countryEl = ctx.inputs.country;
+        if (!countryEl) return;
+        var groups = { us: ["ustype", "usrate", "niit"], ca: ["catype", "carate"] };
+        var sync = function () {
+          var c = countryEl.value === "ca" ? "ca" : "us";
+          ["us", "ca"].forEach(function (k) {
+            groups[k].forEach(function (id) {
+              var el = ctx.inputs[id];
+              if (!el) return;
+              var wrap = el.closest ? el.closest(".field") : null;
+              if (wrap) wrap.style.display = (k === c) ? "" : "none";
+            });
+          });
+        };
+        countryEl.addEventListener("change", function () { sync(); if (ctx.rerender) ctx.rerender(); });
+        sync();
+      }
+    };
+    ENGINES["boat-loan"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "מחיר הסירה", min: 0, allowZero: false },
+          { id: "down", label: "מקדמה", min: 0 },
+          { id: "years", label: "תקופת ההלוואה (שנים)", min: 0, allowZero: false, max: 30 },
+          { id: "apr", label: "ריבית (APR)", min: 0, max: 40 }
+        ], "הקלידו את מחיר הסירה, המקדמה, התקופה והריבית והתשלום החודשי יופיע כאן — אין כפתור ללחוץ.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, years = g.values.years, apr = g.values.apr;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "על ׳תקופת ההלוואה (שנים)׳ להיות מספר שלם של שנים, כמו 5 או 10. נא להזין מספר שלם." };
+        if (down >= price) return { state: "invalid", message: "המקדמה חייבת להיות קטנה ממחיר הסירה, אחרת לא נשאר מה ללוות. נא להזין מקדמה קטנה יותר." };
+        if (price > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var s = amortSchedule(loan, apr, years);
+        var totalPayments = s.payment * years * 12;
+        return { state: "ok", value: s.payment, price: price, down: down, loan: loan, years: years, apr: apr,
+                 totalInterest: s.totalInterest, totalPayments: totalPayments, totalCost: down + totalPayments, yearly: s.yearly };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "סכום ההלוואה " + fmtNum(r.loan, 2) + " על פני " + r.years + pluralWord(r.years, " שנה", " years") + " ב־ " + fmtNum(r.apr, 2) + "% עולה " + fmtNum(r.value, 2) + " לחודש. הריבית לבדה מסתכמת ב־ " + fmtNum(r.totalInterest, 2) + ", כך שהסירה עולה " + fmtNum(r.totalCost, 2) + " בסך הכול כולל המקדמה שלכם."
+        });
+        var ipct = r.totalPayments > 0 ? r.totalInterest / r.totalPayments * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "ריבית: " + fmtNum(r.totalInterest, 2);
+        ctx.legendB.textContent = "הלוואה שהוחזרה: " + fmtNum(r.loan, 2);
+        ctx.bar.setAttribute("aria-label", "פס המראה שהריבית היא " + fmtNum(ipct, 1) + " אחוזים מכל מה שאתם משלמים למלווה");
+        var rows = [
+          ["מחיר הסירה", fmtNum(r.price, 2)],
+          ["מקדמה", fmtNum(r.down, 2)],
+          ["סכום ההלוואה", fmtNum(r.loan, 2)],
+          ["תשלום חודשי (התוצאה שלך)", fmtNum(r.value, 2)],
+          ["סך הריבית על ההלוואה", fmtNum(r.totalInterest, 2)],
+          ["סך כל התשלומים", fmtNum(r.totalPayments, 2)],
+          ["עלות כוללת כולל מקדמה", fmtNum(r.totalCost, 2)]
+        ];
+        r.yearly.forEach(function (y) { rows.push(["יתרה שנותרה לאחר שנה " + y.year, fmtNum(y.balance, 2)]); });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["savings-bond"] = {
+      compute: function (v) {
+        var series = (v.series || "i") === "ee" ? "ee" : "i";
+        var g = readNums(v, [
+          { id: "amount", label: "סכום רכישה", min: 0, allowZero: false },
+          { id: "rate", label: "ריבית", min: 0, max: 20 },
+          { id: "years", label: "שנות החזקה", min: 0, allowZero: false, max: 30 }
+        ], "בחרו סדרה, הקלידו את הסכום, את הריבית ואת משך החזקת האיגרת והערך יופיע כאן — אין כפתור ללחוץ.");
+        if (!g.ok) return g;
+        var amount = g.values.amount, rate = g.values.rate, years = g.values.years;
+        var per = years * 2;
+        if (Math.abs(per - Math.round(per)) > 1e-9) return { state: "invalid", message: "על ׳שנות החזקה׳ להיות בחצאי שנים שלמים (0.5, 1, 1.5, 2 …) כי ריבית איגרות חיסכון מתווספת כל שישה חודשים. נא להתאים זאת." };
+        if (amount > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var value = amount * Math.pow(1 + rate / 200, per);
+        var guaranteed = false;
+        if (series === "ee" && years >= 20 && value < amount * 2) { value = amount * 2; guaranteed = true; }
+        var redeem = value, penalty = 0;
+        if (years < 5) {
+          redeem = amount * Math.pow(1 + rate / 200, Math.max(0, per - 0.5));
+          if (series === "ee" && years >= 20) redeem = value;
+          penalty = value - redeem;
+        }
+        return { state: "ok", value: value, amount: amount, rate: rate, years: years, series: series,
+                 interest: value - amount, redeem: redeem, penalty: penalty, guaranteed: guaranteed };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var name = r.series === "ee" ? "סדרה EE" : "סדרה I";
+        var sentence = "A " + fmtNum(r.amount, 2) + " " + name + " איגרת המרוויחה " + fmtNum(r.rate, 2) + "% יהיה שווה " + fmtNum(r.value, 2) + " לאחר " + fmtSci(r.years) + pluralWord(r.years, " שנה", " years") + " \u2014 " + fmtNum(r.interest, 2) + " מתוך זה הוא ריבית.";
+        if (r.guaranteed) sentence += " הנתון משתמש בערבות האוצר שאיגרת מסדרה EE שווה לפחות כפול ממחיר הרכישה שלה לאחר 20 שנה, כי הריבית לבדה אינה מביאה אותה לשם.";
+        if (r.penalty > 0) sentence += " פדיון לפני 5 שנים יגרום לאובדן ריבית 3 החודשים האחרונים, וייתן " + fmtNum(r.redeem, 2) + " במקום זאת.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2), sentenceText: sentence
+        });
+        var ipct = r.value > 0 ? r.interest / r.value * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "ריבית שהורווחה: " + fmtNum(r.interest, 2);
+        ctx.legendB.textContent = "השקעתם: " + fmtNum(r.amount, 2);
+        ctx.bar.setAttribute("aria-label", "פס המראה שהריבית היא " + fmtNum(ipct, 1) + " אחוזים מערך האיגרת");
+        var rows = [
+          ["סדרת האיגרת", name],
+          ["סכום רכישה", fmtNum(r.amount, 2)],
+          ["הריבית ששימשה", fmtNum(r.rate, 2) + "%"],
+          ["שנות החזקה", fmtSci(r.years)],
+          ["ריבית שהושגה", fmtNum(r.interest, 2)],
+          ["ערך נוכחי (התוצאה שלכם)", fmtNum(r.value, 2)]
+        ];
+        if (r.guaranteed) rows.push(["הוחלה ערבות ההכפלה ל־20 שנה", "כן — הערך הועלה ל־ " + fmtNum(r.amount * 2, 2)]);
+        if (r.penalty > 0) rows.push(["ערך בפדיון היום (ריבית של 3 חודשים אובדת)", fmtNum(r.redeem, 2)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["self-employed-mortgage"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "מחיר בית", min: 0, allowZero: false },
+          { id: "down", label: "מקדמה", min: 0 },
+          { id: "income", label: "הכנסה מעבודה עצמאית (ממוצע של שנתיים)", min: 0, allowZero: false },
+          { id: "debts", label: "חובות חודשיים", min: 0 },
+          { id: "rate", label: "ריבית", min: 0, max: 30 },
+          { id: "years", label: "תקופת ההלוואה (שנים)", min: 0, allowZero: false, max: 40 }
+        ], "הקלידו את מחיר הבית, המקדמה, הכנסת העבודה העצמאית הממוצעת שלכם, החובות, הריבית והתקופה והתשלום והיחסים יופיעו כאן — אין כפתור ללחוץ.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, income = g.values.income, debts = g.values.debts, rate = g.values.rate, years = g.values.years;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "על ׳תקופת ההלוואה (שנים)׳ להיות מספר שלם של שנים, כמו 15 או 30. נא להזין מספר שלם." };
+        if (down >= price) return { state: "invalid", message: "המקדמה חייבת להיות קטנה ממחיר הבית, אחרת לא נשאר מה ללוות. נא להזין מקדמה קטנה יותר." };
+        if (price > LIMIT || income > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var pmt = monthlyPayment(loan, rate, years);
+        var mi = income / 12;
+        var front = pmt / mi * 100, back = (pmt + debts) / mi * 100;
+        var maxPmt = Math.min(0.28 * mi, 0.43 * mi - debts);
+        if (maxPmt < 0) maxPmt = 0;
+        var maxLoan = 0;
+        if (maxPmt > 0) {
+          if (rate === 0) maxLoan = maxPmt * years * 12;
+          else { var mr = rate / 100 / 12, n = years * 12; maxLoan = maxPmt * (1 - Math.pow(1 + mr, -n)) / mr; }
+        }
+        return { state: "ok", value: pmt, price: price, down: down, loan: loan, income: income, debts: debts,
+                 rate: rate, years: years, mi: mi, front: front, back: back, maxPmt: maxPmt,
+                 maxLoan: maxLoan, maxPrice: maxLoan + down, within: pmt <= maxPmt + 1e-9 };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var verdict = r.within
+          ? "התשלום הזה נמצא בתוך הנחיית 28/43 שמלווים משתמשים בה בדרך כלל."
+          : "התשלום הזה מעל הנחיית 28/43 שמלווים משתמשים בה בדרך כלל — לפי נתונים אלה התשלום הגדול ביותר בתוך ההנחיה הוא " + fmtNum(r.maxPmt, 2) + ", התומך בבית בסביבות " + fmtNum(r.maxPrice, 2) + " עם המקדמה שלכם.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "התשלום על " + fmtNum(r.loan, 2) + " ב־ " + fmtNum(r.rate, 2) + "% על פני " + r.years + " שנים הוא " + fmtNum(r.value, 2) + " לחודש. מול הכנסה חודשית ממוצעת של " + fmtNum(r.mi, 2) + " כלומר יחס קדמי של " + fmtNum(r.front, 2) + "% ויחס אחורי של " + fmtNum(r.back, 2) + "%. " + verdict
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.back / 43 * 100)));
+        ctx.legendA.textContent = "יחס אחורי: " + fmtNum(r.back, 2) + "%";
+        ctx.legendB.textContent = "מגבלת הנחיה נפוצה: 43%";
+        ctx.bar.setAttribute("aria-label", "פס המראה את היחס האחורי " + fmtNum(r.back, 2) + " אחוזים מול מגבלת ההנחיה של 43 אחוזים");
+        renderTable(ctx.breakBody, [
+          ["מחיר בית", fmtNum(r.price, 2)],
+          ["מקדמה", fmtNum(r.down, 2)],
+          ["סכום ההלוואה", fmtNum(r.loan, 2)],
+          ["תשלום חודשי (התוצאה שלך)", fmtNum(r.value, 2)],
+          ["הכנסה חודשית ממוצעת (ממוצע של שנתיים ÷ 12)", fmtNum(r.mi, 2)],
+          ["יחס קדמי (תשלום בלבד)", fmtNum(r.front, 2) + "%"],
+          ["יחס אחורי (תשלום + חובות)", fmtNum(r.back, 2) + "%"],
+          ["התשלום הגדול ביותר בתוך הנחיית 28/43", fmtNum(r.maxPmt, 2)],
+          ["הבית היקר ביותר בתוך ההנחיה (עם המקדמה שלכם)", fmtNum(r.maxPrice, 2)],
+          ["בתוך הנחיית 28/43?", r.within ? "כן" : "לא"]
+        ]);
+      }
+    };
+
+    ENGINES["simplify"] = {
+      compute: function (v) {
+        var mode = v.mode || "fraction";
+        var raw = (v.expr == null ? "" : String(v.expr)).trim();
+        if (raw === "") return { state: "empty", message: "הקלידו ביטוי למעלה — לדוגמה 36/48, 7/4, 12:18 או 2x+3x — והצורה המצומצמת תופיע כאן. בחרו תחילה איזה סוג ביטוי זה." };
+        function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+        var result = null, steps = [], barPct = 100, kindLabel = "";
+        var i, m;
+        if (mode === "fraction" || mode === "mixed") {
+          m = raw.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+          var single = raw.match(/^(-?\d+)$/);
+          if (!m && !single) return { state: "invalid", message: "\u201C" + raw + "״ אינו שבר שהכלי הזה יכול לקרוא. השתמשו בצורה מונה/מכנה עם מספרים שלמים, כמו 36/48." };
+          var num = single ? parseInt(single[1], 10) : parseInt(m[1], 10);
+          var den = single ? 1 : parseInt(m[2], 10);
+          if (den === 0) return { state: "invalid", message: "המכנה של שבר אינו יכול להיות 0 — לחלוקה באפס אין תשובה. נא לשנות את מספר המכנה." };
+          var d = gcd(num, den);
+          var rn = num / d, rd = den / d;
+          steps.push("המחלק המשותף הגדול ביותר של " + Math.abs(num) + " ו־ " + den + " הוא " + d + ".");
+          if (d > 1) steps.push("חלקו את המונה והמכנה ב־ " + d + ": " + num + " \u00F7 " + d + " = " + rn + " ו־ " + den + " \u00F7 " + d + " = " + rd + ".");
+          else steps.push("למונה ולמכנה אין גורם משותף גדול מ־1, כך שהשבר כבר נמצא בצורתו המצומצמת ביותר.");
+          if (mode === "fraction") {
+            result = rd === 1 ? String(rn) : rn + "/" + rd;
+            barPct = rd !== 0 ? Math.max(0, Math.min(100, rn / rd * 100)) : 100;
+            kindLabel = "שבר";
+          } else {
+            kindLabel = "מספר מעורב";
+            if (rd === 1) { result = String(rn); steps.push("המכנה מחלק את המונה בדיוק, כך שהתשובה היא המספר השלם " + rn + "."); }
+            else if (Math.abs(rn) < rd) { result = rn + "/" + rd; steps.push("המונה קטן מהמכנה, כך שהוא נשאר שבר אמיתי: " + result + "."); }
+            else {
+              var whole = Math.trunc(rn / rd), rem = Math.abs(rn) % rd;
+              result = whole + " " + rem + "/" + rd;
+              steps.push("חלקו " + rn + " ב־ " + rd + ": that is " + whole + " שלם עם " + rem + " נשאר, ונותן את המספר המעורב " + result + ".");
+              barPct = Math.max(0, Math.min(100, (rn / rd - Math.floor(rn / rd)) * 100));
+            }
+            if (mode === "mixed" && rd !== 1 && Math.abs(rn) >= rd) { /* bar set above */ }
+            else if (mode === "mixed") barPct = Math.max(0, Math.min(100, rn / rd * 100));
+          }
+        } else if (mode === "ratio") {
+          var parts = raw.split(":");
+          if (parts.length !== 2) return { state: "invalid", message: "\u201C" + raw + "״ אינו יחס שהכלי הזה יכול לקרוא. השתמשו בצורה a:b, כמו 12:18." };
+          var a = parseFloat(parts[0]), b = parseFloat(parts[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(parts[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(parts[1]).trim()) || !isFinite(a) || !isFinite(b)) return { state: "invalid", message: "\u201C" + raw + "״ אינו יחס שהכלי הזה יכול לקרוא. שני הצדדים של a:b חייבים להיות מספרים, כמו 12:18." };
+          if (b === 0) return { state: "invalid", message: "המספר השני של יחס אינו יכול להיות 0. נא לשנות אותו." };
+          if (a < 0 || b < 0) return { state: "invalid", message: "כלי היחסים הזה עובד עם מספרים חיוביים. נא להסיר את סימן המינוס." };
+          var scale = 1;
+          while ((Math.abs(a * scale - Math.round(a * scale)) > 1e-9 || Math.abs(b * scale - Math.round(b * scale)) > 1e-9) && scale < 1e6) scale *= 10;
+          var ai = Math.round(a * scale), bi = Math.round(b * scale);
+          var g2 = gcd(ai, bi);
+          if (scale > 1) steps.push("כפלו את שני הצדדים ב־ " + scale + " כדי לנקות את המספרים העשרוניים: " + ai + ":" + bi + ".");
+          steps.push("המחלק המשותף הגדול ביותר של " + ai + " ו־ " + bi + " הוא " + g2 + ".");
+          if (g2 > 1) steps.push("חלקו את שני הצדדים ב־ " + g2 + ": " + ai + " \u00F7 " + g2 + " = " + (ai / g2) + " ו־ " + bi + " \u00F7 " + g2 + " = " + (bi / g2) + ".");
+          result = (ai / g2) + ":" + (bi / g2);
+          barPct = (ai + bi) > 0 ? ai / (ai + bi) * 100 : 100;
+          kindLabel = "יחס";
+        } else {
+          kindLabel = "אלגברה";
+          var slash = raw.match(/^([+-]?[^\/]+)\/(\d+)$/);
+          if (slash) {
+            var tm = slash[1].trim().match(/^(\d+(?:\.\d+)?)?([a-zA-Z]+)$/);
+            if (!tm) return { state: "invalid", message: "\u201C" + raw + "״ אינו שבר אלגברי שהכלי הזה יכול לקרוא. השתמשו בצורה 6x/9 — איבר מעל מספר שלם." };
+            var coef = tm[1] === undefined || tm[1] === "" ? 1 : parseFloat(tm[1]);
+            var vars = tm[2], dn = parseInt(slash[2], 10);
+            if (dn === 0) return { state: "invalid", message: "המכנה של שבר אינו יכול להיות 0. נא לשנות אותו." };
+            if (Math.abs(coef - Math.round(coef)) > 1e-9) return { state: "invalid", message: "הכלי הזה מצמצם מקדמים של מספרים שלמים. נא להשתמש במספר שלם לפני המשתנה." };
+            var ci = Math.round(coef), gg = gcd(ci, dn);
+            steps.push("המחלק המשותף הגדול ביותר של " + ci + " ו־ " + dn + " הוא " + gg + ".");
+            if (gg > 1) steps.push("חלקו את המקדם ואת המכנה ב־ " + gg + ": " + ci + " \u00F7 " + gg + " = " + (ci / gg) + " ו־ " + dn + " \u00F7 " + gg + " = " + (dn / gg) + ".");
+            result = (dn / gg) === 1 ? (ci / gg) + vars : (ci / gg) + vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) !== 1) result = vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) === 1) result = vars;
+          } else {
+            var tokens = raw.replace(/\s+/g, "").match(/[+-]?[^+-]+/g);
+            if (!tokens) return { state: "invalid", message: "\u201C" + raw + "״ אינו ביטוי שהכלי הזה יכול לקרוא. השתמשו באיברים כמו 2x+3x או 10x-4x." };
+            var groups = {}, order = [], bad = null;
+            for (i = 0; i < tokens.length; i++) {
+              var tk = tokens[i], sign = 1;
+              if (tk.charAt(0) === "+") tk = tk.slice(1);
+              else if (tk.charAt(0) === "-") { sign = -1; tk = tk.slice(1); }
+              var mm = tk.match(/^(\d+(?:\.\d+)?)?([a-zA-Z]*)$/);
+              if (!mm || (mm[1] === undefined && mm[2] === "")) { bad = tokens[i]; break; }
+              var cf = mm[1] === undefined || mm[1] === "" ? 1 : parseFloat(mm[1]);
+              var key = mm[2] || "";
+              if (!(key in groups)) { groups[key] = 0; order.push(key); }
+              groups[key] += sign * cf;
+            }
+            if (bad !== null) return { state: "invalid", message: "\u201C" + raw + "״ אינו ביטוי שהכלי הזה יכול לקרוא. השתמשו באיברים פשוטים כמו 2x+3x, 10x-4x או 3x+2y — משתנה אחד לכל איבר, ללא סוגריים או חזקות." };
+            var keys = order.filter(function (k) { return Math.abs(groups[k]) > 1e-12; });
+            keys.sort(function (x, y) { if (x === "") return 1; if (y === "") return -1; return x < y ? -1 : 1; });
+            if (!keys.length) result = "0";
+            else {
+              result = keys.map(function (k, ix) {
+                var c = groups[k], ac = Math.abs(c);
+                var term = k === "" ? fmtSci(ac) : (ac === 1 ? k : fmtSci(ac) + k);
+                if (ix === 0) return (c < 0 ? "-" : "") + term;
+                return (c < 0 ? " - " : " + ") + term;
+              }).join("");
+            }
+            var combined = order.filter(function (k) { return true; }).length;
+            steps.push("קבצו את האיברים הדומים — איברים עם בדיוק אותו חלק משתנה.");
+            steps.push("חברו את המקדמים בתוך כל קבוצה והשאירו את חלק המשתנה ללא שינוי.");
+            if (keys.length < combined) steps.push("קבוצות המסתכמות באפס נושרות לחלוטין.");
+          }
+          barPct = 100;
+        }
+        return { state: "ok", value: result, result: result, steps: steps, barPct: barPct, kindLabel: kindLabel, typed: raw };
+      },
+      format: function (r) { return r.result; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.result,
+          sentenceText: r.typed + " מצטמצם ל־ " + r.result + ". השלבים שלהלן מראים בדיוק איך מגיעים לשם — שום דבר לא מעוגל או מוסתר."
+        });
+        renderBar(ctx.bar, r.barPct);
+        ctx.legendA.textContent = "מצומצם: " + r.result;
+        ctx.legendB.textContent = "הקלדתם: " + r.typed;
+        ctx.bar.setAttribute("aria-label", "פס עבור התוצאה המצומצמת " + r.result);
+        var rows = r.steps.map(function (s, ix) { return ["שלב " + (ix + 1), s]; });
+        rows.push([r.kindLabel + " בצורה המצומצמת ביותר (התוצאה שלכם)", r.result]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+
+
+
+ENGINES["iul-compound-interest"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "סכום התחלתי", min: 0 }, { id: "contribution", label: "הפקדה שנתית", min: 0 }, { id: "years", label: "שנים", min: 0, allowZero: false, max: 100 }, { id: "index", label: "תשואת מדד שנתית משוערת", min: -100, max: 100 }, { id: "cap", label: "תקרה", min: 0, max: 100 }, { id: "floor", label: "רצפה", min: 0, max: 100 }, { id: "participation", label: "שיעור השתתפות", min: 0, max: 1000 }],
+          "הקלידו את הסכום ההתחלתי, ההפקדה השנתית, השנים וכללי הזיכוי והערך המודגם יופיע כאן — בלי כפתור ללחוץ.");
+        if (!g.ok) return g;
+        var p = g.values.principal, contrib = g.values.contribution, years = g.values.years;
+        var idx = g.values.index, cap = g.values.cap, floor = g.values.floor, part = g.values.participation;
+        if (floor > cap) return { state: "invalid", message: "הרצפה לא יכולה להיות מעל התקרה. הורידו את הרצפה או העלו את התקרה וההדגמה תופיע כאן." };
+        var credited = Math.min(cap, Math.max(floor, idx * part / 100));
+        var fullYears = Math.floor(years), frac = years - fullYears;
+        var bal = p, paidIn = p, y;
+        for (y = 0; y < fullYears; y++) { bal = bal * (1 + credited / 100) + contrib; paidIn += contrib; }
+        if (frac > 0) { bal = bal * (1 + credited / 100 * frac) + contrib * frac; paidIn += contrib * frac; }
+        return { state: "ok", value: bal, principal: p, contrib: contrib, years: years, credited: credited, paidIn: paidIn, growth: bal - paidIn };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "עם שיעור זיכוי של " + fmtPct(r.credited) + " בשנה, " + fmtNum(r.principal, 2) + " ועוד " + fmtNum(r.contrib, 2) +
+            " בשנה גדל ל-" + fmtNum(r.value, 2) + " ב-" + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            ". זו הדגמה של אופן פעולת זיכוי צמוד מדד — לא הצעת מחיר לפוליסה ולא ייעוץ ביטוחי."
+        });
+        renderBar(ctx.bar, r.value > 0 ? r.growth / r.value * 100 : 0);
+        ctx.legendA.textContent = "צמיחת זיכוי: " + fmtNum(r.growth, 2);
+        ctx.legendB.textContent = "כסף שהכנסתם: " + fmtNum(r.paidIn, 2);
+        ctx.bar.setAttribute("aria-label", "תרשים המציג צמיחת זיכוי " + fmtNum(r.growth, 2) + " מתוך הערך הסופי " + fmtNum(r.value, 2));
+        renderTable(ctx.breakBody, [
+          ["סכום התחלתי", fmtNum(r.principal, 2)],
+          ["הפקדות שנוספו", fmtNum(r.paidIn - r.principal, 2)],
+          ["סך הכסף שהכנסתם", fmtNum(r.paidIn, 2)],
+          ["צמיחת זיכוי", fmtNum(r.growth, 2)],
+          ["שיעור זיכוי בכל שנה", fmtPct(r.credited)],
+          ["ערך סופי (התוצאה שלכם)", fmtNum(r.value, 2)]
+        ]);
+      }
+    };
+ENGINES["reverse-compound-interest"] = {
+      compute: function (v) {
+        var mode = v.solve || "principal";
+        var emptyMsg = "הקלידו את סכום היעד ואת הנתונים שאתם יודעים, בחרו מה לפתור, והנתון החסר יופיע כאן — בלי כפתור ללחוץ.";
+        var gF = readNums(v, [{ id: "futureValue", label: "ערך עתידי יעד", min: 0, allowZero: false }], emptyMsg);
+        if (!gF.ok) return gF;
+        var fv = gF.values.futureValue;
+        var n = Number(v.times) || 12;
+        var p, rate, years, g;
+        if (mode === "principal") {
+          g = readNums(v, [{ id: "rate", label: "שיעור ריבית שנתי", min: 0, max: 100 }, { id: "years", label: "שנים", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          rate = g.values.rate; years = g.values.years;
+          p = fv / Math.pow(1 + rate / 100 / n, n * years);
+          return { state: "ok", mode: mode, value: p, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        if (mode === "rate") {
+          g = readNums(v, [{ id: "principal", label: "סכום התחלתי", min: 0, allowZero: false }, { id: "years", label: "שנים", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          p = g.values.principal; years = g.values.years;
+          rate = n * (Math.pow(fv / p, 1 / (n * years)) - 1) * 100;
+          return { state: "ok", mode: mode, value: rate, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        g = readNums(v, [{ id: "principal", label: "סכום התחלתי", min: 0, allowZero: false }, { id: "rate", label: "שיעור ריבית שנתי", min: 0, max: 100 }], emptyMsg);
+        if (!g.ok) return g;
+        p = g.values.principal; rate = g.values.rate;
+        if (rate <= 0) return { state: "invalid", message: "עם שיעור של אפס הכסף לעולם לא גדל, ולכן אי אפשר לחשב את הזמן. הזינו שיעור מעל אפס." };
+        if (fv <= p) return { state: "invalid", message: "היעד אינו מעל הסכום ההתחלתי, ולכן אין זמן צמיחה לחשב. הזינו יעד מעל הסכום ההתחלתי." };
+        years = Math.log(fv / p) / (n * Math.log(1 + rate / 100 / n));
+        return { state: "ok", mode: mode, value: years, principal: p, rate: rate, years: years, fv: fv, n: n };
+      },
+      format: function (r) { return r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var nText = r.n === 1 ? "פעם בשנה" : r.n + " פעמים בשנה";
+        var sentence;
+        if (r.mode === "principal") {
+          sentence = "כדי להגיע ל-" + fmtNum(r.fv, 2) + " ב-" + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " ב-" + fmtPct(r.rate) +
+            " בשנה, מרוכב " + nText + ", עליכם להתחיל עם " + fmtNum(r.principal, 2) + ".";
+        } else if (r.mode === "rate") {
+          sentence = fmtNum(r.principal, 2) + " גדל ל-" + fmtNum(r.fv, 2) + " ב-" + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            " רק אם השיעור השנתי הוא " + fmtPct(r.rate) + ", מרוכב " + nText + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " צריך " + fmtNum(r.years, 2) + " שנים כדי לגדול ל-" + fmtNum(r.fv, 2) + " ב-" + fmtPct(r.rate) +
+            " בשנה, מרוכב " + nText + ".";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        if (r.mode === "principal") {
+          renderBar(ctx.bar, r.fv > 0 ? r.principal / r.fv * 100 : 0);
+          ctx.legendA.textContent = "סכום התחלתי (התוצאה שלכם): " + fmtNum(r.principal, 2);
+          ctx.legendB.textContent = "ערך עתידי יעד: " + fmtNum(r.fv, 2);
+          ctx.bar.setAttribute("aria-label", "תרשים המציג את הסכום ההתחלתי " + fmtNum(r.principal, 2) + " מתוך הערך העתידי היעד " + fmtNum(r.fv, 2));
+        } else {
+          renderBar(ctx.bar, r.fv > 0 ? (r.fv - r.principal) / r.fv * 100 : 0);
+          ctx.legendA.textContent = "צמיחה נדרשת: " + fmtNum(r.fv - r.principal, 2);
+          ctx.legendB.textContent = "סכום התחלתי: " + fmtNum(r.principal, 2);
+          ctx.bar.setAttribute("aria-label", "תרשים המציג צמיחה נדרשת " + fmtNum(r.fv - r.principal, 2) + " מתוך הערך העתידי היעד " + fmtNum(r.fv, 2));
+        }
+        renderTable(ctx.breakBody, [
+          ["ערך עתידי יעד", fmtNum(r.fv, 2)],
+          ["סכום התחלתי" + (r.mode === "principal" ? " (התוצאה שלכם)" : ""), fmtNum(r.principal, 2)],
+          ["שיעור שנתי" + (r.mode === "rate" ? " (התוצאה שלכם)" : ""), fmtPct(r.rate)],
+          ["שנים" + (r.mode === "years" ? " (התוצאה שלכם)" : ""), fmtNum(r.years, 2)],
+          ["ריכוב", r.n === 1 ? "פעם בשנה" : r.n + " פעמים בשנה"]
+        ]);
+      }
+    };
+ENGINES["compound-withdrawals"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "סכום התחלתי", min: 0 }, { id: "rate", label: "שיעור ריבית שנתי", min: 0, max: 100 }, { id: "years", label: "שנים", min: 0, allowZero: false, max: 100 }, { id: "withdrawal", label: "סכום שנמשך בכל תקופה", min: 0 }],
+          "הקלידו את הסכום ההתחלתי, השיעור השנתי, השנים והסכום שאתם מושכים והיתרה שתישאר תופיע כאן — בלי כפתור ללחוץ.");
+        if (!g.ok) return g;
+        var p = g.values.principal, rate = g.values.rate, years = g.values.years, w = g.values.withdrawal;
+        var n = Number(v.times) || 12;
+        var i = rate / 100 / n, periods = Math.round(n * years);
+        var bal = p, totW = 0, totI = 0, depPeriod = 0, k, interest, taken;
+        for (k = 1; k <= periods; k++) {
+          interest = bal * i; bal += interest; totI += interest;
+          taken = Math.min(w, bal); bal -= taken; totW += taken;
+          if (bal <= 0) { bal = 0; depPeriod = k; break; }
+        }
+        return { state: "ok", value: bal, principal: p, rate: rate, years: years, n: n, withdrawal: w, totW: totW, totI: totI, depPeriod: depPeriod, periods: periods };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var freq = r.n === 1 ? "בכל שנה" : r.n === 2 ? "בכל חצי שנה" : r.n === 4 ? "בכל רבעון" : r.n === 12 ? "בכל חודש" : "בכל תקופה";
+        var sentence;
+        if (r.depPeriod > 0) {
+          sentence = fmtNum(r.principal, 2) + " ב-" + fmtPct(r.rate) + " בשנה, עם משיכה של " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", נגמר בשנה " + Math.ceil(r.depPeriod / r.n) + " — אחר כך לא נשאר מה למשוך. בסך הכל משכתם " + fmtNum(r.totW, 2) + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " ב-" + fmtPct(r.rate) + " בשנה, עם משיכה של " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", משאיר " + fmtNum(r.value, 2) + " אחרי " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            ". משכתם " + fmtNum(r.totW, 2) + " לאורך הדרך.";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, (r.totI + r.principal) > 0 ? r.totI / (r.totI + r.principal) * 100 : 0);
+        ctx.legendA.textContent = "ריבית שנצברה: " + fmtNum(r.totI, 2);
+        ctx.legendB.textContent = "סכום התחלתי: " + fmtNum(r.principal, 2);
+        ctx.bar.setAttribute("aria-label", "תרשים המציג ריבית שנצברה " + fmtNum(r.totI, 2) + " מול סכום התחלתי של " + fmtNum(r.principal, 2));
+        var rows = [
+          ["סכום התחלתי", fmtNum(r.principal, 2)],
+          ["ריבית שנצברה", fmtNum(r.totI, 2)],
+          ["סך שנמשך", fmtNum(r.totW, 2)],
+          ["יתרה סופית (התוצאה שלכם)", fmtNum(r.value, 2)]
+        ];
+        if (r.depPeriod > 0) rows.push(["הכסף נגמר", "שנה " + Math.ceil(r.depPeriod / r.n)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["metabolic-age"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "age", label: "גיל בשנים", min: 10, max: 100 }, { id: "weight", label: "משקל בקילוגרמים", min: 30, max: 300 }, { id: "height", label: "גובה בסנטימטרים", min: 100, max: 250 }],
+          "הקלידו את הגיל, המשקל והגובה והגיל המטבולי שלכם יופיע כאן — בלי כפתור ללחוץ.");
+        if (!g.ok) return g;
+        var age = g.values.age, w = g.values.weight, h = g.values.height;
+        var sex = v.sex || "male";
+        var bfRaw = (v.bodyfat === undefined || v.bodyfat === null) ? "" : String(v.bodyfat).trim();
+        var bf = null;
+        if (bfRaw !== "") {
+          bf = Number(bfRaw);
+          if (!isFinite(bf) || bf < 1 || bf > 70) return { state: "invalid", message: "“אחוז שומן” חייב להיות אחוז בין 1 ל-70, או שהתיבה נשארת ריקה. בדקו את הנתון ונסו שוב." };
+        }
+        var c = 10 * w + 6.25 * h + (sex === "female" ? -161 : 5);
+        var bmr, method;
+        if (bf !== null) { bmr = 370 + 21.6 * (w * (1 - bf / 100)); method = "katch"; }
+        else { bmr = c - 5 * age; method = "msj"; }
+        var rawAge = (c - bmr) / 5;
+        var met = roundHalfUp(Math.max(10, Math.min(90, rawAge)), 0);
+        return { state: "ok", value: met, bmr: bmr, age: age, sex: sex, bf: bf, method: method, weight: w, height: h };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var diff = r.value - r.age;
+        var diffText = diff === 0 ? "זהה לגילכם האמיתי" :
+          Math.abs(diff) + (Math.abs(diff) === 1 ? " שנה " : " שנים ") + (diff > 0 ? "מבוגר מגילכם האמיתי" : "צעיר מגילכם האמיתי");
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0),
+          sentenceText: "השריפה במנוחה שלכם (BMR) היא כ-" + fmtNum(r.bmr, 0) + " קלוריות ביום. בעקומת הגיל של מיפלין-סנט ג'אור זו השריפה של בן " +
+            fmtNum(r.value, 0) + " עם המבנה שלכם, ולכן הגיל המטבולי שלכם הוא כ-" + fmtNum(r.value, 0) + " — " + diffText +
+            ". זו הערכה בלבד, לא מדידה רפואית."
+        });
+        renderBar(ctx.bar, r.value / 90 * 100);
+        ctx.legendA.textContent = "גיל מטבולי: " + fmtNum(r.value, 0) + " שנים";
+        ctx.legendB.textContent = "הגיל האמיתי שלכם: " + fmtNum(r.age, 0) + " שנים";
+        ctx.bar.setAttribute("aria-label", "תרשים המציג גיל מטבולי " + fmtNum(r.value, 0) + " בסולם עד 90 שנים");
+        renderTable(ctx.breakBody, [
+          ["הגיל האמיתי שלכם", fmtNum(r.age, 0) + " שנים"],
+          ["שריפה במנוחה (BMR)", fmtNum(r.bmr, 0) + " קלוריות ביום"],
+          ["שיטת BMR", r.method === "katch" ? "קאץ'-מקארדל (משתמשת בשומן הגוף שלכם)" : "משוואת מיפלין-סנט ג'אור"],
+          ["גיל מטבולי (התוצאה שלכם)", fmtNum(r.value, 0) + " שנים"],
+          ["בהשוואה לגילכם האמיתי", diff === 0 ? "זהה" : Math.abs(diff) + (Math.abs(diff) === 1 ? " שנה " : " שנים ") + (diff > 0 ? "מבוגר" : "צעיר")]
+        ]);
+      }
+    };
+

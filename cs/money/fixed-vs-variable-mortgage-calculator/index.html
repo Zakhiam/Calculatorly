@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">Variabilní je levnější o $25,196.07</div>
-        <div class="result-sentence" id="sentence">Fixní stojí celkem $500,249.23 a variabilní stojí celkem $475,053.16 za 300 měsíců, pokud se variabilní sazba nikdy nepohne.</div>
+        <div class="result-sentence" id="sentence">Fixní náklady $500,249.23 celkem a variabilní náklady $475,053.16 celkem za 300 měsíců, pokud se variabilní sazba nikdy nezmění.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,19 +137,19 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující levnější celkem z dražšího celku">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující levnější celek z dražšího celku">
         <div class="seg-a" style="width:94.96%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Fixní celkem: $500,249.23</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Variabilní součet: $475,053.16</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Variabilní celkem: $475,053.16</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Fixní měsíční splátka</td><td class="num">$1,667.50</td></tr>
+            <tr><td>Fixní měsíční platba</td><td class="num">$1,667.50</td></tr>
             <tr><td>Variabilní měsíční splátka</td><td class="num">$1,583.51</td></tr>
             <tr><td>Fixní celkové náklady</td><td class="num">$500,249.23</td></tr>
             <tr><td>Variabilní celkové náklady</td><td class="num">$475,053.16</td></tr>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Peníze, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, fixní 4.5%, variabilní 4%, 25 let", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Variabilní je levnější o $25,196.07"}, {"label": "$200,000, fixní 3%, variabilní 5%, 20 let", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "Fixní je levnější o $50,571.91"}, {"label": "Stejná sazba v obou směrech: $100,000 při 4%, 10 let", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "Oba úvěry stojí stejně: celkem $121,494.17."}, {"label": "Prázdný vstup: úvěr nevyplněn", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velká hodnota: úvěr $999,999,999,999", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Variabilní je levnější o $83,986,912,992.59"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, fixní 4.5%, variabilní 4%, 25 let", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Variabilní je levnější o $25,196.07"}, {"label": "$200,000, fixní 3%, variabilní 5%, 20 let", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "Fixní je levnější o $50,571.91"}, {"label": "Stejná sazba v obou směrech: $100,000 při 4%, 10 let", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "Obě půjčky stojí stejně: $121,494.17 celkem."}, {"label": "Prázdný vstup: úvěr nevyplněn", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velká hodnota: úvěr $999,999,999,999", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Variabilní je levnější o $83,986,912,992.59"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

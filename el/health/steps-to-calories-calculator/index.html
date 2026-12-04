@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ελέγχθηκε ✓</div>
         <div class="result-label">Αποτέλεσμα</div>
-        <div class="result" id="result">400 Θερμίδες</div>
-        <div class="result-sentence" id="sentence">10,000 Βήματα σε 70.00 kg κάψιμο σχετικά με 400 θερμίδες. Αυτό είναι γενικός οδηγός μόνο, όχι ιατρική συμβουλή.</div>
+        <div class="result" id="result">400 θερμίδες</div>
+        <div class="result-sentence" id="sentence">10,000 βήματα σε 70.00 kg κάψιμο σχετικά με 400 θερμίδες. Αυτό είναι γενικός οδηγός μόνο, όχι ιατρική συμβουλή.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,12 +141,12 @@
         <table>
           <thead><tr><th scope="col">Μέρος του σας άθροισμα</th><th scope="col" class="num">Τιμή</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Βήματα</td><td class="num">10,000</td></tr>
+            <tr><td>Steps</td><td class="num">10,000</td></tr>
             <tr><td>Σώμα βάρος</td><td class="num">70.00 kg</td></tr>
             <tr><td>Θερμίδες για 5,000 βήματα</td><td class="num">200</td></tr>
             <tr><td>Θερμίδες για 10,000 βήματα</td><td class="num">400</td></tr>
             <tr><td>Θερμίδες για 15,000 βήματα</td><td class="num">600</td></tr>
-            <tr><td>Θερμίδες καμμένος (το αποτέλεσμά σας)</td><td class="num">400 Θερμίδες</td></tr>
+            <tr><td>Θερμίδες καμμένος (το αποτέλεσμά σας)</td><td class="num">400 θερμίδες</td></tr>
           </tbody>
         </table>
       </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο υγεία και φυσική κατάσταση κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "steps-to-calories", "chart": "bar-table", "tests": [{"label": "10,000 Βήματα σε 70 kg", "inputs": {"steps": "10000", "weight": "70"}, "expect": "400 Θερμίδες"}, {"label": "5,000 Βήματα σε 70 kg", "inputs": {"steps": "5000", "weight": "70"}, "expect": "200 Θερμίδες"}, {"label": "10,000 Βήματα σε 84 kg", "inputs": {"steps": "10000", "weight": "84"}, "expect": "480 Θερμίδες"}, {"label": "Κενός είσοδος: βήματα απομένει κενό", "inputs": {"steps": "", "weight": "70"}, "expect_state": "Κενός", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Βήματα για όριο: 150,000 βήματα", "inputs": {"steps": "150000", "weight": "70"}, "expect_state": "Εύρος", "expect_text": "Βήματα πρέπει να είναι μεταξύ 0 και 100,000 την ημέρα."}], "fields": ["Βήματα", "Βάρος"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "steps-to-calories", "chart": "bar-table", "tests": [{"label": "10,000 Βήματα σε 70 kg", "inputs": {"steps": "10000", "weight": "70"}, "expect": "400 θερμίδες"}, {"label": "5,000 Βήματα σε 70 kg", "inputs": {"steps": "5000", "weight": "70"}, "expect": "200 θερμίδες"}, {"label": "10,000 Βήματα σε 84 kg", "inputs": {"steps": "10000", "weight": "84"}, "expect": "480 θερμίδες"}, {"label": "Κενός είσοδος: βήματα απομένει κενό", "inputs": {"steps": "", "weight": "70"}, "expect_state": "empty", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Βήματα για όριο: 150,000 βήματα", "inputs": {"steps": "150000", "weight": "70"}, "expect_state": "range", "expect_text": "Βήματα πρέπει να είναι μεταξύ 0 και 100,000 την ημέρα."}], "fields": ["steps", "weight"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sprawdzone ✓</div>
         <div class="result-label">Wynik</div>
         <div class="result" id="result">5/6</div>
-        <div class="result-sentence" id="sentence">1/2 + 1/3 = 5/6 (około 0.83 w zapisie dziesiętnym).</div>
+        <div class="result-sentence" id="sentence">1/2 + 1/3 = 5/6 (około 0.83 jako liczba dziesiętna).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,13 +141,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Twój wynik, narysowany</h2>
       <p>Ten pasek i tabela są rysowane z liczb, które wpisałeś powyżej. Zmień liczbę, a zmienią się wraz z nią.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pasek pokazujący odpowiedź 5/6 jako udział w 1">
+      <div class="bar" role="img" id="bar" aria-label="Pasek pokazujący odpowiedź 5/6 jako udział z 1">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Odpowiedź: 5/6</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">W zapisie dziesiętnym: 0.83</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Jako liczba dziesiętna: 0.83</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -156,7 +156,7 @@
             <tr><td>Pierwszy ułamek</td><td class="num">1/2</td></tr>
             <tr><td>Drugi ułamek</td><td class="num">1/3</td></tr>
             <tr><td>Odpowiedź jako ułamek (Twój wynik)</td><td class="num">5/6</td></tr>
-            <tr><td>Odpowiedź w zapisie dziesiętnym</td><td class="num">0.83</td></tr>
+            <tr><td>Odpowiedź jako liczba dziesiętna</td><td class="num">0.83</td></tr>
           </tbody>
         </table>
       </div>
@@ -198,6 +198,7 @@
         <li><a href="/pl/math/scientific-calculator/">Kalkulator naukowy<span class="d">Oblicz potęgi, pierwiastki, logarytmy i trygonometrię w jednym kalkulatorze.</span><span class="u mono">calculatorly.online/math/scientific-calculator/</span></a></li>
         <li><a href="/pl/math/standard-deviation-calculator/">Kalkulator odchylenia standardowego<span class="d">Oblicz odchylenie standardowe zestawu liczb.</span><span class="u mono">calculatorly.online/math/standard-deviation-calculator/</span></a></li>
         <li><a href="/pl/math/percentage-increase-decrease-calculator/">Kalkulator wzrostu/spadku procentowego<span class="d">Oblicz wzrost lub spadek procentowy między dwiema wartościami.</span><span class="u mono">calculatorly.online/math/percentage-increase-decrease-calculator/</span></a></li>
+        <li><a href="/pl/math/simplify-calculator/">Kalkulator upraszczania<span class="d">Upraszczaj ułamki, stosunki i proste wyrażenia algebraiczne.</span><span class="u mono">calculatorly.online/math/simplify-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -238,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan tego narzędzia:</strong> tylko jedna strona, w dziale Matematyka, zbudowana ze wspólnego szablonu bez bibliotek i bez serwera. Elementy bezpieczeństwa wymagające serwera (logowanie, baza danych, zasady haseł) nie dotyczą — to statyczna strona bez logowania i bez przechowywanych danych.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fraction", "chart": "bar-table", "tests": [{"label": "1/2 + 1/3", "inputs": {"n1": "1", "d1": "2", "op": "dodaj", "n2": "1", "d2": "3"}, "expect": "5/6"}, {"label": "3/4 - 1/4", "inputs": {"n1": "3", "d1": "4", "op": "subtract", "n2": "1", "d2": "4"}, "expect": "1/2"}, {"label": "2/3 x 3/4", "inputs": {"n1": "2", "d1": "3", "op": "multiply", "n2": "3", "d2": "4"}, "expect": "1/2"}, {"label": "1/2 podzielone przez 1/4", "inputs": {"n1": "1", "d1": "2", "op": "divide", "n2": "1", "d2": "4"}, "expect": "2"}, {"label": "Puste dane: pole pierwszej górnej liczby pozostawione puste", "inputs": {"n1": "", "d1": "2", "op": "dodaj", "n2": "1", "d2": "3"}, "expect_state": "empty", "expect_text": "Stan: pusty"}], "fields": ["n1", "d1", "op", "n2", "d2"]}</script>
+    <script type="application/json" id="tool-config">{"tool":"fraction","chart":"bar-table","tests":[{"label":"1/2 + 1/3","inputs":{"n1":"1","d1":"2","op":"add","n2":"1","d2":"3"},"expect":"5/6"},{"label":"3/4 - 1/4","inputs":{"n1":"3","d1":"4","op":"subtract","n2":"1","d2":"4"},"expect":"1/2"},{"label":"2/3 x 3/4","inputs":{"n1":"2","d1":"3","op":"multiply","n2":"3","d2":"4"},"expect":"1/2"},{"label":"1/2 podzielone przez 1/4","inputs":{"n1":"1","d1":"2","op":"divide","n2":"1","d2":"4"},"expect":"2"},{"label":"Puste dane: pole pierwszej górnej liczby pozostawione puste","inputs":{"n1":"","d1":"2","op":"add","n2":"1","d2":"3"},"expect_state":"empty","expect_text":"Stan: pusty"}],"fields":["n1","d1","op","n2","d2"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

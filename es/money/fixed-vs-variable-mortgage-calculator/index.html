@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
-        <div class="result" id="result">El variable es más barato por $25,196.07</div>
-        <div class="result-sentence" id="sentence">El fijo cuesta $500,249.23 en total y el variable cuesta $475,053.16 en total en 300 meses, si el tipo variable nunca se mueve.</div>
+        <div class="result" id="result">La tasa variable es más barata por $25,196.07</div>
+        <div class="result-sentence" id="sentence">Costes fijos $500,249.23 en total y los costes variables $475,053.16 en total durante 300 meses, si la tasa variable nunca se mueve.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tu resultado, dibujado</h2>
       <p>Esta barra y esta tabla se dibujan a partir de los números que escribiste arriba. Cambia un número y cambian con él.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra que muestra el total más barato del total más caro">
+      <div class="bar" role="img" id="bar" aria-label="Barra que muestra el total más barato sobre el total más caro">
         <div class="seg-a" style="width:94.96%"></div>
         <div class="seg-b"></div>
       </div>
@@ -149,7 +149,7 @@
         <table>
           <thead><tr><th scope="col">Parte de tu suma</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Cuota mensual fija</td><td class="num">$1,667.50</td></tr>
+            <tr><td>Pago mensual fijo</td><td class="num">$1,667.50</td></tr>
             <tr><td>Pago mensual variable</td><td class="num">$1,583.51</td></tr>
             <tr><td>Coste total fijo</td><td class="num">$500,249.23</td></tr>
             <tr><td>Coste total variable</td><td class="num">$475,053.16</td></tr>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de dinero, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, fijo 4.5%, variable 4%, 25 años", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "El variable es más barato por $25,196.07"}, {"label": "$200,000, fijo 3%, variable 5%, 20 años", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "El fijo es más barato por $50,571.91"}, {"label": "El mismo tipo en ambos sentidos: $100,000 al 4%, 10 años", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "Ambos préstamos cuestan lo mismo: $121,494.17 en total."}, {"label": "Entrada vacía: préstamo en blanco", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "vacío", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Valor muy grande: préstamo de $999,999,999,999", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "El variable es más barato por $83,986,912,992.59"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, fijo 4.5%, variable 4%, 25 años", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "La tasa variable es más barata por $25,196.07"}, {"label": "$200,000, fijo 3%, variable 5%, 20 años", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "La tasa fija es más barata por $50,571.91"}, {"label": "El mismo tipo en ambos sentidos: $100,000 al 4%, 10 años", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "Ambos préstamos cuestan lo mismo: $121,494.17 en total."}, {"label": "Entrada vacía: préstamo en blanco", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "empty", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Valor muy grande: préstamo de $999,999,999,999", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "La tasa variable es más barata por $83,986,912,992.59"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>تم التحقق ✓</div>
         <div class="result-label">النتيجة</div>
-        <div class="result" id="result">هامش 33.33%</div>
-        <div class="result-sentence" id="sentence">التكلفة $60.00 والسعر $90.00 يعطيان ربحًا $30.00: هامش 33.33% وزيادة 50.00%.</div>
+        <div class="result" id="result">33.33% هامش</div>
+        <div class="result-sentence" id="sentence">التكلفة $60.00 وسعر $90.00 تعطي ربحًا قدره $30.00: هامش قدره 33.33% وهامش مضاف 50.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,11 +142,11 @@
         <table>
           <thead><tr><th scope="col">جزء من مجموعك</th><th scope="col" class="num">القيمة</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>التكلفة</td><td class="num">$60.00</td></tr>
+            <tr><td>Cost</td><td class="num">$60.00</td></tr>
             <tr><td>سعر البيع</td><td class="num">$90.00</td></tr>
-            <tr><td>الربح</td><td class="num">$30.00</td></tr>
-            <tr><td>الهامش</td><td class="num">33.33%</td></tr>
-            <tr><td>الزيادة</td><td class="num">50.00%</td></tr>
+            <tr><td>Profit</td><td class="num">$30.00</td></tr>
+            <tr><td>Margin</td><td class="num">33.33%</td></tr>
+            <tr><td>Markup</td><td class="num">50.00%</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>خطة هذه الأداة:</strong> صفحة واحدة فقط، في مركز المال، مبنية من القالب المشترك دون مكتبات ودون خادم. وعناصر الأمان التي تحتاج إلى خادم (تسجيل الدخول وقاعدة البيانات وقواعد كلمات المرور) غير قابلة للتطبيق — فهذه صفحة ثابتة بلا تسجيل دخول وبلا بيانات مخزنة.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "margin", "chart": "margin", "tests": [{"label": "التكلفة $60.00، السعر $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "هامش 33.33%"}, {"label": "التكلفة $40.00، السعر $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "هامش 60.00%"}, {"label": "فحص صفر التكلفة: التكلفة $0.00، والسعر $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "هامش 100.00%"}, {"label": "تحقق عدم الربح: تكلفة $80.00، سعر $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "هامش 0.00%"}, {"label": "فحص الصفر: سعر البيع صفر", "inputs": {"c": "50", "p": "0"}, "expect_state": "صفر", "expect_text": "رسالة واضحة: لا يمكن القسمة على صفر"}], "fields": ["c", "p"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "margin", "chart": "margin", "tests": [{"label": "التكلفة $60.00، السعر $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "هامش 33.33%"}, {"label": "التكلفة $40.00، السعر $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "هامش 60.00%"}, {"label": "فحص صفر التكلفة: التكلفة $0.00، والسعر $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "هامش 100.00%"}, {"label": "تحقق عدم الربح: تكلفة $80.00، سعر $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "هامش 0.00%"}, {"label": "فحص الصفر: سعر البيع صفر", "inputs": {"c": "50", "p": "0"}, "expect_state": "zero", "expect_text": "رسالة واضحة: لا يمكن القسمة على صفر"}], "fields": ["c", "p"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

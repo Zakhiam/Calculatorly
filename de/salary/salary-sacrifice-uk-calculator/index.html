@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">£2,100.00</div>
-        <div class="result-sentence" id="sentence">£5,000.00 umzuwandeln spart £2,100.00 an Steuern und National Insurance; das Nettogehalt fällt auf £42,457.40 und £5,000.00 gehen in Ihre Rente.</div>
+        <div class="result-sentence" id="sentence">Verzichten £5,000.00 spart £2,100.00 an Steuern und Sozialversicherung; das Nettogehalt sinkt auf £42,457.40 und £5,000.00 fließen in Ihre Rente.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,24 +134,24 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die Ersparnis vom umgewandelten Betrag">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die Ersparnis vom verzichteten Betrag">
         <div class="seg-a" style="width:42%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Gesparte Steuer und Sozialversicherung: £2,100.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Umgewandelt: £5,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Verzichtet: £5,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Einkommensteuer davor</td><td class="num">£11,432.00</td></tr>
-            <tr><td>National Insurance davor</td><td class="num">£3,210.60</td></tr>
-            <tr><td>Einkommensteuer danach</td><td class="num">£9,432.00</td></tr>
-            <tr><td>National Insurance danach</td><td class="num">£3,110.60</td></tr>
+            <tr><td>Einkommensteuer vor</td><td class="num">£11,432.00</td></tr>
+            <tr><td>Sozialversicherung vor</td><td class="num">£3,210.60</td></tr>
+            <tr><td>Einkommensteuer nach</td><td class="num">£9,432.00</td></tr>
+            <tr><td>Sozialversicherung nach</td><td class="num">£3,110.60</td></tr>
             <tr><td>Gesamt gespart (Ihr Ergebnis)</td><td class="num">£2,100.00</td></tr>
-            <tr><td>Nettogehalt danach</td><td class="num">£42,457.40</td></tr>
+            <tr><td>Nettogehalt nach</td><td class="num">£42,457.40</td></tr>
             <tr><td>Betrag in die Rente</td><td class="num">£5,000.00</td></tr>
           </tbody>
         </table>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Gehalt und Steuern“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-uk", "chart": "bar-table", "tests": [{"label": "Gehalt £60,000, Verzicht £5,000", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "Gehalt £40,000, Verzicht £4,000", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "Gehalt £30,000, Verzicht £2,000", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "Leere Eingabe: Gehalt leer gelassen", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr großer Wert: Gehalt von £999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-uk", "chart": "bar-table", "tests": [{"label": "Gehalt £60,000, Verzicht £5,000", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "Gehalt £40,000, Verzicht £4,000", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "Gehalt £30,000, Verzicht £2,000", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "Leere Eingabe: Gehalt leer gelassen", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr großer Wert: Gehalt von £999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

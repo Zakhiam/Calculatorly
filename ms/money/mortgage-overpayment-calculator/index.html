@@ -155,7 +155,7 @@
             <tr><td>Bulan dengan bayaran tambahan</td><td class="num">265</td></tr>
             <tr><td>Faedah dengan bayaran tambahan</td><td class="num">$163,060.62</td></tr>
             <tr><td>Faedah dijimatkan (keputusan anda)</td><td class="num">$25,381.91</td></tr>
-            <tr><td>Bulan dijimatkan</td><td class="num">35</td></tr>
+            <tr><td>Bulan yang dijimatkan</td><td class="num">35</td></tr>
           </tbody>
         </table>
       </div>
@@ -237,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Wang, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "mortgage-overpayment", "chart": "bar-table", "tests": [{"label": "$250,000 pada 5%, 25 tahun, tambahan $100", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "$250,000 pada 5%, 25 tahun, tambahan $500", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000 pada 5%, 25 tahun, tiada bayaran tambahan", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "Input kosong: bayaran tambahan dibiarkan kosong", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "kosong", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Nilai sangat besar: pinjaman $999,999,999,999", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["pinjaman", "kadar", "tempoh", "tambahan"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "mortgage-overpayment", "chart": "bar-table", "tests": [{"label": "$250,000 pada 5%, 25 tahun, tambahan $100", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "$250,000 pada 5%, 25 tahun, tambahan $500", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000 pada 5%, 25 tahun, tiada bayaran tambahan", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "Input kosong: bayaran tambahan dibiarkan kosong", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "empty", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Nilai sangat besar: pinjaman $999,999,999,999", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["loan", "rate", "term", "extra"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

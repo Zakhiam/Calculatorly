@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
-        <div class="result" id="result">اعشاریہ میں 255 = بائنری میں 11111111، آکٹل میں 377، ہیکساڈیسیمل میں FF</div>
-        <div class="result-sentence" id="sentence">اعشاریہ میں 255 بائنری میں 11111111، آکٹل میں 377 اور ہیکساڈیسیمل میں FF ہے۔</div>
+        <div class="result" id="result">255 اعشاریہ میں = 11111111 بائنری میں، 377 آکٹل میں، FF ہیکساڈیسیمل میں</div>
+        <div class="result-sentence" id="sentence">255 میں decimal ہے 11111111 بائنری میں، 377 اوکٹل میں اور FF ہیکساڈیسیمل میں</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,17 +135,17 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">بائنری شکل میں والے: 8 میں سے 8 بٹس</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">بائنری شکل میں والے: 8 کی 8 بٹس</span></span>
         <span><span class="swatch b"></span><span id="legend-b">بائنری شکل میں 1 بٹس کا حصہ</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">آپ کی رقم کا حصہ</th><th scope="col" class="num">قدر</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>بائنری</td><td class="num">11111111</td></tr>
-            <tr><td>اوکٹل</td><td class="num">377</td></tr>
-            <tr><td>اعشاریہ</td><td class="num">255</td></tr>
-            <tr><td>ہیکساڈیسیمل</td><td class="num">ایف ایف</td></tr>
+            <tr><td>Binary</td><td class="num">11111111</td></tr>
+            <tr><td>Octal</td><td class="num">377</td></tr>
+            <tr><td>Decimal</td><td class="num">255</td></tr>
+            <tr><td>Hexadecimal</td><td class="num">FF</td></tr>
             <tr><td>1 بٹس کی تعداد</td><td class="num">8</td></tr>
           </tbody>
         </table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، ریاضی کے مرکز میں، مشترکہ ٹیمپلیٹ سے بنایا گیا جس میں کوئی لائبریری اور کوئی سرور نہیں ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "255 اعشاریہ میں", "inputs": {"val": "255", "frm": "10"}, "expect": "اعشاریہ میں 255 = بائنری میں 11111111، آکٹل میں 377، ہیکساڈیسیمل میں FF"}, {"label": "بائنری میں 1010", "inputs": {"val": "1010", "frm": "2"}, "expect": "اعشاریہ میں 10 = بائنری میں 1010، آکٹل میں 12، ہیکساڈیسیمل میں A"}, {"label": "ہیکساڈیسیمل میں FF", "inputs": {"val": "ایف ایف", "frm": "16"}, "expect": "اعشاریہ میں 255 = بائنری میں 11111111، آکٹل میں 377، ہیکساڈیسیمل میں FF"}, {"label": "اوکٹل میں 17", "inputs": {"val": "17", "frm": "8"}, "expect": "اعشاریہ میں 15 = بائنری میں 1111، آکٹل میں 17، ہیکساڈیسیمل میں F"}, {"label": "بائنری نہیں: 102 میں 2 ہے، جس کی بائنری اجازت نہیں دیتی", "inputs": {"val": "102", "frm": "2"}, "expect_state": "غلطی", "expect_text": "واضح پیغام: بائنری ہندسے صرف 0 اور 1 ہیں۔"}], "fields": ["val", "frm"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "255 اعشاریہ میں", "inputs": {"val": "255", "frm": "10"}, "expect": "255 اعشاریہ میں = 11111111 بائنری میں، 377 آکٹل میں، FF ہیکساڈیسیمل میں"}, {"label": "بائنری میں 1010", "inputs": {"val": "1010", "frm": "2"}, "expect": "10 اعشاریہ میں = 1010 بائنری میں، 12 آکٹل میں، A ہیکساڈیسیمل میں"}, {"label": "ہیکساڈیسیمل میں FF", "inputs": {"val": "FF", "frm": "16"}, "expect": "255 اعشاریہ میں = 11111111 بائنری میں، 377 آکٹل میں، FF ہیکساڈیسیمل میں"}, {"label": "اوکٹل میں 17", "inputs": {"val": "17", "frm": "8"}, "expect": "15 اعشاریہ میں = 1111 بائنری میں، 17 آکٹل میں، F ہیکساڈیسیمل میں"}, {"label": "بائنری نہیں: 102 میں 2 ہے، جس کی بائنری اجازت نہیں دیتی", "inputs": {"val": "102", "frm": "2"}, "expect_state": "error", "expect_text": "واضح پیغام: بائنری ہندسے صرف 0 اور 1 ہیں۔"}], "fields": ["val", "frm"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

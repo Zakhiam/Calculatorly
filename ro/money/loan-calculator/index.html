@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificat ✓</div>
         <div class="result-label">Rezultat</div>
         <div class="result" id="result">198.01</div>
-        <div class="result-sentence" id="sentence">Rata ta lunară este 198.01 pentru un împrumut de 10,000.00 pe 5 ani la 7.00% pe an, în propria ta monedă.</div>
+        <div class="result-sentence" id="sentence">Rata ta lunară este 198.01 pentru un împrumut de 10,000.00 peste 5 ani la 7.00% pe an, în propria ta monedă.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -148,7 +148,7 @@
             <tr><td>Suma împrumutată</td><td class="num">10,000.00</td></tr>
             <tr><td>Rata lunară (rezultatul tău)</td><td class="num">198.01</td></tr>
             <tr><td>Dobânda totală</td><td class="num">1,880.72</td></tr>
-            <tr><td>Total plătit pe 5 ani</td><td class="num">11,880.72</td></tr>
+            <tr><td>Totalul plătit pe 5 ani</td><td class="num">11,880.72</td></tr>
           </tbody>
         </table>
       </div>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Bani, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "împrumut", "chart": "bar-table", "tests": [{"label": "Rata lunară pe 10,000 la 7% pe 5 ani", "inputs": {"loan": "10000", "rate": "7", "years": "5"}, "expect": "198.01"}, {"label": "Dobândă zero: 5,000 pe 2 ani înseamnă 5,000 / 24 de luni", "inputs": {"loan": "5000", "rate": "0", "years": "2"}, "expect": "208.33"}, {"label": "Rata lunară pe 20,000 la 9.5% pe 7 ani", "inputs": {"loan": "20000", "rate": "9.5", "years": "7"}, "expect": "326.88"}, {"label": "Intrare goală: caseta sumei împrumutului lăsată goală", "inputs": {"loan": "", "rate": "7", "years": "5"}, "expect_state": "gol", "expect_text": "Statul: gol"}, {"label": "Valoare foarte mare: 999,999,999,999 la 7% pe 5 ani", "inputs": {"loan": "999999999999", "rate": "7", "years": "5"}, "expect": "19,801,198,540.33"}], "fields": ["împrumut", "rată", "years"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "loan", "chart": "bar-table", "tests": [{"label": "Rata lunară pe 10,000 la 7% pe 5 ani", "inputs": {"loan": "10000", "rate": "7", "years": "5"}, "expect": "198.01"}, {"label": "Dobândă zero: 5,000 pe 2 ani înseamnă 5,000 / 24 de luni", "inputs": {"loan": "5000", "rate": "0", "years": "2"}, "expect": "208.33"}, {"label": "Rata lunară pe 20,000 la 9.5% pe 7 ani", "inputs": {"loan": "20000", "rate": "9.5", "years": "7"}, "expect": "326.88"}, {"label": "Intrare goală: caseta sumei împrumutului lăsată goală", "inputs": {"loan": "", "rate": "7", "years": "5"}, "expect_state": "empty", "expect_text": "Statul: gol"}, {"label": "Valoare foarte mare: 999,999,999,999 la 7% pe 5 ani", "inputs": {"loan": "999999999999", "rate": "7", "years": "5"}, "expect": "19,801,198,540.33"}], "fields": ["loan", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

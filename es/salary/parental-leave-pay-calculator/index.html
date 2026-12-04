@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">$13,846.15</div>
-        <div class="result-sentence" id="sentence">Paga semanal $1,153.85 durante 12.00 semanas al 100.00% da $13,846.15 por el permiso.</div>
+        <div class="result-sentence" id="sentence">Paga semanal $1,153.85 para 12.00 semanas a 100.00% da $13,846.15 para el permiso.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tu resultado, dibujado</h2>
       <p>Esta barra y esta tabla se dibujan a partir de los números que escribiste arriba. Cambia un número y cambian con él.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra que muestra la paga del permiso del salario anual">
+      <div class="bar" role="img" id="bar" aria-label="Barra que muestra la paga del permiso sobre el salario anual">
         <div class="seg-a" style="width:23.08%"></div>
         <div class="seg-b"></div>
       </div>
@@ -148,8 +148,8 @@
             <tr><td>Salario anual</td><td class="num">$60,000.00</td></tr>
             <tr><td>Paga semanal</td><td class="num">$1,153.85</td></tr>
             <tr><td>Semanas de permiso</td><td class="num">12.00</td></tr>
-            <tr><td>Tipo de paga</td><td class="num">100.00%</td></tr>
-            <tr><td>Paga total de vacaciones (tu resultado)</td><td class="num">$13,846.15</td></tr>
+            <tr><td>Tasa de pago</td><td class="num">100.00%</td></tr>
+            <tr><td>Paga total del permiso (tu resultado)</td><td class="num">$13,846.15</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de salario e impuestos, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "bar-table", "tests": [{"label": "$60,000 de salario, 12 semanas al 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "$52,000 de salario, 10 semanas al 50%", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "$78,000 de salario, 26 semanas al 80%", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "Entrada vacía: semanas en blanco", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "vacío", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Tipo de paga por encima del 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "range", "expect_text": "El tipo de paga no puede ser mayor del 100%."}], "fields": ["salary", "weeks", "pay_rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "bar-table", "tests": [{"label": "$60,000 de salario, 12 semanas al 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "$52,000 de salario, 10 semanas al 50%", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "$78,000 de salario, 26 semanas al 80%", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "Entrada vacía: semanas en blanco", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "empty", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Tipo de paga por encima del 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "range", "expect_text": "El tipo de paga no puede ser mayor del 100%."}], "fields": ["salary", "weeks", "pay_rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

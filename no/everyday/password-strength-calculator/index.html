@@ -84,8 +84,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
-        <div class="result" id="result">Sterk (72 bits)</div>
-        <div class="result-sentence" id="sentence">Dette passordet er sterkt med 72 bits entropi. Den ble kun sjekket i nettleseren din og ble aldri sendt noe sted.</div>
+        <div class="result" id="result">Veldig sterk (99 biter)</div>
+        <div class="result-sentence" id="sentence">Dette passordet er Veldig sterk med 99 biter av entropi. Det ble kun sjekket i nettleseren din og ble aldri sendt noe sted.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -125,26 +125,26 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser entropien av 128 biter">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser entropien av 128 biter">
         <div class="seg-a" style="width:56.25%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Styrke: Sterk (72 bits)</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Lengde: 11 tegn</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Styrke: Veldig sterk (99 biter)</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Lengde: 15 tegn</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">En del av summen din</th><th scope="col" class="num">Verdi</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Passordlengde</td><td class="num">11 tegn</td></tr>
+            <tr><td>Passordlengde</td><td class="num">15 tegn</td></tr>
             <tr><td>Små bokstaver (a-z)</td><td class="num">Ja (+26)</td></tr>
             <tr><td>Store bokstaver (A-Z)</td><td class="num">Ja (+26)</td></tr>
             <tr><td>Sifre (0-9)</td><td class="num">Ja (+10)</td></tr>
-            <tr><td>Symboler</td><td class="num">Ja (+33)</td></tr>
+            <tr><td>Symbols</td><td class="num">Ja (+33)</td></tr>
             <tr><td>Tegnsettstørrelse</td><td class="num">95</td></tr>
-            <tr><td>Entropi (resultatet ditt)</td><td class="num">72 biter</td></tr>
-            <tr><td>Beregnet tid for å sprekke</td><td class="num">Om 9,012 år</td></tr>
+            <tr><td>Entropi (resultatet ditt)</td><td class="num">99 biter</td></tr>
+            <tr><td>Beregnet tid for å sprekke</td><td class="num">Om 734,040,659,239 år</td></tr>
           </tbody>
         </table>
       </div>
@@ -224,7 +224,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Everyday-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "passordstyrke", "chart": "bar-bord", "tests": [{"label": "Eksempel passord Tr0ub4dor&3", "inputs": {"password": "Tr0ub4dor&3"}, "expect": "Sterk (72 bits)"}, {"label": "Vanlig ord: passord", "inputs": {"password": "passord"}, "expect": "Fair (38 bits)"}, {"label": "En bokstav: a", "inputs": {"password": "a"}, "expect": "Veldig svak (5 bits)"}, {"label": "Lang setning: CorrectHorseBatteryStaple", "inputs": {"password": "CorrectHorseBatteryStaple"}, "expect": "Veldig sterk (143 bits)"}, {"label": "Tom inntasting: ikke skrevet inn passord", "inputs": {"password": ""}, "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}], "fields": ["passord"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "password-strength", "chart": "bar-bord", "tests": [{"label": "Eksempel passord Tr0ub4dor&3", "inputs": {"password": "Tr0ub4dor&3"}, "expect": "Sterk (72 biter)"}, {"label": "Vanlig ord: passord", "inputs": {"password": "password"}, "expect": "Middels (38 biter)"}, {"label": "En bokstav: a", "inputs": {"password": "a"}, "expect": "Veldig svak (5 biter)"}, {"label": "Lang setning: CorrectHorseBatteryStaple", "inputs": {"password": "CorrectHorseBatteryStaple"}, "expect": "Veldig sterk (143 biter)"}, {"label": "Tom inntasting: ikke skrevet inn passord", "inputs": {"password": ""}, "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}], "fields": ["password"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

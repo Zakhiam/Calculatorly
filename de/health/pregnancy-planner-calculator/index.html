@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">11 November 2026</div>
-        <div class="result-sentence" id="sentence">Der geschätzte Entbindungstermin ist der 11 November 2026, 280 Tage nach dem ersten Tag der letzten Periode. Dies ist nur eine Schätzung, keine medizinische Beratung.</div>
+        <div class="result-sentence" id="sentence">Der voraussichtliche Entbindungstermin ist 11 November 2026, 280 Tage nach dem ersten Tag der letzten Periode. Dies ist nur eine Schätzung, keine medizinische Beratung.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,7 +130,7 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Entbindungstermin: 11 November 2026</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Fälligkeitsdatum: 11 November 2026</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Erster Tag der letzten Periode: 4 February 2026</span></span>
       </div>
       <div class="table-scroll">
@@ -142,8 +142,8 @@
             <tr><td>20-Wochen-Scan (etwa)</td><td class="num">24 June 2026</td></tr>
             <tr><td>Ende des ersten Trimesters (13 Wochen, 6 Tage)</td><td class="num">12 May 2026</td></tr>
             <tr><td>Ende des zweiten Trimesters (27 Wochen, 6 Tage)</td><td class="num">18 August 2026</td></tr>
-            <tr><td>Volle Dauer (37 Wochen)</td><td class="num">21 October 2026</td></tr>
-            <tr><td>Voraussichtlicher Geburtstermin (Ihr Ergebnis)</td><td class="num">11 November 2026</td></tr>
+            <tr><td>Voll ausgetragen (37 Wochen)</td><td class="num">21 October 2026</td></tr>
+            <tr><td>Voraussichtlicher Entbindungstermin (Ihr Ergebnis)</td><td class="num">11 November 2026</td></tr>
           </tbody>
         </table>
       </div>
@@ -185,6 +185,9 @@
         <li><a href="/de/health/water-intake-calculator/">Wasseraufnahme-Rechner<span class="d">Tägliche Wasseraufnahme aus Gewicht und Aktivität.</span><span class="u mono">calculatorly.online/health/water-intake-calculator/</span></a></li>
         <li><a href="/de/health/sleep-calculator/">Schlaf-Rechner<span class="d">Die besten Zeiten zum Schlafen und Aufwachen.</span><span class="u mono">calculatorly.online/health/sleep-calculator/</span></a></li>
         <li><a href="/de/health/steps-to-calories-calculator/">Schritte-zu-Kalorien-Rechner<span class="d">Verbrannte Kalorien aus Schritten und Körpergewicht.</span><span class="u mono">calculatorly.online/health/steps-to-calories-calculator/</span></a></li>
+        <li><a href="/de/health/conception-calculator/">Empfängnis-Rechner<span class="d">Wahrscheinlichstes Empfängnisdatum ab einer letzten Periode, einem Geburtstermin oder einem Scan.</span><span class="u mono">calculatorly.online/health/conception-calculator/</span></a></li>
+        <li><a href="/de/health/baby-age-calculator/">Baby-Alter-Rechner<span class="d">Genaues Alter in Jahren, Monaten und Tagen, mit dem nächsten Meilenstein.</span><span class="u mono">calculatorly.online/health/baby-age-calculator/</span></a></li>
+        <li><a href="/de/health/baby-names/">Babynamen<span class="d">Babynamen für Mädchen, Jungen und seltene mit Bedeutungen, in einem Hub.</span><span class="u mono">calculatorly.online/health/baby-names/</span></a></li>
       </ul>
     </section>
 
@@ -225,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Gesundheit und Fitness“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pregnancy-planner", "chart": "bar-table", "tests": [{"label": "Letzte Periode 4 February 2026", "inputs": {"lmp": "2026-02-04"}, "expect": "11 November 2026"}, {"label": "Letzte Periode 1 January 2026", "inputs": {"lmp": "2026-01-01"}, "expect": "8 October 2026"}, {"label": "Letzte Periode 25 December 2025", "inputs": {"lmp": "2025-12-25"}, "expect": "1 October 2026"}, {"label": "Leere Eingabe: Datum leer gelassen", "inputs": {"lmp": ""}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Datum in der Zukunft", "inputs": {"lmp": "2099-06-01"}, "expect_state": "range", "expect_text": "Der erste Tag der letzten Periode kann nicht in der Zukunft liegen."}], "fields": ["lmp"]}</script>
+    <script type="application/json" id="tool-config">{"tool":"pregnancy-planner","chart":"bar-table","tests":[{"label":"Letzte Periode 4 February 2026","inputs":{"lmp":"2026-02-04"},"expect":"11 November 2026"},{"label":"Letzte Periode 1 January 2026","inputs":{"lmp":"2026-01-01"},"expect":"8 October 2026"},{"label":"Letzte Periode 25 December 2025","inputs":{"lmp":"2025-12-25"},"expect":"1 October 2026"},{"label":"Leere Eingabe: Datum leer gelassen","inputs":{"lmp":""},"expect_state":"empty","expect_text":"Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"},{"label":"Datum in der Zukunft","inputs":{"lmp":"2099-06-01"},"expect_state":"range","expect_text":"Der erste Tag der letzten Periode kann nicht in der Zukunft liegen."}],"fields":["lmp"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

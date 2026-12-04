@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
-        <div class="result" id="result">마진 33.33%</div>
-        <div class="result-sentence" id="sentence">비용 $60.00, 가격 $90.00의 이익은 $30.00입니다. 마진은 33.33%이고 인상폭은 50.00%입니다.</div>
+        <div class="result" id="result">33.33% 마진</div>
+        <div class="result-sentence" id="sentence">비용 $60.00 그리고 가격 $90.00 이익을 주다 $30.00: 여백 33.33% 그리고 마크업 50.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,11 +142,11 @@
         <table>
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>비용</td><td class="num">$60.00</td></tr>
+            <tr><td>Cost</td><td class="num">$60.00</td></tr>
             <tr><td>판매가격</td><td class="num">$90.00</td></tr>
-            <tr><td>이익</td><td class="num">$30.00</td></tr>
-            <tr><td>여백</td><td class="num">33.33%</td></tr>
-            <tr><td>마크업</td><td class="num">50.00%</td></tr>
+            <tr><td>Profit</td><td class="num">$30.00</td></tr>
+            <tr><td>Margin</td><td class="num">33.33%</td></tr>
+            <tr><td>Markup</td><td class="num">50.00%</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Money 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "여백", "chart": "여백", "tests": [{"label": "가격 $60.00, 가격 $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "마진 33.33%"}, {"label": "가격 $40.00, 가격 $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "60.00% 마진"}, {"label": "무비용 수표: 비용 $0.00, 가격 $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "100.00% 마진"}, {"label": "비영리 수표: 가격 $80.00, 가격 $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "0.00% 마진"}, {"label": "제로 체크: 판매 가격이 0입니다.", "inputs": {"c": "50", "p": "0"}, "expect_state": "제로", "expect_text": "명확한 메시지: 0으로 나눌 수 없습니다."}], "fields": ["ㄷ", "피"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "margin", "chart": "여백", "tests": [{"label": "가격 $60.00, 가격 $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "33.33% 마진"}, {"label": "가격 $40.00, 가격 $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "60.00% 마진"}, {"label": "무비용 수표: 비용 $0.00, 가격 $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "100.00% 마진"}, {"label": "비영리 수표: 가격 $80.00, 가격 $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "0.00% 마진"}, {"label": "제로 체크: 판매 가격이 0입니다.", "inputs": {"c": "50", "p": "0"}, "expect_state": "zero", "expect_text": "명확한 메시지: 0으로 나눌 수 없습니다."}], "fields": ["c", "p"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

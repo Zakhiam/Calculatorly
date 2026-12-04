@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">22.9</div>
-        <div class="result-sentence" id="sentence">Ваш ИМТ равен 22.9 (здоровый вес). ИМТ — только ориентир: он сам по себе не измеряет жир тела, мышцы или здоровье.</div>
+        <div class="result-sentence" id="sentence">Ваш ИМТ — 22.9 (здоровый вес). BMI is a guide only — it does not measure body fat, muscle or health on its own.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -139,17 +139,17 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Ваш ИМТ: 22.9</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Здоровый вес для вашего роста: от 56.7 до 76.3 кг</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Здоровый вес для вашего роста: 56.7 до 76.3 кг</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Вес</td><td class="num">70.0 кг</td></tr>
-            <tr><td>Рост</td><td class="num">175.0 см</td></tr>
+            <tr><td>Weight</td><td class="num">70.0 кг</td></tr>
+            <tr><td>Height</td><td class="num">175.0 см</td></tr>
             <tr><td>ИМТ (ваш результат)</td><td class="num">22.9</td></tr>
-            <tr><td>Категория</td><td class="num">здоровый вес</td></tr>
-            <tr><td>Здоровый диапазон веса для вашего роста</td><td class="num">56.7–76.3 кг</td></tr>
+            <tr><td>Category</td><td class="num">здоровый вес</td></tr>
+            <tr><td>Диапазон здорового веса для вашего роста</td><td class="num">56.7 до 76.3 кг</td></tr>
           </tbody>
         </table>
       </div>
@@ -190,7 +190,8 @@
         <li><a href="../../guides/bmi-guide/">Узнайте, как: руководство по ИМТ: что означает ваш индекс массы тела<span class="d">Узнайте, что означает ИМТ, как работает формула и что ваш результат говорит о весе при росте.</span><span class="u mono">calculatorly.online/guides/bmi-guide/</span></a></li>
         <li><a href="/ru/health/bmr-calculator/">Калькулятор основного обмена<span class="d">Посчитайте свой основной обмен, калории, которые вы сжигаете в покое.</span><span class="u mono">calculatorly.online/health/bmr-calculator/</span></a></li>
         <li><a href="/ru/health/calorie-tdee-calculator/">Калькулятор TDEE калорий<span class="d">Посчитайте свою дневную потребность в калориях (TDEE) по уровню активности.</span><span class="u mono">calculatorly.online/health/calorie-tdee-calculator/</span></a></li>
-      </ul>
+              <li><a href="https://calculatorly.online/ru/health/child-bmi-calculator/">Калькулятор ИМТ для детей<span class="d">Перцентиль ИМТ ребёнка по таблицам роста CDC, возраст от 2 до 20 лет.</span><span class="u mono">calculatorly.online/health/child-bmi-calculator/</span></a></li>
+</ul>
     </section>
 
     <section class="part" aria-labelledby="testsH">
@@ -230,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Здоровье и фитнес», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "bmi", "chart": "bar-table", "tests": [{"label": "ИМТ: 70 кг при 175 см", "inputs": {"weight": "70", "height": "175", "units": "metric"}, "expect": "22.9"}, {"label": "ИМТ: 154 фунта при 69 дюймах", "inputs": {"weight": "154", "height": "69", "units": "imperial"}, "expect": "22.7"}, {"label": "ИМТ: 50 кг при 160 см", "inputs": {"weight": "50", "height": "160", "units": "metric"}, "expect": "19.5"}, {"label": "Пустой ввод: поле веса не заполнено", "inputs": {"weight": "", "height": "175", "units": "metric"}, "expect_state": "пусто", "expect_text": "Штат: пусто"}, {"label": "Вне диапазона: рост 300 см", "inputs": {"weight": "70", "height": "300", "units": "metric"}, "expect_state": "invalid", "expect_text": "Рост вне диапазона, нет результата"}], "fields": ["weight", "height", "единицы"]}</script>
+    <script type="application/json" id="tool-config">{"tool":"bmi","chart":"bar-table","tests":[{"label":"ИМТ: 70 кг при 175 см","inputs":{"weight":"70","height":"175","units":"metric"},"expect":"22.9"},{"label":"ИМТ: 154 фунта при 69 дюймах","inputs":{"weight":"154","height":"69","units":"imperial"},"expect":"22.7"},{"label":"ИМТ: 50 кг при 160 см","inputs":{"weight":"50","height":"160","units":"metric"},"expect":"19.5"},{"label":"Пустой ввод: поле веса не заполнено","inputs":{"weight":"","height":"175","units":"metric"},"expect_state":"empty","expect_text":"Штат: пусто"},{"label":"Вне диапазона: рост 300 см","inputs":{"weight":"70","height":"300","units":"metric"},"expect_state":"invalid","expect_text":"Рост вне диапазона, нет результата"}],"fields":["weight","height","units"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

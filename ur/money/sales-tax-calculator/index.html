@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">108.00</div>
-        <div class="result-sentence" id="sentence">ادائیگی کے لیے کل رقم 108.00 ہے: 100.00 کی قیمت کے علاوہ 8.00 کا سیلز ٹیکس 8.00% پر، آپ کی اپنی کرنسی میں۔</div>
+        <div class="result-sentence" id="sentence">ادا کرنے کی کل رقم ہے۔ 108.00: کی قیمت 100.00 کے علاوہ سیلز ٹیکس 8.00 پر 8.00%، آپ کی اپنی کرنسی میں۔</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,13 +129,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>آپ کا نتیجہ، خاکے میں</h2>
       <p>یہ بار اور ٹیبل آپ کے اوپر ٹائپ کردہ نمبروں سے تیار کیے گئے ہیں۔ ایک نمبر تبدیل کریں اور وہ اس کے ساتھ بدل جاتے ہیں۔</p>
-      <div class="bar" role="img" id="bar" aria-label="بار جو کل 108.00 میں سے سیلز ٹیکس 8.00 دکھا رہا ہے۔">
+      <div class="bar" role="img" id="bar" aria-label="بار سیلز ٹیکس دکھا رہا ہے۔ 8.00 کل میں سے 108.00">
         <div class="seg-a" style="width:7.41%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">سیلز ٹیکس: 8.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">ٹیکس سے پہلے کی قیمت: 100.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">ٹیکس سے پہلے قیمت: 100.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، منی ہب میں، بغیر کسی لائبریری اور سرور کے مشترکہ ٹیمپلیٹ سے بنایا گیا ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "سیلز ٹیکس", "chart": "بار ٹیبل", "tests": [{"label": "سیلز ٹیکس: 100 پر 8%", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "سیلز ٹیکس: 250 پر 20%", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "کوئی ٹیکس نہیں: 49.99 پر 0%", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "خالی ان پٹ: قیمت کا خانہ خالی چھوڑ دیا گیا۔", "inputs": {"price": "", "rate": "8"}, "expect_state": "خالی", "expect_text": "ریاست: خالی"}, {"label": "100% سے زیادہ کی شرح: 100 پر 150%", "inputs": {"price": "100", "rate": "150"}, "expect_state": "غلط", "expect_text": "100% سے زیادہ کی شرح، کوئی نتیجہ نہیں۔"}], "fields": ["قیمت", "شرح"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "بار ٹیبل", "tests": [{"label": "سیلز ٹیکس: 100 پر 8%", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "سیلز ٹیکس: 250 پر 20%", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "کوئی ٹیکس نہیں: 49.99 پر 0%", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "خالی ان پٹ: قیمت کا خانہ خالی چھوڑ دیا گیا۔", "inputs": {"price": "", "rate": "8"}, "expect_state": "empty", "expect_text": "ریاست: خالی"}, {"label": "100% سے زیادہ کی شرح: 100 پر 150%", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "100% سے زیادہ کی شرح، کوئی نتیجہ نہیں۔"}], "fields": ["price", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

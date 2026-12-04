@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">4 çalışma günü</div>
-        <div class="result-sentence" id="sentence">2 Kasım 2026 ile 6 Kasım 2026 arasında 5 iş günü vardır ve 1 resmî tatil çıkarılınca 4 çalışma günü kalır.</div>
+        <div class="result-sentence" id="sentence">Başlangıç: 2 November 2026 6 November 2026 var: 5 iş günleri, ve 1 resmi tatil çıkarıldıktan sonra kalan 4 iş günleri.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,24 +133,24 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: iş günlerinden çalışma günleri">
+      <div class="bar" role="img" id="bar" aria-label="İş günleri üzerinden çalışma günlerini gösteren çubuk">
         <div class="seg-a" style="width:80%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Çalışma günleri: 4</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Tatillerden önce iş günleri: 5</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Tatillerden önceki iş günleri: 5</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Başlangıç tarihi</td><td class="num">2 Kasım 2026</td></tr>
-            <tr><td>Bitiş tarihi</td><td class="num">6 Kasım 2026</td></tr>
-            <tr><td>Toplam gün (her iki uç da sayılır)</td><td class="num">5</td></tr>
+            <tr><td>Başlangıç tarihi</td><td class="num">2 November 2026</td></tr>
+            <tr><td>Bitiş tarihi</td><td class="num">6 November 2026</td></tr>
+            <tr><td>Toplam günler (her iki uç dahil)</td><td class="num">5</td></tr>
             <tr><td>Hafta sonu günleri</td><td class="num">0</td></tr>
             <tr><td>İş günleri</td><td class="num">5</td></tr>
-            <tr><td>Resmî tatiller</td><td class="num">1</td></tr>
+            <tr><td>Resmi tatiller</td><td class="num">1</td></tr>
             <tr><td>Çalışma günleri (sonucunuz)</td><td class="num">4</td></tr>
           </tbody>
         </table>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Tarih ve Saat merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "working-days-between", "chart": "bar-table", "tests": [{"label": "2-6 Kasım 2026, 1 tatil günü", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "1"}, "expect": "4 çalışma günü"}, {"label": "2-6 Kasım 2026, tatil günü yok", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "0"}, "expect": "5 çalışma günü"}, {"label": "7 Kasım Cumartesi ile 8 Kasım 2026 Pazar arası, tatil yok", "inputs": {"start": "2026-11-07", "end": "2026-11-08", "holidays": "0"}, "expect": "0 çalışma günü"}, {"label": "Boş girdi: bitiş tarihi boş bırakıldı", "inputs": {"start": "2026-11-02", "end": "", "holidays": "1"}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "İş günlerinden daha fazla tatil günü", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "9"}, "expect_state": "aralık", "expect_text": "Tatiller, aralıktaki iş günlerinden fazla olamaz."}], "fields": ["başlangıç", "son", "holidays"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "working-days-between", "chart": "bar-table", "tests": [{"label": "2-6 Kasım 2026, 1 tatil günü", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "1"}, "expect": "4 çalışma günü"}, {"label": "2-6 Kasım 2026, tatil günü yok", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "0"}, "expect": "5 çalışma günü"}, {"label": "7 Kasım Cumartesi ile 8 Kasım 2026 Pazar arası, tatil yok", "inputs": {"start": "2026-11-07", "end": "2026-11-08", "holidays": "0"}, "expect": "0 çalışma günü"}, {"label": "Boş girdi: bitiş tarihi boş bırakıldı", "inputs": {"start": "2026-11-02", "end": "", "holidays": "1"}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "İş günlerinden daha fazla tatil günü", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "9"}, "expect_state": "range", "expect_text": "Tatiller, aralıktaki iş günlerinden fazla olamaz."}], "fields": ["start", "end", "holidays"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

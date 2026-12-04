@@ -84,8 +84,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificat ✓</div>
         <div class="result-label">Rezultat</div>
-        <div class="result" id="result">10 mai 2027</div>
-        <div class="result-sentence" id="sentence">Asta înseamnă 40 de săptămâni de la prima zi a ultimei menstruații. Ești însărcinată de aproximativ 14 săptămâni astăzi.</div>
+        <div class="result" id="result">10 May 2027</div>
+        <div class="result-sentence" id="sentence">Asta înseamnă 40 de săptămâni de la prima zi a ultimei menstruații. Ești aproximativ 16 săptămâni însărcinată astăzi.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -125,23 +125,18 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Rezultatul tău, desenat</h2>
       <p>Această bară și acest tabel sunt desenate din numerele pe care le-ai tastat de mai sus. Schimbă un număr și se schimbă odată cu el.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bară care arată 14 săptămâni din 40">
+      <div class="bar" role="img" id="bar" aria-label="Bară care arată 16 săptămâni din 40">
         <div class="seg-a" style="width:35%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Săptămâni de sarcină: 14</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Sarcina completă: 40 de săptămâni</span></span>
+        <span><span class="swatch a"></span><span id="legend-a"> Săptămâni însărcinată: 16</span></span>
+        <span><span class="swatch b"></span><span id="legend-b"> Sarcina completă: 40 de săptămâni</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partea din suma ta</th><th scope="col" class="num">Valoare</th></tr></thead>
-          <tbody id="break-body">
-            <tr><td>Data scadentă estimată (rezultatul tău)</td><td class="num">10 mai 2027</td></tr>
-            <tr><td>Săptămâna de sarcină</td><td class="num">14 săptămâni</td></tr>
-            <tr><td>Trimestru</td><td class="num">Al doilea trimestru (săptămânile 14–27)</td></tr>
-            <tr><td>Prima zi a ultimei menstruații</td><td class="num">3 august 2026</td></tr>
-          </tbody>
+          <tbody id="break-body"><tr><td>Data estimată a nașterii (rezultatul tău)</td><td class="num">10 May 2027</td></tr><tr><td>Săptămâna de sarcină</td><td class="num">16 săptămâni</td></tr><tr><td>Trimester</td><td class="num">Second trimester (weeks 14–27)</td></tr><tr><td>Prima zi a ultimei menstruații</td><td class="num">3 August 2026</td></tr></tbody>
         </table>
       </div>
     </section>
@@ -182,6 +177,10 @@
         <li><a href="/ro/health/body-fat-calculator/">Calculator de grăsime corporală<span class="d">Procentul de grăsime corporală din măsurători ale înălțimii, taliei, gâtului și șoldului.</span><span class="u mono">calculatorly.online/health/body-fat-calculator/</span></a></li>
         <li><a href="/ro/health/ideal-weight-calculator/">Calculator de greutate ideală<span class="d">Intervalul de greutate sănătoasă pentru o înălțime, după formule comune.</span><span class="u mono">calculatorly.online/health/ideal-weight-calculator/</span></a></li>
         <li><a href="/ro/health/macro-calculator/">Calculator de macroelemente<span class="d">Macroelemente zilnice în grame din calorii și un obiectiv.</span><span class="u mono">calculatorly.online/health/macro-calculator/</span></a></li>
+              <li><a href="/ro/health/conception-calculator/">Calculator de concepție<span class="d">Data cea mai probabilă a concepției din ultima menstruație, data nașterii sau o ecografie.</span><span class="u mono">calculatorly.online/health/conception-calculator/</span></a></li>
+      
+        <li><a href="/ro/health/baby-age-calculator/">Calculator de vârstă a bebelușului<span class="d">Vârsta exactă în ani, luni și zile, cu următorul reper.</span><span class="u mono">calculatorly.online/health/baby-age-calculator/</span></a></li>
+        <li><a href="/ro/health/baby-names/">Nume de bebeluși<span class="d">Nume de fete, băieți și rare de bebeluși cu semnificații, într-un singur hub.</span><span class="u mono">calculatorly.online/health/baby-names/</span></a></li>
       </ul>
     </section>
 
@@ -222,7 +221,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Sănătate și fitness, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pregnancy-due-date", "chart": "bară", "tests": [{"label": "Ultima menstruație a început pe 3 august 2026", "inputs": {"lmp": "2026-08-03"}, "expect": "10 mai 2027"}, {"label": "Ultima menstruație a început pe 1 ianuarie 2026", "inputs": {"lmp": "2026-01-01"}, "expect": "8 octombrie 2026"}, {"label": "Ultima menstruație a început pe 15 iunie 2026", "inputs": {"lmp": "2026-06-15"}, "expect": "22 martie 2027"}, {"label": "Intrare goală: nicio dată aleasă", "inputs": {"lmp": ""}, "expect_state": "gol", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Dată în viitor: 1 ianuarie 2100", "inputs": {"lmp": "2100-01-01"}, "expect_state": "nevalid", "expect_text": "Ultima menstruație nu poate începe în viitor"}], "fields": ["lmp"]}</script>
+    <script type="application/json" id="tool-config">{"tool":"pregnancy-due-date","chart":"bară","tests":[{"label":"Ultima menstruație a început pe 3 august 2026","inputs":{"lmp":"2026-08-03"},"expect":"10 May 2027"},{"label":"Ultima menstruație a început pe 1 ianuarie 2026","inputs":{"lmp":"2026-01-01"},"expect":"8 October 2026"},{"label":"Ultima menstruație a început pe 15 iunie 2026","inputs":{"lmp":"2026-06-15"},"expect":"22 March 2027"},{"label":"Intrare goală: nicio dată aleasă","inputs":{"lmp":""},"expect_state":"empty","expect_text":"Mesaj prompt, fără rezultat, fără NaN"},{"label":"Dată în viitor: 1 ianuarie 2100","inputs":{"lmp":"2100-01-01"},"expect_state":"invalid","expect_text":"Ultima menstruație nu poate începe în viitor"}],"fields":["lmp"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

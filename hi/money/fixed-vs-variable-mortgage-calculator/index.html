@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>जाँचा गया ✓</div>
         <div class="result-label">परिणाम</div>
         <div class="result" id="result">परिवर्तनीय $25,196.07 सस्ता है</div>
-        <div class="result-sentence" id="sentence">300 महीनों में कुल $500,249.23 स्थिर लागत और कुल $475,053.16 परिवर्तनशील लागत, अगर परिवर्तनशील दर कभी न चले।</div>
+        <div class="result-sentence" id="sentence">निश्चित लागत $500,249.23 कुल में और परिवर्तनीय लागत $475,053.16 कुल में, 300 महीने, यदि परिवर्तनीय दर कभी न बदले।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,21 +137,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>आपका परिणाम, चित्र में</h2>
       <p>यह बार और तालिका ऊपर डाली गई संख्याओं से बनाई गई हैं। कोई संख्या बदलें और वे उसके साथ बदल जाएँगी।</p>
-      <div class="bar" role="img" id="bar" aria-label="बार महंगे कुल में से सस्ता कुल दिखाता है">
+      <div class="bar" role="img" id="bar" aria-label="महँगे कुल में से सस्ता कुल दिखाता बार">
         <div class="seg-a" style="width:94.96%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">स्थिर कुल: $500,249.23</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">निश्चित कुल: $500,249.23</span></span>
         <span><span class="swatch b"></span><span id="legend-b">परिवर्तनीय कुल: $475,053.16</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">आपके हिसाब का हिस्सा</th><th scope="col" class="num">मान</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>स्थिर मासिक भुगतान</td><td class="num">$1,667.50</td></tr>
-            <tr><td>परिवर्तनीय मासिक किस्त</td><td class="num">$1,583.51</td></tr>
-            <tr><td>स्थिर कुल लागत</td><td class="num">$500,249.23</td></tr>
+            <tr><td>निश्चित मासिक भुगतान</td><td class="num">$1,667.50</td></tr>
+            <tr><td>परिवर्तनीय मासिक भुगतान</td><td class="num">$1,583.51</td></tr>
+            <tr><td>निश्चित कुल लागत</td><td class="num">$500,249.23</td></tr>
             <tr><td>परिवर्तनीय कुल लागत</td><td class="num">$475,053.16</td></tr>
             <tr><td>अंतर (आपका परिणाम)</td><td class="num">$25,196.07</td></tr>
           </tbody>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>इस टूल की योजना:</strong> सिर्फ़ एक पेज, पैसा हब में, साझा टेम्पलेट से बनाया गया, बिना लाइब्रेरी और बिना सर्वर। सुरक्षा चीज़ें जिनके लिए सर्वर चाहिए (लॉगिन, डेटाबेस, पासवर्ड नियम) N/A हैं — यह बिना लॉगिन और बिना सहेजे डेटा वाला स्थिर पेज है।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "25 साल के लिए $300,000, स्थिर 4.5%, परिवर्तनीय 4%", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "परिवर्तनीय $25,196.07 सस्ता है"}, {"label": "20 साल के लिए $200,000, स्थिर 3%, परिवर्तनीय 5%", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "स्थिर $50,571.91 सस्ता है"}, {"label": "दोनों तरफ वही दर: 10 साल, 4% पर $100,000", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "दोनों लोन की लागत एक जैसी है: कुल $121,494.17।"}, {"label": "खाली इनपुट: लोन खाली छोड़ा गया", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "empty", "expect_text": "प्रॉम्प्ट संदेश, कोई परिणाम नहीं, कोई NaN नहीं"}, {"label": "बहुत बड़ा मान: $999,999,999,999 ऋण", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "परिवर्तनीय $83,986,912,992.59 सस्ता है"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "25 साल के लिए $300,000, स्थिर 4.5%, परिवर्तनीय 4%", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "परिवर्तनीय $25,196.07 सस्ता है"}, {"label": "20 साल के लिए $200,000, स्थिर 3%, परिवर्तनीय 5%", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "स्थिर $50,571.91 सस्ता है"}, {"label": "दोनों तरफ वही दर: 10 साल, 4% पर $100,000", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "दोनों ऋणों की लागत समान है: $121,494.17 कुल में।"}, {"label": "खाली इनपुट: लोन खाली छोड़ा गया", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "empty", "expect_text": "प्रॉम्प्ट संदेश, कोई परिणाम नहीं, कोई NaN नहीं"}, {"label": "बहुत बड़ा मान: $999,999,999,999 ऋण", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "परिवर्तनीय $83,986,912,992.59 सस्ता है"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

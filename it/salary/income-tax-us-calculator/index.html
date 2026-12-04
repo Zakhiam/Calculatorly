@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Controllato ✓</div>
         <div class="result-label">Risultato</div>
         <div class="result" id="result">$5,020.00</div>
-        <div class="result-sentence" id="sentence">La tua imposta federale sul reddito è $5,020.00 all'anno su uno stipendio di $60,000.00, dopo la deduzione standard di $16,100.00. L'imposta statale e FICA non sono incluse.</div>
+        <div class="result-sentence" id="sentence">La tua imposta federale sul reddito è $5,020.00 all'anno su uno stipendio di $60,000.00, dopo il $16,100.00 deduzione standard. L'imposta statale e FICA non sono incluse.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,7 +134,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Il tuo risultato, disegnato</h2>
       <p>Questa barra e tabella sono disegnate dai numeri che hai digitato qui sopra. Cambia un numero e cambiano con esso.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra che mostra l&amp;#x27;imposta federale sul reddito $5,020.00 sullo stipendio $60,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Barra che mostra l'imposta federale sul reddito $5,020.00 sullo stipendio $60,000.00">
         <div class="seg-a" style="width:8.37%"></div>
         <div class="seg-b"></div>
       </div>
@@ -147,7 +147,7 @@
           <thead><tr><th scope="col">Parte del tuo calcolo</th><th scope="col" class="num">Valore</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Stipendio lordo</td><td class="num">$60,000.00</td></tr>
-            <tr><td>Detrazione standard</td><td class="num">−$16,100.00</td></tr>
+            <tr><td>Deduzione standard</td><td class="num">−$16,100.00</td></tr>
             <tr><td>Reddito imponibile</td><td class="num">$43,900.00</td></tr>
             <tr><td>Imposta federale sul reddito (il tuo risultato)</td><td class="num">$5,020.00</td></tr>
             <tr><td>Imposta federale al mese</td><td class="num">$418.33</td></tr>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Piano per questo strumento:</strong> una pagina soltanto, nell'hub Stipendio e imposte, costruita dal modello condiviso senza librerie e senza server. Le voci di sicurezza che richiedono un server (accesso, database, regole per le password) sono N/D — questa è una pagina statica senza accesso e senza dati memorizzati.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "Imposta federale: single su $60,000 nel 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "Imposta federale: single su $30,000 nel 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "Imposta federale: sposati che dichiarano insieme su $100,000 nel 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "Dato vuoto: la casella dello stipendio lasciata vuota", "inputs": {"salary": "", "status": "single"}, "expect_state": "vuoto", "expect_text": "Stato: vuoto"}, {"label": "Valore molto grande: dichiarante single su $999,999,999,999 nel 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["stipendio", "stato"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "Imposta federale: single su $60,000 nel 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "Imposta federale: single su $30,000 nel 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "Imposta federale: sposati che dichiarano insieme su $100,000 nel 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "Dato vuoto: la casella dello stipendio lasciata vuota", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "Stato: vuoto"}, {"label": "Valore molto grande: dichiarante single su $999,999,999,999 nel 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

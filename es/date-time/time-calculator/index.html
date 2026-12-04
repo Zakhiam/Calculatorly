@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">8 horas 15 minutos</div>
-        <div class="result-sentence" id="sentence">El tiempo entre las 09:30 y las 17:45 es de 8 horas 15 minutos. 09:30 más 2 horas 30 minutos son las 12:00.</div>
+        <div class="result-sentence" id="sentence">El tiempo entre 09:30 y 17:45 es 8 horas 15 minutos. 09:30 más 2 horas 30 minutos es 12:00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de fecha y hora, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "Tiempo entre las 09:30 y las 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "sumar"}, "expect": "8 horas 15 minutos"}, {"label": "Turno de noche: tiempo entre las 22:00 y las 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "sumar"}, "expect": "8 horas 30 minutos"}, {"label": "La misma hora dos veces: 12:00 a 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 horas 0 minutos"}, {"label": "Entrada vacía: la casilla de hora de inicio en blanco", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "sumar"}, "expect_state": "vacío", "expect_text": "Estado: vacío"}, {"label": "Fuera de rango: 75 minutos a añadir", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "sumar"}, "expect_state": "invalid", "expect_text": "Minutos por encima de 59, sin resultado"}], "fields": ["start", "fin", "horas", "minutos", "dirección"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "Tiempo entre las 09:30 y las 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect": "8 horas 15 minutos"}, {"label": "Turno de noche: tiempo entre las 22:00 y las 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "add"}, "expect": "8 horas 30 minutos"}, {"label": "La misma hora dos veces: 12:00 a 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 horas 0 minutos"}, {"label": "Entrada vacía: la casilla de hora de inicio en blanco", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect_state": "empty", "expect_text": "Estado: vacío"}, {"label": "Fuera de rango: 75 minutos a añadir", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "add"}, "expect_state": "invalid", "expect_text": "Minutos por encima de 59, sin resultado"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

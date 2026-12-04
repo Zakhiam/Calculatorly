@@ -133,21 +133,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ваш результат, нарисованный</h2>
       <p>Эта полоса и таблица нарисованы из введённых вами чисел выше. Измените число, и они изменятся вместе с ним.</p>
-      <div class="bar" role="img" id="bar" aria-label="Полоса показывает целевой доход из годового итога, который нужно покрыть">
+      <div class="bar" role="img" id="bar" aria-label="Полоса показывает целевой доход из годового итога к покрытию">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Целевой доход: $60,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Расходы бизнеса: $12,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Деловые расходы: $12,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Целевой годовой доход</td><td class="num">$60,000.00</td></tr>
-            <tr><td>Годовые расходы бизнеса</td><td class="num">$12,000.00</td></tr>
-            <tr><td>Годовой итог для покрытия</td><td class="num">$72,000.00</td></tr>
+            <tr><td>Годовые деловые расходы</td><td class="num">$12,000.00</td></tr>
+            <tr><td>Годовой итог к покрытию</td><td class="num">$72,000.00</td></tr>
             <tr><td>Оплачиваемые часы</td><td class="num">1,200.00</td></tr>
             <tr><td>Почасовая ставка (ваш результат)</td><td class="num">$60.00 в час</td></tr>
           </tbody>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Зарплата и налоги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "Доход $60,000, расходы $12,000, 1,200 часов", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 в час"}, {"label": "Доход $80,000, расходы $10,000, 1,500 часов", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 в час"}, {"label": "Доход $50,000, расходы $5,000, 1,000 часов", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 в час"}, {"label": "Пустой ввод: оплачиваемые часы не заполнены", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Нулевые оплачиваемые часы", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "zero", "expect_text": "Нельзя делить на ноль."}], "fields": ["salary", "расходы", "hours"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "Доход $60,000, расходы $12,000, 1,200 часов", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 в час"}, {"label": "Доход $80,000, расходы $10,000, 1,500 часов", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 в час"}, {"label": "Доход $50,000, расходы $5,000, 1,000 часов", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 в час"}, {"label": "Пустой ввод: оплачиваемые часы не заполнены", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Нулевые оплачиваемые часы", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "zero", "expect_text": "Нельзя делить на ноль."}], "fields": ["salary", "costs", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

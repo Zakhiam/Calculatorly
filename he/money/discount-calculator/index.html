@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">60.00</div>
-        <div class="result-sentence" id="sentence">מחיר המבצע הוא 60.00 לאחר חיסכון של 20.00 (25.00% הנחה ממחיר של 80.00).</div>
+        <div class="result-sentence" id="sentence">מחיר המכירה הוא 60.00 אחרי חיסכון של 20.00 (25.00% הנחה על מחיר 80.00).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,12 +129,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="פס המראה את מחיר המבצע 60.00 מתוך המחיר המלא 80.00">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את מחיר המכירה 60.00 מתוך המחיר המלא 80.00">
         <div class="seg-a" style="width:75%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">מחיר מבצע: 60.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">מחיר מכירה: 60.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">אתם חוסכים: 20.00</span></span>
       </div>
       <div class="table-scroll">
@@ -144,7 +144,7 @@
             <tr><td>מחיר מלא</td><td class="num">80.00</td></tr>
             <tr><td>הנחה (25.00%)</td><td class="num">−20.00</td></tr>
             <tr><td>אתם חוסכים</td><td class="num">20.00</td></tr>
-            <tr><td>מחיר מבצע (התוצאה שלך)</td><td class="num">60.00</td></tr>
+            <tr><td>מחיר מכירה (התוצאה שלכם)</td><td class="num">60.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, ב-Money hub, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "דיסקונט", "chart": "בר-שולחן", "tests": [{"label": "מהו מחיר המבצע של 80 עם 25% הנחה?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "מהו מחיר המבצע של 120 עם 10% הנחה?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "צ'ק עיגול: 50% הנחה של 49.99 (חצי מ-49.99 הוא 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "קלט ריק: תיבת המחיר נותרה ריקה", "inputs": {"price": "", "pct": "25"}, "expect_state": "ריק", "expect_text": "מצב: ריק"}, {"label": "ערך גדול מאוד: 50% הנחה מ-999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["מחיר", "pct"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "discount", "chart": "בר-שולחן", "tests": [{"label": "מהו מחיר המבצע של 80 עם 25% הנחה?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "מהו מחיר המבצע של 120 עם 10% הנחה?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "צ'ק עיגול: 50% הנחה של 49.99 (חצי מ-49.99 הוא 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "קלט ריק: תיבת המחיר נותרה ריקה", "inputs": {"price": "", "pct": "25"}, "expect_state": "empty", "expect_text": "מצב: ריק"}, {"label": "ערך גדול מאוד: 50% הנחה מ-999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

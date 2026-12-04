@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">5.12%</div>
-        <div class="result-sentence" id="sentence">El rendimiento anual (TAE) es 5.12% para un tipo nominal del 5.00% anual compuesto 12 veces al año.</div>
+        <div class="result-sentence" id="sentence">El rendimiento anual (TAE) es 5.12% para una tasa nominal de 5.00% al año compuesto 12 veces al año.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,22 +129,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tu resultado, dibujado</h2>
       <p>Esta barra y esta tabla se dibujan a partir de los números que escribiste arriba. Cambia un número y cambian con él.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra que muestra la rentabilidad anual 5.12%">
+      <div class="bar" role="img" id="bar" aria-label="Barra que muestra el rendimiento anual 5.12%">
         <div class="seg-a" style="width:5.12%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">TAE: 5.12%</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Tipo nominal: 5.00%</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Tasa nominal: 5.00%</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte de tu suma</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Tipo nominal anual</td><td class="num">5.00%</td></tr>
+            <tr><td>Tasa anual nominal</td><td class="num">5.00%</td></tr>
             <tr><td>Veces compuesto al año</td><td class="num">12</td></tr>
             <tr><td>Rendimiento anual, TAE (tu resultado)</td><td class="num">5.12%</td></tr>
-            <tr><td>A cuánto crecen 100 en un año</td><td class="num">105.12</td></tr>
+            <tr><td>En qué se convierten 100 en un año</td><td class="num">105.12</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de dinero, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "interest-rate-apy", "chart": "bar-table", "tests": [{"label": "TAE de un tipo nominal del 5% con capitalización mensual", "inputs": {"rate": "5", "times": "12"}, "expect": "5.12%"}, {"label": "TAE de un tipo nominal del 6% con capitalización cuatro veces al año", "inputs": {"rate": "6", "times": "4"}, "expect": "6.14%"}, {"label": "La TAE de un tipo nominal del 10% con capitalización una vez al año es 10%", "inputs": {"rate": "10", "times": "1"}, "expect": "10.00%"}, {"label": "Entrada vacía: la casilla de tipo en blanco", "inputs": {"rate": "", "times": "12"}, "expect_state": "vacío", "expect_text": "Estado: vacío"}, {"label": "Valor muy grande: TAE de un tipo nominal del 100% capitalizado mensualmente", "inputs": {"rate": "100", "times": "12"}, "expect": "161.30%"}], "fields": ["rate", "times"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "interest-rate-apy", "chart": "bar-table", "tests": [{"label": "TAE de un tipo nominal del 5% con capitalización mensual", "inputs": {"rate": "5", "times": "12"}, "expect": "5.12%"}, {"label": "TAE de un tipo nominal del 6% con capitalización cuatro veces al año", "inputs": {"rate": "6", "times": "4"}, "expect": "6.14%"}, {"label": "La TAE de un tipo nominal del 10% con capitalización una vez al año es 10%", "inputs": {"rate": "10", "times": "1"}, "expect": "10.00%"}, {"label": "Entrada vacía: la casilla de tipo en blanco", "inputs": {"rate": "", "times": "12"}, "expect_state": "empty", "expect_text": "Estado: vacío"}, {"label": "Valor muy grande: TAE de un tipo nominal del 100% capitalizado mensualmente", "inputs": {"rate": "100", "times": "12"}, "expect": "161.30%"}], "fields": ["rate", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

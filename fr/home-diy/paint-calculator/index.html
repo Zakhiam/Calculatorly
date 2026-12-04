@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">7.33 litres</div>
-        <div class="result-sentence" id="sentence">Pour 40.00 m² avec 2.00 couches, il vous faut 7.33 litres de peinture, soit 2 pots de 5 litres.</div>
+        <div class="result-sentence" id="sentence">Pour 40.00 m² avec 2.00 couches dont vous avez besoin 7.33 litres de peinture, soit 2 boîtes de 5 litres.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -143,17 +143,17 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Peinture nécessaire : 7.33 litres</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Pots de 5 litres : 2</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Boîtes de 5 litres : 2</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Surface du mur</td><td class="num">40.00 m²</td></tr>
-            <tr><td>Couches</td><td class="num">2.00</td></tr>
+            <tr><td>Coats</td><td class="num">2.00</td></tr>
             <tr><td>Peinture pour une couche</td><td class="num">3.33 litres</td></tr>
             <tr><td>Peinture nécessaire (votre résultat)</td><td class="num">7.33 litres</td></tr>
-            <tr><td>pots de 5 litres nécessaires</td><td class="num">2</td></tr>
+            <tr><td>Boîtes de 5 litres nécessaires</td><td class="num">2</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Maison et bricolage, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "peinture", "chart": "bar-table", "tests": [{"label": "40 m², 2 couches, 12 m² par litre, 10 % de perte", "inputs": {"area": "40", "coats": "2", "coverage": "12", "waste": "10"}, "expect": "7.33 litres"}, {"label": "24 m², 1 couche, 12 m² par litre, sans perte", "inputs": {"area": "24", "coats": "1", "coverage": "12", "waste": "0"}, "expect": "2.00 litres"}, {"label": "100 m², 2 couches, 10 m² par litre, 10 % de perte", "inputs": {"area": "100", "coats": "2", "coverage": "10", "waste": "10"}, "expect": "22.00 litres"}, {"label": "Saisie vide : surface laissée vide", "inputs": {"area": "", "coats": "2", "coverage": "12", "waste": "10"}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Couverture nulle par litre", "inputs": {"area": "40", "coats": "2", "coverage": "0", "waste": "10"}, "expect_state": "zéro", "expect_text": "Impossible de diviser par zéro."}], "fields": ["surface", "couches", "couverture", "gaspillage"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "paint", "chart": "bar-table", "tests": [{"label": "40 m², 2 couches, 12 m² par litre, 10 % de perte", "inputs": {"area": "40", "coats": "2", "coverage": "12", "waste": "10"}, "expect": "7.33 litres"}, {"label": "24 m², 1 couche, 12 m² par litre, sans perte", "inputs": {"area": "24", "coats": "1", "coverage": "12", "waste": "0"}, "expect": "2.00 litres"}, {"label": "100 m², 2 couches, 10 m² par litre, 10 % de perte", "inputs": {"area": "100", "coats": "2", "coverage": "10", "waste": "10"}, "expect": "22.00 litres"}, {"label": "Saisie vide : surface laissée vide", "inputs": {"area": "", "coats": "2", "coverage": "12", "waste": "10"}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Couverture nulle par litre", "inputs": {"area": "40", "coats": "2", "coverage": "0", "waste": "10"}, "expect_state": "zero", "expect_text": "Impossible de diviser par zéro."}], "fields": ["area", "coats", "coverage", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

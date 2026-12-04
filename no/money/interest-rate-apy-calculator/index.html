@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">5.12%</div>
-        <div class="result-sentence" id="sentence">Den årlige avkastningen (APY) er 5.12% for en nominell rente på 5.00% i året sammensatt 12 ganger i året.</div>
+        <div class="result-sentence" id="sentence">Den årlige avkastningen (APY) er 5.12% for en nominell rente på 5.00% i året med rentes rente 12 ganger i året.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,20 +129,20 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser den årlige avkastningen 5.12 %">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser den årlige avkastningen 5.12%">
         <div class="seg-a" style="width:5.12%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">APY: 5.12 %</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Nominell rate: 5.00 %</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">APY: 5.12%</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Nominell pris: 5.00%</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">En del av summen din</th><th scope="col" class="num">Verdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Nominell årlig rate</td><td class="num">5.00%</td></tr>
-            <tr><td>Tider sammensatt et år</td><td class="num">12</td></tr>
+            <tr><td>Ganger renten legges til i året</td><td class="num">12</td></tr>
             <tr><td>Årlig avkastning, APY (resultatet ditt)</td><td class="num">5.12%</td></tr>
             <tr><td>Hva 100 vokser til på ett år</td><td class="num">105.12</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Money-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "rente-apy", "chart": "bar-bord", "tests": [{"label": "APY på 5 % nominell rente sammensatt månedlig", "inputs": {"rate": "5", "times": "12"}, "expect": "5.12%"}, {"label": "APY på 6 % nominell rente sammensatt fire ganger i året", "inputs": {"rate": "6", "times": "4"}, "expect": "6.14%"}, {"label": "APY på 10 % nominell rente sammensatt én gang i året er 10 %", "inputs": {"rate": "10", "times": "1"}, "expect": "10.00%"}, {"label": "Tomt inndata: satsboksen er tom", "inputs": {"rate": "", "times": "12"}, "expect_state": "tømme", "expect_text": "Tilstand: tom"}, {"label": "Svært stor verdi: APY på 100 % nominell rente sammensatt månedlig", "inputs": {"rate": "100", "times": "12"}, "expect": "161.30%"}], "fields": ["sats", "ganger"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "interest-rate-apy", "chart": "bar-bord", "tests": [{"label": "APY på 5 % nominell rente sammensatt månedlig", "inputs": {"rate": "5", "times": "12"}, "expect": "5.12%"}, {"label": "APY på 6 % nominell rente sammensatt fire ganger i året", "inputs": {"rate": "6", "times": "4"}, "expect": "6.14%"}, {"label": "APY på 10 % nominell rente sammensatt én gang i året er 10 %", "inputs": {"rate": "10", "times": "1"}, "expect": "10.00%"}, {"label": "Tomt inndata: satsboksen er tom", "inputs": {"rate": "", "times": "12"}, "expect_state": "empty", "expect_text": "Tilstand: tom"}, {"label": "Svært stor verdi: APY på 100 % nominell rente sammensatt månedlig", "inputs": {"rate": "100", "times": "12"}, "expect": "161.30%"}], "fields": ["rate", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

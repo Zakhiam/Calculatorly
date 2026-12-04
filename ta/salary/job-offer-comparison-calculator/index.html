@@ -104,8 +104,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>சரிபார்க்கப்பட்டது ✓</div>
         <div class="result-label">முடிவு</div>
-        <div class="result" id="result">வாய்ப்பு B $3,000.00-ஆல் சிறந்தது</div>
-        <div class="result-sentence" id="sentence">வாய்ப்பு A ஆண்டுக்கு $68,000.00 மதிப்பு மற்றும் வாய்ப்பு B ஆண்டுக்கு $71,000.00 மதிப்பு.</div>
+        <div class="result" id="result">வாய்ப்பு B சிறந்தது $3,000.00</div>
+        <div class="result-sentence" id="sentence">வாய்ப்பு A மதிப்பு $68,000.00 ஆண்டு மற்றும் வாய்ப்பு B மதிப்பு $71,000.00 ஆண்டு.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -163,7 +163,7 @@
             <tr><td>வாய்ப்பு B: சம்பளம்</td><td class="num">$58,000.00</td></tr>
             <tr><td>வாய்ப்பு B: போனஸ் + பலன்கள்</td><td class="num">$13,000.00</td></tr>
             <tr><td>வாய்ப்பு B மொத்தம்</td><td class="num">$71,000.00</td></tr>
-            <tr><td>வேறுபாடு</td><td class="num">$3,000.00</td></tr>
+            <tr><td>Difference</td><td class="num">$3,000.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -245,7 +245,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>இந்த கருவிக்கான திட்டம்:</strong> ஒரு பக்கம் மட்டும், சம்பளம் மற்றும் வரி மையத்தில், நூலகங்கள் இல்லாமல் மற்றும் சேவையகம் இல்லாமல் பகிரப்பட்ட வார்ப்புருவிலிருந்து கட்டப்பட்டது. சேவையகம் தேவைப்படும் பாதுகாப்பு உருப்படிகள் (உள்நுழைவு, தரவுத்தளம், கடவுச்சொல் விதிகள்) N/A — இது உள்நுழைவு இல்லாத மற்றும் சேமிக்கப்பட்ட தரவு இல்லாத நிலையான பக்கம்.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "job-offer-comparison", "chart": "bar-table", "tests": [{"label": "வாய்ப்பு A $68,000 எதிர் வாய்ப்பு B $71,000", "inputs": {"a_salary": "60000", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect": "வாய்ப்பு B $3,000.00-ஆல் சிறந்தது"}, {"label": "வாய்ப்பு A வெல்கிறது: $60,000-க்கு எதிராக $70,000", "inputs": {"a_salary": "70000", "a_bonus": "0", "a_benefits": "0", "b_salary": "60000", "b_bonus": "0", "b_benefits": "0"}, "expect": "வாய்ப்பு A $10,000.00-ஆல் சிறந்தது"}, {"label": "$50,000-இல் இரு வாய்ப்புகளும் சமம்", "inputs": {"a_salary": "50000", "a_bonus": "0", "a_benefits": "0", "b_salary": "45000", "b_bonus": "5000", "b_benefits": "0"}, "expect": "இரு வாய்ப்புகளும் சமம்: தலா $50,000.00."}, {"label": "காலி உள்ளீடு: சலுகை A சம்பளம் காலியாக விடப்பட்டது", "inputs": {"a_salary": "", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect_state": "காலி", "expect_text": "தூண்டுதல் செய்தி, முடிவு இல்லை, NaN இல்லை"}, {"label": "மிகப் பெரிய மதிப்பு: இரு வாய்ப்புகளும் ஒரு டிரில்லியனுக்கு அருகில்", "inputs": {"a_salary": "999999999999", "a_bonus": "0", "a_benefits": "0", "b_salary": "999999999998", "b_bonus": "0", "b_benefits": "0"}, "expect": "வாய்ப்பு A $1.00-ஆல் சிறந்தது"}], "fields": ["a_salary", "a_bonus", "a_benefits", "b_salary", "b_bonus", "b_benefits"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "job-offer-comparison", "chart": "bar-table", "tests": [{"label": "வாய்ப்பு A $68,000 எதிர் வாய்ப்பு B $71,000", "inputs": {"a_salary": "60000", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect": "வாய்ப்பு B சிறந்தது $3,000.00"}, {"label": "வாய்ப்பு A வெல்கிறது: $60,000-க்கு எதிராக $70,000", "inputs": {"a_salary": "70000", "a_bonus": "0", "a_benefits": "0", "b_salary": "60000", "b_bonus": "0", "b_benefits": "0"}, "expect": "வாய்ப்பு A சிறந்தது $10,000.00"}, {"label": "$50,000-இல் இரு வாய்ப்புகளும் சமம்", "inputs": {"a_salary": "50000", "a_bonus": "0", "a_benefits": "0", "b_salary": "45000", "b_bonus": "5000", "b_benefits": "0"}, "expect": "இரு வாய்ப்புகளும் சமம்: $50,000.00 ஒவ்வொன்றும்."}, {"label": "காலி உள்ளீடு: சலுகை A சம்பளம் காலியாக விடப்பட்டது", "inputs": {"a_salary": "", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect_state": "empty", "expect_text": "தூண்டுதல் செய்தி, முடிவு இல்லை, NaN இல்லை"}, {"label": "மிகப் பெரிய மதிப்பு: இரு வாய்ப்புகளும் ஒரு டிரில்லியனுக்கு அருகில்", "inputs": {"a_salary": "999999999999", "a_bonus": "0", "a_benefits": "0", "b_salary": "999999999998", "b_bonus": "0", "b_benefits": "0"}, "expect": "வாய்ப்பு A சிறந்தது $1.00"}], "fields": ["a_salary", "a_bonus", "a_benefits", "b_salary", "b_bonus", "b_benefits"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

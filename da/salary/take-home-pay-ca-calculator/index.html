@@ -145,8 +145,8 @@
             <tr><td>Bruttoløn</td><td class="num">C$70,000.00</td></tr>
             <tr><td>Føderal indkomstskat</td><td class="num">−C$8,242.73</td></tr>
             <tr><td>CPP</td><td class="num">−C$3,956.75</td></tr>
-            <tr><td>CPP2 (andet yderligere bidrag)</td><td class="num">−C$0.00</td></tr>
-            <tr><td>Employment Insurance (EI)</td><td class="num">−C$1,123.07</td></tr>
+            <tr><td>CPP2 (andet tillægsbidrag)</td><td class="num">−C$0.00</td></tr>
+            <tr><td>Arbejdsløshedsforsikring (EI)</td><td class="num">−C$1,123.07</td></tr>
             <tr><td>Nettoløn om året (dit resultat)</td><td class="num">C$56,677.45</td></tr>
             <tr><td>Nettoløn om måneden</td><td class="num">C$4,723.12</td></tr>
           </tbody>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Løn og skat-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "take-home-pay-ca", "chart": "bar-table", "tests": [{"label": "Nettoløn: C$70,000 i 2026", "inputs": {"salary": "70000"}, "expect": "C$56,677.45"}, {"label": "Nettoløn: C$40,000 i 2026", "inputs": {"salary": "40000"}, "expect": "C$33,879.53"}, {"label": "Nettoløn: C$150,000 i 2026 (CPP og EI ved deres lofter)", "inputs": {"salary": "150000"}, "expect": "C$117,775.23"}, {"label": "Tomt input: lønfeltet efterladt tomt", "inputs": {"salary": ""}, "expect_state": "tom", "expect_text": "Stat: tom"}, {"label": "Meget stor værdi: C$999,999,999,999 i 2026", "inputs": {"salary": "999999999999"}, "expect": "C$670,000,022,329.82"}], "fields": ["løn"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-ca", "chart": "bar-table", "tests": [{"label": "Nettoløn: C$70,000 i 2026", "inputs": {"salary": "70000"}, "expect": "C$56,677.45"}, {"label": "Nettoløn: C$40,000 i 2026", "inputs": {"salary": "40000"}, "expect": "C$33,879.53"}, {"label": "Nettoløn: C$150,000 i 2026 (CPP og EI ved deres lofter)", "inputs": {"salary": "150000"}, "expect": "C$117,775.23"}, {"label": "Tomt input: lønfeltet efterladt tomt", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Stat: tom"}, {"label": "Meget stor værdi: C$999,999,999,999 i 2026", "inputs": {"salary": "999999999999"}, "expect": "C$670,000,022,329.82"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

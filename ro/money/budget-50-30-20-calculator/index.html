@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificat ✓</div>
         <div class="result-label">Rezultat</div>
         <div class="result" id="result">Nevoi $2,000.00, Dorințe $1,200.00, Economii $800.00</div>
-        <div class="result-sentence" id="sentence">50% pentru nevoi, 30% pentru dorințe și 20% pentru economii, dintr-un venit de $4,000.00 pe lună după taxe.</div>
+        <div class="result-sentence" id="sentence">50% pentru nevoi, 30% pentru dorințe și 20% pentru economii, din $4,000.00 pe lună după impozit.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -222,7 +222,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Bani, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "bară", "tests": [{"label": "Venitul lunar $4,000 după impozit", "inputs": {"income": "4000"}, "expect": "Nevoi $2,000.00, Dorințe $1,200.00, Economii $800.00"}, {"label": "Venitul lunar $3,000 după impozit", "inputs": {"income": "3000"}, "expect": "Nevoi $1,500.00, Dorințe $900.00, Economii $600.00"}, {"label": "Venit zero: $0 pe lună", "inputs": {"income": "0"}, "expect": "Nevoi $0.00, Dorințe $0.00, Economii $0.00"}, {"label": "Intrare goală: caseta venitului lăsată goală", "inputs": {"income": ""}, "expect_state": "gol", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Venit foarte mare: $999,999,999,999 pe lună", "inputs": {"income": "999999999999"}, "expect": "Nevoi $499,999,999,999.50, Dorințe $299,999,999,999.70, Economii $199,999,999,999.80"}], "fields": ["venit"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "bară", "tests": [{"label": "Venitul lunar $4,000 după impozit", "inputs": {"income": "4000"}, "expect": "Nevoi $2,000.00, Dorințe $1,200.00, Economii $800.00"}, {"label": "Venitul lunar $3,000 după impozit", "inputs": {"income": "3000"}, "expect": "Nevoi $1,500.00, Dorințe $900.00, Economii $600.00"}, {"label": "Venit zero: $0 pe lună", "inputs": {"income": "0"}, "expect": "Nevoi $0.00, Dorințe $0.00, Economii $0.00"}, {"label": "Intrare goală: caseta venitului lăsată goală", "inputs": {"income": ""}, "expect_state": "empty", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Venit foarte mare: $999,999,999,999 pe lună", "inputs": {"income": "999999999999"}, "expect": "Nevoi $499,999,999,999.50, Dorințe $299,999,999,999.70, Economii $199,999,999,999.80"}], "fields": ["income"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

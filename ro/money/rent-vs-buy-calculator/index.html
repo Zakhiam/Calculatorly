@@ -100,8 +100,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificat ✓</div>
         <div class="result-label">Rezultat</div>
-        <div class="result" id="result">Închirierea este mai ieftină cu $34,604.63</div>
-        <div class="result-sentence" id="sentence">Cumpărarea costă $214,604.63 pe 10 ani; închirierea costă $180,000.00. Cele două totaluri se întâlnesc după aproximativ 23.63 ani.</div>
+        <div class="result" id="result">Chiria este mai ieftină cu $34,604.63</div>
+        <div class="result-sentence" id="sentence">Costurile de cumpărare $214,604.63 peste 10 ani; chiria costă $180,000.00. Cele două totaluri se întâlnesc după aproximativ 23.63 ani.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Rezultatul tău, desenat</h2>
       <p>Această bară și acest tabel sunt desenate din numerele pe care le-ai tastat de mai sus. Schimbă un număr și se schimbă odată cu el.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bară care arată totalul mai ieftin $180,000.00 față de totalul cel mai scump $214,604.63">
+      <div class="bar" role="img" id="bar" aria-label="Bară care arată totalul mai ieftin $180,000.00 față de cel mai scump total $214,604.63">
         <div class="seg-a" style="width:83.88%"></div>
         <div class="seg-b"></div>
       </div>
@@ -156,7 +156,7 @@
             <tr><td>Rata lunară a ipotecii (durată de 30 de ani)</td><td class="num">$1,288.37</td></tr>
             <tr><td>Costul total al cumpărării pe 10 ani</td><td class="num">$214,604.63</td></tr>
             <tr><td>Costul total al chiriei pe 10 ani</td><td class="num">$180,000.00</td></tr>
-            <tr><td>Diferență</td><td class="num">$34,604.63</td></tr>
+            <tr><td>Difference</td><td class="num">$34,604.63</td></tr>
             <tr><td>Anul de echilibru</td><td class="num">Aproximativ 23.63 ani</td></tr>
           </tbody>
         </table>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Bani, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "bară", "tests": [{"label": "Chirie $1,500, locuință $300,000, avans $60,000, 5%, 10 ani", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "Închirierea este mai ieftină cu $34,604.63"}, {"label": "Chirie $2,500, locuință $200,000, avans $40,000, 4%, 20 ani", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "Cumpărarea este mai ieftină cu $376,672.53"}, {"label": "Chirie $1,200, locuință $150,000, avans $30,000, 6%, 5 ani", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "Închirierea este mai ieftină cu $1,167.64"}, {"label": "Intrare goală: caseta chiriei lăsată goală", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "gol", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Valori foarte mari: chiria $50,000, locuința $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "Închirierea este mai ieftină cu $71,528,875,809.17"}], "fields": ["chirie", "price", "avans", "rată", "years"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "bară", "tests": [{"label": "Chirie $1,500, locuință $300,000, avans $60,000, 5%, 10 ani", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "Chiria este mai ieftină cu $34,604.63"}, {"label": "Chirie $2,500, locuință $200,000, avans $40,000, 4%, 20 ani", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "Cumpărarea este mai ieftină cu $376,672.53"}, {"label": "Chirie $1,200, locuință $150,000, avans $30,000, 6%, 5 ani", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "Chiria este mai ieftină cu $1,167.64"}, {"label": "Intrare goală: caseta chiriei lăsată goală", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "empty", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Valori foarte mari: chiria $50,000, locuința $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "Chiria este mai ieftină cu $71,528,875,809.17"}], "fields": ["rent", "price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

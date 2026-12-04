@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">120.00</div>
-        <div class="result-sentence" id="sentence">ราคาพร้อม VAT คือ 120.00: VAT 20.00 ที่ 20.00% จาก 100.00</div>
+        <div class="result-sentence" id="sentence">ราคารวม VAT คือ 120.00: VAT 20.00 ที่ 20.00% จาก 100.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>ผลลัพธ์ของคุณ วาดไว้</h2>
       <p>แถบและตารางนี้วาดจากตัวเลขที่คุณกรอกด้านบน เปลี่ยนตัวเลขแล้วมันจะเปลี่ยนตาม</p>
-      <div class="bar" role="img" id="bar" aria-label="แถบแสดง VAT 20.00 จากราคารวม 120.00">
+      <div class="bar" role="img" id="bar" aria-label="แถบแสดง VAT 20.00 จากราคาสูงสุด 120.00">
         <div class="seg-a" style="width:16.67%"></div>
         <div class="seg-b"></div>
       </div>
@@ -147,7 +147,7 @@
           <tbody id="break-body">
             <tr><td>ราคาสุทธิ (ไม่รวม VAT)</td><td class="num">100.00</td></tr>
             <tr><td>VAT ที่ 20.00%</td><td class="num">20.00</td></tr>
-            <tr><td>ราคารวม (พร้อม VAT)</td><td class="num">120.00</td></tr>
+            <tr><td>ราคารวม (รวม VAT)</td><td class="num">120.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมการเงิน สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-table", "tests": [{"label": "บวก VAT 20% ให้กับ 100", "inputs": {"price": "100", "rate": "20", "mode": "บวก"}, "expect": "120.00"}, {"label": "ถอด VAT 20% ออกจาก 120", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "บวก VAT 5% ให้กับ 50", "inputs": {"price": "50", "rate": "5", "mode": "บวก"}, "expect": "52.50"}, {"label": "ข้อมูลว่าง: ช่องราคาปล่อยว่างไว้", "inputs": {"price": "", "rate": "20", "mode": "บวก"}, "expect_state": "ว่างเปล่า", "expect_text": "รัฐ: ว่าง"}, {"label": "ค่าที่ใหญ่มาก: บวก VAT 20% ให้ 999,999,999,999", "inputs": {"price": "999999999999", "rate": "20", "mode": "บวก"}, "expect": "1,199,999,999,998.80"}], "fields": ["ราคา", "อัตรา", "mode"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-table", "tests": [{"label": "บวก VAT 20% ให้กับ 100", "inputs": {"price": "100", "rate": "20", "mode": "add"}, "expect": "120.00"}, {"label": "ถอด VAT 20% ออกจาก 120", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "บวก VAT 5% ให้กับ 50", "inputs": {"price": "50", "rate": "5", "mode": "add"}, "expect": "52.50"}, {"label": "ข้อมูลว่าง: ช่องราคาปล่อยว่างไว้", "inputs": {"price": "", "rate": "20", "mode": "add"}, "expect_state": "empty", "expect_text": "รัฐ: ว่าง"}, {"label": "ค่าที่ใหญ่มาก: บวก VAT 20% ให้ 999,999,999,999", "inputs": {"price": "999999999999", "rate": "20", "mode": "add"}, "expect": "1,199,999,999,998.80"}], "fields": ["price", "rate", "mode"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

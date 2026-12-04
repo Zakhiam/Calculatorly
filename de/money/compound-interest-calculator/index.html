@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">1,647.01</div>
-        <div class="result-sentence" id="sentence">1,000.00 wachsen in 10 Jahren bei 5.00% pro Jahr, 12-mal im Jahr verzinst, auf 1,647.01, in Ihrer eigenen Währung.</div>
+        <div class="result-sentence" id="sentence">1,000.00 wächst auf 1,647.01 in 10 Jahre zu 5.00% pro Jahr, verzinst 12 mal pro Jahr, in Ihrer eigenen Währung.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die erwirtschafteten Zinsen 647.01 vom Endwert 1,647.01">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt verdiente Zinsen 647.01 vom Zukunftswert 1,647.01">
         <div class="seg-a" style="width:39.28%"></div>
         <div class="seg-b"></div>
       </div>
@@ -151,8 +151,8 @@
           <tbody id="break-body">
             <tr><td>Startbetrag</td><td class="num">1,000.00</td></tr>
             <tr><td>Verdiente Zinsen</td><td class="num">647.01</td></tr>
-            <tr><td>Endwert (Ihr Ergebnis)</td><td class="num">1,647.01</td></tr>
-            <tr><td>Effektiver Jahreszins</td><td class="num">5.12%</td></tr>
+            <tr><td>Zukunftswert (Ihr Ergebnis)</td><td class="num">1,647.01</td></tr>
+            <tr><td>Effektiver Jahressatz</td><td class="num">5.12%</td></tr>
           </tbody>
         </table>
       </div>
@@ -194,6 +194,9 @@
         <li><a href="/de/money/simple-interest-calculator/">Einfache-Zinsen-Rechner<span class="d">Berechnen Sie einfache Zinsen auf eine Summe über die Zeit.</span><span class="u mono">calculatorly.online/money/simple-interest-calculator/</span></a></li>
         <li><a href="/de/money/savings-goal-calculator/">Sparziel-Rechner<span class="d">Berechnen Sie, wie viel Sie jeden Monat sparen müssen, um ein Ziel zu erreichen.</span><span class="u mono">calculatorly.online/money/savings-goal-calculator/</span></a></li>
         <li><a href="/de/money/retirement-calculator/">Renten-Rechner<span class="d">Berechnen Sie, wie viel Ihre Altersvorsorge wert sein könnte.</span><span class="u mono">calculatorly.online/money/retirement-calculator/</span></a></li>
+        <li><a href="/de/money/iul-compound-interest-calculator/">IUL-Zinseszins-Rechner<span class="d">Stellen Sie die Indexgutschrift mit Obergrenze, Untergrenze und Beteiligungsquote dar.</span><span class="u mono">calculatorly.online/money/iul-compound-interest-calculator/</span></a></li>
+        <li><a href="/de/money/reverse-compound-interest-calculator/">Umgekehrter Zinseszins-Rechner<span class="d">Lösen Sie nach dem Startbetrag, dem Satz oder der Zeit auf, die ein Ziel braucht.</span><span class="u mono">calculatorly.online/money/reverse-compound-interest-calculator/</span></a></li>
+        <li><a href="/de/money/compound-interest-with-withdrawals-calculator/">Zinseszins-Rechner mit Entnahmen<span class="d">Wachstum, während Sie in jeder Periode Geld entnehmen.</span><span class="u mono">calculatorly.online/money/compound-interest-with-withdrawals-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -234,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Geld“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-table", "tests": [{"label": "1,000 bei 5% für 10 Jahre, monatlich verzinst", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "5,000 bei 4% für 20 Jahre, einmal im Jahr verzinst", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Null Zinsen: 2,000 zu 0% über 5 Jahre bleiben 2,000", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Leere Eingabe: das Feld für den Startbetrag leer gelassen", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "leer", "expect_text": "Bundesstaat: leer"}, {"label": "Sehr großer Wert: 999,999,999,999 zu 5% über 10 Jahre, monatlich", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["principal", "rate", "Jahre", "mal"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-table", "tests": [{"label": "1,000 bei 5% für 10 Jahre, monatlich verzinst", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "5,000 bei 4% für 20 Jahre, einmal im Jahr verzinst", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Null Zinsen: 2,000 zu 0% über 5 Jahre bleiben 2,000", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Leere Eingabe: das Feld für den Startbetrag leer gelassen", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "empty", "expect_text": "Bundesstaat: leer"}, {"label": "Sehr großer Wert: 999,999,999,999 zu 5% über 10 Jahre, monatlich", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["principal", "rate", "years", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

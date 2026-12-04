@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">48.0400 ~ 51.9600</div>
-        <div class="result-sentence" id="sentence">95% 신뢰도에서 실제 평균은 48.0400에서 51.9600 사이에 있습니다.</div>
+        <div class="result-sentence" id="sentence">와 95% 신뢰도, 실제 평균은 다음 사이에 있습니다. 48.0400 그리고 51.9600.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -143,7 +143,7 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">오차 한계: 1.9600</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">오류 한계: 1.9600</span></span>
         <span><span class="swatch b"></span><span id="legend-b">평균의 몫으로서의 마진</span></span>
       </div>
       <div class="table-scroll">
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 수학 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "신뢰구간", "chart": "신뢰구간", "tests": [{"label": "평균 50, 표준편차 5, 표본 25, 95%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "95"}, "expect": "48.0400 ~ 51.9600"}, {"label": "평균 100, 표준편차 10, 표본 100, 95%", "inputs": {"m": "100", "s": "10", "n": "100", "conf": "95"}, "expect": "98.0400~101.9600"}, {"label": "평균 50, 표준편차 5, 표본 25, 99%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "99"}, "expect": "47.4240 ~ 52.5760"}, {"label": "평균 20, 표준편차 2, 표본 16, 90%", "inputs": {"m": "20", "s": "2", "n": "16", "conf": "90"}, "expect": "19.1775~20.8225"}, {"label": "너무 작음: 표본 크기가 1입니다.", "inputs": {"m": "50", "s": "5", "n": "1", "conf": "95"}, "expect_state": "오류", "expect_text": "명확한 메시지: 표본 크기는 2 이상이어야 합니다."}], "fields": ["엠", "초", "엔", "conf"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "confidence-interval", "chart": "신뢰구간", "tests": [{"label": "평균 50, 표준편차 5, 표본 25, 95%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "95"}, "expect": "48.0400 ~ 51.9600"}, {"label": "평균 100, 표준편차 10, 표본 100, 95%", "inputs": {"m": "100", "s": "10", "n": "100", "conf": "95"}, "expect": "98.0400 ~ 101.9600"}, {"label": "평균 50, 표준편차 5, 표본 25, 99%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "99"}, "expect": "47.4240 ~ 52.5760"}, {"label": "평균 20, 표준편차 2, 표본 16, 90%", "inputs": {"m": "20", "s": "2", "n": "16", "conf": "90"}, "expect": "19.1775 ~ 20.8225"}, {"label": "너무 작음: 표본 크기가 1입니다.", "inputs": {"m": "50", "s": "5", "n": "1", "conf": "95"}, "expect_state": "error", "expect_text": "명확한 메시지: 표본 크기는 2 이상이어야 합니다."}], "fields": ["m", "s", "n", "conf"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

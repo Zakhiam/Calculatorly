@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>తనిఖీ చేయబడింది ✓</div>
         <div class="result-label">ఫలితం</div>
-        <div class="result" id="result">దశాంశంలో 255 = బైనరీలో 11111111, అక్టల్‌లో 377, హెక్సాడెసిమల్‌లో FF</div>
-        <div class="result-sentence" id="sentence">దశాంశంలో 255 అంటే బైనరీలో 11111111, అక్టల్‌లో 377 మరియు హెక్సాడెసిమల్‌లో FF.</div>
+        <div class="result" id="result">255 దశాంశంలో = 11111111 బైనరీలో, 377 అక్టల్‌లో, FF హెక్సాడెసిమల్‌లో</div>
+        <div class="result-sentence" id="sentence">255 లో decimal అంటే 11111111 బైనరీలో, 377 అక్టల్‌లో, FF hexadecimalలో.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,22 +130,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>మీ ఫలితం, గీయబడింది</h2>
       <p>ఈ బార్, పట్టిక మీరు పైన టైప్ చేసిన సంఖ్యల నుంచి గీయబడ్డాయి. సంఖ్యను మార్చండి, అవి దానితో మారుతాయి.</p>
-      <div class="bar" role="img" id="bar" aria-label="బైనరీ రూపంలో 1 bits వాటాను చూపే బార్">
+      <div class="bar" role="img" id="bar" aria-label="binary రూపంలో 1 bits వాటాను చూపే బార్">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">binary రూపంలో ఒకట్లు: 8 bitsలో 8</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">binary రూపంలో ఒకట్లు: 8 యొక్క 8 bits</span></span>
         <span><span class="swatch b"></span><span id="legend-b">binary రూపంలో 1 bits వాటా</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">మీ మొత్తంలో భాగం</th><th scope="col" class="num">విలువ</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>బైనరీ</td><td class="num">11111111</td></tr>
+            <tr><td>Binary</td><td class="num">11111111</td></tr>
             <tr><td>Octal</td><td class="num">377</td></tr>
-            <tr><td>దశాంశం</td><td class="num">255</td></tr>
-            <tr><td>హెక్సాడెసిమల్</td><td class="num">FF</td></tr>
+            <tr><td>Decimal</td><td class="num">255</td></tr>
+            <tr><td>Hexadecimal</td><td class="num">FF</td></tr>
             <tr><td>1 bits సంఖ్య</td><td class="num">8</td></tr>
           </tbody>
         </table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>ఈ టూల్ కోసం ప్రణాళిక:</strong> ఒక పేజీ మాత్రమే, Math hubలో, లైబ్రరీలు లేకుండా, సర్వర్ లేకుండా భాగస్వామ్య టెంప్లేట్ నుంచి నిర్మించబడింది. సర్వర్ అవసరమైన భద్రతా అంశాలు (login, database, password నియమాలు) N/A — ఇది లాగిన్ లేకుండా, నిల్వ చేసిన డేటా లేకుండా static పేజీ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "255 దశాంశంలో", "inputs": {"val": "255", "frm": "10"}, "expect": "దశాంశంలో 255 = బైనరీలో 11111111, అక్టల్‌లో 377, హెక్సాడెసిమల్‌లో FF"}, {"label": "1010 బైనరీలో", "inputs": {"val": "1010", "frm": "2"}, "expect": "దశాంశంలో 10 = బైనరీలో 1010, అక్టల్‌లో 12, హెక్సాడెసిమల్‌లో A"}, {"label": "hexadecimalలో FF", "inputs": {"val": "FF", "frm": "16"}, "expect": "దశాంశంలో 255 = బైనరీలో 11111111, అక్టల్‌లో 377, హెక్సాడెసిమల్‌లో FF"}, {"label": "17 అక్టల్‌లో", "inputs": {"val": "17", "frm": "8"}, "expect": "దశాంశంలో 15 = బైనరీలో 1111, అక్టల్‌లో 17, హెక్సాడెసిమల్‌లో F"}, {"label": "బైనరీ కాదు: 102లో 2 ఉంది, బైనరీ అనుమతించదు", "inputs": {"val": "102", "frm": "2"}, "expect_state": "error", "expect_text": "స్పష్టమైన సందేశం: బైనరీ అంకెలు 0, 1 మాత్రమే"}], "fields": ["val", "frm"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "255 దశాంశంలో", "inputs": {"val": "255", "frm": "10"}, "expect": "255 దశాంశంలో = 11111111 బైనరీలో, 377 అక్టల్‌లో, FF హెక్సాడెసిమల్‌లో"}, {"label": "1010 బైనరీలో", "inputs": {"val": "1010", "frm": "2"}, "expect": "10 దశాంశంలో = 1010 బైనరీలో, 12 అక్టల్‌లో, A హెక్సాడెసిమల్‌లో"}, {"label": "hexadecimalలో FF", "inputs": {"val": "FF", "frm": "16"}, "expect": "255 దశాంశంలో = 11111111 బైనరీలో, 377 అక్టల్‌లో, FF హెక్సాడెసిమల్‌లో"}, {"label": "17 అక్టల్‌లో", "inputs": {"val": "17", "frm": "8"}, "expect": "15 దశాంశంలో = 1111 బైనరీలో, 17 అక్టల్‌లో, F హెక్సాడెసిమల్‌లో"}, {"label": "బైనరీ కాదు: 102లో 2 ఉంది, బైనరీ అనుమతించదు", "inputs": {"val": "102", "frm": "2"}, "expect_state": "error", "expect_text": "స్పష్టమైన సందేశం: బైనరీ అంకెలు 0, 1 మాత్రమే"}], "fields": ["val", "frm"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

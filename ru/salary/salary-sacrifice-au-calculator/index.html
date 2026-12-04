@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">A$3,200.00</div>
-        <div class="result-sentence" id="sentence">Отказ от A$10,000.00 экономит A$3,200.00 налога; зарплата на руки падает до A$70,680.00, а A$8,500.00 идёт в суперфонд.</div>
+        <div class="result-sentence" id="sentence">Отказ A$10,000.00 экономит A$3,200.00 налога; зарплата на руки падает до A$70,680.00 и A$8,500.00 идёт в суперфонд.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,7 +134,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ваш результат, нарисованный</h2>
       <p>Эта полоса и таблица нарисованы из введённых вами чисел выше. Измените число, и они изменятся вместе с ним.</p>
-      <div class="bar" role="img" id="bar" aria-label="Полоса показывает сэкономленный налог из суммы отказа">
+      <div class="bar" role="img" id="bar" aria-label="Полоса показывает сэкономленный налог из отказанной суммы">
         <div class="seg-a" style="width:32%"></div>
         <div class="seg-b"></div>
       </div>
@@ -146,12 +146,12 @@
         <table>
           <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Налог с полной зарплаты</td><td class="num">A$22,520.00</td></tr>
+            <tr><td>Налог на всю зарплату</td><td class="num">A$22,520.00</td></tr>
             <tr><td>Налог после отказа</td><td class="num">A$19,320.00</td></tr>
             <tr><td>Сэкономленный налог (ваш результат)</td><td class="num">A$3,200.00</td></tr>
             <tr><td>Зарплата на руки до</td><td class="num">A$77,480.00</td></tr>
             <tr><td>Зарплата на руки после</td><td class="num">A$70,680.00</td></tr>
-            <tr><td>Сумма в супераннуацию (после налога фонда 15%)</td><td class="num">A$8,500.00</td></tr>
+            <tr><td>Сумма в суперфонд (после налога фонда 15%)</td><td class="num">A$8,500.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Зарплата и налоги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-au", "chart": "bar-table", "tests": [{"label": "Зарплата A$100,000, отказ A$10,000", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "Зарплата A$60,000, отказ A$5,000", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "Зарплата A$45,000, отказ A$5,000", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "Пустой ввод: сумма отказа не заполнена", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большая сумма: зарплата A$999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-au", "chart": "bar-table", "tests": [{"label": "Зарплата A$100,000, отказ A$10,000", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "Зарплата A$60,000, отказ A$5,000", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "Зарплата A$45,000, отказ A$5,000", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "Пустой ввод: сумма отказа не заполнена", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большая сумма: зарплата A$999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

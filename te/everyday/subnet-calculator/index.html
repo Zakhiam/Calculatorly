@@ -129,13 +129,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>మీ ఫలితం, గీయబడింది</h2>
       <p>ఈ బార్, పట్టిక మీరు పైన టైప్ చేసిన సంఖ్యల నుంచి గీయబడ్డాయి. సంఖ్యను మార్చండి, అవి దానితో మారుతాయి.</p>
-      <div class="bar" role="img" id="bar" aria-label="32 bitsలో ప్రిఫిక్స్ పొడవును చూపే బార్">
+      <div class="bar" role="img" id="bar" aria-label="32 bitsలో prefix పొడవును చూపే బార్">
         <div class="seg-a" style="width:75%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Network: 192.168.1.0</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">బ్రాడ్‌కాస్ట్: 192.168.1.255</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Broadcast: 192.168.1.255</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -144,7 +144,7 @@
             <tr><td>ఇచ్చిన చిరునామా</td><td class="num">192.168.1.10</td></tr>
             <tr><td>Subnet mask</td><td class="num">255.255.255.0</td></tr>
             <tr><td>Network చిరునామా (మీ ఫలితం)</td><td class="num">192.168.1.0/24</td></tr>
-            <tr><td>బ్రాడ్‌కాస్ట్ చిరునామా</td><td class="num">192.168.1.255</td></tr>
+            <tr><td>Broadcast చిరునామా</td><td class="num">192.168.1.255</td></tr>
             <tr><td>మొదటి ఉపయోగించదగిన host</td><td class="num">192.168.1.1</td></tr>
             <tr><td>చివరి ఉపయోగించదగిన host</td><td class="num">192.168.1.254</td></tr>
             <tr><td>ఉపయోగించదగిన hosts</td><td class="num">254</td></tr>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>ఈ టూల్ కోసం ప్రణాళిక:</strong> ఒక పేజీ మాత్రమే, Everyday hubలో, లైబ్రరీలు లేకుండా, సర్వర్ లేకుండా భాగస్వామ్య టెంప్లేట్ నుంచి నిర్మించబడింది. సర్వర్ అవసరమైన భద్రతా అంశాలు (login, database, password నియమాలు) N/A — ఇది లాగిన్ లేకుండా, నిల్వ చేసిన డేటా లేకుండా static పేజీ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "subnet", "chart": "bar-table", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "ఖాళీ ఇన్‌పుట్: చిరునామా ఖాళీగా వదిలేయబడింది", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "empty", "expect_text": "Prompt సందేశం, ఫలితం లేదు, NaN లేదు"}, {"label": "చెల్లని చిరునామా: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "చెల్లనిది", "expect_text": "అది చెల్లుబాటు అయ్యే IPv4 చిరునామా కాదు."}], "fields": ["ip", "prefix"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "subnet", "chart": "bar-table", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "ఖాళీ ఇన్‌పుట్: చిరునామా ఖాళీగా వదిలేయబడింది", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "empty", "expect_text": "Prompt సందేశం, ఫలితం లేదు, NaN లేదు"}, {"label": "చెల్లని చిరునామా: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "invalid", "expect_text": "అది చెల్లుబాటు అయ్యే IPv4 చిరునామా కాదు."}], "fields": ["ip", "prefix"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

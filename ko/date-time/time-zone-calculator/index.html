@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">09:00</div>
-        <div class="result-sentence" id="sentence">유럽/런던의 2026년 11월 11일 14:00는 미국/뉴욕의 2026년 11월 11일 09:00입니다(5시간 늦음).</div>
+        <div class="result-sentence" id="sentence">14:00 에 11 Nov 2026 안으로 Europe/London 이다 09:00 에 11 Nov 2026 안으로 America/New_York (5 hours behind).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -143,17 +143,17 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">America/New_York 시간: 09:00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">시간 America/New_York: 09:00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">새로운 구역의 시간</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>날짜</td><td class="num">2026년 11월 11일</td></tr>
-            <tr><td>유럽/런던 시간</td><td class="num">14:00</td></tr>
-            <tr><td>미국 시간/New_York</td><td class="num">09:00</td></tr>
-            <tr><td>차이</td><td class="num">5시간 뒤</td></tr>
+            <tr><td>Date</td><td class="num">11 Nov 2026</td></tr>
+            <tr><td>시간 Europe/London</td><td class="num">14:00</td></tr>
+            <tr><td>시간 America/New_York</td><td class="num">09:00</td></tr>
+            <tr><td>Difference</td><td class="num">5 hours behind</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 날짜 및 시간 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "시간대", "chart": "시간대", "tests": [{"label": "2026년 11월 11일 런던 14:00 → 뉴욕", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "유럽/런던", "to": "미국/New_York"}, "expect": "09:00"}, {"label": "2026년 6월 11일 런던 14:00 → 뉴욕", "inputs": {"date": "2026-06-11", "time": "14:00", "frm": "유럽/런던", "to": "미국/New_York"}, "expect": "09:00"}, {"label": "2026년 11월 11일 도쿄 14:00 → 런던", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "아시아/도쿄", "to": "유럽/런던"}, "expect": "05:00"}, {"label": "2026년 1월 15일 시드니 12:00 → 로스앤젤레스", "inputs": {"date": "2026-01-15", "time": "12:00", "frm": "호주/시드니", "to": "아메리카/로스앤젤레스"}, "expect": "17:00"}, {"label": "잘못된 시간: 25:00은 시간이 아닙니다.", "inputs": {"date": "2026-11-11", "time": "25:00", "frm": "유럽/런던", "to": "미국/New_York"}, "expect_state": "오류", "expect_text": "명확한 메시지: 시간은 HH:MM, 00-23시여야 합니다."}], "fields": ["날짜", "시간", "프롬", "에"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time-zone", "chart": "시간대", "tests": [{"label": "2026년 11월 11일 런던 14:00 → 뉴욕", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "2026년 6월 11일 런던 14:00 → 뉴욕", "inputs": {"date": "2026-06-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "2026년 11월 11일 도쿄 14:00 → 런던", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Asia/Tokyo", "to": "Europe/London"}, "expect": "05:00"}, {"label": "2026년 1월 15일 시드니 12:00 → 로스앤젤레스", "inputs": {"date": "2026-01-15", "time": "12:00", "frm": "Australia/Sydney", "to": "America/Los_Angeles"}, "expect": "17:00"}, {"label": "잘못된 시간: 25:00은 시간이 아닙니다.", "inputs": {"date": "2026-11-11", "time": "25:00", "frm": "Europe/London", "to": "America/New_York"}, "expect_state": "error", "expect_text": "명확한 메시지: 시간은 HH:MM, 00-23시여야 합니다."}], "fields": ["date", "time", "frm", "to"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

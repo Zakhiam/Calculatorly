@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">$13,846.15</div>
-        <div class="result-sentence" id="sentence">ہفتہ وار ادائیگی $1,153.85 کے لئے 12.00 ہفتوں کے لئے 100.00% پر چھٹی کے لئے $13,846.15 دیتا ہے۔</div>
+        <div class="result-sentence" id="sentence">ہفتہ وار تنخواہ $1,153.85 کے لیے 12.00 ہفتوں میں 100.00% دیتا ہے۔ $13,846.15 چھٹی کے لیے</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، تنخواہ اور ٹیکس کے مرکز میں، مشترکہ ٹیمپلیٹ سے بنایا گیا ہے جس میں کوئی لائبریری اور کوئی سرور نہیں ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "والدین کی چھٹی کی تنخواہ", "chart": "بار ٹیبل", "tests": [{"label": "$60,000 تنخواہ، 100% پر 12 ہفتے", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "$52,000 تنخواہ، 50% پر 10 ہفتے", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "$78,000 تنخواہ، 80% پر 26 ہفتے", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "خالی ان پٹ: ہفتے خالی رہ گئے۔", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "خالی", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "ادائیگی کی شرح 100% سے زیادہ", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "رینج", "expect_text": "تنخواہ کی شرح 100% سے زیادہ نہیں ہو سکتی۔"}], "fields": ["تنخواہ", "ہفتے", "pay_rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "بار ٹیبل", "tests": [{"label": "$60,000 تنخواہ، 100% پر 12 ہفتے", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "$52,000 تنخواہ، 50% پر 10 ہفتے", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "$78,000 تنخواہ، 80% پر 26 ہفتے", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "خالی ان پٹ: ہفتے خالی رہ گئے۔", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "empty", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "ادائیگی کی شرح 100% سے زیادہ", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "range", "expect_text": "تنخواہ کی شرح 100% سے زیادہ نہیں ہو سکتی۔"}], "fields": ["salary", "weeks", "pay_rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

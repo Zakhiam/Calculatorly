@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sprawdzone ✓</div>
         <div class="result-label">Wynik</div>
         <div class="result" id="result">Wynajem jest tańszy o $34,604.63</div>
-        <div class="result-sentence" id="sentence">Kupno kosztuje $214,604.63 przez 10 lat; wynajem kosztuje $180,000.00. Obie sumy spotykają się po około 23.63 roku.</div>
+        <div class="result-sentence" id="sentence">Koszty zakupu $214,604.63 przez 10 lat; wynajem kosztuje $180,000.00. Dwie sumy spotykają się po około 23.63 lat.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -153,11 +153,11 @@
         <table>
           <thead><tr><th scope="col">Część Twojej sumy</th><th scope="col" class="num">Wartość</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Miesięczna rata kredytu hipotecznego (okres 30 lat)</td><td class="num">$1,288.37</td></tr>
+            <tr><td>Miesięczna rata kredytu hipotecznego (30-letni termin)</td><td class="num">$1,288.37</td></tr>
             <tr><td>Całkowity koszt zakupu przez 10 lat</td><td class="num">$214,604.63</td></tr>
             <tr><td>Całkowity koszt wynajmu przez 10 lat</td><td class="num">$180,000.00</td></tr>
-            <tr><td>Różnica</td><td class="num">$34,604.63</td></tr>
-            <tr><td>Rok, w którym koszty się wyrównają</td><td class="num">Około 23.63 roku</td></tr>
+            <tr><td>Difference</td><td class="num">$34,604.63</td></tr>
+            <tr><td>Rok opłacalności</td><td class="num">Około 23.63 lat</td></tr>
           </tbody>
         </table>
       </div>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan tego narzędzia:</strong> tylko jedna strona, w dziale Pieniądze, zbudowana ze wspólnego szablonu bez bibliotek i bez serwera. Elementy bezpieczeństwa wymagające serwera (logowanie, baza danych, zasady haseł) nie dotyczą — to statyczna strona bez logowania i bez przechowywanych danych.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "pasek", "tests": [{"label": "Czynsz $1,500, dom $300,000, wkład własny $60,000, 5%, 10 lat", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "Wynajem jest tańszy o $34,604.63"}, {"label": "Czynsz $2,500, dom $200,000, wkład własny $40,000, 4%, 20 lat", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "Kupno jest tańsze o $376,672.53"}, {"label": "Czynsz $1,200, dom $150,000, wkład własny $30,000, 6%, 5 lat", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "Wynajem jest tańszy o $1,167.64"}, {"label": "Puste dane: pole czynszu pozostawione puste", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "empty", "expect_text": "Komunikat zachęty, brak wyniku, brak NaN"}, {"label": "Bardzo duże wartości: czynsz $50,000, dom $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "Wynajem jest tańszy o $71,528,875,809.17"}], "fields": ["rent", "price", "deposit", "rate", "years"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "pasek", "tests": [{"label": "Czynsz $1,500, dom $300,000, wkład własny $60,000, 5%, 10 lat", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "Wynajem jest tańszy o $34,604.63"}, {"label": "Czynsz $2,500, dom $200,000, wkład własny $40,000, 4%, 20 lat", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "Zakup jest tańszy o $376,672.53"}, {"label": "Czynsz $1,200, dom $150,000, wkład własny $30,000, 6%, 5 lat", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "Wynajem jest tańszy o $1,167.64"}, {"label": "Puste dane: pole czynszu pozostawione puste", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "empty", "expect_text": "Komunikat zachęty, brak wyniku, brak NaN"}, {"label": "Bardzo duże wartości: czynsz $50,000, dom $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "Wynajem jest tańszy o $71,528,875,809.17"}], "fields": ["rent", "price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

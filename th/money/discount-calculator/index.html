@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">60.00</div>
-        <div class="result-sentence" id="sentence">ราคาขายคือ 60.00 หลังจากประหยัด 20.00 (ลด 25.00% จากราคา 80.00)</div>
+        <div class="result-sentence" id="sentence">ราคาขายคือ 60.00 หลังออม 20.00 (25.00% จากราคาของ 80.00).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>ผลลัพธ์ของคุณ วาดไว้</h2>
       <p>แถบและตารางนี้วาดจากตัวเลขที่คุณกรอกด้านบน เปลี่ยนตัวเลขแล้วมันจะเปลี่ยนตาม</p>
-      <div class="bar" role="img" id="bar" aria-label="แถบแสดงราคาขาย 60.00 จากราคาเต็ม 80.00">
+      <div class="bar" role="img" id="bar" aria-label="แถบแสดงราคาขาย 60.00 จากมูลค่าในอนาคต 80.00">
         <div class="seg-a" style="width:75%"></div>
         <div class="seg-b"></div>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมการเงิน สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ส่วนลด", "chart": "bar-table", "tests": [{"label": "ราคาขายของ 80 ที่ลด 25% คือเท่าใด?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "ราคาขายของ 120 ที่ลด 10% คือเท่าใด?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "ตรวจสอบการปัดเศษ: ลด 50% ของ 49.99 (ครึ่งหนึ่งของ 49.99 คือ 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "ข้อมูลว่าง: ช่องราคาปล่อยว่างไว้", "inputs": {"price": "", "pct": "25"}, "expect_state": "ว่างเปล่า", "expect_text": "รัฐ: ว่าง"}, {"label": "ค่าที่ใหญ่มาก: ลด 50% จาก 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["ราคา", "pct"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "discount", "chart": "bar-table", "tests": [{"label": "ราคาขายของ 80 ที่ลด 25% คือเท่าใด?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "ราคาขายของ 120 ที่ลด 10% คือเท่าใด?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "ตรวจสอบการปัดเศษ: ลด 50% ของ 49.99 (ครึ่งหนึ่งของ 49.99 คือ 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "ข้อมูลว่าง: ช่องราคาปล่อยว่างไว้", "inputs": {"price": "", "pct": "25"}, "expect_state": "empty", "expect_text": "รัฐ: ว่าง"}, {"label": "ค่าที่ใหญ่มาก: ลด 50% จาก 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

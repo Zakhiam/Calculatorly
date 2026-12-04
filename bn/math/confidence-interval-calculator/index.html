@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
-        <div class="result" id="result">48.0400 to 51.9600</div>
-        <div class="result-sentence" id="sentence">95% আস্থায়, আসল গড় 48.0400 থেকে 51.9600-এর মধ্যে আছে।</div>
+        <div class="result" id="result">48.0400 পর্যন্ত 51.9600</div>
+        <div class="result-sentence" id="sentence">সঙ্গে 95% আস্থায়, প্রকৃত গড় 48.0400 এবং 51.9600.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -138,23 +138,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: গড়ের ভাগ হিসেবে ভুলের সীমা">
+      <div class="bar" role="img" id="bar" aria-label="গড়ের অংশ হিসেবে ত্রুটির মার্জিনের বার">
         <div class="seg-a" style="width:3.92%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">ভুলের সীমা: 1.9600</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">গড়ের অংশ হিসেবে সীমা</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">ত্রুটির মার্জিন: 1.9600</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">গড়ের অংশ হিসেবে মার্জিন</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">আপনার হিসাবের অংশ</th><th scope="col" class="num">মান</th></tr></thead>
           <tbody id="break-body">
             <tr><td>নমুনার গড়</td><td class="num">50.0000</td></tr>
-            <tr><td>মানক ভুল</td><td class="num">1.0000</td></tr>
-            <tr><td>ভুলের সীমা</td><td class="num">1.9600</td></tr>
-            <tr><td>নিচের সীমা</td><td class="num">48.0400</td></tr>
-            <tr><td>উপরের সীমা</td><td class="num">51.9600</td></tr>
+            <tr><td>স্ট্যান্ডার্ড ত্রুটি</td><td class="num">1.0000</td></tr>
+            <tr><td>ত্রুটির মার্জিন</td><td class="num">1.9600</td></tr>
+            <tr><td>নিম্ন সীমা</td><td class="num">48.0400</td></tr>
+            <tr><td>উচ্চ সীমা</td><td class="num">51.9600</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, গণিত হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "confidence-interval", "chart": "confidence-interval", "tests": [{"label": "গড় 50, মানক বিচ্যুতি 5, নমুনা 25, 95%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "95"}, "expect": "48.0400 to 51.9600"}, {"label": "গড় 100, মানক বিচ্যুতি 10, নমুনা 100, 95%", "inputs": {"m": "100", "s": "10", "n": "100", "conf": "95"}, "expect": "98.0400 to 101.9600"}, {"label": "গড় 50, মানক বিচ্যুতি 5, নমুনা 25, 99%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "99"}, "expect": "47.4240 to 52.5760"}, {"label": "গড় 20, মানক বিচ্যুতি 2, নমুনা 16, 90%", "inputs": {"m": "20", "s": "2", "n": "16", "conf": "90"}, "expect": "19.1775 to 20.8225"}, {"label": "খুব ছোট: নমুনার আকার 1", "inputs": {"m": "50", "s": "5", "n": "1", "conf": "95"}, "expect_state": "ত্রুটি", "expect_text": "পরিষ্কার বার্তা: নমুনার আকার অন্তত 2 হতে হবে"}], "fields": ["m", "s", "n", "conf"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "confidence-interval", "chart": "confidence-interval", "tests": [{"label": "গড় 50, মানক বিচ্যুতি 5, নমুনা 25, 95%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "95"}, "expect": "48.0400 পর্যন্ত 51.9600"}, {"label": "গড় 100, মানক বিচ্যুতি 10, নমুনা 100, 95%", "inputs": {"m": "100", "s": "10", "n": "100", "conf": "95"}, "expect": "98.0400 পর্যন্ত 101.9600"}, {"label": "গড় 50, মানক বিচ্যুতি 5, নমুনা 25, 99%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "99"}, "expect": "47.4240 পর্যন্ত 52.5760"}, {"label": "গড় 20, মানক বিচ্যুতি 2, নমুনা 16, 90%", "inputs": {"m": "20", "s": "2", "n": "16", "conf": "90"}, "expect": "19.1775 পর্যন্ত 20.8225"}, {"label": "খুব ছোট: নমুনার আকার 1", "inputs": {"m": "50", "s": "5", "n": "1", "conf": "95"}, "expect_state": "error", "expect_text": "পরিষ্কার বার্তা: নমুনার আকার অন্তত 2 হতে হবে"}], "fields": ["m", "s", "n", "conf"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

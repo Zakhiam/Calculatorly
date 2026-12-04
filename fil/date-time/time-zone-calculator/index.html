@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">09:00</div>
-        <div class="result-sentence" id="sentence">Ang 14:00 sa 11 Nob 2026 sa Europe/London ay 09:00 sa 11 Nob 2026 sa America/New_York (5 oras na huli).</div>
+        <div class="result-sentence" id="sentence">14:00 sa 11 Nov 2026 sa Europe/London ay 09:00 sa 11 Nov 2026 sa America/New_York (5 hours behind).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -150,10 +150,10 @@
         <table>
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Petsa</td><td class="num">11 Nob 2026</td></tr>
+            <tr><td>Date</td><td class="num">11 Nov 2026</td></tr>
             <tr><td>Oras sa Europe/London</td><td class="num">14:00</td></tr>
             <tr><td>Oras sa America/New_York</td><td class="num">09:00</td></tr>
-            <tr><td>Pagkakaiba</td><td class="num">5 oras na huli</td></tr>
+            <tr><td>Difference</td><td class="num">5 hours behind</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Date and Time hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time-zone", "chart": "time-zone", "tests": [{"label": "14:00 sa London sa 11 Nob 2026 → New York", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 sa London sa 11 Hun 2026 → New York", "inputs": {"date": "2026-06-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 sa Tokyo sa 11 Nob 2026 → London", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Asia/Tokyo", "to": "Europe/London"}, "expect": "05:00"}, {"label": "12:00 sa Sydney sa 15 Ene 2026 → Los Angeles", "inputs": {"date": "2026-01-15", "time": "12:00", "frm": "Australia/Sydney", "to": "America/Los_Angeles"}, "expect": "17:00"}, {"label": "Invalid na oras: 25:00 ay hindi oras", "inputs": {"date": "2026-11-11", "time": "25:00", "frm": "Europe/London", "to": "America/New_York"}, "expect_state": "error", "expect_text": "Malinaw na mensahe: ang oras ay dapat HH:MM, mga oras 00-23"}], "fields": ["date", "time", "frm", "hanggang"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time-zone", "chart": "time-zone", "tests": [{"label": "14:00 sa London sa 11 Nob 2026 → New York", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 sa London sa 11 Hun 2026 → New York", "inputs": {"date": "2026-06-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 sa Tokyo sa 11 Nob 2026 → London", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Asia/Tokyo", "to": "Europe/London"}, "expect": "05:00"}, {"label": "12:00 sa Sydney sa 15 Ene 2026 → Los Angeles", "inputs": {"date": "2026-01-15", "time": "12:00", "frm": "Australia/Sydney", "to": "America/Los_Angeles"}, "expect": "17:00"}, {"label": "Invalid na oras: 25:00 ay hindi oras", "inputs": {"date": "2026-11-11", "time": "25:00", "frm": "Europe/London", "to": "America/New_York"}, "expect_state": "error", "expect_text": "Malinaw na mensahe: ang oras ay dapat HH:MM, mga oras 00-23"}], "fields": ["date", "time", "frm", "to"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>తనిఖీ చేయబడింది ✓</div>
         <div class="result-label">ఫలితం</div>
         <div class="result" id="result">ప్యాక్ B మంచి విలువ</div>
-        <div class="result-sentence" id="sentence">ప్యాక్ A: యూనిట్‌కు $0.0060. ప్యాక్ B: యూనిట్‌కు $0.0050. ప్యాక్ B యూనిట్‌కు $0.0010 ఆదా చేస్తుంది.</div>
+        <div class="result-sentence" id="sentence">ప్యాక్ A: $0.0060 యూనిట్‌కు. Pack B: $0.0050 యూనిట్‌కు. ప్యాక్ B $ ఆదా చేస్తుంది0.0010 యూనిట్‌కు.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,17 +142,17 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">చౌకైన ప్యాక్: యూనిట్‌కు $0.0050</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">అత్యంత ఖరీదైన ప్యాక్: యూనిట్‌కు $0.0060</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">చౌకైన ప్యాక్: $0.0050 యూనిట్‌కు</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">ఖరీదైన ప్యాక్: $0.0060 యూనిట్‌కు</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">మీ మొత్తంలో భాగం</th><th scope="col" class="num">విలువ</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>ప్యాక్ A యూనిట్ ధర</td><td class="num">యూనిట్‌కు $0.0060</td></tr>
-            <tr><td>ప్యాక్ B యూనిట్ ధర</td><td class="num">యూనిట్‌కు $0.0050</td></tr>
+            <tr><td>ప్యాక్ A యూనిట్ ధర</td><td class="num">$0.0060 యూనిట్‌కు</td></tr>
+            <tr><td>ప్యాక్ B యూనిట్ ధర</td><td class="num">$0.0050 యూనిట్‌కు</td></tr>
             <tr><td>యూనిట్‌కు తేడా</td><td class="num">$0.0010</td></tr>
-            <tr><td>మెరుగైన విలువ (మీ ఫలితం)</td><td class="num">ప్యాక్ B మంచి విలువ</td></tr>
+            <tr><td>మంచి విలువ (మీ ఫలితం)</td><td class="num">ప్యాక్ B మంచి విలువ</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>ఈ టూల్ కోసం ప్రణాళిక:</strong> ఒక పేజీ మాత్రమే, Everyday hubలో, లైబ్రరీలు లేకుండా, సర్వర్ లేకుండా భాగస్వామ్య టెంప్లేట్ నుంచి నిర్మించబడింది. సర్వర్ అవసరమైన భద్రతా అంశాలు (login, database, password నియమాలు) N/A — ఇది లాగిన్ లేకుండా, నిల్వ చేసిన డేటా లేకుండా static పేజీ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "bar", "tests": [{"label": "ప్యాక్ A 500కు $3.00, ప్యాక్ B 1,000కు $5.00", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "ప్యాక్ B మంచి విలువ"}, {"label": "ప్యాక్ A 100కు $1.00, ప్యాక్ B 200కు $3.00", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "ప్యాక్ A మంచి విలువ"}, {"label": "ప్యాక్ పరిమాణం సున్నా: ప్యాక్ A పరిమాణం 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "సున్నా", "expect_text": "ప్యాక్ పరిమాణం సున్నా కాకూడదు"}, {"label": "ఖాళీ ఇన్‌పుట్: Pack A ధర ఖాళీగా వదిలేయబడింది", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "Prompt సందేశం, ఫలితం లేదు, NaN లేదు"}, {"label": "చాలా పెద్ద ప్యాక్‌లు: 1,000,000కు $999,999,999,999 vs 1,000కు $5", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "ప్యాక్ B మంచి విలువ"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "bar", "tests": [{"label": "ప్యాక్ A 500కు $3.00, ప్యాక్ B 1,000కు $5.00", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "ప్యాక్ B మంచి విలువ"}, {"label": "ప్యాక్ A 100కు $1.00, ప్యాక్ B 200కు $3.00", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "ప్యాక్ A మంచి విలువ"}, {"label": "ప్యాక్ పరిమాణం సున్నా: ప్యాక్ A పరిమాణం 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "ప్యాక్ పరిమాణం సున్నా కాకూడదు"}, {"label": "ఖాళీ ఇన్‌పుట్: Pack A ధర ఖాళీగా వదిలేయబడింది", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "Prompt సందేశం, ఫలితం లేదు, NaN లేదు"}, {"label": "చాలా పెద్ద ప్యాక్‌లు: 1,000,000కు $999,999,999,999 vs 1,000కు $5", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "ప్యాక్ B మంచి విలువ"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ελέγχθηκε ✓</div>
         <div class="result-label">Αποτέλεσμα</div>
         <div class="result" id="result">1,649</div>
-        <div class="result-sentence" id="sentence">Σας βασικός μεταβολικός ρυθμός (BMR) είναι σχετικά με 1,649 θερμίδες την ημέρα — τι σας σώμα καίει σε πλήρης υπόλοιπο. Μετακίνηση γύρω και άσκηση κάψιμο περισσότερο σε κορυφαίος του αυτό.</div>
+        <div class="result-sentence" id="sentence">Σας βασικός μεταβολικός ρυθμός (BMR) είναι σχετικά με 1,649 calories a day — what your body burns at complete rest. Moving around and exercise burn more on top of this.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -149,10 +149,10 @@
         <table>
           <thead><tr><th scope="col">Μέρος του σας άθροισμα</th><th scope="col" class="num">Τιμή</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>BMR σε υπόλοιπο (το αποτέλεσμά σας)</td><td class="num">1,649 Θερμίδες την ημέρα</td></tr>
-            <tr><td>Ημερησίως χρειάζεται, λίγο άσκηση (BMR × 1.2)</td><td class="num">1,979 Θερμίδες την ημέρα</td></tr>
-            <tr><td>Ημερησίως χρειάζεται, light άσκηση (BMR × 1.375)</td><td class="num">2,267 Θερμίδες την ημέρα</td></tr>
-            <tr><td>Ημερησίως χρειάζεται, moderate άσκηση (BMR × 1.55)</td><td class="num">2,556 Θερμίδες την ημέρα</td></tr>
+            <tr><td>BMR σε υπόλοιπο (το αποτέλεσμά σας)</td><td class="num">1,649 θερμίδες την ημέρα</td></tr>
+            <tr><td>Daily need, little exercise (BMR × 1.2)</td><td class="num">1,979 θερμίδες την ημέρα</td></tr>
+            <tr><td>Daily need, light exercise (BMR × 1.375)</td><td class="num">2,267 θερμίδες την ημέρα</td></tr>
+            <tr><td>Daily need, moderate exercise (BMR × 1.55)</td><td class="num">2,556 θερμίδες την ημέρα</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο υγεία και φυσική κατάσταση κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "bmr", "chart": "bar-table", "tests": [{"label": "BMR: άνδρας, 30 χρόνια, 70 kg, 175 cm", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "Άνδρας"}, "expect": "1,649"}, {"label": "BMR: woman, 25 χρόνια, 60 kg, 165 cm", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "Γυναίκα"}, "expect": "1,345"}, {"label": "BMR: άνδρας, 45 χρόνια, 90 kg, 180 cm", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "Άνδρας"}, "expect": "1,805"}, {"label": "Κενός είσοδος: βάρος κουτί απομένει κενό", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "Άνδρας"}, "expect_state": "Κενός", "expect_text": "Πολιτεία: κενός"}, {"label": "Από εύρος: βάρος του 500 kg", "inputs": {"weight": "500", "height": "175", "age": "30", "sex": "Άνδρας"}, "expect_state": "invalid", "expect_text": "Βάρος από εύρος, όχι αποτέλεσμα"}], "fields": ["Βάρος", "Ύψος", "Ηλικία", "sex"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "bmr", "chart": "bar-table", "tests": [{"label": "BMR: άνδρας, 30 χρόνια, 70 kg, 175 cm", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "male"}, "expect": "1,649"}, {"label": "BMR: woman, 25 χρόνια, 60 kg, 165 cm", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "female"}, "expect": "1,345"}, {"label": "BMR: άνδρας, 45 χρόνια, 90 kg, 180 cm", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "male"}, "expect": "1,805"}, {"label": "Κενός είσοδος: βάρος κουτί απομένει κενό", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "male"}, "expect_state": "empty", "expect_text": "Πολιτεία: κενός"}, {"label": "Από εύρος: βάρος του 500 kg", "inputs": {"weight": "500", "height": "175", "age": "30", "sex": "male"}, "expect_state": "invalid", "expect_text": "Βάρος από εύρος, όχι αποτέλεσμα"}], "fields": ["weight", "height", "age", "sex"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">$32.88</div>
-        <div class="result-sentence" id="sentence">年8.00%の$5,000.00の請求書を30日遅れて支払うと、利息は$32.88です。</div>
+        <div class="result-sentence" id="sentence">A $5,000.00 請求書は 8.00% 年間、支払う 30 日遅れ、支払うべき額は $32.88 の利息。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,22 +137,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：1年のうち遅れた日数">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：1年のうちの遅れた日数">
         <div class="seg-a" style="width:8.22%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">遅れた日数：30</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">利息：$32.88</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">遅れた日数： 30</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">利息： $32.88</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>請求金額</td><td class="num">$5,000.00</td></tr>
+            <tr><td>請求書の金額</td><td class="num">$5,000.00</td></tr>
             <tr><td>年利</td><td class="num">8.00%</td></tr>
             <tr><td>遅れた日数</td><td class="num">30</td></tr>
-            <tr><td>支払う利息（あなたの結果）</td><td class="num">$32.88</td></tr>
+            <tr><td>支払うべき利息（あなたの結果）</td><td class="num">$32.88</td></tr>
             <tr><td>支払う合計（請求書 + 利息）</td><td class="num">$5,032.88</td></tr>
           </tbody>
         </table>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 給与と税金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "8%で$5,000、30日遅れ", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "10%で$12,000、90日遅れ", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "支払期日に支払われた：利息なし", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "空の入力：金額が空欄です", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "空", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "支払期日より前に支払われた", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "支払日は支払期日より前なので、遅延利息はかかりません。"}], "fields": ["金額", "rate", "期限", "paid"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "8%で$5,000、30日遅れ", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "10%で$12,000、90日遅れ", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "支払期日に支払われた：利息なし", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "空の入力：金額が空欄です", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "支払期日より前に支払われた", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "支払日は支払期日より前なので、遅延利息はかかりません。"}], "fields": ["amount", "rate", "due", "paid"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">23.00</div>
-        <div class="result-sentence" id="sentence">Každý ze 3 lidí platí 23.00: účet 60.00 plus spropitné 9.00 (15.00%) je celkem 69.00, ve vaší vlastní měně.</div>
+        <div class="result-sentence" id="sentence">Každý z 3 lidí platí 23.00: účet ve výši 60.00 plus spropitné ve výši 9.00 (15.00%) je 69.00 celkem, ve vaší vlastní měně.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující spropitné 9.00 z celku 69.00">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující spropitné 9.00 z celku 69.00">
         <div class="seg-a" style="width:13.04%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Každá osoba platí: 23.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Každá osoba zaplatí: 23.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Spropitné: 9.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Účet</td><td class="num">60.00</td></tr>
+            <tr><td>Bill</td><td class="num">60.00</td></tr>
             <tr><td>Spropitné (15.00%)</td><td class="num">9.00</td></tr>
             <tr><td>Celkem k zaplacení</td><td class="num">69.00</td></tr>
             <tr><td>Počet lidí</td><td class="num">3</td></tr>
-            <tr><td>Každá osoba platí (váš výsledek)</td><td class="num">23.00</td></tr>
+            <tr><td>Každá osoba zaplatí (váš výsledek)</td><td class="num">23.00</td></tr>
             <tr><td>Spropitné na osobu</td><td class="num">3.00</td></tr>
           </tbody>
         </table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Každodenní, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Účet 60, spropitné 15%, 3 lidé", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Účet 100, spropitné 20%, 4 lidé", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Účet 45, bez spropitného, 1 osoba", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Prázdný vstup: políčko s účtem nevyplněno", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "prázdné", "expect_text": "Stát: prázdný"}, {"label": "Nula lidí: účet 60, 15% spropitné, 0 lidí", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "neplatný", "expect_text": "Lidé nemohou být nula, žádný výsledek"}], "fields": ["účet", "tip", "people"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Účet 60, spropitné 15%, 3 lidé", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Účet 100, spropitné 20%, 4 lidé", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Účet 45, bez spropitného, 1 osoba", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Prázdný vstup: políčko s účtem nevyplněno", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "empty", "expect_text": "Stát: prázdný"}, {"label": "Nula lidí: účet 60, 15% spropitné, 0 lidí", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "Lidé nemohou být nula, žádný výsledek"}], "fields": ["bill", "tip", "people"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -1017,7 +1017,7 @@ var shiftLabel = (r.dir === "subtract" ? "మైనస్ " : "ప్లస్ "
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: durText,
-sentenceText: " మధ్య సమయం" + fmtClock(r.start) + " మరియు " + fmtClock(r.end) + " అంటే " + durText +
+sentenceText: "మధ్య సమయం" + fmtClock(r.start) + " మరియు " + fmtClock(r.end) + " అంటే " + durText +
 ". " + fmtClock(r.start) + " " + shiftLabel + " అంటే " + fmtClock(r.shifted) + "."
 });
 renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 1440 * 100)));
@@ -1125,3 +1125,670 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+
+ENGINES["dividend"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "shares", label: "షేర్ల సంఖ్య", min: 0, allowZero: false }, { id: "price", label: "షేర్ ధర", min: 0, allowZero: false }, { id: "div", label: "షేరుకు వార్షిక డివిడెండ్", min: 0 }, { id: "divgrowth", label: "సంవత్సరానికి డివిడెండ్ వృద్ధి", min: -90, max: 100 }, { id: "pricegrowth", label: "సంవత్సరానికి షేర్ ధర వృద్ధి", min: -90, max: 100 }, { id: "years", label: "సంవత్సరాలు", min: 0, allowZero: false, max: 50 }, { id: "tax", label: "డివిడెండ్ పన్ను రేటు", min: 0, max: 100 }],
+          "షేర్లు, ధర, డివిడెండ్ మరియు సంవత్సరాలను టైప్ చేయండి, అంచనా ఇక్కడ కనిపిస్తుంది — బటన్ నొక్కాల్సిన అవసరం లేదు.");
+        if (!g.ok) return g;
+        var shares = g.values.shares, price = g.values.price, div = g.values.div;
+        var dg = g.values.divgrowth, pg = g.values.pricegrowth, years = g.values.years, tax = g.values.tax;
+        if (years !== Math.floor(years)) {
+          return { state: "invalid", message: "“సంవత్సరాలు” పూర్తి సంఖ్య సంవత్సరాలుగా ఉండాలి, ఎందుకంటే ఇక్కడ డివిడెండ్‌లు సంవత్సరానికి ఒకసారి చెల్లించబడతాయి. దయచేసి పూర్తి సంఖ్యను నమోదు చేయండి." };
+        }
+        var reinvest = (v.reinvest || "reinvest") !== "cash";
+        var startShares = shares, startPrice = price, startValue = shares * price;
+        var totalDiv = 0, finalYearDiv = 0, rows = [];
+        for (var y = 1; y <= years; y++) {
+          var gross = shares * div;
+          var net = gross * (1 - tax / 100);
+          totalDiv += net;
+          finalYearDiv = gross;
+          if (reinvest) shares += net / price;
+          rows.push({ year: y, gross: gross, net: net, sharesEnd: shares });
+          div *= (1 + dg / 100);
+          price *= (1 + pg / 100);
+        }
+        var endValue = shares * price;
+        var yoc = startValue > 0 ? finalYearDiv / startValue * 100 : 0;
+        return { state: "ok", value: endValue, startShares: startShares, startPrice: startPrice, startValue: startValue,
+                 endShares: shares, endPrice: price, totalDiv: totalDiv, finalYearDiv: finalYearDiv, yoc: yoc,
+                 years: years, reinvest: reinvest, tax: tax, rows: rows };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: fmtNum(r.startShares, 2) + " కు కొనుగోలు చేసిన షేర్లు " + fmtNum(r.startValue, 2) + " విలువ కలిగి ఉండవచ్చు " + fmtNum(r.value, 2) +
+            " లో " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "సంవత్సరం", "సంవత్సరాలు") + ", చెల్లిస్తూ " + fmtNum(r.totalDiv, 2) +
+            " దారిలో పన్ను తర్వాత డివిడెండ్‌లుగా, మీ స్వంత కరెన్సీలో. డివిడెండ్‌లు మరియు ధరలు మీ స్వంత అంచనాలు, వాగ్దానం కాదు."
+        });
+        var growth = r.value - r.startValue;
+        renderBar(ctx.bar, r.value > 0 ? Math.max(0, growth) / r.value * 100 : 0);
+        ctx.legendA.textContent = "విలువ వృద్ధి: " + fmtNum(growth, 2);
+        ctx.legendB.textContent = "ప్రారంభ విలువ: " + fmtNum(r.startValue, 2);
+        ctx.bar.setAttribute("aria-label", "బార్ విలువ వృద్ధిని చూపుతుంది " + fmtNum(growth, 2) + " చివరి విలువలో " + fmtNum(r.value, 2));
+        var rows = [
+          ["ప్రారంభ విలువ (" + fmtNum(r.startShares, 2) + " ధర వద్ద షేర్లు " + fmtNum(r.startPrice, 2) + ")", fmtNum(r.startValue, 2)],
+          ["అందుకున్న మొత్తం డివిడెండ్‌లు (పన్ను తర్వాత)", fmtNum(r.totalDiv, 2)],
+          ["చివరిలో ఉన్న షేర్లు", fmtNum(r.endShares, 2)],
+          ["చివరిలో ఉన్న షేర్ ధర", fmtNum(r.endPrice, 2)],
+          ["చివరి పోర్ట్‌ఫోలియో విలువ (మీ ఫలితం)", fmtNum(r.value, 2)],
+          ["చివరి సంవత్సరంలో డివిడెండ్ ఆదాయం (పన్నుకు ముందు)", fmtNum(r.finalYearDiv, 2)],
+          ["ఖర్చుపై దిగుబడి (చివరి సంవత్సరం డివిడెండ్ ÷ ప్రారంభ విలువ)", fmtPct(r.yoc)]
+        ];
+        r.rows.forEach(function (row) {
+          rows.push(["సంవత్సరం " + row.year + " డివిడెండ్ (పన్ను తర్వాత)", fmtNum(row.net, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-yield"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "div", label: "షేరుకు వార్షిక డివిడెండ్", min: 0 }, { id: "price", label: "షేర్ ధర", min: 0, allowZero: false }],
+          "షేరుకు వార్షిక డివిడెండ్ మరియు షేర్ ధరను టైప్ చేయండి, దిగుబడి ఇక్కడ కనిపిస్తుంది — బటన్ నొక్కాల్సిన అవసరం లేదు.");
+        if (!g.ok) return g;
+        var div = g.values.div, price = g.values.price;
+        var y = div / price * 100;
+        return { state: "ok", value: y, div: div, price: price, yearly100: div * 100, monthly100: div * 100 / 12 };
+      },
+      format: function (r) { return fmtPct(r.value); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtPct(r.value),
+          sentenceText: "యొక్క డివిడెండ్ " + fmtNum(r.div, 2) + " ధర ఉన్న షేర్‌పై సంవత్సరానికి " + fmtNum(r.price, 2) +
+            " అంటే డివిడెండ్ దిగుబడి " + fmtPct(r.value) + ". వంద షేర్లు చెల్లిస్తాయి " + fmtNum(r.yearly100, 2) +
+            " సంవత్సరానికి, సుమారు " + fmtNum(r.monthly100, 2) + " నెలకు, మీ స్వంత కరెన్సీలో."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 10 * 100)));
+        ctx.legendA.textContent = "డివిడెండ్ దిగుబడి: " + fmtPct(r.value);
+        ctx.legendB.textContent = "షేర్ ధర: " + fmtNum(r.price, 2);
+        ctx.bar.setAttribute("aria-label", "బార్ డివిడెండ్ దిగుబడిని చూపుతుంది " + fmtPct(r.value) + " 10% స్కేల్‌పై");
+        var rows = [
+          ["షేరుకు వార్షిక డివిడెండ్", fmtNum(r.div, 2)],
+          ["షేర్ ధర", fmtNum(r.price, 2)],
+          ["డివిడెండ్ దిగుబడి (మీ ఫలితం)", fmtPct(r.value)],
+          ["100 షేర్ల నుండి వార్షిక డివిడెండ్", fmtNum(r.yearly100, 2)],
+          ["100 షేర్ల నుండి సగటు నెలవారీ ఆదాయం", fmtNum(r.monthly100, 2)]
+        ];
+        [2, 4, 6, 8, 10].forEach(function (target) {
+          rows.push(["ఈ ధర వద్ద " + target + "% దిగుబడికి షేరుకు అవసరమైన డివిడెండ్", fmtNum(r.price * target / 100, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-tax"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "amount", label: "డివిడెండ్ మొత్తం", min: 0, allowZero: false }],
+          "డివిడెండ్ మొత్తాన్ని టైప్ చేసి దేశం మరియు రేట్లను ఎంచుకోండి, పన్ను ఇక్కడ కనిపిస్తుంది — బటన్ నొక్కాల్సిన అవసరం లేదు.");
+        if (!g.ok) return g;
+        var amount = g.values.amount;
+        var country = (v.country || "us") === "ca" ? "ca" : "us";
+        if (country === "us") {
+          var rate = Number(v.usrate) || 0;
+          var qualified = (v.ustype || "qualified") !== "nonqualified";
+          var base = amount * rate / 100;
+          var niit = (v.niit || "no") === "yes" ? amount * 0.038 : 0;
+          var tax = base + niit;
+          return { state: "ok", value: tax, country: country, amount: amount, tax: tax, after: amount - tax,
+                   rate: rate, qualified: qualified, niit: niit };
+        }
+        var eligible = String(v.catype || "eligible") !== "noneligible";
+        var crate = Number(v.carate) || 0;
+        var factor = eligible ? 1.38 : 1.15;
+        var taxable = amount * factor;
+        var fed = taxable * crate / 100;
+        var credit = taxable * (eligible ? 0.150198 : 0.090301);
+        var net = Math.max(0, fed - credit);
+        return { state: "ok", value: net, country: country, amount: amount, tax: net, after: amount - net,
+                 eligible: eligible, crate: crate, taxable: taxable, fed: fed, credit: credit };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var rows;
+        if (r.country === "us") {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "పై US ఫెడరల్ పన్ను " + fmtNum(r.amount, 2) + " " + (r.qualified ? "qualified" : "non-qualified") +
+              " డివిడెండ్‌పై " + fmtNum(r.rate, 2) + "%" + (r.niit > 0 ? ", ప్లస్ 3.8% నికర పెట్టుబడి ఆదాయ పన్ను," : "") +
+              " అంటే " + fmtNum(r.tax, 2) + ", వదులుతుంది " + fmtNum(r.after, 2) + " పన్ను తర్వాత, US డాలర్లలో. రాష్ట్ర పన్ను చేర్చబడలేదు."
+          });
+          rows = [
+            ["డివిడెండ్ మొత్తం", fmtNum(r.amount, 2)],
+            ["డివిడెండ్ రకం", r.qualified ? "అర్హత కలిగినది" : "అర్హత లేనిది"],
+            ["మీరు ఎంచుకున్న ఫెడరల్ రేటు", fmtPct(r.rate)],
+            ["ఆ రేటు వద్ద ఫెడరల్ పన్ను", fmtNum(r.amount * r.rate / 100, 2)],
+            ["నికర పెట్టుబడి ఆదాయ పన్ను (3.8%)", fmtNum(r.niit, 2)],
+            ["మొత్తం ఫెడరల్ పన్ను (మీ ఫలితం)", fmtNum(r.tax, 2)],
+            ["పన్ను తర్వాత మిగిలిన డివిడెండ్", fmtNum(r.after, 2)]
+          ];
+        } else {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "పై కెనడియన్ ఫెడరల్ పన్ను " + fmtNum(r.amount, 2) + " " + (r.eligible ? "eligible" : "non-eligible") +
+              " డివిడెండ్‌పై " + fmtNum(r.crate, 2) + "% ఫెడరల్ ఉపాంత రేటు వద్ద అంటే " + fmtNum(r.tax, 2) +
+              " ఫెడరల్ డివిడెండ్ పన్ను క్రెడిట్ తర్వాత, వదులుతుంది " + fmtNum(r.after, 2) + " ఫెడరల్ పన్ను తర్వాత, కెనడియన్ డాలర్లలో. ప్రాంతీయ పన్ను మరియు ప్రాంతీయ క్రెడిట్ చేర్చబడలేదు."
+          });
+          rows = [
+            ["డివిడెండ్ మొత్తం", fmtNum(r.amount, 2)],
+            ["డివిడెండ్ రకం", r.eligible ? "అర్హత కలిగినది" : "అర్హత లేనిది"],
+            ["గ్రాస్-అప్ చేసిన (పన్ను విధించదగిన) మొత్తం", fmtNum(r.taxable, 2)],
+            ["క్రెడిట్‌కు ముందు ఫెడరల్ పన్ను", fmtNum(r.fed, 2)],
+            ["ఫెడరల్ డివిడెండ్ పన్ను క్రెడిట్", "\u2212" + fmtNum(r.credit, 2)],
+            ["నికర ఫెడరల్ పన్ను (మీ ఫలితం)", fmtNum(r.tax, 2)],
+            ["ఫెడరల్ పన్ను తర్వాత మిగిలిన డివిడెండ్", fmtNum(r.after, 2)]
+          ];
+        }
+        renderBar(ctx.bar, r.amount > 0 ? r.tax / r.amount * 100 : 0);
+        ctx.legendA.textContent = "పన్ను: " + fmtNum(r.tax, 2);
+        ctx.legendB.textContent = "మీరు ఉంచుకునేది: " + fmtNum(r.after, 2);
+        ctx.bar.setAttribute("aria-label", "బార్ పన్నును చూపుతుంది " + fmtNum(r.tax, 2) + " డివిడెండ్‌లో " + fmtNum(r.amount, 2));
+        renderTable(ctx.breakBody, rows);
+      },
+      init: function (ctx) {
+        var countryEl = ctx.inputs.country;
+        if (!countryEl) return;
+        var groups = { us: ["ustype", "usrate", "niit"], ca: ["catype", "carate"] };
+        var sync = function () {
+          var c = countryEl.value === "ca" ? "ca" : "us";
+          ["us", "ca"].forEach(function (k) {
+            groups[k].forEach(function (id) {
+              var el = ctx.inputs[id];
+              if (!el) return;
+              var wrap = el.closest ? el.closest(".field") : null;
+              if (wrap) wrap.style.display = (k === c) ? "" : "none";
+            });
+          });
+        };
+        countryEl.addEventListener("change", function () { sync(); if (ctx.rerender) ctx.rerender(); });
+        sync();
+      }
+    };
+
+
+    ENGINES["boat-loan"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "పడవ ధర", min: 0, allowZero: false },
+          { id: "down", label: "డౌన్ పేమెంట్", min: 0 },
+          { id: "years", label: "రుణ కాలవ్యవధి (సంవత్సరాలు)", min: 0, allowZero: false, max: 30 },
+          { id: "apr", label: "వడ్డీ రేటు (APR)", min: 0, max: 40 }
+        ], "పడవ ధర, డౌన్ పేమెంట్, కాలవ్యవధి మరియు రేటును టైప్ చేయండి, నెలవారీ చెల్లింపు ఇక్కడ కనిపిస్తుంది — బటన్ నొక్కాల్సిన అవసరం లేదు.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, years = g.values.years, apr = g.values.apr;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "“రుణ కాలవ్యవధి (సంవత్సరాలు)” పూర్తి సంఖ్య సంవత్సరాలుగా ఉండాలి, 5 లేదా 10 వంటివి. దయచేసి పూర్తి సంఖ్యను నమోదు చేయండి." };
+        if (down >= price) return { state: "invalid", message: "డౌన్ పేమెంట్ పడవ ధర కంటే తక్కువగా ఉండాలి, లేకపోతే అప్పుగా తీసుకోవడానికి ఏమీ మిగలదు. దయచేసి చిన్న డౌన్ పేమెంట్‌ను నమోదు చేయండి." };
+        if (price > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var s = amortSchedule(loan, apr, years);
+        var totalPayments = s.payment * years * 12;
+        return { state: "ok", value: s.payment, price: price, down: down, loan: loan, years: years, apr: apr,
+                 totalInterest: s.totalInterest, totalPayments: totalPayments, totalCost: down + totalPayments, yearly: s.yearly };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "అప్పుగా తీసుకోవడం " + fmtNum(r.loan, 2) + " పై " + r.years + pluralWord(r.years, " సంవత్సరం", " సంవత్సరాలు") + " వద్ద " + fmtNum(r.apr, 2) + "% ఖర్చు " + fmtNum(r.value, 2) + " నెలకు. వడ్డీ మాత్రమే " + fmtNum(r.totalInterest, 2) + ", కాబట్టి పడవ ధర " + fmtNum(r.totalCost, 2) + " మీ డౌన్ పేమెంట్‌తో కలిపి మొత్తం."
+        });
+        var ipct = r.totalPayments > 0 ? r.totalInterest / r.totalPayments * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "వడ్డీ: " + fmtNum(r.totalInterest, 2);
+        ctx.legendB.textContent = "తిరిగి చెల్లించిన రుణం: " + fmtNum(r.loan, 2);
+        ctx.bar.setAttribute("aria-label", "వడ్డీ అని చూపే బార్ " + fmtNum(ipct, 1) + " శాతం మీరు రుణదాతకు చెల్లించే ప్రతిదానిలో");
+        var rows = [
+          ["పడవ ధర", fmtNum(r.price, 2)],
+          ["డౌన్ పేమెంట్", fmtNum(r.down, 2)],
+          ["అప్పుగా తీసుకున్న మొత్తం", fmtNum(r.loan, 2)],
+          ["నెలవారీ చెల్లింపు (మీ ఫలితం)", fmtNum(r.value, 2)],
+          ["రుణంపై మొత్తం వడ్డీ", fmtNum(r.totalInterest, 2)],
+          ["అన్ని చెల్లింపుల మొత్తం", fmtNum(r.totalPayments, 2)],
+          ["డౌన్ పేమెంట్‌తో కలిపి మొత్తం ఖర్చు", fmtNum(r.totalCost, 2)]
+        ];
+        r.yearly.forEach(function (y) { rows.push(["సంవత్సరం తర్వాత మిగిలిన బ్యాలెన్స్ " + y.year, fmtNum(y.balance, 2)]); });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["savings-bond"] = {
+      compute: function (v) {
+        var series = (v.series || "i") === "ee" ? "ee" : "i";
+        var g = readNums(v, [
+          { id: "amount", label: "కొనుగోలు మొత్తం", min: 0, allowZero: false },
+          { id: "rate", label: "వడ్డీ రేటు", min: 0, max: 20 },
+          { id: "years", label: "ఉంచిన సంవత్సరాలు", min: 0, allowZero: false, max: 30 }
+        ], "సిరీస్‌ను ఎంచుకోండి, మొత్తం, రేటు మరియు బాండ్ ఎంతకాలం ఉంచబడిందో టైప్ చేయండి, విలువ ఇక్కడ కనిపిస్తుంది — బటన్ నొక్కాల్సిన అవసరం లేదు.");
+        if (!g.ok) return g;
+        var amount = g.values.amount, rate = g.values.rate, years = g.values.years;
+        var per = years * 2;
+        if (Math.abs(per - Math.round(per)) > 1e-9) return { state: "invalid", message: "“ఉంచిన సంవత్సరాలు” పూర్తి అర్ధ సంవత్సరాలలో ఉండాలి (0.5, 1, 1.5, 2 …) ఎందుకంటే పొదుపు బాండ్ వడ్డీ ప్రతి ఆరు నెలలకు జోడించబడుతుంది. దయచేసి దానిని సర్దుబాటు చేయండి." };
+        if (amount > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var value = amount * Math.pow(1 + rate / 200, per);
+        var guaranteed = false;
+        if (series === "ee" && years >= 20 && value < amount * 2) { value = amount * 2; guaranteed = true; }
+        var redeem = value, penalty = 0;
+        if (years < 5) {
+          redeem = amount * Math.pow(1 + rate / 200, Math.max(0, per - 0.5));
+          if (series === "ee" && years >= 20) redeem = value;
+          penalty = value - redeem;
+        }
+        return { state: "ok", value: value, amount: amount, rate: rate, years: years, series: series,
+                 interest: value - amount, redeem: redeem, penalty: penalty, guaranteed: guaranteed };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var name = r.series === "ee" ? "Series EE" : "Series I";
+        var sentence = "ఒక " + fmtNum(r.amount, 2) + " " + name + " బాండ్ సంపాదిస్తూ " + fmtNum(r.rate, 2) + "% విలువ ఉంటుంది " + fmtNum(r.value, 2) + " తర్వాత " + fmtSci(r.years) + pluralWord(r.years, " సంవత్సరం", " సంవత్సరాలు") + " \u2014 " + fmtNum(r.interest, 2) + " అందులో వడ్డీ.";
+        if (r.guaranteed) sentence += " ఈ సంఖ్య Treasury హామీని ఉపయోగిస్తుంది, Series EE బాండ్ 20 సంవత్సరాల వద్ద దాని కొనుగోలు ధరకు కనీసం రెట్టింపు విలువ ఉంటుంది, ఎందుకంటే రేటు మాత్రమే దానిని అక్కడికి చేర్చదు.";
+        if (r.penalty > 0) sentence += " 5 సంవత్సరాలకు ముందు నగదుగా మార్చుకుంటే చివరి 3 నెలల వడ్డీని కోల్పోతారు, ఇస్తూ " + fmtNum(r.redeem, 2) + " బదులుగా.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2), sentenceText: sentence
+        });
+        var ipct = r.value > 0 ? r.interest / r.value * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "సంపాదించిన వడ్డీ: " + fmtNum(r.interest, 2);
+        ctx.legendB.textContent = "మీరు నమోదు చేసినది: " + fmtNum(r.amount, 2);
+        ctx.bar.setAttribute("aria-label", "వడ్డీ అని చూపే బార్ " + fmtNum(ipct, 1) + " శాతం బాండ్ విలువలో");
+        var rows = [
+          ["బాండ్ సిరీస్", name],
+          ["కొనుగోలు మొత్తం", fmtNum(r.amount, 2)],
+          ["ఉపయోగించిన వడ్డీ రేటు", fmtNum(r.rate, 2) + "%"],
+          ["ఉంచిన సంవత్సరాలు", fmtSci(r.years)],
+          ["Interest earned", fmtNum(r.interest, 2)],
+          ["ప్రస్తుత విలువ (మీ ఫలితం)", fmtNum(r.value, 2)]
+        ];
+        if (r.guaranteed) rows.push(["20-సంవత్సరాల రెట్టింపు హామీ వర్తింపజేయబడింది", "అవును — విలువ పెంచబడింది " + fmtNum(r.amount * 2, 2)]);
+        if (r.penalty > 0) rows.push(["నేడు నగదుగా మార్చుకుంటే విలువ (3 నెలల వడ్డీ కోల్పోయినది)", fmtNum(r.redeem, 2)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["self-employed-mortgage"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "ఇంటి ధర", min: 0, allowZero: false },
+          { id: "down", label: "డౌన్ పేమెంట్", min: 0 },
+          { id: "income", label: "స్వయం ఉపాధి ఆదాయం (2-సంవత్సరాల సగటు)", min: 0, allowZero: false },
+          { id: "debts", label: "నెలవారీ అప్పులు", min: 0 },
+          { id: "rate", label: "వడ్డీ రేటు", min: 0, max: 30 },
+          { id: "years", label: "రుణ కాలవ్యవధి (సంవత్సరాలు)", min: 0, allowZero: false, max: 40 }
+        ], "ఇంటి ధర, డౌన్ పేమెంట్, మీ సగటు స్వయం ఉపాధి ఆదాయం, అప్పులు, రేటు మరియు కాలవ్యవధిని టైప్ చేయండి, చెల్లింపు మరియు నిష్పత్తులు ఇక్కడ కనిపిస్తాయి — బటన్ నొక్కాల్సిన అవసరం లేదు.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, income = g.values.income, debts = g.values.debts, rate = g.values.rate, years = g.values.years;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "“రుణ కాలవ్యవధి (సంవత్సరాలు)” పూర్తి సంఖ్య సంవత్సరాలుగా ఉండాలి, 15 లేదా 30 వంటివి. దయచేసి పూర్తి సంఖ్యను నమోదు చేయండి." };
+        if (down >= price) return { state: "invalid", message: "డౌన్ పేమెంట్ ఇంటి ధర కంటే తక్కువగా ఉండాలి, లేకపోతే అప్పుగా తీసుకోవడానికి ఏమీ మిగలదు. దయచేసి చిన్న డౌన్ పేమెంట్‌ను నమోదు చేయండి." };
+        if (price > LIMIT || income > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var pmt = monthlyPayment(loan, rate, years);
+        var mi = income / 12;
+        var front = pmt / mi * 100, back = (pmt + debts) / mi * 100;
+        var maxPmt = Math.min(0.28 * mi, 0.43 * mi - debts);
+        if (maxPmt < 0) maxPmt = 0;
+        var maxLoan = 0;
+        if (maxPmt > 0) {
+          if (rate === 0) maxLoan = maxPmt * years * 12;
+          else { var mr = rate / 100 / 12, n = years * 12; maxLoan = maxPmt * (1 - Math.pow(1 + mr, -n)) / mr; }
+        }
+        return { state: "ok", value: pmt, price: price, down: down, loan: loan, income: income, debts: debts,
+                 rate: rate, years: years, mi: mi, front: front, back: back, maxPmt: maxPmt,
+                 maxLoan: maxLoan, maxPrice: maxLoan + down, within: pmt <= maxPmt + 1e-9 };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var verdict = r.within
+          ? "ఆ చెల్లింపు రుణదాతలు సాధారణంగా ఉపయోగించే 28/43 మార్గదర్శకత్వంలోనే ఉంది."
+          : "ఆ చెల్లింపు రుణదాతలు సాధారణంగా ఉపయోగించే 28/43 మార్గదర్శకత్వం కంటే ఎక్కువ — ఈ సంఖ్యలపై మార్గదర్శకత్వంలో అతిపెద్ద చెల్లింపు " + fmtNum(r.maxPmt, 2) + ", ఇది సుమారు ఇంటికి మద్దతు ఇస్తుంది " + fmtNum(r.maxPrice, 2) + " మీ డౌన్ పేమెంట్‌తో.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "చెల్లింపు " + fmtNum(r.loan, 2) + " వద్ద " + fmtNum(r.rate, 2) + "% పై " + r.years + " సంవత్సరాలు " + fmtNum(r.value, 2) + " నెలకు. సగటు నెలవారీ ఆదాయం " + fmtNum(r.mi, 2) + " అది ఫ్రంట్-ఎండ్ నిష్పత్తి " + fmtNum(r.front, 2) + "% మరియు బ్యాక్-ఎండ్ నిష్పత్తి " + fmtNum(r.back, 2) + "%. " + verdict
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.back / 43 * 100)));
+        ctx.legendA.textContent = "బ్యాక్-ఎండ్ నిష్పత్తి: " + fmtNum(r.back, 2) + "%";
+        ctx.legendB.textContent = "సాధారణ మార్గదర్శక పరిమితి: 43%";
+        ctx.bar.setAttribute("aria-label", "బ్యాక్-ఎండ్ నిష్పత్తిని చూపే బార్ " + fmtNum(r.back, 2) + " శాతం 43 శాతం మార్గదర్శక పరిమితికి వ్యతిరేకంగా");
+        renderTable(ctx.breakBody, [
+          ["ఇంటి ధర", fmtNum(r.price, 2)],
+          ["డౌన్ పేమెంట్", fmtNum(r.down, 2)],
+          ["అప్పుగా తీసుకున్న మొత్తం", fmtNum(r.loan, 2)],
+          ["నెలవారీ చెల్లింపు (మీ ఫలితం)", fmtNum(r.value, 2)],
+          ["సగటు నెలవారీ ఆదాయం (2-సంవత్సరాల సగటు ÷ 12)", fmtNum(r.mi, 2)],
+          ["ఫ్రంట్-ఎండ్ నిష్పత్తి (చెల్లింపు మాత్రమే)", fmtNum(r.front, 2) + "%"],
+          ["బ్యాక్-ఎండ్ నిష్పత్తి (చెల్లింపు + అప్పులు)", fmtNum(r.back, 2) + "%"],
+          ["28/43 మార్గదర్శకత్వంలో అతిపెద్ద చెల్లింపు", fmtNum(r.maxPmt, 2)],
+          ["మార్గదర్శకత్వంలో అత్యంత ఖరీదైన ఇల్లు (మీ డౌన్ పేమెంట్‌తో)", fmtNum(r.maxPrice, 2)],
+          ["28/43 మార్గదర్శకత్వంలో ఉందా?", r.within ? "అవును" : "No"]
+        ]);
+      }
+    };
+
+    ENGINES["simplify"] = {
+      compute: function (v) {
+        var mode = v.mode || "fraction";
+        var raw = (v.expr == null ? "" : String(v.expr)).trim();
+        if (raw === "") return { state: "empty", message: "పైన వ్యక్తీకరణను టైప్ చేయండి — ఉదాహరణకు 36/48, 7/4, 12:18 లేదా 2x+3x — మరియు సరళీకృత రూపం ఇక్కడ కనిపిస్తుంది. ముందు ఇది ఏ రకమైన వ్యక్తీకరణో ఎంచుకోండి." };
+        function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+        var result = null, steps = [], barPct = 100, kindLabel = "";
+        var i, m;
+        if (mode === "fraction" || mode === "mixed") {
+          m = raw.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+          var single = raw.match(/^(-?\d+)$/);
+          if (!m && !single) return { state: "invalid", message: "\u201C" + raw + "” ఈ సాధనం చదవగల భిన్నం కాదు. పూర్తి సంఖ్యలతో పైన/కింద రూపాన్ని ఉపయోగించండి, 36/48 వంటిది." };
+          var num = single ? parseInt(single[1], 10) : parseInt(m[1], 10);
+          var den = single ? 1 : parseInt(m[2], 10);
+          if (den === 0) return { state: "invalid", message: "భిన్నం కింద 0 ఉండకూడదు — సున్నాతో భాగించడానికి సమాధానం లేదు. దయచేసి కింద సంఖ్యను మార్చండి." };
+          var d = gcd(num, den);
+          var rn = num / d, rd = den / d;
+          steps.push("గరిష్ఠ సాధారణ భాజకం " + Math.abs(num) + " మరియు " + den + " అంటే " + d + ".");
+          if (d > 1) steps.push("పైన మరియు కిందను భాగించండి " + d + ": " + num + " \u00F7 " + d + " = " + rn + " మరియు " + den + " \u00F7 " + d + " = " + rd + ".");
+          else steps.push("పైన మరియు కింద 1 కంటే పెద్ద ఉమ్మడి కారకాన్ని పంచుకోవు, కాబట్టి భిన్నం ఇప్పటికే అత్యల్ప పదాలలో ఉంది.");
+          if (mode === "fraction") {
+            result = rd === 1 ? String(rn) : rn + "/" + rd;
+            barPct = rd !== 0 ? Math.max(0, Math.min(100, rn / rd * 100)) : 100;
+            kindLabel = "భిన్నం";
+          } else {
+            kindLabel = "మిశ్రమ సంఖ్య";
+            if (rd === 1) { result = String(rn); steps.push("కింద ఉన్నది పైన ఉన్నదాన్ని సరిగ్గా భాగిస్తుంది, కాబట్టి సమాధానం పూర్తి సంఖ్య " + rn + "."); }
+            else if (Math.abs(rn) < rd) { result = rn + "/" + rd; steps.push("పైన ఉన్నది కింద ఉన్నదాని కంటే చిన్నది, కాబట్టి ఇది క్రమ భిన్నంగా ఉంటుంది: " + result + "."); }
+            else {
+              var whole = Math.trunc(rn / rd), rem = Math.abs(rn) % rd;
+              result = whole + " " + rem + "/" + rd;
+              steps.push("భాగించండి " + rn + " ద్వారా " + rd + ": అంటే " + whole + " పూర్తి, తో " + rem + " మిగిలి, మిశ్రమ సంఖ్యను ఇస్తూ " + result + ".");
+              barPct = Math.max(0, Math.min(100, (rn / rd - Math.floor(rn / rd)) * 100));
+            }
+            if (mode === "mixed" && rd !== 1 && Math.abs(rn) >= rd) { /* bar set above */ }
+            else if (mode === "mixed") barPct = Math.max(0, Math.min(100, rn / rd * 100));
+          }
+        } else if (mode === "ratio") {
+          var parts = raw.split(":");
+          if (parts.length !== 2) return { state: "invalid", message: "\u201C" + raw + "” ఈ సాధనం చదవగల నిష్పత్తి కాదు. a:b రూపాన్ని ఉపయోగించండి, 12:18 వంటిది." };
+          var a = parseFloat(parts[0]), b = parseFloat(parts[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(parts[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(parts[1]).trim()) || !isFinite(a) || !isFinite(b)) return { state: "invalid", message: "\u201C" + raw + "” ఈ సాధనం చదవగల నిష్పత్తి కాదు. a:b యొక్క రెండు వైపులా సంఖ్యలుగా ఉండాలి, 12:18 వంటివి." };
+          if (b === 0) return { state: "invalid", message: "నిష్పత్తి యొక్క రెండవ సంఖ్య 0 కాకూడదు. దయచేసి దానిని మార్చండి." };
+          if (a < 0 || b < 0) return { state: "invalid", message: "ఈ నిష్పత్తి సాధనం ధనాత్మక సంఖ్యలతో పనిచేస్తుంది. దయచేసి మైనస్ గుర్తును తీసివేయండి." };
+          var scale = 1;
+          while ((Math.abs(a * scale - Math.round(a * scale)) > 1e-9 || Math.abs(b * scale - Math.round(b * scale)) > 1e-9) && scale < 1e6) scale *= 10;
+          var ai = Math.round(a * scale), bi = Math.round(b * scale);
+          var g2 = gcd(ai, bi);
+          if (scale > 1) steps.push("రెండు వైపులను గుణించండి " + scale + " దశాంశాలను తొలగించడానికి: " + ai + ":" + bi + ".");
+          steps.push("గరిష్ఠ సాధారణ భాజకం " + ai + " మరియు " + bi + " అంటే " + g2 + ".");
+          if (g2 > 1) steps.push("రెండు వైపులను భాగించండి " + g2 + ": " + ai + " \u00F7 " + g2 + " = " + (ai / g2) + " మరియు " + bi + " \u00F7 " + g2 + " = " + (bi / g2) + ".");
+          result = (ai / g2) + ":" + (bi / g2);
+          barPct = (ai + bi) > 0 ? ai / (ai + bi) * 100 : 100;
+          kindLabel = "నిష్పత్తి";
+        } else {
+          kindLabel = "బీజగణితం";
+          var slash = raw.match(/^([+-]?[^\/]+)\/(\d+)$/);
+          if (slash) {
+            var tm = slash[1].trim().match(/^(\d+(?:\.\d+)?)?([a-zA-Z]+)$/);
+            if (!tm) return { state: "invalid", message: "\u201C" + raw + "” ఈ సాధనం చదవగల బీజగణిత భిన్నం కాదు. 6x/9 రూపాన్ని ఉపయోగించండి — పూర్తి సంఖ్యపై పదం." };
+            var coef = tm[1] === undefined || tm[1] === "" ? 1 : parseFloat(tm[1]);
+            var vars = tm[2], dn = parseInt(slash[2], 10);
+            if (dn === 0) return { state: "invalid", message: "భిన్నం కింద 0 ఉండకూడదు. దయచేసి దానిని మార్చండి." };
+            if (Math.abs(coef - Math.round(coef)) > 1e-9) return { state: "invalid", message: "ఈ సాధనం పూర్తి-సంఖ్య గుణకాలను సరళీకరిస్తుంది. దయచేసి చరరాశి ముందు పూర్తి సంఖ్యను ఉపయోగించండి." };
+            var ci = Math.round(coef), gg = gcd(ci, dn);
+            steps.push("గరిష్ఠ సాధారణ భాజకం " + ci + " మరియు " + dn + " అంటే " + gg + ".");
+            if (gg > 1) steps.push("గుణకం మరియు కిందను భాగించండి " + gg + ": " + ci + " \u00F7 " + gg + " = " + (ci / gg) + " మరియు " + dn + " \u00F7 " + gg + " = " + (dn / gg) + ".");
+            result = (dn / gg) === 1 ? (ci / gg) + vars : (ci / gg) + vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) !== 1) result = vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) === 1) result = vars;
+          } else {
+            var tokens = raw.replace(/\s+/g, "").match(/[+-]?[^+-]+/g);
+            if (!tokens) return { state: "invalid", message: "\u201C" + raw + "” ఈ సాధనం చదవగల వ్యక్తీకరణ కాదు. 2x+3x లేదా 10x-4x వంటి పదాలను ఉపయోగించండి." };
+            var groups = {}, order = [], bad = null;
+            for (i = 0; i < tokens.length; i++) {
+              var tk = tokens[i], sign = 1;
+              if (tk.charAt(0) === "+") tk = tk.slice(1);
+              else if (tk.charAt(0) === "-") { sign = -1; tk = tk.slice(1); }
+              var mm = tk.match(/^(\d+(?:\.\d+)?)?([a-zA-Z]*)$/);
+              if (!mm || (mm[1] === undefined && mm[2] === "")) { bad = tokens[i]; break; }
+              var cf = mm[1] === undefined || mm[1] === "" ? 1 : parseFloat(mm[1]);
+              var key = mm[2] || "";
+              if (!(key in groups)) { groups[key] = 0; order.push(key); }
+              groups[key] += sign * cf;
+            }
+            if (bad !== null) return { state: "invalid", message: "\u201C" + raw + "” ఈ సాధనం చదవగల వ్యక్తీకరణ కాదు. 2x+3x, 10x-4x లేదా 3x+2y వంటి సాధారణ పదాలను ఉపయోగించండి — పదానికి ఒక చరరాశి, బ్రాకెట్లు లేదా ఘాతాలు లేవు." };
+            var keys = order.filter(function (k) { return Math.abs(groups[k]) > 1e-12; });
+            keys.sort(function (x, y) { if (x === "") return 1; if (y === "") return -1; return x < y ? -1 : 1; });
+            if (!keys.length) result = "0";
+            else {
+              result = keys.map(function (k, ix) {
+                var c = groups[k], ac = Math.abs(c);
+                var term = k === "" ? fmtSci(ac) : (ac === 1 ? k : fmtSci(ac) + k);
+                if (ix === 0) return (c < 0 ? "-" : "") + term;
+                return (c < 0 ? " - " : " + ") + term;
+              }).join("");
+            }
+            var combined = order.filter(function (k) { return true; }).length;
+            steps.push("సారూప్య పదాలను సమూహపరచండి — సరిగ్గా అదే చరరాశి భాగం ఉన్న పదాలు.");
+            steps.push("ప్రతి సమూహం లోపల గుణకాలను కూడండి మరియు చరరాశి భాగాన్ని మార్చకుండా ఉంచండి.");
+            if (keys.length < combined) steps.push("సున్నాకు కూడే సమూహాలు పూర్తిగా తొలగిపోతాయి.");
+          }
+          barPct = 100;
+        }
+        return { state: "ok", value: result, result: result, steps: steps, barPct: barPct, kindLabel: kindLabel, typed: raw };
+      },
+      format: function (r) { return r.result; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.result,
+          sentenceText: r.typed + " సరళీకృతం అయి " + r.result + ". కింద ఉన్న దశలు అది అక్కడికి ఎలా చేరుతుందో సరిగ్గా చూపుతాయి — ఏదీ రౌండ్ చేయబడలేదు లేదా దాచబడలేదు."
+        });
+        renderBar(ctx.bar, r.barPct);
+        ctx.legendA.textContent = "సరళీకృతం: " + r.result;
+        ctx.legendB.textContent = "మీరు టైప్ చేసినది: " + r.typed;
+        ctx.bar.setAttribute("aria-label", "సరళీకృత ఫలితం కోసం బార్ " + r.result);
+        var rows = r.steps.map(function (s, ix) { return ["దశ " + (ix + 1), s]; });
+        rows.push([r.kindLabel + " అత్యల్ప పదాలలో (మీ ఫలితం)", r.result]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+ENGINES["iul-compound-interest"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "ప్రారంభ మొత్తం", min: 0 }, { id: "contribution", label: "వార్షిక సహకారం", min: 0 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }, { id: "index", label: "అంచనా వార్షిక సూచీ రాబడి", min: -100, max: 100 }, { id: "cap", label: "క్యాప్", min: 0, max: 100 }, { id: "floor", label: "ఫ్లోర్", min: 0, max: 100 }, { id: "participation", label: "పాల్గొనే రేటు", min: 0, max: 1000 }],
+          "Type the starting amount, yearly contribution, years and the crediting rules and the illustrated value appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var p = g.values.principal, contrib = g.values.contribution, years = g.values.years;
+        var idx = g.values.index, cap = g.values.cap, floor = g.values.floor, part = g.values.participation;
+        if (floor > cap) return { state: "invalid", message: "ఫ్లోర్ క్యాప్ కంటే పైన ఉండకూడదు. ఫ్లోర్ తగ్గించండి లేదా క్యాప్ పెంచండి, అప్పుడు ఉదాహరణ ఇక్కడ కనిపిస్తుంది." };
+        var credited = Math.min(cap, Math.max(floor, idx * part / 100));
+        var fullYears = Math.floor(years), frac = years - fullYears;
+        var bal = p, paidIn = p, y;
+        for (y = 0; y < fullYears; y++) { bal = bal * (1 + credited / 100) + contrib; paidIn += contrib; }
+        if (frac > 0) { bal = bal * (1 + credited / 100 * frac) + contrib * frac; paidIn += contrib * frac; }
+        return { state: "ok", value: bal, principal: p, contrib: contrib, years: years, credited: credited, paidIn: paidIn, growth: bal - paidIn };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "క్రెడిట్ రేటు " + fmtPct(r.credited) + " సంవత్సరానికి ఉంటే, " + fmtNum(r.principal, 2) + " మరియు దానితో పాటు " + fmtNum(r.contrib, 2) +
+            " సంవత్సరానికి పెరిగి " + fmtNum(r.value, 2) + " లో " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            ". ఇది సూచీ క్రెడిటింగ్ ఎలా పనిచేస్తుందో చూపే ఉదాహరణ \u2014 పాలసీ కొటేషన్ కాదు, బీమా సలహా కాదు."
+        });
+        renderBar(ctx.bar, r.value > 0 ? r.growth / r.value * 100 : 0);
+        ctx.legendA.textContent = "క్రెడిట్ వృద్ధి: " + fmtNum(r.growth, 2);
+        ctx.legendB.textContent = "మీరు వేసిన డబ్బు: " + fmtNum(r.paidIn, 2);
+        ctx.bar.setAttribute("aria-label", "క్రెడిట్ వృద్ధిని చూపే బార్ " + fmtNum(r.growth, 2) + " తుది విలువలో " + fmtNum(r.value, 2));
+        renderTable(ctx.breakBody, [
+          ["ప్రారంభ మొత్తం", fmtNum(r.principal, 2)],
+          ["జోడించిన సహకారాలు", fmtNum(r.paidIn - r.principal, 2)],
+          ["మీరు వేసిన మొత్తం", fmtNum(r.paidIn, 2)],
+          ["క్రెడిట్ వృద్ధి", fmtNum(r.growth, 2)],
+          ["ప్రతి సంవత్సరం క్రెడిట్ రేటు", fmtPct(r.credited)],
+          ["తుది విలువ (మీ ఫలితం)", fmtNum(r.value, 2)]
+        ]);
+      }
+    };
+ENGINES["reverse-compound-interest"] = {
+      compute: function (v) {
+        var mode = v.solve || "principal";
+        var emptyMsg = "Type the target amount and the figures you know, pick what to solve for, and the missing figure appears here \u2014 no button to press.";
+        var gF = readNums(v, [{ id: "futureValue", label: "లక్ష్య భవిష్యత్తు విలువ", min: 0, allowZero: false }], emptyMsg);
+        if (!gF.ok) return gF;
+        var fv = gF.values.futureValue;
+        var n = Number(v.times) || 12;
+        var p, rate, years, g;
+        if (mode === "principal") {
+          g = readNums(v, [{ id: "rate", label: "వార్షిక వడ్డీ రేటు", min: 0, max: 100 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          rate = g.values.rate; years = g.values.years;
+          p = fv / Math.pow(1 + rate / 100 / n, n * years);
+          return { state: "ok", mode: mode, value: p, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        if (mode === "rate") {
+          g = readNums(v, [{ id: "principal", label: "ప్రారంభ మొత్తం", min: 0, allowZero: false }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          p = g.values.principal; years = g.values.years;
+          rate = n * (Math.pow(fv / p, 1 / (n * years)) - 1) * 100;
+          return { state: "ok", mode: mode, value: rate, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        g = readNums(v, [{ id: "principal", label: "ప్రారంభ మొత్తం", min: 0, allowZero: false }, { id: "rate", label: "వార్షిక వడ్డీ రేటు", min: 0, max: 100 }], emptyMsg);
+        if (!g.ok) return g;
+        p = g.values.principal; rate = g.values.rate;
+        if (rate <= 0) return { state: "invalid", message: "రేటు సున్నా అయితే డబ్బు ఎప్పటికీ పెరగదు, కాబట్టి సమయాన్ని లెక్కించలేము. సున్నా కంటే ఎక్కువ రేటును నమోదు చేయండి." };
+        if (fv <= p) return { state: "invalid", message: "లక్ష్యం ప్రారంభ మొత్తం కంటే ఎక్కువ కాదు, కాబట్టి లెక్కించడానికి వృద్ధి సమయం లేదు. ప్రారంభ మొత్తం కంటే ఎక్కువ లక్ష్యాన్ని నమోదు చేయండి." };
+        years = Math.log(fv / p) / (n * Math.log(1 + rate / 100 / n));
+        return { state: "ok", mode: mode, value: years, principal: p, rate: rate, years: years, fv: fv, n: n };
+      },
+      format: function (r) { return r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var nText = r.n === 1 ? "సంవత్సరానికి ఒకసారి" : r.n + " సంవత్సరానికి సార్లు";
+        var sentence;
+        if (r.mode === "principal") {
+          sentence = "చేరుకోవడానికి " + fmtNum(r.fv, 2) + " లో " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " వద్ద " + fmtPct(r.rate) +
+            " సంవత్సరానికి, compounded " + nText + ", మీరు దీనితో ప్రారంభించాలి " + fmtNum(r.principal, 2) + ".";
+        } else if (r.mode === "rate") {
+          sentence = fmtNum(r.principal, 2) + " కి పెరుగుతుంది " + fmtNum(r.fv, 2) + " లో " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            " వార్షిక రేటు ఉంటేనే " + fmtPct(r.rate) + ", compounded " + nText + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " కి అవసరం " + fmtNum(r.years, 2) + " సంవత్సరాలు పెరిగి చేరుకోవడానికి " + fmtNum(r.fv, 2) + " వద్ద " + fmtPct(r.rate) +
+            " సంవత్సరానికి, compounded " + nText + ".";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        if (r.mode === "principal") {
+          renderBar(ctx.bar, r.fv > 0 ? r.principal / r.fv * 100 : 0);
+          ctx.legendA.textContent = "ప్రారంభ మొత్తం (మీ ఫలితం): " + fmtNum(r.principal, 2);
+          ctx.legendB.textContent = "లక్ష్య భవిష్యత్తు విలువ: " + fmtNum(r.fv, 2);
+          ctx.bar.setAttribute("aria-label", "ప్రారంభ మొత్తాన్ని చూపే బార్ " + fmtNum(r.principal, 2) + " లక్ష్య భవిష్యత్తు విలువలో " + fmtNum(r.fv, 2));
+        } else {
+          renderBar(ctx.bar, r.fv > 0 ? (r.fv - r.principal) / r.fv * 100 : 0);
+          ctx.legendA.textContent = "అవసరమైన వృద్ధి: " + fmtNum(r.fv - r.principal, 2);
+          ctx.legendB.textContent = "ప్రారంభ మొత్తం: " + fmtNum(r.principal, 2);
+          ctx.bar.setAttribute("aria-label", "అవసరమైన వృద్ధిని చూపే బార్ " + fmtNum(r.fv - r.principal, 2) + " లక్ష్య భవిష్యత్తు విలువలో " + fmtNum(r.fv, 2));
+        }
+        renderTable(ctx.breakBody, [
+          ["లక్ష్య భవిష్యత్తు విలువ", fmtNum(r.fv, 2)],
+          ["ప్రారంభ మొత్తం" + (r.mode === "principal" ? " (your result)" : ""), fmtNum(r.principal, 2)],
+          ["వార్షిక రేటు" + (r.mode === "rate" ? " (your result)" : ""), fmtPct(r.rate)],
+          ["సంవత్సరాలు" + (r.mode === "years" ? " (your result)" : ""), fmtNum(r.years, 2)],
+          ["Compounding", r.n === 1 ? "సంవత్సరానికి ఒకసారి" : r.n + " సంవత్సరానికి సార్లు"]
+        ]);
+      }
+    };
+ENGINES["compound-withdrawals"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "ప్రారంభ మొత్తం", min: 0 }, { id: "rate", label: "వార్షిక వడ్డీ రేటు", min: 0, max: 100 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }, { id: "withdrawal", label: "ప్రతి కాలంలో తీసుకునే మొత్తం", min: 0 }],
+          "Type the starting amount, yearly rate, years and the amount you take out and the balance left appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var p = g.values.principal, rate = g.values.rate, years = g.values.years, w = g.values.withdrawal;
+        var n = Number(v.times) || 12;
+        var i = rate / 100 / n, periods = Math.round(n * years);
+        var bal = p, totW = 0, totI = 0, depPeriod = 0, k, interest, taken;
+        for (k = 1; k <= periods; k++) {
+          interest = bal * i; bal += interest; totI += interest;
+          taken = Math.min(w, bal); bal -= taken; totW += taken;
+          if (bal <= 0) { bal = 0; depPeriod = k; break; }
+        }
+        return { state: "ok", value: bal, principal: p, rate: rate, years: years, n: n, withdrawal: w, totW: totW, totI: totI, depPeriod: depPeriod, periods: periods };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var freq = r.n === 1 ? "ప్రతి సంవత్సరం" : r.n === 2 ? "ప్రతి అర్ధ సంవత్సరం" : r.n === 4 ? "ప్రతి త్రైమాసికం" : r.n === 12 ? "ప్రతి నెల" : "ప్రతి కాలం";
+        var sentence;
+        if (r.depPeriod > 0) {
+          sentence = fmtNum(r.principal, 2) + " వద్ద " + fmtPct(r.rate) + " సంవత్సరానికి, తీసుకుంటూ " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", అయిపోతుంది సంవత్సరంలో " + Math.ceil(r.depPeriod / r.n) + " \u2014 ఆ తర్వాత తీసుకోవడానికి ఏమీ మిగలదు. మొత్తంగా మీరు తీసుకున్నారు " + fmtNum(r.totW, 2) + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " వద్ద " + fmtPct(r.rate) + " సంవత్సరానికి, తీసుకుంటూ " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", మిగులుస్తుంది " + fmtNum(r.value, 2) + " తర్వాత " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            ". మీరు తీసుకున్నారు " + fmtNum(r.totW, 2) + " దారిలో.";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, (r.totI + r.principal) > 0 ? r.totI / (r.totI + r.principal) * 100 : 0);
+        ctx.legendA.textContent = "సంపాదించిన వడ్డీ: " + fmtNum(r.totI, 2);
+        ctx.legendB.textContent = "ప్రారంభ మొత్తం: " + fmtNum(r.principal, 2);
+        ctx.bar.setAttribute("aria-label", "సంపాదించిన వడ్డీను చూపే బార్ " + fmtNum(r.totI, 2) + " ప్రారంభ మొత్తానికి వ్యతిరేకంగా " + fmtNum(r.principal, 2));
+        var rows = [
+          ["ప్రారంభ మొత్తం", fmtNum(r.principal, 2)],
+          ["సంపాదించిన వడ్డీ", fmtNum(r.totI, 2)],
+          ["మొత్తం తీసుకున్నది", fmtNum(r.totW, 2)],
+          ["తుది నిల్వ (మీ ఫలితం)", fmtNum(r.value, 2)]
+        ];
+        if (r.depPeriod > 0) rows.push(["డబ్బు అయిపోతుంది", "సంవత్సరం " + Math.ceil(r.depPeriod / r.n)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["metabolic-age"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "age", label: "సంవత్సరాలలో వయస్సు", min: 10, max: 100 }, { id: "weight", label: "కిలోగ్రాములలో బరువు", min: 30, max: 300 }, { id: "height", label: "సెంటీమీటర్లలో ఎత్తు", min: 100, max: 250 }],
+          "Type your age, weight and height and your metabolic age appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var age = g.values.age, w = g.values.weight, h = g.values.height;
+        var sex = v.sex || "male";
+        var bfRaw = (v.bodyfat === undefined || v.bodyfat === null) ? "" : String(v.bodyfat).trim();
+        var bf = null;
+        if (bfRaw !== "") {
+          bf = Number(bfRaw);
+          if (!isFinite(bf) || bf < 1 || bf > 70) return { state: "invalid", message: "\u201Cశరీర కొవ్వు\u201D 1 మరియు 70 మధ్య శాతంగా ఉండాలి, లేదా పెట్టెను ఖాళీగా వదలాలి. సంఖ్యను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి." };
+        }
+        var c = 10 * w + 6.25 * h + (sex === "female" ? -161 : 5);
+        var bmr, method;
+        if (bf !== null) { bmr = 370 + 21.6 * (w * (1 - bf / 100)); method = "katch"; }
+        else { bmr = c - 5 * age; method = "msj"; }
+        var rawAge = (c - bmr) / 5;
+        var met = roundHalfUp(Math.max(10, Math.min(90, rawAge)), 0);
+        return { state: "ok", value: met, bmr: bmr, age: age, sex: sex, bf: bf, method: method, weight: w, height: h };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var diff = r.value - r.age;
+        var diffText = diff === 0 ? "మీ నిజమైన వయస్సుతో సమానం" :
+          Math.abs(diff) + (Math.abs(diff) === 1 ? " సంవత్సరం " : " సంవత్సరాలు ") + (diff > 0 ? "మీ నిజమైన వయస్సు కంటే పెద్దది" : "మీ నిజమైన వయస్సు కంటే చిన్నది");
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0),
+          sentenceText: "మీ విశ్రాంతి దహనం (BMR) సుమారు " + fmtNum(r.bmr, 0) + " రోజుకు కేలరీలు. Mifflin-St Jeor వయస్సు వక్రరేఖపై అది ఒక " +
+            fmtNum(r.value, 0) + " సంవత్సరాల వ్యక్తి దహనం, మీ శరీర నిర్మాణంతో, కాబట్టి మీ జీవక్రియ వయస్సు సుమారు " + fmtNum(r.value, 0) + " \u2014 " + diffText +
+            ". ఇది కేవలం అంచనా మాత్రమే, వైద్య కొలత కాదు."
+        });
+        renderBar(ctx.bar, r.value / 90 * 100);
+        ctx.legendA.textContent = "జీవక్రియ వయస్సు: " + fmtNum(r.value, 0) + " సంవత్సరాలు";
+        ctx.legendB.textContent = "మీ నిజమైన వయస్సు: " + fmtNum(r.age, 0) + " సంవత్సరాలు";
+        ctx.bar.setAttribute("aria-label", "జీవక్రియ వయస్సును చూపే బార్ " + fmtNum(r.value, 0) + " 90 సంవత్సరాల స్కేలుపై");
+        renderTable(ctx.breakBody, [
+          ["మీ నిజమైన వయస్సు", fmtNum(r.age, 0) + " సంవత్సరాలు"],
+          ["విశ్రాంతి దహనం (BMR)", fmtNum(r.bmr, 0) + " రోజుకు కేలరీలు"],
+          ["BMR పద్ధతి", r.method === "katch" ? "Katch-McArdle (మీ శరీర కొవ్వును ఉపయోగిస్తుంది)" : "Mifflin-St Jeor సమీకరణం"],
+          ["జీవక్రియ వయస్సు (మీ ఫలితం)", fmtNum(r.value, 0) + " సంవత్సరాలు"],
+          ["మీ నిజమైన వయస్సుతో పోలిస్తే", diff === 0 ? "అదే" : Math.abs(diff) + (Math.abs(diff) === 1 ? " సంవత్సరం " : " సంవత్సరాలు ") + (diff > 0 ? "పెద్దది" : "చిన్నది")]
+        ]);
+      }
+    };

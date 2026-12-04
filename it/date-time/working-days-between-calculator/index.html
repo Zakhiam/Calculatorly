@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Controllato ✓</div>
         <div class="result-label">Risultato</div>
         <div class="result" id="result">4 giorni lavorativi</div>
-        <div class="result-sentence" id="sentence">Dal 2 novembre 2026 al 6 novembre 2026 ci sono 5 giorni lavorativi, e con 1 festività tolta ci sono 4 giorni di lavoro.</div>
+        <div class="result-sentence" id="sentence">Da 2 November 2026 a 6 November 2026 ci sono 5 giorni lavorativi , e con 1 festività pubblica tolti ci sono 4 giorni lavorativi.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Il tuo risultato, disegnato</h2>
       <p>Questa barra e tabella sono disegnate dai numeri che hai digitato qui sopra. Cambia un numero e cambiano con esso.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra che mostra i giorni lavorativi effettivi sui giorni lavorativi">
+      <div class="bar" role="img" id="bar" aria-label="Barra che mostra i giorni lavorativi sui giorni lavorativi">
         <div class="seg-a" style="width:80%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,8 +145,8 @@
         <table>
           <thead><tr><th scope="col">Parte del tuo calcolo</th><th scope="col" class="num">Valore</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Data di inizio</td><td class="num">2 novembre 2026</td></tr>
-            <tr><td>Data di fine</td><td class="num">6 novembre 2026</td></tr>
+            <tr><td>Data di inizio</td><td class="num">2 November 2026</td></tr>
+            <tr><td>Data di fine</td><td class="num">6 November 2026</td></tr>
             <tr><td>Giorni totali (entrambe le estremità contate)</td><td class="num">5</td></tr>
             <tr><td>Giorni del fine settimana</td><td class="num">0</td></tr>
             <tr><td>Giorni lavorativi</td><td class="num">5</td></tr>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Piano per questo strumento:</strong> una pagina soltanto, nell'hub Data e ora, costruita dal modello condiviso senza librerie e senza server. Le voci di sicurezza che richiedono un server (accesso, database, regole per le password) sono N/D — questa è una pagina statica senza accesso e senza dati memorizzati.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "working-days-between", "chart": "bar-table", "tests": [{"label": "Dal 2 al 6 novembre 2026, 1 giorno festivo", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "1"}, "expect": "4 giorni lavorativi"}, {"label": "Dal 2 al 6 novembre 2026, nessun giorno festivo", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "0"}, "expect": "5 giorni lavorativi"}, {"label": "Sabato 7 a domenica 8 novembre 2026, nessuna festività", "inputs": {"start": "2026-11-07", "end": "2026-11-08", "holidays": "0"}, "expect": "0 giorni lavorativi"}, {"label": "Dato vuoto: data di fine lasciata vuota", "inputs": {"start": "2026-11-02", "end": "", "holidays": "1"}, "expect_state": "vuoto", "expect_text": "Messaggio di richiesta, nessun risultato, nessun NaN"}, {"label": "Più festività che giorni lavorativi", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "9"}, "expect_state": "intervallo", "expect_text": "Le festività non possono essere più dei giorni lavorativi nell'intervallo."}], "fields": ["inizio", "fine", "holidays"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "working-days-between", "chart": "bar-table", "tests": [{"label": "Dal 2 al 6 novembre 2026, 1 giorno festivo", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "1"}, "expect": "4 giorni lavorativi"}, {"label": "Dal 2 al 6 novembre 2026, nessun giorno festivo", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "0"}, "expect": "5 giorni lavorativi"}, {"label": "Sabato 7 a domenica 8 novembre 2026, nessuna festività", "inputs": {"start": "2026-11-07", "end": "2026-11-08", "holidays": "0"}, "expect": "0 giorni lavorativi"}, {"label": "Dato vuoto: data di fine lasciata vuota", "inputs": {"start": "2026-11-02", "end": "", "holidays": "1"}, "expect_state": "empty", "expect_text": "Messaggio di richiesta, nessun risultato, nessun NaN"}, {"label": "Più festività che giorni lavorativi", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "9"}, "expect_state": "range", "expect_text": "Le festività non possono essere più dei giorni lavorativi nell'intervallo."}], "fields": ["start", "end", "holidays"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

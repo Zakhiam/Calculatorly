@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">0.99m³</div>
-        <div class="result-sentence" id="sentence">슬래브에는 폐기물을 포함하여 0.99m3의 콘크리트가 필요하며, 이는 25kg의 80개 봉지와 2,376.00kg의 무게입니다.</div>
+        <div class="result-sentence" id="sentence">슬래브가 필요합니다 0.99 폐기물이 포함된 콘크리트의 m³는 다음과 같습니다. 80 25kg의 가방과 무게 2,376.00 kg.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,17 +142,17 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">주문량: 0.99m³</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">폐기물 없는 용량: 0.90m³</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">주문할 부피: 0.99 m³</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">낭비 없는 부피: 0.90 m³</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>낭비없는 볼륨</td><td class="num">0.90m³</td></tr>
-            <tr><td>폐기물의 양(결과)</td><td class="num">0.99m³</td></tr>
+            <tr><td>낭비 없는 부피</td><td class="num">0.90 m³</td></tr>
+            <tr><td>폐기물 포함 부피(결과)</td><td class="num">0.99 m³</td></tr>
             <tr><td>25kg 가방 필요</td><td class="num">80</td></tr>
-            <tr><td>콘크리트의 무게</td><td class="num">2,376.00kg</td></tr>
+            <tr><td>콘크리트의 무게</td><td class="num">2,376.00 kg</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 홈 및 DIY 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "콘크리트", "chart": "바 테이블", "tests": [{"label": "3m x 2m, 깊이 0.15m, 폐기물 10%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99m³"}, {"label": "1m x 1m, 깊이 0.10m, 낭비 없음", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10m³"}, {"label": "5m x 4m, 깊이 0.20m, 폐기물 5%", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20m³"}, {"label": "빈 입력: 길이가 공백으로 남아 있음", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "100%가 넘는 폐기물", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "범위", "expect_text": "폐기물은 0%에서 100% 사이여야 합니다."}], "fields": ["길이", "폭", "깊이", "낭비"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "concrete", "chart": "바 테이블", "tests": [{"label": "3m x 2m, 깊이 0.15m, 폐기물 10%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99m³"}, {"label": "1m x 1m, 깊이 0.10m, 낭비 없음", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10m³"}, {"label": "5m x 4m, 깊이 0.20m, 폐기물 5%", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20m³"}, {"label": "빈 입력: 길이가 공백으로 남아 있음", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "100%가 넘는 폐기물", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "폐기물은 0%에서 100% 사이여야 합니다."}], "fields": ["length", "width", "depth", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

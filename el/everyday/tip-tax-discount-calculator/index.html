@@ -152,8 +152,8 @@
             <tr><td>Τιμή πριν από έκπτωση</td><td class="num">$100.00</td></tr>
             <tr><td>Έκπτωση (10.00%)</td><td class="num">−$10.00</td></tr>
             <tr><td>Τιμή μετά από έκπτωση</td><td class="num">$90.00</td></tr>
-            <tr><td>Φόρος</td><td class="num">$7.20</td></tr>
-            <tr><td>Φιλοδώρημα</td><td class="num">$14.58</td></tr>
+            <tr><td>Tax</td><td class="num">$7.20</td></tr>
+            <tr><td>Tip</td><td class="num">$14.58</td></tr>
             <tr><td>Τελικός σύνολο (το αποτέλεσμά σας)</td><td class="num">$111.78</td></tr>
           </tbody>
         </table>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο καθημερινός κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "Μπάρα", "tests": [{"label": "$100 Με 10% έκπτωση, 8% φόρος, 15% φιλοδώρημα", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "$50 Με όχι έκπτωση, 20% φόρος, 10% φιλοδώρημα", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "$80 Με 25% έκπτωση, όχι φόρος, όχι φιλοδώρημα", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "Κενός είσοδος: η τιμή κουτί απομένει κενό", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "Κενός", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Πολύ μεγάλο τιμή: $999,999,999,999 με 10%, 8%, 15%", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["Τιμή", "Έκπτωση", "Φόρος", "Φιλοδώρημα"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "Μπάρα", "tests": [{"label": "$100 Με 10% έκπτωση, 8% φόρος, 15% φιλοδώρημα", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "$50 Με όχι έκπτωση, 20% φόρος, 10% φιλοδώρημα", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "$80 Με 25% έκπτωση, όχι φόρος, όχι φιλοδώρημα", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "Κενός είσοδος: η τιμή κουτί απομένει κενό", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "empty", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Πολύ μεγάλο τιμή: $999,999,999,999 με 10%, 8%, 15%", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["price", "discount", "tax", "tip"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

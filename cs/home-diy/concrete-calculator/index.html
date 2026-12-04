@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující objem k objednání z 5 kubických metrů">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující objem k objednání z 5 krychlových metrů">
         <div class="seg-a" style="width:19.8%"></div>
         <div class="seg-b"></div>
       </div>
@@ -151,8 +151,8 @@
           <tbody id="break-body">
             <tr><td>Objem bez odpadu</td><td class="num">0.90 m³</td></tr>
             <tr><td>Objem s odpadem (váš výsledek)</td><td class="num">0.99 m³</td></tr>
-            <tr><td>potřeba pytlů po 25 kg</td><td class="num">80</td></tr>
-            <tr><td>Váha betonu</td><td class="num">2,376.00 kg</td></tr>
+            <tr><td>Potřeba pytlů po 25 kg</td><td class="num">80</td></tr>
+            <tr><td>Hmotnost betonu</td><td class="num">2,376.00 kg</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Dům a kutilství, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "beton", "chart": "bar-table", "tests": [{"label": "3 m × 2 m, hloubka 0.15 m, 10% odpad", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m × 1 m, hloubka 0.10 m, bez odpadu", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m × 4 m, hloubka 0.20 m, 5% odpad", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "Prázdný vstup: délka nevyplněna", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Odpad nad 100%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "Odpad musí být mezi 0% a 100%."}], "fields": ["length", "width", "hloubka", "waste"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "concrete", "chart": "bar-table", "tests": [{"label": "3 m × 2 m, hloubka 0.15 m, 10% odpad", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m × 1 m, hloubka 0.10 m, bez odpadu", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m × 4 m, hloubka 0.20 m, 5% odpad", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "Prázdný vstup: délka nevyplněna", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Odpad nad 100%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "Odpad musí být mezi 0% a 100%."}], "fields": ["length", "width", "depth", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

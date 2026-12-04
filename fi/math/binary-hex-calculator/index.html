@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
-        <div class="result" id="result">255 desimaalijärjestelmässä = 11111111 binäärinä, 377 oktaalijärjestelmässä, FF heksadesimaalijärjestelmässä</div>
-        <div class="result-sentence" id="sentence">255 desimaalijärjestelmässä on 11111111 binäärinä, 377 oktaalijärjestelmässä ja FF heksadesimaalijärjestelmässä.</div>
+        <div class="result" id="result">255 desimaalina = 11111111 binäärinä, 377 oktaalina, FF heksadesimaalina</div>
+        <div class="result-sentence" id="sentence">255 decimal 11111111 binäärinä, 377 oktaalina ja FF heksadesimaalina.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,17 +135,17 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Ykköset binäärimuodossa: 8 8:sta bitistä</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Ykköset binäärimuodossa: 8 8 bittiä</span></span>
         <span><span class="swatch b"></span><span id="legend-b">1-bittien osuus binäärimuodossa</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Osa laskustasi</th><th scope="col" class="num">Arvo</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Binääri</td><td class="num">11111111</td></tr>
-            <tr><td>Oktaalinen</td><td class="num">377</td></tr>
-            <tr><td>Desimaali</td><td class="num">255</td></tr>
-            <tr><td>Heksadesimaali</td><td class="num">FF</td></tr>
+            <tr><td>Binary</td><td class="num">11111111</td></tr>
+            <tr><td>Octal</td><td class="num">377</td></tr>
+            <tr><td>Decimal</td><td class="num">255</td></tr>
+            <tr><td>Hexadecimal</td><td class="num">FF</td></tr>
             <tr><td>1-bittien määrä</td><td class="num">8</td></tr>
           </tbody>
         </table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Matematiikka-keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "255 desimaalijärjestelmässä", "inputs": {"val": "255", "frm": "10"}, "expect": "255 desimaalijärjestelmässä = 11111111 binäärinä, 377 oktaalijärjestelmässä, FF heksadesimaalijärjestelmässä"}, {"label": "1010 binäärinä", "inputs": {"val": "1010", "frm": "2"}, "expect": "10 desimaalijärjestelmässä = 1010 binäärinä, 12 oktaalijärjestelmässä, A heksadesimaalijärjestelmässä"}, {"label": "FF heksadesimaalina", "inputs": {"val": "FF", "frm": "16"}, "expect": "255 desimaalijärjestelmässä = 11111111 binäärinä, 377 oktaalijärjestelmässä, FF heksadesimaalijärjestelmässä"}, {"label": "17 oktaalijärjestelmässä", "inputs": {"val": "17", "frm": "8"}, "expect": "15 desimaalijärjestelmässä = 1111 binäärinä, 17 oktaalijärjestelmässä, F heksadesimaalijärjestelmässä"}, {"label": "Ei binäärinen: 102:ssa on 2, jota binääri ei salli", "inputs": {"val": "102", "frm": "2"}, "expect_state": "virhe", "expect_text": "Selkeä viesti: binäärinumerot ovat vain 0 ja 1"}], "fields": ["val", "frm"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "255 desimaalijärjestelmässä", "inputs": {"val": "255", "frm": "10"}, "expect": "255 desimaalina = 11111111 binäärinä, 377 oktaalina, FF heksadesimaalina"}, {"label": "1010 binäärinä", "inputs": {"val": "1010", "frm": "2"}, "expect": "10 desimaalina = 1010 binäärinä, 12 oktaalina, A heksadesimaalina"}, {"label": "FF heksadesimaalina", "inputs": {"val": "FF", "frm": "16"}, "expect": "255 desimaalina = 11111111 binäärinä, 377 oktaalina, FF heksadesimaalina"}, {"label": "17 oktaalijärjestelmässä", "inputs": {"val": "17", "frm": "8"}, "expect": "15 desimaalina = 1111 binäärinä, 17 oktaalina, F heksadesimaalina"}, {"label": "Ei binäärinen: 102:ssa on 2, jota binääri ei salli", "inputs": {"val": "102", "frm": "2"}, "expect_state": "error", "expect_text": "Selkeä viesti: binäärinumerot ovat vain 0 ja 1"}], "fields": ["val", "frm"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

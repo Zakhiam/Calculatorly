@@ -63,7 +63,7 @@ resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.sta
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Ihre Monatsrate beträgt " + fmtNum(r.value, 2) + " für die Aufnahme von " + fmtNum(r.borrowed, 2) +
 " (ein Auto zum Preis von " + fmtNum(r.price, 2) + " abzüglich einer Anzahlung von " + fmtNum(r.deposit, 2) + ") über " +
-fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " zu " + fmtNum(r.rate, 2) + "% pro Jahr, in Ihrer eigenen Währung."
+fmtNum(r.years, 0) + " " + pluralWord(r.years, "Jahr", "Jahre") + " zu " + fmtNum(r.rate, 2) + "% pro Jahr, in Ihrer eigenen Währung."
 });
 renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
 ctx.legendA.textContent = "Gesamtzinsen: " + fmtNum(r.interest, 2);
@@ -199,7 +199,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
-sentenceText: fmtNum(r.principal, 2) + " wächst auf " + fmtNum(r.value, 2) + " in " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+sentenceText: fmtNum(r.principal, 2) + " wächst auf " + fmtNum(r.value, 2) + " in " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "Jahr", "Jahre") +
 " zu " + fmtNum(r.rate, 2) + "% pro Jahr, verzinst " + (r.n === 1 ? "einmal pro Jahr" : r.n + " mal pro Jahr") + ", in Ihrer eigenen Währung."
 });
 renderBar(ctx.bar, r.value > 0 ? r.interest / r.value * 100 : 0);
@@ -512,7 +512,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Ihre Monatsrate beträgt " + fmtNum(r.value, 2) + " für ein Darlehen von " + fmtNum(r.loan, 2) +
-" über " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " zu " + fmtNum(r.rate, 2) + "% pro Jahr, in Ihrer eigenen Währung."
+" über " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "Jahr", "Jahre") + " zu " + fmtNum(r.rate, 2) + "% pro Jahr, in Ihrer eigenen Währung."
 });
 renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
 ctx.legendA.textContent = "Gesamtzinsen: " + fmtNum(r.interest, 2);
@@ -553,7 +553,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney(cur, r.value),
 sentenceText: "Ihre Monatsrate beträgt " + fmtMoney(cur, r.value) + " für ein Darlehen von " + fmtMoney(cur, r.loan) +
-" über " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " zu " + fmtNum(r.rate, 2) + "% pro Jahr."
+" über " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "Jahr", "Jahre") + " zu " + fmtNum(r.rate, 2) + "% pro Jahr."
 });
 renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
 ctx.legendA.textContent = "Gesamtzinsen: " + fmtMoney(cur, r.interest);
@@ -644,7 +644,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
-sentenceText: "Ihre Ersparnisse könnten wert sein " + fmtNum(r.value, 2) + " in " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+sentenceText: "Ihre Ersparnisse könnten wert sein " + fmtNum(r.value, 2) + " in " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "Jahr", "Jahre") +
 " wenn sie mit " + fmtNum(r.rate, 2) + "% pro Jahr und Sie sparen " + fmtNum(r.monthly, 2) +
 " pro Monat, in Ihrer eigenen Währung. Der Wachstumssatz ist Ihre eigene Annahme, kein Versprechen."
 });
@@ -737,7 +737,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Sparen " + fmtNum(r.value, 2) + " pro Monat für " + fmtNum(r.months, 0) + " Monate, um zu erreichen " +
-fmtNum(r.target, 2) + " in " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " zu " + fmtNum(r.rate, 2) + "% pro Jahr, in Ihrer eigenen Währung."
+fmtNum(r.target, 2) + " in " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "Jahr", "Jahre") + " zu " + fmtNum(r.rate, 2) + "% pro Jahr, in Ihrer eigenen Währung."
 });
 renderBar(ctx.bar, r.target > 0 ? r.paid / r.target * 100 : 0);
 ctx.legendA.textContent = "Sie zahlen ein: " + fmtNum(r.paid, 2);
@@ -799,7 +799,7 @@ setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
 sentenceText: "Die Summe ist " + fmtNum(r.value, 2) + ": " + fmtNum(r.principal, 2) + " plus " + fmtNum(r.interest, 2) +
-" an einfachen Zinsen zu " + fmtNum(r.rate, 2) + "% pro Jahr für " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + ", in Ihrer eigenen Währung."
+" an einfachen Zinsen zu " + fmtNum(r.rate, 2) + "% pro Jahr für " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "Jahr", "Jahre") + ", in Ihrer eigenen Währung."
 });
 renderBar(ctx.bar, r.value > 0 ? r.interest / r.value * 100 : 0);
 ctx.legendA.textContent = "Verdiente Zinsen: " + fmtNum(r.interest, 2);
@@ -1125,3 +1125,669 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+ENGINES["dividend"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "shares", label: "Anzahl der Aktien", min: 0, allowZero: false }, { id: "price", label: "Aktienkurs", min: 0, allowZero: false }, { id: "div", label: "Jährliche Dividende pro Aktie", min: 0 }, { id: "divgrowth", label: "Dividendenwachstum pro Jahr", min: -90, max: 100 }, { id: "pricegrowth", label: "Aktienkurswachstum pro Jahr", min: -90, max: 100 }, { id: "years", label: "Jahre", min: 0, allowZero: false, max: 50 }, { id: "tax", label: "Dividendensteuersatz", min: 0, max: 100 }],
+          "Geben Sie Aktien, Kurs, Dividende und Jahre ein, und die Projektion erscheint hier \u2014 keine Schaltfläche nötig.");
+        if (!g.ok) return g;
+        var shares = g.values.shares, price = g.values.price, div = g.values.div;
+        var dg = g.values.divgrowth, pg = g.values.pricegrowth, years = g.values.years, tax = g.values.tax;
+        if (years !== Math.floor(years)) {
+          return { state: "invalid", message: "\u201CJahre\u201D muss eine ganze Anzahl von Jahren sein, weil Dividenden hier einmal im Jahr gezahlt werden. Bitte geben Sie eine ganze Zahl ein." };
+        }
+        var reinvest = (v.reinvest || "reinvest") !== "cash";
+        var startShares = shares, startPrice = price, startValue = shares * price;
+        var totalDiv = 0, finalYearDiv = 0, rows = [];
+        for (var y = 1; y <= years; y++) {
+          var gross = shares * div;
+          var net = gross * (1 - tax / 100);
+          totalDiv += net;
+          finalYearDiv = gross;
+          if (reinvest) shares += net / price;
+          rows.push({ year: y, gross: gross, net: net, sharesEnd: shares });
+          div *= (1 + dg / 100);
+          price *= (1 + pg / 100);
+        }
+        var endValue = shares * price;
+        var yoc = startValue > 0 ? finalYearDiv / startValue * 100 : 0;
+        return { state: "ok", value: endValue, startShares: startShares, startPrice: startPrice, startValue: startValue,
+                 endShares: shares, endPrice: price, totalDiv: totalDiv, finalYearDiv: finalYearDiv, yoc: yoc,
+                 years: years, reinvest: reinvest, tax: tax, rows: rows };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: fmtNum(r.startShares, 2) + " Aktien, gekauft für " + fmtNum(r.startValue, 2) + ", könnten in " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "Jahr", "Jahren") + " " + fmtNum(r.value, 2) + " wert sein und dabei " + fmtNum(r.totalDiv, 2) +
+            " an Dividenden nach Steuer zahlen, in Ihrer eigenen Währung. Dividenden und Kurse sind Ihre eigenen Annahmen, kein Versprechen."
+        });
+        var growth = r.value - r.startValue;
+        renderBar(ctx.bar, r.value > 0 ? Math.max(0, growth) / r.value * 100 : 0);
+        ctx.legendA.textContent = "Wertzuwachs: " + fmtNum(growth, 2);
+        ctx.legendB.textContent = "Startwert: " + fmtNum(r.startValue, 2);
+        ctx.bar.setAttribute("aria-label", "Balken zeigt Wertzuwachs " + fmtNum(growth, 2) + " vom Endwert " + fmtNum(r.value, 2));
+        var rows = [
+          ["Startwert (" + fmtNum(r.startShares, 2) + " Aktien zu " + fmtNum(r.startPrice, 2) + ")", fmtNum(r.startValue, 2)],
+          ["Erhaltene Dividenden insgesamt (nach Steuer)", fmtNum(r.totalDiv, 2)],
+          ["Aktien am Ende", fmtNum(r.endShares, 2)],
+          ["Aktienkurs am Ende", fmtNum(r.endPrice, 2)],
+          ["Endwert des Portfolios (Ihr Ergebnis)", fmtNum(r.value, 2)],
+          ["Dividendeneinkommen im letzten Jahr (vor Steuer)", fmtNum(r.finalYearDiv, 2)],
+          ["Rendite auf die Kosten (Dividende des letzten Jahres \u00F7 Startwert)", fmtPct(r.yoc)]
+        ];
+        r.rows.forEach(function (row) {
+          rows.push(["Jahr " + row.year + " Dividende (nach Steuer)", fmtNum(row.net, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-yield"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "div", label: "Jährliche Dividende pro Aktie", min: 0 }, { id: "price", label: "Aktienkurs", min: 0, allowZero: false }],
+          "Geben Sie die jährliche Dividende pro Aktie und den Aktienkurs ein, und die Rendite erscheint hier \u2014 keine Schaltfläche nötig.");
+        if (!g.ok) return g;
+        var div = g.values.div, price = g.values.price;
+        var y = div / price * 100;
+        return { state: "ok", value: y, div: div, price: price, yearly100: div * 100, monthly100: div * 100 / 12 };
+      },
+      format: function (r) { return fmtPct(r.value); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtPct(r.value),
+          sentenceText: "Eine Dividende von " + fmtNum(r.div, 2) + " pro Jahr auf eine Aktie mit einem Kurs von " + fmtNum(r.price, 2) +
+            " ergibt eine Dividendenrendite von " + fmtPct(r.value) + ". Einhundert Aktien würden " + fmtNum(r.yearly100, 2) +
+            " pro Jahr zahlen, etwa " + fmtNum(r.monthly100, 2) + " pro Monat, in Ihrer eigenen Währung."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 10 * 100)));
+        ctx.legendA.textContent = "Dividendenrendite: " + fmtPct(r.value);
+        ctx.legendB.textContent = "Aktienkurs: " + fmtNum(r.price, 2);
+        ctx.bar.setAttribute("aria-label", "Balken zeigt eine Dividendenrendite von " + fmtPct(r.value) + " auf einer Skala bis 10%");
+        var rows = [
+          ["Jährliche Dividende pro Aktie", fmtNum(r.div, 2)],
+          ["Aktienkurs", fmtNum(r.price, 2)],
+          ["Dividendenrendite (Ihr Ergebnis)", fmtPct(r.value)],
+          ["Jährliche Dividende aus 100 Aktien", fmtNum(r.yearly100, 2)],
+          ["Durchschnittliches Monatseinkommen aus 100 Aktien", fmtNum(r.monthly100, 2)]
+        ];
+        [2, 4, 6, 8, 10].forEach(function (target) {
+          rows.push(["Dividende pro Aktie, die für eine Rendite von " + target + "% bei diesem Kurs nötig ist", fmtNum(r.price * target / 100, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-tax"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "amount", label: "Dividendenbetrag", min: 0, allowZero: false }],
+          "Geben Sie den Dividendenbetrag ein und wählen Sie Land und Sätze, und die Steuer erscheint hier \u2014 keine Schaltfläche nötig.");
+        if (!g.ok) return g;
+        var amount = g.values.amount;
+        var country = (v.country || "us") === "ca" ? "ca" : "us";
+        if (country === "us") {
+          var rate = Number(v.usrate) || 0;
+          var qualified = (v.ustype || "qualified") !== "nonqualified";
+          var base = amount * rate / 100;
+          var niit = (v.niit || "no") === "yes" ? amount * 0.038 : 0;
+          var tax = base + niit;
+          return { state: "ok", value: tax, country: country, amount: amount, tax: tax, after: amount - tax,
+                   rate: rate, qualified: qualified, niit: niit };
+        }
+        var eligible = String(v.catype || "eligible") !== "noneligible";
+        var crate = Number(v.carate) || 0;
+        var factor = eligible ? 1.38 : 1.15;
+        var taxable = amount * factor;
+        var fed = taxable * crate / 100;
+        var credit = taxable * (eligible ? 0.150198 : 0.090301);
+        var net = Math.max(0, fed - credit);
+        return { state: "ok", value: net, country: country, amount: amount, tax: net, after: amount - net,
+                 eligible: eligible, crate: crate, taxable: taxable, fed: fed, credit: credit };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var rows;
+        if (r.country === "us") {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "Die US-Bundessteuer auf eine " + (r.qualified ? "qualifizierte" : "nicht qualifizierte") +
+              " Dividende von " + fmtNum(r.amount, 2) + " zu " + fmtNum(r.rate, 2) + "%" + (r.niit > 0 ? ", zuzüglich der 3.8% Steuer auf Nettoinvestitionseinkommen," : "") +
+              " beträgt " + fmtNum(r.tax, 2) + ", sodass " + fmtNum(r.after, 2) + " nach Steuer übrig bleiben, in US-Dollar. Die Steuer der Bundesstaaten ist nicht enthalten."
+          });
+          rows = [
+            ["Dividendenbetrag", fmtNum(r.amount, 2)],
+            ["Dividendenart", r.qualified ? "Qualifiziert" : "Nicht qualifiziert"],
+            ["Von Ihnen gewählter Bundessatz", fmtPct(r.rate)],
+            ["Bundessteuer zu diesem Satz", fmtNum(r.amount * r.rate / 100, 2)],
+            ["Steuer auf Nettoinvestitionseinkommen (3.8%)", fmtNum(r.niit, 2)],
+            ["Gesamte Bundessteuer (Ihr Ergebnis)", fmtNum(r.tax, 2)],
+            ["Dividende nach Steuer", fmtNum(r.after, 2)]
+          ];
+        } else {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "Die kanadische Bundessteuer auf eine " + (r.eligible ? "anspruchsberechtigte" : "nicht anspruchsberechtigte") +
+              " Dividende von " + fmtNum(r.amount, 2) + " zu einem Bundesgrenzsteuersatz von " + fmtNum(r.crate, 2) + "% beträgt " + fmtNum(r.tax, 2) +
+              " nach der bundesweiten Dividendensteuergutschrift, sodass " + fmtNum(r.after, 2) + " nach Bundessteuer übrig bleiben, in kanadischen Dollar. Provinzsteuer und die Provinzgutschrift sind nicht enthalten."
+          });
+          rows = [
+            ["Dividendenbetrag", fmtNum(r.amount, 2)],
+            ["Dividendenart", r.eligible ? "Anspruchsberechtigt" : "Nicht anspruchsberechtigt"],
+            ["Hochgerechneter (steuerpflichtiger) Betrag", fmtNum(r.taxable, 2)],
+            ["Bundessteuer vor der Gutschrift", fmtNum(r.fed, 2)],
+            ["Bundesweite Dividendensteuergutschrift", "\u2212" + fmtNum(r.credit, 2)],
+            ["Netto-Bundessteuer (Ihr Ergebnis)", fmtNum(r.tax, 2)],
+            ["Dividende nach Bundessteuer", fmtNum(r.after, 2)]
+          ];
+        }
+        renderBar(ctx.bar, r.amount > 0 ? r.tax / r.amount * 100 : 0);
+        ctx.legendA.textContent = "Steuer: " + fmtNum(r.tax, 2);
+        ctx.legendB.textContent = "Sie behalten: " + fmtNum(r.after, 2);
+        ctx.bar.setAttribute("aria-label", "Balken zeigt Steuer von " + fmtNum(r.tax, 2) + " von der Dividende von " + fmtNum(r.amount, 2));
+        renderTable(ctx.breakBody, rows);
+      },
+      init: function (ctx) {
+        var countryEl = ctx.inputs.country;
+        if (!countryEl) return;
+        var groups = { us: ["ustype", "usrate", "niit"], ca: ["catype", "carate"] };
+        var sync = function () {
+          var c = countryEl.value === "ca" ? "ca" : "us";
+          ["us", "ca"].forEach(function (k) {
+            groups[k].forEach(function (id) {
+              var el = ctx.inputs[id];
+              if (!el) return;
+              var wrap = el.closest ? el.closest(".field") : null;
+              if (wrap) wrap.style.display = (k === c) ? "" : "none";
+            });
+          });
+        };
+        countryEl.addEventListener("change", function () { sync(); if (ctx.rerender) ctx.rerender(); });
+        sync();
+      }
+    };
+
+
+    ENGINES["boat-loan"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "Bootpreis", min: 0, allowZero: false },
+          { id: "down", label: "Anzahlung", min: 0 },
+          { id: "years", label: "Kreditlaufzeit (Jahre)", min: 0, allowZero: false, max: 30 },
+          { id: "apr", label: "Zinssatz (eff. Jahreszins)", min: 0, max: 40 }
+        ], "Geben Sie Bootpreis, Anzahlung, Laufzeit und Zinssatz ein, und die monatliche Rate erscheint hier — kein Knopf zu drücken.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, years = g.values.years, apr = g.values.apr;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "„Kreditlaufzeit (Jahre)“ muss eine ganze Anzahl von Jahren sein, wie 5 oder 10. Bitte geben Sie eine ganze Zahl ein." };
+        if (down >= price) return { state: "invalid", message: "Die Anzahlung muss kleiner als der Bootpreis sein, sonst bleibt nichts zu leihen. Bitte geben Sie eine kleinere Anzahlung ein." };
+        if (price > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var s = amortSchedule(loan, apr, years);
+        var totalPayments = s.payment * years * 12;
+        return { state: "ok", value: s.payment, price: price, down: down, loan: loan, years: years, apr: apr,
+                 totalInterest: s.totalInterest, totalPayments: totalPayments, totalCost: down + totalPayments, yearly: s.yearly };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Leihen von " + fmtNum(r.loan, 2) + " über " + r.years + pluralWord(r.years, " Jahr", " Jahre") + " zu " + fmtNum(r.apr, 2) + "% kostet " + fmtNum(r.value, 2) + " im Monat. Die Zinsen allein betragen " + fmtNum(r.totalInterest, 2) + ", also kostet das Boot " + fmtNum(r.totalCost, 2) + " alles inklusive Ihrer Anzahlung."
+        });
+        var ipct = r.totalPayments > 0 ? r.totalInterest / r.totalPayments * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "Zinsen: " + fmtNum(r.totalInterest, 2);
+        ctx.legendB.textContent = "Kredit getilgt: " + fmtNum(r.loan, 2);
+        ctx.bar.setAttribute("aria-label", "Balken, der zeigt, dass die Zinsen " + fmtNum(ipct, 1) + " Prozent von allem ausmachen, was Sie dem Kreditgeber zahlen");
+        var rows = [
+          ["Bootpreis", fmtNum(r.price, 2)],
+          ["Anzahlung", fmtNum(r.down, 2)],
+          ["Geliehener Betrag", fmtNum(r.loan, 2)],
+          ["Monatliche Rate (Ihr Ergebnis)", fmtNum(r.value, 2)],
+          ["Gesamtzinsen über den Kredit", fmtNum(r.totalInterest, 2)],
+          ["Summe aller Zahlungen", fmtNum(r.totalPayments, 2)],
+          ["Gesamtkosten inklusive Anzahlung", fmtNum(r.totalCost, 2)]
+        ];
+        r.yearly.forEach(function (y) { rows.push(["Restbetrag nach Jahr " + y.year, fmtNum(y.balance, 2)]); });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["savings-bond"] = {
+      compute: function (v) {
+        var series = (v.series || "i") === "ee" ? "ee" : "i";
+        var g = readNums(v, [
+          { id: "amount", label: "Kaufbetrag", min: 0, allowZero: false },
+          { id: "rate", label: "Zinssatz", min: 0, max: 20 },
+          { id: "years", label: "Jahre gehalten", min: 0, allowZero: false, max: 30 }
+        ], "Wählen Sie eine Serie, geben Sie Betrag, Zinssatz und Haltedauer der Anleihe ein, und der Wert erscheint hier — kein Knopf zu drücken.");
+        if (!g.ok) return g;
+        var amount = g.values.amount, rate = g.values.rate, years = g.values.years;
+        var per = years * 2;
+        if (Math.abs(per - Math.round(per)) > 1e-9) return { state: "invalid", message: "„Jahre gehalten“ muss in ganzen Halbjahren sein (0.5, 1, 1.5, 2 …), weil die Zinsen für Sparanleihen alle sechs Monate hinzugefügt werden. Bitte passen Sie es an." };
+        if (amount > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var value = amount * Math.pow(1 + rate / 200, per);
+        var guaranteed = false;
+        if (series === "ee" && years >= 20 && value < amount * 2) { value = amount * 2; guaranteed = true; }
+        var redeem = value, penalty = 0;
+        if (years < 5) {
+          redeem = amount * Math.pow(1 + rate / 200, Math.max(0, per - 0.5));
+          if (series === "ee" && years >= 20) redeem = value;
+          penalty = value - redeem;
+        }
+        return { state: "ok", value: value, amount: amount, rate: rate, years: years, series: series,
+                 interest: value - amount, redeem: redeem, penalty: penalty, guaranteed: guaranteed };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var name = r.series === "ee" ? "Series EE" : "Series I";
+        var sentence = "Eine " + fmtNum(r.amount, 2) + " " + name + " Anleihe mit " + fmtNum(r.rate, 2) + "% wäre " + fmtNum(r.value, 2) + " nach " + fmtSci(r.years) + pluralWord(r.years, " Jahr", " Jahre") + " — " + fmtNum(r.interest, 2) + " davon sind Zinsen.";
+        if (r.guaranteed) sentence += " Die Zahl nutzt die Garantie des Finanzministeriums, dass eine Series-EE-Anleihe nach 20 Jahren mindestens das Doppelte ihres Kaufpreises wert ist, weil der Zinssatz allein das nicht schafft.";
+        if (r.penalty > 0) sentence += " Einlösen vor 5 Jahren würde die letzten 3 Monate Zinsen verfallen lassen, was " + fmtNum(r.redeem, 2) + " ergibt statt dessen.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2), sentenceText: sentence
+        });
+        var ipct = r.value > 0 ? r.interest / r.value * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "Verdiente Zinsen: " + fmtNum(r.interest, 2);
+        ctx.legendB.textContent = "Sie haben eingezahlt: " + fmtNum(r.amount, 2);
+        ctx.bar.setAttribute("aria-label", "Balken, der zeigt, dass die Zinsen " + fmtNum(ipct, 1) + " Prozent des Anleihewerts");
+        var rows = [
+          ["Anleiheserie", name],
+          ["Kaufbetrag", fmtNum(r.amount, 2)],
+          ["Verwendeter Zinssatz", fmtNum(r.rate, 2) + "%"],
+          ["Jahre gehalten", fmtSci(r.years)],
+          ["Verdiente Zinsen", fmtNum(r.interest, 2)],
+          ["Aktueller Wert (Ihr Ergebnis)", fmtNum(r.value, 2)]
+        ];
+        if (r.guaranteed) rows.push(["20-Jahres-Verdopplungsgarantie angewendet", "Ja — Wert angehoben auf " + fmtNum(r.amount * 2, 2)]);
+        if (r.penalty > 0) rows.push(["Wert bei Einlösung heute (3 Monate Zinsen verfallen)", fmtNum(r.redeem, 2)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["self-employed-mortgage"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "Hauspreis", min: 0, allowZero: false },
+          { id: "down", label: "Anzahlung", min: 0 },
+          { id: "income", label: "Einkommen aus Selbstständigkeit (2-Jahres-Durchschnitt)", min: 0, allowZero: false },
+          { id: "debts", label: "Monatliche Schulden", min: 0 },
+          { id: "rate", label: "Zinssatz", min: 0, max: 30 },
+          { id: "years", label: "Kreditlaufzeit (Jahre)", min: 0, allowZero: false, max: 40 }
+        ], "Geben Sie Hauspreis, Anzahlung, Ihr durchschnittliches Einkommen aus Selbstständigkeit, Schulden, Zinssatz und Laufzeit ein, und Rate und Verhältnisse erscheinen hier — kein Knopf zu drücken.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, income = g.values.income, debts = g.values.debts, rate = g.values.rate, years = g.values.years;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "„Kreditlaufzeit (Jahre)“ muss eine ganze Anzahl von Jahren sein, wie 15 oder 30. Bitte geben Sie eine ganze Zahl ein." };
+        if (down >= price) return { state: "invalid", message: "Die Anzahlung muss kleiner als der Hauspreis sein, sonst bleibt nichts zu leihen. Bitte geben Sie eine kleinere Anzahlung ein." };
+        if (price > LIMIT || income > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var pmt = monthlyPayment(loan, rate, years);
+        var mi = income / 12;
+        var front = pmt / mi * 100, back = (pmt + debts) / mi * 100;
+        var maxPmt = Math.min(0.28 * mi, 0.43 * mi - debts);
+        if (maxPmt < 0) maxPmt = 0;
+        var maxLoan = 0;
+        if (maxPmt > 0) {
+          if (rate === 0) maxLoan = maxPmt * years * 12;
+          else { var mr = rate / 100 / 12, n = years * 12; maxLoan = maxPmt * (1 - Math.pow(1 + mr, -n)) / mr; }
+        }
+        return { state: "ok", value: pmt, price: price, down: down, loan: loan, income: income, debts: debts,
+                 rate: rate, years: years, mi: mi, front: front, back: back, maxPmt: maxPmt,
+                 maxLoan: maxLoan, maxPrice: maxLoan + down, within: pmt <= maxPmt + 1e-9 };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var verdict = r.within
+          ? "Diese Rate liegt innerhalb der 28/43-Richtwerte, die Kreditgeber üblicherweise verwenden."
+          : "Diese Rate liegt über den 28/43-Richtwerten, die Kreditgeber üblicherweise verwenden — bei diesen Zahlen ist die größte Rate innerhalb der Richtwerte " + fmtNum(r.maxPmt, 2) + ", was ein Haus um " + fmtNum(r.maxPrice, 2) + " mit Ihrer Anzahlung ermöglicht.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Die Rate auf " + fmtNum(r.loan, 2) + " zu " + fmtNum(r.rate, 2) + "% über " + r.years + " Jahre beträgt " + fmtNum(r.value, 2) + " im Monat. Gegenüber einem durchschnittlichen Monatseinkommen von " + fmtNum(r.mi, 2) + " ist das ein Front-End-Verhältnis von " + fmtNum(r.front, 2) + "% und ein Back-End-Verhältnis von " + fmtNum(r.back, 2) + "%. " + verdict
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.back / 43 * 100)));
+        ctx.legendA.textContent = "Back-End-Verhältnis: " + fmtNum(r.back, 2) + "%";
+        ctx.legendB.textContent = "Üblicher Richtwert: 43%";
+        ctx.bar.setAttribute("aria-label", "Balken, der das Back-End-Verhältnis " + fmtNum(r.back, 2) + " Prozent gegenüber dem Richtwert von 43 Prozent zeigt");
+        renderTable(ctx.breakBody, [
+          ["Hauspreis", fmtNum(r.price, 2)],
+          ["Anzahlung", fmtNum(r.down, 2)],
+          ["Geliehener Betrag", fmtNum(r.loan, 2)],
+          ["Monatliche Rate (Ihr Ergebnis)", fmtNum(r.value, 2)],
+          ["Durchschnittliches Monatseinkommen (2-Jahres-Durchschnitt ÷ 12)", fmtNum(r.mi, 2)],
+          ["Front-End-Verhältnis (nur Rate)", fmtNum(r.front, 2) + "%"],
+          ["Back-End-Verhältnis (Rate + Schulden)", fmtNum(r.back, 2) + "%"],
+          ["Größte Rate innerhalb der 28/43-Richtwerte", fmtNum(r.maxPmt, 2)],
+          ["Teuerstes Haus innerhalb der Richtwerte (mit Ihrer Anzahlung)", fmtNum(r.maxPrice, 2)],
+          ["Innerhalb der 28/43-Richtwerte?", r.within ? "Ja" : "Nein"]
+        ]);
+      }
+    };
+
+    ENGINES["simplify"] = {
+      compute: function (v) {
+        var mode = v.mode || "fraction";
+        var raw = (v.expr == null ? "" : String(v.expr)).trim();
+        if (raw === "") return { state: "empty", message: "Geben Sie oben einen Ausdruck ein — zum Beispiel 36/48, 7/4, 12:18 oder 2x+3x — und die vereinfachte Form erscheint hier. Wählen Sie zuerst, um welche Art von Ausdruck es sich handelt." };
+        function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+        var result = null, steps = [], barPct = 100, kindLabel = "";
+        var i, m;
+        if (mode === "fraction" || mode === "mixed") {
+          m = raw.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+          var single = raw.match(/^(-?\d+)$/);
+          if (!m && !single) return { state: "invalid", message: "\u201C" + raw + "“ ist kein Bruch, den dieses Tool lesen kann. Verwenden Sie die Form Zähler/Nenner mit ganzen Zahlen, wie 36/48." };
+          var num = single ? parseInt(single[1], 10) : parseInt(m[1], 10);
+          var den = single ? 1 : parseInt(m[2], 10);
+          if (den === 0) return { state: "invalid", message: "Der Nenner eines Bruchs kann nicht 0 sein — Division durch null hat kein Ergebnis. Bitte ändern Sie die untere Zahl." };
+          var d = gcd(num, den);
+          var rn = num / d, rd = den / d;
+          steps.push("Der größte gemeinsame Teiler von " + Math.abs(num) + " und " + den + " ist " + d + ".");
+          if (d > 1) steps.push("Teilen Sie Zähler und Nenner durch " + d + ": " + num + " ÷ " + d + " = " + rn + " und " + den + " ÷ " + d + " = " + rd + ".");
+          else steps.push("Zähler und Nenner teilen keinen gemeinsamen Faktor größer als 1, also ist der Bruch bereits vollständig gekürzt.");
+          if (mode === "fraction") {
+            result = rd === 1 ? String(rn) : rn + "/" + rd;
+            barPct = rd !== 0 ? Math.max(0, Math.min(100, rn / rd * 100)) : 100;
+            kindLabel = "Bruch";
+          } else {
+            kindLabel = "Gemischte Zahl";
+            if (rd === 1) { result = String(rn); steps.push("Der Nenner teilt den Zähler genau, also ist die Antwort die ganze Zahl " + rn + "."); }
+            else if (Math.abs(rn) < rd) { result = rn + "/" + rd; steps.push("Der Zähler ist kleiner als der Nenner, also bleibt es ein echter Bruch: " + result + "."); }
+            else {
+              var whole = Math.trunc(rn / rd), rem = Math.abs(rn) % rd;
+              result = whole + " " + rem + "/" + rd;
+              steps.push("Teilen Sie " + rn + " durch " + rd + ": das sind " + whole + " Ganze mit " + rem + " übrig, was die gemischte Zahl " + result + ".");
+              barPct = Math.max(0, Math.min(100, (rn / rd - Math.floor(rn / rd)) * 100));
+            }
+            if (mode === "mixed" && rd !== 1 && Math.abs(rn) >= rd) { /* bar set above */ }
+            else if (mode === "mixed") barPct = Math.max(0, Math.min(100, rn / rd * 100));
+          }
+        } else if (mode === "ratio") {
+          var parts = raw.split(":");
+          if (parts.length !== 2) return { state: "invalid", message: "\u201C" + raw + "“ ist kein Verhältnis, das dieses Tool lesen kann. Verwenden Sie die Form a:b, wie 12:18." };
+          var a = parseFloat(parts[0]), b = parseFloat(parts[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(parts[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(parts[1]).trim()) || !isFinite(a) || !isFinite(b)) return { state: "invalid", message: "\u201C" + raw + "“ ist kein Verhältnis, das dieses Tool lesen kann. Beide Seiten von a:b müssen Zahlen sein, wie 12:18." };
+          if (b === 0) return { state: "invalid", message: "Die zweite Zahl eines Verhältnisses kann nicht 0 sein. Bitte ändern Sie sie." };
+          if (a < 0 || b < 0) return { state: "invalid", message: "Dieses Verhältnis-Tool arbeitet mit positiven Zahlen. Bitte entfernen Sie das Minuszeichen." };
+          var scale = 1;
+          while ((Math.abs(a * scale - Math.round(a * scale)) > 1e-9 || Math.abs(b * scale - Math.round(b * scale)) > 1e-9) && scale < 1e6) scale *= 10;
+          var ai = Math.round(a * scale), bi = Math.round(b * scale);
+          var g2 = gcd(ai, bi);
+          if (scale > 1) steps.push("Multiplizieren Sie beide Seiten mit " + scale + ", um die Dezimalzahlen zu beseitigen: " + ai + ":" + bi + ".");
+          steps.push("Der größte gemeinsame Teiler von " + ai + " und " + bi + " ist " + g2 + ".");
+          if (g2 > 1) steps.push("Teilen Sie beide Seiten durch " + g2 + ": " + ai + " ÷ " + g2 + " = " + (ai / g2) + " und " + bi + " ÷ " + g2 + " = " + (bi / g2) + ".");
+          result = (ai / g2) + ":" + (bi / g2);
+          barPct = (ai + bi) > 0 ? ai / (ai + bi) * 100 : 100;
+          kindLabel = "Verhältnis";
+        } else {
+          kindLabel = "Algebra";
+          var slash = raw.match(/^([+-]?[^\/]+)\/(\d+)$/);
+          if (slash) {
+            var tm = slash[1].trim().match(/^(\d+(?:\.\d+)?)?([a-zA-Z]+)$/);
+            if (!tm) return { state: "invalid", message: "\u201C" + raw + "“ ist kein algebraischer Bruch, den dieses Tool lesen kann. Verwenden Sie die Form 6x/9 — ein Term über einer ganzen Zahl." };
+            var coef = tm[1] === undefined || tm[1] === "" ? 1 : parseFloat(tm[1]);
+            var vars = tm[2], dn = parseInt(slash[2], 10);
+            if (dn === 0) return { state: "invalid", message: "Der Nenner eines Bruchs kann nicht 0 sein. Bitte ändern Sie ihn." };
+            if (Math.abs(coef - Math.round(coef)) > 1e-9) return { state: "invalid", message: "Dieses Tool vereinfacht ganzzahlige Koeffizienten. Bitte verwenden Sie eine ganze Zahl vor der Variablen." };
+            var ci = Math.round(coef), gg = gcd(ci, dn);
+            steps.push("Der größte gemeinsame Teiler von " + ci + " und " + dn + " ist " + gg + ".");
+            if (gg > 1) steps.push("Teilen Sie den Koeffizienten und den Nenner durch " + gg + ": " + ci + " ÷ " + gg + " = " + (ci / gg) + " und " + dn + " ÷ " + gg + " = " + (dn / gg) + ".");
+            result = (dn / gg) === 1 ? (ci / gg) + vars : (ci / gg) + vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) !== 1) result = vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) === 1) result = vars;
+          } else {
+            var tokens = raw.replace(/\s+/g, "").match(/[+-]?[^+-]+/g);
+            if (!tokens) return { state: "invalid", message: "\u201C" + raw + "“ ist kein Ausdruck, den dieses Tool lesen kann. Verwenden Sie Terme wie 2x+3x oder 10x-4x." };
+            var groups = {}, order = [], bad = null;
+            for (i = 0; i < tokens.length; i++) {
+              var tk = tokens[i], sign = 1;
+              if (tk.charAt(0) === "+") tk = tk.slice(1);
+              else if (tk.charAt(0) === "-") { sign = -1; tk = tk.slice(1); }
+              var mm = tk.match(/^(\d+(?:\.\d+)?)?([a-zA-Z]*)$/);
+              if (!mm || (mm[1] === undefined && mm[2] === "")) { bad = tokens[i]; break; }
+              var cf = mm[1] === undefined || mm[1] === "" ? 1 : parseFloat(mm[1]);
+              var key = mm[2] || "";
+              if (!(key in groups)) { groups[key] = 0; order.push(key); }
+              groups[key] += sign * cf;
+            }
+            if (bad !== null) return { state: "invalid", message: "\u201C" + raw + "“ ist kein Ausdruck, den dieses Tool lesen kann. Verwenden Sie einfache Terme wie 2x+3x, 10x-4x oder 3x+2y — eine Variable pro Term, keine Klammern oder Potenzen." };
+            var keys = order.filter(function (k) { return Math.abs(groups[k]) > 1e-12; });
+            keys.sort(function (x, y) { if (x === "") return 1; if (y === "") return -1; return x < y ? -1 : 1; });
+            if (!keys.length) result = "0";
+            else {
+              result = keys.map(function (k, ix) {
+                var c = groups[k], ac = Math.abs(c);
+                var term = k === "" ? fmtSci(ac) : (ac === 1 ? k : fmtSci(ac) + k);
+                if (ix === 0) return (c < 0 ? "-" : "") + term;
+                return (c < 0 ? " - " : " + ") + term;
+              }).join("");
+            }
+            var combined = order.filter(function (k) { return true; }).length;
+            steps.push("Gruppieren Sie die gleichen Terme — Terme mit genau demselben Variablenteil.");
+            steps.push("Addieren Sie die Koeffizienten innerhalb jeder Gruppe und behalten Sie den Variablenteil unverändert.");
+            if (keys.length < combined) steps.push("Gruppen, die sich zu null addieren, fallen vollständig weg.");
+          }
+          barPct = 100;
+        }
+        return { state: "ok", value: result, result: result, steps: steps, barPct: barPct, kindLabel: kindLabel, typed: raw };
+      },
+      format: function (r) { return r.result; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.result,
+          sentenceText: r.typed + " vereinfacht sich zu " + r.result + ". Die Schritte unten zeigen genau, wie es dorthin kommt — nichts wird gerundet oder versteckt."
+        });
+        renderBar(ctx.bar, r.barPct);
+        ctx.legendA.textContent = "Vereinfacht: " + r.result;
+        ctx.legendB.textContent = "Sie gaben ein: " + r.typed;
+        ctx.bar.setAttribute("aria-label", "Balken für das vereinfachte Ergebnis " + r.result);
+        var rows = r.steps.map(function (s, ix) { return ["Schritt " + (ix + 1), s]; });
+        rows.push([r.kindLabel + " vollständig gekürzt (Ihr Ergebnis)", r.result]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+
+ENGINES["iul-compound-interest"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "Startbetrag", min: 0 }, { id: "contribution", label: "Jährlicher Beitrag", min: 0 }, { id: "years", label: "Jahre", min: 0, allowZero: false, max: 100 }, { id: "index", label: "Angenommene jährliche Indexrendite", min: -100, max: 100 }, { id: "cap", label: "Obergrenze", min: 0, max: 100 }, { id: "floor", label: "Untergrenze", min: 0, max: 100 }, { id: "participation", label: "Beteiligungsquote", min: 0, max: 1000 }],
+          "Geben Sie den Startbetrag, den jährlichen Beitrag, die Jahre und die Gutschriftregeln ein, und der dargestellte Wert erscheint hier \u2014 ohne Schaltfläche.");
+        if (!g.ok) return g;
+        var p = g.values.principal, contrib = g.values.contribution, years = g.values.years;
+        var idx = g.values.index, cap = g.values.cap, floor = g.values.floor, part = g.values.participation;
+        if (floor > cap) return { state: "invalid", message: "Die Untergrenze darf nicht über der Obergrenze liegen. Senken Sie die Untergrenze oder erhöhen Sie die Obergrenze, und die Darstellung erscheint hier." };
+        var credited = Math.min(cap, Math.max(floor, idx * part / 100));
+        var fullYears = Math.floor(years), frac = years - fullYears;
+        var bal = p, paidIn = p, y;
+        for (y = 0; y < fullYears; y++) { bal = bal * (1 + credited / 100) + contrib; paidIn += contrib; }
+        if (frac > 0) { bal = bal * (1 + credited / 100 * frac) + contrib * frac; paidIn += contrib * frac; }
+        return { state: "ok", value: bal, principal: p, contrib: contrib, years: years, credited: credited, paidIn: paidIn, growth: bal - paidIn };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Mit einem gutgeschriebenen Satz von " + fmtPct(r.credited) + " pro Jahr " + fmtNum(r.principal, 2) + " plus " + fmtNum(r.contrib, 2) +
+            " pro Jahr wächst auf " + fmtNum(r.value, 2) + " in " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "Jahr", "Jahre") +
+            ". Dies ist eine Darstellung, wie die Indexgutschrift funktioniert \u2014 kein Policenangebot und keine Versicherungsberatung."
+        });
+        renderBar(ctx.bar, r.value > 0 ? r.growth / r.value * 100 : 0);
+        ctx.legendA.textContent = "Gutgeschriebenes Wachstum: " + fmtNum(r.growth, 2);
+        ctx.legendB.textContent = "Von Ihnen eingezahltes Geld: " + fmtNum(r.paidIn, 2);
+        ctx.bar.setAttribute("aria-label", "Balken zeigt gutgeschriebenes Wachstum " + fmtNum(r.growth, 2) + " vom Endwert " + fmtNum(r.value, 2));
+        renderTable(ctx.breakBody, [
+          ["Startbetrag", fmtNum(r.principal, 2)],
+          ["Hinzugefügte Beiträge", fmtNum(r.paidIn - r.principal, 2)],
+          ["Insgesamt von Ihnen eingezahlt", fmtNum(r.paidIn, 2)],
+          ["Gutgeschriebenes Wachstum", fmtNum(r.growth, 2)],
+          ["Gutgeschriebener Satz pro Jahr", fmtPct(r.credited)],
+          ["Endwert (Ihr Ergebnis)", fmtNum(r.value, 2)]
+        ]);
+      }
+    };
+ENGINES["reverse-compound-interest"] = {
+      compute: function (v) {
+        var mode = v.solve || "principal";
+        var emptyMsg = "Geben Sie den Zielbetrag und die bekannten Zahlen ein, wählen Sie, was berechnet werden soll, und die fehlende Zahl erscheint hier \u2014 ohne Schaltfläche.";
+        var gF = readNums(v, [{ id: "futureValue", label: "Ziel-Zukunftswert", min: 0, allowZero: false }], emptyMsg);
+        if (!gF.ok) return gF;
+        var fv = gF.values.futureValue;
+        var n = Number(v.times) || 12;
+        var p, rate, years, g;
+        if (mode === "principal") {
+          g = readNums(v, [{ id: "rate", label: "Jährlicher Zinssatz", min: 0, max: 100 }, { id: "years", label: "Jahre", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          rate = g.values.rate; years = g.values.years;
+          p = fv / Math.pow(1 + rate / 100 / n, n * years);
+          return { state: "ok", mode: mode, value: p, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        if (mode === "rate") {
+          g = readNums(v, [{ id: "principal", label: "Startbetrag", min: 0, allowZero: false }, { id: "years", label: "Jahre", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          p = g.values.principal; years = g.values.years;
+          rate = n * (Math.pow(fv / p, 1 / (n * years)) - 1) * 100;
+          return { state: "ok", mode: mode, value: rate, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        g = readNums(v, [{ id: "principal", label: "Startbetrag", min: 0, allowZero: false }, { id: "rate", label: "Jährlicher Zinssatz", min: 0, max: 100 }], emptyMsg);
+        if (!g.ok) return g;
+        p = g.values.principal; rate = g.values.rate;
+        if (rate <= 0) return { state: "invalid", message: "Mit einem Satz von null wächst das Geld nie, daher kann die Zeit nicht berechnet werden. Geben Sie einen Satz über null ein." };
+        if (fv <= p) return { state: "invalid", message: "Das Ziel liegt nicht über dem Startbetrag, daher gibt es keine Wachstumszeit zu berechnen. Geben Sie ein Ziel über dem Startbetrag ein." };
+        years = Math.log(fv / p) / (n * Math.log(1 + rate / 100 / n));
+        return { state: "ok", mode: mode, value: years, principal: p, rate: rate, years: years, fv: fv, n: n };
+      },
+      format: function (r) { return r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var nText = r.n === 1 ? "einmal pro Jahr" : r.n + " mal pro Jahr";
+        var sentence;
+        if (r.mode === "principal") {
+          sentence = "Um " + fmtNum(r.fv, 2) + " in " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "Jahr", "Jahre") + " zu " + fmtPct(r.rate) +
+            " pro Jahr zu erreichen, verzinst " + nText + ", müssen Sie mit " + fmtNum(r.principal, 2) + ".";
+        } else if (r.mode === "rate") {
+          sentence = fmtNum(r.principal, 2) + " wächst auf " + fmtNum(r.fv, 2) + " in " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "Jahr", "Jahre") +
+            " nur, wenn der jährliche Satz " + fmtPct(r.rate) + ", verzinst " + nText + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " braucht " + fmtNum(r.years, 2) + " Jahre, um auf " + fmtNum(r.fv, 2) + " zu " + fmtPct(r.rate) +
+            " pro Jahr zu erreichen, verzinst " + nText + ".";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        if (r.mode === "principal") {
+          renderBar(ctx.bar, r.fv > 0 ? r.principal / r.fv * 100 : 0);
+          ctx.legendA.textContent = "Startbetrag (Ihr Ergebnis): " + fmtNum(r.principal, 2);
+          ctx.legendB.textContent = "Ziel-Zukunftswert: " + fmtNum(r.fv, 2);
+          ctx.bar.setAttribute("aria-label", "Balken zeigt den Startbetrag " + fmtNum(r.principal, 2) + " vom Ziel-Zukunftswert " + fmtNum(r.fv, 2));
+        } else {
+          renderBar(ctx.bar, r.fv > 0 ? (r.fv - r.principal) / r.fv * 100 : 0);
+          ctx.legendA.textContent = "Benötigtes Wachstum: " + fmtNum(r.fv - r.principal, 2);
+          ctx.legendB.textContent = "Startbetrag: " + fmtNum(r.principal, 2);
+          ctx.bar.setAttribute("aria-label", "Balken zeigt benötigtes Wachstum " + fmtNum(r.fv - r.principal, 2) + " vom Ziel-Zukunftswert " + fmtNum(r.fv, 2));
+        }
+        renderTable(ctx.breakBody, [
+          ["Ziel-Zukunftswert", fmtNum(r.fv, 2)],
+          ["Startbetrag" + (r.mode === "principal" ? " (Ihr Ergebnis)" : ""), fmtNum(r.principal, 2)],
+          ["Jährlicher Satz" + (r.mode === "rate" ? " (Ihr Ergebnis)" : ""), fmtPct(r.rate)],
+          ["Jahre" + (r.mode === "Jahre" ? " (Ihr Ergebnis)" : ""), fmtNum(r.years, 2)],
+          ["Verzinsung", r.n === 1 ? "Einmal pro Jahr" : r.n + " mal pro Jahr"]
+        ]);
+      }
+    };
+ENGINES["compound-withdrawals"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "Startbetrag", min: 0 }, { id: "rate", label: "Jährlicher Zinssatz", min: 0, max: 100 }, { id: "years", label: "Jahre", min: 0, allowZero: false, max: 100 }, { id: "withdrawal", label: "Entnahmebetrag pro Periode", min: 0 }],
+          "Geben Sie den Startbetrag, den jährlichen Satz, die Jahre und den Entnahmebetrag ein, und der verbleibende Saldo erscheint hier \u2014 ohne Schaltfläche.");
+        if (!g.ok) return g;
+        var p = g.values.principal, rate = g.values.rate, years = g.values.years, w = g.values.withdrawal;
+        var n = Number(v.times) || 12;
+        var i = rate / 100 / n, periods = Math.round(n * years);
+        var bal = p, totW = 0, totI = 0, depPeriod = 0, k, interest, taken;
+        for (k = 1; k <= periods; k++) {
+          interest = bal * i; bal += interest; totI += interest;
+          taken = Math.min(w, bal); bal -= taken; totW += taken;
+          if (bal <= 0) { bal = 0; depPeriod = k; break; }
+        }
+        return { state: "ok", value: bal, principal: p, rate: rate, years: years, n: n, withdrawal: w, totW: totW, totI: totI, depPeriod: depPeriod, periods: periods };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var freq = r.n === 1 ? "jedes Jahr" : r.n === 2 ? "jedes Halbjahr" : r.n === 4 ? "jedes Quartal" : r.n === 12 ? "jeden Monat" : "jede Periode";
+        var sentence;
+        if (r.depPeriod > 0) {
+          sentence = fmtNum(r.principal, 2) + " zu " + fmtPct(r.rate) + " pro Jahr, bei Entnahme von " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", ist im Jahr " + Math.ceil(r.depPeriod / r.n) + " aufgebraucht \u2014 danach ist nichts mehr zu entnehmen. Insgesamt entnommen: " + fmtNum(r.totW, 2) + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " zu " + fmtPct(r.rate) + " pro Jahr, bei Entnahme von " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", ergibt " + fmtNum(r.value, 2) + " nach " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "Jahr", "Jahre") +
+            " Entnommen wurden " + fmtNum(r.totW, 2) + " unterwegs.";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, (r.totI + r.principal) > 0 ? r.totI / (r.totI + r.principal) * 100 : 0);
+        ctx.legendA.textContent = "Verdiente Zinsen: " + fmtNum(r.totI, 2);
+        ctx.legendB.textContent = "Startbetrag: " + fmtNum(r.principal, 2);
+        ctx.bar.setAttribute("aria-label", "Balken zeigt verdiente Zinsen " + fmtNum(r.totI, 2) + " gegenüber einem Startbetrag von " + fmtNum(r.principal, 2));
+        var rows = [
+          ["Startbetrag", fmtNum(r.principal, 2)],
+          ["Verdiente Zinsen", fmtNum(r.totI, 2)],
+          ["Insgesamt entnommen", fmtNum(r.totW, 2)],
+          ["Endsaldo (Ihr Ergebnis)", fmtNum(r.value, 2)]
+        ];
+        if (r.depPeriod > 0) rows.push(["Geld aufgebraucht", "Jahr " + Math.ceil(r.depPeriod / r.n)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["metabolic-age"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "age", label: "Alter in Jahren", min: 10, max: 100 }, { id: "weight", label: "Gewicht in Kilogramm", min: 30, max: 300 }, { id: "height", label: "Größe in Zentimetern", min: 100, max: 250 }],
+          "Geben Sie Ihr Alter, Gewicht und Ihre Größe ein, und Ihr metabolisches Alter erscheint hier \u2014 ohne Schaltfläche.");
+        if (!g.ok) return g;
+        var age = g.values.age, w = g.values.weight, h = g.values.height;
+        var sex = v.sex || "male";
+        var bfRaw = (v.bodyfat === undefined || v.bodyfat === null) ? "" : String(v.bodyfat).trim();
+        var bf = null;
+        if (bfRaw !== "") {
+          bf = Number(bfRaw);
+          if (!isFinite(bf) || bf < 1 || bf > 70) return { state: "invalid", message: "\u201CKörperfett\u201D muss ein Prozentsatz zwischen 1 und 70 sein, oder das Feld bleibt leer. Prüfen Sie die Zahl und versuchen Sie es erneut." };
+        }
+        var c = 10 * w + 6.25 * h + (sex === "female" ? -161 : 5);
+        var bmr, method;
+        if (bf !== null) { bmr = 370 + 21.6 * (w * (1 - bf / 100)); method = "katch"; }
+        else { bmr = c - 5 * age; method = "msj"; }
+        var rawAge = (c - bmr) / 5;
+        var met = roundHalfUp(Math.max(10, Math.min(90, rawAge)), 0);
+        return { state: "ok", value: met, bmr: bmr, age: age, sex: sex, bf: bf, method: method, weight: w, height: h };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var diff = r.value - r.age;
+        var diffText = diff === 0 ? "genauso hoch wie Ihr tatsächliches Alter" :
+          Math.abs(diff) + (Math.abs(diff) === 1 ? " Jahr " : " Jahre ") + (diff > 0 ? "älter als Ihr tatsächliches Alter" : "jünger als Ihr tatsächliches Alter");
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0),
+          sentenceText: "Ihr Ruheumsatz (BMR) beträgt etwa " + fmtNum(r.bmr, 0) + " Kalorien pro Tag. Auf der Alterskurve von Mifflin-St Jeor ist das der Umsatz eines " +
+            fmtNum(r.value, 0) + "-Jährigen mit Ihrer Statur, Ihr metabolisches Alter beträgt also etwa " + fmtNum(r.value, 0) + " \u2014 " + diffText +
+            ". Dies ist nur eine Schätzung, keine medizinische Messung."
+        });
+        renderBar(ctx.bar, r.value / 90 * 100);
+        ctx.legendA.textContent = "Metabolisches Alter: " + fmtNum(r.value, 0) + " Jahre";
+        ctx.legendB.textContent = "Ihr tatsächliches Alter: " + fmtNum(r.age, 0) + " Jahre";
+        ctx.bar.setAttribute("aria-label", "Balken zeigt metabolisches Alter " + fmtNum(r.value, 0) + " auf einer Skala bis 90 Jahre");
+        renderTable(ctx.breakBody, [
+          ["Ihr tatsächliches Alter", fmtNum(r.age, 0) + " Jahre"],
+          ["Ruheumsatz (BMR)", fmtNum(r.bmr, 0) + " Kalorien pro Tag"],
+          ["BMR-Methode", r.method === "katch" ? "Katch-McArdle (nutzt Ihr Körperfett)" : "Mifflin-St-Jeor-Gleichung"],
+          ["Metabolisches Alter (Ihr Ergebnis)", fmtNum(r.value, 0) + " Jahre"],
+          ["Verglichen mit Ihrem tatsächlichen Alter", diff === 0 ? "Gleich" : Math.abs(diff) + (Math.abs(diff) === 1 ? " Jahr " : " Jahre ") + (diff > 0 ? "älter" : "jünger")]
+        ]);
+      }
+    };

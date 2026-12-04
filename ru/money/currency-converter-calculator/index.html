@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">127.00</div>
-        <div class="result-sentence" id="sentence">100.00 при курсе 1.27 конвертируется в 127.00. Этот сайт не подгружает курсы в реальном времени — используется тот курс, который ввели вы.</div>
+        <div class="result-sentence" id="sentence">100.00 по ставке 1.27 переводится в 127.00. This site does not fetch live rates — the rate is the one you typed.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
         <table>
           <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Сумма для конвертации</td><td class="num">100.00</td></tr>
+            <tr><td>Сумма к конвертации</td><td class="num">100.00</td></tr>
             <tr><td>Курс обмена (введён вами)</td><td class="num">1.27</td></tr>
             <tr><td>Конвертированная сумма (ваш результат)</td><td class="num">127.00</td></tr>
             <tr><td>Обратный курс</td><td class="num">0.7874</td></tr>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Деньги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "currency-converter", "chart": "полоса", "tests": [{"label": "100 при курсе 1.27", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "250 при курсе 0.85", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "1,000 при курсе 110", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "Пустой ввод: поле суммы не заполнено", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большая сумма: 999,999,999,999 при ставке 1.5", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["сумма", "rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "currency-converter", "chart": "полоса", "tests": [{"label": "100 при курсе 1.27", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "250 при курсе 0.85", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "1,000 при курсе 110", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "Пустой ввод: поле суммы не заполнено", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большая сумма: 999,999,999,999 при ставке 1.5", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["amount", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

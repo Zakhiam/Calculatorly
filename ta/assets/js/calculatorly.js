@@ -286,7 +286,7 @@ function fmtDuration(mins) {
 var neg = mins < 0;
 var a = Math.abs(mins);
 var h = Math.floor(a / 60), mi = a % 60;
-var s = h + (h === 1 ? " மணி நேரம் " : " மணி நேரங்கள் ") + mi + (mi === 1 ? " நிமிடம்" : " நிமிடங்கள்");
+var s = h + " மணி " + mi + (mi === 1 ? " நிமிடம்" : " நிமிடங்கள்");
 return (neg ? "கழித்தல் " : "") + s;
 }
 

@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">278</div>
-        <div class="result-sentence" id="sentence">모집단 1,000명 중 278명을 대상으로 설문조사를 실시하여 5.00% 오차 범위에서 95% 신뢰 수준을 얻습니다.</div>
+        <div class="result-sentence" id="sentence">설문조사 278 people 인구 중 1,000 얻기 위해 95% 신뢰 수준 5.00% 오류 한계.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -139,14 +139,14 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">필요한 샘플: 278명</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">필요한 샘플: 278 사람들</span></span>
         <span><span class="swatch b"></span><span id="legend-b">모집단의 일부로 표본 추출</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>인구</td><td class="num">1,000</td></tr>
+            <tr><td>Population</td><td class="num">1,000</td></tr>
             <tr><td>신뢰 수준</td><td class="num">95%</td></tr>
             <tr><td>오류의 한계</td><td class="num">5.00%</td></tr>
             <tr><td>조정되지 않은 크기</td><td class="num">385</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 수학 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "표본 크기", "chart": "표본 크기", "tests": [{"label": "인구 1,000,000, 95% 신뢰도, 5% 마진", "inputs": {"pop": "1000000", "conf": "95", "e": "5"}, "expect": "385"}, {"label": "인구 1,000명, 신뢰도 95%, 마진 5%", "inputs": {"pop": "1000", "conf": "95", "e": "5"}, "expect": "278"}, {"label": "인구 500, 90% 신뢰도, 5% 마진", "inputs": {"pop": "500", "conf": "90", "e": "5"}, "expect": "176"}, {"label": "인구 10,000명, 신뢰도 99%, 마진 3%", "inputs": {"pop": "10000", "conf": "99", "e": "3"}, "expect": "1557"}, {"label": "너무 작음: 인구는 5명입니다.", "inputs": {"pop": "5", "conf": "95", "e": "5"}, "expect_state": "오류", "expect_text": "명확한 메시지: 인구는 10명 이상이어야 합니다."}], "fields": ["팝", "conf", "전자"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sample-size", "chart": "표본 크기", "tests": [{"label": "인구 1,000,000, 95% 신뢰도, 5% 마진", "inputs": {"pop": "1000000", "conf": "95", "e": "5"}, "expect": "385"}, {"label": "인구 1,000명, 신뢰도 95%, 마진 5%", "inputs": {"pop": "1000", "conf": "95", "e": "5"}, "expect": "278"}, {"label": "인구 500, 90% 신뢰도, 5% 마진", "inputs": {"pop": "500", "conf": "90", "e": "5"}, "expect": "176"}, {"label": "인구 10,000명, 신뢰도 99%, 마진 3%", "inputs": {"pop": "10000", "conf": "99", "e": "3"}, "expect": "1557"}, {"label": "너무 작음: 인구는 5명입니다.", "inputs": {"pop": "5", "conf": "95", "e": "5"}, "expect_state": "error", "expect_text": "명확한 메시지: 인구는 10명 이상이어야 합니다."}], "fields": ["pop", "conf", "e"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

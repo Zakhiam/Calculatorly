@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">120.00</div>
-        <div class="result-sentence" id="sentence">Prisen med MVA er 120.00: MVA på 20.00 ved 20.00% på 100.00.</div>
+        <div class="result-sentence" id="sentence">Prisen med mva er 120.00: mva på 20.00 kl 20.00% på 100.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,12 +133,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser MVA 20.00 ut av bruttoprisen 120.00">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser mva 20.00 ut av bruttoprisen 120.00">
         <div class="seg-a" style="width:16.67%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">MVA: 20.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">mva: 20.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Nettopris: 100.00</span></span>
       </div>
       <div class="table-scroll">
@@ -146,7 +146,7 @@
           <thead><tr><th scope="col">En del av summen din</th><th scope="col" class="num">Verdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Nettopris (uten mva)</td><td class="num">100.00</td></tr>
-            <tr><td>mva. på 20.00 %</td><td class="num">20.00</td></tr>
+            <tr><td>mva kl 20.00%</td><td class="num">20.00</td></tr>
             <tr><td>Bruttopris (med mva)</td><td class="num">120.00</td></tr>
           </tbody>
         </table>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Money-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "mva", "chart": "bar-bord", "tests": [{"label": "Legg til 20 % mva til 100", "inputs": {"price": "100", "rate": "20", "mode": "legge til"}, "expect": "120.00"}, {"label": "Ta 20 % mva av 120", "inputs": {"price": "120", "rate": "20", "mode": "fjerne"}, "expect": "100.00"}, {"label": "Legg til 5 % mva til 50", "inputs": {"price": "50", "rate": "5", "mode": "legge til"}, "expect": "52.50"}, {"label": "Tom inntasting: prisboksen er tom", "inputs": {"price": "", "rate": "20", "mode": "legge til"}, "expect_state": "tømme", "expect_text": "Tilstand: tom"}, {"label": "Veldig stor verdi: legg til 20 % mva til 999,999,999,999", "inputs": {"price": "999999999999", "rate": "20", "mode": "legge til"}, "expect": "1,199,999,999,998.80"}], "fields": ["pris", "sats", "modus"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-bord", "tests": [{"label": "Legg til 20 % mva til 100", "inputs": {"price": "100", "rate": "20", "mode": "add"}, "expect": "120.00"}, {"label": "Ta 20 % mva av 120", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "Legg til 5 % mva til 50", "inputs": {"price": "50", "rate": "5", "mode": "add"}, "expect": "52.50"}, {"label": "Tom inntasting: prisboksen er tom", "inputs": {"price": "", "rate": "20", "mode": "add"}, "expect_state": "empty", "expect_text": "Tilstand: tom"}, {"label": "Veldig stor verdi: legg til 20 % mva til 999,999,999,999", "inputs": {"price": "999999999999", "rate": "20", "mode": "add"}, "expect": "1,199,999,999,998.80"}], "fields": ["price", "rate", "mode"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

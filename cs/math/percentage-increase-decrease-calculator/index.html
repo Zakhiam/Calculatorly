@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">+25.00%</div>
-        <div class="result-sentence" id="sentence">Z 80.00 na 100.00 je nárůst o 25.00%.</div>
+        <div class="result-sentence" id="sentence">Od 80.00 do 100.00 je nárůst z 25.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,13 +130,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující novou hodnotu 100.00 oproti staré hodnotě 80.00">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující novou hodnotu 100.00 vůči staré hodnotě 80.00">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Nová hodnota: 100.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Měřeno proti větší ze dvou hodnot</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Měřeno vůči větší ze dvou hodnot</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Matematika, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "percentage-increase-decrease", "chart": "změna", "tests": [{"label": "Změna z 80 na 100", "a": "80", "b": "100", "expect": "+25.00% nárůst"}, {"label": "Změna ze 100 na 80", "a": "100", "b": "80", "expect": "-20.00% pokles"}, {"label": "Kontrola bez změny: z 60 na 60", "a": "60", "b": "60", "expect": "+0.00% beze změny"}, {"label": "Kontrola nuly: změna z 0 na 50", "a": "0", "b": "50", "expect_state": "nula", "expect_text": "Jasná zpráva „nelze dělit nulou“"}, {"label": "Prázdný vstup: políčko se starou hodnotou nevyplněno", "a": "", "b": "100", "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}], "fields": ["a", "b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "percentage-increase-decrease", "chart": "změna", "tests": [{"label": "Změna z 80 na 100", "a": "80", "b": "100", "expect": "+25.00% nárůst"}, {"label": "Změna ze 100 na 80", "a": "100", "b": "80", "expect": "-20.00% pokles"}, {"label": "Kontrola bez změny: z 60 na 60", "a": "60", "b": "60", "expect": "+0.00% žádná změna"}, {"label": "Kontrola nuly: změna z 0 na 50", "a": "0", "b": "50", "expect_state": "zero", "expect_text": "Jasná zpráva „nelze dělit nulou“"}, {"label": "Prázdný vstup: políčko se starou hodnotou nevyplněno", "a": "", "b": "100", "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}], "fields": ["a", "b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

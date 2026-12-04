@@ -108,8 +108,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
-        <div class="result" id="result">Sněhová koule: 11 měsíců, úrok $614.09. Lavina: 11 měsíců, úrok $584.66.</div>
-        <div class="result-sentence" id="sentence">Celkový dluh $10,000.00. Pořadí sněhové koule: Dluh 3, Dluh 1, Dluh 2. Pořadí laviny: Dluh 1, Dluh 3, Dluh 2.</div>
+        <div class="result" id="result">Sněhová koule: 11 měsíců, $614.09 úrok. Lavina: 11 měsíců, $584.66 úrok.</div>
+        <div class="result-sentence" id="sentence">Celkový dluh $10,000.00. Pořadí podle sněhové koule: Dluh 3, Dluh 1, Dluh 2. Pořadí podle laviny: Dluh 1, Dluh 3, Dluh 2.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -149,13 +149,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující celkový dluh $10,000.00 z dluhu plus úrok laviny">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující celkový dluh $10,000.00 z dluhu plus úroky metodou laviny">
         <div class="seg-a" style="width:94.48%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Celkový dluh: $10,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Úrok laviny: $584.66</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Úroky metodou laviny: $584.66</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -163,12 +163,12 @@
           <tbody id="break-body">
             <tr><td>Celkový dluh</td><td class="num">$10,000.00</td></tr>
             <tr><td>Měsíční splátka</td><td class="num">$1,000.00</td></tr>
-            <tr><td>Měsíce sněhové koule</td><td class="num">11 měsíců</td></tr>
-            <tr><td>Úrok sněhové koule</td><td class="num">$614.09</td></tr>
-            <tr><td>Měsíce laviny</td><td class="num">11 měsíců</td></tr>
-            <tr><td>Úrok laviny</td><td class="num">$584.66</td></tr>
-            <tr><td>Pořadí sněhové koule</td><td class="num">Dluh 3, Dluh 1, Dluh 2</td></tr>
-            <tr><td>Pořadí laviny</td><td class="num">Dluh 1, Dluh 3, Dluh 2</td></tr>
+            <tr><td>Měsíce metodou sněhové koule</td><td class="num">11 měsíců</td></tr>
+            <tr><td>Úroky metodou sněhové koule</td><td class="num">$614.09</td></tr>
+            <tr><td>Měsíce metodou laviny</td><td class="num">11 měsíců</td></tr>
+            <tr><td>Úroky metodou laviny</td><td class="num">$584.66</td></tr>
+            <tr><td>Pořadí podle sněhové koule</td><td class="num">Dluh 3, Dluh 1, Dluh 2</td></tr>
+            <tr><td>Pořadí podle laviny</td><td class="num">Dluh 1, Dluh 3, Dluh 2</td></tr>
           </tbody>
         </table>
       </div>
@@ -250,7 +250,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Peníze, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "pruh", "tests": [{"label": "Dluhy $3,000 při 20%, $5,000 při 10%, $2,000 při 15%, $1,000 měsíčně", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "Sněhová koule: 11 měsíců, úrok $614.09. Lavina: 11 měsíců, úrok $584.66."}, {"label": "Dluhy $1,000 při 5% a $2,000 při 25%, $500 měsíčně", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "Sněhová koule: 7 měsíců, úrok $211.02. Lavina: 7 měsíců, úrok $135.04."}, {"label": "Příliš malá splátka: $50 měsíčně na $5,000 při 20%", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "neplatný", "expect_text": "Splátka nepokrývá měsíční úrok, takže dluhy nikdy neklesnou"}, {"label": "Prázdný vstup: políčko s měsíční splátkou nevyplněno", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velké dluhy: $999,999,999,999 při 12% a $500,000,000,000 při 8%", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "Sněhová koule: 154 měsíců, úrok $1,477,698,345,013.24. Lavina: 125 měsíců, úrok $884,107,241,256.08."}], "fields": ["payment", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "pruh", "tests": [{"label": "Dluhy $3,000 při 20%, $5,000 při 10%, $2,000 při 15%, $1,000 měsíčně", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "Sněhová koule: 11 měsíců, $614.09 úrok. Lavina: 11 měsíců, $584.66 úrok."}, {"label": "Dluhy $1,000 při 5% a $2,000 při 25%, $500 měsíčně", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "Sněhová koule: 7 měsíců, $211.02 úrok. Lavina: 7 měsíců, $135.04 úrok."}, {"label": "Příliš malá splátka: $50 měsíčně na $5,000 při 20%", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "invalid", "expect_text": "Splátka nepokrývá měsíční úrok, takže dluhy nikdy neklesnou"}, {"label": "Prázdný vstup: políčko s měsíční splátkou nevyplněno", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velké dluhy: $999,999,999,999 při 12% a $500,000,000,000 při 8%", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "Sněhová koule: 154 měsíců, $1,477,698,345,013.24 úrok. Lavina: 125 měsíců, $884,107,241,256.08 úrok."}], "fields": ["payment", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

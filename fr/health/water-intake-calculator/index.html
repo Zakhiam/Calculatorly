@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">2.9 litres</div>
-        <div class="result-sentence" id="sentence">À 70.00 kg avec 1.00 heure d'activité, visez 2.9 litres d'eau par jour. Ce n'est qu'un repère général, pas un avis médical.</div>
+        <div class="result-sentence" id="sentence">À 70.00 kg avec 1.00 heures actives, visez 2.9 litres d'eau par jour. Ce n'est qu'un guide général, pas un avis médical.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Votre résultat, en graphique</h2>
       <p>Cette barre et ce tableau sont établis à partir des chiffres que vous avez saisis ci-dessus. Changez un chiffre et ils changent avec lui.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barre montrant la consommation quotidienne sur 4 litres">
+      <div class="bar" role="img" id="bar" aria-label="Barre montrant l'apport quotidien sur 4 litres">
         <div class="seg-a" style="width:71.25%"></div>
         <div class="seg-b"></div>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Santé et forme, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 heure d'activité", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 litres"}, {"label": "80 kg, sans activité", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 litres"}, {"label": "60 kg, 2 heures d'activité", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 litres"}, {"label": "Saisie vide : poids laissé vide", "inputs": {"weight": "", "activity": "1"}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Poids inférieur à la plage : 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "Plage", "expect_text": "Le poids doit être entre 20 et 300 kg."}], "fields": ["poids", "activité"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 heure d'activité", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 litres"}, {"label": "80 kg, sans activité", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 litres"}, {"label": "60 kg, 2 heures d'activité", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 litres"}, {"label": "Saisie vide : poids laissé vide", "inputs": {"weight": "", "activity": "1"}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Poids inférieur à la plage : 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "Le poids doit être entre 20 et 300 kg."}], "fields": ["weight", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

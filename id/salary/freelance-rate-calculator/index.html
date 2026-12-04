@@ -133,13 +133,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Hasil Anda, digambarkan</h2>
       <p>Diagram batang dan tabel ini digambar dari angka-angka yang Anda ketik di atas. Ubah suatu bilangan dan keduanya berubah bersamanya.</p>
-      <div class="bar" role="img" id="bar" aria-label="Diagram batang menunjukkan penghasilan target dari total tahunan yang harus ditutupi">
+      <div class="bar" role="img" id="bar" aria-label="Diagram batang menunjukkan penghasilan target dari total tahunan yang harus ditutup">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Penghasilan target: $60,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Biaya bisnis: $12,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Biaya usaha: $12,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rencana untuk alat ini:</strong> satu halaman saja, di hub Gaji dan Pajak, dibangun dari templat bersama tanpa pustaka dan tanpa server. Item keamanan yang membutuhkan server (login, basis data, aturan kata sandi) adalah N/A — ini adalah halaman statis tanpa login dan tanpa data yang disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "penghasilan $60,000, biaya $12,000, 1,200 jam", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 per jam"}, {"label": "penghasilan $80,000, biaya $10,000, 1,500 jam", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 per jam"}, {"label": "penghasilan $50,000, biaya $5,000, 1,000 jam", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 per jam"}, {"label": "Masukan kosong: jam yang dapat ditagih dibiarkan kosong", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "empty", "expect_text": "Pesan perintah, tanpa hasil, tanpa NaN"}, {"label": "Nol jam yang dapat ditagih", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "nol", "expect_text": "Tidak dapat membagi dengan nol."}], "fields": ["salary", "biaya", "hours"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "penghasilan $60,000, biaya $12,000, 1,200 jam", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 per jam"}, {"label": "penghasilan $80,000, biaya $10,000, 1,500 jam", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 per jam"}, {"label": "penghasilan $50,000, biaya $5,000, 1,000 jam", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 per jam"}, {"label": "Masukan kosong: jam yang dapat ditagih dibiarkan kosong", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "empty", "expect_text": "Pesan perintah, tanpa hasil, tanpa NaN"}, {"label": "Nol jam yang dapat ditagih", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "zero", "expect_text": "Tidak dapat membagi dengan nol."}], "fields": ["salary", "costs", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

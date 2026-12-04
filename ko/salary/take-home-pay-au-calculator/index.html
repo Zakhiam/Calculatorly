@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">A$63,880.00</div>
-        <div class="result-sentence" id="sentence">귀하의 실제 급여는 소득세 및 메디케어 부과금을 제외한 급여 A$80,000.00에서 연간 A$63,880.00(월 A$5,323.33)입니다. 귀하의 고용주는 귀하의 급여 외에 A$9,600.00의 퇴직연금도 지불합니다. 이는 귀하의 급여에서 공제되지 않습니다.</div>
+        <div class="result-sentence" id="sentence">귀하의 실손 급여는 다음과 같습니다. A$63,880.00 일년 (A$5,323.33 한 달) 월급에서 A$80,000.00 소득세와 메디케어 부과금을 제외한 금액입니다. 고용주도 비용을 지불합니다. A$9,600.00 of super on top of your salary — it is not taken out of your pay.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,13 +130,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="급여 A$80,000.00 중 실손 급여 A$63,880.00를 보여주는 막대">
+      <div class="bar" role="img" id="bar" aria-label="집에서 받을 수 있는 급여를 보여주는 바 A$63,880.00 월급에서 A$80,000.00">
         <div class="seg-a" style="width:79.85%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">실비: A$63,880.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">공제된 세금 및 부과금: A$16,120.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">집에 가져가는 급여: A$63,880.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">세금 및 부과금이 인하되었습니다: A$16,120.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 급여 및 세금 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "집에 가져가기", "chart": "바 테이블", "tests": [{"label": "실비: 2026-27년 A$80,000", "inputs": {"salary": "80000"}, "expect": "A$63,880.00"}, {"label": "실비: 2026-27년 A$50,000", "inputs": {"salary": "50000"}, "expect": "A$43,480.00"}, {"label": "실비: 2026-27년 A$30,000(Medicare 부과금 감소)", "inputs": {"salary": "30000"}, "expect": "A$28,031.10"}, {"label": "빈 입력: 급여 상자가 비어 있습니다.", "inputs": {"salary": ""}, "expect_state": "비어 있음", "expect_text": "상태: 비어 있음"}, {"label": "매우 큰 가치: 2026-27년 A$999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "A$530,000,034,129.47"}], "fields": ["급여"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-au", "chart": "바 테이블", "tests": [{"label": "실비: 2026-27년 A$80,000", "inputs": {"salary": "80000"}, "expect": "A$63,880.00"}, {"label": "실비: 2026-27년 A$50,000", "inputs": {"salary": "50000"}, "expect": "A$43,480.00"}, {"label": "실비: 2026-27년 A$30,000(Medicare 부과금 감소)", "inputs": {"salary": "30000"}, "expect": "A$28,031.10"}, {"label": "빈 입력: 급여 상자가 비어 있습니다.", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "상태: 비어 있음"}, {"label": "매우 큰 가치: 2026-27년 A$999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "A$530,000,034,129.47"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

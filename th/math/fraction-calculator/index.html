@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">5/6</div>
-        <div class="result-sentence" id="sentence">1/2 + 1/3 = 5/6 (ประมาณ 0.83 ในรูปทศนิยม)</div>
+        <div class="result-sentence" id="sentence">1/2 + 1/3 = 5/6 (ประมาณ 0.83 เป็นทศนิยม)</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -147,13 +147,13 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">คำตอบ: 5/6</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">ในรูปทศนิยม: 0.83</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">เป็นทศนิยม: 0.83</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">ส่วนของผลรวมของคุณ</th><th scope="col" class="num">มูลค่า</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>เศษส่วนตัวแรก</td><td class="num">1/2</td></tr>
+            <tr><td>เศษส่วนแรก</td><td class="num">1/2</td></tr>
             <tr><td>เศษส่วนที่สอง</td><td class="num">1/3</td></tr>
             <tr><td>คำตอบเป็นเศษส่วน (ผลลัพธ์ของคุณ)</td><td class="num">5/6</td></tr>
             <tr><td>คำตอบเป็นทศนิยม</td><td class="num">0.83</td></tr>
@@ -198,6 +198,7 @@
         <li><a href="/th/math/scientific-calculator/">เครื่องคิดเลขวิทยาศาสตร์<span class="d">คำนวณยกกำลัง ราก ลอการิทึม และตรีโกณมิติในเครื่องคำนวณเดียว</span><span class="u mono">calculatorly.online/math/scientific-calculator/</span></a></li>
         <li><a href="/th/math/standard-deviation-calculator/">เครื่องคำนวณส่วนเบี่ยงเบนมาตรฐาน<span class="d">คำนวณส่วนเบี่ยงเบนมาตรฐานของชุดตัวเลข</span><span class="u mono">calculatorly.online/math/standard-deviation-calculator/</span></a></li>
         <li><a href="/th/math/percentage-increase-decrease-calculator/">เครื่องคำนวณเปอร์เซ็นต์เพิ่ม/ลด<span class="d">คำนวณเปอร์เซ็นต์ที่เพิ่มขึ้นหรือลดลงระหว่างสองค่า</span><span class="u mono">calculatorly.online/math/percentage-increase-decrease-calculator/</span></a></li>
+        <li><a href="/th/math/simplify-calculator/">เครื่องคำนวณการทำให้ง่าย<span class="d">ทำให้เศษส่วน อัตราส่วน และนิพจน์พีชคณิตง่ายๆ ง่ายขึ้น</span><span class="u mono">calculatorly.online/math/simplify-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -238,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมคณิตศาสตร์ สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "เศษส่วน", "chart": "bar-table", "tests": [{"label": "1/2 + 1/3", "inputs": {"n1": "1", "d1": "2", "op": "บวก", "n2": "1", "d2": "3"}, "expect": "5/6"}, {"label": "3/4 - 1/4", "inputs": {"n1": "3", "d1": "4", "op": "ลบ", "n2": "1", "d2": "4"}, "expect": "1/2"}, {"label": "2/3 x 3/4", "inputs": {"n1": "2", "d1": "3", "op": "คูณ", "n2": "3", "d2": "4"}, "expect": "1/2"}, {"label": "1/2 หารด้วย 1/4", "inputs": {"n1": "1", "d1": "2", "op": "หาร", "n2": "1", "d2": "4"}, "expect": "2"}, {"label": "ข้อมูลว่าง: ช่องตัวเลขบนตัวแรกปล่อยว่างไว้", "inputs": {"n1": "", "d1": "2", "op": "บวก", "n2": "1", "d2": "3"}, "expect_state": "ว่างเปล่า", "expect_text": "รัฐ: ว่าง"}], "fields": ["n1", "d1", "op", "n2", "d2"]}</script>
+    <script type="application/json" id="tool-config">{"tool":"fraction","chart":"bar-table","tests":[{"label":"1/2 + 1/3","inputs":{"n1":"1","d1":"2","op":"add","n2":"1","d2":"3"},"expect":"5/6"},{"label":"3/4 - 1/4","inputs":{"n1":"3","d1":"4","op":"subtract","n2":"1","d2":"4"},"expect":"1/2"},{"label":"2/3 x 3/4","inputs":{"n1":"2","d1":"3","op":"multiply","n2":"3","d2":"4"},"expect":"1/2"},{"label":"1/2 หารด้วย 1/4","inputs":{"n1":"1","d1":"2","op":"divide","n2":"1","d2":"4"},"expect":"2"},{"label":"ข้อมูลว่าง: ช่องตัวเลขบนตัวแรกปล่อยว่างไว้","inputs":{"n1":"","d1":"2","op":"add","n2":"1","d2":"3"},"expect_state":"empty","expect_text":"รัฐ: ว่าง"}],"fields":["n1","d1","op","n2","d2"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

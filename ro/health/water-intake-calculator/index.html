@@ -134,15 +134,15 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Aport zilnic: 2.9 litri</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Aportul zilnic: 2.9 litri</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Ghid: aproximativ 4 litri pe zi cel mult</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partea din suma ta</th><th scope="col" class="num">Valoare</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Cantitatea de bază (35 ml per kg)</td><td class="num">2.45 litri</td></tr>
-            <tr><td>Extra pentru activitate (400 ml pe oră)</td><td class="num">0.40 litri</td></tr>
+            <tr><td>Cantitatea de bază (35 ml pe kg)</td><td class="num">2.45 litri</td></tr>
+            <tr><td>În plus pentru activitate (400 ml pe oră)</td><td class="num">0.40 litri</td></tr>
             <tr><td>Aportul zilnic de apă (rezultatul tău)</td><td class="num">2.9 litri</td></tr>
             <tr><td>În mililitri</td><td class="num">2,850 ml</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Sănătate și fitness, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 oră activă", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 litri"}, {"label": "80 kg, fără activitate", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 litri"}, {"label": "60 kg, 2 ore active", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 litri"}, {"label": "Intrare goală: greutatea lăsată goală", "inputs": {"weight": "", "activity": "1"}, "expect_state": "gol", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Greutate sub interval: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "interval", "expect_text": "Greutatea trebuie să fie între 20 și 300 kg."}], "fields": ["weight", "activitate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 oră activă", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 litri"}, {"label": "80 kg, fără activitate", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 litri"}, {"label": "60 kg, 2 ore active", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 litri"}, {"label": "Intrare goală: greutatea lăsată goală", "inputs": {"weight": "", "activity": "1"}, "expect_state": "empty", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Greutate sub interval: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "Greutatea trebuie să fie între 20 și 300 kg."}], "fields": ["weight", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

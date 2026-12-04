@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">469.70</div>
-        <div class="result-sentence" id="sentence">Uw maandelijkse betaling is 469.70 voor het lenen van 20,000.00 (een auto van 25,000.00 min een aanbetaling van 5,000.00) over 4 jaar tegen 6.00% per jaar, in uw eigen valuta.</div>
+        <div class="result-sentence" id="sentence">Uw maandelijkse betaling is 469.70 voor het lenen van 20,000.00 (een auto met een prijs van 25,000.00 min een aanbetaling van 5,000.00) over 4 jaren tegen 6.00% per jaar, in uw eigen valuta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk die de totale rente 2,545.63 weergeeft van het totaal betaalde 22,545.63">
+      <div class="bar" role="img" id="bar" aria-label="Balk met totale rente 2,545.63 van het totaal betaalde 22,545.63">
         <div class="seg-a" style="width:11.29%"></div>
         <div class="seg-b"></div>
       </div>
@@ -149,12 +149,12 @@
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Auto prijs</td><td class="num">25,000.00</td></tr>
-            <tr><td>Borg</td><td class="num">−5,000.00</td></tr>
+            <tr><td>Autoprijs</td><td class="num">25,000.00</td></tr>
+            <tr><td>Deposit</td><td class="num">−5,000.00</td></tr>
             <tr><td>Geleend bedrag</td><td class="num">20,000.00</td></tr>
             <tr><td>Maandelijkse betaling (uw resultaat)</td><td class="num">469.70</td></tr>
             <tr><td>Totale rente</td><td class="num">2,545.63</td></tr>
-            <tr><td>Totaal betaald over 4 jaar</td><td class="num">22,545.63</td></tr>
+            <tr><td>Totaal betaald over 4 jaren</td><td class="num">22,545.63</td></tr>
           </tbody>
         </table>
       </div>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Geld, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "autolening", "chart": "bar-tafel", "tests": [{"label": "Maandelijkse betaling: 25,000 auto, 5,000 aanbetaling, 6% over 4 jaar", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "Maandelijkse betaling: 20,000 auto, geen aanbetaling, 5% over 5 jaar", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "De borg dekt de gehele prijs: 30,000 auto, 30,000 borg", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "Lege invoer: het autoprijsvak is leeg gelaten", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "leeg", "expect_text": "Staat: leeg"}, {"label": "Borg meer dan de prijs: 20,000 auto, 25,000 borg", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "ongeldig", "expect_text": "Stort meer dan de prijs, geen resultaat"}], "fields": ["prijs", "borg", "tarief", "years"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-tafel", "tests": [{"label": "Maandelijkse betaling: 25,000 auto, 5,000 aanbetaling, 6% over 4 jaar", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "Maandelijkse betaling: 20,000 auto, geen aanbetaling, 5% over 5 jaar", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "De borg dekt de gehele prijs: 30,000 auto, 30,000 borg", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "Lege invoer: het autoprijsvak is leeg gelaten", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "empty", "expect_text": "Staat: leeg"}, {"label": "Borg meer dan de prijs: 20,000 auto, 25,000 borg", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "invalid", "expect_text": "Stort meer dan de prijs, geen resultaat"}], "fields": ["price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">5.12%</div>
-        <div class="result-sentence" id="sentence">Vuotuinen tuotto (APY) on 5.12% nimelliskorolla 5.00% vuodessa korotettuna 12 kertaa vuodessa.</div>
+        <div class="result-sentence" id="sentence">Vuosituotto (APY) on 5.12% nimelliskorolle 5.00% vuodessa korkoa korolle 12 kertaa vuodessa.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,9 +142,9 @@
           <thead><tr><th scope="col">Osa laskustasi</th><th scope="col" class="num">Arvo</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Nimellinen vuosikorko</td><td class="num">5.00%</td></tr>
-            <tr><td>Kerrat korotettuna vuodessa</td><td class="num">12</td></tr>
+            <tr><td>Kertaa korkoa korolle vuodessa</td><td class="num">12</td></tr>
             <tr><td>Vuosituotto, APY (tuloksesi)</td><td class="num">5.12%</td></tr>
-            <tr><td>Mihin 100 kasvaa yhdessä vuodessa</td><td class="num">105.12</td></tr>
+            <tr><td>Mihin 100 kasvaa vuodessa</td><td class="num">105.12</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Raha-keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "interest-rate-apy", "chart": "bar-table", "tests": [{"label": "5%:n nimelliskoron APY korkoa korolle kuukausittain", "inputs": {"rate": "5", "times": "12"}, "expect": "5.12%"}, {"label": "6%:n nimelliskoron APY korkoa korolle neljä kertaa vuodessa", "inputs": {"rate": "6", "times": "4"}, "expect": "6.14%"}, {"label": "10%:n nimelliskoron APY korkoa korolle kerran vuodessa on 10%", "inputs": {"rate": "10", "times": "1"}, "expect": "10.00%"}, {"label": "Tyhjä syöte: korkolaatikko jätetty tyhjäksi", "inputs": {"rate": "", "times": "12"}, "expect_state": "tyhjä", "expect_text": "Osavaltio: tyhjä"}, {"label": "Erittäin suuri arvo: 100%:n nimelliskoron APY korkoa korolle kuukausittain", "inputs": {"rate": "100", "times": "12"}, "expect": "161.30%"}], "fields": ["korko", "times"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "interest-rate-apy", "chart": "bar-table", "tests": [{"label": "5%:n nimelliskoron APY korkoa korolle kuukausittain", "inputs": {"rate": "5", "times": "12"}, "expect": "5.12%"}, {"label": "6%:n nimelliskoron APY korkoa korolle neljä kertaa vuodessa", "inputs": {"rate": "6", "times": "4"}, "expect": "6.14%"}, {"label": "10%:n nimelliskoron APY korkoa korolle kerran vuodessa on 10%", "inputs": {"rate": "10", "times": "1"}, "expect": "10.00%"}, {"label": "Tyhjä syöte: korkolaatikko jätetty tyhjäksi", "inputs": {"rate": "", "times": "12"}, "expect_state": "empty", "expect_text": "Osavaltio: tyhjä"}, {"label": "Erittäin suuri arvo: 100%:n nimelliskoron APY korkoa korolle kuukausittain", "inputs": {"rate": "100", "times": "12"}, "expect": "161.30%"}], "fields": ["rate", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

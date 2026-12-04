@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ελέγχθηκε ✓</div>
         <div class="result-label">Αποτέλεσμα</div>
-        <div class="result" id="result">255 Στο δεκαδικό = 11111111 στο δυαδικό, 377 στο οκταδικό, FF στο δεκαεξαδικό</div>
-        <div class="result-sentence" id="sentence">255 Στο δεκαδικό είναι 11111111 στο δυαδικό, 377 στο οκταδικό και FF στο δεκαεξαδικό.</div>
+        <div class="result" id="result">255 στο δεκαδικό = 11111111 στο δυαδικό, 377 στο οκταδικό, FF στο δεκαεξαδικό</div>
+        <div class="result-sentence" id="sentence">255 σε decimal είναι 11111111 στο δυαδικό, 377 στο οκταδικό και FF στο δεκαεξαδικό.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,10 +142,10 @@
         <table>
           <thead><tr><th scope="col">Μέρος του σας άθροισμα</th><th scope="col" class="num">Τιμή</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Δυαδικό</td><td class="num">11111111</td></tr>
-            <tr><td>Οκταδικό</td><td class="num">377</td></tr>
-            <tr><td>Δεκαδικός</td><td class="num">255</td></tr>
-            <tr><td>Δεκαεξαδικό</td><td class="num">FF</td></tr>
+            <tr><td>Binary</td><td class="num">11111111</td></tr>
+            <tr><td>Octal</td><td class="num">377</td></tr>
+            <tr><td>Decimal</td><td class="num">255</td></tr>
+            <tr><td>Hexadecimal</td><td class="num">FF</td></tr>
             <tr><td>Αριθμός του 1 bit</td><td class="num">8</td></tr>
           </tbody>
         </table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο μαθηματικά κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "255 Στο δεκαδικό", "inputs": {"val": "255", "frm": "10"}, "expect": "255 Στο δεκαδικό = 11111111 στο δυαδικό, 377 στο οκταδικό, FF στο δεκαεξαδικό"}, {"label": "1010 Στο δυαδικό", "inputs": {"val": "1010", "frm": "2"}, "expect": "10 Στο δεκαδικό = 1010 στο δυαδικό, 12 στο οκταδικό, στο δεκαεξαδικό"}, {"label": "FF στο δεκαεξαδικό", "inputs": {"val": "FF", "frm": "16"}, "expect": "255 Στο δεκαδικό = 11111111 στο δυαδικό, 377 στο οκταδικό, FF στο δεκαεξαδικό"}, {"label": "17 Στο οκταδικό", "inputs": {"val": "17", "frm": "8"}, "expect": "15 Στο δεκαδικό = 1111 στο δυαδικό, 17 στο οκταδικό, F στο δεκαεξαδικό"}, {"label": "Δεν δυαδικό: 102 έχει 2, που δυαδικό δεν επιτρέπουν", "inputs": {"val": "102", "frm": "2"}, "expect_state": "Σφάλμα", "expect_text": "Σαφής μήνυμα: δυαδικό ψηφία είναι 0 και 1 μόνο"}], "fields": ["val", "frm"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "255 Στο δεκαδικό", "inputs": {"val": "255", "frm": "10"}, "expect": "255 στο δεκαδικό = 11111111 στο δυαδικό, 377 στο οκταδικό, FF στο δεκαεξαδικό"}, {"label": "1010 Στο δυαδικό", "inputs": {"val": "1010", "frm": "2"}, "expect": "10 στο δεκαδικό = 1010 στο δυαδικό, 12 στο οκταδικό, A στο δεκαεξαδικό"}, {"label": "FF στο δεκαεξαδικό", "inputs": {"val": "FF", "frm": "16"}, "expect": "255 στο δεκαδικό = 11111111 στο δυαδικό, 377 στο οκταδικό, FF στο δεκαεξαδικό"}, {"label": "17 Στο οκταδικό", "inputs": {"val": "17", "frm": "8"}, "expect": "15 στο δεκαδικό = 1111 στο δυαδικό, 17 στο οκταδικό, F στο δεκαεξαδικό"}, {"label": "Δεν δυαδικό: 102 έχει 2, που δυαδικό δεν επιτρέπουν", "inputs": {"val": "102", "frm": "2"}, "expect_state": "error", "expect_text": "Σαφής μήνυμα: δυαδικό ψηφία είναι 0 και 1 μόνο"}], "fields": ["val", "frm"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

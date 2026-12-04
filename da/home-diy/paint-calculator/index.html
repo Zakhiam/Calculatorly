@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">7.33 liter</div>
-        <div class="result-sentence" id="sentence">For 40.00 m² med 2.00 lag skal du bruge 7.33 liter maling, hvilket er 2 spande med 5 liter.</div>
+        <div class="result-sentence" id="sentence">For 40.00 m² med 2.00 lag, du har brug for 7.33 liter maling, hvilket er 2 dåser på 5 liter.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,23 +137,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Dit resultat, tegnet</h2>
       <p>Denne søjle og tabel er tegnet ud fra de tal, du skrev ovenfor. Ændr et tal, og de ændrer sig med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Søjle, der viser de nødvendige liter ud af 20 liter">
+      <div class="bar" role="img" id="bar" aria-label="Søjle, der viser de liter, der skal bruges, ud af 20 liter">
         <div class="seg-a" style="width:36.67%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Nødvendig maling: 7.33 liter</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Spande à 5 liter: 2</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Maling, der skal bruges: 7.33 liter</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Dåser med 5 liter: 2</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Vægareal</td><td class="num">40.00 m²</td></tr>
-            <tr><td>Lag</td><td class="num">2.00</td></tr>
+            <tr><td>Coats</td><td class="num">2.00</td></tr>
             <tr><td>Maling til ét lag</td><td class="num">3.33 liter</td></tr>
-            <tr><td>Nødvendig maling (dit resultat)</td><td class="num">7.33 liter</td></tr>
-            <tr><td>5-liters spande nødvendige</td><td class="num">2</td></tr>
+            <tr><td>Maling, der skal bruges (dit resultat)</td><td class="num">7.33 liter</td></tr>
+            <tr><td>5-liters dåser, der skal bruges</td><td class="num">2</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Bolig og gør-det-selv-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "maling", "chart": "bar-table", "tests": [{"label": "40 m², 2 lag, 12 m² pr. liter, 10 % spild", "inputs": {"area": "40", "coats": "2", "coverage": "12", "waste": "10"}, "expect": "7.33 liter"}, {"label": "24 m², 1 lag, 12 m² pr. liter, intet spild", "inputs": {"area": "24", "coats": "1", "coverage": "12", "waste": "0"}, "expect": "2.00 liter"}, {"label": "100 m², 2 lag, 10 m² pr. liter, 10 % spild", "inputs": {"area": "100", "coats": "2", "coverage": "10", "waste": "10"}, "expect": "22.00 liter"}, {"label": "Tomt input: areal efterladt tomt", "inputs": {"area": "", "coats": "2", "coverage": "12", "waste": "10"}, "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Nul dækning pr. liter", "inputs": {"area": "40", "coats": "2", "coverage": "0", "waste": "10"}, "expect_state": "nul", "expect_text": "Kan ikke dividere med nul."}], "fields": ["areal", "lag", "dækning", "spild"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "paint", "chart": "bar-table", "tests": [{"label": "40 m², 2 lag, 12 m² pr. liter, 10 % spild", "inputs": {"area": "40", "coats": "2", "coverage": "12", "waste": "10"}, "expect": "7.33 liter"}, {"label": "24 m², 1 lag, 12 m² pr. liter, intet spild", "inputs": {"area": "24", "coats": "1", "coverage": "12", "waste": "0"}, "expect": "2.00 liter"}, {"label": "100 m², 2 lag, 10 m² pr. liter, 10 % spild", "inputs": {"area": "100", "coats": "2", "coverage": "10", "waste": "10"}, "expect": "22.00 liter"}, {"label": "Tomt input: areal efterladt tomt", "inputs": {"area": "", "coats": "2", "coverage": "12", "waste": "10"}, "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Nul dækning pr. liter", "inputs": {"area": "40", "coats": "2", "coverage": "0", "waste": "10"}, "expect_state": "zero", "expect_text": "Kan ikke dividere med nul."}], "fields": ["area", "coats", "coverage", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

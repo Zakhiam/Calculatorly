@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
         <div class="result" id="result">£7,200.00</div>
-        <div class="result-sentence" id="sentence">সপ্তাহে £600.00 হারে 12.00 সপ্তাহের বেতন দিলে আইনি ছাঁটাই ক্ষতিপূরণ হয় £7,200.00।</div>
+        <div class="result-sentence" id="sentence">12.00 সপ্তাহের বেতন £600.00 প্রতি সপ্তাহে বিধিবদ্ধ ছাঁটাই বেতন £7,200.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,24 +133,24 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: 30 সপ্তাহের সর্বোচ্চ মধ্যে বেতনের সপ্তাহ">
+      <div class="bar" role="img" id="bar" aria-label="30 সপ্তাহের সর্বোচ্চের মধ্যে বেতনের সপ্তাহের বার">
         <div class="seg-a" style="width:40%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">বেতনের সপ্তাহ: 12.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">বেশিরভাগ মানুষ যা পেতে পারেন: 30 সপ্তাহ</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">সবাই সর্বোচ্চ যা পেতে পারে: 30 সপ্তাহ</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">আপনার হিসাবের অংশ</th><th scope="col" class="num">মান</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>22 বছরের কম (প্রতিটিতে 0.5 সপ্তাহ)</td><td class="num">0</td></tr>
-            <tr><td>22 থেকে 40 বছর বয়স (প্রতিটিতে 1 সপ্তাহ)</td><td class="num">6</td></tr>
-            <tr><td>41 বছর বা তার বেশি বয়স (প্রতিটিতে 1.5 সপ্তাহ)</td><td class="num">4</td></tr>
-            <tr><td>বেতনের মোট সপ্তাহ</td><td class="num">12.00</td></tr>
+            <tr><td>22 বছরের কম (প্রতিটি 0.5 সপ্তাহ)</td><td class="num">0</td></tr>
+            <tr><td>22 থেকে 40 বছর বয়স (প্রতিটি 1 সপ্তাহ)</td><td class="num">6</td></tr>
+            <tr><td>41 বা তার বেশি বয়স (প্রতিটি 1.5 সপ্তাহ)</td><td class="num">4</td></tr>
+            <tr><td>মোট বেতনের সপ্তাহ</td><td class="num">12.00</td></tr>
             <tr><td>ব্যবহৃত সাপ্তাহিক বেতন (£751.00-এ সীমাবদ্ধ)</td><td class="num">£600.00</td></tr>
-            <tr><td>আইনি ছাঁটাই ক্ষতিপূরণ (আপনার ফলাফল)</td><td class="num">£7,200.00</td></tr>
+            <tr><td>বিধিবদ্ধ ছাঁটাই বেতন (আপনার ফলাফল)</td><td class="num">£7,200.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, বেতন আর কর হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "bar-table", "tests": [{"label": "বয়স 45, 10 বছর, সপ্তাহে £600", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "বয়স 30, 8 বছর, সপ্তাহে £800 (£751-এ সীমাবদ্ধ)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "বয়স 20, 2 বছর, সপ্তাহে £400", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "খালি লেখা: বছর খালি রাখা হয়েছে", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "খালি", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "2 বছরের কম চাকরি", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "range", "expect_text": "আইনি ছাঁটাই ক্ষতিপূরণের জন্য কমপক্ষে 2 পুরো বছরের চাকরি দরকার।"}], "fields": ["বয়স", "years", "weekly_pay"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "bar-table", "tests": [{"label": "বয়স 45, 10 বছর, সপ্তাহে £600", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "বয়স 30, 8 বছর, সপ্তাহে £800 (£751-এ সীমাবদ্ধ)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "বয়স 20, 2 বছর, সপ্তাহে £400", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "খালি লেখা: বছর খালি রাখা হয়েছে", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "empty", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "2 বছরের কম চাকরি", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "range", "expect_text": "আইনি ছাঁটাই ক্ষতিপূরণের জন্য কমপক্ষে 2 পুরো বছরের চাকরি দরকার।"}], "fields": ["age", "years", "weekly_pay"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -117,7 +117,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">14</div>
-        <div class="result-sentence" id="sentence">2+3*4 = 14. Góc tính bằng độ, và đáp án được làm tròn lên một nửa đến 10 chữ số thập phân.</div>
+        <div class="result-sentence" id="sentence">2+3*4 = 14. Góc tính bằng độ, và đáp án được làm tròn lên một nửa tới 10 chữ số thập phân.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -169,7 +169,7 @@
         <table>
           <thead><tr><th scope="col">Phần của phép tính của bạn</th><th scope="col" class="num">Giá trị</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Tổng</td><td class="num">2+3*4</td></tr>
+            <tr><td>Sum</td><td class="num">2+3*4</td></tr>
             <tr><td>Đáp án (kết quả của bạn)</td><td class="num">14</td></tr>
             <tr><td>Đáp án tới 2 chữ số thập phân</td><td class="num">14.00</td></tr>
           </tbody>
@@ -253,7 +253,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Toán học, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "khoa học", "chart": "bar-table", "tests": [{"label": "2+3*4 (nhân trước, cộng sau)", "inputs": {"expr": "2+3*4"}, "expect": "14"}, {"label": "sqrt(16)+2^3", "inputs": {"expr": "sqrt(16)+2^3"}, "expect": "12"}, {"label": "sin(30) theo độ", "inputs": {"expr": "sin(30)"}, "expect": "0.5"}, {"label": "Nhập trống: ô phép tính bị bỏ trống", "inputs": {"expr": ""}, "expect_state": "trống", "expect_text": "Tiểu bang: trống"}, {"label": "Phép tính không đọc được: 2++", "inputs": {"expr": "2++"}, "expect_state": "không hợp lệ", "expect_text": "Tổng không thể đọc được, không có kết quả"}], "fields": ["expr"], "keypad": true}</script>
+    <script type="application/json" id="tool-config">{"tool": "scientific", "chart": "bar-table", "tests": [{"label": "2+3*4 (nhân trước, cộng sau)", "inputs": {"expr": "2+3*4"}, "expect": "14"}, {"label": "sqrt(16)+2^3", "inputs": {"expr": "sqrt(16)+2^3"}, "expect": "12"}, {"label": "sin(30) theo độ", "inputs": {"expr": "sin(30)"}, "expect": "0.5"}, {"label": "Nhập trống: ô phép tính bị bỏ trống", "inputs": {"expr": ""}, "expect_state": "empty", "expect_text": "Tiểu bang: trống"}, {"label": "Phép tính không đọc được: 2++", "inputs": {"expr": "2++"}, "expect_state": "invalid", "expect_text": "Tổng không thể đọc được, không có kết quả"}], "fields": ["expr"], "keypad": true}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

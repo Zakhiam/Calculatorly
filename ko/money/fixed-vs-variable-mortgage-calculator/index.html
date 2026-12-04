@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">변수는 $25,196.07만큼 저렴합니다.</div>
-        <div class="result-sentence" id="sentence">300개월 동안 변동 금리가 전혀 변동하지 않을 경우 고정 비용은 총 $500,249.23, 변동 비용은 총 $475,053.16입니다.</div>
+        <div class="result-sentence" id="sentence">고정 비용 $500,249.23 총비용과 변동비용 $475,053.16 전체적으로 끝났다 300 변동금리가 전혀 움직이지 않는 경우.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,8 +142,8 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">고정 총액: $500,249.23</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">변동 총액: $475,053.16</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">고정 합계: $500,249.23</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">가변 합계: $475,053.16</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Money 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "고정 대 가변 주택담보대출", "chart": "바 테이블", "tests": [{"label": "$300,000, 고정 4.5%, 변동 4%, 25년", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "변수는 $25,196.07만큼 저렴합니다."}, {"label": "$200,000, 고정 3%, 변동 5%, 20년", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "Fixed is cheaper by $50,571.91"}, {"label": "양방향 동일 금리: $100,000, 4%, 10년", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "두 대출 비용은 동일합니다: 총 $121,494.17."}, {"label": "빈 입력: 대출이 공백으로 남아 있음", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 가치: $999,999,999,999 대출", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "변수는 $83,986,912,992.59만큼 저렴합니다."}], "fields": ["대출", "고정 금리", "가변율", "용어"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "바 테이블", "tests": [{"label": "$300,000, 고정 4.5%, 변동 4%, 25년", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "변수는 $25,196.07만큼 저렴합니다."}, {"label": "$200,000, 고정 3%, 변동 5%, 20년", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "고정은 $50,571.91만큼 저렴합니다."}, {"label": "양방향 동일 금리: $100,000, 4%, 10년", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "두 대출 비용은 동일합니다: 총 $121,494.17."}, {"label": "빈 입력: 대출이 공백으로 남아 있음", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 가치: $999,999,999,999 대출", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "변수는 $83,986,912,992.59만큼 저렴합니다."}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

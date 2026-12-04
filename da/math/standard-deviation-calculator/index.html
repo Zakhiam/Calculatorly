@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">2.0000</div>
-        <div class="result-sentence" id="sentence">Standardafvigelsen af dine 8 tal er 2.0000 (populationsstandardafvigelse, regnet ud fra gennemsnittet 5.0000).</div>
+        <div class="result-sentence" id="sentence">Standardafvigelsen af dine 8 tal er 2.0000 (populationsstandardafvigelse, regnet ud fra gennemsnittet af 5.0000).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -138,8 +138,8 @@
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Hvor mange tal</td><td class="num">8</td></tr>
-            <tr><td>Gennemsnit</td><td class="num">5.0000</td></tr>
-            <tr><td>Varians</td><td class="num">4.0000</td></tr>
+            <tr><td>Mean</td><td class="num">5.0000</td></tr>
+            <tr><td>Variance</td><td class="num">4.0000</td></tr>
             <tr><td>Standardafvigelse (dit resultat)</td><td class="num">2.0000</td></tr>
           </tbody>
         </table>
@@ -222,7 +222,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Matematik-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "standard-deviation", "chart": "bar-table", "tests": [{"label": "Standardafvigelse af 2, 4, 4, 4, 5, 5, 7, 9", "inputs": {"list": "2, 4, 4, 4, 5, 5, 7, 9"}, "expect": "2.0000"}, {"label": "Standardafvigelse af 10, 20, 30", "inputs": {"list": "10, 20, 30"}, "expect": "8.1650"}, {"label": "Standardafvigelse af 5, 5, 5, 5 (ingen spredning)", "inputs": {"list": "5, 5, 5, 5"}, "expect": "0.0000"}, {"label": "Tomt input: talfeltet efterladt tomt", "inputs": {"list": ""}, "expect_state": "tom", "expect_text": "Stat: tom"}, {"label": "Kun ét tal: 7", "inputs": {"list": "7"}, "expect_state": "ugyldig", "expect_text": "Mindst to tal nødvendige, intet resultat"}], "fields": ["liste"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "standard-deviation", "chart": "bar-table", "tests": [{"label": "Standardafvigelse af 2, 4, 4, 4, 5, 5, 7, 9", "inputs": {"list": "2, 4, 4, 4, 5, 5, 7, 9"}, "expect": "2.0000"}, {"label": "Standardafvigelse af 10, 20, 30", "inputs": {"list": "10, 20, 30"}, "expect": "8.1650"}, {"label": "Standardafvigelse af 5, 5, 5, 5 (ingen spredning)", "inputs": {"list": "5, 5, 5, 5"}, "expect": "0.0000"}, {"label": "Tomt input: talfeltet efterladt tomt", "inputs": {"list": ""}, "expect_state": "empty", "expect_text": "Stat: tom"}, {"label": "Kun ét tal: 7", "inputs": {"list": "7"}, "expect_state": "invalid", "expect_text": "Mindst to tal nødvendige, intet resultat"}], "fields": ["list"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

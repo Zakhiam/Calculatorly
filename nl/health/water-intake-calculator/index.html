@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">2.9 liter</div>
-        <div class="result-sentence" id="sentence">Bij 70.00 kg met 1.00 actieve uren, streef naar 2.9 liters water per dag. Dit is slechts een algemene gids, geen medisch advies.</div>
+        <div class="result-sentence" id="sentence">Om 70.00 kg met 1.00 actieve uren, streef naar 2.9 liter water per dag. Dit is slechts een algemene richtlijn, geen medisch advies.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,22 +129,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk die de dagelijkse inname uit 4 liters weergeeft">
+      <div class="bar" role="img" id="bar" aria-label="Balk met de dagelijkse inname van 4 liter">
         <div class="seg-a" style="width:71.25%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Dagelijkse inname: 2.9 liter</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Gids: maximaal ongeveer 4 liter per dag</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Richtlijn: hooguit ongeveer 4 liter per dag</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Basishoeveelheid (35 ml per kg)</td><td class="num">2.45 liter</td></tr>
+            <tr><td>Basisbedrag (35 ml per kg)</td><td class="num">2.45 liter</td></tr>
             <tr><td>Extra voor activiteit (400 ml per uur)</td><td class="num">0.40 liter</td></tr>
             <tr><td>Dagelijkse waterinname (uw resultaat)</td><td class="num">2.9 liter</td></tr>
-            <tr><td>In milliliter</td><td class="num">2,850ml</td></tr>
+            <tr><td>In milliliters</td><td class="num">2,850 ml</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Gezondheid en fitness, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-tafel", "tests": [{"label": "70 kg, 1 actief uur", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 liter"}, {"label": "80 kg, geen activiteit", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 liter"}, {"label": "60 kg, 2 actieve uren", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 liter"}, {"label": "Lege invoer: gewicht blanco gelaten", "inputs": {"weight": "", "activity": "1"}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Gewicht onder het bereik: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "bereik", "expect_text": "Gewicht moet tussen 20 en 300 kg liggen."}], "fields": ["weight", "activiteit"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-tafel", "tests": [{"label": "70 kg, 1 actief uur", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 liter"}, {"label": "80 kg, geen activiteit", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 liter"}, {"label": "60 kg, 2 actieve uren", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 liter"}, {"label": "Lege invoer: gewicht blanco gelaten", "inputs": {"weight": "", "activity": "1"}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Gewicht onder het bereik: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "Gewicht moet tussen 20 en 300 kg liggen."}], "fields": ["weight", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

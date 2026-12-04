@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">2.9 litro</div>
-        <div class="result-sentence" id="sentence">Sa 70.00 kg na may 1.00 aktibong oras, mag-target ng 2.9 litro ng tubig kada araw. Pangkalahatang gabay lamang ito, hindi medical advice.</div>
+        <div class="result-sentence" id="sentence">Sa 70.00 kg na may 1.00 aktibong oras, maghangad ng 2.9 litro ng tubig sa isang araw. Ito ay pangkalahatang gabay lamang, hindi medikal na payo.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,21 +129,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng pang-araw-araw na intake sa 4 na litro">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng araw-araw na intake mula sa 4 na litro">
         <div class="seg-a" style="width:71.25%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Pang-araw-araw na intake: 2.9 litro</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Gabay: mga 4 na litro kada araw sa pinakamarami</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Araw-araw na intake: 2.9 litro</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Gabay: mga 4 na litro sa isang araw, sa pinakamarami</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Base amount (35 ml bawat kg)</td><td class="num">2.45 litro</td></tr>
-            <tr><td>Dagdag para sa activity (400 ml bawat oras)</td><td class="num">0.40 litro</td></tr>
-            <tr><td>Pang-araw-araw na water intake (ang iyong resulta)</td><td class="num">2.9 litro</td></tr>
+            <tr><td>Base amount (35 ml kada kg)</td><td class="num">2.45 litro</td></tr>
+            <tr><td>Dagdag para sa activity (400 ml kada oras)</td><td class="num">0.40 litro</td></tr>
+            <tr><td>Araw-araw na pag-inom ng tubig (ang iyong resulta)</td><td class="num">2.9 litro</td></tr>
             <tr><td>Sa millilitres</td><td class="num">2,850 ml</td></tr>
           </tbody>
         </table>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Health and Fitness hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 aktibong oras", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 litro"}, {"label": "80 kg, walang activity", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 litro"}, {"label": "60 kg, 2 aktibong oras", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 litro"}, {"label": "Bakanteng input: blangko ang timbang", "inputs": {"weight": "", "activity": "1"}, "expect_state": "bakante", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Timbang na mas mababa sa saklaw: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "Ang timbang ay dapat nasa pagitan ng 20 at 300 kg."}], "fields": ["weight", "activity"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 aktibong oras", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 litro"}, {"label": "80 kg, walang activity", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 litro"}, {"label": "60 kg, 2 aktibong oras", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 litro"}, {"label": "Bakanteng input: blangko ang timbang", "inputs": {"weight": "", "activity": "1"}, "expect_state": "empty", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Timbang na mas mababa sa saklaw: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "Ang timbang ay dapat nasa pagitan ng 20 at 300 kg."}], "fields": ["weight", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

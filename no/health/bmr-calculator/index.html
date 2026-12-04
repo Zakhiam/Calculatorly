@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">1,649</div>
-        <div class="result-sentence" id="sentence">Din basale metabolske hastighet (BMR) er omtrent 1,649 kalorier om dagen - hva kroppen din forbrenner ved fullstendig hvile. Å bevege seg rundt og trene brenner mer på toppen av dette.</div>
+        <div class="result-sentence" id="sentence">Din basal metabolske rate (BMR) er ca 1,649 calories a day — what your body burns at complete rest. Moving around and exercise burn more on top of this.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser BMR 1,649 på en skala til 3,000">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser BMR 1,649 på en skala til 3,000">
         <div class="seg-a" style="width:54.97%"></div>
         <div class="seg-b"></div>
       </div>
@@ -150,9 +150,9 @@
           <thead><tr><th scope="col">En del av summen din</th><th scope="col" class="num">Verdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>BMR i hvile (resultatet ditt)</td><td class="num">1,649 kalorier om dagen</td></tr>
-            <tr><td>Daglig behov, lite trening (BMR × 1.2)</td><td class="num">1,979 kalorier om dagen</td></tr>
-            <tr><td>Daglig behov, lett trening (BMR × 1.375)</td><td class="num">2,267 kalorier om dagen</td></tr>
-            <tr><td>Daglig behov, moderat trening (BMR × 1.55)</td><td class="num">2,556 kalorier om dagen</td></tr>
+            <tr><td>Daily need, little exercise (BMR × 1.2)</td><td class="num">1,979 kalorier om dagen</td></tr>
+            <tr><td>Daily need, light exercise (BMR × 1.375)</td><td class="num">2,267 kalorier om dagen</td></tr>
+            <tr><td>Daily need, moderate exercise (BMR × 1.55)</td><td class="num">2,556 kalorier om dagen</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Health and Fitness-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "bmr", "chart": "bar-bord", "tests": [{"label": "BMR: mann, 30 år, 70 kg, 175 cm", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "mann"}, "expect": "1,649"}, {"label": "BMR: kvinne, 25 år, 60 kg, 165 cm", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "kvinne"}, "expect": "1,345"}, {"label": "BMR: mann, 45 år, 90 kg, 180 cm", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "mann"}, "expect": "1,805"}, {"label": "Tom inntasting: vektboksen er tom", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "mann"}, "expect_state": "tømme", "expect_text": "Tilstand: tom"}, {"label": "Utenfor rekkevidde: vekt på 500 kg", "inputs": {"weight": "500", "height": "175", "age": "30", "sex": "mann"}, "expect_state": "ugyldig", "expect_text": "Vekt utenfor rekkevidde, ingen resultat"}], "fields": ["vekt", "høyde", "alder", "kjønn"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "bmr", "chart": "bar-bord", "tests": [{"label": "BMR: mann, 30 år, 70 kg, 175 cm", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "male"}, "expect": "1,649"}, {"label": "BMR: kvinne, 25 år, 60 kg, 165 cm", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "female"}, "expect": "1,345"}, {"label": "BMR: mann, 45 år, 90 kg, 180 cm", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "male"}, "expect": "1,805"}, {"label": "Tom inntasting: vektboksen er tom", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "male"}, "expect_state": "empty", "expect_text": "Tilstand: tom"}, {"label": "Utenfor rekkevidde: vekt på 500 kg", "inputs": {"weight": "500", "height": "175", "age": "30", "sex": "male"}, "expect_state": "invalid", "expect_text": "Vekt utenfor rekkevidde, ingen resultat"}], "fields": ["weight", "height", "age", "sex"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

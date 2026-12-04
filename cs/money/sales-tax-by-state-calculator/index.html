@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">$7.25</div>
-        <div class="result-sentence" id="sentence">Při nákupu $100.00 v Kalifornii je základní daň z prodeje $7.25, takže součet je $107.25. Okresní a městská daň může přidat více.</div>
+        <div class="result-sentence" id="sentence">Na $100.00 nákup v California základní daň z prodeje je $7.25, takže celkem je $107.25. Okresní a městská daň může přidat další.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující základní daň z prodeje z celku k zaplacení">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující základní daň z prodeje z celkové částky k zaplacení">
         <div class="seg-a" style="width:6.76%"></div>
         <div class="seg-b"></div>
       </div>
@@ -142,7 +142,7 @@
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Cena před zdaněním</td><td class="num">$100.00</td></tr>
-            <tr><td>Základní sazba v Kalifornii</td><td class="num">7.250%</td></tr>
+            <tr><td>Základní sazba v California</td><td class="num">7.250%</td></tr>
             <tr><td>Základní daň z prodeje (váš výsledek)</td><td class="num">$7.25</td></tr>
             <tr><td>Celkem k zaplacení</td><td class="num">$107.25</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Peníze, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "$100 v Kalifornii (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 v Texasu (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 v Oregonu (bez daně z prodeje)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "$100 v Ontariu, Kanada (13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "Prázdný vstup: cena nevyplněna", "inputs": {"price": "", "state": "ca"}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}], "fields": ["price", "state"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "$100 v Kalifornii (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 v Texasu (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 v Oregonu (bez daně z prodeje)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "$100 v Ontariu, Kanada (13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "Prázdný vstup: cena nevyplněna", "inputs": {"price": "", "state": "ca"}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}], "fields": ["price", "state"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

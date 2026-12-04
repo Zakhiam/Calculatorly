@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">5:00 мин/км, 8:03 мин/миля</div>
-        <div class="result-sentence" id="sentence">Скорость 12.00 км/ч (7.46 миль/ч) на 10.00 км за 50.00 минут.</div>
+        <div class="result-sentence" id="sentence">Скорость 12.00 км/ч (7.46 миль/ч) за 10.00 км за 50.00 минут.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -143,10 +143,10 @@
           <tbody id="break-body">
             <tr><td>Темп на километр</td><td class="num">5:00 мин/км</td></tr>
             <tr><td>Темп на милю</td><td class="num">8:03 мин/миля</td></tr>
-            <tr><td>Скорость</td><td class="num">12.00 км/ч</td></tr>
-            <tr><td>Скорость</td><td class="num">7.46 миль/ч</td></tr>
-            <tr><td>Расстояние</td><td class="num">10.00 км</td></tr>
-            <tr><td>Время</td><td class="num">50.00 минут</td></tr>
+            <tr><td>Speed</td><td class="num">12.00 км/ч</td></tr>
+            <tr><td>Speed</td><td class="num">7.46 миль/ч</td></tr>
+            <tr><td>Distance</td><td class="num">10.00 км</td></tr>
+            <tr><td>Time</td><td class="num">50.00 минут</td></tr>
           </tbody>
         </table>
       </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Здоровье и фитнес», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pace", "chart": "полоса", "tests": [{"label": "10 км за 50 минут", "inputs": {"distance": "10", "time": "50"}, "expect": "5:00 мин/км, 8:03 мин/миля"}, {"label": "Марафон: 42.195 км за 240 минут", "inputs": {"distance": "42.195", "time": "240"}, "expect": "5:41 мин/км, 9:09 мин/миля"}, {"label": "3 км за 18 минут", "inputs": {"distance": "3", "time": "18"}, "expect": "6:00 мин/км, 9:39 мин/миля"}, {"label": "Пустой ввод: поле расстояния не заполнено", "inputs": {"distance": "", "time": "50"}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большая дистанция: 100,000 км за 500,000 минут", "inputs": {"distance": "100000", "time": "500000"}, "expect": "5:00 мин/км, 8:03 мин/миля"}], "fields": ["distance", "time"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pace", "chart": "полоса", "tests": [{"label": "10 км за 50 минут", "inputs": {"distance": "10", "time": "50"}, "expect": "5:00 мин/км, 8:03 мин/миля"}, {"label": "Марафон: 42.195 км за 240 минут", "inputs": {"distance": "42.195", "time": "240"}, "expect": "5:41 мин/км, 9:09 мин/миля"}, {"label": "3 км за 18 минут", "inputs": {"distance": "3", "time": "18"}, "expect": "6:00 мин/км, 9:39 мин/миля"}, {"label": "Пустой ввод: поле расстояния не заполнено", "inputs": {"distance": "", "time": "50"}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большая дистанция: 100,000 км за 500,000 минут", "inputs": {"distance": "100000", "time": "500000"}, "expect": "5:00 мин/км, 8:03 мин/миля"}], "fields": ["distance", "time"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

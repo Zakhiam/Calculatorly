@@ -15,7 +15,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: "Et engangsbeløp på " + fmtMoney("USD", r.p) + " kl " + fmtNum(r.r, 2) + "% i året betalt over " + r.y + " " + pluralWord(r.y, "year", "years") + " gir " + fmtMoney("USD", r.value) + " en måned."
+sentenceText: "Et engangsbeløp på " + fmtMoney("USD", r.p) + " kl " + fmtNum(r.r, 2) + "% i året betalt over " + r.y + " " + pluralWord(r.y, "år", "år") + " gir " + fmtMoney("USD", r.value) + " en måned."
 });
 renderBar(ctx.bar, r.total > 0 ? r.p / r.total * 100 : 0);
 ctx.legendA.textContent = "Engangssum: " + fmtMoney("USD", r.p);
@@ -91,7 +91,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: "Undervisning av " + fmtMoney("USD", r.t) + " et år og levekostnader på " + fmtMoney("USD", r.l) + " et år for " + r.y + " " + pluralWord(r.y, "year", "years") + ", mindre " + fmtMoney("USD", r.a) + " et år med bistand, kom til " + fmtMoney("USD", r.value) + " totalt."
+sentenceText: "Undervisning av " + fmtMoney("USD", r.t) + " et år og levekostnader på " + fmtMoney("USD", r.l) + " et år for " + r.y + " " + pluralWord(r.y, "år", "år") + ", mindre " + fmtMoney("USD", r.a) + " et år med bistand, kom til " + fmtMoney("USD", r.value) + " totalt."
 });
 renderBar(ctx.bar, (r.tt + r.lt) > 0 ? r.tt / (r.tt + r.lt) * 100 : 0);
 ctx.legendA.textContent = "Totalt undervisning: " + fmtMoney("USD", r.tt);
@@ -192,7 +192,7 @@ var mx = r.d * r.s;
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: "Totalt " + r.total,
-sentenceText: r.d + " " + pluralWord(r.d, "die", "dice") + " rullet " + r.rolls.join(" og ") + ", for totalt " + r.total + " ut av en mulig " + mx + "."
+sentenceText: r.d + " " + pluralWord(r.d, "terning", "terninger") + " rullet " + r.rolls.join(" og ") + ", for totalt " + r.total + " ut av en mulig " + mx + "."
 });
 renderBar(ctx.bar, mx > 0 ? r.total / mx * 100 : 0);
 ctx.legendA.textContent = "Totalt: " + r.total;
@@ -253,7 +253,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: fmtMoney("USD", r.p) + " kl " + fmtNum(r.r, 2) + "% i året for " + r.y + " " + pluralWord(r.y, "year", "years") + " vokser til " + fmtMoney("USD", r.value) + "."
+sentenceText: fmtMoney("USD", r.p) + " kl " + fmtNum(r.r, 2) + "% i året for " + r.y + " " + pluralWord(r.y, "år", "år") + " vokser til " + fmtMoney("USD", r.value) + "."
 });
 renderBar(ctx.bar, r.value > 0 ? r.p / r.value * 100 : 0);
 ctx.legendA.textContent = "Startbeløp: " + fmtMoney("USD", r.p);
@@ -404,7 +404,7 @@ var yrs = v.i / v.c;
 var whole = Math.floor(yrs);
 var months = Math.round((yrs - whole) * 12);
 if (months === 12) { whole += 1; months = 0; }
-var text = whole + " " + pluralWord(whole, "year", "years") + ", " + months + " " + pluralWord(months, "month", "months");
+var text = whole + " " + pluralWord(whole, "år", "år") + ", " + months + " " + pluralWord(months, "måned", "måneder");
 return { state: "ok", value: yrs, i: v.i, c: v.c, whole: whole, months: months, text: text };
 },
 format: function (r) { return r.text; },
@@ -452,7 +452,7 @@ var sym = info.code;
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney(sym, r.value),
-sentenceText: "Med en " + info.name + ", betaler " + fmtMoney(sym, r.m) + " en måned for " + r.y + " " + pluralWord(r.y, "year", "years") + " kl " + fmtNum(r.g, 2) + "% årlig vekst gir " + fmtMoney(sym, r.value) + "."
+sentenceText: "Med en " + info.name + ", betaler " + fmtMoney(sym, r.m) + " en måned for " + r.y + " " + pluralWord(r.y, "år", "år") + " kl " + fmtNum(r.g, 2) + "% årlig vekst gir " + fmtMoney(sym, r.value) + "."
 });
 renderBar(ctx.bar, r.value > 0 ? r.paidIn / r.value * 100 : 0);
 ctx.legendA.textContent = "Betalt inn: " + fmtMoney(sym, r.paidIn);
@@ -484,7 +484,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: fmtMoney("USD", r.f) + " inn " + r.y + " " + pluralWord(r.y, "year", "years") + " til en diskonteringsrente på " + fmtNum(r.r, 2) + "% et år er verdt " + fmtMoney("USD", r.value) + " i dag."
+sentenceText: fmtMoney("USD", r.f) + " inn " + r.y + " " + pluralWord(r.y, "år", "år") + " til en diskonteringsrente på " + fmtNum(r.r, 2) + "% et år er verdt " + fmtMoney("USD", r.value) + " i dag."
 });
 renderBar(ctx.bar, r.f > 0 ? r.value / r.f * 100 : 0);
 ctx.legendA.textContent = "Nåverdi: " + fmtMoney("USD", r.value);
@@ -647,7 +647,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: String(r.value),
-sentenceText: "Undersøkelse " + r.value + " " + pluralWord(r.value, "person", "people") + " ut av en befolkning på " + fmtNum(r.pop, 0) + " å få en " + r.conf + "% konfidensnivå med en " + fmtNum(r.e, 2) + "% feilmargin."
+sentenceText: "Undersøkelse " + r.value + " " + pluralWord(r.value, "person", "personer") + " ut av en befolkning på " + fmtNum(r.pop, 0) + " å få en " + r.conf + "% konfidensnivå med en " + fmtNum(r.e, 2) + "% feilmargin."
 });
 renderBar(ctx.bar, Math.min(100, r.value / r.pop * 100));
 ctx.legendA.textContent = "Nødvendig prøve: " + r.value + " mennesker";
@@ -715,7 +715,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: "Låne " + fmtMoney("USD", r.p) + " kl " + fmtNum(r.r, 2) + "% i året for " + r.y + " " + pluralWord(r.y, "year", "years") + " kostnader " + fmtMoney("USD", r.value) + " en måned."
+sentenceText: "Låne " + fmtMoney("USD", r.p) + " kl " + fmtNum(r.r, 2) + "% i året for " + r.y + " " + pluralWord(r.y, "år", "år") + " kostnader " + fmtMoney("USD", r.value) + " en måned."
 });
 renderBar(ctx.bar, r.total > 0 ? r.p / r.total * 100 : 0);
 ctx.legendA.textContent = "Lånebeløp: " + fmtMoney("USD", r.p);
@@ -875,3 +875,200 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+    ENGINES["graph-shading"] = {
+      compute: function (v) {
+        var op = v.op || "gt";
+        if (op !== "gt" && op !== "ge" && op !== "lt" && op !== "le") op = "gt";
+        var g = readNums(v, [
+          { id: "m", label: "Stigningstall (m)", min: -50, max: 50 },
+          { id: "b", label: "Y-skj\u00e6ringspunkt (b)", min: -50, max: 50 }
+        ], "Skriv inn stigningstallet og skj\u00e6ringspunktet, velg ulikhetstegnet, s\u00e5 vises grafen her \u2014 ingen knapp \u00e5 trykke p\u00e5.");
+        if (!g.ok) return g;
+        var m = g.values.m, b = g.values.b;
+        var strict = op === "gt" || op === "lt";
+        var above = op === "gt" || op === "ge";
+        var symbol = op === "gt" ? ">" : op === "ge" ? "\u2265" : op === "lt" ? "<" : "\u2264";
+        var slopePart = "";
+        if (m === 1) slopePart = "x";
+        else if (m === -1) slopePart = "-x";
+        else if (m !== 0) slopePart = fmtSci(m) + "x";
+        var rhs;
+        if (m === 0) rhs = fmtSci(b);
+        else if (b === 0) rhs = slopePart;
+        else rhs = slopePart + (b > 0 ? " + " + fmtSci(b) : " - " + fmtSci(-b));
+        var ineq = "y " + symbol + " " + rhs;
+        function side(x, y) { return (y - (m * x + b)) * (above ? 1 : -1); }
+        /* Boundary segment clipped to the [-10, 10] box. */
+        var cand = [];
+        function addCand(x, y) {
+          if (x < -10.000001 || x > 10.000001 || y < -10.000001 || y > 10.000001) return;
+          x = Math.max(-10, Math.min(10, x)); y = Math.max(-10, Math.min(10, y));
+          for (var i = 0; i < cand.length; i++) if (Math.abs(cand[i][0] - x) < 1e-9 && Math.abs(cand[i][1] - y) < 1e-9) return;
+          cand.push([x, y]);
+        }
+        addCand(-10, m * -10 + b); addCand(10, m * 10 + b);
+        if (m !== 0) { addCand((-10 - b) / m, -10); addCand((10 - b) / m, 10); }
+        var seg = cand.length >= 2 ? [cand[0], cand[1]] : null;
+        /* Shade polygon: Sutherland\u2013Hodgman clip of the box against the half-plane. */
+        var box = [[-10, -10], [10, -10], [10, 10], [-10, 10]];
+        var poly = [];
+        for (var i2 = 0; i2 < box.length; i2++) {
+          var cur = box[i2], nxt = box[(i2 + 1) % box.length];
+          var sc = side(cur[0], cur[1]), sn = side(nxt[0], nxt[1]);
+          if (sc >= 0) poly.push(cur);
+          if ((sc >= 0 && sn < 0) || (sc < 0 && sn >= 0)) {
+            var t = sc / (sc - sn);
+            poly.push([cur[0] + (nxt[0] - cur[0]) * t, cur[1] + (nxt[1] - cur[1]) * t]);
+          }
+        }
+        /* Test point: first candidate that is not on the line. */
+        var cands = [[0, 0], [0, 1], [1, 0], [0, -1], [-1, 0], [1, 1]];
+        var tp = null;
+        for (var i3 = 0; i3 < cands.length; i3++) {
+          var cx = cands[i3][0], cy = cands[i3][1];
+          if (Math.abs(cy - (m * cx + b)) > 1e-9) {
+            var lhs = cy, rv = m * cx + b;
+            var sat = op === "gt" ? lhs > rv : op === "ge" ? lhs >= rv : op === "lt" ? lhs < rv : lhs <= rv;
+            tp = { x: cx, y: cy, rhs: rv, sat: sat };
+            break;
+          }
+        }
+        return { state: "ok", value: ineq, ineq: ineq, m: m, b: b, op: op, symbol: symbol, strict: strict,
+                 above: above, seg: seg, poly: poly, tp: tp };
+      },
+      format: function (r) { return r.ineq; },
+      render: function (ctx, r) {
+        var sideWord = r.above ? "over" : "under";
+        var tpText = r.tp
+          ? "Test punktet (" + r.tp.x + ", " + r.tp.y + "): den gir " + r.tp.y + " " + r.symbol + " " + fmtSci(r.tp.rhs) + ", som er " + (r.tp.sat ? "sant \u2014 s\u00e5 siden som inneholder (" + r.tp.x + ", " + r.tp.y + ") skyggelegges." : "usant \u2014 s\u00e5 siden uten (" + r.tp.x + ", " + r.tp.y + ") skyggelegges.")
+          : "";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.ineq,
+          sentenceText: "Skyggelegg " + sideWord + " den " + (r.strict ? "stiplet" : "heltrukken") + " grenselinje y = " + r.ineq.slice(4) + ". " + tpText
+        });
+        if (ctx.legendA) ctx.legendA.textContent = "Skyggelagt side: " + sideWord + " linjen";
+        if (ctx.legendB) ctx.legendB.textContent = "Grense: " + (r.strict ? "stiplet (punkter p\u00e5 linjen teller ikke)" : "heltrukken (punkter p\u00e5 linjen teller)");
+        renderTable(ctx.breakBody, [
+          ["Ulikhet (resultatet ditt)", r.ineq],
+          ["Grenselinje", "y = " + r.ineq.slice(4) + " \u2014 " + (r.strict ? "stiplet, fordi tegnet er strengt" : "heltrukken, fordi tegnet inkluderer lik")],
+          ["Skyggelagt side", sideWord.charAt(0).toUpperCase() + sideWord.slice(1) + " linjen"],
+          ["Testpunkt", r.tp ? "(" + r.tp.x + ", " + r.tp.y + ") \u2192 " + (r.tp.sat ? "sant, s\u00e5 siden dens skyggelegges" : "usant, s\u00e5 den andre siden skyggelegges") : "\u2014"],
+          ["Stigningstall (m)", fmtSci(r.m)],
+          ["Y-skj\u00e6ringspunkt (b)", fmtSci(r.b)]
+        ]);
+        var cv = document.getElementById("plot");
+        if (cv && cv.getContext) {
+          var g2 = cv.getContext("2d");
+          var W = cv.width, H = cv.height;
+          function px(x) { return (x + 10) / 20 * W; }
+          function py(y) { return (1 - (y + 10) / 20) * H; }
+          g2.clearRect(0, 0, W, H);
+          g2.strokeStyle = "#e3ddcb"; g2.lineWidth = 1;
+          for (var gx = -10; gx <= 10; gx += 2) { g2.beginPath(); g2.moveTo(px(gx), 0); g2.lineTo(px(gx), H); g2.stroke(); }
+          for (var gy = -10; gy <= 10; gy += 2) { g2.beginPath(); g2.moveTo(0, py(gy)); g2.lineTo(W, py(gy)); g2.stroke(); }
+          if (r.poly.length) {
+            g2.beginPath();
+            r.poly.forEach(function (p, ix) { if (ix === 0) g2.moveTo(px(p[0]), py(p[1])); else g2.lineTo(px(p[0]), py(p[1])); });
+            g2.closePath();
+            g2.fillStyle = "rgba(26, 110, 84, 0.28)";
+            g2.fill();
+          }
+          g2.strokeStyle = "#8a8266"; g2.lineWidth = 1.5;
+          g2.beginPath(); g2.moveTo(px(0), 0); g2.lineTo(px(0), H); g2.stroke();
+          g2.beginPath(); g2.moveTo(0, py(0)); g2.lineTo(W, py(0)); g2.stroke();
+          if (r.seg) {
+            g2.strokeStyle = "#0D352A"; g2.lineWidth = 2.5;
+            g2.setLineDash(r.strict ? [7, 5] : []);
+            g2.beginPath(); g2.moveTo(px(r.seg[0][0]), py(r.seg[0][1])); g2.lineTo(px(r.seg[1][0]), py(r.seg[1][1])); g2.stroke();
+            g2.setLineDash([]);
+          }
+          if (r.tp) {
+            g2.fillStyle = "#B8860B";
+            g2.beginPath(); g2.arc(px(r.tp.x), py(r.tp.y), 5, 0, 2 * Math.PI); g2.fill();
+          }
+          g2.fillStyle = "#0D352A";
+          g2.font = "12px sans-serif";
+          g2.fillText("x", W - 14, py(0) - 6);
+          g2.fillText("y", px(0) + 6, 14);
+        }
+      }
+    };
+
+    ENGINES["x-axis-reflection"] = {
+      compute: function (v) {
+        var mode = v.mode || "x";
+        if (mode !== "x" && mode !== "y" && mode !== "origin") mode = "x";
+        var raw = v.points == null ? "" : String(v.points).trim();
+        if (raw === "") return { state: "empty", message: "Skriv inn ett eller flere punkter ovenfor \u2014 som 3,-2 eller flere adskilt med semikolon, som 3,-2; 5,4 \u2014 s\u00e5 vises speilingen her. Ingen knapp \u00e5 trykke p\u00e5." };
+        var parts = raw.split(/[;\n]+/).map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+        var orig = [], bad = null;
+        for (var i = 0; i < parts.length; i++) {
+          var xy = parts[i].split(",");
+          if (xy.length !== 2) { bad = parts[i]; break; }
+          var x = parseFloat(xy[0]), y = parseFloat(xy[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(xy[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(xy[1]).trim()) || !isFinite(x) || !isFinite(y)) { bad = parts[i]; break; }
+          if (Math.abs(x) > 1e6 || Math.abs(y) > 1e6) { bad = parts[i]; break; }
+          orig.push([x, y]);
+        }
+        if (bad !== null) return { state: "invalid", message: "\u201C" + bad + "\u00bb er ikke et punkt dette verkt\u00f8yet kan lese. Skriv hvert punkt som x,y med tall, og adskill flere punkter med semikolon." };
+        if (!orig.length) return { state: "empty", message: "Skriv inn ett eller flere punkter ovenfor \u2014 som 3,-2 \u2014 s\u00e5 vises speilingen her." };
+        function refl(p) {
+          if (mode === "x") return [p[0], -p[1]];
+          if (mode === "y") return [-p[0], p[1]];
+          return [-p[0], -p[1]];
+        }
+        var reflPts = orig.map(refl);
+        var modeLabel = mode === "x" ? "x-axis" : mode === "y" ? "y-axis" : "origin";
+        var rule = mode === "x" ? "(x, y) \u2192 (x, \u2212y): x-koordinaten blir, y-koordinaten snur fortegn."
+          : mode === "y" ? "(x, y) \u2192 (\u2212x, y): y-koordinaten forblir, x-koordinaten snur tegn."
+          : "(x, y) \u2192 (\u2212x, \u2212y): begge koordinater snur tegn.";
+        var extent = 5;
+        orig.concat(reflPts).forEach(function (p) { extent = Math.max(extent, Math.ceil(Math.max(Math.abs(p[0]), Math.abs(p[1]))) + 1); });
+        return { state: "ok", value: reflPts.map(function (p) { return "(" + fmtSci(p[0]) + ", " + fmtSci(p[1]) + ")"; }).join("; "),
+                 orig: orig, refl: reflPts, mode: mode, modeLabel: modeLabel, rule: rule, extent: extent };
+      },
+      format: function (r) { return r.value; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.value,
+          sentenceText: "Speilet i " + r.modeLabel + ": " + r.value + " . Regelen er " + r.rule
+        });
+        if (ctx.legendA) ctx.legendA.textContent = "Speillinje: " + r.modeLabel;
+        if (ctx.legendB) ctx.legendB.textContent = "Punkter: " + r.orig.length;
+        var rows = r.orig.map(function (p, ix) {
+          return ["(" + fmtSci(p[0]) + ", " + fmtSci(p[1]) + ") speilet i " + r.modeLabel,
+                  "(" + fmtSci(r.refl[ix][0]) + ", " + fmtSci(r.refl[ix][1]) + ")"];
+        });
+        rows.push(["Regel", r.rule]);
+        renderTable(ctx.breakBody, rows);
+        var cv = document.getElementById("plot");
+        if (cv && cv.getContext) {
+          var g2 = cv.getContext("2d");
+          var W = cv.width, H = cv.height, E = r.extent;
+          function px(x) { return (x + E) / (2 * E) * W; }
+          function py(y) { return (1 - (y + E) / (2 * E)) * H; }
+          g2.clearRect(0, 0, W, H);
+          g2.strokeStyle = "#e3ddcb"; g2.lineWidth = 1;
+          for (var gx = -E; gx <= E; gx++) { g2.beginPath(); g2.moveTo(px(gx), 0); g2.lineTo(px(gx), H); g2.stroke(); }
+          for (var gy = -E; gy <= E; gy++) { g2.beginPath(); g2.moveTo(0, py(gy)); g2.lineTo(W, py(gy)); g2.stroke(); }
+          g2.strokeStyle = "#8a8266"; g2.lineWidth = 1.5;
+          g2.beginPath(); g2.moveTo(px(0), 0); g2.lineTo(px(0), H); g2.stroke();
+          g2.beginPath(); g2.moveTo(0, py(0)); g2.lineTo(W, py(0)); g2.stroke();
+          g2.strokeStyle = "#B8860B"; g2.lineWidth = 2;
+          if (r.mode === "x") { g2.beginPath(); g2.moveTo(0, py(0)); g2.lineTo(W, py(0)); g2.stroke(); }
+          if (r.mode === "y") { g2.beginPath(); g2.moveTo(px(0), 0); g2.lineTo(px(0), H); g2.stroke(); }
+          g2.setLineDash([4, 4]); g2.strokeStyle = "#8a8266"; g2.lineWidth = 1;
+          r.orig.forEach(function (p, ix) {
+            g2.beginPath(); g2.moveTo(px(p[0]), py(p[1])); g2.lineTo(px(r.refl[ix][0]), py(r.refl[ix][1])); g2.stroke();
+          });
+          g2.setLineDash([]);
+          r.orig.forEach(function (p) { g2.fillStyle = "#8a8266"; g2.beginPath(); g2.arc(px(p[0]), py(p[1]), 5, 0, 2 * Math.PI); g2.fill(); });
+          r.refl.forEach(function (p) { g2.fillStyle = "#1A6E54"; g2.beginPath(); g2.arc(px(p[0]), py(p[1]), 5, 0, 2 * Math.PI); g2.fill(); });
+          g2.fillStyle = "#0D352A"; g2.font = "12px sans-serif";
+          g2.fillText("gr\u00e5 = original, gr\u00f8nn = speilet", 8, 16);
+        }
+      }
+    };
+

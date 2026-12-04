@@ -21,10 +21,10 @@ var totalDays = Math.round((asof - dob) / 86400000);
 return { state: "ok", value: y, years: y, months: m, days: d, totalDays: totalDays, totalMonths: y * 12 + m, totalWeeks: Math.floor(totalDays / 7) };
 },
 format: function (r) {
-return r.years + (r.years === 1 ? " سنة، " : " سنوات، ") + r.months + (r.months === 1 ? " شهر، " : " أشهر، ") + r.days + (r.days === 1 ? " يوم" : " أيام");
+return r.years + " " + arQtyWord(r.years, "سنة", "سنوات", "سنة") + "، " + r.months + " " + arQtyWord(r.months, "شهر", "أشهر", "شهرًا") + "، " + r.days + " " + arQtyWord(r.days, "يوم", "أيام", "يومًا");
 },
 render: function (ctx, r) {
-var text = r.years + (r.years === 1 ? " سنة، " : " سنوات، ") + r.months + (r.months === 1 ? " شهر، " : " أشهر، ") + r.days + (r.days === 1 ? " يوم" : " أيام");
+var text = r.years + " " + arQtyWord(r.years, "سنة", "سنوات", "سنة") + "، " + r.months + " " + arQtyWord(r.months, "شهر", "أشهر", "شهرًا") + "، " + r.days + " " + arQtyWord(r.days, "يوم", "أيام", "يومًا");
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: text,
@@ -235,9 +235,9 @@ var shifted = new Date(start.getTime() + (dir === "before" ? -days : days) * 864
 var other = new Date(start.getTime() + (dir === "before" ? days : -days) * 86400000);
 return { state: "ok", value: between, start: start, second: second, days: days, dir: dir, shifted: shifted, other: other };
 },
-format: function (r) { return r.value + (r.value === 1 ? " يوم" : " أيام"); },
+format: function (r) { return r.value === 2 ? "يومان" : r.value + " " + arQtyWord(r.value, "يوم", "أيام", "يومًا"); },
 render: function (ctx, r) {
-var betweenText = r.value + (r.value === 1 ? " يوم" : " أيام");
+var betweenText = r.value === 2 ? "يومان" : r.value + " " + arQtyWord(r.value, "يوم", "أيام", "يومًا");
 var shiftLabel = (r.dir === "before" ? fmtNum(r.days, 0) + " أيام قبل " : fmtNum(r.days, 0) + " أيام بعد ");
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -575,7 +575,7 @@ if (s.a === 0) return { state: "zero" };
 return { state: "ok", value: ((s.b - s.a) / s.a) * 100, a: s.a, b: s.b };
 },
 format: function (r) {
-var w = r.value > 0 ? " زيادة" : (r.value < 0 ? " نقصان" : " لا تغيير");
+var w = r.value > 0 ? " زيادة" : (r.value < 0 ? " نقصان" : " بدون تغيير");
 return (r.value >= 0 ? "+" : "") + fmtPct(r.value) + w;
 },
 render: function (ctx, r) {
@@ -1125,3 +1125,671 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+ENGINES["dividend"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "shares", label: "عدد الأسهم", min: 0, allowZero: false }, { id: "price", label: "سعر السهم", min: 0, allowZero: false }, { id: "div", label: "الأرباح السنوية للسهم", min: 0 }, { id: "divgrowth", label: "نمو الأرباح في السنة", min: -90, max: 100 }, { id: "pricegrowth", label: "نمو سعر السهم في السنة", min: -90, max: 100 }, { id: "years", label: "السنوات", min: 0, allowZero: false, max: 50 }, { id: "tax", label: "معدل ضريبة الأرباح", min: 0, max: 100 }],
+          "اكتب الأسهم والسعر والأرباح والسنوات وسيظهر الإسقاط هنا — بلا زر للضغط.");
+        if (!g.ok) return g;
+        var shares = g.values.shares, price = g.values.price, div = g.values.div;
+        var dg = g.values.divgrowth, pg = g.values.pricegrowth, years = g.values.years, tax = g.values.tax;
+        if (years !== Math.floor(years)) {
+          return { state: "invalid", message: "«السنوات» يجب أن تكون عددًا صحيحًا من السنوات، لأن الأرباح هنا تُدفع مرة واحدة في السنة. أدخل رقمًا صحيحًا." };
+        }
+        var reinvest = (v.reinvest || "reinvest") !== "cash";
+        var startShares = shares, startPrice = price, startValue = shares * price;
+        var totalDiv = 0, finalYearDiv = 0, rows = [];
+        for (var y = 1; y <= years; y++) {
+          var gross = shares * div;
+          var net = gross * (1 - tax / 100);
+          totalDiv += net;
+          finalYearDiv = gross;
+          if (reinvest) shares += net / price;
+          rows.push({ year: y, gross: gross, net: net, sharesEnd: shares });
+          div *= (1 + dg / 100);
+          price *= (1 + pg / 100);
+        }
+        var endValue = shares * price;
+        var yoc = startValue > 0 ? finalYearDiv / startValue * 100 : 0;
+        return { state: "ok", value: endValue, startShares: startShares, startPrice: startPrice, startValue: startValue,
+                 endShares: shares, endPrice: price, totalDiv: totalDiv, finalYearDiv: finalYearDiv, yoc: yoc,
+                 years: years, reinvest: reinvest, tax: tax, rows: rows };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: fmtNum(r.startShares, 2) + " سهم اشتُريت مقابل " + fmtNum(r.startValue, 2) + " يمكن أن تساوي " + fmtNum(r.value, 2) +
+            " في " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "سنة", "سنوات") + "، وتدفع " + fmtNum(r.totalDiv, 2) +
+            " أرباحًا بعد الضريبة على طول الطريق، بعملتك الخاصة. الأرباح والأسعار افتراضاتك الخاصة، وليست وعدًا."
+        });
+        var growth = r.value - r.startValue;
+        renderBar(ctx.bar, r.value > 0 ? Math.max(0, growth) / r.value * 100 : 0);
+        ctx.legendA.textContent = "نمو القيمة: " + fmtNum(growth, 2);
+        ctx.legendB.textContent = "القيمة الأولية: " + fmtNum(r.startValue, 2);
+        ctx.bar.setAttribute("aria-label", "شريط يعرض نمو القيمة " + fmtNum(growth, 2) + " من القيمة النهائية " + fmtNum(r.value, 2));
+        var rows = [
+          ["القيمة الأولية (" + fmtNum(r.startShares, 2) + " سهم بسعر " + fmtNum(r.startPrice, 2) + ")", fmtNum(r.startValue, 2)],
+          ["إجمالي الأرباح المستلمة (بعد الضريبة)", fmtNum(r.totalDiv, 2)],
+          ["الأسهم في النهاية", fmtNum(r.endShares, 2)],
+          ["سعر السهم في النهاية", fmtNum(r.endPrice, 2)],
+          ["قيمة المحفظة النهائية (نتيجتك)", fmtNum(r.value, 2)],
+          ["دخل الأرباح في السنة الأخيرة (قبل الضريبة)", fmtNum(r.finalYearDiv, 2)],
+          ["العائد على التكلفة (أرباح السنة الأخيرة ÷ القيمة الأولية)", fmtPct(r.yoc)]
+        ];
+        r.rows.forEach(function (row) {
+          rows.push(["السنة " + row.year + " أرباح (بعد الضريبة)", fmtNum(row.net, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-yield"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "div", label: "الأرباح السنوية للسهم", min: 0 }, { id: "price", label: "سعر السهم", min: 0, allowZero: false }],
+          "اكتب الأرباح السنوية للسهم وسعر السهم وسيظهر العائد هنا — بلا زر للضغط.");
+        if (!g.ok) return g;
+        var div = g.values.div, price = g.values.price;
+        var y = div / price * 100;
+        return { state: "ok", value: y, div: div, price: price, yearly100: div * 100, monthly100: div * 100 / 12 };
+      },
+      format: function (r) { return fmtPct(r.value); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtPct(r.value),
+          sentenceText: "ربح قدره " + fmtNum(r.div, 2) + " في السنة على سهم سعره " + fmtNum(r.price, 2) +
+            " هو عائد أرباح قدره " + fmtPct(r.value) + ". مائة سهم ستدفع " + fmtNum(r.yearly100, 2) +
+            " في السنة، حوالي " + fmtNum(r.monthly100, 2) + " في الشهر، بعملتك الخاصة."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 10 * 100)));
+        ctx.legendA.textContent = "عائد الأرباح: " + fmtPct(r.value);
+        ctx.legendB.textContent = "سعر السهم: " + fmtNum(r.price, 2);
+        ctx.bar.setAttribute("aria-label", "شريط يعرض عائد أرباح قدره " + fmtPct(r.value) + " على مقياس حتى 10%");
+        var rows = [
+          ["الأرباح السنوية للسهم", fmtNum(r.div, 2)],
+          ["سعر السهم", fmtNum(r.price, 2)],
+          ["عائد الأرباح (نتيجتك)", fmtPct(r.value)],
+          ["الأرباح السنوية من 100 سهم", fmtNum(r.yearly100, 2)],
+          ["متوسط الدخل الشهري من 100 سهم", fmtNum(r.monthly100, 2)]
+        ];
+        [2, 4, 6, 8, 10].forEach(function (target) {
+          rows.push(["الأرباح للسهم اللازمة لعائد " + target + "% عند هذا السعر", fmtNum(r.price * target / 100, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-tax"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "amount", label: "مبلغ الأرباح", min: 0, allowZero: false }],
+          "اكتب مبلغ الأرباح واختر البلد والمعدلات، وستظهر الضريبة هنا — بلا زر للضغط.");
+        if (!g.ok) return g;
+        var amount = g.values.amount;
+        var country = (v.country || "us") === "ca" ? "ca" : "us";
+        if (country === "us") {
+          var rate = Number(v.usrate) || 0;
+          var qualified = (v.ustype || "qualified") !== "nonqualified";
+          var base = amount * rate / 100;
+          var niit = (v.niit || "no") === "yes" ? amount * 0.038 : 0;
+          var tax = base + niit;
+          return { state: "ok", value: tax, country: country, amount: amount, tax: tax, after: amount - tax,
+                   rate: rate, qualified: qualified, niit: niit };
+        }
+        var eligible = String(v.catype || "eligible") !== "noneligible";
+        var crate = Number(v.carate) || 0;
+        var factor = eligible ? 1.38 : 1.15;
+        var taxable = amount * factor;
+        var fed = taxable * crate / 100;
+        var credit = taxable * (eligible ? 0.150198 : 0.090301);
+        var net = Math.max(0, fed - credit);
+        return { state: "ok", value: net, country: country, amount: amount, tax: net, after: amount - net,
+                 eligible: eligible, crate: crate, taxable: taxable, fed: fed, credit: credit };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var rows;
+        if (r.country === "us") {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "الضريبة الفيدرالية الأمريكية على " + fmtNum(r.amount, 2) + " " + (r.qualified ? "qualified" : "غير مؤهل") +
+              " ربح بمعدل " + fmtNum(r.rate, 2) + "%" + (r.niit > 0 ? "، زائد ضريبة صافي دخل الاستثمار 3.8%،" : "") +
+              " هي " + fmtNum(r.tax, 2) + "، تاركة " + fmtNum(r.after, 2) + " بعد الضريبة، بالدولار الأمريكي. ضريبة الولاية غير مشمولة."
+          });
+          rows = [
+            ["مبلغ الأرباح", fmtNum(r.amount, 2)],
+            ["نوع الربح", r.qualified ? "مؤهل" : "غير مؤهل"],
+            ["المعدل الفيدرالي الذي اخترته", fmtPct(r.rate)],
+            ["الضريبة الفيدرالية عند ذلك المعدل", fmtNum(r.amount * r.rate / 100, 2)],
+            ["ضريبة صافي دخل الاستثمار (3.8%)", fmtNum(r.niit, 2)],
+            ["إجمالي الضريبة الفيدرالية (نتيجتك)", fmtNum(r.tax, 2)],
+            ["الربح المتبقي بعد الضريبة", fmtNum(r.after, 2)]
+          ];
+        } else {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "الضريبة الفيدرالية الكندية على " + fmtNum(r.amount, 2) + " " + (r.eligible ? "eligible" : "غير مؤهل") +
+              " ربح بمعدل هامشي فيدرالي " + fmtNum(r.crate, 2) + "% هي " + fmtNum(r.tax, 2) +
+              " بعد ائتمان ضريبة الأرباح الفيدرالي، تاركة " + fmtNum(r.after, 2) + " بعد الضريبة الفيدرالية، بالدولار الكندي. ضريبة المقاطعة وائتمان المقاطعة غير مشمولين."
+          });
+          rows = [
+            ["مبلغ الأرباح", fmtNum(r.amount, 2)],
+            ["نوع الربح", r.eligible ? "مؤهل" : "غير مؤهل"],
+            ["المبلغ المضخّم (الخاضع للضريبة)", fmtNum(r.taxable, 2)],
+            ["الضريبة الفيدرالية قبل الائتمان", fmtNum(r.fed, 2)],
+            ["ائتمان ضريبة الأرباح الفيدرالي", "\u2212" + fmtNum(r.credit, 2)],
+            ["الضريبة الفيدرالية الصافية (نتيجتك)", fmtNum(r.tax, 2)],
+            ["الربح المتبقي بعد الضريبة الفيدرالية", fmtNum(r.after, 2)]
+          ];
+        }
+        renderBar(ctx.bar, r.amount > 0 ? r.tax / r.amount * 100 : 0);
+        ctx.legendA.textContent = "الضريبة: " + fmtNum(r.tax, 2);
+        ctx.legendB.textContent = "يبقى لك: " + fmtNum(r.after, 2);
+        ctx.bar.setAttribute("aria-label", "شريط يعرض ضريبة قدرها " + fmtNum(r.tax, 2) + " من الربح البالغ " + fmtNum(r.amount, 2));
+        renderTable(ctx.breakBody, rows);
+      },
+      init: function (ctx) {
+        var countryEl = ctx.inputs.country;
+        if (!countryEl) return;
+        var groups = { us: ["ustype", "usrate", "niit"], ca: ["catype", "carate"] };
+        var sync = function () {
+          var c = countryEl.value === "ca" ? "ca" : "us";
+          ["us", "ca"].forEach(function (k) {
+            groups[k].forEach(function (id) {
+              var el = ctx.inputs[id];
+              if (!el) return;
+              var wrap = el.closest ? el.closest(".field") : null;
+              if (wrap) wrap.style.display = (k === c) ? "" : "none";
+            });
+          });
+        };
+        countryEl.addEventListener("change", function () { sync(); if (ctx.rerender) ctx.rerender(); });
+        sync();
+      }
+    };
+    ENGINES["boat-loan"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "سعر القارب", min: 0, allowZero: false },
+          { id: "down", label: "الدفعة الأولى", min: 0 },
+          { id: "years", label: "مدة القرض (سنوات)", min: 0, allowZero: false, max: 30 },
+          { id: "apr", label: "سعر الفائدة (APR)", min: 0, max: 40 }
+        ], "اكتب سعر القارب والدفعة الأولى والمدة والسعر، وستظهر الدفعة الشهرية هنا — بدون زر للضغط عليه.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, years = g.values.years, apr = g.values.apr;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "يجب أن تكون «مدة القرض (بالسنوات)» عدداً كاملاً من السنوات، مثل 5 أو 10. يرجى إدخال عدد كامل." };
+        if (down >= price) return { state: "invalid", message: "يجب أن تكون الدفعة الأولى أقل من سعر القارب، وإلا فلن يتبقى شيء للاقتراض. يرجى إدخال دفعة أولى أصغر." };
+        if (price > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var s = amortSchedule(loan, apr, years);
+        var totalPayments = s.payment * years * 12;
+        return { state: "ok", value: s.payment, price: price, down: down, loan: loan, years: years, apr: apr,
+                 totalInterest: s.totalInterest, totalPayments: totalPayments, totalCost: down + totalPayments, yearly: s.yearly };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "الاقتراض " + fmtNum(r.loan, 2) + " على مدى " + r.years + pluralWord(r.years, " عام", " years") + " عند " + fmtNum(r.apr, 2) + "% تبلغ تكلفتها " + fmtNum(r.value, 2) + " شهرياً. تبلغ الفائدة وحدها " + fmtNum(r.totalInterest, 2) + "، وبذلك تبلغ تكلفة القارب " + fmtNum(r.totalCost, 2) + " إجمالاً شاملاً دفعتك الأولى."
+        });
+        var ipct = r.totalPayments > 0 ? r.totalInterest / r.totalPayments * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "الفائدة: " + fmtNum(r.totalInterest, 2);
+        ctx.legendB.textContent = "تم سداد القرض: " + fmtNum(r.loan, 2);
+        ctx.bar.setAttribute("aria-label", "شريط يوضح أن الفائدة هي " + fmtNum(ipct, 1) + " بالمئة من كل ما تدفعه للمقرض");
+        var rows = [
+          ["سعر القارب", fmtNum(r.price, 2)],
+          ["الدفعة الأولى", fmtNum(r.down, 2)],
+          ["المبلغ المقترض", fmtNum(r.loan, 2)],
+          ["الدفعة الشهرية (نتيجتك)", fmtNum(r.value, 2)],
+          ["إجمالي الفائدة على مدى القرض", fmtNum(r.totalInterest, 2)],
+          ["إجمالي جميع الدفعات", fmtNum(r.totalPayments, 2)],
+          ["التكلفة الإجمالية شاملة الدفعة الأولى", fmtNum(r.totalCost, 2)]
+        ];
+        r.yearly.forEach(function (y) { rows.push(["الرصيد المتبقي بعد العام " + y.year, fmtNum(y.balance, 2)]); });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["savings-bond"] = {
+      compute: function (v) {
+        var series = (v.series || "i") === "ee" ? "ee" : "i";
+        var g = readNums(v, [
+          { id: "amount", label: "مبلغ الشراء", min: 0, allowZero: false },
+          { id: "rate", label: "سعر الفائدة", min: 0, max: 20 },
+          { id: "years", label: "سنوات الاحتفاظ", min: 0, allowZero: false, max: 30 }
+        ], "اختر سلسلة، واكتب المبلغ والسعر ومدة الاحتفاظ بالسند، وستظهر القيمة هنا — بدون زر للضغط عليه.");
+        if (!g.ok) return g;
+        var amount = g.values.amount, rate = g.values.rate, years = g.values.years;
+        var per = years * 2;
+        if (Math.abs(per - Math.round(per)) > 1e-9) return { state: "invalid", message: "يجب أن تكون «سنوات الاحتفاظ» بأنصاف سنوات كاملة (0.5، 1، 1.5، 2 …) لأن فائدة سندات الادخار تُضاف كل ستة أشهر. يرجى تعديلها." };
+        if (amount > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var value = amount * Math.pow(1 + rate / 200, per);
+        var guaranteed = false;
+        if (series === "ee" && years >= 20 && value < amount * 2) { value = amount * 2; guaranteed = true; }
+        var redeem = value, penalty = 0;
+        if (years < 5) {
+          redeem = amount * Math.pow(1 + rate / 200, Math.max(0, per - 0.5));
+          if (series === "ee" && years >= 20) redeem = value;
+          penalty = value - redeem;
+        }
+        return { state: "ok", value: value, amount: amount, rate: rate, years: years, series: series,
+                 interest: value - amount, redeem: redeem, penalty: penalty, guaranteed: guaranteed };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var name = r.series === "ee" ? "السلسلة EE" : "السلسلة I";
+        var sentence = "A " + fmtNum(r.amount, 2) + " " + name + " سند يدرّ " + fmtNum(r.rate, 2) + "% ستكون قيمته " + fmtNum(r.value, 2) + " after " + fmtSci(r.years) + pluralWord(r.years, " عام", " years") + " \u2014 " + fmtNum(r.interest, 2) + " من ذلك هي فائدة.";
+        if (r.guaranteed) sentence += " يستخدم الرقم ضمان الخزانة بأن سند السلسلة EE ستكون قيمته على الأقل ضعف سعر شرائه عند 20 عاماً، لأن السعر وحده لا يصل إلى ذلك.";
+        if (r.penalty > 0) sentence += " صرفه قبل مرور 5 سنوات يعني خسارة فائدة آخر 3 أشهر، فتحصل على " + fmtNum(r.redeem, 2) + " بدلاً من ذلك.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2), sentenceText: sentence
+        });
+        var ipct = r.value > 0 ? r.interest / r.value * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "الفائدة المكتسبة: " + fmtNum(r.interest, 2);
+        ctx.legendB.textContent = "لقد أدخلت: " + fmtNum(r.amount, 2);
+        ctx.bar.setAttribute("aria-label", "شريط يوضح أن الفائدة هي " + fmtNum(ipct, 1) + " بالمئة من قيمة السند");
+        var rows = [
+          ["سلسلة السند", name],
+          ["مبلغ الشراء", fmtNum(r.amount, 2)],
+          ["سعر الفائدة المستخدم", fmtNum(r.rate, 2) + "%"],
+          ["سنوات الاحتفاظ", fmtSci(r.years)],
+          ["الفائدة المكتسبة", fmtNum(r.interest, 2)],
+          ["القيمة الحالية (نتيجتك)", fmtNum(r.value, 2)]
+        ];
+        if (r.guaranteed) rows.push(["تم تطبيق ضمان المضاعفة بعد 20 عاماً", "نعم — رُفعت القيمة إلى " + fmtNum(r.amount * 2, 2)]);
+        if (r.penalty > 0) rows.push(["القيمة عند الصرف اليوم (خسارة فائدة 3 أشهر)", fmtNum(r.redeem, 2)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["self-employed-mortgage"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "سعر المنزل", min: 0, allowZero: false },
+          { id: "down", label: "الدفعة الأولى", min: 0 },
+          { id: "income", label: "دخل العمل الحر (متوسط عامين)", min: 0, allowZero: false },
+          { id: "debts", label: "الديون الشهرية", min: 0 },
+          { id: "rate", label: "سعر الفائدة", min: 0, max: 30 },
+          { id: "years", label: "مدة القرض (سنوات)", min: 0, allowZero: false, max: 40 }
+        ], "اكتب سعر المنزل والدفعة الأولى ومتوسط دخل عملك الحر والديون والسعر والمدة، وستظهر الدفعة والنسب هنا — بدون زر للضغط عليه.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, income = g.values.income, debts = g.values.debts, rate = g.values.rate, years = g.values.years;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "يجب أن تكون «مدة القرض (بالسنوات)» عدداً كاملاً من السنوات، مثل 15 أو 30. يرجى إدخال عدد كامل." };
+        if (down >= price) return { state: "invalid", message: "يجب أن تكون الدفعة الأولى أقل من سعر المنزل، وإلا فلن يتبقى شيء للاقتراض. يرجى إدخال دفعة أولى أصغر." };
+        if (price > LIMIT || income > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var pmt = monthlyPayment(loan, rate, years);
+        var mi = income / 12;
+        var front = pmt / mi * 100, back = (pmt + debts) / mi * 100;
+        var maxPmt = Math.min(0.28 * mi, 0.43 * mi - debts);
+        if (maxPmt < 0) maxPmt = 0;
+        var maxLoan = 0;
+        if (maxPmt > 0) {
+          if (rate === 0) maxLoan = maxPmt * years * 12;
+          else { var mr = rate / 100 / 12, n = years * 12; maxLoan = maxPmt * (1 - Math.pow(1 + mr, -n)) / mr; }
+        }
+        return { state: "ok", value: pmt, price: price, down: down, loan: loan, income: income, debts: debts,
+                 rate: rate, years: years, mi: mi, front: front, back: back, maxPmt: maxPmt,
+                 maxLoan: maxLoan, maxPrice: maxLoan + down, within: pmt <= maxPmt + 1e-9 };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var verdict = r.within
+          ? "تلك الدفعة تقع ضمن إرشادات 28/43 التي يستخدمها المقرضون عادة."
+          : "تلك الدفعة أعلى من إرشادات 28/43 التي يستخدمها المقرضون عادة — وبناءً على هذه الأرقام فإن أكبر دفعة ضمن الإرشادات هي " + fmtNum(r.maxPmt, 2) + "، وهو ما يدعم منزلاً بقيمة تقارب " + fmtNum(r.maxPrice, 2) + " مع دفعتك الأولى.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "الدفعة على " + fmtNum(r.loan, 2) + " عند " + fmtNum(r.rate, 2) + "% أكثر " + r.years + " years is " + fmtNum(r.value, 2) + " شهرياً. مقابل متوسط دخل شهري قدره " + fmtNum(r.mi, 2) + " أي نسبة أمامية قدرها " + fmtNum(r.front, 2) + "% ونسبة خلفية قدرها " + fmtNum(r.back, 2) + "%. " + verdict
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.back / 43 * 100)));
+        ctx.legendA.textContent = "النسبة الخلفية: " + fmtNum(r.back, 2) + "%";
+        ctx.legendB.textContent = "حد الإرشادات الشائع: 43%";
+        ctx.bar.setAttribute("aria-label", "شريط يوضح النسبة الخلفية " + fmtNum(r.back, 2) + " بالمئة مقابل حد الإرشادات البالغ 43 بالمئة");
+        renderTable(ctx.breakBody, [
+          ["سعر المنزل", fmtNum(r.price, 2)],
+          ["الدفعة الأولى", fmtNum(r.down, 2)],
+          ["المبلغ المقترض", fmtNum(r.loan, 2)],
+          ["الدفعة الشهرية (نتيجتك)", fmtNum(r.value, 2)],
+          ["متوسط الدخل الشهري (متوسط عامين ÷ 12)", fmtNum(r.mi, 2)],
+          ["النسبة الأمامية (الدفعة فقط)", fmtNum(r.front, 2) + "%"],
+          ["النسبة الخلفية (الدفعة + الديون)", fmtNum(r.back, 2) + "%"],
+          ["أكبر دفعة ضمن إرشادات 28/43", fmtNum(r.maxPmt, 2)],
+          ["أغلى منزل ضمن الإرشادات (مع دفعتك الأولى)", fmtNum(r.maxPrice, 2)],
+          ["ضمن إرشادات 28/43؟", r.within ? "نعم" : "لا"]
+        ]);
+      }
+    };
+
+    ENGINES["simplify"] = {
+      compute: function (v) {
+        var mode = v.mode || "fraction";
+        var raw = (v.expr == null ? "" : String(v.expr)).trim();
+        if (raw === "") return { state: "empty", message: "اكتب تعبيراً أعلاه — على سبيل المثال 36/48 أو 7/4 أو 12:18 أو 2x+3x — وستظهر الصورة المبسطة هنا. اختر نوع التعبير أولاً." };
+        function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+        var result = null, steps = [], barPct = 100, kindLabel = "";
+        var i, m;
+        if (mode === "fraction" || mode === "mixed") {
+          m = raw.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+          var single = raw.match(/^(-?\d+)$/);
+          if (!m && !single) return { state: "invalid", message: "\u201C" + raw + "” ليست كسراً تستطيع هذه الأداة قراءته. استخدم صيغة البسط/المقام بأعداد كاملة، مثل 36/48." };
+          var num = single ? parseInt(single[1], 10) : parseInt(m[1], 10);
+          var den = single ? 1 : parseInt(m[2], 10);
+          if (den === 0) return { state: "invalid", message: "مقام الكسر لا يمكن أن يكون 0 — القسمة على صفر ليس لها إجابة. يرجى تغيير رقم المقام." };
+          var d = gcd(num, den);
+          var rn = num / d, rd = den / d;
+          steps.push("القاسم المشترك الأكبر لـ " + Math.abs(num) + " و " + den + " هي " + d + ".");
+          if (d > 1) steps.push("اقسم البسط والمقام على " + d + ": " + num + " \u00F7 " + d + " = " + rn + " و " + den + " \u00F7 " + d + " = " + rd + ".");
+          else steps.push("البسط والمقام لا يشتركان في عامل مشترك أكبر من 1، لذا الكسر في أبسط صورة أصلاً.");
+          if (mode === "fraction") {
+            result = rd === 1 ? String(rn) : rn + "/" + rd;
+            barPct = rd !== 0 ? Math.max(0, Math.min(100, rn / rd * 100)) : 100;
+            kindLabel = "كسر";
+          } else {
+            kindLabel = "عدد كسري مختلط";
+            if (rd === 1) { result = String(rn); steps.push("المقام يقسم البسط بالضبط، لذا الإجابة هي العدد الكامل " + rn + "."); }
+            else if (Math.abs(rn) < rd) { result = rn + "/" + rd; steps.push("البسط أصغر من المقام، لذا يبقى كسراً فعلياً: " + result + "."); }
+            else {
+              var whole = Math.trunc(rn / rd), rem = Math.abs(rn) % rd;
+              result = whole + " " + rem + "/" + rd;
+              steps.push("اقسم " + rn + " بواسطة " + rd + ": أي " + whole + " كامل مع " + rem + " متبقٍ، فيعطي العدد الكسري المختلط " + result + ".");
+              barPct = Math.max(0, Math.min(100, (rn / rd - Math.floor(rn / rd)) * 100));
+            }
+            if (mode === "mixed" && rd !== 1 && Math.abs(rn) >= rd) { /* bar set above */ }
+            else if (mode === "mixed") barPct = Math.max(0, Math.min(100, rn / rd * 100));
+          }
+        } else if (mode === "ratio") {
+          var parts = raw.split(":");
+          if (parts.length !== 2) return { state: "invalid", message: "\u201C" + raw + "” ليست نسبة تستطيع هذه الأداة قراءتها. استخدم صيغة a:b، مثل 12:18." };
+          var a = parseFloat(parts[0]), b = parseFloat(parts[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(parts[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(parts[1]).trim()) || !isFinite(a) || !isFinite(b)) return { state: "invalid", message: "\u201C" + raw + "” ليست نسبة تستطيع هذه الأداة قراءتها. يجب أن يكون طرفا a:b عددين، مثل 12:18." };
+          if (b === 0) return { state: "invalid", message: "العدد الثاني في نسبة لا يمكن أن يكون 0. يرجى تغييره." };
+          if (a < 0 || b < 0) return { state: "invalid", message: "أداة النسبة هذه تعمل بأعداد موجبة. يرجى إزالة إشارة الطرح." };
+          var scale = 1;
+          while ((Math.abs(a * scale - Math.round(a * scale)) > 1e-9 || Math.abs(b * scale - Math.round(b * scale)) > 1e-9) && scale < 1e6) scale *= 10;
+          var ai = Math.round(a * scale), bi = Math.round(b * scale);
+          var g2 = gcd(ai, bi);
+          if (scale > 1) steps.push("اضرب الطرفين في " + scale + " لإزالة الأعداد العشرية: " + ai + ":" + bi + ".");
+          steps.push("القاسم المشترك الأكبر لـ " + ai + " و " + bi + " هي " + g2 + ".");
+          if (g2 > 1) steps.push("اقسم الطرفين على " + g2 + ": " + ai + " \u00F7 " + g2 + " = " + (ai / g2) + " و " + bi + " \u00F7 " + g2 + " = " + (bi / g2) + ".");
+          result = (ai / g2) + ":" + (bi / g2);
+          barPct = (ai + bi) > 0 ? ai / (ai + bi) * 100 : 100;
+          kindLabel = "نسبة";
+        } else {
+          kindLabel = "الجبر";
+          var slash = raw.match(/^([+-]?[^\/]+)\/(\d+)$/);
+          if (slash) {
+            var tm = slash[1].trim().match(/^(\d+(?:\.\d+)?)?([a-zA-Z]+)$/);
+            if (!tm) return { state: "invalid", message: "\u201C" + raw + "” ليست كسراً جبرياً تستطيع هذه الأداة قراءته. استخدم صيغة 6x/9 — حد على عدد كامل." };
+            var coef = tm[1] === undefined || tm[1] === "" ? 1 : parseFloat(tm[1]);
+            var vars = tm[2], dn = parseInt(slash[2], 10);
+            if (dn === 0) return { state: "invalid", message: "مقام الكسر لا يمكن أن يكون 0. يرجى تغييره." };
+            if (Math.abs(coef - Math.round(coef)) > 1e-9) return { state: "invalid", message: "تبسّط هذه الأداة معاملات أعداد كاملة. يرجى استخدام عدد كامل أمام المتغير." };
+            var ci = Math.round(coef), gg = gcd(ci, dn);
+            steps.push("القاسم المشترك الأكبر لـ " + ci + " و " + dn + " هي " + gg + ".");
+            if (gg > 1) steps.push("اقسم المعامل والمقام على " + gg + ": " + ci + " \u00F7 " + gg + " = " + (ci / gg) + " و " + dn + " \u00F7 " + gg + " = " + (dn / gg) + ".");
+            result = (dn / gg) === 1 ? (ci / gg) + vars : (ci / gg) + vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) !== 1) result = vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) === 1) result = vars;
+          } else {
+            var tokens = raw.replace(/\s+/g, "").match(/[+-]?[^+-]+/g);
+            if (!tokens) return { state: "invalid", message: "\u201C" + raw + "” ليست تعبيراً تستطيع هذه الأداة قراءتها. استخدم حدوداً مثل 2x+3x أو 10x-4x." };
+            var groups = {}, order = [], bad = null;
+            for (i = 0; i < tokens.length; i++) {
+              var tk = tokens[i], sign = 1;
+              if (tk.charAt(0) === "+") tk = tk.slice(1);
+              else if (tk.charAt(0) === "-") { sign = -1; tk = tk.slice(1); }
+              var mm = tk.match(/^(\d+(?:\.\d+)?)?([a-zA-Z]*)$/);
+              if (!mm || (mm[1] === undefined && mm[2] === "")) { bad = tokens[i]; break; }
+              var cf = mm[1] === undefined || mm[1] === "" ? 1 : parseFloat(mm[1]);
+              var key = mm[2] || "";
+              if (!(key in groups)) { groups[key] = 0; order.push(key); }
+              groups[key] += sign * cf;
+            }
+            if (bad !== null) return { state: "invalid", message: "\u201C" + raw + "” ليست تعبيراً تستطيع هذه الأداة قراءتها. استخدم حدوداً بسيطة مثل 2x+3x أو 10x-4x أو 3x+2y — متغير واحد لكل حد، بدون أقواس أو قوى." };
+            var keys = order.filter(function (k) { return Math.abs(groups[k]) > 1e-12; });
+            keys.sort(function (x, y) { if (x === "") return 1; if (y === "") return -1; return x < y ? -1 : 1; });
+            if (!keys.length) result = "0";
+            else {
+              result = keys.map(function (k, ix) {
+                var c = groups[k], ac = Math.abs(c);
+                var term = k === "" ? fmtSci(ac) : (ac === 1 ? k : fmtSci(ac) + k);
+                if (ix === 0) return (c < 0 ? "-" : "") + term;
+                return (c < 0 ? " - " : " + ") + term;
+              }).join("");
+            }
+            var combined = order.filter(function (k) { return true; }).length;
+            steps.push("جمّع الحدود المتشابهة — حدود لها الجزء المتغير نفسه تماماً.");
+            steps.push("اجمع المعاملات داخل كل مجموعة واحتفظ بالجزء المتغير دون تغيير.");
+            if (keys.length < combined) steps.push("المجموعات التي مجموعها صفر تختفي تماماً.");
+          }
+          barPct = 100;
+        }
+        return { state: "ok", value: result, result: result, steps: steps, barPct: barPct, kindLabel: kindLabel, typed: raw };
+      },
+      format: function (r) { return r.result; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.result,
+          sentenceText: r.typed + " تُبسَّط إلى " + r.result + ". الخطوات أدناه توضح بالضبط كيف تصل إلى هناك — لا شيء يُقرَّب أو يُخفى."
+        });
+        renderBar(ctx.bar, r.barPct);
+        ctx.legendA.textContent = "المبسطة: " + r.result;
+        ctx.legendB.textContent = "لقد كتبت: " + r.typed;
+        ctx.bar.setAttribute("aria-label", "شريط للنتيجة المبسطة " + r.result);
+        var rows = r.steps.map(function (s, ix) { return ["خطوة " + (ix + 1), s]; });
+        rows.push([r.kindLabel + " في أبسط صورة (نتيجتك)", r.result]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+
+
+
+ENGINES["iul-compound-interest"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "المبلغ الأولي", min: 0 }, { id: "contribution", label: "المساهمة السنوية", min: 0 }, { id: "years", label: "السنوات", min: 0, allowZero: false, max: 100 }, { id: "index", label: "عائد المؤشر السنوي المفترض", min: -100, max: 100 }, { id: "cap", label: "الحد الأقصى", min: 0, max: 100 }, { id: "floor", label: "الحد الأدنى", min: 0, max: 100 }, { id: "participation", label: "معدل المشاركة", min: 0, max: 1000 }],
+          "اكتب المبلغ الأولي والمساهمة السنوية والسنوات وقواعد الإضافة وتظهر القيمة التوضيحية هنا — دون زر للضغط.");
+        if (!g.ok) return g;
+        var p = g.values.principal, contrib = g.values.contribution, years = g.values.years;
+        var idx = g.values.index, cap = g.values.cap, floor = g.values.floor, part = g.values.participation;
+        if (floor > cap) return { state: "invalid", message: "لا يمكن أن يكون الحد الأدنى أعلى من الحد الأقصى. اخفض الحد الأدنى أو ارفع الحد الأقصى وتظهر التوضيحية هنا." };
+        var credited = Math.min(cap, Math.max(floor, idx * part / 100));
+        var fullYears = Math.floor(years), frac = years - fullYears;
+        var bal = p, paidIn = p, y;
+        for (y = 0; y < fullYears; y++) { bal = bal * (1 + credited / 100) + contrib; paidIn += contrib; }
+        if (frac > 0) { bal = bal * (1 + credited / 100 * frac) + contrib * frac; paidIn += contrib * frac; }
+        return { state: "ok", value: bal, principal: p, contrib: contrib, years: years, credited: credited, paidIn: paidIn, growth: bal - paidIn };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "بمعدل إيداع قدره " + fmtPct(r.credited) + " سنويًا، " + fmtNum(r.principal, 2) + " بالإضافة إلى " + fmtNum(r.contrib, 2) +
+            " سنويًا ينمو إلى " + fmtNum(r.value, 2) + " في " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            ". هذا توضيح لكيفية عمل الإضافة المرتبطة بالمؤشر — وليس عرض سعر لبوليصة وليس نصيحة تأمينية."
+        });
+        renderBar(ctx.bar, r.value > 0 ? r.growth / r.value * 100 : 0);
+        ctx.legendA.textContent = "النمو المضاف: " + fmtNum(r.growth, 2);
+        ctx.legendB.textContent = "الأموال التي وضعتها: " + fmtNum(r.paidIn, 2);
+        ctx.bar.setAttribute("aria-label", "شريط يعرض النمو المضاف " + fmtNum(r.growth, 2) + " من القيمة النهائية " + fmtNum(r.value, 2));
+        renderTable(ctx.breakBody, [
+          ["المبلغ الأولي", fmtNum(r.principal, 2)],
+          ["المساهمات المضافة", fmtNum(r.paidIn - r.principal, 2)],
+          ["إجمالي ما وضعته", fmtNum(r.paidIn, 2)],
+          ["النمو المضاف", fmtNum(r.growth, 2)],
+          ["المعدل المضاف كل سنة", fmtPct(r.credited)],
+          ["القيمة النهائية (نتيجتك)", fmtNum(r.value, 2)]
+        ]);
+      }
+    };
+ENGINES["reverse-compound-interest"] = {
+      compute: function (v) {
+        var mode = v.solve || "principal";
+        var emptyMsg = "اكتب المبلغ المستهدف والأرقام التي تعرفها، واختر ما تريد حله، ويظهر الرقم الناقص هنا — دون زر للضغط.";
+        var gF = readNums(v, [{ id: "futureValue", label: "القيمة المستقبلية المستهدفة", min: 0, allowZero: false }], emptyMsg);
+        if (!gF.ok) return gF;
+        var fv = gF.values.futureValue;
+        var n = Number(v.times) || 12;
+        var p, rate, years, g;
+        if (mode === "principal") {
+          g = readNums(v, [{ id: "rate", label: "معدل الفائدة السنوي", min: 0, max: 100 }, { id: "years", label: "السنوات", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          rate = g.values.rate; years = g.values.years;
+          p = fv / Math.pow(1 + rate / 100 / n, n * years);
+          return { state: "ok", mode: mode, value: p, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        if (mode === "rate") {
+          g = readNums(v, [{ id: "principal", label: "المبلغ الأولي", min: 0, allowZero: false }, { id: "years", label: "السنوات", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          p = g.values.principal; years = g.values.years;
+          rate = n * (Math.pow(fv / p, 1 / (n * years)) - 1) * 100;
+          return { state: "ok", mode: mode, value: rate, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        g = readNums(v, [{ id: "principal", label: "المبلغ الأولي", min: 0, allowZero: false }, { id: "rate", label: "معدل الفائدة السنوي", min: 0, max: 100 }], emptyMsg);
+        if (!g.ok) return g;
+        p = g.values.principal; rate = g.values.rate;
+        if (rate <= 0) return { state: "invalid", message: "بمعدل صفر لا تنمو الأموال أبدًا، فلا يمكن حساب الوقت. أدخل معدلًا فوق الصفر." };
+        if (fv <= p) return { state: "invalid", message: "المستهدف ليس أعلى من المبلغ الأولي، فلا يوجد وقت نمو لحسابه. أدخل مستهدفًا أعلى من المبلغ الأولي." };
+        years = Math.log(fv / p) / (n * Math.log(1 + rate / 100 / n));
+        return { state: "ok", mode: mode, value: years, principal: p, rate: rate, years: years, fv: fv, n: n };
+      },
+      format: function (r) { return r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var nText = r.n === 1 ? "مرة في السنة" : r.n + " مرات في السنة";
+        var sentence;
+        if (r.mode === "principal") {
+          sentence = "للوصول إلى " + fmtNum(r.fv, 2) + " في " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " بمعدل " + fmtPct(r.rate) +
+            " سنويًا، مركبًا " + nText + "، عليك أن تبدأ بـ " + fmtNum(r.principal, 2) + ".";
+        } else if (r.mode === "rate") {
+          sentence = fmtNum(r.principal, 2) + " ينمو إلى " + fmtNum(r.fv, 2) + " في " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            " فقط إذا كان المعدل السنوي " + fmtPct(r.rate) + "، مركبًا " + nText + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " يحتاج إلى " + fmtNum(r.years, 2) + " سنة لينمو إلى " + fmtNum(r.fv, 2) + " بمعدل " + fmtPct(r.rate) +
+            " سنويًا، مركبًا " + nText + ".";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        if (r.mode === "principal") {
+          renderBar(ctx.bar, r.fv > 0 ? r.principal / r.fv * 100 : 0);
+          ctx.legendA.textContent = "المبلغ الأولي (نتيجتك): " + fmtNum(r.principal, 2);
+          ctx.legendB.textContent = "القيمة المستقبلية المستهدفة: " + fmtNum(r.fv, 2);
+          ctx.bar.setAttribute("aria-label", "شريط يعرض المبلغ الأولي " + fmtNum(r.principal, 2) + " من القيمة المستقبلية المستهدفة " + fmtNum(r.fv, 2));
+        } else {
+          renderBar(ctx.bar, r.fv > 0 ? (r.fv - r.principal) / r.fv * 100 : 0);
+          ctx.legendA.textContent = "النمو المطلوب: " + fmtNum(r.fv - r.principal, 2);
+          ctx.legendB.textContent = "المبلغ الأولي: " + fmtNum(r.principal, 2);
+          ctx.bar.setAttribute("aria-label", "شريط يعرض النمو المطلوب " + fmtNum(r.fv - r.principal, 2) + " من القيمة المستقبلية المستهدفة " + fmtNum(r.fv, 2));
+        }
+        renderTable(ctx.breakBody, [
+          ["القيمة المستقبلية المستهدفة", fmtNum(r.fv, 2)],
+          ["المبلغ الأولي" + (r.mode === "principal" ? " (نتيجتك)" : ""), fmtNum(r.principal, 2)],
+          ["المعدل السنوي" + (r.mode === "rate" ? " (نتيجتك)" : ""), fmtPct(r.rate)],
+          ["السنوات" + (r.mode === "years" ? " (نتيجتك)" : ""), fmtNum(r.years, 2)],
+          ["التركيب", r.n === 1 ? "مرة في السنة" : r.n + " مرات في السنة"]
+        ]);
+      }
+    };
+ENGINES["compound-withdrawals"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "المبلغ الأولي", min: 0 }, { id: "rate", label: "معدل الفائدة السنوي", min: 0, max: 100 }, { id: "years", label: "السنوات", min: 0, allowZero: false, max: 100 }, { id: "withdrawal", label: "المبلغ المسحوب كل فترة", min: 0 }],
+          "اكتب المبلغ الأولي والمعدل السنوي والسنوات والمبلغ الذي تسحبه ويظهر الرصيد المتبقي هنا — دون زر للضغط.");
+        if (!g.ok) return g;
+        var p = g.values.principal, rate = g.values.rate, years = g.values.years, w = g.values.withdrawal;
+        var n = Number(v.times) || 12;
+        var i = rate / 100 / n, periods = Math.round(n * years);
+        var bal = p, totW = 0, totI = 0, depPeriod = 0, k, interest, taken;
+        for (k = 1; k <= periods; k++) {
+          interest = bal * i; bal += interest; totI += interest;
+          taken = Math.min(w, bal); bal -= taken; totW += taken;
+          if (bal <= 0) { bal = 0; depPeriod = k; break; }
+        }
+        return { state: "ok", value: bal, principal: p, rate: rate, years: years, n: n, withdrawal: w, totW: totW, totI: totI, depPeriod: depPeriod, periods: periods };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var freq = r.n === 1 ? "كل سنة" : r.n === 2 ? "كل نصف سنة" : r.n === 4 ? "كل ربع سنة" : r.n === 12 ? "كل شهر" : "كل فترة";
+        var sentence;
+        if (r.depPeriod > 0) {
+          sentence = fmtNum(r.principal, 2) + " بمعدل " + fmtPct(r.rate) + " سنويًا، مع سحب " + fmtNum(r.withdrawal, 2) + " " + freq +
+            "، ينفد في السنة " + Math.ceil(r.depPeriod / r.n) + " — وبعدها لا يتبقى شيء للسحب. في المجمل سحبت " + fmtNum(r.totW, 2) + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " بمعدل " + fmtPct(r.rate) + " سنويًا، مع سحب " + fmtNum(r.withdrawal, 2) + " " + freq +
+            "، يتبقى " + fmtNum(r.value, 2) + " بعد " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            ". سحبت " + fmtNum(r.totW, 2) + " في الطريق.";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, (r.totI + r.principal) > 0 ? r.totI / (r.totI + r.principal) * 100 : 0);
+        ctx.legendA.textContent = "الفائدة المكتسبة: " + fmtNum(r.totI, 2);
+        ctx.legendB.textContent = "المبلغ الأولي: " + fmtNum(r.principal, 2);
+        ctx.bar.setAttribute("aria-label", "شريط يعرض الفائدة المكتسبة " + fmtNum(r.totI, 2) + " مقابل مبلغ أولي قدره " + fmtNum(r.principal, 2));
+        var rows = [
+          ["المبلغ الأولي", fmtNum(r.principal, 2)],
+          ["الفائدة المكتسبة", fmtNum(r.totI, 2)],
+          ["إجمالي المسحوب", fmtNum(r.totW, 2)],
+          ["الرصيد النهائي (نتيجتك)", fmtNum(r.value, 2)]
+        ];
+        if (r.depPeriod > 0) rows.push(["ينفد المال", "السنة " + Math.ceil(r.depPeriod / r.n)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["metabolic-age"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "age", label: "العمر بالسنوات", min: 10, max: 100 }, { id: "weight", label: "الوزن بالكيلوغرامات", min: 30, max: 300 }, { id: "height", label: "الطول بالسنتيمترات", min: 100, max: 250 }],
+          "اكتب عمرك ووزنك وطولك ويظهر عمرك الأيضي هنا — دون زر للضغط.");
+        if (!g.ok) return g;
+        var age = g.values.age, w = g.values.weight, h = g.values.height;
+        var sex = v.sex || "male";
+        var bfRaw = (v.bodyfat === undefined || v.bodyfat === null) ? "" : String(v.bodyfat).trim();
+        var bf = null;
+        if (bfRaw !== "") {
+          bf = Number(bfRaw);
+          if (!isFinite(bf) || bf < 1 || bf > 70) return { state: "invalid", message: "“دهون الجسم” يجب أن تكون نسبة بين 1 و70، أو يُترك المربع فارغًا. تحقق من الرقم وحاول مجددًا." };
+        }
+        var c = 10 * w + 6.25 * h + (sex === "female" ? -161 : 5);
+        var bmr, method;
+        if (bf !== null) { bmr = 370 + 21.6 * (w * (1 - bf / 100)); method = "katch"; }
+        else { bmr = c - 5 * age; method = "msj"; }
+        var rawAge = (c - bmr) / 5;
+        var met = roundHalfUp(Math.max(10, Math.min(90, rawAge)), 0);
+        return { state: "ok", value: met, bmr: bmr, age: age, sex: sex, bf: bf, method: method, weight: w, height: h };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var diff = r.value - r.age;
+        var diffText = diff === 0 ? "مثل عمرك الحقيقي تمامًا" :
+          Math.abs(diff) + (Math.abs(diff) === 1 ? " سنة " : " سنوات ") + (diff > 0 ? "أكبر من عمرك الحقيقي" : "أصغر من عمرك الحقيقي");
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0),
+          sentenceText: "حرقك أثناء الراحة (BMR) يبلغ نحو " + fmtNum(r.bmr, 0) + " سعرة في اليوم. على منحنى عمر ميفلين-سانت جيور هذا هو حرق شخص عمره " +
+            fmtNum(r.value, 0) + " سنة وبنيته كبنيتك، لذا عمرك الأيضي نحو " + fmtNum(r.value, 0) + " — " + diffText +
+            ". إنه تقدير فقط، وليس قياسًا طبيًا."
+        });
+        renderBar(ctx.bar, r.value / 90 * 100);
+        ctx.legendA.textContent = "العمر الأيضي: " + fmtNum(r.value, 0) + " سنة";
+        ctx.legendB.textContent = "عمرك الحقيقي: " + fmtNum(r.age, 0) + " سنة";
+        ctx.bar.setAttribute("aria-label", "شريط يعرض العمر الأيضي " + fmtNum(r.value, 0) + " على مقياس حتى 90 سنة");
+        renderTable(ctx.breakBody, [
+          ["عمرك الحقيقي", fmtNum(r.age, 0) + " سنة"],
+          ["الحرق أثناء الراحة (BMR)", fmtNum(r.bmr, 0) + " سعرة في اليوم"],
+          ["طريقة BMR", r.method === "katch" ? "كاتش-مكاردل (يستخدم دهون جسمك)" : "معادلة ميفلين-سانت جيور"],
+          ["العمر الأيضي (نتيجتك)", fmtNum(r.value, 0) + " سنة"],
+          ["مقارنة بعمرك الحقيقي", diff === 0 ? "المثل تمامًا" : Math.abs(diff) + (Math.abs(diff) === 1 ? " سنة " : " سنوات ") + (diff > 0 ? "أكبر" : "أصغر")]
+        ]);
+      }
+    };
+

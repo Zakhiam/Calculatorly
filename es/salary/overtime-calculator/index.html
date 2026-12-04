@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">$187.50</div>
-        <div class="result-sentence" id="sentence">En EE. UU., 5.00 horas extra a $37.50 la hora (1.5 × $25.00) pagan $187.50.</div>
+        <div class="result-sentence" id="sentence">En EE. UU., 5.00 horas extra a $37.50 an hour (1.5 × $25.00) pagan $187.50.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tu resultado, dibujado</h2>
       <p>Esta barra y esta tabla se dibujan a partir de los números que escribiste arriba. Cambia un número y cambian con él.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra que muestra las horas extra de las horas trabajadas">
+      <div class="bar" role="img" id="bar" aria-label="Barra que muestra las horas extra sobre las horas trabajadas">
         <div class="seg-a" style="width:11.11%"></div>
         <div class="seg-b"></div>
       </div>
@@ -146,7 +146,7 @@
           <thead><tr><th scope="col">Parte de tu suma</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Tarifa por hora</td><td class="num">$25.00</td></tr>
-            <tr><td>Tipo de horas extra</td><td class="num">$37.50 la hora (1.5 × $25.00)</td></tr>
+            <tr><td>Tasa de horas extra</td><td class="num">$37.50 an hour (1.5 × $25.00)</td></tr>
             <tr><td>Horas totales trabajadas</td><td class="num">45.00</td></tr>
             <tr><td>Horas ordinarias</td><td class="num">40.00</td></tr>
             <tr><td>Horas extra</td><td class="num">5.00</td></tr>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de salario e impuestos, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "bar-table", "tests": [{"label": "EE. UU.: $25 la hora, 45 horas", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Australia: $25 la hora, 45 horas", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "EE. UU.: $20 la hora, 40 horas (sin horas extra)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Entrada vacía: tarifa por hora en blanco", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "vacío", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Valor muy grande: $999,999,999,999 la hora", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["país", "rate", "horas"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "bar-table", "tests": [{"label": "EE. UU.: $25 la hora, 45 horas", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Australia: $25 la hora, 45 horas", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "EE. UU.: $20 la hora, 40 horas (sin horas extra)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Entrada vacía: tarifa por hora en blanco", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "empty", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Valor muy grande: $999,999,999,999 la hora", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["country", "rate", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

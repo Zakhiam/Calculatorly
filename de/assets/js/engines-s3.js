@@ -127,9 +127,9 @@ fixedPay: fPay, varPay: vPay,
 fixedTotal: fPay * months, varTotal: vPay * months };
 },
 format: function (r) {
-if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "Beide Darlehen kosten gleich viel: $" + fmtNum(r.fixedTotal, 2) + " insgesamt.";
-if (r.fixedTotal < r.varTotal) return "Fest ist günstiger um $" + fmtNum(r.varTotal - r.fixedTotal, 2);
-return "Variabel ist günstiger um $" + fmtNum(r.fixedTotal - r.varTotal, 2);
+if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "Beide Kredite kosten dasselbe: $" + fmtNum(r.fixedTotal, 2) + " insgesamt.";
+if (r.fixedTotal < r.varTotal) return "Fest ist um $" + fmtNum(r.varTotal - r.fixedTotal, 2) + " günstiger";
+return "Variabel ist um $" + fmtNum(r.fixedTotal - r.varTotal, 2) + " günstiger";
 },
 render: function (ctx, r) {
 var cheaper = Math.min(r.fixedTotal, r.varTotal);
@@ -232,9 +232,9 @@ var bt = v.b_salary + v.b_bonus + v.b_benefits;
 return { state: "ok", aTotal: at, bTotal: bt, a: v, b: v };
 },
 format: function (r) {
-if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "Beide Angebote sind gleich: $" + fmtNum(r.aTotal, 2) + " jeweils.";
-if (r.aTotal > r.bTotal) return "Angebot A ist besser um $" + fmtNum(r.aTotal - r.bTotal, 2);
-return "Angebot B ist besser um $" + fmtNum(r.bTotal - r.aTotal, 2);
+if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "Beide Angebote sind gleich: je $" + fmtNum(r.aTotal, 2) + ".";
+if (r.aTotal > r.bTotal) return "Angebot A ist um $" + fmtNum(r.aTotal - r.bTotal, 2) + " besser";
+return "Angebot B ist um $" + fmtNum(r.bTotal - r.aTotal, 2) + " besser";
 },
 render: function (ctx, r) {
 var better = Math.max(r.aTotal, r.bTotal);
@@ -427,7 +427,7 @@ if (/[0-9]/.test(pw)) { pool += 10; hasDigit = true; }
 if (/[^a-zA-Z0-9]/.test(pw)) { pool += 33; hasSymbol = true; }
 var entropy = pw.length * Math.log(pool) / Math.log(2);
 var bits = wholeHalfUp(entropy);
-var band = entropy < 28 ? "Sehr schwach" : (entropy < 36 ? "Weak" : (entropy < 60 ? "Fair" : (entropy < 80 ? "Strong" : "Sehr stark")));
+var band = entropy < 28 ? "Sehr schwach" : (entropy < 36 ? "Schwach" : (entropy < 60 ? "Ausreichend" : (entropy < 80 ? "Stark" : "Sehr stark")));
 var crackSec = Math.pow(2, entropy - 1) / 10000000000;
 return { state: "ok", length: pw.length, pool: pool, bits: bits, band: band,
 crackSec: crackSec, hasLower: hasLower, hasUpper: hasUpper,
@@ -577,7 +577,7 @@ var uk = s - ukTax(s) - ukNI(s);
 var us = s - usTax(s) - usFica(s).total;
 var au = s - auTax(s) - auLevy(s);
 var ca = s - caTax(s) - caCpp(s).total - caEi(s);
-var rows = [["UK", "£", uk], ["USA", "$", us], ["Australia", "A$", au], ["Canada", "C$", ca]];
+var rows = [["Vereinigtes Königreich", "£", uk], ["USA", "$", us], ["Australien", "A$", au], ["Kanada", "C$", ca]];
 var best = rows[0];
 for (var i = 1; i < rows.length; i++) if (rows[i][2] > best[2]) best = rows[i];
 return { state: "ok", salary: s, uk: uk, us: us, au: au, ca: ca, best: best };
@@ -717,7 +717,7 @@ loanSaved: loanSaved, savInt: savInt };
 },
 format: function (r) {
 if (Math.abs(r.loanSaved - r.savInt) < 0.005) return "Beide Möglichkeiten sind gleich: $" + fmtNum(r.loanSaved, 2) + " gewonnen, so oder so.";
-if (r.loanSaved > r.savInt) return "Die Tilgung des Darlehens gewinnt um $" + fmtNum(r.loanSaved - r.savInt, 2);
+if (r.loanSaved > r.savInt) return "Die Kredittilgung gewinnt um $" + fmtNum(r.loanSaved - r.savInt, 2);
 return "Sparen gewinnt um $" + fmtNum(r.savInt - r.loanSaved, 2);
 },
 render: function (ctx, r) {
@@ -990,3 +990,92 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+
+
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "Alter des Hundes (Jahre)", min: 0, allowZero: false, max: 30 }
+        ], "Geben Sie das Alter Ihres Hundes in Jahren ein, und das Äquivalent in Menschenjahren erscheint hier — kein Knopf zu drücken.");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "Nach der logarithmischen Formel ist ein " + fmtSci(r.age) + " Jahre alter Hund etwa " + fmtNum(r.log, 0) + " in Menschenjahren. Die Größentabelle gibt " + fmtNum(r.table, 0) + " für einen " + ({small: "kleinen", medium: "mittelgroßen", large: "großen"})[r.size] + " Hund. Die alte \u201CMal-7\u201D-Regel würde " + fmtNum(r.myth, 0) + " — es ist ein Mythos, denn Hunde rasen durch ihre ersten zwei Jahre und altern danach viel langsamer."
+          : "Ein Welpe von " + fmtSci(r.age) + " Jahren ist etwa " + fmtNum(r.table, 0) + " in Menschenjahren nach der Größentabelle (das erste Jahr eines Hundelebens sind etwa 15 Menschenjahre). Die logarithmische Formel gilt erst ab Alter 1. Die alte Regel „mit 7 multiplizieren“ würde sagen " + fmtNum(r.myth, 0) + " — es ist ein Mythos, denn Hunde reifen am Anfang viel schneller als das.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + " Menschenjahre",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "Menschenjahre: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "Hundejahre: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "Balken, der " + fmtNum(r.value, 0) + " Menschenjahre auf einer Skala bis 100 zeigt");
+        var rows = [
+          ["Alter des Hundes", fmtSci(r.age) + pluralWord(r.age, " Jahr", " Jahre")],
+          ["Menschenjahre, logarithmische Formel (Ihr Ergebnis)", r.log !== null ? fmtNum(r.log, 0) : "Gilt ab Alter 1"],
+          ["Menschenjahre, Größentabelle — kleiner Hund", fmtNum(r.small, 0)],
+          ["Menschenjahre, Größentabelle — mittelgroßer Hund", fmtNum(r.medium, 0)],
+          ["Menschenjahre, Größentabelle — großer Hund", fmtNum(r.large, 0)],
+          ["Die alte 7-Jahres-Regel (ein Mythos)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "Wählen Sie oben ein Datum, und die Mondphase für diese Nacht erscheint hier — kein Knopf zu drücken." };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "Dieses Datum konnte nicht gelesen werden. Bitte wählen Sie das Datum erneut." };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["Neumond", "Zunehmende Sichel", "Erstes Viertel", "Zunehmender Mond", "Vollmond", "Abnehmender Mond", "Letztes Viertel", "Abnehmende Sichel"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "Am " + fmtDateLong(r.date) + " ist der Mond ein " + r.name + ", " + fmtNum(r.age, 1) + " Tage in seinem 29.53-Tage-Zyklus und " + fmtNum(r.illum, 0) + "% beleuchtet. Der nächste Neumond ist " + fmtDateLong(r.nextNew) + " und der nächste Vollmond ist " + fmtDateLong(r.nextFull) + "."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "Von der Sonne beleuchtet: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "Mondalter: " + fmtNum(r.age, 1) + " Tage";
+        ctx.bar.setAttribute("aria-label", "Balken, der " + fmtNum(r.illum, 0) + " Prozent des Mondes beleuchtet");
+        renderTable(ctx.breakBody, [
+          ["Mondphase (Ihr Ergebnis)", r.name],
+          ["Beleuchtung", fmtNum(r.illum, 1) + "%"],
+          ["Mondalter", fmtNum(r.age, 1) + " Tage"],
+          ["Nächster Neumond", fmtDateLong(r.nextNew)],
+          ["Nächster Vollmond", fmtDateLong(r.nextFull)],
+          ["Geprüftes Datum", fmtDateLong(r.date)]
+        ]);
+      }
+    };
+

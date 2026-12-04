@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">€9,321.04</div>
-        <div class="result-sentence" id="sentence">Ang iyong income tax ay €9,321.04 kada taon sa sahod na €60,000.00, na kinwenta pagkatapos ng basic allowance at work-expenses allowance. Hindi kasama ang social insurance at solidarity surcharge.</div>
+        <div class="result-sentence" id="sentence">Ang iyong income tax ay €9,321.04 sa isang taon sa sahod na €60,000.00, na kinalkula pagkatapos ng basic allowance at ng work-expenses allowance. Hindi kasama ang social insurance at ang solidarity surcharge.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,7 +130,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng income tax na €9,321.04 sa sahod na €60,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng income tax €9,321.04 mula sa sahod €60,000.00">
         <div class="seg-a" style="width:15.54%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,7 +145,7 @@
             <tr><td>Gross salary</td><td class="num">€60,000.00</td></tr>
             <tr><td>Basic allowance (Grundfreibetrag)</td><td class="num">€12,348</td></tr>
             <tr><td>Income tax (ang iyong resulta)</td><td class="num">€9,321.04</td></tr>
-            <tr><td>Income tax bawat buwan</td><td class="num">€776.75</td></tr>
+            <tr><td>Income tax sa isang buwan</td><td class="num">€776.75</td></tr>
             <tr><td>Effective tax rate</td><td class="num">15.54%</td></tr>
           </tbody>
         </table>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Salary and Tax hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-de", "chart": "bar-table", "tests": [{"label": "Income tax: €60,000 sa 2026", "inputs": {"salary": "60000"}, "expect": "€9,321.04"}, {"label": "Income tax: €40,000 sa 2026", "inputs": {"salary": "40000"}, "expect": "€3,233.71"}, {"label": "Income tax: €120,000 sa 2026", "inputs": {"salary": "120000"}, "expect": "€33,570.24"}, {"label": "Bakanteng input: blangko ang kahon ng sahod", "inputs": {"salary": ""}, "expect_state": "bakante", "expect_text": "Estado: blangko"}, {"label": "Napakalaking halaga: €999,999,999,999 sa 2026", "inputs": {"salary": "999999999999"}, "expect": "€884,999,847,666.96"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-de", "chart": "bar-table", "tests": [{"label": "Income tax: €60,000 sa 2026", "inputs": {"salary": "60000"}, "expect": "€9,321.04"}, {"label": "Income tax: €40,000 sa 2026", "inputs": {"salary": "40000"}, "expect": "€3,233.71"}, {"label": "Income tax: €120,000 sa 2026", "inputs": {"salary": "120000"}, "expect": "€33,570.24"}, {"label": "Bakanteng input: blangko ang kahon ng sahod", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Estado: blangko"}, {"label": "Napakalaking halaga: €999,999,999,999 sa 2026", "inputs": {"salary": "999999999999"}, "expect": "€884,999,847,666.96"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

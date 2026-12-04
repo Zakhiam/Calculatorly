@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">1,024.0000</div>
-        <div class="result-sentence" id="sentence">2.00 מועלה להחזקה 10.00 הוא 1,024.0000.</div>
+        <div class="result-sentence" id="sentence">2.00 בחזקת 10.00 הוא 1,024.0000.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,21 +129,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את התוצאה, מוגבל ל-100">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את התוצאה, מוגבל ל-100">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">תוצאה: 1,024.0000</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">מוצג עם מכסה של 100</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">מוצג מוגבל ל-100</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>בסיס</td><td class="num">2.00</td></tr>
-            <tr><td>מעריך</td><td class="num">10.00</td></tr>
-            <tr><td>תוצאה</td><td class="num">1,024.0000</td></tr>
+            <tr><td>Base</td><td class="num">2.00</td></tr>
+            <tr><td>Exponent</td><td class="num">10.00</td></tr>
+            <tr><td>Result</td><td class="num">1,024.0000</td></tr>
             <tr><td>ריבוע הבסיס</td><td class="num">4.0000</td></tr>
             <tr><td>שורש ריבועי של הבסיס</td><td class="num">1.4142</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז Math, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "מעריך", "chart": "מעריך", "tests": [{"label": "2 הועלה להחזקה 10", "inputs": {"a": "2", "b": "10"}, "expect": "1,024.0000"}, {"label": "5 הועלה להחזקה 3", "inputs": {"a": "5", "b": "3"}, "expect": "125.0000"}, {"label": "בדיקת שורש ריבועי: 9 הועלה ל-0.5", "inputs": {"a": "9", "b": "0.5"}, "expect": "3.0000"}, {"label": "מעריך שלילי: 2 מועלה ל-2", "inputs": {"a": "2", "b": "-2"}, "expect": "0.2500"}, {"label": "לא מוגדר: 0 מועלה לחזקת 0", "inputs": {"a": "0", "b": "0"}, "expect_state": "שגיאה", "expect_text": "הודעה ברורה: 0 בחזקת 0 לא מוגדר"}], "fields": ["א", "ב"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "exponent", "chart": "מעריך", "tests": [{"label": "2 הועלה להחזקה 10", "inputs": {"a": "2", "b": "10"}, "expect": "1,024.0000"}, {"label": "5 הועלה להחזקה 3", "inputs": {"a": "5", "b": "3"}, "expect": "125.0000"}, {"label": "בדיקת שורש ריבועי: 9 הועלה ל-0.5", "inputs": {"a": "9", "b": "0.5"}, "expect": "3.0000"}, {"label": "מעריך שלילי: 2 מועלה ל-2", "inputs": {"a": "2", "b": "-2"}, "expect": "0.2500"}, {"label": "לא מוגדר: 0 מועלה לחזקת 0", "inputs": {"a": "0", "b": "0"}, "expect_state": "error", "expect_text": "הודעה ברורה: 0 בחזקת 0 לא מוגדר"}], "fields": ["a", "b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

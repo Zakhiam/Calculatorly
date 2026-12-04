@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">$111.78</div>
-        <div class="result-sentence" id="sentence">$10.00:n alennuksen, $7.20:n veron ja $14.58:n tipin jälkeen kokonaissumma on $111.78.</div>
+        <div class="result-sentence" id="sentence">Jälkeen $10.00 alennus, $7.20 vero ja $14.58 tippi, kokonaissumma on $111.78.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tuloksesi, piirrettynä</h2>
       <p>Tämä palkki ja taulukko piirretään yllä kirjoittamistasi luvuista. Muuta lukua, niin ne muuttuvat sen mukana.</p>
-      <div class="bar" role="img" id="bar" aria-label="Palkki näyttää loppusumman $111.78 verrattuna lähtöhintaan $100.00">
+      <div class="bar" role="img" id="bar" aria-label="Palkki näyttää lopullisen kokonaissumman $111.78 verrattuna aloitushintaan $100.00">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
@@ -152,8 +152,8 @@
             <tr><td>Hinta ennen alennusta</td><td class="num">$100.00</td></tr>
             <tr><td>Alennus (10.00%)</td><td class="num">−$10.00</td></tr>
             <tr><td>Hinta alennuksen jälkeen</td><td class="num">$90.00</td></tr>
-            <tr><td>Vero</td><td class="num">$7.20</td></tr>
-            <tr><td>Tippi</td><td class="num">$14.58</td></tr>
+            <tr><td>Tax</td><td class="num">$7.20</td></tr>
+            <tr><td>Tip</td><td class="num">$14.58</td></tr>
             <tr><td>Lopullinen kokonaissumma (tuloksesi)</td><td class="num">$111.78</td></tr>
           </tbody>
         </table>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Arkipäivä-keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "palkki", "tests": [{"label": "$100 10%:n alennuksella, 8%:n verolla, 15%:n tipillä", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "$50 ilman alennusta, 20%:n verolla, 10%:n tipillä", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "$80 25%:n alennuksella, ei veroa, ei tippiä", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "Tyhjä syöte: hintalaatikko jätetty tyhjäksi", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "tyhjä", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Erittäin suuri hinta: $999,999,999,999 10%:lla, 8%:lla, 15%:lla", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["hinta", "alennus", "tax", "tip"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "palkki", "tests": [{"label": "$100 10%:n alennuksella, 8%:n verolla, 15%:n tipillä", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "$50 ilman alennusta, 20%:n verolla, 10%:n tipillä", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "$80 25%:n alennuksella, ei veroa, ei tippiä", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "Tyhjä syöte: hintalaatikko jätetty tyhjäksi", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "empty", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Erittäin suuri hinta: $999,999,999,999 10%:lla, 8%:lla, 15%:lla", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["price", "discount", "tax", "tip"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

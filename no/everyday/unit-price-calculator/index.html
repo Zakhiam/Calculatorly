@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser den billigere enhetsprisen mot den kjæreste">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser den billigere enhetsprisen mot den dyreste">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
@@ -151,7 +151,7 @@
           <tbody id="break-body">
             <tr><td>Pakke A enhetspris</td><td class="num">$0.0060 per enhet</td></tr>
             <tr><td>Pakke B enhetspris</td><td class="num">$0.0050 per enhet</td></tr>
-            <tr><td>Forskjell per enhet</td><td class="num">$0.0010</td></tr>
+            <tr><td>Forskjellen per enhet</td><td class="num">$0.0010</td></tr>
             <tr><td>Bedre verdi (resultatet ditt)</td><td class="num">Pakke B er bedre for pengene</td></tr>
           </tbody>
         </table>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Everyday-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "enhetspris", "chart": "bar", "tests": [{"label": "Pakke A $3.00 for 500, Pakke B $5.00 for 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Pakke B er bedre for pengene"}, {"label": "Pakke A $1.00 for 100, Pakke B $3.00 for 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Pakke A er bedre for pengene"}, {"label": "Pakkestørrelse null: Pakke A-størrelse er 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "null", "expect_text": "En pakkestørrelse kan ikke være null"}, {"label": "Tom input: Pakke A-pris er tom", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Veldig store pakker: $999,999,999,999 for 1,000,000 vs $5 for 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Pakke B er bedre for pengene"}], "fields": ["pris_a", "størrelse_a", "pris_b", "størrelse_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "bar", "tests": [{"label": "Pakke A $3.00 for 500, Pakke B $5.00 for 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Pakke B er bedre for pengene"}, {"label": "Pakke A $1.00 for 100, Pakke B $3.00 for 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Pakke A er bedre for pengene"}, {"label": "Pakkestørrelse null: Pakke A-størrelse er 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "En pakkestørrelse kan ikke være null"}, {"label": "Tom input: Pakke A-pris er tom", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Veldig store pakker: $999,999,999,999 for 1,000,000 vs $5 for 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Pakke B er bedre for pengene"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

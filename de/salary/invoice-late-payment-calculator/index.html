@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">$32.88</div>
-        <div class="result-sentence" id="sentence">Eine Rechnung über $5,000.00 bei 8.00% pro Jahr, die 30 Tage zu spät bezahlt wird, schuldet $32.88 Zinsen.</div>
+        <div class="result-sentence" id="sentence">A $5,000.00 Rechnung zu 8.00% pro Jahr, gezahlt 30 Tage verspätet, schuldet $32.88 an Zinsen.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,7 +142,7 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Verspätete Tage: 30</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Tage verspätet: 30</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Zinsen: $32.88</span></span>
       </div>
       <div class="table-scroll">
@@ -151,9 +151,9 @@
           <tbody id="break-body">
             <tr><td>Rechnungsbetrag</td><td class="num">$5,000.00</td></tr>
             <tr><td>Jährlicher Zinssatz</td><td class="num">8.00%</td></tr>
-            <tr><td>Verspätete Tage</td><td class="num">30</td></tr>
+            <tr><td>Tage verspätet</td><td class="num">30</td></tr>
             <tr><td>Geschuldete Zinsen (Ihr Ergebnis)</td><td class="num">$32.88</td></tr>
-            <tr><td>Zu zahlender Gesamtbetrag (Rechnung + Zinsen)</td><td class="num">$5,032.88</td></tr>
+            <tr><td>Zu zahlende Summe (Rechnung + Zinsen)</td><td class="num">$5,032.88</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Gehalt und Steuern“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 bei 8%, 30 Tage verspätet", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 bei 10%, 90 Tage verspätet", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Am Fälligkeitsdatum bezahlt: keine Zinsen", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Leere Eingabe: Betrag leer gelassen", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Vor dem Fälligkeitsdatum bezahlt", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "Das Zahlungsdatum liegt vor dem Fälligkeitsdatum, daher sind keine Verzugszinsen geschuldet."}], "fields": ["Betrag", "rate", "due", "paid"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 bei 8%, 30 Tage verspätet", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 bei 10%, 90 Tage verspätet", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Am Fälligkeitsdatum bezahlt: keine Zinsen", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Leere Eingabe: Betrag leer gelassen", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Vor dem Fälligkeitsdatum bezahlt", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "Das Zahlungsdatum liegt vor dem Fälligkeitsdatum, daher sind keine Verzugszinsen geschuldet."}], "fields": ["amount", "rate", "due", "paid"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">23.00</div>
-        <div class="result-sentence" id="sentence">แต่ละคนจาก 3 คนจ่าย 23.00: บิล 60.00 บวกทิป 9.00 (15.00%) รวมเป็น 69.00 ในสกุลเงินของคุณเอง</div>
+        <div class="result-sentence" id="sentence">แต่ละ 3 ต่อชั่วโมง23.00: บิล 60.00 บวกภาษีการขาย 9.00 (15.00%) คือ 69.00 รวมกัน ในสกุลเงินของคุณเอง</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>ผลลัพธ์ของคุณ วาดไว้</h2>
       <p>แถบและตารางนี้วาดจากตัวเลขที่คุณกรอกด้านบน เปลี่ยนตัวเลขแล้วมันจะเปลี่ยนตาม</p>
-      <div class="bar" role="img" id="bar" aria-label="แถบแสดงทิป 9.00 จากยอดรวม 69.00">
+      <div class="bar" role="img" id="bar" aria-label="แถบแสดงทิป 9.00 จากยอดรวมที่จ่าย 69.00">
         <div class="seg-a" style="width:13.04%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,7 +145,7 @@
         <table>
           <thead><tr><th scope="col">ส่วนของผลรวมของคุณ</th><th scope="col" class="num">มูลค่า</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>บิล</td><td class="num">60.00</td></tr>
+            <tr><td>Bill</td><td class="num">60.00</td></tr>
             <tr><td>ทิป (15.00%)</td><td class="num">9.00</td></tr>
             <tr><td>ยอดรวมที่ต้องจ่าย</td><td class="num">69.00</td></tr>
             <tr><td>จำนวนคน</td><td class="num">3</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมเรื่องประจำวัน สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "บิล 60 ทิป 15% 3 คน", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "บิล 100 ทิป 20% 4 คน", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "บิล 45 ไม่มีทิป 1 คน", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "ข้อมูลว่าง: ช่องบิลปล่อยว่างไว้", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "ว่างเปล่า", "expect_text": "รัฐ: ว่าง"}, {"label": "จำนวนคนเป็นศูนย์: บิล 60 ทิป 15% 0 คน", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "จำนวนคนต้องไม่เป็นศูนย์ ไม่มีผลลัพธ์"}], "fields": ["บิล", "tip", "คน"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "บิล 60 ทิป 15% 3 คน", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "บิล 100 ทิป 20% 4 คน", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "บิล 45 ไม่มีทิป 1 คน", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "ข้อมูลว่าง: ช่องบิลปล่อยว่างไว้", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "empty", "expect_text": "รัฐ: ว่าง"}, {"label": "จำนวนคนเป็นศูนย์: บิล 60 ทิป 15% 0 คน", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "จำนวนคนต้องไม่เป็นศูนย์ ไม่มีผลลัพธ์"}], "fields": ["bill", "tip", "people"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

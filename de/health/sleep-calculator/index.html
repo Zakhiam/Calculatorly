@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">23:15</div>
-        <div class="result-sentence" id="sentence">Um um 07:00 Uhr nach 5 Schlafzyklen zu je 90 Minuten aufzuwachen, gehen Sie um 23:15 Uhr schlafen. Für 6 Zyklen gehen Sie um 21:45 Uhr schlafen, und für 4 Zyklen um 00:45 Uhr.</div>
+        <div class="result-sentence" id="sentence">Um aufzuwachen um 07:00 nach 5 Schlafzyklen zu je 90 Minuten, gehen Sie um 23:15. Für 6 Zyklen gehen Sie um 21:45, und für 4 Zyklen um 00:45.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,13 +135,13 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Beste Schlafenszeit (5 Zyklen, 7.5 Stunden): 23:15</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">6 Zyklen (9 Stunden): 21:45 | 4 Zyklen (6 Stunden): 00:45</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">6 Zyklen (9 Stunden): 21:45  |  4 Zyklen (6 Stunden): 00:45</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Aufwachzeit</td><td class="num">07:00</td></tr>
+            <tr><td>Weckzeit</td><td class="num">07:00</td></tr>
             <tr><td>Minuten zum Einschlafen</td><td class="num">15</td></tr>
             <tr><td>Schlafenszeit für 6 Zyklen (9 Stunden)</td><td class="num">21:45</td></tr>
             <tr><td>Schlafenszeit für 5 Zyklen (7.5 Stunden, Ihr Ergebnis)</td><td class="num">23:15</td></tr>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Gesundheit und Fitness“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "Aufwachen 07:00, 15 Minuten zum Einschlafen", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Aufwachen 06:00, 30 Minuten zum Einschlafen", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Aufwachen 08:30, keine Zeit zum Einschlafen", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Leere Eingabe: Aufwachzeit leer gelassen", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr großer Wert: 999 Minuten zum Einschlafen", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "Minuten zum Einschlafen müssen zwischen 0 und 120 liegen."}], "fields": ["wake", "fall_asleep"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "Aufwachen 07:00, 15 Minuten zum Einschlafen", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Aufwachen 06:00, 30 Minuten zum Einschlafen", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Aufwachen 08:30, keine Zeit zum Einschlafen", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Leere Eingabe: Aufwachzeit leer gelassen", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr großer Wert: 999 Minuten zum Einschlafen", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "Minuten zum Einschlafen müssen zwischen 0 und 120 liegen."}], "fields": ["wake", "fall_asleep"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">36 שנים, 4 חודשים, 27 ימים</div>
-        <div class="result-sentence" id="sentence">הגיל שלכם הוא 36 שנים, 4 חודשים, 27 ימים — כלומר 13,298 ימים בסך הכול.</div>
+        <div class="result-sentence" id="sentence">הגיל שלכם הוא 36 שנים, 4 חודשים, 27 ימים — that is 13,298 ימים בסך הכול.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל מראה גיל בשנים 36 בסולם עד 100">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג גיל בשנים 36 בסולם עד 100">
         <div class="seg-a" style="width:36%"></div>
         <div class="seg-b"></div>
       </div>
@@ -141,7 +141,7 @@
         <table>
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>גיל (התוצאה שלך)</td><td class="num">36 שנים, 4 חודשים, 27 ימים</td></tr>
+            <tr><td>גיל (התוצאה שלכם)</td><td class="num">36 שנים, 4 חודשים, 27 ימים</td></tr>
             <tr><td>סך חודשים</td><td class="num">436</td></tr>
             <tr><td>סך שבועות</td><td class="num">1,899</td></tr>
             <tr><td>סך ימים</td><td class="num">13,298</td></tr>
@@ -225,7 +225,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, ברכזת תאריך ושעה, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "גיל", "chart": "בר-שולחן", "tests": [{"label": "גיל: נולד ב-15 ביוני 1990, נמדד ב-11 בנובמבר 2026", "inputs": {"dob": "1990-06-15", "asof": "2026-11-11"}, "expect": "36 שנים, 4 חודשים, 27 ימים"}, {"label": "גיל: נולד ב-1 בינואר 2000, נמדד ב-11 בנובמבר 2026", "inputs": {"dob": "2000-01-01", "asof": "2026-11-11"}, "expect": "26 שנים, 10 חודשים, 10 ימים"}, {"label": "גיל: נולד ב-15 ביוני 1990, נמדד ב-15 ביוני 2026 (יום הולדת מדויק)", "inputs": {"dob": "1990-06-15", "asof": "2026-06-15"}, "expect": "36 שנים, 0 חודשים, 0 ימים"}, {"label": "קלט ריק: תיבת תאריך הלידה נותרה ריקה", "inputs": {"dob": "", "asof": "2026-11-11"}, "expect_state": "ריק", "expect_text": "מצב: ריק"}, {"label": "תאריך לידה לאחר תאריך המדידה: יליד 2027, נמדד בשנת 2026", "inputs": {"dob": "2027-01-01", "asof": "2026-11-11"}, "expect_state": "לא בתוקף", "expect_text": "תאריך לידה לאחר תאריך מדידה, ללא תוצאה"}], "fields": ["דוב", "כאילו"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "age", "chart": "בר-שולחן", "tests": [{"label": "גיל: נולד ב-15 ביוני 1990, נמדד ב-11 בנובמבר 2026", "inputs": {"dob": "1990-06-15", "asof": "2026-11-11"}, "expect": "36 שנים, 4 חודשים, 27 ימים"}, {"label": "גיל: נולד ב-1 בינואר 2000, נמדד ב-11 בנובמבר 2026", "inputs": {"dob": "2000-01-01", "asof": "2026-11-11"}, "expect": "26 שנים, 10 חודשים, 10 ימים"}, {"label": "גיל: נולד ב-15 ביוני 1990, נמדד ב-15 ביוני 2026 (יום הולדת מדויק)", "inputs": {"dob": "1990-06-15", "asof": "2026-06-15"}, "expect": "36 שנים, 0 חודשים, 0 ימים"}, {"label": "קלט ריק: תיבת תאריך הלידה נותרה ריקה", "inputs": {"dob": "", "asof": "2026-11-11"}, "expect_state": "empty", "expect_text": "מצב: ריק"}, {"label": "תאריך לידה לאחר תאריך המדידה: יליד 2027, נמדד בשנת 2026", "inputs": {"dob": "2027-01-01", "asof": "2026-11-11"}, "expect_state": "invalid", "expect_text": "תאריך לידה לאחר תאריך מדידה, ללא תוצאה"}], "fields": ["dob", "asof"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

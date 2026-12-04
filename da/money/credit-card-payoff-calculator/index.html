@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">33 måneder, $1,522.10 i renter</div>
-        <div class="result-sentence" id="sentence">Betalt i alt $6,522.10 over 33 måneder. Den første måneds rente $83.33.</div>
+        <div class="result-sentence" id="sentence">Samlet betalt $6,522.10 over 33 måneder. Første måneds rente $83.33.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,22 +133,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Dit resultat, tegnet</h2>
       <p>Denne søjle og tabel er tegnet ud fra de tal, du skrev ovenfor. Ændr et tal, og de ændrer sig med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Søjle, der viser kortsaldoen $5,000.00 ud af det samlede betalte beløb $6,522.10">
+      <div class="bar" role="img" id="bar" aria-label="Søjle, der viser kortets saldo $5,000.00 ud af det samlede betalte beløb $6,522.10">
         <div class="seg-a" style="width:76.66%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Kortsaldo: $5,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Renter i alt: $1,522.10</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Samlede renter: $1,522.10</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Måneder til at rydde kortet</td><td class="num">33 måneder</td></tr>
-            <tr><td>Betalt i alt</td><td class="num">$6,522.10</td></tr>
-            <tr><td>Renter i alt (dit resultat)</td><td class="num">$1,522.10</td></tr>
-            <tr><td>Første måneds renter</td><td class="num">$83.33</td></tr>
+            <tr><td>Samlet betalt</td><td class="num">$6,522.10</td></tr>
+            <tr><td>Samlede renter (dit resultat)</td><td class="num">$1,522.10</td></tr>
+            <tr><td>Første måneds rente</td><td class="num">$83.33</td></tr>
             <tr><td>Sidste betaling</td><td class="num">$122.10</td></tr>
           </tbody>
         </table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Penge-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "søjle", "tests": [{"label": "$5,000 til 20 %, med afdrag på $200 om måneden", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 måneder, $1,522.10 i renter"}, {"label": "$1,000 til 15 %, med afdrag på $100 om måneden", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 måneder, $75.03 i renter"}, {"label": "Ydelse for lille: $50 om måneden på $5,000 til 20%", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "ugyldig", "expect_text": "Ydelsen dækker ikke den månedlige rente, så saldoen falder aldrig"}, {"label": "Tomt input: saldo-feltet efterladt tomt", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget stor saldo: $999,999,999,999 ved 12%, med $20,000,000,000 i ydelse om måneden", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 måneder, $393,236,631,603.61 i renter"}], "fields": ["saldo", "sats", "betaling"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "søjle", "tests": [{"label": "$5,000 til 20 %, med afdrag på $200 om måneden", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 måneder, $1,522.10 i renter"}, {"label": "$1,000 til 15 %, med afdrag på $100 om måneden", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 måneder, $75.03 i renter"}, {"label": "Ydelse for lille: $50 om måneden på $5,000 til 20%", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "Ydelsen dækker ikke den månedlige rente, så saldoen falder aldrig"}, {"label": "Tomt input: saldo-feltet efterladt tomt", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget stor saldo: $999,999,999,999 ved 12%, med $20,000,000,000 i ydelse om måneden", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 måneder, $393,236,631,603.61 i renter"}], "fields": ["balance", "rate", "payment"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

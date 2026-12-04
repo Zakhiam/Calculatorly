@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">$659.96</div>
-        <div class="result-sentence" id="sentence">Et engangsbeløb på $100,000.00 til 5.00 % om året udbetalt over 20 år giver $659.96 om måneden.</div>
+        <div class="result-sentence" id="sentence">Et engangsbeløb på $100,000.00 til 5.00% om året betalt over 20 år giver $659.96 om måneden.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -147,9 +147,9 @@
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Månedlig indkomst</td><td class="num">$659.96</td></tr>
-            <tr><td>Måneder</td><td class="num">240</td></tr>
+            <tr><td>Months</td><td class="num">240</td></tr>
             <tr><td>Engangsbeløb</td><td class="num">$100,000.00</td></tr>
-            <tr><td>Indkomst i alt</td><td class="num">$158,389.38</td></tr>
+            <tr><td>Samlet indkomst</td><td class="num">$158,389.38</td></tr>
             <tr><td>Rentedel</td><td class="num">$58,389.38</td></tr>
           </tbody>
         </table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Penge-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "livrente", "chart": "livrente", "tests": [{"label": "Engangsbeløb $100,000.00 til 5% over 20 år", "inputs": {"p": "100000", "r": "5", "y": "20"}, "expect": "$659.96"}, {"label": "Tjek uden rente: $120,000.00 til 0% over 10 år", "inputs": {"p": "120000", "r": "0", "y": "10"}, "expect": "$1,000.00"}, {"label": "Engangsbeløb $50,000.00 til 4% over 10 år", "inputs": {"p": "50000", "r": "4", "y": "10"}, "expect": "$506.23"}, {"label": "Engangsbeløb $250,000.00 til 6% over 25 år", "inputs": {"p": "250000", "r": "6", "y": "25"}, "expect": "$1,610.75"}, {"label": "Tomt input: feltet for engangsbeløb efterladt tomt", "inputs": {"p": "", "r": "5", "y": "20"}, "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}], "fields": ["p", "r", "y"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "annuity", "chart": "livrente", "tests": [{"label": "Engangsbeløb $100,000.00 til 5% over 20 år", "inputs": {"p": "100000", "r": "5", "y": "20"}, "expect": "$659.96"}, {"label": "Tjek uden rente: $120,000.00 til 0% over 10 år", "inputs": {"p": "120000", "r": "0", "y": "10"}, "expect": "$1,000.00"}, {"label": "Engangsbeløb $50,000.00 til 4% over 10 år", "inputs": {"p": "50000", "r": "4", "y": "10"}, "expect": "$506.23"}, {"label": "Engangsbeløb $250,000.00 til 6% over 25 år", "inputs": {"p": "250000", "r": "6", "y": "25"}, "expect": "$1,610.75"}, {"label": "Tomt input: feltet for engangsbeløb efterladt tomt", "inputs": {"p": "", "r": "5", "y": "20"}, "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}], "fields": ["p", "r", "y"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

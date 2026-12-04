@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">2.9 litre</div>
-        <div class="result-sentence" id="sentence">1.00 aktif saatle 70.00 kg'da günde 2.9 litre su hedefleyin. Bu yalnızca genel bir yol göstericidir, tıbbi tavsiye değildir.</div>
+        <div class="result-sentence" id="sentence">Saat 70.00 kg, 1.00 aktif saat, hedefleyin 2.9 litre su. Bu yalnızca genel bir rehberdir, tıbbi tavsiye değildir.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: 4 litreden günlük alım">
+      <div class="bar" role="img" id="bar" aria-label="4 litre üzerinden günlük alımı gösteren çubuk">
         <div class="seg-a" style="width:71.25%"></div>
         <div class="seg-b"></div>
       </div>
@@ -141,10 +141,10 @@
         <table>
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Baz tutar (kg başına 35 ml)</td><td class="num">2.45 litre</td></tr>
+            <tr><td>Temel tutar (kg başına 35 ml)</td><td class="num">2.45 litre</td></tr>
             <tr><td>Aktivite için ek (saatte 400 ml)</td><td class="num">0.40 litre</td></tr>
             <tr><td>Günlük su alımı (sonucunuz)</td><td class="num">2.9 litre</td></tr>
-            <tr><td>Mililitre cinsinden</td><td class="num">2,850 ml</td></tr>
+            <tr><td>Mililitre olarak</td><td class="num">2,850 ml</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Sağlık ve Fitness merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 aktif saat", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 litre"}, {"label": "80 kg, aktivite yok", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 litre"}, {"label": "60 kg, 2 aktif saat", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 litre"}, {"label": "Boş girdi: kilo boş bırakıldı", "inputs": {"weight": "", "activity": "1"}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Aralığın altında ağırlık: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "aralık", "expect_text": "Ağırlık 20 ile 300 kg arasında olmalıdır."}], "fields": ["ağırlık", "aktivite"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 aktif saat", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 litre"}, {"label": "80 kg, aktivite yok", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 litre"}, {"label": "60 kg, 2 aktif saat", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 litre"}, {"label": "Boş girdi: kilo boş bırakıldı", "inputs": {"weight": "", "activity": "1"}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Aralığın altında ağırlık: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "Ağırlık 20 ile 300 kg arasında olmalıdır."}], "fields": ["weight", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

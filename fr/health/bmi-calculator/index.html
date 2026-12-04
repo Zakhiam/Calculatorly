@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">22.9</div>
-        <div class="result-sentence" id="sentence">Votre IMC est de 22.9 (un poids sain). L'IMC n'est qu'un guide — il ne mesure pas à lui seul la masse grasse, les muscles ou la santé.</div>
+        <div class="result-sentence" id="sentence">Votre IMC est 22.9 (un poids sain). BMI is a guide only — it does not measure body fat, muscle or health on its own.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -139,17 +139,17 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Votre IMC : 22.9</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Poids normal pour votre taille : 56.7 à 76.3 kg</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Poids sain pour votre taille : 56.7 à 76.3 kg</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Poids</td><td class="num">70.0 kg</td></tr>
-            <tr><td>Taille</td><td class="num">175.0 cm</td></tr>
+            <tr><td>Weight</td><td class="num">70.0 kg</td></tr>
+            <tr><td>Height</td><td class="num">175.0 cm</td></tr>
             <tr><td>IMC (votre résultat)</td><td class="num">22.9</td></tr>
-            <tr><td>Catégorie</td><td class="num">un poids normal</td></tr>
-            <tr><td>Fourchette de poids normal pour votre taille</td><td class="num">56.7 à 76.3 kg</td></tr>
+            <tr><td>Category</td><td class="num">un poids sain</td></tr>
+            <tr><td>Plage de poids sain pour votre taille</td><td class="num">56.7 à 76.3 kg</td></tr>
           </tbody>
         </table>
       </div>
@@ -190,6 +190,7 @@
         <li><a href="../../guides/bmi-guide/">Apprenez comment : Guide de l'IMC : ce que signifie votre indice de masse corporelle<span class="d">Apprenez ce que signifie l'IMC, comment la formule fonctionne, et ce que votre résultat dit sur le poids pour la taille.</span><span class="u mono">calculatorly.online/guides/bmi-guide/</span></a></li>
         <li><a href="/fr/health/bmr-calculator/">Calculateur de métabolisme de base<span class="d">Calculez votre métabolisme de base, les calories que vous brûlez au repos.</span><span class="u mono">calculatorly.online/health/bmr-calculator/</span></a></li>
         <li><a href="/fr/health/calorie-tdee-calculator/">Calculateur de calories et de TDEE<span class="d">Calculez vos besoins caloriques quotidiens (TDEE) à partir du niveau d'activité.</span><span class="u mono">calculatorly.online/health/calorie-tdee-calculator/</span></a></li>
+        <li><a href="/fr/health/child-bmi-calculator/">Calculateur d’IMC pour enfants<span class="d">Le percentile d’IMC d’un enfant sur les courbes de croissance du CDC, de 2 à 20 ans.</span><span class="u mono">calculatorly.online/health/child-bmi-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -230,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Santé et forme, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "bmi", "chart": "bar-table", "tests": [{"label": "IMC : 70 kg pour 175 cm", "inputs": {"weight": "70", "height": "175", "units": "métrique"}, "expect": "22.9"}, {"label": "IMC : 154 lb pour 69 po", "inputs": {"weight": "154", "height": "69", "units": "impérial"}, "expect": "22.7"}, {"label": "IMC : 50 kg pour 160 cm", "inputs": {"weight": "50", "height": "160", "units": "métrique"}, "expect": "19.5"}, {"label": "Saisie vide : la case du poids laissée vide", "inputs": {"weight": "", "height": "175", "units": "métrique"}, "expect_state": "vide", "expect_text": "État : vide"}, {"label": "Hors limites : taille de 300 cm", "inputs": {"weight": "70", "height": "300", "units": "métrique"}, "expect_state": "invalide", "expect_text": "Taille hors limites, pas de résultat"}], "fields": ["poids", "taille", "unités"]}</script>
+    <script type="application/json" id="tool-config">{"tool":"bmi","chart":"bar-table","tests":[{"label":"IMC : 70 kg pour 175 cm","inputs":{"weight":"70","height":"175","units":"metric"},"expect":"22.9"},{"label":"IMC : 154 lb pour 69 po","inputs":{"weight":"154","height":"69","units":"imperial"},"expect":"22.7"},{"label":"IMC : 50 kg pour 160 cm","inputs":{"weight":"50","height":"160","units":"metric"},"expect":"19.5"},{"label":"Saisie vide : la case du poids laissée vide","inputs":{"weight":"","height":"175","units":"metric"},"expect_state":"empty","expect_text":"État : vide"},{"label":"Hors limites : taille de 300 cm","inputs":{"weight":"70","height":"300","units":"metric"},"expect_state":"invalid","expect_text":"Taille hors limites, pas de résultat"}],"fields":["weight","height","units"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

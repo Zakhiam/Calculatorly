@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Disemak ✓</div>
         <div class="result-label">Keputusan</div>
         <div class="result" id="result">$13,846.15</div>
-        <div class="result-sentence" id="sentence">Gaji mingguan $1,153.85 selama 12.00 minggu pada 100.00% memberikan $13,846.15 bagi cuti.</div>
+        <div class="result-sentence" id="sentence">Gaji mingguan $1,153.85 bagi 12.00 minggu pada 100.00% memberikan $13,846.15 bagi cuti.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,12 +133,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Keputusan anda, dilukis</h2>
       <p>Bar dan jadual ini dilukis daripada nombor yang anda taip di atas. Ubah nombor dan ia berubah bersamanya.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar menunjukkan bayaran cuti daripada gaji tahunan">
+      <div class="bar" role="img" id="bar" aria-label="Bar menunjukkan gaji cuti daripada gaji tahunan">
         <div class="seg-a" style="width:23.08%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Bayaran cuti: $13,846.15</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Gaji cuti: $13,846.15</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Gaji tahunan: $60,000.00</span></span>
       </div>
       <div class="table-scroll">
@@ -148,7 +148,7 @@
             <tr><td>Gaji tahunan</td><td class="num">$60,000.00</td></tr>
             <tr><td>Gaji mingguan</td><td class="num">$1,153.85</td></tr>
             <tr><td>Minggu cuti</td><td class="num">12.00</td></tr>
-            <tr><td>Kadar bayaran</td><td class="num">100.00%</td></tr>
+            <tr><td>Kadar gaji</td><td class="num">100.00%</td></tr>
             <tr><td>Jumlah gaji cuti (keputusan anda)</td><td class="num">$13,846.15</td></tr>
           </tbody>
         </table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Gaji dan Cukai, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "bar-table", "tests": [{"label": "Gaji $60,000, 12 minggu pada 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "Gaji $52,000, 10 minggu pada 50%", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "Gaji $78,000, 26 minggu pada 80%", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "Input kosong: minggu dibiarkan kosong", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "kosong", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Kadar bayaran melebihi 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "julat", "expect_text": "Kadar bayaran tidak boleh melebihi 100%."}], "fields": ["gaji", "minggu", "pay_rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "bar-table", "tests": [{"label": "Gaji $60,000, 12 minggu pada 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "Gaji $52,000, 10 minggu pada 50%", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "Gaji $78,000, 26 minggu pada 80%", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "Input kosong: minggu dibiarkan kosong", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "empty", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Kadar bayaran melebihi 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "range", "expect_text": "Kadar bayaran tidak boleh melebihi 100%."}], "fields": ["salary", "weeks", "pay_rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">£28,719.60</div>
-        <div class="result-sentence" id="sentence">귀하의 실제 급여는 세금 코드 1,257L에 따라 소득세 및 국민 보험을 제하고 급여 £35,000.00에서 연간 £28,719.60(월 £2,393.30)입니다.</div>
+        <div class="result-sentence" id="sentence">귀하의 실손 급여는 다음과 같습니다. £28,719.60 일년 (£2,393.30 한 달) 월급에서 £35,000.00 소득세 및 국민보험 후, 세금 코드 1,257L.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,13 +134,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="급여 £35,000.00 중 실손 급여 £28,719.60를 보여주는 바">
+      <div class="bar" role="img" id="bar" aria-label="집에서 받을 수 있는 급여를 보여주는 바 £28,719.60 월급에서 £35,000.00">
         <div class="seg-a" style="width:82.06%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">집에서 받을 수 있는 급여: £28,719.60</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">세금 및 국민 보험 중단: £6,280.40</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">집에 가져가는 급여: £28,719.60</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">세금 및 국민 보험이 중단되었습니다. £6,280.40</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 급여 및 세금 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "집에 가져가기", "chart": "바 테이블", "tests": [{"label": "자가수당: 2026/27년 £35,000, 코드 1257L", "inputs": {"salary": "35000", "code": "1257"}, "expect": "£28,719.60"}, {"label": "자가수당: 2026/27년 £60,000, 코드 1257L", "inputs": {"salary": "60000", "code": "1257"}, "expect": "£45,357.40"}, {"label": "자가수당: 2026/27년 £120,000, 코드 1257L(수당 감소)", "inputs": {"salary": "120000", "code": "1257"}, "expect": "£76,157.40"}, {"label": "빈 입력: 급여 상자가 비어 있습니다.", "inputs": {"salary": "", "code": "1257"}, "expect_state": "비어 있음", "expect_text": "상태: 비어 있음"}, {"label": "매우 큰 가치: 2026/27년 £999,999,999,999, 코드 1257L", "inputs": {"salary": "999999999999", "code": "1257"}, "expect": "£530,000,011,785.87"}], "fields": ["급여", "코드"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-uk", "chart": "바 테이블", "tests": [{"label": "자가수당: 2026/27년 £35,000, 코드 1257L", "inputs": {"salary": "35000", "code": "1257"}, "expect": "£28,719.60"}, {"label": "자가수당: 2026/27년 £60,000, 코드 1257L", "inputs": {"salary": "60000", "code": "1257"}, "expect": "£45,357.40"}, {"label": "자가수당: 2026/27년 £120,000, 코드 1257L(수당 감소)", "inputs": {"salary": "120000", "code": "1257"}, "expect": "£76,157.40"}, {"label": "빈 입력: 급여 상자가 비어 있습니다.", "inputs": {"salary": "", "code": "1257"}, "expect_state": "empty", "expect_text": "상태: 비어 있음"}, {"label": "매우 큰 가치: 2026/27년 £999,999,999,999, 코드 1257L", "inputs": {"salary": "999999999999", "code": "1257"}, "expect": "£530,000,011,785.87"}], "fields": ["salary", "code"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

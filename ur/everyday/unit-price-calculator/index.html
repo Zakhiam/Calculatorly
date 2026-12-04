@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">پیک بی بہتر قیمت ہے۔</div>
-        <div class="result-sentence" id="sentence">پیک A: $0.0060 فی یونٹ۔ پیک B: $0.0050 فی یونٹ۔ پیک بی $0.0010 فی یونٹ بچاتا ہے۔</div>
+        <div class="result-sentence" id="sentence">پیک A: $0.0060 فی یونٹ پیک بی: $0.0050 فی یونٹ پیک بی ڈالر بچاتا ہے۔0.0010 فی یونٹ</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -152,7 +152,7 @@
             <tr><td>پیک اے یونٹ کی قیمت</td><td class="num">$0.0060 فی یونٹ</td></tr>
             <tr><td>پیک بی یونٹ کی قیمت</td><td class="num">$0.0050 فی یونٹ</td></tr>
             <tr><td>فی یونٹ فرق</td><td class="num">$0.0010</td></tr>
-            <tr><td>بہتر قیمت (آپ کا نتیجہ)</td><td class="num">پیک بی بہتر قیمت ہے۔</td></tr>
+            <tr><td>بہتر قدر (آپ کا نتیجہ)</td><td class="num">پیک بی بہتر قیمت ہے۔</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، روزمرہ کے مرکز میں، بغیر کسی لائبریری اور سرور کے مشترکہ ٹیمپلیٹ سے بنایا گیا ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "یونٹ کی قیمت", "chart": "بار", "tests": [{"label": "500 میں A $3.00 پیک کریں، 1,000 کے لئے B $5.00 پیک کریں", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "پیک بی بہتر قیمت ہے۔"}, {"label": "100 میں A $1.00 پیک کریں، B $3.00 200 میں پیک کریں", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "پیک اے بہتر قیمت ہے۔"}, {"label": "پیک سائز صفر: پیک اے کا سائز 0 ہے۔", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "صفر", "expect_text": "ایک پیک سائز صفر نہیں ہو سکتا"}, {"label": "خالی ان پٹ: ایک قیمت کو خالی چھوڑ دیں۔", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "خالی", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑے پیک: $999,999,999,999 کے لیے 1,000,000 بمقابلہ $5 کے لیے 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "پیک بی بہتر قیمت ہے۔"}], "fields": ["قیمت_a", "size_a", "قیمت_ب", "سائز_ب"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "بار", "tests": [{"label": "500 میں A $3.00 پیک کریں، 1,000 کے لئے B $5.00 پیک کریں", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "پیک بی بہتر قیمت ہے۔"}, {"label": "100 میں A $1.00 پیک کریں، B $3.00 200 میں پیک کریں", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "پیک اے بہتر قیمت ہے۔"}, {"label": "پیک سائز صفر: پیک اے کا سائز 0 ہے۔", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "ایک پیک سائز صفر نہیں ہو سکتا"}, {"label": "خالی ان پٹ: ایک قیمت کو خالی چھوڑ دیں۔", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑے پیک: $999,999,999,999 کے لیے 1,000,000 بمقابلہ $5 کے لیے 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "پیک بی بہتر قیمت ہے۔"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

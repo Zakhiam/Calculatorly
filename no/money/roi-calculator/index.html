@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">25.00%</div>
-        <div class="result-sentence" id="sentence">Å investere $1,000.00 og motta $1,250.00 er en gevinst på $250.00, en avkastning på 25.00%.</div>
+        <div class="result-sentence" id="sentence">Investering $1,000.00 og mottar $1,250.00 er en gain av $250.00, en retur av 25.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,7 +130,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser beløpet mottatt mot det største av de to beløpene">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser beløpet mottatt mot det største av de to beløpene">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Money-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "avkastning", "chart": "avkastning", "tests": [{"label": "Invester $1,000.00, motta $1,250.00", "inputs": {"c": "1000", "v": "1250"}, "expect": "25.00%"}, {"label": "Tapssjekk: invester $2,000.00, motta $1,800.00", "inputs": {"c": "2000", "v": "1800"}, "expect": "-10.00%"}, {"label": "Ingen endringssjekk: invester $500.00, motta $500.00", "inputs": {"c": "500", "v": "500"}, "expect": "0.00%"}, {"label": "Dobbeltsjekk: invester $500.00, motta $1,500.00", "inputs": {"c": "500", "v": "1500"}, "expect": "200.00%"}, {"label": "Nullsjekk: investert beløp er null", "inputs": {"c": "0", "v": "100"}, "expect_state": "null", "expect_text": "Tydelig melding: kan ikke dividere med null"}], "fields": ["c", "v"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "roi", "chart": "avkastning", "tests": [{"label": "Invester $1,000.00, motta $1,250.00", "inputs": {"c": "1000", "v": "1250"}, "expect": "25.00%"}, {"label": "Tapssjekk: invester $2,000.00, motta $1,800.00", "inputs": {"c": "2000", "v": "1800"}, "expect": "-10.00%"}, {"label": "Ingen endringssjekk: invester $500.00, motta $500.00", "inputs": {"c": "500", "v": "500"}, "expect": "0.00%"}, {"label": "Dobbeltsjekk: invester $500.00, motta $1,500.00", "inputs": {"c": "500", "v": "1500"}, "expect": "200.00%"}, {"label": "Nullsjekk: investert beløp er null", "inputs": {"c": "0", "v": "100"}, "expect_state": "zero", "expect_text": "Tydelig melding: kan ikke dividere med null"}], "fields": ["c", "v"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

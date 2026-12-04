@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
-        <div class="result" id="result">marge de 33.33%</div>
-        <div class="result-sentence" id="sentence">Un coût de $60.00 et un prix de $90.00 donnent un bénéfice de $30.00 : une marge de 33.33 % et une majoration de 50.00 %.</div>
+        <div class="result" id="result">33.33% de marge</div>
+        <div class="result-sentence" id="sentence">Coût $60.00 et le prix $90.00 donnent un bénéfice de $30.00: une marge de 33.33% et une majoration de 50.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,7 +130,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Votre résultat, en graphique</h2>
       <p>Cette barre et ce tableau sont établis à partir des chiffres que vous avez saisis ci-dessus. Changez un chiffre et ils changent avec lui.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barre montrant le coût comme part du prix de vente">
+      <div class="bar" role="img" id="bar" aria-label="Barre montrant le coût en part du prix de vente">
         <div class="seg-a" style="width:66.67%"></div>
         <div class="seg-b"></div>
       </div>
@@ -142,11 +142,11 @@
         <table>
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Coût</td><td class="num">$60.00</td></tr>
+            <tr><td>Cost</td><td class="num">$60.00</td></tr>
             <tr><td>Prix de vente</td><td class="num">$90.00</td></tr>
-            <tr><td>Bénéfice</td><td class="num">$30.00</td></tr>
-            <tr><td>Marge</td><td class="num">33.33%</td></tr>
-            <tr><td>Majoration</td><td class="num">50.00%</td></tr>
+            <tr><td>Profit</td><td class="num">$30.00</td></tr>
+            <tr><td>Margin</td><td class="num">33.33%</td></tr>
+            <tr><td>Markup</td><td class="num">50.00%</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Argent, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "marge", "chart": "marge", "tests": [{"label": "Coût $60.00, prix $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "marge de 33.33%"}, {"label": "Coût $40.00, prix $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "marge de 60.00%"}, {"label": "Vérification de coût nul : coût $0.00, prix $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "marge de 100.00%"}, {"label": "Vérification sans bénéfice : coût $80.00, prix $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "marge de 0.00%"}, {"label": "Vérification zéro : prix de vente nul", "inputs": {"c": "50", "p": "0"}, "expect_state": "zéro", "expect_text": "Message clair : impossible de diviser par zéro"}], "fields": ["c", "p"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "margin", "chart": "marge", "tests": [{"label": "Coût $60.00, prix $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "33.33% de marge"}, {"label": "Coût $40.00, prix $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "60.00% de marge"}, {"label": "Vérification de coût nul : coût $0.00, prix $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "100.00% de marge"}, {"label": "Vérification sans bénéfice : coût $80.00, prix $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "0.00% de marge"}, {"label": "Vérification zéro : prix de vente nul", "inputs": {"c": "50", "p": "0"}, "expect_state": "zero", "expect_text": "Message clair : impossible de diviser par zéro"}], "fields": ["c", "p"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

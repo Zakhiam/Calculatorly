@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">09:00</div>
-        <div class="result-sentence" id="sentence">Europe/London میں 11 نومبر 2026 کو 14:00 بجے America/New_York (5 گھنٹے پیچھے) میں 11 نومبر 2026 کو 09:00 ہے۔</div>
+        <div class="result-sentence" id="sentence">14:00 پر 11 Nov 2026 میں Europe/London ہے 09:00 پر 11 Nov 2026 میں America/New_York (5 hours behind).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -143,17 +143,17 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">America/New_York میں وقت: 09:00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">وقت میں America/New_York: 09:00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">نئے زون میں دن کا وقت</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">آپ کی رقم کا حصہ</th><th scope="col" class="num">قدر</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>تاریخ</td><td class="num">11 نومبر 2026</td></tr>
-            <tr><td>Europe/London میں وقت</td><td class="num">14:00</td></tr>
-            <tr><td>America/New_York میں وقت</td><td class="num">09:00</td></tr>
-            <tr><td>فرق</td><td class="num">5 گھنٹے پیچھے</td></tr>
+            <tr><td>Date</td><td class="num">11 Nov 2026</td></tr>
+            <tr><td>وقت میں Europe/London</td><td class="num">14:00</td></tr>
+            <tr><td>وقت میں America/New_York</td><td class="num">09:00</td></tr>
+            <tr><td>Difference</td><td class="num">5 hours behind</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، تاریخ اور وقت کے مرکز میں، مشترکہ ٹیمپلیٹ سے بغیر کسی لائبریری اور سرور کے بنایا گیا ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ٹائم زون", "chart": "ٹائم زون", "tests": [{"label": "14:00 لندن میں 11 نومبر 2026 کو → نیویارک", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 لندن میں 11 جون 2026 کو → نیویارک", "inputs": {"date": "2026-06-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 ٹوکیو میں 11 نومبر 2026 کو → لندن", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Asia/Tokyo", "to": "Europe/London"}, "expect": "05:00"}, {"label": "15 جنوری 2026 کو سڈنی میں 12:00 بجے → لاس اینجلس", "inputs": {"date": "2026-01-15", "time": "12:00", "frm": "Australia/Sydney", "to": "America/Los_Angeles"}, "expect": "17:00"}, {"label": "غلط وقت: 25:00 وقت نہیں ہے۔", "inputs": {"date": "2026-11-11", "time": "25:00", "frm": "Europe/London", "to": "America/New_York"}, "expect_state": "غلطی", "expect_text": "واضح پیغام: وقت HH:MM، گھنٹے 00-23 ہونا چاہیے۔"}], "fields": ["تاریخ", "وقت", "frm", "کو"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time-zone", "chart": "ٹائم زون", "tests": [{"label": "14:00 لندن میں 11 نومبر 2026 کو → نیویارک", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 لندن میں 11 جون 2026 کو → نیویارک", "inputs": {"date": "2026-06-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 ٹوکیو میں 11 نومبر 2026 کو → لندن", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Asia/Tokyo", "to": "Europe/London"}, "expect": "05:00"}, {"label": "15 جنوری 2026 کو سڈنی میں 12:00 بجے → لاس اینجلس", "inputs": {"date": "2026-01-15", "time": "12:00", "frm": "Australia/Sydney", "to": "America/Los_Angeles"}, "expect": "17:00"}, {"label": "غلط وقت: 25:00 وقت نہیں ہے۔", "inputs": {"date": "2026-11-11", "time": "25:00", "frm": "Europe/London", "to": "America/New_York"}, "expect_state": "error", "expect_text": "واضح پیغام: وقت HH:MM، گھنٹے 00-23 ہونا چاہیے۔"}], "fields": ["date", "time", "frm", "to"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

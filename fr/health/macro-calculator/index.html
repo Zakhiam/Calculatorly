@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
-        <div class="result" id="result">Protéines 150 g, Glucides 200 g, Lipides 67 g</div>
-        <div class="result-sentence" id="sentence">Les protéines donnent 600 calories, les glucides 800 et les lipides 603, d'après les grammes arrondis.</div>
+        <div class="result" id="result">Protéines 150 g, glucides 200 g, lipides 67 g</div>
+        <div class="result-sentence" id="sentence">Les protéines donnent 600 calories, glucides 800 et les graisses 603, à partir des grammes arrondis.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,22 +137,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Votre résultat, en graphique</h2>
       <p>Cette barre et ce tableau sont établis à partir des chiffres que vous avez saisis ci-dessus. Changez un chiffre et ils changent avec lui.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barre montrant les calories des protéines sur le total">
+      <div class="bar" role="img" id="bar" aria-label="Barre montrant les calories protéiques sur le total">
         <div class="seg-a" style="width:29.96%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Calories des protéines : 600</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Calories protéiques : 600</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Calories des glucides et des lipides : 1403</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Protéines</td><td class="num">150 g (600 calories)</td></tr>
-            <tr><td>Glucides</td><td class="num">200 g (800 calories)</td></tr>
-            <tr><td>Lipides</td><td class="num">67 g (603 calories)</td></tr>
-            <tr><td>Total des grammes arrondis</td><td class="num">2003 calories</td></tr>
+            <tr><td>Protein</td><td class="num">150 g (600 calories)</td></tr>
+            <tr><td>Carbs</td><td class="num">200 g (800 calories)</td></tr>
+            <tr><td>Fat</td><td class="num">67 g (603 calories)</td></tr>
+            <tr><td>Total à partir des grammes arrondis</td><td class="num">2003 calories</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Santé et forme, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "barre", "tests": [{"label": "2,000 calories, 30 % de protéines, 40 % de glucides, 30 % de lipides", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Protéines 150 g, Glucides 200 g, Lipides 67 g"}, {"label": "2,500 calories, 25 % de protéines, 50 % de glucides, 25 % de lipides", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Protéines 156 g, Glucides 313 g, Lipides 69 g"}, {"label": "Le partage totalise 90, pas 100", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "invalide", "expect_text": "Protéines, glucides et lipides doivent totaliser 100 %"}, {"label": "Saisie vide : la case des calories laissée vide", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Calories très élevées : 100,000 par jour, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Protéines 7500 g, Glucides 10000 g, Lipides 3333 g"}], "fields": ["calories", "protéines", "glucides", "lipides"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "barre", "tests": [{"label": "2,000 calories, 30 % de protéines, 40 % de glucides, 30 % de lipides", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Protéines 150 g, glucides 200 g, lipides 67 g"}, {"label": "2,500 calories, 25 % de protéines, 50 % de glucides, 25 % de lipides", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Protéines 156 g, glucides 313 g, lipides 69 g"}, {"label": "Le partage totalise 90, pas 100", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "invalid", "expect_text": "Protéines, glucides et lipides doivent totaliser 100 %"}, {"label": "Saisie vide : la case des calories laissée vide", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Calories très élevées : 100,000 par jour, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Protéines 7500 g, glucides 10000 g, lipides 3333 g"}], "fields": ["calories", "protein", "carbs", "fat"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

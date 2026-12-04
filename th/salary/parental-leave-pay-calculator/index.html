@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">$13,846.15</div>
-        <div class="result-sentence" id="sentence">ค่าจ้างรายสัปดาห์ $1,153.85 เป็นเวลา 12.00 สัปดาห์ ที่ 100.00% ให้ $13,846.15 สำหรับวันหยุด</div>
+        <div class="result-sentence" id="sentence">ค่าจ้างรายสัปดาห์ $1,153.85 สำหรับ 12.00 สัปดาห์ที่ 100.00% ให้ $13,846.15 สำหรับวันหยุด</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>ผลลัพธ์ของคุณ วาดไว้</h2>
       <p>แถบและตารางนี้วาดจากตัวเลขที่คุณกรอกด้านบน เปลี่ยนตัวเลขแล้วมันจะเปลี่ยนตาม</p>
-      <div class="bar" role="img" id="bar" aria-label="แถบแสดงค่าจ้างช่วงลาจากเงินเดือนรายปี">
+      <div class="bar" role="img" id="bar" aria-label="แถบแสดงค่าจ้างวันหยุดจากเงินเดือนต่อปี">
         <div class="seg-a" style="width:23.08%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">ค่าจ้างลา: $13,846.15</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">เงินเดือนต่อปี: $60,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">ค่าจ้างวันหยุด: $13,846.15</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">เงินเดือนรายปี: $60,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">ส่วนของผลรวมของคุณ</th><th scope="col" class="num">มูลค่า</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>เงินเดือนต่อปี</td><td class="num">$60,000.00</td></tr>
+            <tr><td>เงินเดือนรายปี</td><td class="num">$60,000.00</td></tr>
             <tr><td>ค่าจ้างรายสัปดาห์</td><td class="num">$1,153.85</td></tr>
-            <tr><td>สัปดาห์ของวันหยุด</td><td class="num">12.00</td></tr>
+            <tr><td>สัปดาห์ที่ลา</td><td class="num">12.00</td></tr>
             <tr><td>อัตราค่าจ้าง</td><td class="num">100.00%</td></tr>
-            <tr><td>ค่าจ้างลาพักร้อนรวม (ผลลัพธ์ของคุณ)</td><td class="num">$13,846.15</td></tr>
+            <tr><td>ค่าจ้างวันหยุดรวม (ผลลัพธ์ของคุณ)</td><td class="num">$13,846.15</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมเงินเดือนและภาษี สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "bar-table", "tests": [{"label": "เงินเดือน $60,000 ลา 12 สัปดาห์ ที่ 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "เงินเดือน $52,000 ลา 10 สัปดาห์ ที่ 50%", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "เงินเดือน $78,000 ลา 26 สัปดาห์ ที่ 80%", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "ข้อมูลว่าง: สัปดาห์ปล่อยว่างไว้", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "ว่างเปล่า", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "อัตราค่าจ้างเกิน 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "ช่วง", "expect_text": "อัตราค่าจ้างต้องไม่เกิน 100%"}], "fields": ["เงินเดือน", "weeks", "pay_rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "bar-table", "tests": [{"label": "เงินเดือน $60,000 ลา 12 สัปดาห์ ที่ 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "เงินเดือน $52,000 ลา 10 สัปดาห์ ที่ 50%", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "เงินเดือน $78,000 ลา 26 สัปดาห์ ที่ 80%", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "ข้อมูลว่าง: สัปดาห์ปล่อยว่างไว้", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "empty", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "อัตราค่าจ้างเกิน 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "range", "expect_text": "อัตราค่าจ้างต้องไม่เกิน 100%"}], "fields": ["salary", "weeks", "pay_rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

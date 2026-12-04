@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Disemak ✓</div>
         <div class="result-label">Keputusan</div>
         <div class="result" id="result">8 jam 15 minit</div>
-        <div class="result-sentence" id="sentence">Masa antara 09:30 dan 17:45 ialah 8 jam 15 minit. 09:30 tambah 2 jam 30 minit ialah 12:00.</div>
+        <div class="result-sentence" id="sentence">Masa antara 09:30 dan 17:45 ialah 8 jam 15 minit. 09:30 ditambah 2 jam 30 minit ialah 12:00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -147,14 +147,14 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Masa antara dua masa: 8 jam 15 minit</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">09:30 tambah 2 jam 30 minit: 12:00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">09:30 ditambah 2 jam 30 minit: 12:00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Sebahagian daripada jumlah anda</th><th scope="col" class="num">Nilai</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Masa antara dua masa (keputusan anda)</td><td class="num">8 jam 15 minit</td></tr>
-            <tr><td>09:30 tambah 2 jam 30 minit</td><td class="num">12:00</td></tr>
+            <tr><td>09:30 ditambah 2 jam 30 minit</td><td class="num">12:00</td></tr>
             <tr><td>09:30 tolak 2 jam 30 minit</td><td class="num">07:00</td></tr>
           </tbody>
         </table>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Tarikh dan Masa, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "Masa antara 09:30 dan 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "tambah"}, "expect": "8 jam 15 minit"}, {"label": "Syif malam: masa antara 22:00 dan 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "tambah"}, "expect": "8 jam 30 minit"}, {"label": "Masa yang sama dua kali: 12:00 hingga 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "tolak"}, "expect": "0 jam 0 minit"}, {"label": "Input kosong: kotak masa mula dibiarkan kosong", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "tambah"}, "expect_state": "kosong", "expect_text": "Negeri: kosong"}, {"label": "Di luar julat: 75 minit untuk ditambah", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "tambah"}, "expect_state": "tidak sah", "expect_text": "Minit melebihi 59, tiada keputusan"}], "fields": ["mula", "akhir", "jam", "minit", "arah"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "Masa antara 09:30 dan 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect": "8 jam 15 minit"}, {"label": "Syif malam: masa antara 22:00 dan 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "add"}, "expect": "8 jam 30 minit"}, {"label": "Masa yang sama dua kali: 12:00 hingga 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 jam 0 minit"}, {"label": "Input kosong: kotak masa mula dibiarkan kosong", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect_state": "empty", "expect_text": "Negeri: kosong"}, {"label": "Di luar julat: 75 minit untuk ditambah", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "add"}, "expect_state": "invalid", "expect_text": "Minit melebihi 59, tiada keputusan"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

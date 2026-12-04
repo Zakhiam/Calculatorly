@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">60.00</div>
-        <div class="result-sentence" id="sentence">Der Verkaufspreis beträgt 60.00 nach einer Ersparnis von 20.00 (25.00% Rabatt auf den Preis von 80.00).</div>
+        <div class="result-sentence" id="sentence">Der Verkaufspreis ist 60.00 nach dem Sparen von 20.00 (25.00% Rabatt auf den Preis von 80.00).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Geld“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "discount", "chart": "bar-table", "tests": [{"label": "Wie hoch ist der Verkaufspreis von 80 mit 25% Rabatt?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "Wie hoch ist der Verkaufspreis von 120 mit 10% Rabatt?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Rundungsprüfung: 50 % Rabatt auf 49.99 (die Hälfte von 49.99 ist 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Leere Eingabe: das Preis-Feld leer gelassen", "inputs": {"price": "", "pct": "25"}, "expect_state": "leer", "expect_text": "Bundesstaat: leer"}, {"label": "Sehr großer Wert: 50% Rabatt auf 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "discount", "chart": "bar-table", "tests": [{"label": "Wie hoch ist der Verkaufspreis von 80 mit 25% Rabatt?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "Wie hoch ist der Verkaufspreis von 120 mit 10% Rabatt?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Rundungsprüfung: 50 % Rabatt auf 49.99 (die Hälfte von 49.99 ist 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Leere Eingabe: das Preis-Feld leer gelassen", "inputs": {"price": "", "pct": "25"}, "expect_state": "empty", "expect_text": "Bundesstaat: leer"}, {"label": "Sehr großer Wert: 50% Rabatt auf 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

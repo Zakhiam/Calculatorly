@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">$318.20</div>
-        <div class="result-sentence" id="sentence">Att låna $30,000.00 till 5.00 % per år i 10 år kostar $318.20 i månaden.</div>
+        <div class="result-sentence" id="sentence">Lånar $30,000.00 vid 5.00 % om året i 10 år kostar $318.20 i månaden.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,7 +134,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ditt resultat, ritat</h2>
       <p>Den här stapeln och tabellen ritas från talen du skrev in ovan. Ändra ett tal så ändras de med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Stapel som visar lånebeloppet som andel av det totala betalda">
+      <div class="bar" role="img" id="bar" aria-label="Stapel som visar lånebeloppet som en andel av totalen som betalats">
         <div class="seg-a" style="width:78.57%"></div>
         <div class="seg-b"></div>
       </div>
@@ -147,9 +147,9 @@
           <thead><tr><th scope="col">Del av din summa</th><th scope="col" class="num">Värde</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Månadsbetalning</td><td class="num">$318.20</td></tr>
-            <tr><td>Månader</td><td class="num">120</td></tr>
+            <tr><td>Months</td><td class="num">120</td></tr>
             <tr><td>Lånebelopp</td><td class="num">$30,000.00</td></tr>
-            <tr><td>Totalt betalt</td><td class="num">$38,183.59</td></tr>
+            <tr><td>Totalt betalat</td><td class="num">$38,183.59</td></tr>
             <tr><td>Total ränta</td><td class="num">$8,183.59</td></tr>
           </tbody>
         </table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i pengahubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "student-loan", "chart": "loan", "tests": [{"label": "Lån på $30,000.00 till 5 % över 10 år", "inputs": {"p": "30000", "r": "5", "y": "10"}, "expect": "$318.20"}, {"label": "Kontroll utan ränta: $10,000.00 till 0 % över 5 år", "inputs": {"p": "10000", "r": "0", "y": "5"}, "expect": "$166.67"}, {"label": "Lån på $50,000.00 till 7.5 % över 15 år", "inputs": {"p": "50000", "r": "7.5", "y": "15"}, "expect": "$463.51"}, {"label": "Lån på $20,000.00 till 6 % över 20 år", "inputs": {"p": "20000", "r": "6", "y": "20"}, "expect": "$143.29"}, {"label": "Tom inmatning: lånebeloppsrutan lämnas tom", "inputs": {"p": "", "r": "5", "y": "10"}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}], "fields": ["p", "r", "y"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "student-loan", "chart": "loan", "tests": [{"label": "Lån på $30,000.00 till 5 % över 10 år", "inputs": {"p": "30000", "r": "5", "y": "10"}, "expect": "$318.20"}, {"label": "Kontroll utan ränta: $10,000.00 till 0 % över 5 år", "inputs": {"p": "10000", "r": "0", "y": "5"}, "expect": "$166.67"}, {"label": "Lån på $50,000.00 till 7.5 % över 15 år", "inputs": {"p": "50000", "r": "7.5", "y": "15"}, "expect": "$463.51"}, {"label": "Lån på $20,000.00 till 6 % över 20 år", "inputs": {"p": "20000", "r": "6", "y": "20"}, "expect": "$143.29"}, {"label": "Tom inmatning: lånebeloppsrutan lämnas tom", "inputs": {"p": "", "r": "5", "y": "10"}, "expect_state": "empty", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}], "fields": ["p", "r", "y"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

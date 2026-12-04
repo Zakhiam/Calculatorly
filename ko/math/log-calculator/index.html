@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">2.0000000000</div>
-        <div class="result-sentence" id="sentence">100.00에서 밑수 10.00까지의 로그는 2.0000000000입니다.</div>
+        <div class="result-sentence" id="sentence">로그 100.00 진법으로 10.00 이다 2.0000000000.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,10 +141,10 @@
         <table>
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>번호</td><td class="num">100.00</td></tr>
-            <tr><td>베이스</td><td class="num">10.00</td></tr>
+            <tr><td>Number</td><td class="num">100.00</td></tr>
+            <tr><td>Base</td><td class="num">10.00</td></tr>
             <tr><td>숫자의 자연로그</td><td class="num">4.6051701860</td></tr>
-            <tr><td>밑변의 자연로그</td><td class="num">2.3025850930</td></tr>
+            <tr><td>밑수의 자연로그</td><td class="num">2.3025850930</td></tr>
             <tr><td>로그 결과</td><td class="num">2.0000000000</td></tr>
           </tbody>
         </table>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 수학 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "로그", "chart": "로그", "tests": [{"label": "로그 베이스 10/100", "inputs": {"x": "100", "b": "10"}, "expect": "2.0000000000"}, {"label": "로그 베이스 2/8", "inputs": {"x": "8", "b": "2"}, "expect": "3.0000000000"}, {"label": "로그 베이스 25개 중 5개", "inputs": {"x": "25", "b": "5"}, "expect": "2.0000000000"}, {"label": "10의 자연 로그(기본 2.718281828)", "inputs": {"x": "10", "b": "2.718281828"}, "expect": "2.3025850934"}, {"label": "베이스가 1이므로 로그가 정의되지 않습니다.", "inputs": {"x": "100", "b": "1"}, "expect_state": "오류", "expect_text": "명확한 메시지: 밑수는 1이 아니어야 합니다."}], "fields": ["엑스", "비"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "log", "chart": "로그", "tests": [{"label": "로그 베이스 10/100", "inputs": {"x": "100", "b": "10"}, "expect": "2.0000000000"}, {"label": "로그 베이스 2/8", "inputs": {"x": "8", "b": "2"}, "expect": "3.0000000000"}, {"label": "로그 베이스 25개 중 5개", "inputs": {"x": "25", "b": "5"}, "expect": "2.0000000000"}, {"label": "10의 자연 로그(기본 2.718281828)", "inputs": {"x": "10", "b": "2.718281828"}, "expect": "2.3025850934"}, {"label": "베이스가 1이므로 로그가 정의되지 않습니다.", "inputs": {"x": "100", "b": "1"}, "expect_state": "error", "expect_text": "명확한 메시지: 밑수는 1이 아니어야 합니다."}], "fields": ["x", "b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

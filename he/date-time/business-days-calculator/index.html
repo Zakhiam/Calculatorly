@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">5 ימי עסקים</div>
-        <div class="result-sentence" id="sentence">מה-2 בנובמבר 2026 עד ה-6 בנובמבר 2026 יש 5 ימים בסך הכל, 0 מהם ימי סוף שבוע, שנותרו 5 ימי עסקים.</div>
+        <div class="result-sentence" id="sentence">מ-2 November 2026 ל-6 November 2026 יש 5 ימים בסך הכול, 0 מהם ימי סוף שבוע, נשארו 5 ימי עסקים.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את ימי העסקים מתוך סך כל הימים">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את ימי העסקים מתוך סך הימים">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
@@ -141,11 +141,11 @@
         <table>
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>תאריך התחלה</td><td class="num">2 בנובמבר 2026</td></tr>
-            <tr><td>תאריך סיום</td><td class="num">6 בנובמבר 2026</td></tr>
+            <tr><td>תאריך התחלה</td><td class="num">2 November 2026</td></tr>
+            <tr><td>תאריך סיום</td><td class="num">6 November 2026</td></tr>
             <tr><td>סך ימים (שני הקצוות נספרים)</td><td class="num">5</td></tr>
             <tr><td>ימי סוף שבוע</td><td class="num">0</td></tr>
-            <tr><td>ימי עסקים (התוצאה שלך)</td><td class="num">5</td></tr>
+            <tr><td>ימי עסקים (התוצאה שלכם)</td><td class="num">5</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, ברכזת תאריך ושעה, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ימי עסקים", "chart": "בר-שולחן", "tests": [{"label": "שני 2 בנובמבר עד שישי 6 בנובמבר 2026", "inputs": {"start": "2026-11-02", "end": "2026-11-06"}, "expect": "5 ימי עסקים"}, {"label": "שבת 7 בנובמבר עד יום ראשון 8 בנובמבר 2026", "inputs": {"start": "2026-11-07", "end": "2026-11-08"}, "expect": "0 ימי עסקים"}, {"label": "שני 9 בנובמבר עד יום שישי 13 בנובמבר 2026", "inputs": {"start": "2026-11-09", "end": "2026-11-13"}, "expect": "5 ימי עסקים"}, {"label": "קלט ריק: תאריך הסיום נותר ריק", "inputs": {"start": "2026-11-02", "end": ""}, "expect_state": "ריק", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "תאריך התחלה לאחר תאריך הסיום", "inputs": {"start": "2026-11-06", "end": "2026-11-02"}, "expect_state": "לנוע", "expect_text": "תאריך ההתחלה הוא אחרי תאריך הסיום."}], "fields": ["התחלה", "סוף"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "business-days", "chart": "בר-שולחן", "tests": [{"label": "שני 2 בנובמבר עד שישי 6 בנובמבר 2026", "inputs": {"start": "2026-11-02", "end": "2026-11-06"}, "expect": "5 ימי עסקים"}, {"label": "שבת 7 בנובמבר עד יום ראשון 8 בנובמבר 2026", "inputs": {"start": "2026-11-07", "end": "2026-11-08"}, "expect": "0 ימי עסקים"}, {"label": "שני 9 בנובמבר עד יום שישי 13 בנובמבר 2026", "inputs": {"start": "2026-11-09", "end": "2026-11-13"}, "expect": "5 ימי עסקים"}, {"label": "קלט ריק: תאריך הסיום נותר ריק", "inputs": {"start": "2026-11-02", "end": ""}, "expect_state": "empty", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "תאריך התחלה לאחר תאריך הסיום", "inputs": {"start": "2026-11-06", "end": "2026-11-02"}, "expect_state": "range", "expect_text": "תאריך ההתחלה הוא אחרי תאריך הסיום."}], "fields": ["start", "end"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

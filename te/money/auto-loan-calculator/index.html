@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>తనిఖీ చేయబడింది ✓</div>
         <div class="result-label">ఫలితం</div>
         <div class="result" id="result">469.70</div>
-        <div class="result-sentence" id="sentence">మీ నెలవారీ చెల్లింపు 469.70, 4 సంవత్సరాలలో 6.00% వద్ద 20,000.00 అప్పు తీసుకోవడానికి (25,000.00 ధర కారు మైనస్ 5,000.00 డిపాజిట్), మీ సొంత కరెన్సీలో.</div>
+        <div class="result-sentence" id="sentence">మీ నెలవారీ చెల్లింపు 469.70 అప్పు తీసుకోవడానికి 20,000.00 (ధర ఉన్న కారు 25,000.00 డిపాజిట్ మైనస్ 5,000.00) పైన 4 years వద్ద 6.00% సంవత్సరానికి, మీ సొంత కరెన్సీలో.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>మీ ఫలితం, గీయబడింది</h2>
       <p>ఈ బార్, పట్టిక మీరు పైన టైప్ చేసిన సంఖ్యల నుంచి గీయబడ్డాయి. సంఖ్యను మార్చండి, అవి దానితో మారుతాయి.</p>
-      <div class="bar" role="img" id="bar" aria-label="మొత్తం చెల్లింపు 22,545.63లో మొత్తం వడ్డీ 2,545.63ను చూపే బార్">
+      <div class="bar" role="img" id="bar" aria-label="మొత్తం వడ్డీను చూపే బార్ 2,545.63 చెల్లించిన మొత్తంలో 22,545.63">
         <div class="seg-a" style="width:11.29%"></div>
         <div class="seg-b"></div>
       </div>
@@ -150,11 +150,11 @@
           <thead><tr><th scope="col">మీ మొత్తంలో భాగం</th><th scope="col" class="num">విలువ</th></tr></thead>
           <tbody id="break-body">
             <tr><td>కారు ధర</td><td class="num">25,000.00</td></tr>
-            <tr><td>డిపాజిట్</td><td class="num">−5,000.00</td></tr>
+            <tr><td>Deposit</td><td class="num">−5,000.00</td></tr>
             <tr><td>అప్పు తీసుకున్న మొత్తం</td><td class="num">20,000.00</td></tr>
             <tr><td>నెలవారీ చెల్లింపు (మీ ఫలితం)</td><td class="num">469.70</td></tr>
             <tr><td>మొత్తం వడ్డీ</td><td class="num">2,545.63</td></tr>
-            <tr><td>4 సంవత్సరాలపై చెల్లించిన మొత్తం</td><td class="num">22,545.63</td></tr>
+            <tr><td> పై చెల్లించిన మొత్తం4 సంవత్సరాలు</td><td class="num">22,545.63</td></tr>
           </tbody>
         </table>
       </div>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>ఈ టూల్ కోసం ప్రణాళిక:</strong> ఒక పేజీ మాత్రమే, Money hubలో, లైబ్రరీలు లేకుండా, సర్వర్ లేకుండా భాగస్వామ్య టెంప్లేట్ నుంచి నిర్మించబడింది. సర్వర్ అవసరమైన భద్రతా అంశాలు (login, database, password నియమాలు) N/A — ఇది లాగిన్ లేకుండా, నిల్వ చేసిన డేటా లేకుండా static పేజీ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "నెలవారీ చెల్లింపు: 25,000 కారు, 5,000 డిపాజిట్, 4 సంవత్సరాల పాటు 6%", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "నెలవారీ చెల్లింపు: 20,000 కారు, డిపాజిట్ లేదు, 5 సంవత్సరాల పాటు 5%", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "డిపాజిట్ పూర్తి ధరను కవర్ చేస్తుంది: 30,000 కారు, 30,000 డిపాజిట్", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "ఖాళీ ఇన్‌పుట్: కారు ధర పెట్టె ఖాళీగా వదిలేయబడింది", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "empty", "expect_text": "రాష్ట్రం: ఖాళీ"}, {"label": "డిపాజిట్ ధర కంటే ఎక్కువ: 20,000 కారు, 25,000 డిపాజిట్", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "చెల్లనిది", "expect_text": "డిపాజిట్ ధర కంటే ఎక్కువ, ఫలితం లేదు"}], "fields": ["price", "deposit", "rate", "సంవత్సరాలు"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "నెలవారీ చెల్లింపు: 25,000 కారు, 5,000 డిపాజిట్, 4 సంవత్సరాల పాటు 6%", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "నెలవారీ చెల్లింపు: 20,000 కారు, డిపాజిట్ లేదు, 5 సంవత్సరాల పాటు 5%", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "డిపాజిట్ పూర్తి ధరను కవర్ చేస్తుంది: 30,000 కారు, 30,000 డిపాజిట్", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "ఖాళీ ఇన్‌పుట్: కారు ధర పెట్టె ఖాళీగా వదిలేయబడింది", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "empty", "expect_text": "రాష్ట్రం: ఖాళీ"}, {"label": "డిపాజిట్ ధర కంటే ఎక్కువ: 20,000 కారు, 25,000 డిపాజిట్", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "invalid", "expect_text": "డిపాజిట్ ధర కంటే ఎక్కువ, ఫలితం లేదు"}], "fields": ["price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

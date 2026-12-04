@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">400 kalorií</div>
-        <div class="result-sentence" id="sentence">10,000 kroků při 70.00 kg spálí asi 400 kalorií. Jedná se pouze o obecný orientační údaj, nikoli o lékařskou radu.</div>
+        <div class="result-sentence" id="sentence">10,000 kroků při 70.00 kg spálí asi 400 kalorií. Toto je pouze obecný návod, ne lékařská rada.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující kroky z 10,000 kroků">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující kroky z 10,000 kroků">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
@@ -141,11 +141,11 @@
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Kroky</td><td class="num">10,000</td></tr>
-            <tr><td>Tělesná váha</td><td class="num">70.00 kg</td></tr>
-            <tr><td>Kalorie za 5,000 kroků</td><td class="num">200</td></tr>
-            <tr><td>Kalorie za 10,000 kroků</td><td class="num">400</td></tr>
-            <tr><td>Kalorie za 15,000 kroků</td><td class="num">600</td></tr>
+            <tr><td>Steps</td><td class="num">10,000</td></tr>
+            <tr><td>Tělesná hmotnost</td><td class="num">70.00 kg</td></tr>
+            <tr><td>Kalorie na 5,000 kroků</td><td class="num">200</td></tr>
+            <tr><td>Kalorie na 10,000 kroků</td><td class="num">400</td></tr>
+            <tr><td>Kalorie na 15,000 kroků</td><td class="num">600</td></tr>
             <tr><td>Spálené kalorie (váš výsledek)</td><td class="num">400 kalorií</td></tr>
           </tbody>
         </table>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Zdraví a fitness, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "steps-to-calories", "chart": "bar-table", "tests": [{"label": "10,000 kroků při 70 kg", "inputs": {"steps": "10000", "weight": "70"}, "expect": "400 kalorií"}, {"label": "5,000 kroků při 70 kg", "inputs": {"steps": "5000", "weight": "70"}, "expect": "200 kalorií"}, {"label": "10,000 kroků při 84 kg", "inputs": {"steps": "10000", "weight": "84"}, "expect": "480 kalorií"}, {"label": "Prázdný vstup: kroky nevyplněny", "inputs": {"steps": "", "weight": "70"}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Kroky nad limit: 150,000 kroků", "inputs": {"steps": "150000", "weight": "70"}, "expect_state": "range", "expect_text": "Kroky musí být mezi 0 a 100,000 denně."}], "fields": ["steps", "weight"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "steps-to-calories", "chart": "bar-table", "tests": [{"label": "10,000 kroků při 70 kg", "inputs": {"steps": "10000", "weight": "70"}, "expect": "400 kalorií"}, {"label": "5,000 kroků při 70 kg", "inputs": {"steps": "5000", "weight": "70"}, "expect": "200 kalorií"}, {"label": "10,000 kroků při 84 kg", "inputs": {"steps": "10000", "weight": "84"}, "expect": "480 kalorií"}, {"label": "Prázdný vstup: kroky nevyplněny", "inputs": {"steps": "", "weight": "70"}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Kroky nad limit: 150,000 kroků", "inputs": {"steps": "150000", "weight": "70"}, "expect_state": "range", "expect_text": "Kroky musí být mezi 0 a 100,000 denně."}], "fields": ["steps", "weight"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

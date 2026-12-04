@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Il tuo risultato, disegnato</h2>
       <p>Questa barra e tabella sono disegnate dai numeri che hai digitato qui sopra. Cambia un numero e cambiano con esso.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra che mostra il prezzo di vendita 60.00 sul prezzo intero 80.00">
+      <div class="bar" role="img" id="bar" aria-label="Barra che mostra il prezzo in saldo 60.00 sul prezzo intero 80.00">
         <div class="seg-a" style="width:75%"></div>
         <div class="seg-b"></div>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Piano per questo strumento:</strong> una pagina soltanto, nell'hub Denaro, costruita dal modello condiviso senza librerie e senza server. Le voci di sicurezza che richiedono un server (accesso, database, regole per le password) sono N/D — questa è una pagina statica senza accesso e senza dati memorizzati.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sconto", "chart": "bar-table", "tests": [{"label": "Qual è il prezzo in saldo di 80 con il 25% di sconto?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "Qual è il prezzo in saldo di 120 con il 10% di sconto?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Controllo arrotondamento: 50% di sconto su 49.99 (la metà di 49.99 è 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Dato vuoto: la casella del prezzo lasciata vuota", "inputs": {"price": "", "pct": "25"}, "expect_state": "vuoto", "expect_text": "Stato: vuoto"}, {"label": "Valore molto grande: 50% di sconto su 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["prezzo", "pct"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "discount", "chart": "bar-table", "tests": [{"label": "Qual è il prezzo in saldo di 80 con il 25% di sconto?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "Qual è il prezzo in saldo di 120 con il 10% di sconto?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Controllo arrotondamento: 50% di sconto su 49.99 (la metà di 49.99 è 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Dato vuoto: la casella del prezzo lasciata vuota", "inputs": {"price": "", "pct": "25"}, "expect_state": "empty", "expect_text": "Stato: vuoto"}, {"label": "Valore molto grande: 50% di sconto su 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

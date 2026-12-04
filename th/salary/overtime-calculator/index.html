@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">$187.50</div>
-        <div class="result-sentence" id="sentence">ในสหรัฐอเมริกา ค่าล่วงเวลา 5.00 ชั่วโมงที่ $37.50 ต่อชั่วโมง (1.5 × $25.00) จ่าย $187.50</div>
+        <div class="result-sentence" id="sentence">ในสหรัฐอเมริกา 5.00 ชั่วโมงล่วงเวลาจ่าย $37.50 an hour (1.5 × $25.00) จ่าย $187.50.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -145,9 +145,9 @@
         <table>
           <thead><tr><th scope="col">ส่วนของผลรวมของคุณ</th><th scope="col" class="num">มูลค่า</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>อัตราต่อชั่วโมง</td><td class="num">$25.00</td></tr>
-            <tr><td>อัตราล่วงเวลา</td><td class="num">$37.50 ต่อชั่วโมง (1.5 × $25.00)</td></tr>
-            <tr><td>ชั่วโมงทำงานรวม</td><td class="num">45.00</td></tr>
+            <tr><td>อัตรารายชั่วโมง</td><td class="num">$25.00</td></tr>
+            <tr><td>อัตราค่าล่วงเวลา</td><td class="num">$37.50 an hour (1.5 × $25.00)</td></tr>
+            <tr><td>ชั่วโมงทำงานทั้งหมด</td><td class="num">45.00</td></tr>
             <tr><td>ชั่วโมงปกติ</td><td class="num">40.00</td></tr>
             <tr><td>ชั่วโมงล่วงเวลา</td><td class="num">5.00</td></tr>
             <tr><td>ค่าล่วงเวลา (ผลลัพธ์ของคุณ)</td><td class="num">$187.50</td></tr>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมเงินเดือนและภาษี สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "bar-table", "tests": [{"label": "USA: $25 ต่อชั่วโมง 45 ชั่วโมง", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "ออสเตรเลีย: $25 ต่อชั่วโมง 45 ชั่วโมง", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "USA: $20 ต่อชั่วโมง 40 ชั่วโมง (ไม่มีค่าล่วงเวลา)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "ข้อมูลว่าง: อัตราต่อชั่วโมงปล่อยว่างไว้", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "ว่างเปล่า", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "ค่าที่ใหญ่มาก: $999,999,999,999 ต่อชั่วโมง", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["ประเทศ", "อัตรา", "ชั่วโมง"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "bar-table", "tests": [{"label": "USA: $25 ต่อชั่วโมง 45 ชั่วโมง", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "ออสเตรเลีย: $25 ต่อชั่วโมง 45 ชั่วโมง", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "USA: $20 ต่อชั่วโมง 40 ชั่วโมง (ไม่มีค่าล่วงเวลา)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "ข้อมูลว่าง: อัตราต่อชั่วโมงปล่อยว่างไว้", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "empty", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "ค่าที่ใหญ่มาก: $999,999,999,999 ต่อชั่วโมง", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["country", "rate", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

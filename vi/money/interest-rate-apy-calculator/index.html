@@ -142,7 +142,7 @@
           <thead><tr><th scope="col">Phần của phép tính của bạn</th><th scope="col" class="num">Giá trị</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Lãi suất danh nghĩa hàng năm</td><td class="num">5.00%</td></tr>
-            <tr><td>Số lần cộng dồn mỗi năm</td><td class="num">12</td></tr>
+            <tr><td>Lần cộng dồn mỗi năm</td><td class="num">12</td></tr>
             <tr><td>Lợi suất hàng năm, APY (kết quả của bạn)</td><td class="num">5.12%</td></tr>
             <tr><td>100 tăng lên bao nhiêu trong một năm</td><td class="num">105.12</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Tiền bạc, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "interest-rate-apy", "chart": "bar-table", "tests": [{"label": "APY của lãi suất danh nghĩa 5% gộp lãi hàng tháng", "inputs": {"rate": "5", "times": "12"}, "expect": "5.12%"}, {"label": "APY của lãi suất danh nghĩa 6% gộp lãi bốn lần một năm", "inputs": {"rate": "6", "times": "4"}, "expect": "6.14%"}, {"label": "APY của lãi suất danh nghĩa 10% gộp lãi một lần một năm là 10%", "inputs": {"rate": "10", "times": "1"}, "expect": "10.00%"}, {"label": "Nhập trống: ô tỷ lệ bị bỏ trống", "inputs": {"rate": "", "times": "12"}, "expect_state": "trống", "expect_text": "Tiểu bang: trống"}, {"label": "Giá trị rất lớn: APY của lãi suất danh nghĩa 100% cộng dồn hàng tháng", "inputs": {"rate": "100", "times": "12"}, "expect": "161.30%"}], "fields": ["mức", "lần"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "interest-rate-apy", "chart": "bar-table", "tests": [{"label": "APY của lãi suất danh nghĩa 5% gộp lãi hàng tháng", "inputs": {"rate": "5", "times": "12"}, "expect": "5.12%"}, {"label": "APY của lãi suất danh nghĩa 6% gộp lãi bốn lần một năm", "inputs": {"rate": "6", "times": "4"}, "expect": "6.14%"}, {"label": "APY của lãi suất danh nghĩa 10% gộp lãi một lần một năm là 10%", "inputs": {"rate": "10", "times": "1"}, "expect": "10.00%"}, {"label": "Nhập trống: ô tỷ lệ bị bỏ trống", "inputs": {"rate": "", "times": "12"}, "expect_state": "empty", "expect_text": "Tiểu bang: trống"}, {"label": "Giá trị rất lớn: APY của lãi suất danh nghĩa 100% cộng dồn hàng tháng", "inputs": {"rate": "100", "times": "12"}, "expect": "161.30%"}], "fields": ["rate", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -21,19 +21,19 @@ var totalDays = Math.round((asof - dob) / 86400000);
 return { state: "ok", value: y, years: y, months: m, days: d, totalDays: totalDays, totalMonths: y * 12 + m, totalWeeks: Math.floor(totalDays / 7) };
 },
 format: function (r) {
-return r.years + (r.years === 1 ? "  год, " : "  лет, ") + r.months + (r.months === 1 ? "  месяц, " : "  месяцев, ") + r.days + (r.days === 1 ? "  день" : "  дней");
+return r.years + " " + ruPlural(r.years, "год", "года", "лет") + ", " + r.months + " " + ruPlural(r.months, "месяц", "месяца", "месяцев") + ", " + r.days + " " + ruPlural(r.days, "день", "дня", "дней");
 },
 render: function (ctx, r) {
-var text = r.years + (r.years === 1 ? "  год, " : "  лет, ") + r.months + (r.months === 1 ? "  месяц, " : "  месяцев, ") + r.days + (r.days === 1 ? "  день" : "  дней");
+var text = r.years + " " + ruPlural(r.years, "год", "года", "лет") + ", " + r.months + " " + ruPlural(r.months, "месяц", "месяца", "месяцев") + ", " + r.days + " " + ruPlural(r.days, "день", "дня", "дней");
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: text,
-sentenceText: "Ваш возраст — " + text + " \u2014 that is " + fmtNum(r.totalDays, 0) + "  дней в итоге."
+sentenceText: "Ваш возраст — " + text + " \u2014 that is " + fmtNum(r.totalDays, 0) + " дней в итоге."
 });
 renderBar(ctx.bar, Math.max(0, Math.min(100, r.years)));
 ctx.legendA.textContent = "Возраст: " + text;
 ctx.legendB.textContent = "Всего прожитых дней: " + fmtNum(r.totalDays, 0);
-ctx.bar.setAttribute("aria-label", "Полоса показывает возраст в годах " + r.years + "  по шкале до 100");
+ctx.bar.setAttribute("aria-label", "Полоса показывает возраст в годах " + r.years + " по шкале до 100");
 renderTable(ctx.breakBody, [
 ["Возраст (ваш результат)", text],
 ["Всего месяцев", fmtNum(r.totalMonths, 0)],
@@ -61,21 +61,21 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
-sentenceText: "Ваш ежемесячный платёж — " + fmtNum(r.value, 2) + "  за заём " + fmtNum(r.borrowed, 2) +
-"  (машина ценой " + fmtNum(r.price, 2) + "  минус депозит в размере " + fmtNum(r.deposit, 2) + "  ) за " +
-fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + "  по " + fmtNum(r.rate, 2) + "  % в год, в вашей собственной валюте."
+sentenceText: "Ваш ежемесячный платёж — " + fmtNum(r.value, 2) + " за заём " + fmtNum(r.borrowed, 2) +
+" (машина ценой " + fmtNum(r.price, 2) + " минус депозит в размере " + fmtNum(r.deposit, 2) + " ) за " +
+fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " по " + fmtNum(r.rate, 2) + " % в год, в вашей собственной валюте."
 });
 renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
 ctx.legendA.textContent = "Все проценты: " + fmtNum(r.interest, 2);
 ctx.legendB.textContent = "Сумма займа: " + fmtNum(r.borrowed, 2);
-ctx.bar.setAttribute("aria-label", "Полоса показывает все проценты " + fmtNum(r.interest, 2) + "  из всего уплаченного " + fmtNum(r.total, 2));
+ctx.bar.setAttribute("aria-label", "Полоса показывает все проценты " + fmtNum(r.interest, 2) + " из всего уплаченного " + fmtNum(r.total, 2));
 renderTable(ctx.breakBody, [
 ["Цена машины", fmtNum(r.price, 2)],
 ["Deposit", "\u2212" + fmtNum(r.deposit, 2)],
 ["Сумма займа", fmtNum(r.borrowed, 2)],
 ["Ежемесячный платёж (ваш результат)", fmtNum(r.value, 2)],
 ["Все проценты", fmtNum(r.interest, 2)],
-["Всего уплачено за " + fmtNum(r.years, 0) + "  лет", fmtNum(r.total, 2)]
+["Всего уплачено за " + fmtNum(r.years, 0) + " лет", fmtNum(r.total, 2)]
 ]);
 }
 };
@@ -97,7 +97,7 @@ var bmi = (units === "metric") ? w / Math.pow(h / 100, 2) : 703 * w / (h * h);
 var cat = (bmi < 18.5) ? "underweight" : (bmi < 25) ? "здоровый вес" : (bmi < 30) ? "overweight" : "obesity";
 var hm = (units === "metric") ? h / 100 : h * 0.0254;
 var low = 18.5 * hm * hm, high = 24.9 * hm * hm;
-var unitW = (units === "metric") ? "  кг" : "  фунтов";
+var unitW = (units === "metric") ? " кг" : " фунтов";
 return { state: "ok", value: bmi, weight: w, height: h, units: units, cat: cat,
 low: (units === "metric") ? low : low * 2.20462, high: (units === "metric") ? high : high * 2.20462, unitW: unitW };
 },
@@ -110,14 +110,14 @@ sentenceText: "Ваш ИМТ — " + fmtNum(r.value, 1) + " (" + r.cat + "). BMI
 });
 renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 40 * 100)));
 ctx.legendA.textContent = "Ваш ИМТ: " + fmtNum(r.value, 1);
-ctx.legendB.textContent = "Здоровый вес для вашего роста: " + fmtNum(r.low, 1) + "  до " + fmtNum(r.high, 1) + r.unitW;
-ctx.bar.setAttribute("aria-label", "Полоса показывает ваш ИМТ " + fmtNum(r.value, 1) + "  по шкале до 40");
+ctx.legendB.textContent = "Здоровый вес для вашего роста: " + fmtNum(r.low, 1) + " до " + fmtNum(r.high, 1) + r.unitW;
+ctx.bar.setAttribute("aria-label", "Полоса показывает ваш ИМТ " + fmtNum(r.value, 1) + " по шкале до 40");
 renderTable(ctx.breakBody, [
 ["Weight", fmtNum(r.weight, 1) + r.unitW],
-["Height", fmtNum(r.height, 1) + (r.units === "metric" ? "  см" : "  в")],
+["Height", fmtNum(r.height, 1) + (r.units === "metric" ? " см" : " в")],
 ["ИМТ (ваш результат)", fmtNum(r.value, 1)],
 ["Category", r.cat],
-["Диапазон здорового веса для вашего роста", fmtNum(r.low, 1) + "  до " + fmtNum(r.high, 1) + r.unitW]
+["Диапазон здорового веса для вашего роста", fmtNum(r.low, 1) + " до " + fmtNum(r.high, 1) + r.unitW]
 ]);
 }
 };
@@ -139,14 +139,14 @@ valid: true, resultText: fmtNum(r.value, 0),
 sentenceText: "Ваш основной обмен (BMR) — около " + fmtNum(r.value, 0) + " calories a day \u2014 what your body burns at complete rest. Moving around and exercise burn more on top of this."
 });
 renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 3000 * 100)));
-ctx.legendA.textContent = "Основной обмен: " + fmtNum(r.value, 0) + "  калорий в день";
-ctx.legendB.textContent = "Дневная потребность при лёгкой активности: " + fmtNum(Math.round(r.value * 1.375), 0) + "  калорий";
-ctx.bar.setAttribute("aria-label", "Полоса показывает основной обмен " + fmtNum(r.value, 0) + "  по шкале до 3,000");
+ctx.legendA.textContent = "Основной обмен: " + fmtNum(r.value, 0) + " калорий в день";
+ctx.legendB.textContent = "Дневная потребность при лёгкой активности: " + fmtNum(Math.round(r.value * 1.375), 0) + " калорий";
+ctx.bar.setAttribute("aria-label", "Полоса показывает основной обмен " + fmtNum(r.value, 0) + " по шкале до 3,000");
 renderTable(ctx.breakBody, [
-["Основной обмен в покое (ваш результат)", fmtNum(r.value, 0) + "  калорий в день"],
-["Daily need, little exercise (BMR \u00d7 1.2)", fmtNum(Math.round(r.value * 1.2), 0) + "  калорий в день"],
-["Daily need, light exercise (BMR \u00d7 1.375)", fmtNum(Math.round(r.value * 1.375), 0) + "  калорий в день"],
-["Daily need, moderate exercise (BMR \u00d7 1.55)", fmtNum(Math.round(r.value * 1.55), 0) + "  калорий в день"]
+["Основной обмен в покое (ваш результат)", fmtNum(r.value, 0) + " калорий в день"],
+["Daily need, little exercise (BMR \u00d7 1.2)", fmtNum(Math.round(r.value * 1.2), 0) + " калорий в день"],
+["Daily need, light exercise (BMR \u00d7 1.375)", fmtNum(Math.round(r.value * 1.375), 0) + " калорий в день"],
+["Daily need, moderate exercise (BMR \u00d7 1.55)", fmtNum(Math.round(r.value * 1.55), 0) + " калорий в день"]
 ]);
 }
 };
@@ -167,19 +167,19 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 0),
-sentenceText: "Ваша дневная потребность в калориях (TDEE) — около " + fmtNum(r.value, 0) + "  калорий в день. Это ваш расход в покое — " +
-fmtNum(r.bmr, 0) + "  калорий, умноженных на коэффициент активности " + r.act + "  . Это только ориентир, а не план диеты."
+sentenceText: "Ваша дневная потребность в калориях (TDEE) — около " + fmtNum(r.value, 0) + " калорий в день. Это ваш расход в покое — " +
+fmtNum(r.bmr, 0) + " калорий, умноженных на коэффициент активности " + r.act + " . Это только ориентир, а не план диеты."
 });
 renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 4000 * 100)));
 ctx.legendA.textContent = "Дневные калории (TDEE): " + fmtNum(r.value, 0);
 ctx.legendB.textContent = "Расход в покое (основной обмен): " + fmtNum(r.bmr, 0);
-ctx.bar.setAttribute("aria-label", "Полоса показывает дневные калории " + fmtNum(r.value, 0) + "  по шкале до 4,000");
+ctx.bar.setAttribute("aria-label", "Полоса показывает дневные калории " + fmtNum(r.value, 0) + " по шкале до 4,000");
 renderTable(ctx.breakBody, [
-["Расход в покое (основной обмен)", fmtNum(r.bmr, 0) + "  калорий в день"],
+["Расход в покое (основной обмен)", fmtNum(r.bmr, 0) + " калорий в день"],
 ["Коэффициент активности", String(r.act)],
-["Дневные калории, TDEE (ваш результат)", fmtNum(r.value, 0) + "  калорий в день"],
-["Чтобы терять около половины килограмма в неделю", fmtNum(r.value - 500, 0) + "  калорий в день"],
-["Чтобы медленно набрать вес", fmtNum(r.value + 500, 0) + "  калорий в день"]
+["Дневные калории, TDEE (ваш результат)", fmtNum(r.value, 0) + " калорий в день"],
+["Чтобы терять около половины килограмма в неделю", fmtNum(r.value - 500, 0) + " калорий в день"],
+["Чтобы медленно набрать вес", fmtNum(r.value + 500, 0) + " калорий в день"]
 ]);
 }
 };
@@ -199,13 +199,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
-sentenceText: fmtNum(r.principal, 2) + "  вырастает до " + fmtNum(r.value, 2) + "  в " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
-"  по " + fmtNum(r.rate, 2) + "  % в год, с начислением сложных процентов " + (r.n === 1 ? "раз в год" : r.n + "  раз в год") + "  , в вашей собственной валюте."
+sentenceText: fmtNum(r.principal, 2) + " вырастает до " + fmtNum(r.value, 2) + " в " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+" по " + fmtNum(r.rate, 2) + " % в год, с начислением сложных процентов " + (r.n === 1 ? "раз в год" : r.n + " раз в год") + " , в вашей собственной валюте."
 });
 renderBar(ctx.bar, r.value > 0 ? r.interest / r.value * 100 : 0);
 ctx.legendA.textContent = "Заработанные проценты: " + fmtNum(r.interest, 2);
 ctx.legendB.textContent = "Начальная сумма: " + fmtNum(r.principal, 2);
-ctx.bar.setAttribute("aria-label", "Полоса показывает заработанные проценты " + fmtNum(r.interest, 2) + "  из будущей стоимости " + fmtNum(r.value, 2));
+ctx.bar.setAttribute("aria-label", "Полоса показывает заработанные проценты " + fmtNum(r.interest, 2) + " из будущей стоимости " + fmtNum(r.value, 2));
 renderTable(ctx.breakBody, [
 ["Начальная сумма", fmtNum(r.principal, 2)],
 ["Заработанные проценты", fmtNum(r.interest, 2)],
@@ -235,24 +235,24 @@ var shifted = new Date(start.getTime() + (dir === "before" ? -days : days) * 864
 var other = new Date(start.getTime() + (dir === "before" ? days : -days) * 86400000);
 return { state: "ok", value: between, start: start, second: second, days: days, dir: dir, shifted: shifted, other: other };
 },
-format: function (r) { return r.value + (r.value === 1 ? "  день" : "  дней"); },
+format: function (r) { return r.value + " " + ruPlural(r.value, "день", "дня", "дней"); },
 render: function (ctx, r) {
-var betweenText = r.value + (r.value === 1 ? "  день" : "  дней");
-var shiftLabel = (r.dir === "before" ? fmtNum(r.days, 0) + "  дней до " : fmtNum(r.days, 0) + "  дней после ");
+var betweenText = r.value + " " + ruPlural(r.value, "день", "дня", "дней");
+var shiftLabel = (r.dir === "before" ? fmtNum(r.days, 0) + " дней до " : fmtNum(r.days, 0) + " дней после ");
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: betweenText,
-sentenceText: "Есть " + betweenText + "  между " + fmtDateLong(r.start) + "  и " + fmtDateLong(r.second) + ". " +
-shiftLabel + fmtDateLong(r.start) + "  — " + fmtDateLong(r.shifted) + "."
+sentenceText: "Есть " + betweenText + " между " + fmtDateLong(r.start) + " и " + fmtDateLong(r.second) + ". " +
+shiftLabel + fmtDateLong(r.start) + " — " + fmtDateLong(r.shifted) + "."
 });
 renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 365 * 100)));
 ctx.legendA.textContent = "Дней между датами: " + betweenText;
 ctx.legendB.textContent = shiftLabel + fmtDateLong(r.start) + ": " + fmtDateLong(r.shifted);
-ctx.bar.setAttribute("aria-label", "Полоса показывает " + betweenText + "  по шкале до одного года");
+ctx.bar.setAttribute("aria-label", "Полоса показывает " + betweenText + " по шкале до одного года");
 renderTable(ctx.breakBody, [
 ["Дней между двумя датами (ваш результат)", betweenText],
-[fmtNum(r.days, 0) + "  дней после " + fmtDateLong(r.start), fmtDateLong(new Date(r.start.getTime() + r.days * 86400000))],
-[fmtNum(r.days, 0) + "  дней до " + fmtDateLong(r.start), fmtDateLong(new Date(r.start.getTime() - r.days * 86400000))]
+[fmtNum(r.days, 0) + " дней после " + fmtDateLong(r.start), fmtDateLong(new Date(r.start.getTime() + r.days * 86400000))],
+[fmtNum(r.days, 0) + " дней до " + fmtDateLong(r.start), fmtDateLong(new Date(r.start.getTime() - r.days * 86400000))]
 ]);
 }
 };
@@ -270,13 +270,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
-sentenceText: "Цена продажи — " + fmtNum(r.value, 2) + "  после сбережения " + fmtNum(r.saved, 2) +
-" (" + fmtNum(r.pct, 2) + "  % скидки от цены " + fmtNum(r.price, 2) + ")."
+sentenceText: "Цена продажи — " + fmtNum(r.value, 2) + " после сбережения " + fmtNum(r.saved, 2) +
+" (" + fmtNum(r.pct, 2) + " % скидки от цены " + fmtNum(r.price, 2) + ")."
 });
 renderBar(ctx.bar, r.price > 0 ? r.value / r.price * 100 : 0);
 ctx.legendA.textContent = "Цена продажи: " + fmtNum(r.value, 2);
 ctx.legendB.textContent = "Вы экономите: " + fmtNum(r.saved, 2);
-ctx.bar.setAttribute("aria-label", "Полоса показывает цену продажи " + fmtNum(r.value, 2) + "  из полной цены " + fmtNum(r.price, 2));
+ctx.bar.setAttribute("aria-label", "Полоса показывает цену продажи " + fmtNum(r.value, 2) + " из полной цены " + fmtNum(r.price, 2));
 renderTable(ctx.breakBody, [
 ["Полная цена", fmtNum(r.price, 2)],
 ["Скидка (" + fmtNum(r.pct, 2) + "%)", "\u2212" + fmtNum(r.saved, 2)],
@@ -319,12 +319,12 @@ var frac = (r.den === 1) ? String(r.num) : r.num + "/" + r.den;
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: frac,
-sentenceText: r.n1 + "/" + r.d1 + " " + opSym + " " + r.n2 + "/" + r.d2 + " = " + frac + "  (около " + fmtNum(r.value, 2) + "  в виде десятичной дроби)."
+sentenceText: r.n1 + "/" + r.d1 + " " + opSym + " " + r.n2 + "/" + r.d2 + " = " + frac + " (около " + fmtNum(r.value, 2) + " в виде десятичной дроби)."
 });
 renderBar(ctx.bar, Math.max(0, Math.min(100, Math.abs(r.value) * 100)));
 ctx.legendA.textContent = "Ответ: " + frac;
 ctx.legendB.textContent = "В виде десятичной дроби: " + fmtNum(r.value, 2);
-ctx.bar.setAttribute("aria-label", "Полоса показывает ответ " + frac + "  как доля от 1");
+ctx.bar.setAttribute("aria-label", "Полоса показывает ответ " + frac + " как доля от 1");
 renderTable(ctx.breakBody, [
 ["Первая дробь", r.n1 + "/" + r.d1],
 ["Вторая дробь", r.n2 + "/" + r.d2],
@@ -347,13 +347,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("AUD", r.value),
-sentenceText: "Ваш подоходный налог — " + fmtMoney("AUD", r.value) + "  в год при зарплате " + fmtMoney("AUD", r.salary) +
-"  , посчитанный без заявленных вычетов или зачётов. Сбор Medicare не включён."
+sentenceText: "Ваш подоходный налог — " + fmtMoney("AUD", r.value) + " в год при зарплате " + fmtMoney("AUD", r.salary) +
+" , посчитанный без заявленных вычетов или зачётов. Сбор Medicare не включён."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Подоходный налог: " + fmtMoney("AUD", r.value);
 ctx.legendB.textContent = "Необлагаемый порог: A$18,200";
-ctx.bar.setAttribute("aria-label", "Полоса показывает подоходный налог " + fmtMoney("AUD", r.value) + "  из зарплаты " + fmtMoney("AUD", r.salary));
+ctx.bar.setAttribute("aria-label", "Полоса показывает подоходный налог " + fmtMoney("AUD", r.value) + " из зарплаты " + fmtMoney("AUD", r.salary));
 renderTable(ctx.breakBody, [
 ["Зарплата брутто", fmtMoney("AUD", r.salary)],
 ["Необлагаемый порог", "A$18,200"],
@@ -380,13 +380,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("CAD", r.value),
-sentenceText: "Ваш федеральный подоходный налог — " + fmtMoney("CAD", r.value) + "  в год при зарплате " + fmtMoney("CAD", r.salary) +
-"  , после кредита базовой личной суммы " + fmtMoney("CAD", r.credit) + "  . Налог провинции не включён."
+sentenceText: "Ваш федеральный подоходный налог — " + fmtMoney("CAD", r.value) + " в год при зарплате " + fmtMoney("CAD", r.salary) +
+" , после кредита базовой личной суммы " + fmtMoney("CAD", r.credit) + " . Налог провинции не включён."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Федеральный подоходный налог: " + fmtMoney("CAD", r.value);
 ctx.legendB.textContent = "Базовая личная сумма: " + fmtMoney("CAD", r.bpa);
-ctx.bar.setAttribute("aria-label", "Полоса показывает федеральный подоходный налог " + fmtMoney("CAD", r.value) + "  из зарплаты " + fmtMoney("CAD", r.salary));
+ctx.bar.setAttribute("aria-label", "Полоса показывает федеральный подоходный налог " + fmtMoney("CAD", r.value) + " из зарплаты " + fmtMoney("CAD", r.salary));
 renderTable(ctx.breakBody, [
 ["Зарплата брутто", fmtMoney("CAD", r.salary)],
 ["Налог по ступеням, до кредитов", fmtMoney("CAD", r.gross)],
@@ -415,13 +415,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("GBP", r.value),
-sentenceText: "Ваш подоходный налог — " + fmtMoney("GBP", r.value) + "  в год при зарплате " + fmtMoney("GBP", r.salary) +
-"  , после личного необлагаемого минимума " + fmtMoney("GBP", r.pa) + "  по налоговому коду " + fmtNum(r.code, 0) + "Л. Национальное страхование не включено."
+sentenceText: "Ваш подоходный налог — " + fmtMoney("GBP", r.value) + " в год при зарплате " + fmtMoney("GBP", r.salary) +
+" , после личного необлагаемого минимума " + fmtMoney("GBP", r.pa) + " по налоговому коду " + fmtNum(r.code, 0) + "Л. Национальное страхование не включено."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Подоходный налог: " + fmtMoney("GBP", r.value);
 ctx.legendB.textContent = "Налогооблагаемый доход: " + fmtMoney("GBP", r.taxable);
-ctx.bar.setAttribute("aria-label", "Полоса показывает подоходный налог " + fmtMoney("GBP", r.value) + "  из зарплаты " + fmtMoney("GBP", r.salary));
+ctx.bar.setAttribute("aria-label", "Полоса показывает подоходный налог " + fmtMoney("GBP", r.value) + " из зарплаты " + fmtMoney("GBP", r.salary));
 renderTable(ctx.breakBody, [
 ["Зарплата брутто", fmtMoney("GBP", r.salary)],
 ["Личный необлагаемый минимум", "\u2212" + fmtMoney("GBP", r.pa)],
@@ -449,13 +449,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: "Ваш федеральный подоходный налог — " + fmtMoney("USD", r.value) + "  в год при зарплате " + fmtMoney("USD", r.salary) +
-"  , после " + fmtMoney("USD", r.ded) + "  стандартный вычет. Налог штата и FICA не включены."
+sentenceText: "Ваш федеральный подоходный налог — " + fmtMoney("USD", r.value) + " в год при зарплате " + fmtMoney("USD", r.salary) +
+" , после " + fmtMoney("USD", r.ded) + " стандартный вычет. Налог штата и FICA не включены."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Федеральный подоходный налог: " + fmtMoney("USD", r.value);
 ctx.legendB.textContent = "Налогооблагаемый доход: " + fmtMoney("USD", r.taxable);
-ctx.bar.setAttribute("aria-label", "Полоса показывает федеральный подоходный налог " + fmtMoney("USD", r.value) + "  из зарплаты " + fmtMoney("USD", r.salary));
+ctx.bar.setAttribute("aria-label", "Полоса показывает федеральный подоходный налог " + fmtMoney("USD", r.value) + " из зарплаты " + fmtMoney("USD", r.salary));
 renderTable(ctx.breakBody, [
 ["Зарплата брутто", fmtMoney("USD", r.salary)],
 ["Стандартный вычет", "\u2212" + fmtMoney("USD", r.ded)],
@@ -481,8 +481,8 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtPct(r.value),
-sentenceText: "Годовая доходность (APY) — " + fmtPct(r.value) + "  при номинальной ставке " + fmtNum(r.rate, 2) +
-"  % в год с начислением сложных процентов " + (r.n === 1 ? "раз в год" : r.n + "  раз в год") + "."
+sentenceText: "Годовая доходность (APY) — " + fmtPct(r.value) + " при номинальной ставке " + fmtNum(r.rate, 2) +
+" % в год с начислением сложных процентов " + (r.n === 1 ? "раз в год" : r.n + " раз в год") + "."
 });
 renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
 ctx.legendA.textContent = "APY: " + fmtPct(r.value);
@@ -511,18 +511,18 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
-sentenceText: "Ваш ежемесячный платёж — " + fmtNum(r.value, 2) + "  для кредита в размере " + fmtNum(r.loan, 2) +
-"  за " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + "  по " + fmtNum(r.rate, 2) + "  % в год, в вашей собственной валюте."
+sentenceText: "Ваш ежемесячный платёж — " + fmtNum(r.value, 2) + " для кредита в размере " + fmtNum(r.loan, 2) +
+" за " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " по " + fmtNum(r.rate, 2) + " % в год, в вашей собственной валюте."
 });
 renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
 ctx.legendA.textContent = "Все проценты: " + fmtNum(r.interest, 2);
 ctx.legendB.textContent = "Сумма займа: " + fmtNum(r.loan, 2);
-ctx.bar.setAttribute("aria-label", "Полоса показывает все проценты " + fmtNum(r.interest, 2) + "  из всего уплаченного " + fmtNum(r.total, 2));
+ctx.bar.setAttribute("aria-label", "Полоса показывает все проценты " + fmtNum(r.interest, 2) + " из всего уплаченного " + fmtNum(r.total, 2));
 renderTable(ctx.breakBody, [
 ["Сумма займа", fmtNum(r.loan, 2)],
 ["Ежемесячный платёж (ваш результат)", fmtNum(r.value, 2)],
 ["Все проценты", fmtNum(r.interest, 2)],
-["Всего уплачено за " + fmtNum(r.years, 0) + "  лет", fmtNum(r.total, 2)]
+["Всего уплачено за " + fmtNum(r.years, 0) + " лет", fmtNum(r.total, 2)]
 ]);
 }
 };
@@ -552,18 +552,18 @@ ca: "Canada \u2014 payment in Canadian dollars (C$). Taxes, insurance and lender
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney(cur, r.value),
-sentenceText: "Ваш ежемесячный платёж — " + fmtMoney(cur, r.value) + "  для кредита в размере " + fmtMoney(cur, r.loan) +
-"  за " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + "  по " + fmtNum(r.rate, 2) + "  % в год."
+sentenceText: "Ваш ежемесячный платёж — " + fmtMoney(cur, r.value) + " для кредита в размере " + fmtMoney(cur, r.loan) +
+" за " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " по " + fmtNum(r.rate, 2) + " % в год."
 });
 renderBar(ctx.bar, r.total > 0 ? r.interest / r.total * 100 : 0);
 ctx.legendA.textContent = "Все проценты: " + fmtMoney(cur, r.interest);
 ctx.legendB.textContent = note;
-ctx.bar.setAttribute("aria-label", "Полоса показывает все проценты " + fmtMoney(cur, r.interest) + "  из всего уплаченного " + fmtMoney(cur, r.total));
+ctx.bar.setAttribute("aria-label", "Полоса показывает все проценты " + fmtMoney(cur, r.interest) + " из всего уплаченного " + fmtMoney(cur, r.total));
 renderTable(ctx.breakBody, [
 ["Сумма кредита", fmtMoney(cur, r.loan)],
 ["Ежемесячный платёж (ваш результат)", fmtMoney(cur, r.value)],
 ["Все проценты", fmtMoney(cur, r.interest)],
-["Всего уплачено за " + fmtNum(r.years, 0) + "  лет", fmtMoney(cur, r.total)]
+["Всего уплачено за " + fmtNum(r.years, 0) + " лет", fmtMoney(cur, r.total)]
 ]);
 }
 };
@@ -575,7 +575,7 @@ if (s.a === 0) return { state: "zero" };
 return { state: "ok", value: ((s.b - s.a) / s.a) * 100, a: s.a, b: s.b };
 },
 format: function (r) {
-var w = r.value > 0 ? "  увеличение" : (r.value < 0 ? "  уменьшение" : "  без изменений");
+var w = r.value > 0 ? " рост" : (r.value < 0 ? " снижение" : " без изменений");
 return (r.value >= 0 ? "+" : "") + fmtPct(r.value) + w;
 },
 render: function (ctx, r) {
@@ -584,13 +584,13 @@ var word = r.value > 0 ? "увеличение" : (r.value < 0 ? "уменьше
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: (r.value >= 0 ? "+" : "") + fmtPct(r.value),
-sentenceText: "От " + fmtNum(r.a, 2) + "  до " + fmtNum(r.b, 2) + "  — " + word + "  из " + fmtNum(Math.abs(r.value), 2) + "%."
+sentenceText: "От " + fmtNum(r.a, 2) + " до " + fmtNum(r.b, 2) + " — " + word + " из " + fmtNum(Math.abs(r.value), 2) + "%."
 });
 var maxV = Math.max(Math.abs(r.a), Math.abs(r.b));
 renderBar(ctx.bar, maxV > 0 ? Math.abs(r.b) / maxV * 100 : 0);
 ctx.legendA.textContent = "Новое значение: " + fmtNum(r.b, 2);
 ctx.legendB.textContent = "Измерено против большего из двух значений";
-ctx.bar.setAttribute("aria-label", "Полоса показывает новое значение " + fmtNum(r.b, 2) + "  против старого значения " + fmtNum(r.a, 2));
+ctx.bar.setAttribute("aria-label", "Полоса показывает новое значение " + fmtNum(r.b, 2) + " против старого значения " + fmtNum(r.a, 2));
 renderTable(ctx.breakBody, [
 ["Старое значение", fmtNum(r.a, 2)],
 ["Новое значение", fmtNum(r.b, 2)],
@@ -611,17 +611,17 @@ var part = r.value, rest = r.b - part;
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(part, 2),
-sentenceText: fmtNum(r.a, 2) + "  % от " + fmtNum(r.b, 2) + "  — " + fmtNum(part, 2) + "."
+sentenceText: fmtNum(r.a, 2) + " % от " + fmtNum(r.b, 2) + " — " + fmtNum(part, 2) + "."
 });
 var share = Math.abs(r.b) > 0 ? Math.max(0, Math.min(100, Math.abs(part) / Math.abs(r.b) * 100)) : 0;
 renderBar(ctx.bar, share);
 ctx.legendA.textContent = "Ваш результат: " + fmtNum(part, 2);
 ctx.legendB.textContent = "Остаток: " + fmtNum(rest, 2);
-ctx.bar.setAttribute("aria-label", "Полоса показывает " + fmtNum(part, 2) + "  из " + fmtNum(r.b, 2));
+ctx.bar.setAttribute("aria-label", "Полоса показывает " + fmtNum(part, 2) + " из " + fmtNum(r.b, 2));
 renderTable(ctx.breakBody, [
 ["1% от " + fmtNum(r.b, 2), fmtNum(r.b / 100, 2)],
 ["10% от " + fmtNum(r.b, 2), fmtNum(r.b / 10, 2)],
-[fmtNum(r.a, 2) + "  % от " + fmtNum(r.b, 2) + "  (ваш результат)", fmtNum(part, 2)],
+[fmtNum(r.a, 2) + " % от " + fmtNum(r.b, 2) + " (ваш результат)", fmtNum(part, 2)],
 ["Что осталось (" + fmtNum(r.b, 2) + " \u2212 " + fmtNum(part, 2) + ")", fmtNum(rest, 2)],
 ["Целое число", fmtNum(r.b, 2)]
 ]);
@@ -644,19 +644,19 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
-sentenceText: "Ваши сбережения могут стоить " + fmtNum(r.value, 2) + "  в " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
-"  если они растут на " + fmtNum(r.rate, 2) + "  % в год, и вы экономите " + fmtNum(r.monthly, 2) +
-"  в месяц, в вашей собственной валюте. Ставка роста — это ваше собственное предположение, а не обещание."
+sentenceText: "Ваши сбережения могут стоить " + fmtNum(r.value, 2) + " в " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+" если они растут на " + fmtNum(r.rate, 2) + " % в год, и вы экономите " + fmtNum(r.monthly, 2) +
+" в месяц, в вашей собственной валюте. Ставка роста — это ваше собственное предположение, а не обещание."
 });
 renderBar(ctx.bar, r.value > 0 ? r.growth / r.value * 100 : 0);
 ctx.legendA.textContent = "Рост: " + fmtNum(r.growth, 2);
 ctx.legendB.textContent = "Сколько вы платите: " + fmtNum(r.paid, 2);
-ctx.bar.setAttribute("aria-label", "Полоса показывает рост " + fmtNum(r.growth, 2) + "  из прогнозируемой суммы " + fmtNum(r.value, 2));
+ctx.bar.setAttribute("aria-label", "Полоса показывает рост " + fmtNum(r.growth, 2) + " из прогнозируемой суммы " + fmtNum(r.value, 2));
 renderTable(ctx.breakBody, [
 ["Текущие сбережения", fmtNum(r.current, 2)],
 ["Ежемесячное сбережение", fmtNum(r.monthly, 2)],
 ["Всего, что вы вносите", fmtNum(r.paid, 2)],
-["Рост на " + fmtNum(r.rate, 2) + "  % в год", fmtNum(r.growth, 2)],
+["Рост на " + fmtNum(r.rate, 2) + " % в год", fmtNum(r.growth, 2)],
 ["Прогнозируемая сумма (ваш результат)", fmtNum(r.value, 2)]
 ]);
 }
@@ -675,8 +675,8 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
-sentenceText: "Ваша почасовая ставка — " + fmtNum(r.value, 2) + "  при годовой зарплате " + fmtNum(r.salary, 2) +
-"  по " + fmtNum(r.hours, 0) + "  часов в неделю за " + fmtNum(r.weeks, 0) + "  недель в году, в вашей собственной валюте."
+sentenceText: "Ваша почасовая ставка — " + fmtNum(r.value, 2) + " при годовой зарплате " + fmtNum(r.salary, 2) +
+" по " + fmtNum(r.hours, 0) + " часов в неделю за " + fmtNum(r.weeks, 0) + " недель в году, в вашей собственной валюте."
 });
 renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
 ctx.legendA.textContent = "Почасовая ставка: " + fmtNum(r.value, 2);
@@ -705,13 +705,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
-sentenceText: "Итог к оплате — " + fmtNum(r.value, 2) + ": цена " + fmtNum(r.price, 2) + "  плюс налог с продаж " +
-fmtNum(r.tax, 2) + "  по " + fmtNum(r.rate, 2) + "  %, в вашей собственной валюте."
+sentenceText: "Итог к оплате — " + fmtNum(r.value, 2) + ": цена " + fmtNum(r.price, 2) + " плюс налог с продаж " +
+fmtNum(r.tax, 2) + " по " + fmtNum(r.rate, 2) + " %, в вашей собственной валюте."
 });
 renderBar(ctx.bar, r.value > 0 ? r.tax / r.value * 100 : 0);
 ctx.legendA.textContent = "Налог с продаж: " + fmtNum(r.tax, 2);
 ctx.legendB.textContent = "Цена до налога: " + fmtNum(r.price, 2);
-ctx.bar.setAttribute("aria-label", "Полоса показывает налог с продаж " + fmtNum(r.tax, 2) + "  из итога " + fmtNum(r.value, 2));
+ctx.bar.setAttribute("aria-label", "Полоса показывает налог с продаж " + fmtNum(r.tax, 2) + " из итога " + fmtNum(r.value, 2));
 renderTable(ctx.breakBody, [
 ["Цена до налога", fmtNum(r.price, 2)],
 ["Ставка налога с продаж", fmtNum(r.rate, 2) + "%"],
@@ -736,13 +736,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
-sentenceText: "Сэкономить " + fmtNum(r.value, 2) + "  в месяц за " + fmtNum(r.months, 0) + "  месяцев, чтобы достичь " +
-fmtNum(r.target, 2) + "  в " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + "  по " + fmtNum(r.rate, 2) + "  % в год, в вашей собственной валюте."
+sentenceText: "Сэкономить " + fmtNum(r.value, 2) + " в месяц за " + fmtNum(r.months, 0) + " месяцев, чтобы достичь " +
+fmtNum(r.target, 2) + " в " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " по " + fmtNum(r.rate, 2) + " % в год, в вашей собственной валюте."
 });
 renderBar(ctx.bar, r.target > 0 ? r.paid / r.target * 100 : 0);
 ctx.legendA.textContent = "Вы платите: " + fmtNum(r.paid, 2);
 ctx.legendB.textContent = "Проценты добавляют: " + fmtNum(r.interest, 2);
-ctx.bar.setAttribute("aria-label", "Полоса показывает, сколько вы платите " + fmtNum(r.paid, 2) + "  из цели " + fmtNum(r.target, 2));
+ctx.bar.setAttribute("aria-label", "Полоса показывает, сколько вы платите " + fmtNum(r.paid, 2) + " из цели " + fmtNum(r.target, 2));
 renderTable(ctx.breakBody, [
 ["Целевая сумма", fmtNum(r.target, 2)],
 ["Ежемесячное сбережение (ваш результат)", fmtNum(r.value, 2)],
@@ -761,7 +761,7 @@ return { state: "empty", message: "Type a sum, or tap the keys below, and the an
 if (raw.length > 200) return { state: "invalid", message: "Эта сумма слишком длинна. Держите её короче 200 символов." };
 var value;
 try { value = evalExpr(raw); } catch (e) {
-return { state: "invalid", message: "Эту сумму нельзя посчитать: " + (e && e.message ? e.message : "проверьте скобки и символы.") + "  Углы указаны в градусах, а % означает процент (50% — это 0.5)." };
+return { state: "invalid", message: "Эту сумму нельзя посчитать: " + (e && e.message ? e.message : "проверьте скобки и символы.") + " Углы указаны в градусах, а % означает процент (50% — это 0.5)." };
 }
 if (!isFinite(value)) return { state: "invalid", message: "Эта сумма слишком велика, чтобы показать её числом. Попробуйте меньшие числа." };
 return { state: "ok", value: value, expr: raw };
@@ -771,7 +771,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtSci(r.value),
-sentenceText: r.expr + " = " + fmtSci(r.value) + "  . Углы указаны в градусах, а ответ округляется по правилу «половина вверх» до 10 знаков после запятой."
+sentenceText: r.expr + " = " + fmtSci(r.value) + " . Углы указаны в градусах, а ответ округляется по правилу «половина вверх» до 10 знаков после запятой."
 });
 renderBar(ctx.bar, Math.max(0, Math.min(100, Math.abs(r.value))));
 ctx.legendA.textContent = "Ответ: " + fmtSci(r.value);
@@ -798,13 +798,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
-sentenceText: "Итог — " + fmtNum(r.value, 2) + ": " + fmtNum(r.principal, 2) + "  плюс " + fmtNum(r.interest, 2) +
-"  простых процентов по ставке " + fmtNum(r.rate, 2) + "  % в год за " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + "  , в вашей собственной валюте."
+sentenceText: "Итог — " + fmtNum(r.value, 2) + ": " + fmtNum(r.principal, 2) + " плюс " + fmtNum(r.interest, 2) +
+" простых процентов по ставке " + fmtNum(r.rate, 2) + " % в год за " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " , в вашей собственной валюте."
 });
 renderBar(ctx.bar, r.value > 0 ? r.interest / r.value * 100 : 0);
 ctx.legendA.textContent = "Заработанные проценты: " + fmtNum(r.interest, 2);
 ctx.legendB.textContent = "Начальная сумма: " + fmtNum(r.principal, 2);
-ctx.bar.setAttribute("aria-label", "Полоса показывает проценты " + fmtNum(r.interest, 2) + "  из итога " + fmtNum(r.value, 2));
+ctx.bar.setAttribute("aria-label", "Полоса показывает проценты " + fmtNum(r.interest, 2) + " из итога " + fmtNum(r.value, 2));
 renderTable(ctx.breakBody, [
 ["Начальная сумма", fmtNum(r.principal, 2)],
 ["Простые проценты", fmtNum(r.interest, 2)],
@@ -841,8 +841,8 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 4),
-sentenceText: "Стандартное отклонение вашего " + r.nums.length + "  чисел равно " + fmtNum(r.value, 4) +
-"  (стандартное отклонение генеральной совокупности, посчитанное по среднему из " + fmtNum(r.mean, 4) + ")."
+sentenceText: "Стандартное отклонение вашего " + r.nums.length + " чисел равно " + fmtNum(r.value, 4) +
+" (стандартное отклонение генеральной совокупности, посчитанное по среднему из " + fmtNum(r.mean, 4) + ")."
 });
 renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
 ctx.legendA.textContent = "Стандартное отклонение: " + fmtNum(r.value, 4);
@@ -873,14 +873,14 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("AUD", r.value),
-sentenceText: "Ваша зарплата на руки — " + fmtMoney("AUD", r.value) + "  в год (" + fmtMoney("AUD", r.monthly) +
-"  в месяц) при зарплате " + fmtMoney("AUD", r.salary) + "  после подоходного налога и сбора Medicare. Ваш работодатель также платит " +
+sentenceText: "Ваша зарплата на руки — " + fmtMoney("AUD", r.value) + " в год (" + fmtMoney("AUD", r.monthly) +
+" в месяц) при зарплате " + fmtMoney("AUD", r.salary) + " после подоходного налога и сбора Medicare. Ваш работодатель также платит " +
 fmtMoney("AUD", r.sup) + " of super on top of your salary \u2014 it is not taken out of your pay."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Зарплата на руки: " + fmtMoney("AUD", r.value);
 ctx.legendB.textContent = "Налог и сбор сняты: " + fmtMoney("AUD", r.salary - r.value);
-ctx.bar.setAttribute("aria-label", "Полоса показывает зарплату на руки " + fmtMoney("AUD", r.value) + "  из зарплаты " + fmtMoney("AUD", r.salary));
+ctx.bar.setAttribute("aria-label", "Полоса показывает зарплату на руки " + fmtMoney("AUD", r.value) + " из зарплаты " + fmtMoney("AUD", r.salary));
 renderTable(ctx.breakBody, [
 ["Зарплата брутто", fmtMoney("AUD", r.salary)],
 ["Подоходный налог", "\u2212" + fmtMoney("AUD", r.tax)],
@@ -908,13 +908,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("CAD", r.value),
-sentenceText: "Ваша зарплата на руки — " + fmtMoney("CAD", r.value) + "  в год (" + fmtMoney("CAD", r.monthly) +
-"  в месяц) при зарплате " + fmtMoney("CAD", r.salary) + "  после федерального подоходного налога, CPP и EI. Налог провинции не включён, а Квебек не охвачен."
+sentenceText: "Ваша зарплата на руки — " + fmtMoney("CAD", r.value) + " в год (" + fmtMoney("CAD", r.monthly) +
+" в месяц) при зарплате " + fmtMoney("CAD", r.salary) + " после федерального подоходного налога, CPP и EI. Налог провинции не включён, а Квебек не охвачен."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Зарплата на руки: " + fmtMoney("CAD", r.value);
 ctx.legendB.textContent = "Федеральный налог, CPP и EI сняты: " + fmtMoney("CAD", r.salary - r.value);
-ctx.bar.setAttribute("aria-label", "Полоса показывает зарплату на руки " + fmtMoney("CAD", r.value) + "  из зарплаты " + fmtMoney("CAD", r.salary));
+ctx.bar.setAttribute("aria-label", "Полоса показывает зарплату на руки " + fmtMoney("CAD", r.value) + " из зарплаты " + fmtMoney("CAD", r.salary));
 renderTable(ctx.breakBody, [
 ["Зарплата брутто", fmtMoney("CAD", r.salary)],
 ["Федеральный подоходный налог", "\u2212" + fmtMoney("CAD", r.fed)],
@@ -942,13 +942,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("GBP", r.value),
-sentenceText: "Ваша зарплата на руки — " + fmtMoney("GBP", r.value) + "  в год (" + fmtMoney("GBP", r.monthly) +
-"  в месяц) при зарплате " + fmtMoney("GBP", r.salary) + "  после подоходного налога и национального страхования, по налоговому коду " + fmtNum(r.code, 0) + "L."
+sentenceText: "Ваша зарплата на руки — " + fmtMoney("GBP", r.value) + " в год (" + fmtMoney("GBP", r.monthly) +
+" в месяц) при зарплате " + fmtMoney("GBP", r.salary) + " после подоходного налога и национального страхования, по налоговому коду " + fmtNum(r.code, 0) + "L."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Зарплата на руки: " + fmtMoney("GBP", r.value);
 ctx.legendB.textContent = "Налог и национальное страхование сняты: " + fmtMoney("GBP", r.salary - r.value);
-ctx.bar.setAttribute("aria-label", "Полоса показывает зарплату на руки " + fmtMoney("GBP", r.value) + "  из зарплаты " + fmtMoney("GBP", r.salary));
+ctx.bar.setAttribute("aria-label", "Полоса показывает зарплату на руки " + fmtMoney("GBP", r.value) + " из зарплаты " + fmtMoney("GBP", r.salary));
 renderTable(ctx.breakBody, [
 ["Зарплата брутто", fmtMoney("GBP", r.salary)],
 ["Подоходный налог", "\u2212" + fmtMoney("GBP", r.tax)],
@@ -975,13 +975,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: "Ваша зарплата на руки — " + fmtMoney("USD", r.value) + "  в год (" + fmtMoney("USD", r.monthly) +
-"  в месяц) при зарплате " + fmtMoney("USD", r.salary) + "  после федерального подоходного налога и FICA. Налог штата не включён."
+sentenceText: "Ваша зарплата на руки — " + fmtMoney("USD", r.value) + " в год (" + fmtMoney("USD", r.monthly) +
+" в месяц) при зарплате " + fmtMoney("USD", r.salary) + " после федерального подоходного налога и FICA. Налог штата не включён."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Зарплата на руки: " + fmtMoney("USD", r.value);
 ctx.legendB.textContent = "Налог и FICA сняты: " + fmtMoney("USD", r.salary - r.value);
-ctx.bar.setAttribute("aria-label", "Полоса показывает зарплату на руки " + fmtMoney("USD", r.value) + "  из зарплаты " + fmtMoney("USD", r.salary));
+ctx.bar.setAttribute("aria-label", "Полоса показывает зарплату на руки " + fmtMoney("USD", r.value) + " из зарплаты " + fmtMoney("USD", r.salary));
 renderTable(ctx.breakBody, [
 ["Зарплата брутто", fmtMoney("USD", r.salary)],
 ["Федеральный подоходный налог", "\u2212" + fmtMoney("USD", r.fed)],
@@ -1017,17 +1017,17 @@ var shiftLabel = (r.dir === "subtract" ? "минус " : "плюс ") + fmtDurat
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: durText,
-sentenceText: "Время между " + fmtClock(r.start) + "  и " + fmtClock(r.end) + "  — " + durText +
-". " + fmtClock(r.start) + " " + shiftLabel + "  — " + fmtClock(r.shifted) + "."
+sentenceText: "Время между " + fmtClock(r.start) + " и " + fmtClock(r.end) + " — " + durText +
+". " + fmtClock(r.start) + " " + shiftLabel + " — " + fmtClock(r.shifted) + "."
 });
 renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 1440 * 100)));
 ctx.legendA.textContent = "Время между двумя моментами: " + durText;
 ctx.legendB.textContent = fmtClock(r.start) + " " + shiftLabel + ": " + fmtClock(r.shifted);
-ctx.bar.setAttribute("aria-label", "Полоса показывает " + durText + "  из полного дня");
+ctx.bar.setAttribute("aria-label", "Полоса показывает " + durText + " из полного дня");
 renderTable(ctx.breakBody, [
 ["Время между двумя моментами (ваш результат)", durText],
-[fmtClock(r.start) + "  плюс " + fmtDuration(r.addMin), fmtClock(r.start + r.addMin)],
-[fmtClock(r.start) + "  минус " + fmtDuration(r.addMin), fmtClock(r.start - r.addMin)]
+[fmtClock(r.start) + " плюс " + fmtDuration(r.addMin), fmtClock(r.start + r.addMin)],
+[fmtClock(r.start) + " минус " + fmtDuration(r.addMin), fmtClock(r.start - r.addMin)]
 ]);
 }
 };
@@ -1047,13 +1047,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2),
-sentenceText: "Каждый из " + fmtNum(r.people, 0) + "  человек платит " + fmtNum(r.value, 2) + ": счёт " + fmtNum(r.bill, 2) +
-"  плюс чаевые " + fmtNum(r.tipAmt, 2) + " (" + fmtNum(r.tipPct, 2) + "  %) — это " + fmtNum(r.total, 2) + "  в итоге, в вашей собственной валюте."
+sentenceText: "Каждый из " + fmtNum(r.people, 0) + " человек платит " + fmtNum(r.value, 2) + ": счёт " + fmtNum(r.bill, 2) +
+" плюс чаевые " + fmtNum(r.tipAmt, 2) + " (" + fmtNum(r.tipPct, 2) + " %) — это " + fmtNum(r.total, 2) + " в итоге, в вашей собственной валюте."
 });
 renderBar(ctx.bar, r.total > 0 ? r.tipAmt / r.total * 100 : 0);
 ctx.legendA.textContent = "Каждый платит: " + fmtNum(r.value, 2);
 ctx.legendB.textContent = "Чаевые: " + fmtNum(r.tipAmt, 2);
-ctx.bar.setAttribute("aria-label", "Полоса показывает чаевые " + fmtNum(r.tipAmt, 2) + "  из итога " + fmtNum(r.total, 2));
+ctx.bar.setAttribute("aria-label", "Полоса показывает чаевые " + fmtNum(r.tipAmt, 2) + " из итога " + fmtNum(r.total, 2));
 renderTable(ctx.breakBody, [
 ["Bill", fmtNum(r.bill, 2)],
 ["Чаевые (" + fmtNum(r.tipPct, 2) + "%)", fmtNum(r.tipAmt, 2)],
@@ -1082,8 +1082,8 @@ return { state: "ok", value: gross, mode: mode, price: price, rate: rate, net: n
 format: function (r) { return fmtNum(r.value, 2); },
 render: function (ctx, r) {
 var sentence = (r.mode === "remove")
-? "Цена без НДС — " + fmtNum(r.net, 2) + ": НДС внутри " + fmtNum(r.gross, 2) + "  по " + fmtNum(r.rate, 2) + "  % — это " + fmtNum(r.vat, 2) + "."
-: "Цена с НДС — " + fmtNum(r.gross, 2) + ": НДС " + fmtNum(r.vat, 2) + "  по " + fmtNum(r.rate, 2) + "  % на " + fmtNum(r.net, 2) + ".";
+? "Цена без НДС — " + fmtNum(r.net, 2) + ": НДС внутри " + fmtNum(r.gross, 2) + " по " + fmtNum(r.rate, 2) + " % — это " + fmtNum(r.vat, 2) + "."
+: "Цена с НДС — " + fmtNum(r.gross, 2) + ": НДС " + fmtNum(r.vat, 2) + " по " + fmtNum(r.rate, 2) + " % на " + fmtNum(r.net, 2) + ".";
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2), sentenceText: sentence
@@ -1091,7 +1091,7 @@ valid: true, resultText: fmtNum(r.value, 2), sentenceText: sentence
 renderBar(ctx.bar, r.gross > 0 ? r.vat / r.gross * 100 : 0);
 ctx.legendA.textContent = "НДС: " + fmtNum(r.vat, 2);
 ctx.legendB.textContent = "Чистая цена: " + fmtNum(r.net, 2);
-ctx.bar.setAttribute("aria-label", "Полоса показывает НДС " + fmtNum(r.vat, 2) + "  из цены брутто " + fmtNum(r.gross, 2));
+ctx.bar.setAttribute("aria-label", "Полоса показывает НДС " + fmtNum(r.vat, 2) + " из цены брутто " + fmtNum(r.gross, 2));
 renderTable(ctx.breakBody, [
 ["Чистая цена (без НДС)", fmtNum(r.net, 2)],
 ["НДС по ставке " + fmtNum(r.rate, 2) + "%", fmtNum(r.vat, 2)],
@@ -1111,12 +1111,12 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtPct(r.value),
-sentenceText: fmtNum(r.a, 2) + "  — " + fmtPct(r.value) + "  из " + fmtNum(r.b, 2) + "."
+sentenceText: fmtNum(r.a, 2) + " — " + fmtPct(r.value) + " из " + fmtNum(r.b, 2) + "."
 });
 renderBar(ctx.bar, Math.max(0, Math.min(100, Math.abs(r.value))));
 ctx.legendA.textContent = "Часть: " + fmtNum(r.a, 2) + " (" + fmtPct(r.value) + ")";
 ctx.legendB.textContent = "Остаток целого: " + fmtNum(r.b - r.a, 2);
-ctx.bar.setAttribute("aria-label", "Полоса показывает " + fmtNum(r.a, 2) + "  как " + fmtPct(r.value) + "  из " + fmtNum(r.b, 2));
+ctx.bar.setAttribute("aria-label", "Полоса показывает " + fmtNum(r.a, 2) + " как " + fmtPct(r.value) + " из " + fmtNum(r.b, 2));
 renderTable(ctx.breakBody, [
 ["Part", fmtNum(r.a, 2)],
 ["Целое число", fmtNum(r.b, 2)],
@@ -1125,3 +1125,671 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+ENGINES["dividend"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "shares", label: "Количество акций", min: 0, allowZero: false }, { id: "price", label: "Цена акции", min: 0, allowZero: false }, { id: "div", label: "Годовой дивиденд на акцию", min: 0 }, { id: "divgrowth", label: "Рост дивиденда в год", min: -90, max: 100 }, { id: "pricegrowth", label: "Рост цены акции в год", min: -90, max: 100 }, { id: "years", label: "Годы", min: 0, allowZero: false, max: 50 }, { id: "tax", label: "Ставка налога на дивиденды", min: 0, max: 100 }],
+          "Введите акции, цену, дивиденд и годы — и прогноз появится здесь, без кнопки.");
+        if (!g.ok) return g;
+        var shares = g.values.shares, price = g.values.price, div = g.values.div;
+        var dg = g.values.divgrowth, pg = g.values.pricegrowth, years = g.values.years, tax = g.values.tax;
+        if (years !== Math.floor(years)) {
+          return { state: "invalid", message: "«Годы» должны быть целым числом лет, потому что дивиденды здесь выплачиваются раз в год. Введите целое число." };
+        }
+        var reinvest = (v.reinvest || "reinvest") !== "cash";
+        var startShares = shares, startPrice = price, startValue = shares * price;
+        var totalDiv = 0, finalYearDiv = 0, rows = [];
+        for (var y = 1; y <= years; y++) {
+          var gross = shares * div;
+          var net = gross * (1 - tax / 100);
+          totalDiv += net;
+          finalYearDiv = gross;
+          if (reinvest) shares += net / price;
+          rows.push({ year: y, gross: gross, net: net, sharesEnd: shares });
+          div *= (1 + dg / 100);
+          price *= (1 + pg / 100);
+        }
+        var endValue = shares * price;
+        var yoc = startValue > 0 ? finalYearDiv / startValue * 100 : 0;
+        return { state: "ok", value: endValue, startShares: startShares, startPrice: startPrice, startValue: startValue,
+                 endShares: shares, endPrice: price, totalDiv: totalDiv, finalYearDiv: finalYearDiv, yoc: yoc,
+                 years: years, reinvest: reinvest, tax: tax, rows: rows };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: fmtNum(r.startShares, 2) + " акций, купленных за " + fmtNum(r.startValue, 2) + ", могут стоить " + fmtNum(r.value, 2) +
+            " через " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "год", "лет") + ", выплатив " + fmtNum(r.totalDiv, 2) +
+            " дивидендов после налога по пути, в вашей собственной валюте. Дивиденды и цены — ваши собственные предположения, а не обещание."
+        });
+        var growth = r.value - r.startValue;
+        renderBar(ctx.bar, r.value > 0 ? Math.max(0, growth) / r.value * 100 : 0);
+        ctx.legendA.textContent = "Рост стоимости: " + fmtNum(growth, 2);
+        ctx.legendB.textContent = "Начальная стоимость: " + fmtNum(r.startValue, 2);
+        ctx.bar.setAttribute("aria-label", "Полоса показывает рост стоимости " + fmtNum(growth, 2) + " из конечной стоимости " + fmtNum(r.value, 2));
+        var rows = [
+          ["Начальная стоимость (" + fmtNum(r.startShares, 2) + " акций по " + fmtNum(r.startPrice, 2) + ")", fmtNum(r.startValue, 2)],
+          ["Всего полученных дивидендов (после налога)", fmtNum(r.totalDiv, 2)],
+          ["Акций в конце", fmtNum(r.endShares, 2)],
+          ["Цена акции в конце", fmtNum(r.endPrice, 2)],
+          ["Конечная стоимость портфеля (ваш результат)", fmtNum(r.value, 2)],
+          ["Дивидендный доход в последний год (до налога)", fmtNum(r.finalYearDiv, 2)],
+          ["Доходность на стоимость (дивиденд последнего года ÷ начальная стоимость)", fmtPct(r.yoc)]
+        ];
+        r.rows.forEach(function (row) {
+          rows.push(["Год " + row.year + " дивиденд (после налога)", fmtNum(row.net, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-yield"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "div", label: "Годовой дивиденд на акцию", min: 0 }, { id: "price", label: "Цена акции", min: 0, allowZero: false }],
+          "Введите годовой дивиденд на акцию и цену акции — и доходность появится здесь, без кнопки.");
+        if (!g.ok) return g;
+        var div = g.values.div, price = g.values.price;
+        var y = div / price * 100;
+        return { state: "ok", value: y, div: div, price: price, yearly100: div * 100, monthly100: div * 100 / 12 };
+      },
+      format: function (r) { return fmtPct(r.value); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtPct(r.value),
+          sentenceText: "Дивиденд " + fmtNum(r.div, 2) + " в год на акцию ценой " + fmtNum(r.price, 2) +
+            " — это дивидендная доходность " + fmtPct(r.value) + ". Сто акций заплатили бы " + fmtNum(r.yearly100, 2) +
+            " в год, около " + fmtNum(r.monthly100, 2) + " в месяц, в вашей собственной валюте."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 10 * 100)));
+        ctx.legendA.textContent = "Дивидендная доходность: " + fmtPct(r.value);
+        ctx.legendB.textContent = "Цена акции: " + fmtNum(r.price, 2);
+        ctx.bar.setAttribute("aria-label", "Полоса показывает дивидендную доходность " + fmtPct(r.value) + " по шкале до 10%");
+        var rows = [
+          ["Годовой дивиденд на акцию", fmtNum(r.div, 2)],
+          ["Цена акции", fmtNum(r.price, 2)],
+          ["Дивидендная доходность (ваш результат)", fmtPct(r.value)],
+          ["Годовой дивиденд от 100 акций", fmtNum(r.yearly100, 2)],
+          ["Средний ежемесячный доход от 100 акций", fmtNum(r.monthly100, 2)]
+        ];
+        [2, 4, 6, 8, 10].forEach(function (target) {
+          rows.push(["Дивиденд на акцию, нужный для доходности " + target + "% при этой цене", fmtNum(r.price * target / 100, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-tax"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "amount", label: "Сумма дивиденда", min: 0, allowZero: false }],
+          "Введите сумму дивиденда и выберите страну и ставки — и налог появится здесь, без кнопки.");
+        if (!g.ok) return g;
+        var amount = g.values.amount;
+        var country = (v.country || "us") === "ca" ? "ca" : "us";
+        if (country === "us") {
+          var rate = Number(v.usrate) || 0;
+          var qualified = (v.ustype || "qualified") !== "nonqualified";
+          var base = amount * rate / 100;
+          var niit = (v.niit || "no") === "yes" ? amount * 0.038 : 0;
+          var tax = base + niit;
+          return { state: "ok", value: tax, country: country, amount: amount, tax: tax, after: amount - tax,
+                   rate: rate, qualified: qualified, niit: niit };
+        }
+        var eligible = String(v.catype || "eligible") !== "noneligible";
+        var crate = Number(v.carate) || 0;
+        var factor = eligible ? 1.38 : 1.15;
+        var taxable = amount * factor;
+        var fed = taxable * crate / 100;
+        var credit = taxable * (eligible ? 0.150198 : 0.090301);
+        var net = Math.max(0, fed - credit);
+        return { state: "ok", value: net, country: country, amount: amount, tax: net, after: amount - net,
+                 eligible: eligible, crate: crate, taxable: taxable, fed: fed, credit: credit };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var rows;
+        if (r.country === "us") {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "Федеральный налог США на " + fmtNum(r.amount, 2) + " " + (r.qualified ? "qualified" : "неквалифицированный") +
+              " дивиденд по ставке " + fmtNum(r.rate, 2) + "%" + (r.niit > 0 ? ", плюс налог на чистый инвестиционный доход 3.8%," : "") +
+              " равен " + fmtNum(r.tax, 2) + ", остаётся " + fmtNum(r.after, 2) + " после налога, в долларах США. Налог штата не включён."
+          });
+          rows = [
+            ["Сумма дивиденда", fmtNum(r.amount, 2)],
+            ["Тип дивиденда", r.qualified ? "Квалифицированный" : "Неквалифицированный"],
+            ["Выбранная вами федеральная ставка", fmtPct(r.rate)],
+            ["Федеральный налог по этой ставке", fmtNum(r.amount * r.rate / 100, 2)],
+            ["Налог на чистый инвестиционный доход (3.8%)", fmtNum(r.niit, 2)],
+            ["Общий федеральный налог (ваш результат)", fmtNum(r.tax, 2)],
+            ["Дивиденд, оставшийся после налога", fmtNum(r.after, 2)]
+          ];
+        } else {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "Канадский федеральный налог на " + fmtNum(r.amount, 2) + " " + (r.eligible ? "eligible" : "без права на зачёт") +
+              " дивиденд по федеральной предельной ставке " + fmtNum(r.crate, 2) + "% равен " + fmtNum(r.tax, 2) +
+              " после федерального кредита по налогу на дивиденды, остаётся " + fmtNum(r.after, 2) + " после федерального налога, в канадских долларах. Провинциальный налог и провинциальный кредит не включены."
+          });
+          rows = [
+            ["Сумма дивиденда", fmtNum(r.amount, 2)],
+            ["Тип дивиденда", r.eligible ? "С правом на зачёт" : "Без права на зачёт"],
+            ["Сумма с надбавкой (налогооблагаемая)", fmtNum(r.taxable, 2)],
+            ["Федеральный налог до кредита", fmtNum(r.fed, 2)],
+            ["Федеральный кредит по налогу на дивиденды", "\u2212" + fmtNum(r.credit, 2)],
+            ["Чистый федеральный налог (ваш результат)", fmtNum(r.tax, 2)],
+            ["Дивиденд, оставшийся после федерального налога", fmtNum(r.after, 2)]
+          ];
+        }
+        renderBar(ctx.bar, r.amount > 0 ? r.tax / r.amount * 100 : 0);
+        ctx.legendA.textContent = "Налог: " + fmtNum(r.tax, 2);
+        ctx.legendB.textContent = "Вы оставляете: " + fmtNum(r.after, 2);
+        ctx.bar.setAttribute("aria-label", "Полоса показывает налог " + fmtNum(r.tax, 2) + " из дивиденда " + fmtNum(r.amount, 2));
+        renderTable(ctx.breakBody, rows);
+      },
+      init: function (ctx) {
+        var countryEl = ctx.inputs.country;
+        if (!countryEl) return;
+        var groups = { us: ["ustype", "usrate", "niit"], ca: ["catype", "carate"] };
+        var sync = function () {
+          var c = countryEl.value === "ca" ? "ca" : "us";
+          ["us", "ca"].forEach(function (k) {
+            groups[k].forEach(function (id) {
+              var el = ctx.inputs[id];
+              if (!el) return;
+              var wrap = el.closest ? el.closest(".field") : null;
+              if (wrap) wrap.style.display = (k === c) ? "" : "none";
+            });
+          });
+        };
+        countryEl.addEventListener("change", function () { sync(); if (ctx.rerender) ctx.rerender(); });
+        sync();
+      }
+    };
+    ENGINES["boat-loan"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "Цена лодки", min: 0, allowZero: false },
+          { id: "down", label: "Первоначальный взнос", min: 0 },
+          { id: "years", label: "Срок кредита (лет)", min: 0, allowZero: false, max: 30 },
+          { id: "apr", label: "Процентная ставка (APR)", min: 0, max: 40 }
+        ], "Введите цену лодки, первоначальный взнос, срок и ставку — и ежемесячный платёж появится здесь, без нажатия кнопки.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, years = g.values.years, apr = g.values.apr;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "«Срок кредита (лет)» должен быть целым числом лет, например 5 или 10. Введите целое число." };
+        if (down >= price) return { state: "invalid", message: "Первоначальный взнос должен быть меньше цены лодки, иначе занимать будет нечего. Введите меньший первоначальный взнос." };
+        if (price > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var s = amortSchedule(loan, apr, years);
+        var totalPayments = s.payment * years * 12;
+        return { state: "ok", value: s.payment, price: price, down: down, loan: loan, years: years, apr: apr,
+                 totalInterest: s.totalInterest, totalPayments: totalPayments, totalCost: down + totalPayments, yearly: s.yearly };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Сумма займа " + fmtNum(r.loan, 2) + " на срок " + r.years + pluralWord(r.years, " год", " years") + " под " + fmtNum(r.apr, 2) + "% стоит " + fmtNum(r.value, 2) + " в месяц. Одни только проценты составят " + fmtNum(r.totalInterest, 2) + ", так что лодка стоит " + fmtNum(r.totalCost, 2) + " с учётом вашего первоначального взноса."
+        });
+        var ipct = r.totalPayments > 0 ? r.totalInterest / r.totalPayments * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "Проценты: " + fmtNum(r.totalInterest, 2);
+        ctx.legendB.textContent = "Погашено по кредиту: " + fmtNum(r.loan, 2);
+        ctx.bar.setAttribute("aria-label", "Полоса, показывающая проценты, составляет " + fmtNum(ipct, 1) + " процентов от всего, что вы платите кредитору");
+        var rows = [
+          ["Цена лодки", fmtNum(r.price, 2)],
+          ["Первоначальный взнос", fmtNum(r.down, 2)],
+          ["Сумма займа", fmtNum(r.loan, 2)],
+          ["Ежемесячный платёж (ваш результат)", fmtNum(r.value, 2)],
+          ["Общие проценты по кредиту", fmtNum(r.totalInterest, 2)],
+          ["Сумма всех платежей", fmtNum(r.totalPayments, 2)],
+          ["Общая стоимость с учётом первоначального взноса", fmtNum(r.totalCost, 2)]
+        ];
+        r.yearly.forEach(function (y) { rows.push(["Остаток после года " + y.year, fmtNum(y.balance, 2)]); });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["savings-bond"] = {
+      compute: function (v) {
+        var series = (v.series || "i") === "ee" ? "ee" : "i";
+        var g = readNums(v, [
+          { id: "amount", label: "Сумма покупки", min: 0, allowZero: false },
+          { id: "rate", label: "Процентная ставка", min: 0, max: 20 },
+          { id: "years", label: "Срок владения (лет)", min: 0, allowZero: false, max: 30 }
+        ], "Выберите серию, введите сумму, ставку и срок владения облигацией — и стоимость появится здесь, без нажатия кнопки.");
+        if (!g.ok) return g;
+        var amount = g.values.amount, rate = g.values.rate, years = g.values.years;
+        var per = years * 2;
+        if (Math.abs(per - Math.round(per)) > 1e-9) return { state: "invalid", message: "«Срок владения» должен указываться целыми полугодиями (0.5, 1, 1.5, 2 …), потому что проценты по сберегательным облигациям начисляются каждые шесть месяцев. Скорректируйте значение." };
+        if (amount > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var value = amount * Math.pow(1 + rate / 200, per);
+        var guaranteed = false;
+        if (series === "ee" && years >= 20 && value < amount * 2) { value = amount * 2; guaranteed = true; }
+        var redeem = value, penalty = 0;
+        if (years < 5) {
+          redeem = amount * Math.pow(1 + rate / 200, Math.max(0, per - 0.5));
+          if (series === "ee" && years >= 20) redeem = value;
+          penalty = value - redeem;
+        }
+        return { state: "ok", value: value, amount: amount, rate: rate, years: years, series: series,
+                 interest: value - amount, redeem: redeem, penalty: penalty, guaranteed: guaranteed };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var name = r.series === "ee" ? "Серия EE" : "Серия I";
+        var sentence = "A " + fmtNum(r.amount, 2) + " " + name + " облигация с доходностью " + fmtNum(r.rate, 2) + "% будет стоить " + fmtNum(r.value, 2) + " after " + fmtSci(r.years) + pluralWord(r.years, " год", " years") + " \u2014 " + fmtNum(r.interest, 2) + " из них составляют проценты.";
+        if (r.guaranteed) sentence += " В этой сумме использована гарантия Казначейства о том, что облигация Series EE через 20 лет стоит как минимум вдвое дороже цены покупки, потому что одной ставки для этого недостаточно.";
+        if (r.penalty > 0) sentence += " При погашении до 5 лет вы потеряете проценты за последние 3 месяца и получите " + fmtNum(r.redeem, 2) + " вместо этого.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2), sentenceText: sentence
+        });
+        var ipct = r.value > 0 ? r.interest / r.value * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "Начисленные проценты: " + fmtNum(r.interest, 2);
+        ctx.legendB.textContent = "Вы вложили: " + fmtNum(r.amount, 2);
+        ctx.bar.setAttribute("aria-label", "Полоса, показывающая проценты, составляет " + fmtNum(ipct, 1) + " процентов от стоимости облигации");
+        var rows = [
+          ["Серия облигации", name],
+          ["Сумма покупки", fmtNum(r.amount, 2)],
+          ["Использованная процентная ставка", fmtNum(r.rate, 2) + "%"],
+          ["Срок владения (лет)", fmtSci(r.years)],
+          ["Заработанные проценты", fmtNum(r.interest, 2)],
+          ["Текущая стоимость (ваш результат)", fmtNum(r.value, 2)]
+        ];
+        if (r.guaranteed) rows.push(["Применена 20-летняя гарантия удвоения", "Да — стоимость повышена до " + fmtNum(r.amount * 2, 2)]);
+        if (r.penalty > 0) rows.push(["Стоимость при погашении сегодня (проценты за 3 месяца потеряны)", fmtNum(r.redeem, 2)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["self-employed-mortgage"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "Цена дома", min: 0, allowZero: false },
+          { id: "down", label: "Первоначальный взнос", min: 0 },
+          { id: "income", label: "Доход от самозанятости (среднее за 2 года)", min: 0, allowZero: false },
+          { id: "debts", label: "Ежемесячные долги", min: 0 },
+          { id: "rate", label: "Процентная ставка", min: 0, max: 30 },
+          { id: "years", label: "Срок кредита (лет)", min: 0, allowZero: false, max: 40 }
+        ], "Введите цену дома, первоначальный взнос, ваш средний доход от самозанятости, долги, ставку и срок — и платёж и коэффициенты появятся здесь, без нажатия кнопки.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, income = g.values.income, debts = g.values.debts, rate = g.values.rate, years = g.values.years;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "«Срок кредита (лет)» должен быть целым числом лет, например 15 или 30. Введите целое число." };
+        if (down >= price) return { state: "invalid", message: "Первоначальный взнос должен быть меньше цены дома, иначе занимать будет нечего. Введите меньший первоначальный взнос." };
+        if (price > LIMIT || income > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var pmt = monthlyPayment(loan, rate, years);
+        var mi = income / 12;
+        var front = pmt / mi * 100, back = (pmt + debts) / mi * 100;
+        var maxPmt = Math.min(0.28 * mi, 0.43 * mi - debts);
+        if (maxPmt < 0) maxPmt = 0;
+        var maxLoan = 0;
+        if (maxPmt > 0) {
+          if (rate === 0) maxLoan = maxPmt * years * 12;
+          else { var mr = rate / 100 / 12, n = years * 12; maxLoan = maxPmt * (1 - Math.pow(1 + mr, -n)) / mr; }
+        }
+        return { state: "ok", value: pmt, price: price, down: down, loan: loan, income: income, debts: debts,
+                 rate: rate, years: years, mi: mi, front: front, back: back, maxPmt: maxPmt,
+                 maxLoan: maxLoan, maxPrice: maxLoan + down, within: pmt <= maxPmt + 1e-9 };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var verdict = r.within
+          ? "Этот платёж укладывается в ориентир 28/43, который обычно используют кредиторы."
+          : "Этот платёж превышает ориентир 28/43, который обычно используют кредиторы, — при этих цифрах максимальный платёж в пределах ориентира составляет " + fmtNum(r.maxPmt, 2) + ", что позволяет купить жильё примерно за " + fmtNum(r.maxPrice, 2) + " с вашим первоначальным взносом.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Платёж по сумме " + fmtNum(r.loan, 2) + " под " + fmtNum(r.rate, 2) + "% на срок " + r.years + " лет составляет " + fmtNum(r.value, 2) + " в месяц. При среднемесячном доходе " + fmtNum(r.mi, 2) + " то есть коэффициент жилищной нагрузки равен " + fmtNum(r.front, 2) + "% и коэффициентом общей долговой нагрузки " + fmtNum(r.back, 2) + "%. " + verdict
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.back / 43 * 100)));
+        ctx.legendA.textContent = "Коэффициент общей долговой нагрузки: " + fmtNum(r.back, 2) + "%";
+        ctx.legendB.textContent = "Общий ориентировочный предел: 43%";
+        ctx.bar.setAttribute("aria-label", "Полоса, показывающая коэффициент общей долговой нагрузки " + fmtNum(r.back, 2) + " процентов при ориентировочном пределе в 43 процента");
+        renderTable(ctx.breakBody, [
+          ["Цена дома", fmtNum(r.price, 2)],
+          ["Первоначальный взнос", fmtNum(r.down, 2)],
+          ["Сумма займа", fmtNum(r.loan, 2)],
+          ["Ежемесячный платёж (ваш результат)", fmtNum(r.value, 2)],
+          ["Среднемесячный доход (среднее за 2 года ÷ 12)", fmtNum(r.mi, 2)],
+          ["Коэффициент жилищной нагрузки (только платёж)", fmtNum(r.front, 2) + "%"],
+          ["Коэффициент общей долговой нагрузки (платёж + долги)", fmtNum(r.back, 2) + "%"],
+          ["Максимальный платёж в пределах ориентира 28/43", fmtNum(r.maxPmt, 2)],
+          ["Самое дорогое жильё в пределах ориентира (с вашим первоначальным взносом)", fmtNum(r.maxPrice, 2)],
+          ["В пределах ориентира 28/43?", r.within ? "Да" : "Нет"]
+        ]);
+      }
+    };
+
+    ENGINES["simplify"] = {
+      compute: function (v) {
+        var mode = v.mode || "fraction";
+        var raw = (v.expr == null ? "" : String(v.expr)).trim();
+        if (raw === "") return { state: "empty", message: "Введите выражение выше — например 36/48, 7/4, 12:18 или 2x+3x — и упрощённая форма появится здесь. Сначала выберите, какого оно вида." };
+        function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+        var result = null, steps = [], barPct = 100, kindLabel = "";
+        var i, m;
+        if (mode === "fraction" || mode === "mixed") {
+          m = raw.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+          var single = raw.match(/^(-?\d+)$/);
+          if (!m && !single) return { state: "invalid", message: "\u201C" + raw + "» — это не дробь, которую может прочитать этот инструмент. Используйте форму числитель/знаменатель с целыми числами, например 36/48." };
+          var num = single ? parseInt(single[1], 10) : parseInt(m[1], 10);
+          var den = single ? 1 : parseInt(m[2], 10);
+          if (den === 0) return { state: "invalid", message: "Знаменатель дроби не может быть равен 0 — деление на ноль не имеет ответа. Измените число в знаменателе." };
+          var d = gcd(num, den);
+          var rn = num / d, rd = den / d;
+          steps.push("Наибольший общий делитель чисел " + Math.abs(num) + " и " + den + " равно " + d + ".");
+          if (d > 1) steps.push("Разделите числитель и знаменатель на " + d + ": " + num + " \u00F7 " + d + " = " + rn + " и " + den + " \u00F7 " + d + " = " + rd + ".");
+          else steps.push("У числителя и знаменателя нет общего делителя больше 1, поэтому дробь уже в несократимом виде.");
+          if (mode === "fraction") {
+            result = rd === 1 ? String(rn) : rn + "/" + rd;
+            barPct = rd !== 0 ? Math.max(0, Math.min(100, rn / rd * 100)) : 100;
+            kindLabel = "Дробь";
+          } else {
+            kindLabel = "Смешанное число";
+            if (rd === 1) { result = String(rn); steps.push("Знаменатель делит числитель нацело, поэтому ответ — целое число " + rn + "."); }
+            else if (Math.abs(rn) < rd) { result = rn + "/" + rd; steps.push("Числитель меньше знаменателя, поэтому дробь остаётся правильной: " + result + "."); }
+            else {
+              var whole = Math.trunc(rn / rd), rem = Math.abs(rn) % rd;
+              result = whole + " " + rem + "/" + rd;
+              steps.push("Разделить " + rn + " на " + rd + ": то есть " + whole + " целых, в остатке " + rem + " в остатке, что даёт смешанное число " + result + ".");
+              barPct = Math.max(0, Math.min(100, (rn / rd - Math.floor(rn / rd)) * 100));
+            }
+            if (mode === "mixed" && rd !== 1 && Math.abs(rn) >= rd) { /* bar set above */ }
+            else if (mode === "mixed") barPct = Math.max(0, Math.min(100, rn / rd * 100));
+          }
+        } else if (mode === "ratio") {
+          var parts = raw.split(":");
+          if (parts.length !== 2) return { state: "invalid", message: "\u201C" + raw + "» — это не отношение, которое может прочитать этот инструмент. Используйте форму a:b, например 12:18." };
+          var a = parseFloat(parts[0]), b = parseFloat(parts[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(parts[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(parts[1]).trim()) || !isFinite(a) || !isFinite(b)) return { state: "invalid", message: "\u201C" + raw + "» — это не отношение, которое может прочитать этот инструмент. Обе части a:b должны быть числами, например 12:18." };
+          if (b === 0) return { state: "invalid", message: "Второе число отношения не может быть равно 0. Измените его." };
+          if (a < 0 || b < 0) return { state: "invalid", message: "Этот инструмент для отношений работает с положительными числами. Уберите знак минус." };
+          var scale = 1;
+          while ((Math.abs(a * scale - Math.round(a * scale)) > 1e-9 || Math.abs(b * scale - Math.round(b * scale)) > 1e-9) && scale < 1e6) scale *= 10;
+          var ai = Math.round(a * scale), bi = Math.round(b * scale);
+          var g2 = gcd(ai, bi);
+          if (scale > 1) steps.push("Умножьте обе части на " + scale + " чтобы убрать десятичные дроби: " + ai + ":" + bi + ".");
+          steps.push("Наибольший общий делитель чисел " + ai + " и " + bi + " равно " + g2 + ".");
+          if (g2 > 1) steps.push("Разделите обе части на " + g2 + ": " + ai + " \u00F7 " + g2 + " = " + (ai / g2) + " и " + bi + " \u00F7 " + g2 + " = " + (bi / g2) + ".");
+          result = (ai / g2) + ":" + (bi / g2);
+          barPct = (ai + bi) > 0 ? ai / (ai + bi) * 100 : 100;
+          kindLabel = "Отношение";
+        } else {
+          kindLabel = "Алгебра";
+          var slash = raw.match(/^([+-]?[^\/]+)\/(\d+)$/);
+          if (slash) {
+            var tm = slash[1].trim().match(/^(\d+(?:\.\d+)?)?([a-zA-Z]+)$/);
+            if (!tm) return { state: "invalid", message: "\u201C" + raw + "» — это не алгебраическая дробь, которую может прочитать этот инструмент. Используйте форму 6x/9 — член, делённый на целое число." };
+            var coef = tm[1] === undefined || tm[1] === "" ? 1 : parseFloat(tm[1]);
+            var vars = tm[2], dn = parseInt(slash[2], 10);
+            if (dn === 0) return { state: "invalid", message: "Знаменатель дроби не может быть равен 0. Измените его." };
+            if (Math.abs(coef - Math.round(coef)) > 1e-9) return { state: "invalid", message: "Этот инструмент упрощает целочисленные коэффициенты. Используйте целое число перед переменной." };
+            var ci = Math.round(coef), gg = gcd(ci, dn);
+            steps.push("Наибольший общий делитель чисел " + ci + " и " + dn + " равно " + gg + ".");
+            if (gg > 1) steps.push("Разделите коэффициент и знаменатель на " + gg + ": " + ci + " \u00F7 " + gg + " = " + (ci / gg) + " и " + dn + " \u00F7 " + gg + " = " + (dn / gg) + ".");
+            result = (dn / gg) === 1 ? (ci / gg) + vars : (ci / gg) + vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) !== 1) result = vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) === 1) result = vars;
+          } else {
+            var tokens = raw.replace(/\s+/g, "").match(/[+-]?[^+-]+/g);
+            if (!tokens) return { state: "invalid", message: "\u201C" + raw + "» — это не выражение, которое может прочитать этот инструмент. Используйте члены, например 2x+3x или 10x-4x." };
+            var groups = {}, order = [], bad = null;
+            for (i = 0; i < tokens.length; i++) {
+              var tk = tokens[i], sign = 1;
+              if (tk.charAt(0) === "+") tk = tk.slice(1);
+              else if (tk.charAt(0) === "-") { sign = -1; tk = tk.slice(1); }
+              var mm = tk.match(/^(\d+(?:\.\d+)?)?([a-zA-Z]*)$/);
+              if (!mm || (mm[1] === undefined && mm[2] === "")) { bad = tokens[i]; break; }
+              var cf = mm[1] === undefined || mm[1] === "" ? 1 : parseFloat(mm[1]);
+              var key = mm[2] || "";
+              if (!(key in groups)) { groups[key] = 0; order.push(key); }
+              groups[key] += sign * cf;
+            }
+            if (bad !== null) return { state: "invalid", message: "\u201C" + raw + "» — это не выражение, которое может прочитать этот инструмент. Используйте простые члены, например 2x+3x, 10x-4x или 3x+2y, — одна переменная на член, без скобок и степеней." };
+            var keys = order.filter(function (k) { return Math.abs(groups[k]) > 1e-12; });
+            keys.sort(function (x, y) { if (x === "") return 1; if (y === "") return -1; return x < y ? -1 : 1; });
+            if (!keys.length) result = "0";
+            else {
+              result = keys.map(function (k, ix) {
+                var c = groups[k], ac = Math.abs(c);
+                var term = k === "" ? fmtSci(ac) : (ac === 1 ? k : fmtSci(ac) + k);
+                if (ix === 0) return (c < 0 ? "-" : "") + term;
+                return (c < 0 ? " - " : " + ") + term;
+              }).join("");
+            }
+            var combined = order.filter(function (k) { return true; }).length;
+            steps.push("Сгруппируйте подобные члены — члены с точно одинаковой переменной частью.");
+            steps.push("Сложите коэффициенты внутри каждой группы и оставьте переменную часть без изменений.");
+            if (keys.length < combined) steps.push("Группы, дающие в сумме ноль, полностью выпадают.");
+          }
+          barPct = 100;
+        }
+        return { state: "ok", value: result, result: result, steps: steps, barPct: barPct, kindLabel: kindLabel, typed: raw };
+      },
+      format: function (r) { return r.result; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.result,
+          sentenceText: r.typed + " упрощается до " + r.result + ". Шаги ниже показывают в точности, как получается этот результат, — ничего не округляется и не скрывается."
+        });
+        renderBar(ctx.bar, r.barPct);
+        ctx.legendA.textContent = "Упрощено: " + r.result;
+        ctx.legendB.textContent = "Вы ввели: " + r.typed;
+        ctx.bar.setAttribute("aria-label", "Полоса для упрощённого результата " + r.result);
+        var rows = r.steps.map(function (s, ix) { return ["Шаг " + (ix + 1), s]; });
+        rows.push([r.kindLabel + " в несократимом виде (ваш результат)", r.result]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+
+
+
+ENGINES["iul-compound-interest"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "Начальная сумма", min: 0 }, { id: "contribution", label: "Ежегодный взнос", min: 0 }, { id: "years", label: "Годы", min: 0, allowZero: false, max: 100 }, { id: "index", label: "Предполагаемая годовая доходность индекса", min: -100, max: 100 }, { id: "cap", label: "Потолок", min: 0, max: 100 }, { id: "floor", label: "Пол", min: 0, max: 100 }, { id: "participation", label: "Ставка участия", min: 0, max: 1000 }],
+          "Введите начальную сумму, ежегодный взнос, годы и правила начисления, и иллюстративная стоимость появится здесь — без кнопки.");
+        if (!g.ok) return g;
+        var p = g.values.principal, contrib = g.values.contribution, years = g.values.years;
+        var idx = g.values.index, cap = g.values.cap, floor = g.values.floor, part = g.values.participation;
+        if (floor > cap) return { state: "invalid", message: "Пол не может быть выше потолка. Опустите пол или поднимите потолок, и иллюстрация появится здесь." };
+        var credited = Math.min(cap, Math.max(floor, idx * part / 100));
+        var fullYears = Math.floor(years), frac = years - fullYears;
+        var bal = p, paidIn = p, y;
+        for (y = 0; y < fullYears; y++) { bal = bal * (1 + credited / 100) + contrib; paidIn += contrib; }
+        if (frac > 0) { bal = bal * (1 + credited / 100 * frac) + contrib * frac; paidIn += contrib * frac; }
+        return { state: "ok", value: bal, principal: p, contrib: contrib, years: years, credited: credited, paidIn: paidIn, growth: bal - paidIn };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "При начисляемой ставке " + fmtPct(r.credited) + " в год, " + fmtNum(r.principal, 2) + " плюс " + fmtNum(r.contrib, 2) +
+            " в год вырастает до " + fmtNum(r.value, 2) + " за " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            ". Это иллюстрация того, как работает индексация — не расчёт полиса и не страховая консультация."
+        });
+        renderBar(ctx.bar, r.value > 0 ? r.growth / r.value * 100 : 0);
+        ctx.legendA.textContent = "Начисленный рост: " + fmtNum(r.growth, 2);
+        ctx.legendB.textContent = "Вложенные вами деньги: " + fmtNum(r.paidIn, 2);
+        ctx.bar.setAttribute("aria-label", "Полоса показывает начисленный рост " + fmtNum(r.growth, 2) + " из итоговой стоимости " + fmtNum(r.value, 2));
+        renderTable(ctx.breakBody, [
+          ["Начальная сумма", fmtNum(r.principal, 2)],
+          ["Добавленные взносы", fmtNum(r.paidIn - r.principal, 2)],
+          ["Всего вы вложили", fmtNum(r.paidIn, 2)],
+          ["Начисленный рост", fmtNum(r.growth, 2)],
+          ["Начисляемая ставка каждый год", fmtPct(r.credited)],
+          ["Итоговая стоимость (ваш результат)", fmtNum(r.value, 2)]
+        ]);
+      }
+    };
+ENGINES["reverse-compound-interest"] = {
+      compute: function (v) {
+        var mode = v.solve || "principal";
+        var emptyMsg = "Введите целевую сумму и известные вам цифры, выберите, что решить, и недостающая цифра появится здесь — без кнопки.";
+        var gF = readNums(v, [{ id: "futureValue", label: "Целевая будущая стоимость", min: 0, allowZero: false }], emptyMsg);
+        if (!gF.ok) return gF;
+        var fv = gF.values.futureValue;
+        var n = Number(v.times) || 12;
+        var p, rate, years, g;
+        if (mode === "principal") {
+          g = readNums(v, [{ id: "rate", label: "Годовая процентная ставка", min: 0, max: 100 }, { id: "years", label: "Годы", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          rate = g.values.rate; years = g.values.years;
+          p = fv / Math.pow(1 + rate / 100 / n, n * years);
+          return { state: "ok", mode: mode, value: p, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        if (mode === "rate") {
+          g = readNums(v, [{ id: "principal", label: "Начальная сумма", min: 0, allowZero: false }, { id: "years", label: "Годы", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          p = g.values.principal; years = g.values.years;
+          rate = n * (Math.pow(fv / p, 1 / (n * years)) - 1) * 100;
+          return { state: "ok", mode: mode, value: rate, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        g = readNums(v, [{ id: "principal", label: "Начальная сумма", min: 0, allowZero: false }, { id: "rate", label: "Годовая процентная ставка", min: 0, max: 100 }], emptyMsg);
+        if (!g.ok) return g;
+        p = g.values.principal; rate = g.values.rate;
+        if (rate <= 0) return { state: "invalid", message: "При нулевой ставке деньги никогда не вырастут, поэтому время вычислить нельзя. Введите ставку выше нуля." };
+        if (fv <= p) return { state: "invalid", message: "Цель не выше начальной суммы, поэтому времени роста для расчёта нет. Введите цель выше начальной суммы." };
+        years = Math.log(fv / p) / (n * Math.log(1 + rate / 100 / n));
+        return { state: "ok", mode: mode, value: years, principal: p, rate: rate, years: years, fv: fv, n: n };
+      },
+      format: function (r) { return r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var nText = r.n === 1 ? "раз в год" : r.n + " раз в год";
+        var sentence;
+        if (r.mode === "principal") {
+          sentence = "Чтобы достичь " + fmtNum(r.fv, 2) + " за " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " при " + fmtPct(r.rate) +
+            " в год, с начислением " + nText + ", нужно начать с " + fmtNum(r.principal, 2) + ".";
+        } else if (r.mode === "rate") {
+          sentence = fmtNum(r.principal, 2) + " вырастает до " + fmtNum(r.fv, 2) + " за " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            " только если годовая ставка равна " + fmtPct(r.rate) + ", с начислением " + nText + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " нужно " + fmtNum(r.years, 2) + " лет, чтобы вырасти до " + fmtNum(r.fv, 2) + " при " + fmtPct(r.rate) +
+            " в год, с начислением " + nText + ".";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        if (r.mode === "principal") {
+          renderBar(ctx.bar, r.fv > 0 ? r.principal / r.fv * 100 : 0);
+          ctx.legendA.textContent = "Начальная сумма (ваш результат): " + fmtNum(r.principal, 2);
+          ctx.legendB.textContent = "Целевая будущая стоимость: " + fmtNum(r.fv, 2);
+          ctx.bar.setAttribute("aria-label", "Полоса показывает начальную сумму " + fmtNum(r.principal, 2) + " из целевой будущей стоимости " + fmtNum(r.fv, 2));
+        } else {
+          renderBar(ctx.bar, r.fv > 0 ? (r.fv - r.principal) / r.fv * 100 : 0);
+          ctx.legendA.textContent = "Необходимый рост: " + fmtNum(r.fv - r.principal, 2);
+          ctx.legendB.textContent = "Начальная сумма: " + fmtNum(r.principal, 2);
+          ctx.bar.setAttribute("aria-label", "Полоса показывает необходимый рост " + fmtNum(r.fv - r.principal, 2) + " из целевой будущей стоимости " + fmtNum(r.fv, 2));
+        }
+        renderTable(ctx.breakBody, [
+          ["Целевая будущая стоимость", fmtNum(r.fv, 2)],
+          ["Начальная сумма" + (r.mode === "principal" ? " (ваш результат)" : ""), fmtNum(r.principal, 2)],
+          ["Годовая ставка" + (r.mode === "rate" ? " (ваш результат)" : ""), fmtPct(r.rate)],
+          ["Годы" + (r.mode === "years" ? " (ваш результат)" : ""), fmtNum(r.years, 2)],
+          ["Начисление", r.n === 1 ? "Раз в год" : r.n + " раз в год"]
+        ]);
+      }
+    };
+ENGINES["compound-withdrawals"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "Начальная сумма", min: 0 }, { id: "rate", label: "Годовая процентная ставка", min: 0, max: 100 }, { id: "years", label: "Годы", min: 0, allowZero: false, max: 100 }, { id: "withdrawal", label: "Сумма, снимаемая каждый период", min: 0 }],
+          "Введите начальную сумму, годовую ставку, годы и сумму, которую вы снимаете, и оставшийся баланс появится здесь — без кнопки.");
+        if (!g.ok) return g;
+        var p = g.values.principal, rate = g.values.rate, years = g.values.years, w = g.values.withdrawal;
+        var n = Number(v.times) || 12;
+        var i = rate / 100 / n, periods = Math.round(n * years);
+        var bal = p, totW = 0, totI = 0, depPeriod = 0, k, interest, taken;
+        for (k = 1; k <= periods; k++) {
+          interest = bal * i; bal += interest; totI += interest;
+          taken = Math.min(w, bal); bal -= taken; totW += taken;
+          if (bal <= 0) { bal = 0; depPeriod = k; break; }
+        }
+        return { state: "ok", value: bal, principal: p, rate: rate, years: years, n: n, withdrawal: w, totW: totW, totI: totI, depPeriod: depPeriod, periods: periods };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var freq = r.n === 1 ? "каждый год" : r.n === 2 ? "каждое полугодие" : r.n === 4 ? "каждый квартал" : r.n === 12 ? "каждый месяц" : "каждый период";
+        var sentence;
+        if (r.depPeriod > 0) {
+          sentence = fmtNum(r.principal, 2) + " при " + fmtPct(r.rate) + " в год, со снятием " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", закончится в году " + Math.ceil(r.depPeriod / r.n) + " — после этого снимать будет нечего. Всего вы сняли " + fmtNum(r.totW, 2) + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " при " + fmtPct(r.rate) + " в год, со снятием " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", оставляет " + fmtNum(r.value, 2) + " после " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            ". По пути вы сняли " + fmtNum(r.totW, 2) + ".";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, (r.totI + r.principal) > 0 ? r.totI / (r.totI + r.principal) * 100 : 0);
+        ctx.legendA.textContent = "Заработанные проценты: " + fmtNum(r.totI, 2);
+        ctx.legendB.textContent = "Начальная сумма: " + fmtNum(r.principal, 2);
+        ctx.bar.setAttribute("aria-label", "Полоса показывает заработанные проценты " + fmtNum(r.totI, 2) + " при начальной сумме " + fmtNum(r.principal, 2));
+        var rows = [
+          ["Начальная сумма", fmtNum(r.principal, 2)],
+          ["Заработанные проценты", fmtNum(r.totI, 2)],
+          ["Всего снято", fmtNum(r.totW, 2)],
+          ["Итоговый баланс (ваш результат)", fmtNum(r.value, 2)]
+        ];
+        if (r.depPeriod > 0) rows.push(["Деньги заканчиваются", "Год " + Math.ceil(r.depPeriod / r.n)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["metabolic-age"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "age", label: "Возраст в годах", min: 10, max: 100 }, { id: "weight", label: "Вес в килограммах", min: 30, max: 300 }, { id: "height", label: "Рост в сантиметрах", min: 100, max: 250 }],
+          "Введите ваш возраст, вес и рост, и ваш метаболический возраст появится здесь — без кнопки.");
+        if (!g.ok) return g;
+        var age = g.values.age, w = g.values.weight, h = g.values.height;
+        var sex = v.sex || "male";
+        var bfRaw = (v.bodyfat === undefined || v.bodyfat === null) ? "" : String(v.bodyfat).trim();
+        var bf = null;
+        if (bfRaw !== "") {
+          bf = Number(bfRaw);
+          if (!isFinite(bf) || bf < 1 || bf > 70) return { state: "invalid", message: "«Процент жира» должен быть процентом между 1 и 70, или поле оставлено пустым. Проверьте цифру и попробуйте снова." };
+        }
+        var c = 10 * w + 6.25 * h + (sex === "female" ? -161 : 5);
+        var bmr, method;
+        if (bf !== null) { bmr = 370 + 21.6 * (w * (1 - bf / 100)); method = "katch"; }
+        else { bmr = c - 5 * age; method = "msj"; }
+        var rawAge = (c - bmr) / 5;
+        var met = roundHalfUp(Math.max(10, Math.min(90, rawAge)), 0);
+        return { state: "ok", value: met, bmr: bmr, age: age, sex: sex, bf: bf, method: method, weight: w, height: h };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var diff = r.value - r.age;
+        var diffText = diff === 0 ? "такой же, как ваш реальный возраст" :
+          Math.abs(diff) + (Math.abs(diff) === 1 ? " год " : " лет ") + (diff > 0 ? "старше вашего реального возраста" : "моложе вашего реального возраста");
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0),
+          sentenceText: "Ваш расход в покое (BMR) — около " + fmtNum(r.bmr, 0) + " калорий в день. На возрастной кривой Миффлина — Сан-Жеора это расход человека " +
+            fmtNum(r.value, 0) + " лет с вашим телосложением, поэтому ваш метаболический возраст — около " + fmtNum(r.value, 0) + " — " + diffText +
+            ". Это только оценка, а не медицинское измерение."
+        });
+        renderBar(ctx.bar, r.value / 90 * 100);
+        ctx.legendA.textContent = "Метаболический возраст: " + fmtNum(r.value, 0) + " лет";
+        ctx.legendB.textContent = "Ваш реальный возраст: " + fmtNum(r.age, 0) + " лет";
+        ctx.bar.setAttribute("aria-label", "Полоса показывает метаболический возраст " + fmtNum(r.value, 0) + " по шкале до 90 лет");
+        renderTable(ctx.breakBody, [
+          ["Ваш реальный возраст", fmtNum(r.age, 0) + " лет"],
+          ["Расход в покое (BMR)", fmtNum(r.bmr, 0) + " калорий в день"],
+          ["Метод BMR", r.method === "katch" ? "Катч — МакАрдл (использует ваш процент жира)" : "Уравнение Миффлина — Сан-Жеора"],
+          ["Метаболический возраст (ваш результат)", fmtNum(r.value, 0) + " лет"],
+          ["По сравнению с вашим реальным возрастом", diff === 0 ? "Такой же" : Math.abs(diff) + (Math.abs(diff) === 1 ? " год " : " лет ") + (diff > 0 ? "старше" : "моложе")]
+        ]);
+      }
+    };
+

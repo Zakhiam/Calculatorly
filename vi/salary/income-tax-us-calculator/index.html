@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">$5,020.00</div>
-        <div class="result-sentence" id="sentence">Thuế thu nhập liên bang của bạn là $5,020.00 mỗi năm trên lương $60,000.00, sau khấu trừ chuẩn $16,100.00. Thuế tiểu bang và FICA không được bao gồm.</div>
+        <div class="result-sentence" id="sentence">Thuế thu nhập liên bang của bạn là $5,020.00 mỗi năm trên lương $60,000.00, sau $16,100.00 khấu trừ chuẩn. Thuế tiểu bang và FICA không được bao gồm.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -151,7 +151,7 @@
             <tr><td>Thu nhập chịu thuế</td><td class="num">$43,900.00</td></tr>
             <tr><td>Thuế thu nhập liên bang (kết quả của bạn)</td><td class="num">$5,020.00</td></tr>
             <tr><td>Thuế liên bang mỗi tháng</td><td class="num">$418.33</td></tr>
-            <tr><td>Thuế suất thực tế</td><td class="num">8.37%</td></tr>
+            <tr><td>Mức thuế hiệu dụng</td><td class="num">8.37%</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Lương và thuế, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "Thuế liên bang: người khai độc thân trên $60,000 trong năm 2026", "inputs": {"salary": "60000", "status": "độc thân"}, "expect": "$5,020.00"}, {"label": "Thuế liên bang: người khai độc thân trên $30,000 trong năm 2026", "inputs": {"salary": "30000", "status": "độc thân"}, "expect": "$1,420.00"}, {"label": "Thuế liên bang: vợ chồng khai chung trên $100,000 trong năm 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "Nhập trống: ô lương bị bỏ trống", "inputs": {"salary": "", "status": "độc thân"}, "expect_state": "trống", "expect_text": "Tiểu bang: trống"}, {"label": "Giá trị rất lớn: người khai đơn trên $999,999,999,999 trong năm 2026", "inputs": {"salary": "999999999999", "status": "độc thân"}, "expect": "$369,999,949,999.88"}], "fields": ["lương", "tình trạng"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "Thuế liên bang: người khai độc thân trên $60,000 trong năm 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "Thuế liên bang: người khai độc thân trên $30,000 trong năm 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "Thuế liên bang: vợ chồng khai chung trên $100,000 trong năm 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "Nhập trống: ô lương bị bỏ trống", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "Tiểu bang: trống"}, {"label": "Giá trị rất lớn: người khai đơn trên $999,999,999,999 trong năm 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

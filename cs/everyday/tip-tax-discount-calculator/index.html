@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">$111.78</div>
-        <div class="result-sentence" id="sentence">Po slevě $10.00, dani $7.20 a spropitném $14.58 je celkem $111.78.</div>
+        <div class="result-sentence" id="sentence">Po $10.00 sleva, $7.20 daň a $14.58 spropitné, celkem je $111.78.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,12 +137,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující konečný celek $111.78 oproti počáteční ceně $100.00">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující konečný celek $111.78 vůči výchozí ceně $100.00">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Konečný součet: $111.78</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Konečný celek: $111.78</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Cena před slevou: $100.00</span></span>
       </div>
       <div class="table-scroll">
@@ -152,9 +152,9 @@
             <tr><td>Cena před slevou</td><td class="num">$100.00</td></tr>
             <tr><td>Sleva (10.00%)</td><td class="num">−$10.00</td></tr>
             <tr><td>Cena po slevě</td><td class="num">$90.00</td></tr>
-            <tr><td>Daň</td><td class="num">$7.20</td></tr>
-            <tr><td>Spropitné</td><td class="num">$14.58</td></tr>
-            <tr><td>Konečný součet (váš výsledek)</td><td class="num">$111.78</td></tr>
+            <tr><td>Tax</td><td class="num">$7.20</td></tr>
+            <tr><td>Tip</td><td class="num">$14.58</td></tr>
+            <tr><td>Konečný celek (váš výsledek)</td><td class="num">$111.78</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Každodenní, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "pruh", "tests": [{"label": "$100 se slevou 10%, daní 8%, spropitným 15%", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "$50 bez slevy, daň 20%, spropitné 10%", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "$80 se slevou 25%, bez daně, bez spropitného", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "Prázdný vstup: políčko s cenou nevyplněno", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velká cena: $999,999,999,999 s 10%, 8%, 15%", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["price", "sleva", "tax", "tip"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "pruh", "tests": [{"label": "$100 se slevou 10%, daní 8%, spropitným 15%", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "$50 bez slevy, daň 20%, spropitné 10%", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "$80 se slevou 25%, bez daně, bez spropitného", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "Prázdný vstup: políčko s cenou nevyplněno", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velká cena: $999,999,999,999 s 10%, 8%, 15%", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["price", "discount", "tax", "tip"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

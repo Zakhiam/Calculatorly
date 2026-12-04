@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">C$56,677.45</div>
-        <div class="result-sentence" id="sentence">Hjemmelønnen din er C$56,677.45 i året (C$4,723.12 i måneden) fra en lønn på C$70,000.00 etter føderal inntektsskatt, CPP og EI. Provinsiell skatt er ikke inkludert, og Quebec er ikke dekket.</div>
+        <div class="result-sentence" id="sentence">Lønnen din etter skatt er C$56,677.45 et år (C$4,723.12 en måned) fra en lønn på C$70,000.00 etter føderal inntektsskatt, CPP og EI. Provinsiell skatt er ikke inkludert, og Quebec er ikke dekket.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,7 +130,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser hjembetaling C$56,677.45 ut av lønnen C$70,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser lønn etter skatt C$56,677.45 ut av lønnen C$70,000.00">
         <div class="seg-a" style="width:80.97%"></div>
         <div class="seg-b"></div>
       </div>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i lønns- og skattehuben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ta-hjem-betal-ca", "chart": "bar-bord", "tests": [{"label": "Ta med hjembetaling: C$70,000 i 2026", "inputs": {"salary": "70000"}, "expect": "C$56,677.45"}, {"label": "Ta med hjembetaling: C$40,000 i 2026", "inputs": {"salary": "40000"}, "expect": "C$33,879.53"}, {"label": "Ta med hjembetaling: C$150,000 i 2026 (CPP og EI på taket)", "inputs": {"salary": "150000"}, "expect": "C$117,775.23"}, {"label": "Tom input: lønnsboksen stå tom", "inputs": {"salary": ""}, "expect_state": "tømme", "expect_text": "Tilstand: tom"}, {"label": "Veldig stor verdi: C$999,999,999,999 i 2026", "inputs": {"salary": "999999999999"}, "expect": "C$670,000,022,329.82"}], "fields": ["lønn"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-ca", "chart": "bar-bord", "tests": [{"label": "Ta med hjembetaling: C$70,000 i 2026", "inputs": {"salary": "70000"}, "expect": "C$56,677.45"}, {"label": "Ta med hjembetaling: C$40,000 i 2026", "inputs": {"salary": "40000"}, "expect": "C$33,879.53"}, {"label": "Ta med hjembetaling: C$150,000 i 2026 (CPP og EI på taket)", "inputs": {"salary": "150000"}, "expect": "C$117,775.23"}, {"label": "Tom input: lønnsboksen stå tom", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Tilstand: tom"}, {"label": "Veldig stor verdi: C$999,999,999,999 i 2026", "inputs": {"salary": "999999999999"}, "expect": "C$670,000,022,329.82"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

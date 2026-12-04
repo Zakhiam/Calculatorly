@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Controllato ✓</div>
         <div class="result-label">Risultato</div>
         <div class="result" id="result">€9,321.04</div>
-        <div class="result-sentence" id="sentence">La tua imposta sul reddito è €9,321.04 all'anno su uno stipendio di €60,000.00, calcolata dopo l'indennità di base e l'indennità per spese di lavoro. L'assicurazione sociale e la tassa di solidarietà non sono incluse.</div>
+        <div class="result-sentence" id="sentence">La tua imposta sul reddito è €9,321.04 all'anno su uno stipendio di €60,000.00, calcolato dopo l'indennità di base e l'indennità per spese di lavoro. L'assicurazione sociale e la tassa di solidarietà non sono incluse.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,20 +130,20 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Il tuo risultato, disegnato</h2>
       <p>Questa barra e tabella sono disegnate dai numeri che hai digitato qui sopra. Cambia un numero e cambiano con esso.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra che mostra l&amp;#x27;imposta sul reddito €9,321.04 sullo stipendio €60,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Barra che mostra l'imposta sul reddito €9,321.04 sullo stipendio €60,000.00">
         <div class="seg-a" style="width:15.54%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Imposta sul reddito: €9,321.04</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Indennità esente da imposta: €12,348</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Indennità esente da imposte: €12,348</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte del tuo calcolo</th><th scope="col" class="num">Valore</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Stipendio lordo</td><td class="num">€60,000.00</td></tr>
-            <tr><td>Detrazione di base (Grundfreibetrag)</td><td class="num">€12,348</td></tr>
+            <tr><td>Indennità di base (Grundfreibetrag)</td><td class="num">€12,348</td></tr>
             <tr><td>Imposta sul reddito (il tuo risultato)</td><td class="num">€9,321.04</td></tr>
             <tr><td>Imposta sul reddito al mese</td><td class="num">€776.75</td></tr>
             <tr><td>Aliquota fiscale effettiva</td><td class="num">15.54%</td></tr>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Piano per questo strumento:</strong> una pagina soltanto, nell'hub Stipendio e imposte, costruita dal modello condiviso senza librerie e senza server. Le voci di sicurezza che richiedono un server (accesso, database, regole per le password) sono N/D — questa è una pagina statica senza accesso e senza dati memorizzati.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-de", "chart": "bar-table", "tests": [{"label": "Imposta sul reddito: €60,000 nel 2026", "inputs": {"salary": "60000"}, "expect": "€9,321.04"}, {"label": "Imposta sul reddito: €40,000 nel 2026", "inputs": {"salary": "40000"}, "expect": "€3,233.71"}, {"label": "Imposta sul reddito: €120,000 nel 2026", "inputs": {"salary": "120000"}, "expect": "€33,570.24"}, {"label": "Dato vuoto: la casella dello stipendio lasciata vuota", "inputs": {"salary": ""}, "expect_state": "vuoto", "expect_text": "Stato: vuoto"}, {"label": "Valore molto grande: €999,999,999,999 nel 2026", "inputs": {"salary": "999999999999"}, "expect": "€884,999,847,666.96"}], "fields": ["stipendio"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-de", "chart": "bar-table", "tests": [{"label": "Imposta sul reddito: €60,000 nel 2026", "inputs": {"salary": "60000"}, "expect": "€9,321.04"}, {"label": "Imposta sul reddito: €40,000 nel 2026", "inputs": {"salary": "40000"}, "expect": "€3,233.71"}, {"label": "Imposta sul reddito: €120,000 nel 2026", "inputs": {"salary": "120000"}, "expect": "€33,570.24"}, {"label": "Dato vuoto: la casella dello stipendio lasciata vuota", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Stato: vuoto"}, {"label": "Valore molto grande: €999,999,999,999 nel 2026", "inputs": {"salary": "999999999999"}, "expect": "€884,999,847,666.96"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

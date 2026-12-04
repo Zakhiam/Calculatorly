@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">127.00</div>
-        <div class="result-sentence" id="sentence">100.00 til en kurs på 1.27 svarer til 127.00. Denne side henter ingen live-kurser — kursen er den, du selv har skrevet.</div>
+        <div class="result-sentence" id="sentence">100.00 til en kurs på 1.27 omregnes til 127.00. This site does not fetch live rates — the rate is the one you typed.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,11 +141,11 @@
         <table>
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Beløb at omregne</td><td class="num">100.00</td></tr>
+            <tr><td>Beløb, der skal omregnes</td><td class="num">100.00</td></tr>
             <tr><td>Valutakurs (skrevet af dig)</td><td class="num">1.27</td></tr>
             <tr><td>Omregnet beløb (dit resultat)</td><td class="num">127.00</td></tr>
             <tr><td>Omvendt kurs</td><td class="num">0.7874</td></tr>
-            <tr><td>Samme beløb til en sats på 1.00</td><td class="num">100.00</td></tr>
+            <tr><td>Samme beløb ved en kurs på 1.00</td><td class="num">100.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Penge-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "currency-converter", "chart": "søjle", "tests": [{"label": "100 til en kurs på 1.27", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "250 til en kurs på 0.85", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "1,000 til en kurs på 110", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "Tomt input: beløbsfeltet efterladt tomt", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget stort beløb: 999,999,999,999 ved en kurs på 1.5", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["beløb", "sats"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "currency-converter", "chart": "søjle", "tests": [{"label": "100 til en kurs på 1.27", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "250 til en kurs på 0.85", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "1,000 til en kurs på 110", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "Tomt input: beløbsfeltet efterladt tomt", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget stort beløb: 999,999,999,999 ved en kurs på 1.5", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["amount", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

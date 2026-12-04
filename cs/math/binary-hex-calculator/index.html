@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
-        <div class="result" id="result">255 v desítkové soustavě = 11111111 v binární, 377 v osmičkové, FF v šestnáctkové</div>
-        <div class="result-sentence" id="sentence">255 v desítkové soustavě je 11111111 v binární, 377 v osmičkové a FF v šestnáctkové soustavě.</div>
+        <div class="result" id="result">255 v desítkové soustavě = 11111111 v binární soustavě, 377 v osmičkové soustavě, FF v šestnáctkové soustavě</div>
+        <div class="result-sentence" id="sentence">255 v decimal je 11111111 v binární soustavě, 377 v osmičkové soustavě a FF v šestnáctkové soustavě.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,23 +130,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující podíl bitů 1 v binárním tvaru">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující podíl bitů 1 v binárním tvaru">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Jednotky v binárním tvaru: 8 z 8 bitů</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Podíl 1 bitů v binárním tvaru</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Jedničky v binárním tvaru: 8 z 8 bitů</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Podíl bitů 1 v binárním tvaru</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Binární</td><td class="num">11111111</td></tr>
-            <tr><td>Osmičková</td><td class="num">377</td></tr>
-            <tr><td>Desetinné</td><td class="num">255</td></tr>
-            <tr><td>Šestnáctková</td><td class="num">FF</td></tr>
-            <tr><td>Počet 1 bitů</td><td class="num">8</td></tr>
+            <tr><td>Binary</td><td class="num">11111111</td></tr>
+            <tr><td>Octal</td><td class="num">377</td></tr>
+            <tr><td>Decimal</td><td class="num">255</td></tr>
+            <tr><td>Hexadecimal</td><td class="num">FF</td></tr>
+            <tr><td>Počet bitů 1</td><td class="num">8</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Matematika, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "255 v desítkové soustavě", "inputs": {"val": "255", "frm": "10"}, "expect": "255 v desítkové soustavě = 11111111 v binární, 377 v osmičkové, FF v šestnáctkové"}, {"label": "1010 v binární soustavě", "inputs": {"val": "1010", "frm": "2"}, "expect": "10 v desítkové soustavě = 1010 v binární, 12 v osmičkové, A v šestnáctkové"}, {"label": "FF v šestnáctkové soustavě", "inputs": {"val": "FF", "frm": "16"}, "expect": "255 v desítkové soustavě = 11111111 v binární, 377 v osmičkové, FF v šestnáctkové"}, {"label": "17 v osmičkové soustavě", "inputs": {"val": "17", "frm": "8"}, "expect": "15 v desítkové soustavě = 1111 v binární, 17 v osmičkové, F v šestnáctkové"}, {"label": "Není binární: 102 má 2, což binární neumožňuje", "inputs": {"val": "102", "frm": "2"}, "expect_state": "chyba", "expect_text": "Jasná zpráva: binární číslice jsou pouze 0 a 1"}], "fields": ["val", "frm"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "255 v desítkové soustavě", "inputs": {"val": "255", "frm": "10"}, "expect": "255 v desítkové soustavě = 11111111 v binární soustavě, 377 v osmičkové soustavě, FF v šestnáctkové soustavě"}, {"label": "1010 v binární soustavě", "inputs": {"val": "1010", "frm": "2"}, "expect": "10 v desítkové soustavě = 1010 v binární soustavě, 12 v osmičkové soustavě, A v šestnáctkové soustavě"}, {"label": "FF v šestnáctkové soustavě", "inputs": {"val": "FF", "frm": "16"}, "expect": "255 v desítkové soustavě = 11111111 v binární soustavě, 377 v osmičkové soustavě, FF v šestnáctkové soustavě"}, {"label": "17 v osmičkové soustavě", "inputs": {"val": "17", "frm": "8"}, "expect": "15 v desítkové soustavě = 1111 v binární soustavě, 17 v osmičkové soustavě, F v šestnáctkové soustavě"}, {"label": "Není binární: 102 má 2, což binární neumožňuje", "inputs": {"val": "102", "frm": "2"}, "expect_state": "error", "expect_text": "Jasná zpráva: binární číslice jsou pouze 0 a 1"}], "fields": ["val", "frm"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">127.00</div>
-        <div class="result-sentence" id="sentence">100.00 till en kurs på 1.27 blir 127.00. Den här sidan hämtar inga aktuella kurser – kursen är den du skrev in.</div>
+        <div class="result-sentence" id="sentence">100.00 till en sats på 1.27 omvandlas till 127.00. This site does not fetch live rates — the rate is the one you typed.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -144,8 +144,8 @@
             <tr><td>Belopp att omvandla</td><td class="num">100.00</td></tr>
             <tr><td>Växelkurs (inskriven av dig)</td><td class="num">1.27</td></tr>
             <tr><td>Omvandlat belopp (ditt resultat)</td><td class="num">127.00</td></tr>
-            <tr><td>Omvänd kurs</td><td class="num">0.7874</td></tr>
-            <tr><td>Samma belopp med en kurs på 1.00</td><td class="num">100.00</td></tr>
+            <tr><td>Omvänd sats</td><td class="num">0.7874</td></tr>
+            <tr><td>Samma belopp till en sats på 1.00</td><td class="num">100.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i pengahubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "currency-converter", "chart": "stapel", "tests": [{"label": "100 till en kurs på 1.27", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "250 till en kurs på 0.85", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "1,000 till en kurs på 110", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "Tom inmatning: beloppsrutan lämnas tom", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stort belopp: 999,999,999,999 till en sats på 1.5", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["belopp", "rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "currency-converter", "chart": "stapel", "tests": [{"label": "100 till en kurs på 1.27", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "250 till en kurs på 0.85", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "1,000 till en kurs på 110", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "Tom inmatning: beloppsrutan lämnas tom", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "empty", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stort belopp: 999,999,999,999 till en sats på 1.5", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["amount", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

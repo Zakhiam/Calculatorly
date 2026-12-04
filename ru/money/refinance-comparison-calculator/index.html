@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">Экономьте $256.96 в месяц</div>
-        <div class="result-sentence" id="sentence">Старый платёж $1,330.60, новый платёж $1,073.64. Комиссии $4,000.00 окупаются за 16 месяцев.</div>
+        <div class="result-sentence" id="sentence">Старый платёж $1,330.60 , новый платёж $1,073.64.  $4,000.00 сборы окупаются за 16 месяцев.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ваш результат, нарисованный</h2>
       <p>Эта полоса и таблица нарисованы из введённых вами чисел выше. Измените число, и они изменятся вместе с ним.</p>
-      <div class="bar" role="img" id="bar" aria-label="Полоса показывает ежемесячную экономию $256.96 против старого платежа $1,330.60">
+      <div class="bar" role="img" id="bar" aria-label="Полоса показывает ежемесячное сбережение $256.96 против старого платежа $1,330.60">
         <div class="seg-a" style="width:19.31%"></div>
         <div class="seg-b"></div>
       </div>
@@ -156,9 +156,9 @@
             <tr><td>Старый ежемесячный платёж</td><td class="num">$1,330.60</td></tr>
             <tr><td>Новый ежемесячный платёж</td><td class="num">$1,073.64</td></tr>
             <tr><td>Ежемесячное сбережение (ваш результат)</td><td class="num">$256.96</td></tr>
-            <tr><td>Комиссии за рефинансирование</td><td class="num">$4,000.00</td></tr>
+            <tr><td>Сборы за рефинансирование</td><td class="num">$4,000.00</td></tr>
             <tr><td>Месяц безубыточности</td><td class="num">16 месяцев</td></tr>
-            <tr><td>Экономия за весь срок (после комиссий)</td><td class="num">$88,506.23</td></tr>
+            <tr><td>Сбережение за весь срок (после сборов)</td><td class="num">$88,506.23</td></tr>
           </tbody>
         </table>
       </div>
@@ -240,7 +240,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Деньги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "refinance-comparison", "chart": "полоса", "tests": [{"label": "$200,000 со ставки 7% на 5%, 30 лет, комиссия $4,000", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Экономьте $256.96 в месяц"}, {"label": "$150,000 со ставки 6.5% на 5%, 20 лет, комиссия $3,000", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "Экономьте $128.43 в месяц"}, {"label": "Новая ставка выше: $200,000 с 5% до 6%, 30 лет", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "Стоит на $125.46 в месяц дороже"}, {"label": "Пустой ввод: поле остатка не заполнено", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большой остаток: $999,999,999,999 с 7% до 5%", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Экономьте $1,284,808,721.67 в месяц"}], "fields": ["остаток", "current_rate", "new_rate", "years", "расходы"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "refinance-comparison", "chart": "полоса", "tests": [{"label": "$200,000 со ставки 7% на 5%, 30 лет, комиссия $4,000", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Экономьте $256.96 в месяц"}, {"label": "$150,000 со ставки 6.5% на 5%, 20 лет, комиссия $3,000", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "Экономьте $128.43 в месяц"}, {"label": "Новая ставка выше: $200,000 с 5% до 6%, 30 лет", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "Стоит на $125.46 в месяц дороже"}, {"label": "Пустой ввод: поле остатка не заполнено", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большой остаток: $999,999,999,999 с 7% до 5%", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Экономьте $1,284,808,721.67 в месяц"}], "fields": ["balance", "current_rate", "new_rate", "years", "costs"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

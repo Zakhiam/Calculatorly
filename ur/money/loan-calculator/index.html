@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">198.01</div>
-        <div class="result-sentence" id="sentence">7.00% سالانہ پر 5 سال کے لیے 10,000.00 کے قرض پر آپ کی ماہانہ ادائیگی 198.01 ہے، آپ کی اپنی کرنسی میں۔</div>
+        <div class="result-sentence" id="sentence">آپ کی ماہانہ ادائیگی ہے۔ 198.01 کے قرض کے لیے 10,000.00 ختم 5 years پر 7.00% ایک سال، آپ کی اپنی کرنسی میں۔</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>آپ کا نتیجہ، خاکے میں</h2>
       <p>یہ بار اور ٹیبل آپ کے اوپر ٹائپ کردہ نمبروں سے تیار کیے گئے ہیں۔ ایک نمبر تبدیل کریں اور وہ اس کے ساتھ بدل جاتے ہیں۔</p>
-      <div class="bar" role="img" id="bar" aria-label="بار جو کل ادا شدہ 11,880.72 میں سے کل سود 1,880.72 دکھا رہا ہے۔">
+      <div class="bar" role="img" id="bar" aria-label="بار کل سود دکھا رہا ہے۔ 1,880.72 کل ادائیگی میں سے 11,880.72">
         <div class="seg-a" style="width:15.83%"></div>
         <div class="seg-b"></div>
       </div>
@@ -148,7 +148,7 @@
             <tr><td>ادھار کی رقم</td><td class="num">10,000.00</td></tr>
             <tr><td>ماہانہ ادائیگی (آپ کا نتیجہ)</td><td class="num">198.01</td></tr>
             <tr><td>کل سود</td><td class="num">1,880.72</td></tr>
-            <tr><td>5 سالوں میں کل ادائیگی</td><td class="num">11,880.72</td></tr>
+            <tr><td>کل ادا کی گئی۔ 5 سال</td><td class="num">11,880.72</td></tr>
           </tbody>
         </table>
       </div>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، منی ہب میں، بغیر کسی لائبریری اور سرور کے مشترکہ ٹیمپلیٹ سے بنایا گیا ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "قرض", "chart": "بار ٹیبل", "tests": [{"label": "10,000 پر 5 سالوں میں 7% پر ماہانہ ادائیگی", "inputs": {"loan": "10000", "rate": "7", "years": "5"}, "expect": "198.01"}, {"label": "صفر سود: 2 سال میں 5,000 ہے 5,000 / 24 مہینے", "inputs": {"loan": "5000", "rate": "0", "years": "2"}, "expect": "208.33"}, {"label": "20,000 پر 7 سالوں میں 9.5% پر ماہانہ ادائیگی", "inputs": {"loan": "20000", "rate": "9.5", "years": "7"}, "expect": "326.88"}, {"label": "خالی ان پٹ: قرض کی رقم کا باکس خالی چھوڑ دیا گیا۔", "inputs": {"loan": "", "rate": "7", "years": "5"}, "expect_state": "خالی", "expect_text": "ریاست: خالی"}, {"label": "بہت بڑی قدر: 999,999,999,999 5 سالوں میں 7% پر", "inputs": {"loan": "999999999999", "rate": "7", "years": "5"}, "expect": "19,801,198,540.33"}], "fields": ["قرض", "شرح", "سال"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "loan", "chart": "بار ٹیبل", "tests": [{"label": "10,000 پر 5 سالوں میں 7% پر ماہانہ ادائیگی", "inputs": {"loan": "10000", "rate": "7", "years": "5"}, "expect": "198.01"}, {"label": "صفر سود: 2 سال میں 5,000 ہے 5,000 / 24 مہینے", "inputs": {"loan": "5000", "rate": "0", "years": "2"}, "expect": "208.33"}, {"label": "20,000 پر 7 سالوں میں 9.5% پر ماہانہ ادائیگی", "inputs": {"loan": "20000", "rate": "9.5", "years": "7"}, "expect": "326.88"}, {"label": "خالی ان پٹ: قرض کی رقم کا باکس خالی چھوڑ دیا گیا۔", "inputs": {"loan": "", "rate": "7", "years": "5"}, "expect_state": "empty", "expect_text": "ریاست: خالی"}, {"label": "بہت بڑی قدر: 999,999,999,999 5 سالوں میں 7% پر", "inputs": {"loan": "999999999999", "rate": "7", "years": "5"}, "expect": "19,801,198,540.33"}], "fields": ["loan", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

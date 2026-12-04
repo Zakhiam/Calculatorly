@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
         <div class="result" id="result">8.8963%</div>
-        <div class="result-sentence" id="sentence">নগদ প্রবাহ -1,000.00, 300.00, 400.00, 500.00 বছরে 8.8963% অভ্যন্তরীণ প্রত্যাবর্তন হার দেয়।</div>
+        <div class="result-sentence" id="sentence">নগদ প্রবাহ -1,000.00, 300.00, 400.00, 500.00 অভ্যন্তরীণ রিটার্ন হার দেয় 8.8963% প্রতি বছর।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -126,12 +126,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: 100%-এর মধ্যে প্রত্যাবর্তনের হার">
+      <div class="bar" role="img" id="bar" aria-label="100%-এর মধ্যে রিটার্ন হারের বার">
         <div class="seg-a" style="width:8.9%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">অভ্যন্তরীণ প্রত্যাবর্তন হার: 8.8963%</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">অভ্যন্তরীণ রিটার্ন হার: 8.8963%</span></span>
         <span><span class="swatch b"></span><span id="legend-b">নিট লাভ: $200.00</span></span>
       </div>
       <div class="table-scroll">
@@ -139,10 +139,10 @@
           <thead><tr><th scope="col">আপনার হিসাবের অংশ</th><th scope="col" class="num">মান</th></tr></thead>
           <tbody id="break-body">
             <tr><td>নগদ প্রবাহ</td><td class="num">-1,000.00, 300.00, 400.00, 500.00</td></tr>
-            <tr><td>টাকা ভেতরে</td><td class="num">$1,200.00</td></tr>
-            <tr><td>টাকা বাইরে</td><td class="num">$1,000.00</td></tr>
+            <tr><td>টাকা আসা</td><td class="num">$1,200.00</td></tr>
+            <tr><td>টাকা যাওয়া</td><td class="num">$1,000.00</td></tr>
             <tr><td>নিট লাভ</td><td class="num">$200.00</td></tr>
-            <tr><td>অভ্যন্তরীণ প্রত্যাবর্তন হার</td><td class="num">8.8963%</td></tr>
+            <tr><td>অভ্যন্তরীণ রিটার্ন হার</td><td class="num">8.8963%</td></tr>
           </tbody>
         </table>
       </div>
@@ -223,7 +223,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, টাকা হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "irr", "chart": "irr", "tests": [{"label": "বিনিয়োগ করুন $100.00, এক বছর পর পান $110.00", "inputs": {"flows": "-100, 110"}, "expect": "10.0000%"}, {"label": "বিনিয়োগ করুন $100.00, পান $60.00 আর $60.00", "inputs": {"flows": "-100, 60, 60"}, "expect": "13.0662%"}, {"label": "বিনিয়োগ করুন $1,000.00, পান $300.00, $400.00, $500.00", "inputs": {"flows": "-1000, 300, 400, 500"}, "expect": "8.8963%"}, {"label": "বিনিয়োগ করুন $5,000.00, পান $1,500.00, $2,000.00, $2,500.00, $1,000.00", "inputs": {"flows": "-5000, 1500, 2000, 2500, 1000"}, "expect": "15.3221%"}, {"label": "চিহ্নের পরিবর্তন নেই: সব প্রবাহ ধনাত্মক, তাই কোনো IRR নেই", "inputs": {"flows": "100, 110"}, "expect_state": "ত্রুটি", "expect_text": "পরিষ্কার বার্তা: কোনো অভ্যন্তরীণ প্রত্যাবর্তন হার নেই"}], "fields": ["প্রবাহ"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "irr", "chart": "irr", "tests": [{"label": "বিনিয়োগ করুন $100.00, এক বছর পর পান $110.00", "inputs": {"flows": "-100, 110"}, "expect": "10.0000%"}, {"label": "বিনিয়োগ করুন $100.00, পান $60.00 আর $60.00", "inputs": {"flows": "-100, 60, 60"}, "expect": "13.0662%"}, {"label": "বিনিয়োগ করুন $1,000.00, পান $300.00, $400.00, $500.00", "inputs": {"flows": "-1000, 300, 400, 500"}, "expect": "8.8963%"}, {"label": "বিনিয়োগ করুন $5,000.00, পান $1,500.00, $2,000.00, $2,500.00, $1,000.00", "inputs": {"flows": "-5000, 1500, 2000, 2500, 1000"}, "expect": "15.3221%"}, {"label": "চিহ্নের পরিবর্তন নেই: সব প্রবাহ ধনাত্মক, তাই কোনো IRR নেই", "inputs": {"flows": "100, 110"}, "expect_state": "error", "expect_text": "পরিষ্কার বার্তা: কোনো অভ্যন্তরীণ প্রত্যাবর্তন হার নেই"}], "fields": ["flows"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

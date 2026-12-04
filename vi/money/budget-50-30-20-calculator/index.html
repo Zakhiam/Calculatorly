@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">Nhu cầu $2,000.00, Mong muốn $1,200.00, Tiết kiệm $800.00</div>
-        <div class="result-sentence" id="sentence">50% cho nhu cầu thiết yếu, 30% cho mong muốn và 20% cho tiết kiệm, từ $4,000.00 mỗi tháng sau thuế.</div>
+        <div class="result-sentence" id="sentence">50% cho nhu cầu, 30% cho mong muốn và 20% cho tiết kiệm, từ $4,000.00 mỗi tháng sau thuế.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -222,7 +222,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Tiền bạc, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "thanh", "tests": [{"label": "Thu nhập hàng tháng $4,000 sau thuế", "inputs": {"income": "4000"}, "expect": "Nhu cầu $2,000.00, Mong muốn $1,200.00, Tiết kiệm $800.00"}, {"label": "Thu nhập hàng tháng $3,000 sau thuế", "inputs": {"income": "3000"}, "expect": "Nhu cầu $1,500.00, Mong muốn $900.00, Tiết kiệm $600.00"}, {"label": "Thu nhập bằng 0: $0 mỗi tháng", "inputs": {"income": "0"}, "expect": "Nhu cầu $0.00, Mong muốn $0.00, Tiết kiệm $0.00"}, {"label": "Nhập trống: ô thu nhập bị bỏ trống", "inputs": {"income": ""}, "expect_state": "trống", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Thu nhập rất lớn: $999,999,999,999 mỗi tháng", "inputs": {"income": "999999999999"}, "expect": "Nhu cầu $499,999,999,999.50, Mong muốn $299,999,999,999.70, Tiết kiệm $199,999,999,999.80"}], "fields": ["thu nhập"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "thanh", "tests": [{"label": "Thu nhập hàng tháng $4,000 sau thuế", "inputs": {"income": "4000"}, "expect": "Nhu cầu $2,000.00, Mong muốn $1,200.00, Tiết kiệm $800.00"}, {"label": "Thu nhập hàng tháng $3,000 sau thuế", "inputs": {"income": "3000"}, "expect": "Nhu cầu $1,500.00, Mong muốn $900.00, Tiết kiệm $600.00"}, {"label": "Thu nhập bằng 0: $0 mỗi tháng", "inputs": {"income": "0"}, "expect": "Nhu cầu $0.00, Mong muốn $0.00, Tiết kiệm $0.00"}, {"label": "Nhập trống: ô thu nhập bị bỏ trống", "inputs": {"income": ""}, "expect_state": "empty", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Thu nhập rất lớn: $999,999,999,999 mỗi tháng", "inputs": {"income": "999999999999"}, "expect": "Nhu cầu $499,999,999,999.50, Mong muốn $299,999,999,999.70, Tiết kiệm $199,999,999,999.80"}], "fields": ["income"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

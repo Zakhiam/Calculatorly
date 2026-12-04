@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
-        <div class="result" id="result">Değişken, $25,196.07 daha ucuz</div>
-        <div class="result-sentence" id="sentence">Sabit maliyetler toplam $500,249.23 ve değişken maliyetler 300 ayda toplam $475,053.16; değişken oran hiç hareket etmezse.</div>
+        <div class="result" id="result">Değişken daha ucuz: $25,196.07</div>
+        <div class="result-sentence" id="sentence">Sabit maliyetler $500,249.23 toplam ve değişken maliyetler $475,053.16 toplam, 300 ay; değişken oran hiç değişmezse.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: daha pahalı toplamdan daha ucuz toplam">
+      <div class="bar" role="img" id="bar" aria-label="Daha pahalı toplam üzerinden daha ucuz toplamı gösteren çubuk">
         <div class="seg-a" style="width:94.96%"></div>
         <div class="seg-b"></div>
       </div>
@@ -149,7 +149,7 @@
         <table>
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Sabit aylık taksit</td><td class="num">$1,667.50</td></tr>
+            <tr><td>Sabit aylık ödeme</td><td class="num">$1,667.50</td></tr>
             <tr><td>Değişken aylık ödeme</td><td class="num">$1,583.51</td></tr>
             <tr><td>Sabit toplam maliyet</td><td class="num">$500,249.23</td></tr>
             <tr><td>Değişken toplam maliyet</td><td class="num">$475,053.16</td></tr>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Para merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, sabit %4.5, değişken %4, 25 yıl", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Değişken, $25,196.07 daha ucuz"}, {"label": "$200,000, sabit %3, değişken %5, 20 yıl", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "Sabit, $50,571.91 daha ucuzdur"}, {"label": "Her iki yönde de aynı oran: 10 yılda %4 ile $100,000", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "Her iki kredi de aynı tutardadır: toplam $121,494.17."}, {"label": "Boş girdi: kredi boş bırakıldı", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük değer: $999,999,999,999 kredi", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Değişken, $83,986,912,992.59 daha ucuz"}], "fields": ["kredi", "fixed_rate", "variable_rate", "vade"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, sabit %4.5, değişken %4, 25 yıl", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Değişken daha ucuz: $25,196.07"}, {"label": "$200,000, sabit %3, değişken %5, 20 yıl", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "Sabit daha ucuz: $50,571.91"}, {"label": "Her iki yönde de aynı oran: 10 yılda %4 ile $100,000", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "İki kredi de aynı maliyete sahip: $121,494.17 toplam."}, {"label": "Boş girdi: kredi boş bırakıldı", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük değer: $999,999,999,999 kredi", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Değişken daha ucuz: $83,986,912,992.59"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

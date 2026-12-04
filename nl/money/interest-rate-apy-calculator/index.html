@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">5.12%</div>
-        <div class="result-sentence" id="sentence">Het jaarlijkse rendement (APY) is 5.12% voor een nominaal tarief van 5.00% per jaar dat 12 keer per jaar wordt samengesteld.</div>
+        <div class="result-sentence" id="sentence">Het jaarlijkse rendement (APY) is 5.12% voor een nominaal tarief van 5.00% per jaar samengesteld 12 keer per jaar.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk die de jaarlijkse opbrengst 5.12% weergeeft">
+      <div class="bar" role="img" id="bar" aria-label="Balk met het jaarlijkse rendement 5.12%">
         <div class="seg-a" style="width:5.12%"></div>
         <div class="seg-b"></div>
       </div>
@@ -142,7 +142,7 @@
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Nominaal jaartarief</td><td class="num">5.00%</td></tr>
-            <tr><td>Keren samengesteld per jaar</td><td class="num">12</td></tr>
+            <tr><td>Aantal samenstellingen per jaar</td><td class="num">12</td></tr>
             <tr><td>Jaarlijks rendement, APY (uw resultaat)</td><td class="num">5.12%</td></tr>
             <tr><td>Waar 100 in één jaar naar groeit</td><td class="num">105.12</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Geld, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "rente-apy", "chart": "bar-tafel", "tests": [{"label": "APY van een nominale rente van 5%, maandelijks samengesteld", "inputs": {"rate": "5", "times": "12"}, "expect": "5.12%"}, {"label": "APY van een nominale rente van 6%, vier keer per jaar verhoogd", "inputs": {"rate": "6", "times": "4"}, "expect": "6.14%"}, {"label": "APY van een nominale rente 10%, eenmaal per jaar samengesteld, is 10%", "inputs": {"rate": "10", "times": "1"}, "expect": "10.00%"}, {"label": "Lege invoer: het tariefvak is leeg gelaten", "inputs": {"rate": "", "times": "12"}, "expect_state": "leeg", "expect_text": "Staat: leeg"}, {"label": "Zeer grote waarde: APY van een nominaal tarief van 100% dat maandelijks wordt samengesteld", "inputs": {"rate": "100", "times": "12"}, "expect": "161.30%"}], "fields": ["tarief", "times"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "interest-rate-apy", "chart": "bar-tafel", "tests": [{"label": "APY van een nominale rente van 5%, maandelijks samengesteld", "inputs": {"rate": "5", "times": "12"}, "expect": "5.12%"}, {"label": "APY van een nominale rente van 6%, vier keer per jaar verhoogd", "inputs": {"rate": "6", "times": "4"}, "expect": "6.14%"}, {"label": "APY van een nominale rente 10%, eenmaal per jaar samengesteld, is 10%", "inputs": {"rate": "10", "times": "1"}, "expect": "10.00%"}, {"label": "Lege invoer: het tariefvak is leeg gelaten", "inputs": {"rate": "", "times": "12"}, "expect_state": "empty", "expect_text": "Staat: leeg"}, {"label": "Zeer grote waarde: APY van een nominaal tarief van 100% dat maandelijks wordt samengesteld", "inputs": {"rate": "100", "times": "12"}, "expect": "161.30%"}], "fields": ["rate", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">NZ$16,277.50</div>
-        <div class="result-sentence" id="sentence">Ваш подоходный налог равен NZ$16,277.50 в год при зарплате NZ$80,000.00, посчитанный без заявленных вычетов. Сбор ACC не включён.</div>
+        <div class="result-sentence" id="sentence">Ваш подоходный налог — NZ$16,277.50 в год при зарплате NZ$80,000.00 , посчитанный без заявленных вычетов. Сбор ACC не включён.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
         <table>
           <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Валовая зарплата</td><td class="num">NZ$80,000.00</td></tr>
+            <tr><td>Зарплата брутто</td><td class="num">NZ$80,000.00</td></tr>
             <tr><td>Самая низкая ставка налога</td><td class="num">10.5% до NZ$15,600</td></tr>
             <tr><td>Подоходный налог (ваш результат)</td><td class="num">NZ$16,277.50</td></tr>
             <tr><td>Подоходный налог в месяц</td><td class="num">NZ$1,356.46</td></tr>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Зарплата и налоги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-nz", "chart": "bar-table", "tests": [{"label": "Подоходный налог: NZ$80,000 в 2026-27 году", "inputs": {"salary": "80000"}, "expect": "NZ$16,277.50"}, {"label": "Подоходный налог: NZ$50,000 в 2026-27 году", "inputs": {"salary": "50000"}, "expect": "NZ$7,658.00"}, {"label": "Подоходный налог: NZ$120,000 в 2026-27 году", "inputs": {"salary": "120000"}, "expect": "NZ$29,477.50"}, {"label": "Пустой ввод: поле зарплаты не заполнено", "inputs": {"salary": ""}, "expect_state": "пусто", "expect_text": "Штат: пусто"}, {"label": "Очень большая сумма: NZ$999,999,999,999 в 2026-27", "inputs": {"salary": "999999999999"}, "expect": "NZ$389,999,979,077.11"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-nz", "chart": "bar-table", "tests": [{"label": "Подоходный налог: NZ$80,000 в 2026-27 году", "inputs": {"salary": "80000"}, "expect": "NZ$16,277.50"}, {"label": "Подоходный налог: NZ$50,000 в 2026-27 году", "inputs": {"salary": "50000"}, "expect": "NZ$7,658.00"}, {"label": "Подоходный налог: NZ$120,000 в 2026-27 году", "inputs": {"salary": "120000"}, "expect": "NZ$29,477.50"}, {"label": "Пустой ввод: поле зарплаты не заполнено", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Штат: пусто"}, {"label": "Очень большая сумма: NZ$999,999,999,999 в 2026-27", "inputs": {"salary": "999999999999"}, "expect": "NZ$389,999,979,077.11"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">£7,200.00</div>
-        <div class="result-sentence" id="sentence">12.00 недель оплаты при £600.00 в неделю дают установленное законом выходное пособие в размере £7,200.00.</div>
+        <div class="result-sentence" id="sentence">12.00 недель оплаты по £600.00 в неделю даёт законное выходное пособие при сокращении в размере £7,200.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -139,18 +139,18 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Недель оплаты: 12.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Максимум, который может получить любой: 30 недель</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Максимум, который можно получить: 30 недель</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Годы до 22 (0.5 недели за каждый)</td><td class="num">0</td></tr>
-            <tr><td>Годы в возрасте от 22 до 40 (1 неделя за каждый)</td><td class="num">6</td></tr>
-            <tr><td>Годы в возрасте 41 и старше (1.5 недели за каждый)</td><td class="num">4</td></tr>
+            <tr><td>Лет младше 22 (по 0.5 недели)</td><td class="num">0</td></tr>
+            <tr><td>Лет в возрасте от 22 до 40 (по 1 неделе)</td><td class="num">6</td></tr>
+            <tr><td>Лет в возрасте 41 и старше (по 1.5 недели)</td><td class="num">4</td></tr>
             <tr><td>Всего недель оплаты</td><td class="num">12.00</td></tr>
-            <tr><td>Используемая недельная оплата (с лимитом £751.00)</td><td class="num">£600.00</td></tr>
-            <tr><td>Установленное выходное пособие при сокращении (ваш результат)</td><td class="num">£7,200.00</td></tr>
+            <tr><td>Использованная недельная оплата (ограничена £751.00)</td><td class="num">£600.00</td></tr>
+            <tr><td>Законное выходное пособие при сокращении (ваш результат)</td><td class="num">£7,200.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Зарплата и налоги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "bar-table", "tests": [{"label": "Возраст 45, 10 лет, £600 в неделю", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "Возраст 30, 8 лет, £800 в неделю (с лимитом £751)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "Возраст 20, 2 года, £400 в неделю", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "Пустой ввод: годы не заполнены", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Менее 2 лет стажа", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "range", "expect_text": "Установленное выходное пособие при сокращении требует как минимум 2 полных года службы."}], "fields": ["возраст", "years", "weekly_pay"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "bar-table", "tests": [{"label": "Возраст 45, 10 лет, £600 в неделю", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "Возраст 30, 8 лет, £800 в неделю (с лимитом £751)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "Возраст 20, 2 года, £400 в неделю", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "Пустой ввод: годы не заполнены", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Менее 2 лет стажа", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "range", "expect_text": "Установленное выходное пособие при сокращении требует как минимум 2 полных года службы."}], "fields": ["age", "years", "weekly_pay"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

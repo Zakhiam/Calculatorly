@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
         <div class="result" id="result">25.00</div>
-        <div class="result-sentence" id="sentence">আপনার ঘণ্টাপ্রতি হার হলো 25.00, বছরে 52 সপ্তাহে সপ্তাহে 40 ঘণ্টায় 52,000.00 বার্ষিক বেতনের জন্য, আপনার নিজের মুদ্রায়।</div>
+        <div class="result-sentence" id="sentence">আপনার ঘণ্টাপ্রতি হার 25.00 বার্ষিক বেতনের জন্য 52,000.00 এ 40 ঘণ্টা প্রতি সপ্তাহে 52 সপ্তাহ প্রতি বছর, আপনার নিজের মুদ্রায়।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: ঘণ্টাপ্রতি হার 25.00">
+      <div class="bar" role="img" id="bar" aria-label="ঘণ্টাপ্রতি হারের বার 25.00">
         <div class="seg-a" style="width:25%"></div>
         <div class="seg-b"></div>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, বেতন আর কর হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "bar-table", "tests": [{"label": "ঘণ্টাপ্রতি হার: বছরে 52,000, সপ্তাহে 40 ঘণ্টা, 52 সপ্তাহ", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "ঘণ্টাপ্রতি হার: বছরে 60,000, সপ্তাহে 37.5 ঘণ্টা, 52 সপ্তাহ", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "ঘণ্টাপ্রতি হার: বছরে 30,000, সপ্তাহে 20 ঘণ্টা, 48 সপ্তাহ", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "খালি লেখা: বেতনের ঘর খালি রাখা হয়েছে", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "খালি", "expect_text": "অবস্থা: খালি"}, {"label": "শূন্য ঘণ্টা: সপ্তাহে 0 ঘণ্টায় বছরে 52,000", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "invalid", "expect_text": "ঘণ্টা শূন্য হতে পারবে না, কোনো ফলাফল নেই"}], "fields": ["salary", "ঘণ্টা", "weeks"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "bar-table", "tests": [{"label": "ঘণ্টাপ্রতি হার: বছরে 52,000, সপ্তাহে 40 ঘণ্টা, 52 সপ্তাহ", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "ঘণ্টাপ্রতি হার: বছরে 60,000, সপ্তাহে 37.5 ঘণ্টা, 52 সপ্তাহ", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "ঘণ্টাপ্রতি হার: বছরে 30,000, সপ্তাহে 20 ঘণ্টা, 48 সপ্তাহ", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "খালি লেখা: বেতনের ঘর খালি রাখা হয়েছে", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "empty", "expect_text": "অবস্থা: খালি"}, {"label": "শূন্য ঘণ্টা: সপ্তাহে 0 ঘণ্টায় বছরে 52,000", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "invalid", "expect_text": "ঘণ্টা শূন্য হতে পারবে না, কোনো ফলাফল নেই"}], "fields": ["salary", "hours", "weeks"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

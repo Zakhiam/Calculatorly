@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>تم التحقق ✓</div>
         <div class="result-label">النتيجة</div>
         <div class="result" id="result">12.50 يومًا</div>
-        <div class="result-sentence" id="sentence">مع 130.00 من 260.00 يوم عمل منجز، كسبت 12.50 يومًا من مخصصك 25.00 يومًا.</div>
+        <div class="result-sentence" id="sentence">مع 130.00 من 260.00 أيام عمل منجزة، كسبت 12.50 أيام من 25.00-يوم مخصص.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>نتيجتك، مرسومة</h2>
       <p>هذا الشريط والجدول مرسومان من الأرقام التي كتبتها أعلاه. وغيّر رقمًا وسيتغيران معه.</p>
-      <div class="bar" role="img" id="bar" aria-label="شريط يعرض الأيام المكتسبة من الإجازة السنوية">
+      <div class="bar" role="img" id="bar" aria-label="شريط يعرض الأيام المكتسبة من المخصص السنوي">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">الأيام المكتسبة: 12.50</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">الأيام المتبقية للاكتساب: 12.50</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">الأيام المتبقية للكسب: 12.50</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">جزء من مجموعك</th><th scope="col" class="num">القيمة</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>المخصص السنوي</td><td class="num">25.00 يومًا</td></tr>
+            <tr><td>المخصص السنوي</td><td class="num">25.00 أيام</td></tr>
             <tr><td>أيام العمل المنجزة</td><td class="num">130.00</td></tr>
             <tr><td>أيام العمل في السنة</td><td class="num">260.00</td></tr>
-            <tr><td>الأيام المكتسبة (نتيجتك)</td><td class="num">12.50 يومًا</td></tr>
-            <tr><td>الأيام المتبقية للاكتساب</td><td class="num">12.50 يومًا</td></tr>
+            <tr><td>الأيام المكتسبة (نتيجتك)</td><td class="num">12.50 أيام</td></tr>
+            <tr><td>الأيام المتبقية للكسب</td><td class="num">12.50 أيام</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>خطة هذه الأداة:</strong> صفحة واحدة فقط، في مركز الراتب والضرائب، مبنية من القالب المشترك دون مكتبات ودون خادم. وعناصر الأمان التي تحتاج إلى خادم (تسجيل الدخول وقاعدة البيانات وقواعد كلمات المرور) غير قابلة للتطبيق — فهذه صفحة ثابتة بلا تسجيل دخول وبلا بيانات مخزنة.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 يومًا، أُنجز 130 من 260 يومًا", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 يومًا"}, {"label": "20 يومًا، أُنجز 65 من 260 يومًا", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 أيام"}, {"label": "28 يومًا، اكتملت السنة كاملة", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 يومًا"}, {"label": "مدخلات فارغة: البدل تُرك فارغًا", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "رسالة موجه، لا نتيجة، لا NaN"}, {"label": "أيام عمل أكثر من أيام السنة", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "لا يمكن أن تكون أيام العمل أكثر من أيام العمل في السنة."}], "fields": ["البدل", "محلول", "year_days"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 يومًا، أُنجز 130 من 260 يومًا", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 يومًا"}, {"label": "20 يومًا، أُنجز 65 من 260 يومًا", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 أيام"}, {"label": "28 يومًا، اكتملت السنة كاملة", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 يومًا"}, {"label": "مدخلات فارغة: البدل تُرك فارغًا", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "رسالة موجه، لا نتيجة، لا NaN"}, {"label": "أيام عمل أكثر من أيام السنة", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "لا يمكن أن تكون أيام العمل أكثر من أيام العمل في السنة."}], "fields": ["allowance", "worked", "year_days"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

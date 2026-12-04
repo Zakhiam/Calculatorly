@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">$5,020.00</div>
-        <div class="result-sentence" id="sentence">מס ההכנסה הפדרלי שלכם הוא $5,020.00 בשנה על שכר של $60,000.00, אחרי הניכוי הסטנדרטי ($16,100.00). מס מדינה ו-FICA לא כלולים.</div>
+        <div class="result-sentence" id="sentence">מס ההכנסה הפדרלי שלכם הוא $5,020.00 בשנה על שכר של $60,000.00, אחרי ה-$16,100.00 ניכוי סטנדרטי. מס מדינה ו-FICA לא כלולים.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,7 +134,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המראה מס הכנסה פדרלי של $5,020.00 מתוך המשכורת $60,000.00">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג מס הכנסה פדרלי $5,020.00 מתוך השכר $60,000.00">
         <div class="seg-a" style="width:8.37%"></div>
         <div class="seg-b"></div>
       </div>
@@ -149,7 +149,7 @@
             <tr><td>שכר ברוטו</td><td class="num">$60,000.00</td></tr>
             <tr><td>ניכוי סטנדרטי</td><td class="num">−$16,100.00</td></tr>
             <tr><td>הכנסה חייבת במס</td><td class="num">$43,900.00</td></tr>
-            <tr><td>מס הכנסה פדרלי (התוצאה שלך)</td><td class="num">$5,020.00</td></tr>
+            <tr><td>מס הכנסה פדרלי (התוצאה שלכם)</td><td class="num">$5,020.00</td></tr>
             <tr><td>מס פדרלי בחודש</td><td class="num">$418.33</td></tr>
             <tr><td>שיעור מס אפקטיבי</td><td class="num">8.37%</td></tr>
           </tbody>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז השכר והמס, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "מס הכנסה-לנו", "chart": "בר-שולחן", "tests": [{"label": "מס פדרלי: מגיש יחיד על $60,000 בשנת 2026", "inputs": {"salary": "60000", "status": "אחד"}, "expect": "$5,020.00"}, {"label": "מס פדרלי: מגיש יחיד על $30,000 בשנת 2026", "inputs": {"salary": "30000", "status": "אחד"}, "expect": "$1,420.00"}, {"label": "מס פדרלי: נשואים מגישים במשותף על 100,000 $ בשנת 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "קלט ריק: תיבת השכר נותרה ריקה", "inputs": {"salary": "", "status": "אחד"}, "expect_state": "ריק", "expect_text": "מצב: ריק"}, {"label": "ערך גדול מאוד: מגיש יחיד על $999,999,999,999 בשנת 2026", "inputs": {"salary": "999999999999", "status": "אחד"}, "expect": "$369,999,949,999.88"}], "fields": ["משכורת", "סטטוס"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "בר-שולחן", "tests": [{"label": "מס פדרלי: מגיש יחיד על $60,000 בשנת 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "מס פדרלי: מגיש יחיד על $30,000 בשנת 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "מס פדרלי: נשואים מגישים במשותף על 100,000 $ בשנת 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "קלט ריק: תיבת השכר נותרה ריקה", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "מצב: ריק"}, {"label": "ערך גדול מאוד: מגיש יחיד על $999,999,999,999 בשנת 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

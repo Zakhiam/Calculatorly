@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Keputusan anda, dilukis</h2>
       <p>Bar dan jadual ini dilukis daripada nombor yang anda taip di atas. Ubah nombor dan ia berubah bersamanya.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar menunjukkan pendapatan sasaran daripada jumlah tahunan yang perlu ditampung">
+      <div class="bar" role="img" id="bar" aria-label="Bar menunjukkan pendapatan sasaran daripada jumlah tahunan untuk ditampung">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
@@ -148,7 +148,7 @@
             <tr><td>Pendapatan tahunan sasaran</td><td class="num">$60,000.00</td></tr>
             <tr><td>Kos perniagaan tahunan</td><td class="num">$12,000.00</td></tr>
             <tr><td>Jumlah tahunan untuk ditampung</td><td class="num">$72,000.00</td></tr>
-            <tr><td>Jam yang boleh dibil</td><td class="num">1,200.00</td></tr>
+            <tr><td>Jam boleh dibil</td><td class="num">1,200.00</td></tr>
             <tr><td>Kadar sejam (keputusan anda)</td><td class="num">$60.00 sejam</td></tr>
           </tbody>
         </table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Gaji dan Cukai, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "Pendapatan $60,000, kos $12,000, 1,200 jam", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 sejam"}, {"label": "Pendapatan $80,000, kos $10,000, 1,500 jam", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 sejam"}, {"label": "Pendapatan $50,000, kos $5,000, 1,000 jam", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 sejam"}, {"label": "Input kosong: jam boleh dibil dibiarkan kosong", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "kosong", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Sifar jam boleh dibil", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "sifar", "expect_text": "Tidak boleh membahagi dengan sifar."}], "fields": ["gaji", "kos", "jam"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "Pendapatan $60,000, kos $12,000, 1,200 jam", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 sejam"}, {"label": "Pendapatan $80,000, kos $10,000, 1,500 jam", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 sejam"}, {"label": "Pendapatan $50,000, kos $5,000, 1,000 jam", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 sejam"}, {"label": "Input kosong: jam boleh dibil dibiarkan kosong", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "empty", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Sifar jam boleh dibil", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "zero", "expect_text": "Tidak boleh membahagi dengan sifar."}], "fields": ["salary", "costs", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

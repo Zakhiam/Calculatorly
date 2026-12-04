@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">$60,000.00</div>
-        <div class="result-sentence" id="sentence">Uma entrada de $60,000.00 numa casa de $300,000.00 deixa um empréstimo de $240,000.00.</div>
+        <div class="result-sentence" id="sentence">Depósito $60,000.00 num $300,000.00 casa deixa um empréstimo de $240,000.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,25 +129,25 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>O seu resultado, desenhado</h2>
       <p>Esta barra e tabela são desenhadas a partir dos números que introduziu acima. Mude um número e elas mudam com ele.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra a mostrar a entrada $60,000.00 do preço da casa $300,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Barra a mostrar o depósito $60,000.00 do preço da casa $300,000.00">
         <div class="seg-a" style="width:20%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Entrada: $60,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Empréstimo que falta pedir: $240,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Depósito: $60,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Empréstimo restante por pedir: $240,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte da sua conta</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Preço da casa</td><td class="num">$300,000.00</td></tr>
-            <tr><td>Percentagem de entrada</td><td class="num">20.00%</td></tr>
-            <tr><td>Entrada (o seu resultado)</td><td class="num">$60,000.00</td></tr>
-            <tr><td>Empréstimo que falta pedir</td><td class="num">$240,000.00</td></tr>
-            <tr><td>Entrada de 5%</td><td class="num">$15,000.00</td></tr>
-            <tr><td>Entrada de 10%</td><td class="num">$30,000.00</td></tr>
-            <tr><td>Entrada de 20%</td><td class="num">$60,000.00</td></tr>
+            <tr><td>Percentagem do depósito</td><td class="num">20.00%</td></tr>
+            <tr><td>Depósito (o seu resultado)</td><td class="num">$60,000.00</td></tr>
+            <tr><td>Empréstimo restante por pedir</td><td class="num">$240,000.00</td></tr>
+            <tr><td>Depósito a 5%</td><td class="num">$15,000.00</td></tr>
+            <tr><td>Depósito a 10%</td><td class="num">$30,000.00</td></tr>
+            <tr><td>Depósito a 20%</td><td class="num">$60,000.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Dinheiro, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "down-payment", "chart": "barra", "tests": [{"label": "Entrada de 20% numa casa de $300,000", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "Entrada de 10% numa casa de $450,000", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "Entrada de 5% numa casa de $250,000", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "Entrada vazia: a caixa do preço da casa deixada em branco", "inputs": {"price": "", "percent": "20"}, "expect_state": "vazio", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Preço muito grande: $999,999,999,999 a 20%", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["price", "percent"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "down-payment", "chart": "barra", "tests": [{"label": "Entrada de 20% numa casa de $300,000", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "Entrada de 10% numa casa de $450,000", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "Entrada de 5% numa casa de $250,000", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "Entrada vazia: a caixa do preço da casa deixada em branco", "inputs": {"price": "", "percent": "20"}, "expect_state": "empty", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Preço muito grande: $999,999,999,999 a 20%", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["price", "percent"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

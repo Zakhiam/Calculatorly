@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">30日</div>
-        <div class="result-sentence" id="sentence">2026年11月11日から2026年12月11日までの間は30日です。2026年11月11日の30日後は2026年12月11日です。</div>
+        <div class="result-sentence" id="sentence">あります 30日 の間 11 November 2026 と 11 December 2026. 30 日後 11 November 2026 は 11 December 2026.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,21 +137,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：1年を目盛りとして30日">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ： 30日 1年間の目盛りで">
         <div class="seg-a" style="width:8.22%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">2つの日付の間の日数：30日</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">2026年11月11日から30日後：2026年12月11日</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">日付の間の日数： 30日</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">30 日後 11 November 2026: 11 December 2026</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
             <tr><td>2つの日付の間の日数（あなたの結果）</td><td class="num">30日</td></tr>
-            <tr><td>2026年11月11日から30日後</td><td class="num">2026年12月11日</td></tr>
-            <tr><td>2026年11月11日から30日前</td><td class="num">2026年10月12日</td></tr>
+            <tr><td>30 日後 11 November 2026</td><td class="num">11 December 2026</td></tr>
+            <tr><td>30 日前 11 November 2026</td><td class="num">12 October 2026</td></tr>
           </tbody>
         </table>
       </div>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 日付と時刻のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "日付", "chart": "bar-table", "tests": [{"label": "2026年11月11日から2026年12月11日までの日数", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "30", "direction": "後"}, "expect": "30日"}, {"label": "2026年1月1日から2026年1月31日までの日数", "inputs": {"start": "2026-01-01", "second": "2026-01-31", "days": "30", "direction": "後"}, "expect": "30日"}, {"label": "うるう年：2024年2月28日から2024年3月1日の間の日数", "inputs": {"start": "2024-02-28", "second": "2024-03-01", "days": "2", "direction": "後"}, "expect": "2日"}, {"label": "空の入力：最初の日付の欄が空欄です", "inputs": {"start": "", "second": "2026-12-11", "days": "30", "direction": "後"}, "expect_state": "空", "expect_text": "州：空欄"}, {"label": "日数が多すぎます。加える日数は40,000日です", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "40000", "direction": "後"}, "expect_state": "invalid", "expect_text": "上限を超えた日数のため、結果はありません"}], "fields": ["start", "second", "日数", "方向"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "date", "chart": "bar-table", "tests": [{"label": "2026年11月11日から2026年12月11日までの日数", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "30", "direction": "after"}, "expect": "30日"}, {"label": "2026年1月1日から2026年1月31日までの日数", "inputs": {"start": "2026-01-01", "second": "2026-01-31", "days": "30", "direction": "after"}, "expect": "30日"}, {"label": "うるう年：2024年2月28日から2024年3月1日の間の日数", "inputs": {"start": "2024-02-28", "second": "2024-03-01", "days": "2", "direction": "after"}, "expect": "2日"}, {"label": "空の入力：最初の日付の欄が空欄です", "inputs": {"start": "", "second": "2026-12-11", "days": "30", "direction": "after"}, "expect_state": "empty", "expect_text": "州：空欄"}, {"label": "日数が多すぎます。加える日数は40,000日です", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "40000", "direction": "after"}, "expect_state": "invalid", "expect_text": "上限を超えた日数のため、結果はありません"}], "fields": ["start", "second", "days", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

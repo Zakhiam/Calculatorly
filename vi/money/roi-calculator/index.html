@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">25.00%</div>
-        <div class="result-sentence" id="sentence">Đầu tư $1,000.00 và nhận $1,250.00 là lãi $250.00, lợi nhuận 25.00%.</div>
+        <div class="result-sentence" id="sentence">Đầu tư $1,000.00 và nhận $1,250.00 là gain của $250.00, lợi nhuận 25.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,7 +130,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị số tiền nhận được so với số tiền lớn hơn trong hai số tiền">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị số tiền nhận được so với số lớn hơn trong hai số">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
@@ -143,7 +143,7 @@
           <thead><tr><th scope="col">Phần của phép tính của bạn</th><th scope="col" class="num">Giá trị</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Số tiền đã đầu tư</td><td class="num">$1,000.00</td></tr>
-            <tr><td>Số tiền nhận được</td><td class="num">$1,250.00</td></tr>
+            <tr><td>Số tiền đã nhận</td><td class="num">$1,250.00</td></tr>
             <tr><td>Lãi hoặc lỗ</td><td class="num">$250.00</td></tr>
             <tr><td>Lợi nhuận trên đầu tư</td><td class="num">25.00%</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Tiền bạc, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "roi", "chart": "roi", "tests": [{"label": "Đầu tư $1,000.00, nhận $1,250.00", "inputs": {"c": "1000", "v": "1250"}, "expect": "25.00%"}, {"label": "Kiểm tra lỗ: đầu tư $2,000.00, nhận $1,800.00", "inputs": {"c": "2000", "v": "1800"}, "expect": "-10.00%"}, {"label": "Kiểm tra không thay đổi: đầu tư $500.00, nhận $500.00", "inputs": {"c": "500", "v": "500"}, "expect": "0.00%"}, {"label": "Kiểm tra lại: đầu tư $500.00, nhận lại $1,500.00", "inputs": {"c": "500", "v": "1500"}, "expect": "200.00%"}, {"label": "Kiểm tra 0: số tiền đã đầu tư bằng 0", "inputs": {"c": "0", "v": "100"}, "expect_state": "0", "expect_text": "Thông báo rõ ràng: không thể chia cho 0"}], "fields": ["c", "v"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "roi", "chart": "roi", "tests": [{"label": "Đầu tư $1,000.00, nhận $1,250.00", "inputs": {"c": "1000", "v": "1250"}, "expect": "25.00%"}, {"label": "Kiểm tra lỗ: đầu tư $2,000.00, nhận $1,800.00", "inputs": {"c": "2000", "v": "1800"}, "expect": "-10.00%"}, {"label": "Kiểm tra không thay đổi: đầu tư $500.00, nhận $500.00", "inputs": {"c": "500", "v": "500"}, "expect": "0.00%"}, {"label": "Kiểm tra lại: đầu tư $500.00, nhận lại $1,500.00", "inputs": {"c": "500", "v": "1500"}, "expect": "200.00%"}, {"label": "Kiểm tra 0: số tiền đã đầu tư bằng 0", "inputs": {"c": "0", "v": "100"}, "expect_state": "zero", "expect_text": "Thông báo rõ ràng: không thể chia cho 0"}], "fields": ["c", "v"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

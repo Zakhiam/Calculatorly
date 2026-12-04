@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">$25,381.91</div>
-        <div class="result-sentence" id="sentence">תשלום נוסף של $100.00 בחודש חוסך $25,381.91 בריבית ומסיים את ההלוואה 35 חודשים מוקדם יותר.</div>
+        <div class="result-sentence" id="sentence">תשלום $100.00 נוספים בחודש חוסכים $25,381.91 בריבית ומסיים את ההלוואה 35 חודשים מוקדם.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,12 +137,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את הריבית שנחסכה מתוך הריבית ללא תשלומים נוספים">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את הריבית שנחסכה מתוך הריבית ללא תשלומים נוספים">
         <div class="seg-a" style="width:13.47%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">ריבית חסכה: $25,381.91</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">ריבית שנחסכה: $25,381.91</span></span>
         <span><span class="swatch b"></span><span id="legend-b">ריבית ללא תשלומים נוספים: $188,442.53</span></span>
       </div>
       <div class="table-scroll">
@@ -154,8 +154,8 @@
             <tr><td>ריבית ללא תשלומים נוספים</td><td class="num">$188,442.53</td></tr>
             <tr><td>חודשים עם תשלומים נוספים</td><td class="num">265</td></tr>
             <tr><td>ריבית עם תשלומים נוספים</td><td class="num">$163,060.62</td></tr>
-            <tr><td>ריבית שנחסכה (התוצאה שלך)</td><td class="num">$25,381.91</td></tr>
-            <tr><td>חודשים נחסכו</td><td class="num">35</td></tr>
+            <tr><td>ריבית שנחסכה (התוצאה שלכם)</td><td class="num">$25,381.91</td></tr>
+            <tr><td>חודשים שנחסכו</td><td class="num">35</td></tr>
           </tbody>
         </table>
       </div>
@@ -237,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, ב-Money hub, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "תשלום יתר של משכנתא", "chart": "בר-שולחן", "tests": [{"label": "$250,000 ב-5%, 25 שנים, $100 נוספים", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "$250,000 ב-5%, 25 שנים, $500 נוספים", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000 ב-5%, 25 שנים, ללא תשלום נוסף", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "קלט ריק: תשלום נוסף נותר ריק", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "ריק", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "ערך גדול מאוד: הלוואה של $999,999,999,999", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["להלוות", "קצב", "מונח", "תוספת"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "mortgage-overpayment", "chart": "בר-שולחן", "tests": [{"label": "$250,000 ב-5%, 25 שנים, $100 נוספים", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "$250,000 ב-5%, 25 שנים, $500 נוספים", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000 ב-5%, 25 שנים, ללא תשלום נוסף", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "קלט ריק: תשלום נוסף נותר ריק", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "empty", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "ערך גדול מאוד: הלוואה של $999,999,999,999", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["loan", "rate", "term", "extra"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

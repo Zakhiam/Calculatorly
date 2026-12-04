@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">£2,100.00</div>
-        <div class="result-sentence" id="sentence">£5,000.00 fedakârlık yapmak £2,100.00 gelir vergisi ve Ulusal Sigorta tasarrufu sağlar; eve götürülen ücret £42,457.40'a düşer ve £5,000.00 emekliliğinize gider.</div>
+        <div class="result-sentence" id="sentence">Fedakârlık: £5,000.00 tasarruf sağlar: £2,100.00 vergi ve Ulusal Sigorta; eve götürülen ücret düşer: £42,457.40 ve £5,000.00 emeklilik fonunuza gider.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,7 +134,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: fedakârlık edilen tutardan tasarruf">
+      <div class="bar" role="img" id="bar" aria-label="Fedakârlık yapılan tutar üzerinden birikimi gösteren çubuk">
         <div class="seg-a" style="width:42%"></div>
         <div class="seg-b"></div>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Maaş ve Vergi merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-uk", "chart": "bar-table", "tests": [{"label": "£60,000 maaş, £5,000 fedakârlık", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "£40,000 maaş, £4,000 fedakârlık", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "£30,000 maaş, £2,000 fedakârlık", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "Boş girdi: maaş boş bırakıldı", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük değer: £999,999,999,999 maaş", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["maaş", "fedakârlık"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-uk", "chart": "bar-table", "tests": [{"label": "£60,000 maaş, £5,000 fedakârlık", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "£40,000 maaş, £4,000 fedakârlık", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "£30,000 maaş, £2,000 fedakârlık", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "Boş girdi: maaş boş bırakıldı", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük değer: £999,999,999,999 maaş", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

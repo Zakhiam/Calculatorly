@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị số dư thẻ $5,000.00 trên tổng số tiền đã trả $6,522.10">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị số dư thẻ $5,000.00 trên tổng đã trả $6,522.10">
         <div class="seg-a" style="width:76.66%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,10 +145,10 @@
         <table>
           <thead><tr><th scope="col">Phần của phép tính của bạn</th><th scope="col" class="num">Giá trị</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Số tháng để trả hết thẻ</td><td class="num">33 tháng</td></tr>
+            <tr><td>Tháng để trả hết thẻ</td><td class="num">33 tháng</td></tr>
             <tr><td>Tổng đã trả</td><td class="num">$6,522.10</td></tr>
             <tr><td>Tổng lãi (kết quả của bạn)</td><td class="num">$1,522.10</td></tr>
-            <tr><td>Tiền lãi tháng đầu tiên</td><td class="num">$83.33</td></tr>
+            <tr><td>Lãi tháng đầu tiên</td><td class="num">$83.33</td></tr>
             <tr><td>Khoản trả cuối cùng</td><td class="num">$122.10</td></tr>
           </tbody>
         </table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Tiền bạc, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "thanh", "tests": [{"label": "$5,000 với lãi suất 20%, trả $200 mỗi tháng", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 tháng, tiền lãi $1,522.10"}, {"label": "$1,000 với lãi suất 15%, trả $100 mỗi tháng", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 tháng, tiền lãi $75.03"}, {"label": "Khoản trả quá nhỏ: $50 mỗi tháng trên $5,000 ở mức 20%", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "không hợp lệ", "expect_text": "Khoản trả không đủ tiền lãi hàng tháng, vì vậy số dư không bao giờ giảm"}, {"label": "Nhập trống: ô số dư bị bỏ trống", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "trống", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Số dư rất lớn: $999,999,999,999 ở mức 12%, trả $20,000,000,000 mỗi tháng", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 tháng, tiền lãi $393,236,631,603.61"}], "fields": ["số dư", "mức", "khoản trả"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "thanh", "tests": [{"label": "$5,000 với lãi suất 20%, trả $200 mỗi tháng", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 tháng, tiền lãi $1,522.10"}, {"label": "$1,000 với lãi suất 15%, trả $100 mỗi tháng", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 tháng, tiền lãi $75.03"}, {"label": "Khoản trả quá nhỏ: $50 mỗi tháng trên $5,000 ở mức 20%", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "Khoản trả không đủ tiền lãi hàng tháng, vì vậy số dư không bao giờ giảm"}, {"label": "Nhập trống: ô số dư bị bỏ trống", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "empty", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Số dư rất lớn: $999,999,999,999 ở mức 12%, trả $20,000,000,000 mỗi tháng", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 tháng, tiền lãi $393,236,631,603.61"}], "fields": ["balance", "rate", "payment"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

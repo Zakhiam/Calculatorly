@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">150.83</div>
-        <div class="result-sentence" id="sentence">Spar 150.83 om måneden i 60 måneder for at nå 10,000.00 på 5 år til 4.00% om året, i din egen valuta.</div>
+        <div class="result-sentence" id="sentence">Spar 150.83 om måneden i 60 måneder for at nå 10,000.00 i 5 år til 4.00% om året, i din egen valuta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Dit resultat, tegnet</h2>
       <p>Denne søjle og tabel er tegnet ud fra de tal, du skrev ovenfor. Ændr et tal, og de ændrer sig med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Søjle, der viser det, du indbetaler, 9,049.91 ud af målet 10,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Søjle, der viser, hvad du indbetaler 9,049.91 ud af målet 10,000.00">
         <div class="seg-a" style="width:90.5%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Du indbetaler: 9,049.91</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Renter tilskrives: 950.09</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Renter tilføjer: 950.09</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Målbeløb</td><td class="num">10,000.00</td></tr>
-            <tr><td>Månedlig opsparing (dit resultat)</td><td class="num">150.83</td></tr>
-            <tr><td>Opsparingsmåneder</td><td class="num">60</td></tr>
+            <tr><td>Månedlig besparelse (dit resultat)</td><td class="num">150.83</td></tr>
+            <tr><td>Måneder med opsparing</td><td class="num">60</td></tr>
             <tr><td>Total, du indbetaler</td><td class="num">9,049.91</td></tr>
-            <tr><td>Optjente renter undervejs</td><td class="num">950.09</td></tr>
+            <tr><td>Renter optjent undervejs</td><td class="num">950.09</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Penge-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "savings-goal", "chart": "bar-table", "tests": [{"label": "Spar op til 10,000 på 5 år til 4%", "inputs": {"target": "10000", "years": "5", "rate": "4"}, "expect": "150.83"}, {"label": "Nul rente: spar op til 5,000 på 3 år er 5,000 / 36 måneder", "inputs": {"target": "5000", "years": "3", "rate": "0"}, "expect": "138.89"}, {"label": "Spar op til 20,000 på 10 år til 6%", "inputs": {"target": "20000", "years": "10", "rate": "6"}, "expect": "122.04"}, {"label": "Tomt input: målfeltet efterladt tomt", "inputs": {"target": "", "years": "5", "rate": "4"}, "expect_state": "tom", "expect_text": "Stat: tom"}, {"label": "Meget stor værdi: spar op til 999,999,999,999 på 5 år ved 4%", "inputs": {"target": "999999999999", "years": "5", "rate": "4"}, "expect": "15,083,188,721.92"}], "fields": ["mål", "år", "sats"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "savings-goal", "chart": "bar-table", "tests": [{"label": "Spar op til 10,000 på 5 år til 4%", "inputs": {"target": "10000", "years": "5", "rate": "4"}, "expect": "150.83"}, {"label": "Nul rente: spar op til 5,000 på 3 år er 5,000 / 36 måneder", "inputs": {"target": "5000", "years": "3", "rate": "0"}, "expect": "138.89"}, {"label": "Spar op til 20,000 på 10 år til 6%", "inputs": {"target": "20000", "years": "10", "rate": "6"}, "expect": "122.04"}, {"label": "Tomt input: målfeltet efterladt tomt", "inputs": {"target": "", "years": "5", "rate": "4"}, "expect_state": "empty", "expect_text": "Stat: tom"}, {"label": "Meget stor værdi: spar op til 999,999,999,999 på 5 år ved 4%", "inputs": {"target": "999999999999", "years": "5", "rate": "4"}, "expect": "15,083,188,721.92"}], "fields": ["target", "years", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

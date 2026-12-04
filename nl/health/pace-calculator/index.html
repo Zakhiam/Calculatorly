@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk die snelheid 12.00 km/u uit 20 km/u weergeeft">
+      <div class="bar" role="img" id="bar" aria-label="Balk met snelheid 12.00 km/u van 20 km/u">
         <div class="seg-a" style="width:60%"></div>
         <div class="seg-b"></div>
       </div>
@@ -143,10 +143,10 @@
           <tbody id="break-body">
             <tr><td>Tempo per kilometer</td><td class="num">5:00 min/km</td></tr>
             <tr><td>Tempo per mijl</td><td class="num">8:03 min/mijl</td></tr>
-            <tr><td>Snelheid</td><td class="num">12.00 km/u</td></tr>
-            <tr><td>Snelheid</td><td class="num">7.46 km/u</td></tr>
-            <tr><td>Afstand</td><td class="num">10.00 km</td></tr>
-            <tr><td>Tijd</td><td class="num">50.00 minuten</td></tr>
+            <tr><td>Speed</td><td class="num">12.00 km/u</td></tr>
+            <tr><td>Speed</td><td class="num">7.46 mph</td></tr>
+            <tr><td>Distance</td><td class="num">10.00 km</td></tr>
+            <tr><td>Time</td><td class="num">50.00 minuten</td></tr>
           </tbody>
         </table>
       </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Gezondheid en fitness, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tempo", "chart": "balk", "tests": [{"label": "10 km in 50 minuten", "inputs": {"distance": "10", "time": "50"}, "expect": "5:00 min/km, 8:03 min/mijl"}, {"label": "Marathon: 42.195 km in 240 minuten", "inputs": {"distance": "42.195", "time": "240"}, "expect": "5:41 min/km, 9:09 min/mijl"}, {"label": "3 km in 18 minuten", "inputs": {"distance": "3", "time": "18"}, "expect": "6:00 min/km, 9:39 min/mijl"}, {"label": "Lege invoer: het afstandsvak blijft leeg", "inputs": {"distance": "", "time": "50"}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer grote afstand: 100,000 km in 500,000 minuten", "inputs": {"distance": "100000", "time": "500000"}, "expect": "5:00 min/km, 8:03 min/mijl"}], "fields": ["afstand", "time"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pace", "chart": "balk", "tests": [{"label": "10 km in 50 minuten", "inputs": {"distance": "10", "time": "50"}, "expect": "5:00 min/km, 8:03 min/mijl"}, {"label": "Marathon: 42.195 km in 240 minuten", "inputs": {"distance": "42.195", "time": "240"}, "expect": "5:41 min/km, 9:09 min/mijl"}, {"label": "3 km in 18 minuten", "inputs": {"distance": "3", "time": "18"}, "expect": "6:00 min/km, 9:39 min/mijl"}, {"label": "Lege invoer: het afstandsvak blijft leeg", "inputs": {"distance": "", "time": "50"}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer grote afstand: 100,000 km in 500,000 minuten", "inputs": {"distance": "100000", "time": "500000"}, "expect": "5:00 min/km, 8:03 min/mijl"}], "fields": ["distance", "time"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

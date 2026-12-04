@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">$341,841.20</div>
-        <div class="result-sentence" id="sentence">Největší měsíční splátka $1,566.67 podporuje úvěr $291,841.20; s vaší zálohou $50,000.00 je nejvyšší cena $341,841.20.</div>
+        <div class="result-sentence" id="sentence">Největší měsíční splátka $1,566.67 umožňuje půjčku ve výši $291,841.20; s vaším $50,000.00 zálohu, nejvyšší cena je $341,841.20.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,12 +141,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující největší úvěr $291,841.20 z nejvyšší ceny $341,841.20">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující největší půjčku $291,841.20 z nejvyšší ceny $341,841.20">
         <div class="seg-a" style="width:85.37%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Největší úvěr: $291,841.20</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Největší půjčka: $291,841.20</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Záloha: $50,000.00</span></span>
       </div>
       <div class="table-scroll">
@@ -156,8 +156,8 @@
             <tr><td>Měsíční příjem</td><td class="num">$6,666.67</td></tr>
             <tr><td>28% měsíčního příjmu</td><td class="num">$1,866.67</td></tr>
             <tr><td>Největší měsíční splátka (po dluzích)</td><td class="num">$1,566.67</td></tr>
-            <tr><td>Největší úvěr</td><td class="num">$291,841.20</td></tr>
-            <tr><td>Záloha</td><td class="num">$50,000.00</td></tr>
+            <tr><td>Největší půjčka</td><td class="num">$291,841.20</td></tr>
+            <tr><td>Deposit</td><td class="num">$50,000.00</td></tr>
             <tr><td>Nejvyšší cena domu</td><td class="num">$341,841.20</td></tr>
           </tbody>
         </table>
@@ -240,7 +240,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Peníze, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "house-affordability", "chart": "pruh", "tests": [{"label": "Příjem $80,000, záloha $50,000, dluhy $300, 5%, 30 let", "inputs": {"income": "80000", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect": "$341,841.20"}, {"label": "Příjem $120,000, záloha $20,000, žádné dluhy, 6%, 30 let", "inputs": {"income": "120000", "deposit": "20000", "debts": "0", "rate": "6", "years": "30"}, "expect": "$487,016.52"}, {"label": "Příjem $60,000, záloha $10,000, dluhy $1,200, 5%, 30 let", "inputs": {"income": "60000", "deposit": "10000", "debts": "1200", "rate": "5", "years": "30"}, "expect": "$47,256.32"}, {"label": "Prázdný vstup: políčko s příjmem nevyplněno", "inputs": {"income": "", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velký příjem: $1,000,000,000 ročně", "inputs": {"income": "1000000000", "deposit": "50000000", "debts": "0", "rate": "5", "years": "30"}, "expect": "$4,396,571,064.41"}], "fields": ["příjem", "záloha", "dluhy", "rate", "years"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "house-affordability", "chart": "pruh", "tests": [{"label": "Příjem $80,000, záloha $50,000, dluhy $300, 5%, 30 let", "inputs": {"income": "80000", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect": "$341,841.20"}, {"label": "Příjem $120,000, záloha $20,000, žádné dluhy, 6%, 30 let", "inputs": {"income": "120000", "deposit": "20000", "debts": "0", "rate": "6", "years": "30"}, "expect": "$487,016.52"}, {"label": "Příjem $60,000, záloha $10,000, dluhy $1,200, 5%, 30 let", "inputs": {"income": "60000", "deposit": "10000", "debts": "1200", "rate": "5", "years": "30"}, "expect": "$47,256.32"}, {"label": "Prázdný vstup: políčko s příjmem nevyplněno", "inputs": {"income": "", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velký příjem: $1,000,000,000 ročně", "inputs": {"income": "1000000000", "deposit": "50000000", "debts": "0", "rate": "5", "years": "30"}, "expect": "$4,396,571,064.41"}], "fields": ["income", "deposit", "debts", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

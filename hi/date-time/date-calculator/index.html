@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>जाँचा गया ✓</div>
         <div class="result-label">परिणाम</div>
         <div class="result" id="result">30 दिन</div>
-        <div class="result-sentence" id="sentence">11 November 2026 और 11 December 2026 के बीच 30 दिन हैं। 11 November 2026 के 30 दिन बाद 11 December 2026 है।</div>
+        <div class="result-sentence" id="sentence">हैं 30 दिन के बीच 11 November 2026 और 11 December 2026. 30 दिन बाद 11 November 2026 है 11 December 2026.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,21 +137,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>आपका परिणाम, चित्र में</h2>
       <p>यह बार और तालिका ऊपर डाली गई संख्याओं से बनाई गई हैं। कोई संख्या बदलें और वे उसके साथ बदल जाएँगी।</p>
-      <div class="bar" role="img" id="bar" aria-label="बार एक साल के पैमाने पर 30 दिन दिखाता है">
+      <div class="bar" role="img" id="bar" aria-label="बार दिखा रहा है 30 दिन एक वर्ष के पैमाने पर">
         <div class="seg-a" style="width:8.22%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">तारीखों के बीच के दिन: 30 दिन</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">11 नवंबर 2026 के 30 दिन बाद: 11 दिसंबर 2026</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">तिथियों के बीच के दिन: 30 दिन</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">30 दिन बाद 11 November 2026: 11 December 2026</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">आपके हिसाब का हिस्सा</th><th scope="col" class="num">मान</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>दो तारीखों के बीच के दिन (आपका परिणाम)</td><td class="num">30 दिन</td></tr>
-            <tr><td>11 नवंबर 2026 के 30 दिन बाद</td><td class="num">11 दिसंबर 2026</td></tr>
-            <tr><td>11 नवंबर 2026 से 30 दिन पहले</td><td class="num">12 अक्टूबर 2026</td></tr>
+            <tr><td>दो तिथियों के बीच के दिन (आपका परिणाम)</td><td class="num">30 दिन</td></tr>
+            <tr><td>30 दिन बाद 11 November 2026</td><td class="num">11 December 2026</td></tr>
+            <tr><td>30 दिन पहले 11 November 2026</td><td class="num">12 October 2026</td></tr>
           </tbody>
         </table>
       </div>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>इस टूल की योजना:</strong> सिर्फ़ एक पेज, तारीख और समय हब में, साझा टेम्पलेट से बनाया गया, बिना लाइब्रेरी और बिना सर्वर। सुरक्षा चीज़ें जिनके लिए सर्वर चाहिए (लॉगिन, डेटाबेस, पासवर्ड नियम) N/A हैं — यह बिना लॉगिन और बिना सहेजे डेटा वाला स्थिर पेज है।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "date", "chart": "bar-table", "tests": [{"label": "11 नवंबर 2026 और 11 दिसंबर 2026 के बीच के दिन", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "30", "direction": "बाद"}, "expect": "30 दिन"}, {"label": "1 जनवरी 2026 और 31 जनवरी 2026 के बीच के दिन", "inputs": {"start": "2026-01-01", "second": "2026-01-31", "days": "30", "direction": "बाद"}, "expect": "30 दिन"}, {"label": "लीप वर्ष: 28 फरवरी 2024 और 1 मार्च 2024 के बीच के दिन", "inputs": {"start": "2024-02-28", "second": "2024-03-01", "days": "2", "direction": "बाद"}, "expect": "2 दिन"}, {"label": "खाली इनपुट: पहली तारीख बॉक्स खाली छोड़ा गया", "inputs": {"start": "", "second": "2026-12-11", "days": "30", "direction": "बाद"}, "expect_state": "empty", "expect_text": "राज्य: खाली"}, {"label": "बहुत ज़्यादा दिन: जोड़ने के लिए 40,000 दिन", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "40000", "direction": "बाद"}, "expect_state": "invalid", "expect_text": "सीमा से ऊपर के दिन, कोई परिणाम नहीं"}], "fields": ["start", "second", "days", "direction"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "date", "chart": "bar-table", "tests": [{"label": "11 नवंबर 2026 और 11 दिसंबर 2026 के बीच के दिन", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "30", "direction": "after"}, "expect": "30 दिन"}, {"label": "1 जनवरी 2026 और 31 जनवरी 2026 के बीच के दिन", "inputs": {"start": "2026-01-01", "second": "2026-01-31", "days": "30", "direction": "after"}, "expect": "30 दिन"}, {"label": "लीप वर्ष: 28 फरवरी 2024 और 1 मार्च 2024 के बीच के दिन", "inputs": {"start": "2024-02-28", "second": "2024-03-01", "days": "2", "direction": "after"}, "expect": "2 दिन"}, {"label": "खाली इनपुट: पहली तारीख बॉक्स खाली छोड़ा गया", "inputs": {"start": "", "second": "2026-12-11", "days": "30", "direction": "after"}, "expect_state": "empty", "expect_text": "राज्य: खाली"}, {"label": "बहुत ज़्यादा दिन: जोड़ने के लिए 40,000 दिन", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "40000", "direction": "after"}, "expect_state": "invalid", "expect_text": "सीमा से ऊपर के दिन, कोई परिणाम नहीं"}], "fields": ["start", "second", "days", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

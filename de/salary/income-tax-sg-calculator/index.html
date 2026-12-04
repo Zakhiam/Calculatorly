@@ -130,20 +130,20 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die Einkommensteuer S$1,110.00 vom Gehalt S$60,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt Einkommensteuer S$1,110.00 vom Gehalt S$60,000.00">
         <div class="seg-a" style="width:1.85%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Einkommensteuer: S$1,110.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Steuerfreier Betrag: 0% bis S$20,000</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Steuerfreier Abschnitt: 0% bis S$20,000</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Bruttogehalt</td><td class="num">S$60,000.00</td></tr>
-            <tr><td>Erste Stufe (0 %)</td><td class="num">S$20,000</td></tr>
+            <tr><td>Erster Abschnitt (0%)</td><td class="num">S$20,000</td></tr>
             <tr><td>Einkommensteuer (Ihr Ergebnis)</td><td class="num">S$1,110.00</td></tr>
             <tr><td>Einkommensteuer pro Monat</td><td class="num">S$92.50</td></tr>
             <tr><td>Effektiver Steuersatz</td><td class="num">1.85%</td></tr>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Gehalt und Steuern“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-sg", "chart": "bar-table", "tests": [{"label": "Einkommensteuer: S$60,000 in 2026", "inputs": {"salary": "60000"}, "expect": "S$1,110.00"}, {"label": "Einkommensteuer: S$120,000 in 2026", "inputs": {"salary": "120000"}, "expect": "S$5,742.00"}, {"label": "Einkommensteuer: S$30,000 in 2026", "inputs": {"salary": "30000"}, "expect": "S$80.00"}, {"label": "Leere Eingabe: das Gehalts-Feld leer gelassen", "inputs": {"salary": ""}, "expect_state": "leer", "expect_text": "Bundesstaat: leer"}, {"label": "Sehr großer Wert: S$999,999,999,999 in 2026", "inputs": {"salary": "999999999999"}, "expect": "S$239,999,954,541.76"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-sg", "chart": "bar-table", "tests": [{"label": "Einkommensteuer: S$60,000 in 2026", "inputs": {"salary": "60000"}, "expect": "S$1,110.00"}, {"label": "Einkommensteuer: S$120,000 in 2026", "inputs": {"salary": "120000"}, "expect": "S$5,742.00"}, {"label": "Einkommensteuer: S$30,000 in 2026", "inputs": {"salary": "30000"}, "expect": "S$80.00"}, {"label": "Leere Eingabe: das Gehalts-Feld leer gelassen", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Bundesstaat: leer"}, {"label": "Sehr großer Wert: S$999,999,999,999 in 2026", "inputs": {"salary": "999999999999"}, "expect": "S$239,999,954,541.76"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

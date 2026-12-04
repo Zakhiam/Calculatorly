@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">36 taon, 4 buwan, 27 araw</div>
-        <div class="result-sentence" id="sentence">Ang iyong edad ay 36 taon, 4 buwan, 27 araw — iyan ay 13,298 araw sa kabuuan.</div>
+        <div class="result-sentence" id="sentence">Ang iyong edad ay 36 taon, 4 buwan, 27 araw — that is 13,298 araw sa kabuuan.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,22 +129,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng edad sa mga taon na 36 sa scale hanggang 100">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng edad sa taon 36 sa scale hanggang 100">
         <div class="seg-a" style="width:36%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Edad: 36 taon, 4 buwan, 27 araw</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Kabuuang mga araw na nabuhay: 13,298</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Kabuuang araw na nabuhay: 13,298</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Edad (ang iyong resulta)</td><td class="num">36 taon, 4 buwan, 27 araw</td></tr>
-            <tr><td>Kabuuang mga buwan</td><td class="num">436</td></tr>
-            <tr><td>Kabuuang mga linggo</td><td class="num">1,899</td></tr>
-            <tr><td>Kabuuang mga araw</td><td class="num">13,298</td></tr>
+            <tr><td>Kabuuang buwan</td><td class="num">436</td></tr>
+            <tr><td>Kabuuang linggo</td><td class="num">1,899</td></tr>
+            <tr><td>Kabuuang araw</td><td class="num">13,298</td></tr>
           </tbody>
         </table>
       </div>
@@ -225,7 +225,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Date and Time hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "edad", "chart": "bar-table", "tests": [{"label": "Edad: ipinanganak 15 Hunyo 1990, sinukat noong 11 Nobyembre 2026", "inputs": {"dob": "1990-06-15", "asof": "2026-11-11"}, "expect": "36 taon, 4 buwan, 27 araw"}, {"label": "Edad: ipinanganak 1 Enero 2000, sinukat noong 11 Nobyembre 2026", "inputs": {"dob": "2000-01-01", "asof": "2026-11-11"}, "expect": "26 taon, 10 buwan, 10 araw"}, {"label": "Edad: ipinanganak 15 Hunyo 1990, sinukat noong 15 Hunyo 2026 (eksaktong kaarawan)", "inputs": {"dob": "1990-06-15", "asof": "2026-06-15"}, "expect": "36 taon, 0 buwan, 0 araw"}, {"label": "Bakanteng input: blangko ang kahon ng petsa ng kapanganakan", "inputs": {"dob": "", "asof": "2026-11-11"}, "expect_state": "bakante", "expect_text": "Estado: blangko"}, {"label": "Petsa ng kapanganakan pagkatapos ng petsa ng pagsukat: ipinanganak 2027, sinukat noong 2026", "inputs": {"dob": "2027-01-01", "asof": "2026-11-11"}, "expect_state": "invalid", "expect_text": "Petsa ng kapanganakan pagkatapos ng petsa ng pagsukat, walang resulta"}], "fields": ["dob", "asof"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "age", "chart": "bar-table", "tests": [{"label": "Edad: ipinanganak 15 Hunyo 1990, sinukat noong 11 Nobyembre 2026", "inputs": {"dob": "1990-06-15", "asof": "2026-11-11"}, "expect": "36 taon, 4 buwan, 27 araw"}, {"label": "Edad: ipinanganak 1 Enero 2000, sinukat noong 11 Nobyembre 2026", "inputs": {"dob": "2000-01-01", "asof": "2026-11-11"}, "expect": "26 taon, 10 buwan, 10 araw"}, {"label": "Edad: ipinanganak 15 Hunyo 1990, sinukat noong 15 Hunyo 2026 (eksaktong kaarawan)", "inputs": {"dob": "1990-06-15", "asof": "2026-06-15"}, "expect": "36 taon, 0 buwan, 0 araw"}, {"label": "Bakanteng input: blangko ang kahon ng petsa ng kapanganakan", "inputs": {"dob": "", "asof": "2026-11-11"}, "expect_state": "empty", "expect_text": "Estado: blangko"}, {"label": "Petsa ng kapanganakan pagkatapos ng petsa ng pagsukat: ipinanganak 2027, sinukat noong 2026", "inputs": {"dob": "2027-01-01", "asof": "2026-11-11"}, "expect_state": "invalid", "expect_text": "Petsa ng kapanganakan pagkatapos ng petsa ng pagsukat, walang resulta"}], "fields": ["dob", "asof"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

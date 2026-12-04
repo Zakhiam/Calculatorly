@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">23:15</div>
-        <div class="result-sentence" id="sentence">07:00に起きるには、90分の睡眠サイクルを5回とると、23:15に寝ます。6回の場合は21:45、4回の場合は00:45に寝ます。</div>
+        <div class="result-sentence" id="sentence">起きるには 07:00 90分の睡眠サイクルを5回とった後、 23:15。6サイクルの場合は 21:45、4サイクルの場合は 00:45.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,15 +134,15 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">最適な就寝時刻（5サイクル、7.5時間）：23:15</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">6サイクル（9時間）：21:45 ｜ 4サイクル（6時間）：00:45</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">最適な就寝時刻（5サイクル、7.5時間）： 23:15</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">6サイクル（9時間）： 21:45  ｜ 4サイクル（6時間）： 00:45</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
             <tr><td>起きる時刻</td><td class="num">07:00</td></tr>
-            <tr><td>寝つくまでの時間（分）</td><td class="num">15</td></tr>
+            <tr><td>寝つくまでの分数</td><td class="num">15</td></tr>
             <tr><td>6サイクル（9時間）の就寝時刻</td><td class="num">21:45</td></tr>
             <tr><td>5サイクル（7.5時間、あなたの結果）の就寝時刻</td><td class="num">23:15</td></tr>
             <tr><td>4サイクル（6時間）の就寝時刻</td><td class="num">00:45</td></tr>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 健康とフィットネスのハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "07:00に起きる、寝つくまで15分", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "06:00に起きる、寝つくまで30分", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "08:30に起きる、寝つくまでの時間なし", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "空の入力：起床時刻が空欄です", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "空", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きな値：寝つくまで999分", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "寝つくまでの時間は0〜120分の間でなければなりません。"}], "fields": ["wake", "fall_asleep"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "07:00に起きる、寝つくまで15分", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "06:00に起きる、寝つくまで30分", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "08:30に起きる、寝つくまでの時間なし", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "空の入力：起床時刻が空欄です", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "empty", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きな値：寝つくまで999分", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "寝つくまでの時間は0〜120分の間でなければなりません。"}], "fields": ["wake", "fall_asleep"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">$187.50</div>
-        <div class="result-sentence" id="sentence">Yhdysvalloissa 5.00 ylityötuntia $37.50 tunnissa (1.5 × $25.00) maksaa $187.50.</div>
+        <div class="result-sentence" id="sentence">Yhdysvalloissa, 5.00 ylityötuntia $37.50 an hour (1.5 × $25.00) maksaa $187.50.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -146,7 +146,7 @@
           <thead><tr><th scope="col">Osa laskustasi</th><th scope="col" class="num">Arvo</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Tuntipalkka</td><td class="num">$25.00</td></tr>
-            <tr><td>Ylityökorko</td><td class="num">$37.50 tunnissa (1.5 × $25.00)</td></tr>
+            <tr><td>Ylityökorko</td><td class="num">$37.50 an hour (1.5 × $25.00)</td></tr>
             <tr><td>Tehdyt tunnit yhteensä</td><td class="num">45.00</td></tr>
             <tr><td>Tavalliset tunnit</td><td class="num">40.00</td></tr>
             <tr><td>Ylityötunnit</td><td class="num">5.00</td></tr>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Palkka ja vero -keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ylityö", "chart": "bar-table", "tests": [{"label": "Yhdysvallat: $25 tunnissa, 45 tuntia", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Australia: $25 tunnissa, 45 tuntia", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "Yhdysvallat: $20 tunnissa, 40 tuntia (ei ylityötä)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Tyhjä syöte: tuntipalkka jätetty tyhjäksi", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "tyhjä", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Erittäin suuri arvo: $999,999,999,999 tunnissa", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["maa", "korko", "tunnit"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "bar-table", "tests": [{"label": "Yhdysvallat: $25 tunnissa, 45 tuntia", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Australia: $25 tunnissa, 45 tuntia", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "Yhdysvallat: $20 tunnissa, 40 tuntia (ei ylityötä)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Tyhjä syöte: tuntipalkka jätetty tyhjäksi", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "empty", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Erittäin suuri arvo: $999,999,999,999 tunnissa", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["country", "rate", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

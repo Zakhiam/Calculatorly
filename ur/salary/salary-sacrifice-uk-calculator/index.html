@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">£2,100.00</div>
-        <div class="result-sentence" id="sentence">£5,000.00 کو قربان کرنے سے ٹیکس اور نیشنل انشورنس میں £2,100.00 کی بچت ہوتی ہے۔ گھر لے جانے کی تنخواہ £42,457.40 میں آتی ہے اور £5,000.00 آپ کی پنشن میں جاتی ہے۔</div>
+        <div class="result-sentence" id="sentence">قربانی دینا £5,000.00 بچاتا ہے £2,100.00 ٹیکس اور نیشنل انشورنس میں؛ خالص تنخواہ گر کر £42,457.40 اور £5,000.00 آپ کی پنشن میں جاتا ہے۔</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,13 +134,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>آپ کا نتیجہ، خاکے میں</h2>
       <p>یہ بار اور ٹیبل آپ کے اوپر ٹائپ کردہ نمبروں سے تیار کیے گئے ہیں۔ ایک نمبر تبدیل کریں اور وہ اس کے ساتھ بدل جاتے ہیں۔</p>
-      <div class="bar" role="img" id="bar" aria-label="قربانی کی رقم میں سے بچت کو ظاہر کرنے والا بار">
+      <div class="bar" role="img" id="bar" aria-label="قربان کی گئی رقم میں سے بچت کو ظاہر کرنے والا بار">
         <div class="seg-a" style="width:42%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">ٹیکس اور قومی بیمہ بچایا گیا: £2,100.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">قُربانی: £5,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">ٹیکس اور نیشنل انشورنس کی بچت: £2,100.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">قربانی: £5,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -151,7 +151,7 @@
             <tr><td>انکم ٹیکس کے بعد</td><td class="num">£9,432.00</td></tr>
             <tr><td>نیشنل انشورنس کے بعد</td><td class="num">£3,110.60</td></tr>
             <tr><td>کل محفوظ شدہ (آپ کا نتیجہ)</td><td class="num">£2,100.00</td></tr>
-            <tr><td>گھر لے جانے کے بعد تنخواہ</td><td class="num">£42,457.40</td></tr>
+            <tr><td>خالص تنخواہ بعد</td><td class="num">£42,457.40</td></tr>
             <tr><td>پنشن میں رقم</td><td class="num">£5,000.00</td></tr>
           </tbody>
         </table>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، تنخواہ اور ٹیکس کے مرکز میں، مشترکہ ٹیمپلیٹ سے بنایا گیا ہے جس میں کوئی لائبریری اور کوئی سرور نہیں ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "تنخواہ-قربانی-یو", "chart": "بار ٹیبل", "tests": [{"label": "£60,000 تنخواہ، £5,000 قربان کی گئی", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "£40,000 تنخواہ، £4,000 قربان کی گئی", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "£30,000 تنخواہ، £2,000 قربان کی گئی", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "خالی ان پٹ: تنخواہ خالی رہ گئی۔", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "خالی", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑی قیمت: £999,999,999,999 تنخواہ", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["تنخواہ", "قربانی"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-uk", "chart": "بار ٹیبل", "tests": [{"label": "£60,000 تنخواہ، £5,000 قربان کی گئی", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "£40,000 تنخواہ، £4,000 قربان کی گئی", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "£30,000 تنخواہ، £2,000 قربان کی گئی", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "خالی ان پٹ: تنخواہ خالی رہ گئی۔", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "empty", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑی قیمت: £999,999,999,999 تنخواہ", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

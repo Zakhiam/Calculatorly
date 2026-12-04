@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">$187.50</div>
-        <div class="result-sentence" id="sentence">Nos EUA, 5.00 horas extraordinárias a $37.50 por hora (1.5 × $25.00) pagam $187.50.</div>
+        <div class="result-sentence" id="sentence">Nos EUA, 5.00 horas extraordinárias a $37.50 an hour (1.5 × $25.00) pagam $187.50.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>O seu resultado, desenhado</h2>
       <p>Esta barra e tabela são desenhadas a partir dos números que introduziu acima. Mude um número e elas mudam com ele.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra a mostrar as horas extraordinárias das horas trabalhadas">
+      <div class="bar" role="img" id="bar" aria-label="Barra a mostrar as horas extraordinárias do total de horas trabalhadas">
         <div class="seg-a" style="width:11.11%"></div>
         <div class="seg-b"></div>
       </div>
@@ -146,7 +146,7 @@
           <thead><tr><th scope="col">Parte da sua conta</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Taxa horária</td><td class="num">$25.00</td></tr>
-            <tr><td>Taxa de horas extraordinárias</td><td class="num">$37.50 por hora (1.5 × $25.00)</td></tr>
+            <tr><td>Taxa de horas extraordinárias</td><td class="num">$37.50 an hour (1.5 × $25.00)</td></tr>
             <tr><td>Horas totais trabalhadas</td><td class="num">45.00</td></tr>
             <tr><td>Horas normais</td><td class="num">40.00</td></tr>
             <tr><td>Horas extraordinárias</td><td class="num">5.00</td></tr>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Salário e Impostos, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "bar-table", "tests": [{"label": "EUA: $25 por hora, 45 horas", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Austrália: $25 por hora, 45 horas", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "EUA: $20 por hora, 40 horas (sem horas extraordinárias)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Entrada vazia: taxa horária deixada em branco", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "vazio", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Valor muito grande: $999,999,999,999 por hora", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["país", "rate", "horas"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "bar-table", "tests": [{"label": "EUA: $25 por hora, 45 horas", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Austrália: $25 por hora, 45 horas", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "EUA: $20 por hora, 40 horas (sem horas extraordinárias)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Entrada vazia: taxa horária deixada em branco", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "empty", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Valor muito grande: $999,999,999,999 por hora", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["country", "rate", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">5.12%</div>
-        <div class="result-sentence" id="sentence">Den årlige ydelse (APY) er 5.12% for en nominel sats på 5.00% om året med rentetilskrivning 12 gange om året.</div>
+        <div class="result-sentence" id="sentence">Det årlige afkast (APY) er 5.12% for en nominel sats på 5.00% om året med rentetilskrivning 12 gange om året.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,12 +129,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Dit resultat, tegnet</h2>
       <p>Denne søjle og tabel er tegnet ud fra de tal, du skrev ovenfor. Ændr et tal, og de ændrer sig med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Søjle, der viser det årlige afkast 5.12 %">
+      <div class="bar" role="img" id="bar" aria-label="Søjle, der viser det årlige afkast 5.12%">
         <div class="seg-a" style="width:5.12%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">APY: 5.12 %</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">APY: 5.12%</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Nominel sats: 5.00%</span></span>
       </div>
       <div class="table-scroll">
@@ -142,7 +142,7 @@
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Nominel årlig sats</td><td class="num">5.00%</td></tr>
-            <tr><td>Gange med rentetilskrivning om året</td><td class="num">12</td></tr>
+            <tr><td>Gange rentetilskrivning om året</td><td class="num">12</td></tr>
             <tr><td>Årligt afkast, APY (dit resultat)</td><td class="num">5.12%</td></tr>
             <tr><td>Hvad 100 vokser til på ét år</td><td class="num">105.12</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Penge-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "interest-rate-apy", "chart": "bar-table", "tests": [{"label": "APY'en for en nominel rente på 5 % med månedlig rentetilskrivning", "inputs": {"rate": "5", "times": "12"}, "expect": "5.12%"}, {"label": "APY'en for en nominel rente på 6 % med rentetilskrivning fire gange om året", "inputs": {"rate": "6", "times": "4"}, "expect": "6.14%"}, {"label": "APY'en for en nominel rente på 10 % med rentetilskrivning én gang om året er 10 %", "inputs": {"rate": "10", "times": "1"}, "expect": "10.00%"}, {"label": "Tomt input: satsfeltet efterladt tomt", "inputs": {"rate": "", "times": "12"}, "expect_state": "tom", "expect_text": "Stat: tom"}, {"label": "Meget stor værdi: APY for en nominel sats på 100% med månedlig rentetilskrivning", "inputs": {"rate": "100", "times": "12"}, "expect": "161.30%"}], "fields": ["sats", "gange"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "interest-rate-apy", "chart": "bar-table", "tests": [{"label": "APY'en for en nominel rente på 5 % med månedlig rentetilskrivning", "inputs": {"rate": "5", "times": "12"}, "expect": "5.12%"}, {"label": "APY'en for en nominel rente på 6 % med rentetilskrivning fire gange om året", "inputs": {"rate": "6", "times": "4"}, "expect": "6.14%"}, {"label": "APY'en for en nominel rente på 10 % med rentetilskrivning én gang om året er 10 %", "inputs": {"rate": "10", "times": "1"}, "expect": "10.00%"}, {"label": "Tomt input: satsfeltet efterladt tomt", "inputs": {"rate": "", "times": "12"}, "expect_state": "empty", "expect_text": "Stat: tom"}, {"label": "Meget stor værdi: APY for en nominel sats på 100% med månedlig rentetilskrivning", "inputs": {"rate": "100", "times": "12"}, "expect": "161.30%"}], "fields": ["rate", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

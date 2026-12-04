@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">C$56,677.45</div>
-        <div class="result-sentence" id="sentence">Tu sueldo neto es C$56,677.45 al año (C$4,723.12 al mes) de un salario de C$70,000.00 tras el impuesto federal sobre la renta, el CPP y el EI. El impuesto provincial no está incluido, y Quebec no está cubierto.</div>
+        <div class="result-sentence" id="sentence">Tu sueldo neto es C$56,677.45 al año (C$4,723.12 al mes) con un salario de C$70,000.00 después del impuesto federal sobre la renta, el CPP y el EI. No se incluye el impuesto provincial, y Quebec no está cubierto.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de salario e impuestos, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "take-home-pay-ca", "chart": "bar-table", "tests": [{"label": "Sueldo neto: C$70,000 en 2026", "inputs": {"salary": "70000"}, "expect": "C$56,677.45"}, {"label": "Sueldo neto: C$40,000 en 2026", "inputs": {"salary": "40000"}, "expect": "C$33,879.53"}, {"label": "Sueldo neto: C$150,000 en 2026 (CPP y EI en sus topes)", "inputs": {"salary": "150000"}, "expect": "C$117,775.23"}, {"label": "Entrada vacía: la casilla de salario en blanco", "inputs": {"salary": ""}, "expect_state": "vacío", "expect_text": "Estado: vacío"}, {"label": "Valor muy grande: C$999,999,999,999 en 2026", "inputs": {"salary": "999999999999"}, "expect": "C$670,000,022,329.82"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-ca", "chart": "bar-table", "tests": [{"label": "Sueldo neto: C$70,000 en 2026", "inputs": {"salary": "70000"}, "expect": "C$56,677.45"}, {"label": "Sueldo neto: C$40,000 en 2026", "inputs": {"salary": "40000"}, "expect": "C$33,879.53"}, {"label": "Sueldo neto: C$150,000 en 2026 (CPP y EI en sus topes)", "inputs": {"salary": "150000"}, "expect": "C$117,775.23"}, {"label": "Entrada vacía: la casilla de salario en blanco", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Estado: vacío"}, {"label": "Valor muy grande: C$999,999,999,999 en 2026", "inputs": {"salary": "999999999999"}, "expect": "C$670,000,022,329.82"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

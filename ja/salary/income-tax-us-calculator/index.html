@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">$5,020.00</div>
-        <div class="result-sentence" id="sentence">連邦所得税は、年収$60,000.00に対して年$5,020.00で、$16,100.00の標準控除の後です。州税とFICAは含まれていません。</div>
+        <div class="result-sentence" id="sentence">連邦所得税は $5,020.00 年間の給与 $60,000.00、後で $16,100.00 標準控除。州税とFICAは含まれていません。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,23 +134,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：給与$60,000.00のうち連邦所得税$5,020.00">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：連邦所得税 $5,020.00 給与から $60,000.00">
         <div class="seg-a" style="width:8.37%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">連邦所得税：$5,020.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">課税所得：$43,900.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">連邦所得税： $5,020.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">課税所得： $43,900.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>総支給額</td><td class="num">$60,000.00</td></tr>
+            <tr><td>総給与</td><td class="num">$60,000.00</td></tr>
             <tr><td>標準控除</td><td class="num">−$16,100.00</td></tr>
             <tr><td>課税所得</td><td class="num">$43,900.00</td></tr>
             <tr><td>連邦所得税（あなたの結果）</td><td class="num">$5,020.00</td></tr>
-            <tr><td>1か月の連邦税</td><td class="num">$418.33</td></tr>
+            <tr><td>月あたりの連邦税</td><td class="num">$418.33</td></tr>
             <tr><td>実効税率</td><td class="num">8.37%</td></tr>
           </tbody>
         </table>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 給与と税金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "連邦税：2026年に$60,000で独身申告", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "連邦税：2026年に$30,000で独身申告", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "連邦税：2026年に$100,000で夫婦合算申告", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "空の入力：給与の欄が空欄です", "inputs": {"salary": "", "status": "single"}, "expect_state": "空", "expect_text": "州：空欄"}, {"label": "非常に大きな値：2026年の$999,999,999,999での単身申告者", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["salary", "status"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "連邦税：2026年に$60,000で独身申告", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "連邦税：2026年に$30,000で独身申告", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "連邦税：2026年に$100,000で夫婦合算申告", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "空の入力：給与の欄が空欄です", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "州：空欄"}, {"label": "非常に大きな値：2026年の$999,999,999,999での単身申告者", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

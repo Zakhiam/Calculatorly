@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">25.00</div>
-        <div class="result-sentence" id="sentence">Din timeløn er 25.00 for en årsløn på 52,000.00 ved 40 timer om ugen i 52 uger om året, i din egen valuta.</div>
+        <div class="result-sentence" id="sentence">Din timeløn er 25.00 for en årsløn på 52,000.00 til 40 timer om ugen i 52 uger om året, i din egen valuta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -146,7 +146,7 @@
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Årsløn</td><td class="num">52,000.00</td></tr>
-            <tr><td>Timer pr. uge</td><td class="num">40</td></tr>
+            <tr><td>Timer om ugen</td><td class="num">40</td></tr>
             <tr><td>Uger om året</td><td class="num">52</td></tr>
             <tr><td>Timer om året</td><td class="num">2,080</td></tr>
             <tr><td>Timeløn (dit resultat)</td><td class="num">25.00</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Løn og skat-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "bar-table", "tests": [{"label": "Timeløn: 52,000 om året, 40 timer om ugen, 52 uger", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "Timeløn: 60,000 om året, 37.5 timer om ugen, 52 uger", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "Timeløn: 30,000 om året, 20 timer om ugen, 48 uger", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "Tomt input: lønfeltet efterladt tomt", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "tom", "expect_text": "Stat: tom"}, {"label": "Nul timer: 52,000 om året ved 0 timer om ugen", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "ugyldig", "expect_text": "Timer kan ikke være nul, intet resultat"}], "fields": ["løn", "timer", "uger"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "bar-table", "tests": [{"label": "Timeløn: 52,000 om året, 40 timer om ugen, 52 uger", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "Timeløn: 60,000 om året, 37.5 timer om ugen, 52 uger", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "Timeløn: 30,000 om året, 20 timer om ugen, 48 uger", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "Tomt input: lønfeltet efterladt tomt", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "empty", "expect_text": "Stat: tom"}, {"label": "Nul timer: 52,000 om året ved 0 timer om ugen", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "invalid", "expect_text": "Timer kan ikke være nul, intet resultat"}], "fields": ["salary", "hours", "weeks"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

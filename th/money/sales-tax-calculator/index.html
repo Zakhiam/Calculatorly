@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">108.00</div>
-        <div class="result-sentence" id="sentence">ยอดรวมที่ต้องจ่ายคือ 108.00: ราคา 100.00 บวกภาษีการขาย 8.00 ที่ 8.00% ในสกุลเงินของคุณเอง</div>
+        <div class="result-sentence" id="sentence">ยอดรวมที่ต้องจ่ายคือ 108.00: ราคาของ 100.00 คะแนน8.00 ที่ 8.00%, ในสกุลเงินของคุณเอง</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,12 +129,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>ผลลัพธ์ของคุณ วาดไว้</h2>
       <p>แถบและตารางนี้วาดจากตัวเลขที่คุณกรอกด้านบน เปลี่ยนตัวเลขแล้วมันจะเปลี่ยนตาม</p>
-      <div class="bar" role="img" id="bar" aria-label="แถบแสดงภาษีขาย 8.00 จากยอดรวม 108.00">
+      <div class="bar" role="img" id="bar" aria-label="แถบแสดงภาษีการขาย 8.00 จากยอดรวมที่จ่าย 108.00">
         <div class="seg-a" style="width:7.41%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">ภาษีขาย: 8.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">ภาษีการขาย: 8.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">ราคาก่อนภาษี: 100.00</span></span>
       </div>
       <div class="table-scroll">
@@ -142,8 +142,8 @@
           <thead><tr><th scope="col">ส่วนของผลรวมของคุณ</th><th scope="col" class="num">มูลค่า</th></tr></thead>
           <tbody id="break-body">
             <tr><td>ราคาก่อนภาษี</td><td class="num">100.00</td></tr>
-            <tr><td>อัตราภาษีขาย</td><td class="num">8.00%</td></tr>
-            <tr><td>ภาษีขาย</td><td class="num">8.00</td></tr>
+            <tr><td>อัตราภาษีการขาย</td><td class="num">8.00%</td></tr>
+            <tr><td>ภาษีการขาย</td><td class="num">8.00</td></tr>
             <tr><td>ยอดรวมที่ต้องจ่าย (ผลลัพธ์ของคุณ)</td><td class="num">108.00</td></tr>
           </tbody>
         </table>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมการเงิน สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "ภาษีขาย: 8% ของ 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "ภาษีขาย: 20% ของ 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "ไม่มีภาษี: 0% ของ 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "ข้อมูลว่าง: ช่องราคาปล่อยว่างไว้", "inputs": {"price": "", "rate": "8"}, "expect_state": "ว่างเปล่า", "expect_text": "รัฐ: ว่าง"}, {"label": "อัตราเกิน 100%: 150% ของ 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "อัตราเกิน 100% ไม่มีผลลัพธ์"}], "fields": ["ราคา", "อัตรา"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "ภาษีขาย: 8% ของ 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "ภาษีขาย: 20% ของ 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "ไม่มีภาษี: 0% ของ 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "ข้อมูลว่าง: ช่องราคาปล่อยว่างไว้", "inputs": {"price": "", "rate": "8"}, "expect_state": "empty", "expect_text": "รัฐ: ว่าง"}, {"label": "อัตราเกิน 100%: 150% ของ 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "อัตราเกิน 100% ไม่มีผลลัพธ์"}], "fields": ["price", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

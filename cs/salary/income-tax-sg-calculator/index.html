@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">S$1,110.00</div>
-        <div class="result-sentence" id="sentence">Vaše daň z příjmu je S$1,110.00 ročně z mzdy S$60,000.00, spočítaná z vašeho zdanitelného příjmu (mzda minus CPF).</div>
+        <div class="result-sentence" id="sentence">Vaše daň z příjmu je S$1,110.00 ročně při platu ve výši S$60,000.00, vypočteno z vašeho zdanitelného příjmu (plat minus CPF). Nejsou uplatněny žádné další úlevy.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,19 +130,19 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující daň z příjmu S$1,110.00 z platu S$60,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující daň z příjmu S$1,110.00 z platu S$60,000.00">
         <div class="seg-a" style="width:1.85%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Daň z příjmu: S$1,110.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Nezdanitelné pásmo: 0% do S$20,000</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Pásmo osvobozené od daně: 0% do S$20,000</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Hrubá mzda</td><td class="num">S$60,000.00</td></tr>
+            <tr><td>Hrubý plat</td><td class="num">S$60,000.00</td></tr>
             <tr><td>První pásmo (0%)</td><td class="num">S$20,000</td></tr>
             <tr><td>Daň z příjmu (váš výsledek)</td><td class="num">S$1,110.00</td></tr>
             <tr><td>Daň z příjmu měsíčně</td><td class="num">S$92.50</td></tr>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Mzda a daně, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-sg", "chart": "bar-table", "tests": [{"label": "Daň z příjmu: S$60,000 v roce 2026", "inputs": {"salary": "60000"}, "expect": "S$1,110.00"}, {"label": "Daň z příjmu: S$120,000 v roce 2026", "inputs": {"salary": "120000"}, "expect": "S$5,742.00"}, {"label": "Daň z příjmu: S$30,000 v roce 2026", "inputs": {"salary": "30000"}, "expect": "S$80.00"}, {"label": "Prázdný vstup: políčko se mzdou nevyplněno", "inputs": {"salary": ""}, "expect_state": "prázdné", "expect_text": "Stát: prázdný"}, {"label": "Velmi velká hodnota: S$999,999,999,999 v 2026", "inputs": {"salary": "999999999999"}, "expect": "S$239,999,954,541.76"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-sg", "chart": "bar-table", "tests": [{"label": "Daň z příjmu: S$60,000 v roce 2026", "inputs": {"salary": "60000"}, "expect": "S$1,110.00"}, {"label": "Daň z příjmu: S$120,000 v roce 2026", "inputs": {"salary": "120000"}, "expect": "S$5,742.00"}, {"label": "Daň z příjmu: S$30,000 v roce 2026", "inputs": {"salary": "30000"}, "expect": "S$80.00"}, {"label": "Prázdný vstup: políčko se mzdou nevyplněno", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Stát: prázdný"}, {"label": "Velmi velká hodnota: S$999,999,999,999 v 2026", "inputs": {"salary": "999999999999"}, "expect": "S$239,999,954,541.76"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

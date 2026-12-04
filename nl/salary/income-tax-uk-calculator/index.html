@@ -146,7 +146,7 @@
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Bruto salaris</td><td class="num">£35,000.00</td></tr>
+            <tr><td>Brutosalaris</td><td class="num">£35,000.00</td></tr>
             <tr><td>Persoonlijke belastingvrije som</td><td class="num">−£12,570.00</td></tr>
             <tr><td>Belastbaar inkomen</td><td class="num">£22,430.00</td></tr>
             <tr><td>Inkomstenbelasting (uw resultaat)</td><td class="num">£4,486.00</td></tr>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Salaris en Belastingen, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "inkomstenbelasting-uk", "chart": "bar-tafel", "tests": [{"label": "Inkomstenbelasting: £35,000 in 2026/27,-code 1257L", "inputs": {"salary": "35000", "code": "1257"}, "expect": "£4,486.00"}, {"label": "Inkomstenbelasting: £60,000 in 2026/27,-code 1257L", "inputs": {"salary": "60000", "code": "1257"}, "expect": "£11,432.00"}, {"label": "Inkomstenbelasting: £20,000 in 2026/27,-code 1257L", "inputs": {"salary": "20000", "code": "1257"}, "expect": "£1,486.00"}, {"label": "Lege invoer: het salarisvak is leeg gelaten", "inputs": {"salary": "", "code": "1257"}, "expect_state": "leeg", "expect_text": "Staat: leeg"}, {"label": "Inkomstenbelasting: £120,000 in 2026/27, code 1257L (toeslag verlaagd)", "inputs": {"salary": "120000", "code": "1257"}, "expect": "£39,432.00"}], "fields": ["salaris", "code"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-uk", "chart": "bar-tafel", "tests": [{"label": "Inkomstenbelasting: £35,000 in 2026/27,-code 1257L", "inputs": {"salary": "35000", "code": "1257"}, "expect": "£4,486.00"}, {"label": "Inkomstenbelasting: £60,000 in 2026/27,-code 1257L", "inputs": {"salary": "60000", "code": "1257"}, "expect": "£11,432.00"}, {"label": "Inkomstenbelasting: £20,000 in 2026/27,-code 1257L", "inputs": {"salary": "20000", "code": "1257"}, "expect": "£1,486.00"}, {"label": "Lege invoer: het salarisvak is leeg gelaten", "inputs": {"salary": "", "code": "1257"}, "expect_state": "empty", "expect_text": "Staat: leeg"}, {"label": "Inkomstenbelasting: £120,000 in 2026/27, code 1257L (toeslag verlaagd)", "inputs": {"salary": "120000", "code": "1257"}, "expect": "£39,432.00"}], "fields": ["salary", "code"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

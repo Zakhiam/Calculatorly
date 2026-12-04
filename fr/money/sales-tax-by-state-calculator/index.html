@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">$7.25</div>
-        <div class="result-sentence" id="sentence">Sur un achat de $100.00 en Californie, la taxe de vente de base est de $7.25, donc le total est de $107.25. La taxe de comté et de ville peut ajouter plus.</div>
+        <div class="result-sentence" id="sentence">Sur un $100.00 achat en California la taxe de vente de base est $7.25, donc le total est $107.25. Les taxes de comté et de ville peuvent ajouter davantage.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,7 +142,7 @@
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Prix avant taxe</td><td class="num">$100.00</td></tr>
-            <tr><td>Taux de base en Californie</td><td class="num">7.250%</td></tr>
+            <tr><td>Taux de base en California</td><td class="num">7.250%</td></tr>
             <tr><td>Taxe de vente de base (votre résultat)</td><td class="num">$7.25</td></tr>
             <tr><td>Total à payer</td><td class="num">$107.25</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Argent, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "$100 en Californie (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 au Texas (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 en Oregon (sans taxe de vente)", "inputs": {"price": "100", "state": "ou"}, "expect": "$0.00"}, {"label": "$100 en Ontario, Canada (13%)", "inputs": {"price": "100", "state": "sur"}, "expect": "$13.00"}, {"label": "Saisie vide : prix laissé vide", "inputs": {"price": "", "state": "ca"}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}], "fields": ["prix", "state"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "$100 en Californie (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 au Texas (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 en Oregon (sans taxe de vente)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "$100 en Ontario, Canada (13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "Saisie vide : prix laissé vide", "inputs": {"price": "", "state": "ca"}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}], "fields": ["price", "state"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

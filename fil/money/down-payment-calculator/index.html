@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">$60,000.00</div>
-        <div class="result-sentence" id="sentence">Ang Deposit na $60,000.00 sa bahay na $300,000.00 ay nag-iiwan ng pautang na $240,000.00.</div>
+        <div class="result-sentence" id="sentence">Deposito $60,000.00 sa isang $300,000.00 bahay ay nag-iiwan ng loan na $240,000.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,25 +129,25 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng deposit na $60,000.00 sa presyo ng bahay na $300,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng deposito $60,000.00 mula sa presyo ng bahay $300,000.00">
         <div class="seg-a" style="width:20%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Deposit: $60,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Pautang na natitira para hiramin: $240,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Deposito: $60,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Loan na natitira pang hiramin: $240,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Presyo ng bahay</td><td class="num">$300,000.00</td></tr>
-            <tr><td>Deposit percent</td><td class="num">20.00%</td></tr>
-            <tr><td>Deposit (ang iyong resulta)</td><td class="num">$60,000.00</td></tr>
-            <tr><td>Pautang na natitira para hiramin</td><td class="num">$240,000.00</td></tr>
-            <tr><td>Deposit sa 5%</td><td class="num">$15,000.00</td></tr>
-            <tr><td>Deposit sa 10%</td><td class="num">$30,000.00</td></tr>
-            <tr><td>Deposit sa 20%</td><td class="num">$60,000.00</td></tr>
+            <tr><td>Porsyento ng deposito</td><td class="num">20.00%</td></tr>
+            <tr><td>Deposito (ang iyong resulta)</td><td class="num">$60,000.00</td></tr>
+            <tr><td>Loan na natitira pang hiramin</td><td class="num">$240,000.00</td></tr>
+            <tr><td>Deposito sa 5%</td><td class="num">$15,000.00</td></tr>
+            <tr><td>Deposito sa 10%</td><td class="num">$30,000.00</td></tr>
+            <tr><td>Deposito sa 20%</td><td class="num">$60,000.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Money hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "down-payment", "chart": "bar", "tests": [{"label": "20% deposit sa bahay na $300,000", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "10% deposit sa bahay na $450,000", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "5% deposit sa bahay na $250,000", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "Bakanteng input: blangko ang kahon ng presyo ng bahay", "inputs": {"price": "", "percent": "20"}, "expect_state": "bakante", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking presyo: $999,999,999,999 sa 20%", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["price", "percent"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "down-payment", "chart": "bar", "tests": [{"label": "20% deposit sa bahay na $300,000", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "10% deposit sa bahay na $450,000", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "5% deposit sa bahay na $250,000", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "Bakanteng input: blangko ang kahon ng presyo ng bahay", "inputs": {"price": "", "percent": "20"}, "expect_state": "empty", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking presyo: $999,999,999,999 sa 20%", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["price", "percent"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

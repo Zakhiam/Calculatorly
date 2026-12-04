@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">108.00</div>
-        <div class="result-sentence" id="sentence">Celková částka k zaplacení je 108.00: cena 100.00 plus daň z prodeje 8.00 při 8.00%, ve vaší vlastní měně.</div>
+        <div class="result-sentence" id="sentence">Celkem k zaplacení je 108.00: cena 100.00 plus daň z prodeje ve výši 8.00 v 8.00%, ve vaší vlastní měně.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující daň z prodeje 8.00 z celku 108.00">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující daň z prodeje 8.00 z celku 108.00">
         <div class="seg-a" style="width:7.41%"></div>
         <div class="seg-b"></div>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Peníze, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Daň z prodeje: 8% ze 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Daň z prodeje: 20% z 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Žádná daň: 0% z 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Prázdný vstup: políčko s cenou nevyplněno", "inputs": {"price": "", "rate": "8"}, "expect_state": "prázdné", "expect_text": "Stát: prázdný"}, {"label": "Sazba nad 100%: 150% ze 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "neplatný", "expect_text": "Sazba nad 100%, žádný výsledek"}], "fields": ["price", "rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Daň z prodeje: 8% ze 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Daň z prodeje: 20% z 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Žádná daň: 0% z 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Prázdný vstup: políčko s cenou nevyplněno", "inputs": {"price": "", "rate": "8"}, "expect_state": "empty", "expect_text": "Stát: prázdný"}, {"label": "Sazba nad 100%: 150% ze 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "Sazba nad 100%, žádný výsledek"}], "fields": ["price", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

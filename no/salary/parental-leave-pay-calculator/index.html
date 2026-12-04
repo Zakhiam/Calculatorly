@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">$13,846.15</div>
-        <div class="result-sentence" id="sentence">Ukentlig lønn $1,153.85 for 12.00 uker ved 100.00% gir $13,846.15 for permisjonen.</div>
+        <div class="result-sentence" id="sentence">Ukentlig lønn $1,153.85 for 12.00 uker kl 100.00% gir $13,846.15 for permisjonen.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Søyle som viser permisjonslønnen ut av årslønnen">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser permisjonslønn ut av årslønnen">
         <div class="seg-a" style="width:23.08%"></div>
         <div class="seg-b"></div>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i lønns- og skattehuben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "foreldrepermisjon", "chart": "bar-bord", "tests": [{"label": "$60,000 lønn, 12 uker på 100 %", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "$52,000 lønn, 10 uker på 50 %", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "$78,000 lønn, 26 uker på 80 %", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "Tomt inndata: uker igjen tomt", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Betalingssats over 100 %", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "periode", "expect_text": "Lønnssatsen kan ikke være mer enn 100 %."}], "fields": ["lønn", "uker", "lønnssats"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "bar-bord", "tests": [{"label": "$60,000 lønn, 12 uker på 100 %", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "$52,000 lønn, 10 uker på 50 %", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "$78,000 lønn, 26 uker på 80 %", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "Tomt inndata: uker igjen tomt", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Betalingssats over 100 %", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "range", "expect_text": "Lønnssatsen kan ikke være mer enn 100 %."}], "fields": ["salary", "weeks", "pay_rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

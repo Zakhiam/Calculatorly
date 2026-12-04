@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">12.50 دن</div>
-        <div class="result-sentence" id="sentence">260.00 کام کے دنوں کے 130.00 کے ساتھ، آپ نے اپنے 25.00- دن کے الاؤنس کے 12.50 دن حاصل کر لیے ہیں۔</div>
+        <div class="result-sentence" id="sentence">کے ساتھ 130.00 کی 260.00 کام کے دن ہو گئے، آپ نے کمایا 12.50 آپ کے دن 25.00- دن کا الاؤنس۔</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -139,14 +139,14 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">کمائے گئے دن: 12.50</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">کمانے میں ابھی دن باقی ہیں: 12.50</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">کمانے کے باقی دن: 12.50</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">آپ کی رقم کا حصہ</th><th scope="col" class="num">قدر</th></tr></thead>
           <tbody id="break-body">
             <tr><td>سالانہ الاؤنس</td><td class="num">25.00 دن</td></tr>
-            <tr><td>کیے گئے کام کے دن</td><td class="num">130.00</td></tr>
+            <tr><td>کام کے دن ہو گئے۔</td><td class="num">130.00</td></tr>
             <tr><td>سال میں کام کے دن</td><td class="num">260.00</td></tr>
             <tr><td>کمائے گئے دن (آپ کا نتیجہ)</td><td class="num">12.50 دن</td></tr>
             <tr><td>کمانے میں ابھی دن باقی ہیں۔</td><td class="num">12.50 دن</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، تنخواہ اور ٹیکس کے مرکز میں، مشترکہ ٹیمپلیٹ سے بنایا گیا ہے جس میں کوئی لائبریری اور کوئی سرور نہیں ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "بار ٹیبل", "tests": [{"label": "25 دن، 260 دنوں میں سے 130 ہو گئے۔", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 دن"}, {"label": "20 دن، 260 دنوں میں سے 65 ہو گئے۔", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 دن"}, {"label": "28 دن، پورا سال ہو گیا۔", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 دن"}, {"label": "خالی ان پٹ: الاؤنس خالی چھوڑ دیا گیا۔", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "خالی", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "سال کے مقابلے میں زیادہ دن کام کیا۔", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "رینج", "expect_text": "کام کیے گئے دن سال میں کام کے دنوں سے زیادہ نہیں ہو سکتے۔"}], "fields": ["الاؤنس", "کام کیا گیا", "year_days"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "بار ٹیبل", "tests": [{"label": "25 دن، 260 دنوں میں سے 130 ہو گئے۔", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 دن"}, {"label": "20 دن، 260 دنوں میں سے 65 ہو گئے۔", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 دن"}, {"label": "28 دن، پورا سال ہو گیا۔", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 دن"}, {"label": "خالی ان پٹ: الاؤنس خالی چھوڑ دیا گیا۔", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "سال کے مقابلے میں زیادہ دن کام کیا۔", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "کام کیے گئے دن سال میں کام کے دنوں سے زیادہ نہیں ہو سکتے۔"}], "fields": ["allowance", "worked", "year_days"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

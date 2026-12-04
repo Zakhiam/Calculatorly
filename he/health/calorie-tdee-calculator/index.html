@@ -141,21 +141,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג 2,556 קלוריות יומיות בסולם של 4,000">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג קלוריות יומיות 2,556 בסולם עד 4,000">
         <div class="seg-a" style="width:63.9%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">קלוריות יומיות (TDEE): 2,556</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">כוויה במנוחה (BMR): 1,649</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">שריפת מנוחה (BMR): 1,649</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>צריבה במנוחה (BMR)</td><td class="num">1,649 קלוריות ביום</td></tr>
-            <tr><td>גורם פעילות</td><td class="num">1.55</td></tr>
-            <tr><td>קלוריות יומיות, TDEE (התוצאה שלך)</td><td class="num">2,556 קלוריות ביום</td></tr>
+            <tr><td>שריפת מנוחה (BMR)</td><td class="num">1,649 קלוריות ביום</td></tr>
+            <tr><td>מקדם פעילות</td><td class="num">1.55</td></tr>
+            <tr><td>קלוריות יומיות, TDEE (התוצאה שלכם)</td><td class="num">2,556 קלוריות ביום</td></tr>
             <tr><td>כדי לרדת כחצי קילוגרם בשבוע</td><td class="num">2,056 קלוריות ביום</td></tr>
             <tr><td>כדי לעלות במשקל לאט</td><td class="num">3,056 קלוריות ביום</td></tr>
           </tbody>
@@ -198,6 +198,7 @@
         <li><a href="../../guides/bmr-tdee-guide/">למד כיצד: מדריך BMR ו-TDEE: שריפת מנוחה וקלוריות יומיות<span class="d">למד כיצד מעובדים שריפת מנוחה וצורך קלוריות יומי, וכיצד פעילות משנה את התשובה.</span><span class="u mono">calculatorly.online/guides/bmr-tdee-guide/</span></a></li>
         <li><a href="/he/health/bmr-calculator/">מחשבון BMR<span class="d">חשבו את שיעור חילוף החומרים הבסיסי שלכם, הקלוריות שאתם שורפים במנוחה.</span><span class="u mono">calculatorly.online/health/bmr-calculator/</span></a></li>
         <li><a href="/he/health/bmi-calculator/">מחשבון BMI<span class="d">חשבו את מדד מסת הגוף שלכם מגובה ומשקל.</span><span class="u mono">calculatorly.online/health/bmi-calculator/</span></a></li>
+        <li><a href="/he/health/metabolic-age-calculator/">מחשבון גיל מטבולי<span class="d">הגיל שהשריפה במנוחה שלכם מתאימה לו, עם או בלי שומן גוף.</span><span class="u mono">calculatorly.online/health/metabolic-age-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -238,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז הבריאות והכושר, שנבנה מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "קלוריות-tdee", "chart": "בר-שולחן", "tests": [{"label": "TDEE: גבר, 30 שנים, 70 ק\"ג, 175 ס\"מ, פעיל בינוני", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "זכר", "activity": "1.55"}, "expect": "2,556"}, {"label": "TDEE: אישה, 25 שנים, 60 ק\"ג, 165 ס\"מ, פעילה קלה", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "נקבה", "activity": "1.375"}, "expect": "1,850"}, {"label": "TDEE: גבר, 45 שנים, 90 ק\"ג, 180 ס\"מ, בישיבה", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "זכר", "activity": "1.2"}, "expect": "2,166"}, {"label": "קלט ריק: תיבת המשקל נותרה ריקה", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "זכר", "activity": "1.55"}, "expect_state": "ריק", "expect_text": "מצב: ריק"}, {"label": "מחוץ לטווח: גיל 5 שנים", "inputs": {"weight": "70", "height": "175", "age": "5", "sex": "זכר", "activity": "1.55"}, "expect_state": "לא בתוקף", "expect_text": "גיל מחוץ לטווח, אין תוצאה"}], "fields": ["weight", "גובה", "גיל", "מין", "פעילות"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "calorie-tdee", "chart": "בר-שולחן", "tests": [{"label": "TDEE: גבר, 30 שנים, 70 ק\"ג, 175 ס\"מ, פעיל בינוני", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect": "2,556"}, {"label": "TDEE: אישה, 25 שנים, 60 ק\"ג, 165 ס\"מ, פעילה קלה", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "female", "activity": "1.375"}, "expect": "1,850"}, {"label": "TDEE: גבר, 45 שנים, 90 ק\"ג, 180 ס\"מ, בישיבה", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "male", "activity": "1.2"}, "expect": "2,166"}, {"label": "קלט ריק: תיבת המשקל נותרה ריקה", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect_state": "empty", "expect_text": "מצב: ריק"}, {"label": "מחוץ לטווח: גיל 5 שנים", "inputs": {"weight": "70", "height": "175", "age": "5", "sex": "male", "activity": "1.55"}, "expect_state": "invalid", "expect_text": "גיל מחוץ לטווח, אין תוצאה"}], "fields": ["weight", "height", "age", "sex", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

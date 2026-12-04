@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">2.0000</div>
-        <div class="result-sentence" id="sentence">Độ lệch chuẩn của 8 số của bạn là 2.0000 (độ lệch chuẩn dân số, tính từ trung bình 5.0000).</div>
+        <div class="result-sentence" id="sentence">Độ lệch chuẩn của 8 số là 2.0000 (độ lệch chuẩn dân số, được tính từ trung bình của 5.0000).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,9 +137,9 @@
         <table>
           <thead><tr><th scope="col">Phần của phép tính của bạn</th><th scope="col" class="num">Giá trị</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Có bao nhiêu số</td><td class="num">8</td></tr>
-            <tr><td>Trung bình</td><td class="num">5.0000</td></tr>
-            <tr><td>Phương sai</td><td class="num">4.0000</td></tr>
+            <tr><td>Bao nhiêu số</td><td class="num">8</td></tr>
+            <tr><td>Mean</td><td class="num">5.0000</td></tr>
+            <tr><td>Variance</td><td class="num">4.0000</td></tr>
             <tr><td>Độ lệch chuẩn (kết quả của bạn)</td><td class="num">2.0000</td></tr>
           </tbody>
         </table>
@@ -222,7 +222,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Toán học, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "standard-deviation", "chart": "bar-table", "tests": [{"label": "Độ lệch chuẩn của 2, 4, 4, 4, 5, 5, 7, 9", "inputs": {"list": "2, 4, 4, 4, 5, 5, 7, 9"}, "expect": "2.0000"}, {"label": "Độ lệch chuẩn của 10, 20, 30", "inputs": {"list": "10, 20, 30"}, "expect": "8.1650"}, {"label": "Độ lệch chuẩn của 5, 5, 5, 5 (không phân tán)", "inputs": {"list": "5, 5, 5, 5"}, "expect": "0.0000"}, {"label": "Nhập trống: ô các số bị bỏ trống", "inputs": {"list": ""}, "expect_state": "trống", "expect_text": "Tiểu bang: trống"}, {"label": "Chỉ một số: 7", "inputs": {"list": "7"}, "expect_state": "không hợp lệ", "expect_text": "Cần ít nhất hai số, không có kết quả"}], "fields": ["danh sách"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "standard-deviation", "chart": "bar-table", "tests": [{"label": "Độ lệch chuẩn của 2, 4, 4, 4, 5, 5, 7, 9", "inputs": {"list": "2, 4, 4, 4, 5, 5, 7, 9"}, "expect": "2.0000"}, {"label": "Độ lệch chuẩn của 10, 20, 30", "inputs": {"list": "10, 20, 30"}, "expect": "8.1650"}, {"label": "Độ lệch chuẩn của 5, 5, 5, 5 (không phân tán)", "inputs": {"list": "5, 5, 5, 5"}, "expect": "0.0000"}, {"label": "Nhập trống: ô các số bị bỏ trống", "inputs": {"list": ""}, "expect_state": "empty", "expect_text": "Tiểu bang: trống"}, {"label": "Chỉ một số: 7", "inputs": {"list": "7"}, "expect_state": "invalid", "expect_text": "Cần ít nhất hai số, không có kết quả"}], "fields": ["list"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

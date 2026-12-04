@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">09:00</div>
-        <div class="result-sentence" id="sentence">14:00 den 11. november 2026 i Europa/London er kl. 09:00 den 11. november 2026 i Amerika/New_York (5 timer bak).</div>
+        <div class="result-sentence" id="sentence">14:00 på 11 Nov 2026 inn Europe/London er 09:00 på 11 Nov 2026 inn America/New_York (5 hours behind).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -138,22 +138,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser klokkeslettet i den nye sonen">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser klokkeslettet i den nye sonen">
         <div class="seg-a" style="width:37.5%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Tid i America/New_York: 09:00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Tid inne America/New_York: 09:00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Tid på døgnet i den nye sonen</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">En del av summen din</th><th scope="col" class="num">Verdi</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Dato</td><td class="num">11. november 2026</td></tr>
-            <tr><td>Tid i Europe/London</td><td class="num">14:00</td></tr>
-            <tr><td>Tid i America/New_York</td><td class="num">09:00</td></tr>
-            <tr><td>Forskjell</td><td class="num">5 timer bak</td></tr>
+            <tr><td>Date</td><td class="num">11 Nov 2026</td></tr>
+            <tr><td>Tid inne Europe/London</td><td class="num">14:00</td></tr>
+            <tr><td>Tid inne America/New_York</td><td class="num">09:00</td></tr>
+            <tr><td>Difference</td><td class="num">5 hours behind</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Date and Time-hubben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tidssone", "chart": "tidssone", "tests": [{"label": "14:00 i London 11. november 2026 → New York", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 i London 11. juni 2026 → New York", "inputs": {"date": "2026-06-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 i Tokyo 11. november 2026 → London", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Asia/Tokyo", "to": "Europe/London"}, "expect": "05:00"}, {"label": "12:00 i Sydney den 15. januar 2026 → Los Angeles", "inputs": {"date": "2026-01-15", "time": "12:00", "frm": "Australia/Sydney", "to": "America/Los_Angeles"}, "expect": "17:00"}, {"label": "Ugyldig tid: 25:00 er ikke et tidspunkt", "inputs": {"date": "2026-11-11", "time": "25:00", "frm": "Europe/London", "to": "America/New_York"}, "expect_state": "feil", "expect_text": "Tydelig melding: tiden må være TT:MM, timer 00-23"}], "fields": ["dato", "tid", "frm", "til"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time-zone", "chart": "tidssone", "tests": [{"label": "14:00 i London 11. november 2026 → New York", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 i London 11. juni 2026 → New York", "inputs": {"date": "2026-06-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 i Tokyo 11. november 2026 → London", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Asia/Tokyo", "to": "Europe/London"}, "expect": "05:00"}, {"label": "12:00 i Sydney den 15. januar 2026 → Los Angeles", "inputs": {"date": "2026-01-15", "time": "12:00", "frm": "Australia/Sydney", "to": "America/Los_Angeles"}, "expect": "17:00"}, {"label": "Ugyldig tid: 25:00 er ikke et tidspunkt", "inputs": {"date": "2026-11-11", "time": "25:00", "frm": "Europe/London", "to": "America/New_York"}, "expect_state": "error", "expect_text": "Tydelig melding: tiden må være TT:MM, timer 00-23"}], "fields": ["date", "time", "frm", "to"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

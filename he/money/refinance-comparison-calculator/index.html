@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">חסוך $256.96 בחודש</div>
-        <div class="result-sentence" id="sentence">תשלום ישן $1,330.60, תשלום חדש $1,073.64. העמלות של $4,000.00 משלמות את עצמן תוך 16 חודשים.</div>
+        <div class="result-sentence" id="sentence">תשלום ישן $1,330.60, תשלום חדש $1,073.64. ה-$4,000.00 עמלות מחזירות את עצמן בעוד 16 חודשים.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את החיסכון החודשי של $256.96 מול התשלום הישן $1,330.60">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את החיסכון החודשי $256.96 מול התשלום הישן $1,330.60">
         <div class="seg-a" style="width:19.31%"></div>
         <div class="seg-b"></div>
       </div>
@@ -155,10 +155,10 @@
           <tbody id="break-body">
             <tr><td>תשלום חודשי ישן</td><td class="num">$1,330.60</td></tr>
             <tr><td>תשלום חודשי חדש</td><td class="num">$1,073.64</td></tr>
-            <tr><td>חיסכון חודשי (התוצאה שלך)</td><td class="num">$256.96</td></tr>
-            <tr><td>עמלות מימון מחדש</td><td class="num">$4,000.00</td></tr>
-            <tr><td>חודש שוויון</td><td class="num">16 חודשים</td></tr>
-            <tr><td>חיסכון לאורך כל התקופה (לאחר עמלות)</td><td class="num">$88,506.23</td></tr>
+            <tr><td>חיסכון חודשי (התוצאה שלכם)</td><td class="num">$256.96</td></tr>
+            <tr><td>עמלות מיחזור</td><td class="num">$4,000.00</td></tr>
+            <tr><td>חודש איזון</td><td class="num">16 חודשים</td></tr>
+            <tr><td>חיסכון לאורך כל התקופה (אחרי עמלות)</td><td class="num">$88,506.23</td></tr>
           </tbody>
         </table>
       </div>
@@ -240,7 +240,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, ב-Money hub, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "מימון-השוואה", "chart": "בר", "tests": [{"label": "$200,000 מ-7% ל-5%, 30 שנה, עמלות של $4,000", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "חסוך $256.96 בחודש"}, {"label": "$150,000 מ-6.5% ל-5%, 20 שנה, עמלות של $3,000", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "חסוך $128.43 לחודש"}, {"label": "שיעור חדש גבוה יותר: 200,000 $ מ-5% ל-6%, 30 שנה", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "עולה $125.46 יותר לחודש"}, {"label": "קלט ריק: תיבת האיזון נותרה ריקה", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "ריק", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "יתרה גדולה מאוד: $999,999,999,999 מ-7% ל-5%", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "חסוך $1,284,808,721.67 בחודש"}], "fields": ["לאזן", "current_rate", "new_rate", "שנים", "עלויות"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "refinance-comparison", "chart": "בר", "tests": [{"label": "$200,000 מ-7% ל-5%, 30 שנה, עמלות של $4,000", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "חסוך $256.96 בחודש"}, {"label": "$150,000 מ-6.5% ל-5%, 20 שנה, עמלות של $3,000", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "חסוך $128.43 בחודש"}, {"label": "שיעור חדש גבוה יותר: 200,000 $ מ-5% ל-6%, 30 שנה", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "עולה $125.46 יותר לחודש"}, {"label": "קלט ריק: תיבת האיזון נותרה ריקה", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "empty", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "יתרה גדולה מאוד: $999,999,999,999 מ-7% ל-5%", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "חסוך $1,284,808,721.67 בחודש"}], "fields": ["balance", "current_rate", "new_rate", "years", "costs"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

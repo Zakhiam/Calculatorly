@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">400 Kalorien</div>
-        <div class="result-sentence" id="sentence">10,000 Schritte bei 70.00 kg verbrennen etwa 400 Kalorien. Dies ist nur eine allgemeine Orientierung, kein medizinischer Rat.</div>
+        <div class="result-sentence" id="sentence">10,000 Schritte bei 70.00 kg verbrennen etwa 400 Kalorien. Dies ist nur eine allgemeine Orientierung, keine medizinische Beratung.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
         <table>
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Schritte</td><td class="num">10,000</td></tr>
+            <tr><td>Steps</td><td class="num">10,000</td></tr>
             <tr><td>Körpergewicht</td><td class="num">70.00 kg</td></tr>
             <tr><td>Kalorien für 5,000 Schritte</td><td class="num">200</td></tr>
             <tr><td>Kalorien für 10,000 Schritte</td><td class="num">400</td></tr>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Gesundheit und Fitness“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "steps-to-calories", "chart": "bar-table", "tests": [{"label": "10,000 Schritte bei 70 kg", "inputs": {"steps": "10000", "weight": "70"}, "expect": "400 Kalorien"}, {"label": "5,000 Schritte bei 70 kg", "inputs": {"steps": "5000", "weight": "70"}, "expect": "200 Kalorien"}, {"label": "10,000 Schritte bei 84 kg", "inputs": {"steps": "10000", "weight": "84"}, "expect": "480 Kalorien"}, {"label": "Leere Eingabe: Schritte leer gelassen", "inputs": {"steps": "", "weight": "70"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Schritte über der Grenze: 150,000 Schritte", "inputs": {"steps": "150000", "weight": "70"}, "expect_state": "range", "expect_text": "Schritte müssen zwischen 0 und 100,000 pro Tag liegen."}], "fields": ["steps", "Gewicht"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "steps-to-calories", "chart": "bar-table", "tests": [{"label": "10,000 Schritte bei 70 kg", "inputs": {"steps": "10000", "weight": "70"}, "expect": "400 Kalorien"}, {"label": "5,000 Schritte bei 70 kg", "inputs": {"steps": "5000", "weight": "70"}, "expect": "200 Kalorien"}, {"label": "10,000 Schritte bei 84 kg", "inputs": {"steps": "10000", "weight": "84"}, "expect": "480 Kalorien"}, {"label": "Leere Eingabe: Schritte leer gelassen", "inputs": {"steps": "", "weight": "70"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Schritte über der Grenze: 150,000 Schritte", "inputs": {"steps": "150000", "weight": "70"}, "expect_state": "range", "expect_text": "Schritte müssen zwischen 0 und 100,000 pro Tag liegen."}], "fields": ["steps", "weight"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

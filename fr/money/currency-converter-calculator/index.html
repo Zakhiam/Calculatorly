@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">127.00</div>
-        <div class="result-sentence" id="sentence">100.00 au taux de 1.27 font 127.00. Ce site ne récupère pas les taux en direct — le taux est celui que vous avez saisi.</div>
+        <div class="result-sentence" id="sentence">100.00 à un taux de 1.27 se convertit en 127.00. This site does not fetch live rates — the rate is the one you typed.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,7 +142,7 @@
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Montant à convertir</td><td class="num">100.00</td></tr>
-            <tr><td>Taux de change (tapé par vous)</td><td class="num">1.27</td></tr>
+            <tr><td>Taux de change (saisi par vous)</td><td class="num">1.27</td></tr>
             <tr><td>Montant converti (votre résultat)</td><td class="num">127.00</td></tr>
             <tr><td>Taux inverse</td><td class="num">0.7874</td></tr>
             <tr><td>Même montant à un taux de 1.00</td><td class="num">100.00</td></tr>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Argent, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "currency-converter", "chart": "barre", "tests": [{"label": "100 au taux de 1.27", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "250 au taux de 0.85", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "1,000 au taux de 110", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "Saisie vide : la case du montant laissée vide", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Montant très élevé : 999,999,999,999 à un taux de 1.5", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["montant", "taux"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "currency-converter", "chart": "barre", "tests": [{"label": "100 au taux de 1.27", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "250 au taux de 0.85", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "1,000 au taux de 110", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "Saisie vide : la case du montant laissée vide", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Montant très élevé : 999,999,999,999 à un taux de 1.5", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["amount", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

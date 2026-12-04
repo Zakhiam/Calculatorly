@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
         <div class="result" id="result">33 মাস, $1,522.10 সুদ</div>
-        <div class="result-sentence" id="sentence">33 মাসে মোট দেওয়া $6,522.10। প্রথম মাসের সুদ $83.33।</div>
+        <div class="result-sentence" id="sentence">মোট প্রদত্ত $6,522.10 ধরে 33 মাস। প্রথম মাসের সুদ $83.33.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: মোট পরিশোধ $6,522.10-এর মধ্যে কার্ডের বাকি $5,000.00">
+      <div class="bar" role="img" id="bar" aria-label="কার্ড ব্যালেন্সের বার $5,000.00 মোট প্রদত্ত অর্থের মধ্যে $6,522.10">
         <div class="seg-a" style="width:76.66%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">কার্ডের বাকি: $5,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">কার্ড ব্যালেন্স: $5,000.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">মোট সুদ: $1,522.10</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">আপনার হিসাবের অংশ</th><th scope="col" class="num">মান</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>কার্ড মেটাতে মাস</td><td class="num">33 মাস</td></tr>
-            <tr><td>মোট দেওয়া</td><td class="num">$6,522.10</td></tr>
+            <tr><td>কার্ড শোধ করতে মাস</td><td class="num">33 মাস</td></tr>
+            <tr><td>মোট প্রদত্ত</td><td class="num">$6,522.10</td></tr>
             <tr><td>মোট সুদ (আপনার ফলাফল)</td><td class="num">$1,522.10</td></tr>
             <tr><td>প্রথম মাসের সুদ</td><td class="num">$83.33</td></tr>
-            <tr><td>শেষ কিস্তি</td><td class="num">$122.10</td></tr>
+            <tr><td>শেষ পেমেন্ট</td><td class="num">$122.10</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, টাকা হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "বার", "tests": [{"label": "20% হারে $5,000, মাসে $200 করে দিলে", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 মাস, $1,522.10 সুদ"}, {"label": "15% হারে $1,000, মাসে $100 করে দিলে", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 মাস, $75.03 সুদ"}, {"label": "কিস্তি খুব ছোট: 20% হারে $5,000-এ মাসে $50", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "কিস্তি মাসিক সুদ মেটায় না, তাই বাকি কখনো কমে না"}, {"label": "খালি লেখা: বাকির ঘর খালি রাখা হয়েছে", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "খালি", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় বাকি: 12%-এ $999,999,999,999, মাসে $20,000,000,000 দেওয়া", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 মাস, $393,236,631,603.61 সুদ"}], "fields": ["বাকি", "rate", "payment"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "বার", "tests": [{"label": "20% হারে $5,000, মাসে $200 করে দিলে", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 মাস, $1,522.10 সুদ"}, {"label": "15% হারে $1,000, মাসে $100 করে দিলে", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 মাস, $75.03 সুদ"}, {"label": "কিস্তি খুব ছোট: 20% হারে $5,000-এ মাসে $50", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "কিস্তি মাসিক সুদ মেটায় না, তাই বাকি কখনো কমে না"}, {"label": "খালি লেখা: বাকির ঘর খালি রাখা হয়েছে", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "empty", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় বাকি: 12%-এ $999,999,999,999, মাসে $20,000,000,000 দেওয়া", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 মাস, $393,236,631,603.61 সুদ"}], "fields": ["balance", "rate", "payment"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

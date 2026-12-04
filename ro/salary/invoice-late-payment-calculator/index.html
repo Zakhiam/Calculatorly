@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificat ✓</div>
         <div class="result-label">Rezultat</div>
         <div class="result" id="result">$32.88</div>
-        <div class="result-sentence" id="sentence">O factură de $5,000.00 la 8.00% pe an, plătită cu 30 de zile întârziere, datorează $32.88 dobândă.</div>
+        <div class="result-sentence" id="sentence">A $5,000.00 factură la 8.00% pe an, plătită 30 zile întârziere, datorează $32.88 în dobândă.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -153,7 +153,7 @@
             <tr><td>Rata anuală a dobânzii</td><td class="num">8.00%</td></tr>
             <tr><td>Zile de întârziere</td><td class="num">30</td></tr>
             <tr><td>Dobânda datorată (rezultatul tău)</td><td class="num">$32.88</td></tr>
-            <tr><td>Total de plătit (factura + dobânda)</td><td class="num">$5,032.88</td></tr>
+            <tr><td>Totalul de plată (factura + dobânda)</td><td class="num">$5,032.88</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Salariu și impozite, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 la 8%, cu 30 de zile întârziere", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 la 10%, cu 90 de zile întârziere", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Plătit la data scadentă: fără dobândă", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Intrare goală: suma lăsată goală", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "gol", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Plătit înainte de data scadentă", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "interval", "expect_text": "Data plății este înainte de data scadentă, deci nu se datorează dobândă de întârziere."}], "fields": ["sumă", "rată", "scadent", "plătit"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 la 8%, cu 30 de zile întârziere", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 la 10%, cu 90 de zile întârziere", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Plătit la data scadentă: fără dobândă", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Intrare goală: suma lăsată goală", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Plătit înainte de data scadentă", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "Data plății este înainte de data scadentă, deci nu se datorează dobândă de întârziere."}], "fields": ["amount", "rate", "due", "paid"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -625,14 +625,14 @@ return utc;
 }
 
 function fmtDiffMinutes(minutes) {
-if (minutes === 0) return "the same time";
+if (minutes === 0) return "ugyanaz az idő";
 var ahead = minutes > 0;
 var m = Math.abs(minutes);
 var h = Math.floor(m / 60), mm = m % 60;
 var parts = [];
-if (h) parts.push(h + " " + pluralWord(h, "hour", "hours"));
-if (mm) parts.push(mm + " " + pluralWord(mm, "minute", "minutes"));
-return parts.join(" ") + (ahead ? " ahead" : " behind");
+if (h) parts.push(h + " " + pluralWord(h, "óra", "óra"));
+if (mm) parts.push(mm + " " + pluralWord(mm, "perc", "perc"));
+return parts.join(" ") + (ahead ? " előrébb" : " hátrébb");
 }
 
 function parseHHMM(raw) {

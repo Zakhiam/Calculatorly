@@ -145,22 +145,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk die het dagloon van het totale ploegenloon weergeeft">
+      <div class="bar" role="img" id="bar" aria-label="Balk met het dagloon van het totale dienstloon">
         <div class="seg-a" style="width:57.14%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Dagloon: $160.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Nacht- en weekendloon: $120.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Nacht- + weekendloon: $120.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Dagloon (8.00-uren)</td><td class="num">$160.00</td></tr>
-            <tr><td>Nachtloon (4.00-uren)</td><td class="num">$120.00</td></tr>
+            <tr><td>Dagloon (8.00 uur)</td><td class="num">$160.00</td></tr>
+            <tr><td>Nachtloon (4.00 uur)</td><td class="num">$120.00</td></tr>
             <tr><td>Weekendloon (0.00 uur)</td><td class="num">$0.00</td></tr>
-            <tr><td>Totale betaling (uw resultaat)</td><td class="num">$280.00</td></tr>
+            <tr><td>Totale beloning (uw resultaat)</td><td class="num">$280.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -242,7 +242,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Salaris en Belastingen, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ploegendienst", "chart": "bar-tafel", "tests": [{"label": "8 daguren bij $20, 4 nachturen bij $30", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$280.00"}, {"label": "Alleen dagwerk: 8-uren tegen $20", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$160.00"}, {"label": "Alleen weekend: 5 uur tegen $40", "inputs": {"day_hours": "0", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "5", "weekend_rate": "40"}, "expect": "$200.00"}, {"label": "Lege invoer: dagtarief blanco gelaten", "inputs": {"day_hours": "8", "day_rate": "", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer grote waarde: 999,999,999,999 daguren", "inputs": {"day_hours": "999999999999", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$19,999,999,999,980.00"}], "fields": ["dag_uren", "dagtarief", "nacht_uren", "nachttarief", "weekend_hours", "weekend_rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "shift-pay", "chart": "bar-tafel", "tests": [{"label": "8 daguren bij $20, 4 nachturen bij $30", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$280.00"}, {"label": "Alleen dagwerk: 8-uren tegen $20", "inputs": {"day_hours": "8", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$160.00"}, {"label": "Alleen weekend: 5 uur tegen $40", "inputs": {"day_hours": "0", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "5", "weekend_rate": "40"}, "expect": "$200.00"}, {"label": "Lege invoer: dagtarief blanco gelaten", "inputs": {"day_hours": "8", "day_rate": "", "night_hours": "4", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer grote waarde: 999,999,999,999 daguren", "inputs": {"day_hours": "999999999999", "day_rate": "20", "night_hours": "0", "night_rate": "30", "weekend_hours": "0", "weekend_rate": "40"}, "expect": "$19,999,999,999,980.00"}], "fields": ["day_hours", "day_rate", "night_hours", "night_rate", "weekend_hours", "weekend_rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">1,150.00</div>
-        <div class="result-sentence" id="sentence">총액은 1,150.00입니다. 1,000.00에 3년간 연 5.00%의 단리 150.00을 자국 통화로 더한 금액입니다.</div>
+        <div class="result-sentence" id="sentence">총계는 1,150.00: 1,000.00 플러스 150.00단순한 이자의 5.00연간 % 3 years, 자국 통화로.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,12 +133,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="총 1,150.00 중 150.00 이자를 표시하는 바">
+      <div class="bar" role="img" id="bar" aria-label="이자를 표시하는 막대 150.00 전체 중에서 1,150.00">
         <div class="seg-a" style="width:13.04%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">발생한 이자: 150.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">벌어들인 이자: 150.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">시작 금액: 1,000.00</span></span>
       </div>
       <div class="table-scroll">
@@ -146,7 +146,7 @@
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
             <tr><td>시작 금액</td><td class="num">1,000.00</td></tr>
-            <tr><td>단순 관심</td><td class="num">150.00</td></tr>
+            <tr><td>단순 이자</td><td class="num">150.00</td></tr>
             <tr><td>총 금액(결과)</td><td class="num">1,150.00</td></tr>
           </tbody>
         </table>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Money 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "단리", "chart": "바 테이블", "tests": [{"label": "3년 동안 1,000에 5% 단리 이자를 적용", "inputs": {"principal": "1000", "rate": "5", "years": "3"}, "expect": "1,150.00"}, {"label": "2,500에 대한 단리 이자를 2.5년 동안 8%로", "inputs": {"principal": "2500", "rate": "8", "years": "2.5"}, "expect": "3,000.00"}, {"label": "10,000에 10년 동안 3.5%의 단리 이자를 적용", "inputs": {"principal": "10000", "rate": "3.5", "years": "10"}, "expect": "13,500.00"}, {"label": "빈 입력: 시작 금액 상자가 비어 있습니다.", "inputs": {"principal": "", "rate": "5", "years": "3"}, "expect_state": "비어 있음", "expect_text": "상태: 비어 있음"}, {"label": "매우 큰 값: 3년 동안 5%로 999,999,999,999", "inputs": {"principal": "999999999999", "rate": "5", "years": "3"}, "expect": "1,149,999,999,998.85"}], "fields": ["교장", "비율", "년"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "simple-interest", "chart": "바 테이블", "tests": [{"label": "3년 동안 1,000에 5% 단리 이자를 적용", "inputs": {"principal": "1000", "rate": "5", "years": "3"}, "expect": "1,150.00"}, {"label": "2,500에 대한 단리 이자를 2.5년 동안 8%로", "inputs": {"principal": "2500", "rate": "8", "years": "2.5"}, "expect": "3,000.00"}, {"label": "10,000에 10년 동안 3.5%의 단리 이자를 적용", "inputs": {"principal": "10000", "rate": "3.5", "years": "10"}, "expect": "13,500.00"}, {"label": "빈 입력: 시작 금액 상자가 비어 있습니다.", "inputs": {"principal": "", "rate": "5", "years": "3"}, "expect_state": "empty", "expect_text": "상태: 비어 있음"}, {"label": "매우 큰 값: 3년 동안 5%로 999,999,999,999", "inputs": {"principal": "999999999999", "rate": "5", "years": "3"}, "expect": "1,149,999,999,998.85"}], "fields": ["principal", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -100,8 +100,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>சரிபார்க்கப்பட்டது ✓</div>
         <div class="result-label">முடிவு</div>
-        <div class="result" id="result">பெட்ரோல்: ஆண்டுக்கு $1,000.00, மின்சாரம்: ஆண்டுக்கு $450.00</div>
-        <div class="result-sentence" id="sentence">மின்சாரம் ஆண்டுக்கு $550.00 குறைவாகச் செலவாகும். பெட்ரோல் மைலுக்கு $0.10; மின்சாரம் மைலுக்கு $0.05.</div>
+        <div class="result" id="result">பெட்ரோல்: $1,000.00 ஆண்டுக்கு, மின்சாரம்: $450.00 ஆண்டுக்கு</div>
+        <div class="result-sentence" id="sentence">மின்சார செலவுகள் $550.00 ஆண்டுக்கு குறைவு. பெட்ரோல் $0.10 மைலுக்கு; மின்சாரம் $0.05 மைலுக்கு.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,13 +141,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>உங்கள் முடிவு, வரையப்பட்டது</h2>
       <p>இந்த பட்டை மற்றும் அட்டவணை மேலே நீங்கள் தட்டச்சு செய்த எண்களிலிருந்து வரையப்பட்டுள்ளன. ஒரு எண்ணை மாற்றுங்கள் மற்றும் அவை அதனுடன் மாறுகின்றன.</p>
-      <div class="bar" role="img" id="bar" aria-label="விலையுயர்ந்ததற்கு எதிராக மலிவான ஆண்டுச் செலவைக் காட்டும் பட்டை">
+      <div class="bar" role="img" id="bar" aria-label="மிக விலையுயர்ந்ததற்கு எதிராக மலிவான ஆண்டு செலவைக் காட்டும் பட்டை">
         <div class="seg-a" style="width:45%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">பெட்ரோல்: ஆண்டுக்கு $1,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">மின்சாரம்: ஆண்டுக்கு $450.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">பெட்ரோல்: $1,000.00 ஆண்டு</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">மின்சாரம்: $450.00 ஆண்டுக்கு</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -155,7 +155,7 @@
           <tbody id="break-body">
             <tr><td>ஆண்டுக்கு பெட்ரோல் செலவு</td><td class="num">$1,000.00</td></tr>
             <tr><td>ஆண்டுக்கு மின்சார செலவு</td><td class="num">$450.00</td></tr>
-            <tr><td>ஆண்டுக்கு வேறுபாடு</td><td class="num">$550.00</td></tr>
+            <tr><td>ஆண்டுக்கு வித்தியாசம்</td><td class="num">$550.00</td></tr>
             <tr><td>மைலுக்கு பெட்ரோல் செலவு</td><td class="num">$0.10</td></tr>
             <tr><td>மைலுக்கு மின்சார செலவு</td><td class="num">$0.05</td></tr>
           </tbody>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>இந்த கருவிக்கான திட்டம்:</strong> ஒரு பக்கம் மட்டும், பண மையத்தில், நூலகங்கள் இல்லாமல் மற்றும் சேவையகம் இல்லாமல் பகிரப்பட்ட வார்ப்புருவிலிருந்து கட்டப்பட்டது. சேவையகம் தேவைப்படும் பாதுகாப்பு உருப்படிகள் (உள்நுழைவு, தரவுத்தளம், கடவுச்சொல் விதிகள்) N/A — இது உள்நுழைவு இல்லாத மற்றும் சேமிக்கப்பட்ட தரவு இல்லாத நிலையான பக்கம்.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fuel-vs-ev", "chart": "பட்டை", "tests": [{"label": "10,000 மைல்கள், 35 மைல்/கேலன், $3.50 விலையில், EV 0.30 kWh/மைல், $0.15 விலையில்", "inputs": {"miles": "10000", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "பெட்ரோல்: ஆண்டுக்கு $1,000.00, மின்சாரம்: ஆண்டுக்கு $450.00"}, {"label": "12,000 மைல்கள், 25 மைல்/கேலன், $4.00 விலையில், EV 0.35 kWh/மைல், $0.20 விலையில்", "inputs": {"miles": "12000", "mpg": "25", "fuel_price": "4", "kwh_per_mile": "0.35", "elec_price": "0.2"}, "expect": "பெட்ரோல்: ஆண்டுக்கு $1,920.00, மின்சாரம்: ஆண்டுக்கு $840.00"}, {"label": "8,000 மைல்கள், $3.00 விலையில் கேலனுக்கு 50 மைல், EV மைலுக்கு 0.40 kWh, $0.30 விலையில்", "inputs": {"miles": "8000", "mpg": "50", "fuel_price": "3", "kwh_per_mile": "0.4", "elec_price": "0.3"}, "expect": "பெட்ரோல்: ஆண்டுக்கு $480.00, மின்சாரம்: ஆண்டுக்கு $960.00"}, {"label": "காலி உள்ளீடு: மைல்கள் பெட்டி காலியாக விடப்பட்டது", "inputs": {"miles": "", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect_state": "காலி", "expect_text": "தூண்டுதல் செய்தி, முடிவு இல்லை, NaN இல்லை"}, {"label": "மிகப் பெரிய மைல்கள்: ஆண்டுக்கு 1,000,000,000 மைல்கள்", "inputs": {"miles": "1000000000", "mpg": "30", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "பெட்ரோல்: ஆண்டுக்கு $116,666,666.67, மின்சாரம்: ஆண்டுக்கு $45,000,000.00"}], "fields": ["மைல்கள்", "mpg", "fuel_price", "kwh_per_mile", "elec_price"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fuel-vs-ev", "chart": "பட்டை", "tests": [{"label": "10,000 மைல்கள், 35 மைல்/கேலன், $3.50 விலையில், EV 0.30 kWh/மைல், $0.15 விலையில்", "inputs": {"miles": "10000", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "பெட்ரோல்: $1,000.00 ஆண்டுக்கு, மின்சாரம்: $450.00 ஆண்டுக்கு"}, {"label": "12,000 மைல்கள், 25 மைல்/கேலன், $4.00 விலையில், EV 0.35 kWh/மைல், $0.20 விலையில்", "inputs": {"miles": "12000", "mpg": "25", "fuel_price": "4", "kwh_per_mile": "0.35", "elec_price": "0.2"}, "expect": "பெட்ரோல்: $1,920.00 ஆண்டுக்கு, மின்சாரம்: $840.00 ஆண்டுக்கு"}, {"label": "8,000 மைல்கள், $3.00 விலையில் கேலனுக்கு 50 மைல், EV மைலுக்கு 0.40 kWh, $0.30 விலையில்", "inputs": {"miles": "8000", "mpg": "50", "fuel_price": "3", "kwh_per_mile": "0.4", "elec_price": "0.3"}, "expect": "பெட்ரோல்: $480.00 ஆண்டுக்கு, மின்சாரம்: $960.00 ஆண்டுக்கு"}, {"label": "காலி உள்ளீடு: மைல்கள் பெட்டி காலியாக விடப்பட்டது", "inputs": {"miles": "", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect_state": "empty", "expect_text": "தூண்டுதல் செய்தி, முடிவு இல்லை, NaN இல்லை"}, {"label": "மிகப் பெரிய மைல்கள்: ஆண்டுக்கு 1,000,000,000 மைல்கள்", "inputs": {"miles": "1000000000", "mpg": "30", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "பெட்ரோல்: $116,666,666.67 ஆண்டுக்கு, மின்சாரம்: $45,000,000.00 ஆண்டுக்கு"}], "fields": ["miles", "mpg", "fuel_price", "kwh_per_mile", "elec_price"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

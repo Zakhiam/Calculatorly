@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">2.0000000000</div>
-        <div class="result-sentence" id="sentence">הלוגריתם של 100.00 בבסיס 10.00 הוא 2.0000000000.</div>
+        <div class="result-sentence" id="sentence">הלוגריתם של 100.00 לבסיס 10.00 הוא 2.0000000000.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,23 +129,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את תוצאת היומן מול 10">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את תוצאת הלוג מול 10">
         <div class="seg-a" style="width:20%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">תוצאת יומן: 2.0000000000</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">תוצאת לוג: 2.0000000000</span></span>
         <span><span class="swatch b"></span><span id="legend-b">מוצג מול 10</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>מספר</td><td class="num">100.00</td></tr>
-            <tr><td>בסיס</td><td class="num">10.00</td></tr>
-            <tr><td>יומן טבעי של המספר</td><td class="num">4.6051701860</td></tr>
-            <tr><td>יומן טבעי של הבסיס</td><td class="num">2.3025850930</td></tr>
-            <tr><td>תוצאת יומן</td><td class="num">2.0000000000</td></tr>
+            <tr><td>Number</td><td class="num">100.00</td></tr>
+            <tr><td>Base</td><td class="num">10.00</td></tr>
+            <tr><td>לוג טבעי של המספר</td><td class="num">4.6051701860</td></tr>
+            <tr><td>לוג טבעי של הבסיס</td><td class="num">2.3025850930</td></tr>
+            <tr><td>תוצאת לוג</td><td class="num">2.0000000000</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז Math, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "עץ", "chart": "עץ", "tests": [{"label": "בסיס יומן 10 מתוך 100", "inputs": {"x": "100", "b": "10"}, "expect": "2.0000000000"}, {"label": "בסיס יומן 2 מתוך 8", "inputs": {"x": "8", "b": "2"}, "expect": "3.0000000000"}, {"label": "בסיס יומן 5 מתוך 25", "inputs": {"x": "25", "b": "5"}, "expect": "2.0000000000"}, {"label": "יומן טבעי של 10 (בסיס 2.718281828)", "inputs": {"x": "10", "b": "2.718281828"}, "expect": "2.3025850934"}, {"label": "הבסיס הוא 1, אז היומן אינו מוגדר", "inputs": {"x": "100", "b": "1"}, "expect_state": "שגיאה", "expect_text": "הודעה ברורה: הבסיס לא יכול להיות 1"}], "fields": ["x", "ב"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "log", "chart": "עץ", "tests": [{"label": "בסיס יומן 10 מתוך 100", "inputs": {"x": "100", "b": "10"}, "expect": "2.0000000000"}, {"label": "בסיס יומן 2 מתוך 8", "inputs": {"x": "8", "b": "2"}, "expect": "3.0000000000"}, {"label": "בסיס יומן 5 מתוך 25", "inputs": {"x": "25", "b": "5"}, "expect": "2.0000000000"}, {"label": "יומן טבעי של 10 (בסיס 2.718281828)", "inputs": {"x": "10", "b": "2.718281828"}, "expect": "2.3025850934"}, {"label": "הבסיס הוא 1, אז היומן אינו מוגדר", "inputs": {"x": "100", "b": "1"}, "expect_state": "error", "expect_text": "הודעה ברורה: הבסיס לא יכול להיות 1"}], "fields": ["x", "b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

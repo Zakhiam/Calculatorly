@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>சரிபார்க்கப்பட்டது ✓</div>
         <div class="result-label">முடிவு</div>
         <div class="result" id="result">120.00</div>
-        <div class="result-sentence" id="sentence">VAT உடன் விலை 120.00: 100.00-இல் 20.00%-இல் 20.00 VAT.</div>
+        <div class="result-sentence" id="sentence">VAT உடன் விலை 120.00: VAT 20.00 இல் 20.00% இல் 100.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>உங்கள் முடிவு, வரையப்பட்டது</h2>
       <p>இந்த பட்டை மற்றும் அட்டவணை மேலே நீங்கள் தட்டச்சு செய்த எண்களிலிருந்து வரையப்பட்டுள்ளன. ஒரு எண்ணை மாற்றுங்கள் மற்றும் அவை அதனுடன் மாறுகின்றன.</p>
-      <div class="bar" role="img" id="bar" aria-label="120.00 மொத்த விலையில் 20.00 VAT-ஐக் காட்டும் பட்டை">
+      <div class="bar" role="img" id="bar" aria-label="VAT-ஐக் காட்டும் பட்டை 20.00 மொத்த விலையிலிருந்து 120.00">
         <div class="seg-a" style="width:16.67%"></div>
         <div class="seg-b"></div>
       </div>
@@ -146,7 +146,7 @@
           <thead><tr><th scope="col">உங்கள் கணக்கின் பகுதி</th><th scope="col" class="num">மதிப்பு</th></tr></thead>
           <tbody id="break-body">
             <tr><td>நிகர விலை (VAT இல்லாமல்)</td><td class="num">100.00</td></tr>
-            <tr><td>20.00% VAT</td><td class="num">20.00</td></tr>
+            <tr><td>VAT 20.00%</td><td class="num">20.00</td></tr>
             <tr><td>மொத்த விலை (VAT உடன்)</td><td class="num">120.00</td></tr>
           </tbody>
         </table>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>இந்த கருவிக்கான திட்டம்:</strong> ஒரு பக்கம் மட்டும், பண மையத்தில், நூலகங்கள் இல்லாமல் மற்றும் சேவையகம் இல்லாமல் பகிரப்பட்ட வார்ப்புருவிலிருந்து கட்டப்பட்டது. சேவையகம் தேவைப்படும் பாதுகாப்பு உருப்படிகள் (உள்நுழைவு, தரவுத்தளம், கடவுச்சொல் விதிகள்) N/A — இது உள்நுழைவு இல்லாத மற்றும் சேமிக்கப்பட்ட தரவு இல்லாத நிலையான பக்கம்.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-table", "tests": [{"label": "100-க்கு 20% VAT சேர்க்கவும்", "inputs": {"price": "100", "rate": "20", "mode": "கூட்டு"}, "expect": "120.00"}, {"label": "120-இலிருந்து 20% VAT-ஐ எடுக்கவும்", "inputs": {"price": "120", "rate": "20", "mode": "நீக்கு"}, "expect": "100.00"}, {"label": "50-க்கு 5% VAT சேர்க்கவும்", "inputs": {"price": "50", "rate": "5", "mode": "கூட்டு"}, "expect": "52.50"}, {"label": "காலி உள்ளீடு: விலை பெட்டி காலியாக விடப்பட்டது", "inputs": {"price": "", "rate": "20", "mode": "கூட்டு"}, "expect_state": "காலி", "expect_text": "நிலை: காலி"}, {"label": "மிகப் பெரிய மதிப்பு: 999,999,999,999-இல் 20% VAT சேர்க்கவும்", "inputs": {"price": "999999999999", "rate": "20", "mode": "கூட்டு"}, "expect": "1,199,999,999,998.80"}], "fields": ["விலை", "விகிதம்", "முறை"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-table", "tests": [{"label": "100-க்கு 20% VAT சேர்க்கவும்", "inputs": {"price": "100", "rate": "20", "mode": "add"}, "expect": "120.00"}, {"label": "120-இலிருந்து 20% VAT-ஐ எடுக்கவும்", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "50-க்கு 5% VAT சேர்க்கவும்", "inputs": {"price": "50", "rate": "5", "mode": "add"}, "expect": "52.50"}, {"label": "காலி உள்ளீடு: விலை பெட்டி காலியாக விடப்பட்டது", "inputs": {"price": "", "rate": "20", "mode": "add"}, "expect_state": "empty", "expect_text": "நிலை: காலி"}, {"label": "மிகப் பெரிய மதிப்பு: 999,999,999,999-இல் 20% VAT சேர்க்கவும்", "inputs": {"price": "999999999999", "rate": "20", "mode": "add"}, "expect": "1,199,999,999,998.80"}], "fields": ["price", "rate", "mode"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

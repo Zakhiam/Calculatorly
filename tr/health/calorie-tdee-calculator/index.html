@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">2,556</div>
-        <div class="result-sentence" id="sentence">Günlük kalori ihtiyacınız (TDEE) günde yaklaşık 2,556 kaloridir. Bu, 1,649 kalorilik dinlenme yakımınızın 1.55 aktivite faktörüyle çarpımıdır. Yalnızca bir rehberdir, diyet planı değildir.</div>
+        <div class="result-sentence" id="sentence">Günlük kalori ihtiyacınız (TDEE) yaklaşık 2,556 günde kalori. Bu, dinlenme yakımınız olan 1,649 kalori çarpı aktivite faktörü 1.55. Yalnızca bir rehberdir, diyet planı değildir.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,23 +141,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: 4,000 ölçeğinde günlük 2,556 kalori">
+      <div class="bar" role="img" id="bar" aria-label="Günlük kalori gösteren çubuk 2,556 4,000 üzerinden">
         <div class="seg-a" style="width:63.9%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Günlük kaloriler (TDEE): 2,556</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Günlük kalori (TDEE): 2,556</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Dinlenme yakımı (BMR): 1,649</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Dinlenme yakımı (BMR)</td><td class="num">Günde 1,649 kalori</td></tr>
-            <tr><td>Aktivite katsayısı</td><td class="num">1.55</td></tr>
-            <tr><td>Günlük kaloriler, TDEE (sonucunuz)</td><td class="num">Günde 2,556 kalori</td></tr>
-            <tr><td>Haftada yaklaşık yarım kilogram kaybetmek için</td><td class="num">Günde 2,056 kalori</td></tr>
-            <tr><td>Yavaş kilo almak için</td><td class="num">Günde 3,056 kalori</td></tr>
+            <tr><td>Dinlenme yakımı (BMR)</td><td class="num">1,649 günde kalori</td></tr>
+            <tr><td>Aktivite faktörü</td><td class="num">1.55</td></tr>
+            <tr><td>Günlük kalori, TDEE (sonucunuz)</td><td class="num">2,556 günde kalori</td></tr>
+            <tr><td>Haftada yaklaşık yarım kilo vermek için</td><td class="num">2,056 günde kalori</td></tr>
+            <tr><td>Yavaş kilo almak için</td><td class="num">3,056 günde kalori</td></tr>
           </tbody>
         </table>
       </div>
@@ -198,6 +198,7 @@
         <li><a href="../../guides/bmr-tdee-guide/">Öğrenin: BMR ve TDEE Rehberi: Dinlenme Yakımı ve Günlük Kaloriler<span class="d">Dinlenme yakımı ve günlük kalori ihtiyacının nasıl hesaplandığını ve aktivitenin cevabı nasıl değiştirdiğini öğrenin.</span><span class="u mono">calculatorly.online/guides/bmr-tdee-guide/</span></a></li>
         <li><a href="/tr/health/bmr-calculator/">BMR Hesaplayıcı<span class="d">Bazal metabolizma hızınızı, dinlenirken yaktığınız kalorileri hesaplayın.</span><span class="u mono">calculatorly.online/health/bmr-calculator/</span></a></li>
         <li><a href="/tr/health/bmi-calculator/">VKİ Hesaplayıcı<span class="d">Boy ve kilodan Vücut Kitle İndeksinizi hesaplayın.</span><span class="u mono">calculatorly.online/health/bmi-calculator/</span></a></li>
+        <li><a href="/tr/health/metabolic-age-calculator/">Metabolik Yaş Hesaplayıcı<span class="d">Dinlenme yakmanızın uyduğu yaş, vücut yağıyla veya olmadan.</span><span class="u mono">calculatorly.online/health/metabolic-age-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -238,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Sağlık ve Fitness merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "calorie-tdee", "chart": "bar-table", "tests": [{"label": "TDEE: erkek, 30 yaş, 70 kg, 175 cm, orta derecede aktif", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "erkek", "activity": "1.55"}, "expect": "2,556"}, {"label": "TDEE: kadın, 25 yaş, 60 kg, 165 cm, hafif aktif", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "female", "activity": "1.375"}, "expect": "1,850"}, {"label": "TDEE: erkek, 45 yaş, 90 kg, 180 cm, hareketsiz", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "erkek", "activity": "1.2"}, "expect": "2,166"}, {"label": "Boş girdi: kilo kutusu boş bırakıldı", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "erkek", "activity": "1.55"}, "expect_state": "boş", "expect_text": "Eyalet: boş"}, {"label": "Aralık dışı: 5 yaş", "inputs": {"weight": "70", "height": "175", "age": "5", "sex": "erkek", "activity": "1.55"}, "expect_state": "geçersiz", "expect_text": "Yaş aralık dışı, sonuç yok"}], "fields": ["ağırlık", "height", "yaş", "cinsiyet", "aktivite"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "calorie-tdee", "chart": "bar-table", "tests": [{"label": "TDEE: erkek, 30 yaş, 70 kg, 175 cm, orta derecede aktif", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect": "2,556"}, {"label": "TDEE: kadın, 25 yaş, 60 kg, 165 cm, hafif aktif", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "female", "activity": "1.375"}, "expect": "1,850"}, {"label": "TDEE: erkek, 45 yaş, 90 kg, 180 cm, hareketsiz", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "male", "activity": "1.2"}, "expect": "2,166"}, {"label": "Boş girdi: kilo kutusu boş bırakıldı", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect_state": "empty", "expect_text": "Eyalet: boş"}, {"label": "Aralık dışı: 5 yaş", "inputs": {"weight": "70", "height": "175", "age": "5", "sex": "male", "activity": "1.55"}, "expect_state": "invalid", "expect_text": "Yaş aralık dışı, sonuç yok"}], "fields": ["weight", "height", "age", "sex", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

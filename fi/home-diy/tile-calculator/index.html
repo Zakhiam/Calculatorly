@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">147 laattaa</div>
-        <div class="result-sentence" id="sentence">12.00 m²:lle tarvitset 147 laattaa, eli 15 laatikkoa 10 kappaleen laatikoita.</div>
+        <div class="result-sentence" id="sentence"> 12.00 m² tarvitset 147 laattaa, mikä on 15 laatikkoa 10 kpl.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -143,7 +143,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Tarvittavat laatat: 147</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">10:n laatikot: 15</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Laatikoita 10 kpl: 15</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -153,7 +153,7 @@
             <tr><td>Yhden laatan pinta-ala</td><td class="num">0.0900 m²</td></tr>
             <tr><td>Laatat ilman hukkaa</td><td class="num">134</td></tr>
             <tr><td>Tarvittavat laatat (tuloksesi)</td><td class="num">147</td></tr>
-            <tr><td>10:n laatikoita tarvitaan</td><td class="num">15</td></tr>
+            <tr><td>Laatikoita 10 kpl tarvitaan</td><td class="num">15</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Koti ja DIY -keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tile", "chart": "bar-table", "tests": [{"label": "12 m², 0.3 m × 0.3 m laattoja, 10% hukkaa", "inputs": {"area": "12", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect": "147 laattaa"}, {"label": "10 m², 0.5 m × 0.5 m laattoja, ei hukkaa", "inputs": {"area": "10", "tile_length": "0.5", "tile_width": "0.5", "waste": "0"}, "expect": "40 laattaa"}, {"label": "20 m², 0.6 m × 0.3 m laattoja, 5% hukkaa", "inputs": {"area": "20", "tile_length": "0.6", "tile_width": "0.3", "waste": "5"}, "expect": "117 laattaa"}, {"label": "Tyhjä syöte: pinta-ala jätetty tyhjäksi", "inputs": {"area": "", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect_state": "tyhjä", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Nolla laatan pituus", "inputs": {"area": "12", "tile_length": "0", "tile_width": "0.3", "waste": "10"}, "expect_state": "nolla", "expect_text": "Nollalla ei voi jakaa."}], "fields": ["pinta-ala", "tile_length", "tile_width", "hukka"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tile", "chart": "bar-table", "tests": [{"label": "12 m², 0.3 m × 0.3 m laattoja, 10% hukkaa", "inputs": {"area": "12", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect": "147 laattaa"}, {"label": "10 m², 0.5 m × 0.5 m laattoja, ei hukkaa", "inputs": {"area": "10", "tile_length": "0.5", "tile_width": "0.5", "waste": "0"}, "expect": "40 laattaa"}, {"label": "20 m², 0.6 m × 0.3 m laattoja, 5% hukkaa", "inputs": {"area": "20", "tile_length": "0.6", "tile_width": "0.3", "waste": "5"}, "expect": "117 laattaa"}, {"label": "Tyhjä syöte: pinta-ala jätetty tyhjäksi", "inputs": {"area": "", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect_state": "empty", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Nolla laatan pituus", "inputs": {"area": "12", "tile_length": "0", "tile_width": "0.3", "waste": "10"}, "expect_state": "zero", "expect_text": "Nollalla ei voi jakaa."}], "fields": ["area", "tile_length", "tile_width", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

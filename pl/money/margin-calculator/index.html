@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sprawdzone ✓</div>
         <div class="result-label">Wynik</div>
-        <div class="result" id="result">marża 33.33%</div>
-        <div class="result-sentence" id="sentence">Koszt $60.00 i cena $90.00 dają zysk $30.00: marża 33.33% i narzut 50.00%.</div>
+        <div class="result" id="result">33.33% marża</div>
+        <div class="result-sentence" id="sentence">Koszt $60.00 i cena $90.00 daje zysk $30.00: marża 33.33% i narzut 50.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,7 +130,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Twój wynik, narysowany</h2>
       <p>Ten pasek i tabela są rysowane z liczb, które wpisałeś powyżej. Zmień liczbę, a zmienią się wraz z nią.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pasek pokazujący koszt jako udział w cenie sprzedaży">
+      <div class="bar" role="img" id="bar" aria-label="Pasek pokazujący koszt jako udział ceny sprzedaży">
         <div class="seg-a" style="width:66.67%"></div>
         <div class="seg-b"></div>
       </div>
@@ -142,11 +142,11 @@
         <table>
           <thead><tr><th scope="col">Część Twojej sumy</th><th scope="col" class="num">Wartość</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Koszt</td><td class="num">$60.00</td></tr>
+            <tr><td>Cost</td><td class="num">$60.00</td></tr>
             <tr><td>Cena sprzedaży</td><td class="num">$90.00</td></tr>
-            <tr><td>Zysk</td><td class="num">$30.00</td></tr>
-            <tr><td>Marża</td><td class="num">33.33%</td></tr>
-            <tr><td>Narzut</td><td class="num">50.00%</td></tr>
+            <tr><td>Profit</td><td class="num">$30.00</td></tr>
+            <tr><td>Margin</td><td class="num">33.33%</td></tr>
+            <tr><td>Markup</td><td class="num">50.00%</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan tego narzędzia:</strong> tylko jedna strona, w dziale Pieniądze, zbudowana ze wspólnego szablonu bez bibliotek i bez serwera. Elementy bezpieczeństwa wymagające serwera (logowanie, baza danych, zasady haseł) nie dotyczą — to statyczna strona bez logowania i bez przechowywanych danych.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "margin", "chart": "margin", "tests": [{"label": "Koszt $60.00, cena $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "marża 33.33%"}, {"label": "Koszt $40.00, cena $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "marża 60.00%"}, {"label": "Sprawdzenie zerowego kosztu: koszt $0.00, cena $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "marża 100.00%"}, {"label": "Sprawdzenie bez zysku: koszt $80.00, cena $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "marża 0.00%"}, {"label": "Sprawdzenie zerowe: cena sprzedaży wynosi zero", "inputs": {"c": "50", "p": "0"}, "expect_state": "zero", "expect_text": "Jasny komunikat: nie można dzielić przez zero"}], "fields": ["c", "p"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "margin", "chart": "margin", "tests": [{"label": "Koszt $60.00, cena $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "33.33% marża"}, {"label": "Koszt $40.00, cena $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "60.00% marża"}, {"label": "Sprawdzenie zerowego kosztu: koszt $0.00, cena $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "100.00% marża"}, {"label": "Sprawdzenie bez zysku: koszt $80.00, cena $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "0.00% marża"}, {"label": "Sprawdzenie zerowe: cena sprzedaży wynosi zero", "inputs": {"c": "50", "p": "0"}, "expect_state": "zero", "expect_text": "Jasny komunikat: nie można dzielić przez zero"}], "fields": ["c", "p"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

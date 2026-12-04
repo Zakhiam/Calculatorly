@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Disemak ✓</div>
         <div class="result-label">Keputusan</div>
-        <div class="result" id="result">Margin 33.33%</div>
-        <div class="result-sentence" id="sentence">Kos $60.00 dan harga $90.00 memberikan keuntungan $30.00: margin 33.33% dan markup 50.00%.</div>
+        <div class="result" id="result">33.33% margin</div>
+        <div class="result-sentence" id="sentence">Kos $60.00 dan harga $90.00 memberikan keuntungan sebanyak $30.00: margin sebanyak 33.33% dan markup sebanyak 50.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,9 +142,9 @@
         <table>
           <thead><tr><th scope="col">Sebahagian daripada jumlah anda</th><th scope="col" class="num">Nilai</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Kos</td><td class="num">$60.00</td></tr>
+            <tr><td>Cost</td><td class="num">$60.00</td></tr>
             <tr><td>Harga jualan</td><td class="num">$90.00</td></tr>
-            <tr><td>Keuntungan</td><td class="num">$30.00</td></tr>
+            <tr><td>Profit</td><td class="num">$30.00</td></tr>
             <tr><td>Margin</td><td class="num">33.33%</td></tr>
             <tr><td>Markup</td><td class="num">50.00%</td></tr>
           </tbody>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Wang, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "margin", "chart": "margin", "tests": [{"label": "Kos $60.00, harga $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "Margin 33.33%"}, {"label": "Kos $40.00, harga $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "Margin 60.00%"}, {"label": "Semakan kos sifar: kos $0.00, harga $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "Margin 100.00%"}, {"label": "Semakan tiada keuntungan: kos $80.00, harga $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "Margin 0.00%"}, {"label": "Semakan sifar: harga jualan ialah sifar", "inputs": {"c": "50", "p": "0"}, "expect_state": "sifar", "expect_text": "Mesej jelas: tidak boleh membahagi dengan sifar"}], "fields": ["c", "p"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "margin", "chart": "margin", "tests": [{"label": "Kos $60.00, harga $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "33.33% margin"}, {"label": "Kos $40.00, harga $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "60.00% margin"}, {"label": "Semakan kos sifar: kos $0.00, harga $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "100.00% margin"}, {"label": "Semakan tiada keuntungan: kos $80.00, harga $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "0.00% margin"}, {"label": "Semakan sifar: harga jualan ialah sifar", "inputs": {"c": "50", "p": "0"}, "expect_state": "zero", "expect_text": "Mesej jelas: tidak boleh membahagi dengan sifar"}], "fields": ["c", "p"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

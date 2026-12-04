@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">USA: $50,390.00</div>
-        <div class="result-sentence" id="sentence">Med 60,000.00 i varje valuta lämnar Storbritannien £45,357.40, USA lämnar $50,390.00, Australien lämnar A$50,280.00 och Kanada lämnar C$49,467.52. Detta är endast en uppskattning, inte professionell rådgivning.</div>
+        <div class="result-sentence" id="sentence">Den 60,000.00 i varje valuta, Storbritannien lämnar £45,357.40, USA lämnar $50,390.00, Australien lämnar A$50,280.00 och Kanada lämnar C$49,467.52. Detta är endast en uppskattning, inte professionell rådgivning.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -138,8 +138,8 @@
         <table>
           <thead><tr><th scope="col">Del av din summa</th><th scope="col" class="num">Värde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Brittisk nettolön</td><td class="num">£45,357.40</td></tr>
-            <tr><td>USA nettolön</td><td class="num">$50,390.00</td></tr>
+            <tr><td>Storbritanniens nettolön</td><td class="num">£45,357.40</td></tr>
+            <tr><td>USA:s nettolön</td><td class="num">$50,390.00</td></tr>
             <tr><td>Australiens nettolön</td><td class="num">A$50,280.00</td></tr>
             <tr><td>Kanadas nettolön</td><td class="num">C$49,467.52</td></tr>
             <tr><td>Högsta nettolön (ditt resultat)</td><td class="num">USA: $50,390.00</td></tr>
@@ -224,7 +224,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i löne- och skattehubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-country-comparison", "chart": "bar-table", "tests": [{"label": "Lön 60,000", "inputs": {"salary": "60000"}, "expect": "USA: $50,390.00"}, {"label": "Lön 30,000", "inputs": {"salary": "30000"}, "expect": "Australien: A$28,031.10"}, {"label": "Lön 120,000", "inputs": {"salary": "120000"}, "expect": "Kanada: C$95,575.23"}, {"label": "Tom inmatning: lönen lämnas tom", "inputs": {"salary": ""}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stort värde: lön 999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "Kanada: C$670,000,022,329.82"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-country-comparison", "chart": "bar-table", "tests": [{"label": "Lön 60,000", "inputs": {"salary": "60000"}, "expect": "USA: $50,390.00"}, {"label": "Lön 30,000", "inputs": {"salary": "30000"}, "expect": "Australien: A$28,031.10"}, {"label": "Lön 120,000", "inputs": {"salary": "120000"}, "expect": "Kanada: C$95,575.23"}, {"label": "Tom inmatning: lönen lämnas tom", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stort värde: lön 999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "Kanada: C$670,000,022,329.82"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

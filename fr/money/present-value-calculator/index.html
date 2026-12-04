@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">$613.91</div>
-        <div class="result-sentence" id="sentence">$1,000.00 dans 10 ans, avec un taux d'actualisation de 5.00 % par an, valent $613.91 aujourd'hui.</div>
+        <div class="result-sentence" id="sentence">$1,000.00 en 10 ans à un taux de remise de 5.00% par an valent $613.91 aujourd'hui.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Votre résultat, en graphique</h2>
       <p>Cette barre et ce tableau sont établis à partir des chiffres que vous avez saisis ci-dessus. Changez un chiffre et ils changent avec lui.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barre montrant la valeur actuelle comme part du montant futur">
+      <div class="bar" role="img" id="bar" aria-label="Barre montrant la valeur actuelle en part du montant futur">
         <div class="seg-a" style="width:61.39%"></div>
         <div class="seg-b"></div>
       </div>
@@ -146,9 +146,9 @@
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Montant futur</td><td class="num">$1,000.00</td></tr>
-            <tr><td>Remise</td><td class="num">$386.09</td></tr>
+            <tr><td>Discount</td><td class="num">$386.09</td></tr>
             <tr><td>Valeur actuelle</td><td class="num">$613.91</td></tr>
-            <tr><td>Années</td><td class="num">10</td></tr>
+            <tr><td>Years</td><td class="num">10</td></tr>
           </tbody>
         </table>
       </div>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Argent, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "present-value", "chart": "present-value", "tests": [{"label": "$1,000.00 dans 10 ans à 5 %", "inputs": {"f": "1000", "r": "5", "y": "10"}, "expect": "$613.91"}, {"label": "$10,000.00 dans 5 ans à 8 %", "inputs": {"f": "10000", "r": "8", "y": "5"}, "expect": "$6,805.83"}, {"label": "Vérification sans remise : $5,000.00 dans 3 ans à 0 %", "inputs": {"f": "5000", "r": "0", "y": "3"}, "expect": "$5,000.00"}, {"label": "Vérification zéro année : $2,000.00 maintenant à 10 %", "inputs": {"f": "2000", "r": "10", "y": "0"}, "expect": "$2,000.00"}, {"label": "Saisie vide : la case du montant futur laissée vide", "inputs": {"f": "", "r": "5", "y": "10"}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}], "fields": ["f", "r", "y"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "present-value", "chart": "present-value", "tests": [{"label": "$1,000.00 dans 10 ans à 5 %", "inputs": {"f": "1000", "r": "5", "y": "10"}, "expect": "$613.91"}, {"label": "$10,000.00 dans 5 ans à 8 %", "inputs": {"f": "10000", "r": "8", "y": "5"}, "expect": "$6,805.83"}, {"label": "Vérification sans remise : $5,000.00 dans 3 ans à 0 %", "inputs": {"f": "5000", "r": "0", "y": "3"}, "expect": "$5,000.00"}, {"label": "Vérification zéro année : $2,000.00 maintenant à 10 %", "inputs": {"f": "2000", "r": "10", "y": "0"}, "expect": "$2,000.00"}, {"label": "Saisie vide : la case du montant futur laissée vide", "inputs": {"f": "", "r": "5", "y": "10"}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}], "fields": ["f", "r", "y"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">469.70</div>
-        <div class="result-sentence" id="sentence">A sua prestação mensal é 469.70 por pedir 20,000.00 emprestados (um carro com preço de 25,000.00 menos uma entrada de 5,000.00) ao longo de 4 anos a 6.00% por ano, na sua própria moeda.</div>
+        <div class="result-sentence" id="sentence">A sua prestação mensal é 469.70 para pedir emprestado 20,000.00 (um carro com preço de 25,000.00 menos um depósito de 5,000.00) ao longo de 4 anos às 6.00% ao ano, na sua própria moeda.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -143,15 +143,15 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Juros totais: 2,545.63</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Montante pedido: 20,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Montante pedido emprestado: 20,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte da sua conta</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Preço do automóvel</td><td class="num">25,000.00</td></tr>
-            <tr><td>Entrada</td><td class="num">−5,000.00</td></tr>
-            <tr><td>Montante pedido</td><td class="num">20,000.00</td></tr>
+            <tr><td>Preço do carro</td><td class="num">25,000.00</td></tr>
+            <tr><td>Deposit</td><td class="num">−5,000.00</td></tr>
+            <tr><td>Montante pedido emprestado</td><td class="num">20,000.00</td></tr>
             <tr><td>Prestação mensal (o seu resultado)</td><td class="num">469.70</td></tr>
             <tr><td>Juros totais</td><td class="num">2,545.63</td></tr>
             <tr><td>Total pago ao longo de 4 anos</td><td class="num">22,545.63</td></tr>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Dinheiro, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "Prestação mensal: carro de 25,000, entrada de 5,000, 6% ao longo de 4 anos", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "Prestação mensal: carro de 20,000, sem entrada, 5% ao longo de 5 anos", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "A entrada cobre o preço inteiro: carro de 30,000, entrada de 30,000", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "Entrada vazia: a caixa do preço do carro deixada em branco", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "vazio", "expect_text": "Estado: vazio"}, {"label": "Entrada superior ao preço: carro de 20,000, entrada de 25,000", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "inválido", "expect_text": "Entrada superior ao preço, sem resultado"}], "fields": ["price", "entrada", "rate", "years"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "Prestação mensal: carro de 25,000, entrada de 5,000, 6% ao longo de 4 anos", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "Prestação mensal: carro de 20,000, sem entrada, 5% ao longo de 5 anos", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "A entrada cobre o preço inteiro: carro de 30,000, entrada de 30,000", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "Entrada vazia: a caixa do preço do carro deixada em branco", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "empty", "expect_text": "Estado: vazio"}, {"label": "Entrada superior ao preço: carro de 20,000, entrada de 25,000", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "invalid", "expect_text": "Entrada superior ao preço, sem resultado"}], "fields": ["price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

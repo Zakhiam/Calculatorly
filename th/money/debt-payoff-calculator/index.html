@@ -109,7 +109,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">แบบ snowball: 11 เดือน ดอกเบี้ย $614.09 แบบ avalanche: 11 เดือน ดอกเบี้ย $584.66</div>
-        <div class="result-sentence" id="sentence">หนี้รวม $10,000.00 ลำดับแบบ snowball: หนี้ 3, หนี้ 1, หนี้ 2 ลำดับแบบ avalanche: หนี้ 1, หนี้ 3, หนี้ 2</div>
+        <div class="result-sentence" id="sentence">หนี้รวม $10,000.00 ลำดับแบบ snowball: หนี้ 3, หนี้ 1, หนี้ 2 ลำดับแบบ avalanche: หนี้ 1, หนี้ 3, หนี้ 2.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -149,7 +149,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>ผลลัพธ์ของคุณ วาดไว้</h2>
       <p>แถบและตารางนี้วาดจากตัวเลขที่คุณกรอกด้านบน เปลี่ยนตัวเลขแล้วมันจะเปลี่ยนตาม</p>
-      <div class="bar" role="img" id="bar" aria-label="แถบแสดงหนี้รวม $10,000.00 จากหนี้บวกดอกเบี้ยแบบ avalanche">
+      <div class="bar" role="img" id="bar" aria-label="แถบแสดงหนี้รวม $10,000.00 จากราคาเต็ม ">
         <div class="seg-a" style="width:94.48%"></div>
         <div class="seg-b"></div>
       </div>
@@ -165,7 +165,7 @@
             <tr><td>ค่างวดรายเดือน</td><td class="num">$1,000.00</td></tr>
             <tr><td>เดือนแบบ snowball</td><td class="num">11 เดือน</td></tr>
             <tr><td>ดอกเบี้ยแบบ snowball</td><td class="num">$614.09</td></tr>
-            <tr><td>จำนวนเดือนแบบ avalanche</td><td class="num">11 เดือน</td></tr>
+            <tr><td>เดือนแบบ avalanche</td><td class="num">11 เดือน</td></tr>
             <tr><td>ดอกเบี้ยแบบ avalanche</td><td class="num">$584.66</td></tr>
             <tr><td>ลำดับแบบ snowball</td><td class="num">หนี้ 3, หนี้ 1, หนี้ 2</td></tr>
             <tr><td>ลำดับแบบ avalanche</td><td class="num">หนี้ 1, หนี้ 3, หนี้ 2</td></tr>
@@ -250,7 +250,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมการเงิน สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "แถบ", "tests": [{"label": "หนี้ $3,000 ที่ 20%, $5,000 ที่ 10%, $2,000 ที่ 15% จ่ายเดือนละ $1,000", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "แบบ snowball: 11 เดือน ดอกเบี้ย $614.09 แบบ avalanche: 11 เดือน ดอกเบี้ย $584.66"}, {"label": "หนี้ $1,000 ที่ 5% และ $2,000 ที่ 25% จ่ายเดือนละ $500", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "แบบ snowball: 7 เดือน ดอกเบี้ย $211.02 แบบ avalanche: 7 เดือน ดอกเบี้ย $135.04"}, {"label": "ค่างวดน้อยเกินไป: $50 ต่อเดือนสำหรับ $5,000 ที่ 20%", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "invalid", "expect_text": "ค่างวดไม่ครอบคลุมดอกเบี้ยรายเดือน ดังนั้นหนี้จึงไม่มีวันลดลง"}, {"label": "ข้อมูลว่าง: ช่องค่างวดรายเดือนปล่อยว่างไว้", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "ว่างเปล่า", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "หนี้ที่ใหญ่มาก: $999,999,999,999 ที่ 12% และ $500,000,000,000 ที่ 8%", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "แบบ snowball: 154 เดือน ดอกเบี้ย $1,477,698,345,013.24 แบบ avalanche: 125 เดือน ดอกเบี้ย $884,107,241,256.08"}], "fields": ["payment", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "แถบ", "tests": [{"label": "หนี้ $3,000 ที่ 20%, $5,000 ที่ 10%, $2,000 ที่ 15% จ่ายเดือนละ $1,000", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "แบบ snowball: 11 เดือน ดอกเบี้ย $614.09 แบบ avalanche: 11 เดือน ดอกเบี้ย $584.66"}, {"label": "หนี้ $1,000 ที่ 5% และ $2,000 ที่ 25% จ่ายเดือนละ $500", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "แบบ snowball: 7 เดือน ดอกเบี้ย $211.02 แบบ avalanche: 7 เดือน ดอกเบี้ย $135.04"}, {"label": "ค่างวดน้อยเกินไป: $50 ต่อเดือนสำหรับ $5,000 ที่ 20%", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "invalid", "expect_text": "ค่างวดไม่ครอบคลุมดอกเบี้ยรายเดือน ดังนั้นหนี้จึงไม่มีวันลดลง"}, {"label": "ข้อมูลว่าง: ช่องค่างวดรายเดือนปล่อยว่างไว้", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "empty", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "หนี้ที่ใหญ่มาก: $999,999,999,999 ที่ 12% และ $500,000,000,000 ที่ 8%", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "แบบ snowball: 154 เดือน ดอกเบี้ย $1,477,698,345,013.24 แบบ avalanche: 125 เดือน ดอกเบี้ย $884,107,241,256.08"}], "fields": ["payment", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

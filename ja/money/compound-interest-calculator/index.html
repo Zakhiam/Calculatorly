@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">1,647.01</div>
-        <div class="result-sentence" id="sentence">1,000.00は年5.00%、年12回複利で10年後に1,647.01になります（お使いの通貨で表示）。</div>
+        <div class="result-sentence" id="sentence">1,000.00 に増えます 1,647.01 で 10 years で 5.00% 年間、複利は 12 年に 、自分の通貨で計算します。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,22 +137,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：将来価値1,647.01のうち得られた利息647.01">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：得られる利息 647.01 将来価値から 1,647.01">
         <div class="seg-a" style="width:39.28%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">得た利息：647.01</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">最初の金額：1,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">得られる利息： 647.01</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">開始金額： 1,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>最初の金額</td><td class="num">1,000.00</td></tr>
-            <tr><td>得た利息</td><td class="num">647.01</td></tr>
+            <tr><td>開始金額</td><td class="num">1,000.00</td></tr>
+            <tr><td>得られる利息</td><td class="num">647.01</td></tr>
             <tr><td>将来価値（あなたの結果）</td><td class="num">1,647.01</td></tr>
-            <tr><td>実質年利</td><td class="num">5.12%</td></tr>
+            <tr><td>実効年利</td><td class="num">5.12%</td></tr>
           </tbody>
         </table>
       </div>
@@ -194,6 +194,9 @@
         <li><a href="/ja/money/simple-interest-calculator/">単利計算機<span class="d">金額に対する単利を時間とともに計算します。</span><span class="u mono">calculatorly.online/money/simple-interest-calculator/</span></a></li>
         <li><a href="/ja/money/savings-goal-calculator/">貯蓄目標計算機<span class="d">目標を達成するために毎月どれだけ貯めればよいか計算します。</span><span class="u mono">calculatorly.online/money/savings-goal-calculator/</span></a></li>
         <li><a href="/ja/money/retirement-calculator/">老後資金計算機<span class="d">老後の貯蓄がいくらになるか計算します。</span><span class="u mono">calculatorly.online/money/retirement-calculator/</span></a></li>
+        <li><a href="/ja/money/iul-compound-interest-calculator/">IUL複利計算機<span class="d">キャップ、フロア、参加率によるインデックス付与を試算する。</span><span class="u mono">calculatorly.online/money/iul-compound-interest-calculator/</span></a></li>
+        <li><a href="/ja/money/reverse-compound-interest-calculator/">逆複利計算機<span class="d">目標に必要な開始金額、金利、または時間を解く。</span><span class="u mono">calculatorly.online/money/reverse-compound-interest-calculator/</span></a></li>
+        <li><a href="/ja/money/compound-interest-with-withdrawals-calculator/">引き出し付き複利計算機<span class="d">期間ごとにお金を引き出しながら成長させる。</span><span class="u mono">calculatorly.online/money/compound-interest-with-withdrawals-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -234,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> お金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-table", "tests": [{"label": "月複利、年5%で10年間、1,000", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "年4%、年1回複利で20年間、5,000", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "利息が0：5%で5年間の2,000は2,000のままです", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "空の入力：開始金額の欄が空欄です", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "空", "expect_text": "州：空欄"}, {"label": "非常に大きな値：月複利で年5%、10年の999,999,999,999", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["principal", "rate", "years", "times"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-table", "tests": [{"label": "月複利、年5%で10年間、1,000", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "年4%、年1回複利で20年間、5,000", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "利息が0：5%で5年間の2,000は2,000のままです", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "空の入力：開始金額の欄が空欄です", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "empty", "expect_text": "州：空欄"}, {"label": "非常に大きな値：月複利で年5%、10年の999,999,999,999", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["principal", "rate", "years", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

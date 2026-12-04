@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">2.9 litru</div>
-        <div class="result-sentence" id="sentence">Při 70.00 kg a 1.00 aktivní hodině miřte na 2.9 litru vody denně. Jedná se pouze o obecný orientační údaj, nikoli o lékařskou radu.</div>
+        <div class="result-sentence" id="sentence">V 70.00 kg s 1.00 aktivních hodin, snažte se o 2.9 litru vody denně. Toto je pouze obecný návod, ne lékařská rada.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,21 +129,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující denní příjem z 4 litrů">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující denní příjem ze 4 litrů">
         <div class="seg-a" style="width:71.25%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Denní příjem: 2.9 litru</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Průvodce: nejvýše asi 4 litry denně</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Návod: nejvýše asi 4 litry denně</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Základní částka (35 ml na kg)</td><td class="num">2.45 litru</td></tr>
-            <tr><td>Extra za aktivitu (400 ml za hodinu)</td><td class="num">0.40 litru</td></tr>
-            <tr><td>Denní příjem vody (váš výsledek)</td><td class="num">2.9 litru</td></tr>
+            <tr><td>Základní množství (35 ml na kg)</td><td class="num">2.45 litrů</td></tr>
+            <tr><td>Navíc za aktivitu (400 ml za hodinu)</td><td class="num">0.40 litrů</td></tr>
+            <tr><td>Denní příjem vody (váš výsledek)</td><td class="num">2.9 litrů</td></tr>
             <tr><td>V mililitrech</td><td class="num">2,850 ml</td></tr>
           </tbody>
         </table>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Zdraví a fitness, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 aktivní hodina", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 litru"}, {"label": "80 kg, bez aktivity", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 litru"}, {"label": "60 kg, 2 aktivní hodiny", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 litru"}, {"label": "Prázdný vstup: váha nevyplněna", "inputs": {"weight": "", "activity": "1"}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Váha pod rozsahem: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "Váha musí být mezi 20 a 300 kg."}], "fields": ["weight", "aktivita"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 aktivní hodina", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 litru"}, {"label": "80 kg, bez aktivity", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 litru"}, {"label": "60 kg, 2 aktivní hodiny", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 litru"}, {"label": "Prázdný vstup: váha nevyplněna", "inputs": {"weight": "", "activity": "1"}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Váha pod rozsahem: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "Váha musí být mezi 20 a 300 kg."}], "fields": ["weight", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

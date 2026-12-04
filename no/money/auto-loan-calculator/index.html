@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">469.70</div>
-        <div class="result-sentence" id="sentence">Din månedlige betaling er 469.70 for å låne 20,000.00 (en bil priset til 25,000.00 minus en egenkapital på 5,000.00) over 4 år til 6.00% i året, i din egen valuta.</div>
+        <div class="result-sentence" id="sentence">Din månedlige betaling er 469.70 for lån 20,000.00 (en bil priset til 25,000.00 minus en egenkapital på 5,000.00) over 4 år kl 6.00% i året, i din egen valuta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Søyle som viser totale renter 2,545.63 av totalt betalte 22,545.63">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser totale renter 2,545.63 av totalt betalt 22,545.63">
         <div class="seg-a" style="width:11.29%"></div>
         <div class="seg-b"></div>
       </div>
@@ -150,10 +150,10 @@
           <thead><tr><th scope="col">En del av summen din</th><th scope="col" class="num">Verdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Bilpris</td><td class="num">25,000.00</td></tr>
-            <tr><td>Egenkapital</td><td class="num">−5,000.00</td></tr>
+            <tr><td>Deposit</td><td class="num">−5,000.00</td></tr>
             <tr><td>Lånt beløp</td><td class="num">20,000.00</td></tr>
             <tr><td>Månedlig betaling (resultatet ditt)</td><td class="num">469.70</td></tr>
-            <tr><td>Totale renter</td><td class="num">2,545.63</td></tr>
+            <tr><td>Total rente</td><td class="num">2,545.63</td></tr>
             <tr><td>Totalt betalt over 4 år</td><td class="num">22,545.63</td></tr>
           </tbody>
         </table>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Money-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "autolån", "chart": "bar-bord", "tests": [{"label": "Månedlig betaling: 25,000 bil, 5,000 egenkapital, 6% over 4 år", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "Månedlig betaling: 20,000 bil, ingen egenkapital, 5% over 5 år", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "Egenkapital dekker hele prisen: 30,000 bil, 30,000 egenkapital", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "Tomt inndata: boksen for bilpris er tom", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "tømme", "expect_text": "Tilstand: tom"}, {"label": "Sett inn mer enn prisen: 20,000 bil, 25,000 egenkapital", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "ugyldig", "expect_text": "Sett inn mer enn pris, ingen resultat"}], "fields": ["pris", "egenkapital", "sats", "år"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-bord", "tests": [{"label": "Månedlig betaling: 25,000 bil, 5,000 egenkapital, 6% over 4 år", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "Månedlig betaling: 20,000 bil, ingen egenkapital, 5% over 5 år", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "Egenkapital dekker hele prisen: 30,000 bil, 30,000 egenkapital", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "Tomt inndata: boksen for bilpris er tom", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "empty", "expect_text": "Tilstand: tom"}, {"label": "Sett inn mer enn prisen: 20,000 bil, 25,000 egenkapital", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "invalid", "expect_text": "Sett inn mer enn pris, ingen resultat"}], "fields": ["price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

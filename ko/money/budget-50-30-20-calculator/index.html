@@ -84,8 +84,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
-        <div class="result" id="result">$2,000.00 필요, $1,200.00 원, $800.00 절약</div>
-        <div class="result-sentence" id="sentence">필요에 따라 50%, 원하는 것에 30%, 저축에 20%, 세후 월 $4,000.00부터.</div>
+        <div class="result" id="result">요구사항 $2,000.00, 원함 $1,200.00, 저축 $800.00</div>
+        <div class="result-sentence" id="sentence">필요 50%, 원하는 30%, 저축 20% $4,000.00 세금 후 한 달.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,8 +130,8 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">요구 사항(50%): $2,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Wants (30%) and savings (20%): $2,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">요구사항(50%): $2,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">원하는 것(30%) 및 절감액(20%): $2,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -222,7 +222,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Money 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "예산-50-30-20", "chart": "바", "tests": [{"label": "월 소득 세후 $4,000", "inputs": {"income": "4000"}, "expect": "$2,000.00 필요, $1,200.00 원, $800.00 절약"}, {"label": "월 소득 세후 $3,000", "inputs": {"income": "3000"}, "expect": "$1,500.00 필요, $900.00 원, $600.00 절약"}, {"label": "소득 없음: 월 $0", "inputs": {"income": "0"}, "expect": "$0.00 필요, $0.00 원, $0.00 절감"}, {"label": "빈 입력: 소득 상자가 비어 있습니다.", "inputs": {"income": ""}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 높은 수입: 월 $999,999,999,999", "inputs": {"income": "999999999999"}, "expect": "$499,999,999,999.50 필요, $299,999,999,999.70 원, 절약 $199,999,999,999.80"}], "fields": ["소득"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "바", "tests": [{"label": "월 소득 세후 $4,000", "inputs": {"income": "4000"}, "expect": "요구사항 $2,000.00, 원함 $1,200.00, 저축 $800.00"}, {"label": "월 소득 세후 $3,000", "inputs": {"income": "3000"}, "expect": "요구사항 $1,500.00, 원함 $900.00, 저축 $600.00"}, {"label": "소득 없음: 월 $0", "inputs": {"income": "0"}, "expect": "요구사항 $0.00, 원함 $0.00, 저축 $0.00"}, {"label": "빈 입력: 소득 상자가 비어 있습니다.", "inputs": {"income": ""}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 높은 수입: 월 $999,999,999,999", "inputs": {"income": "999999999999"}, "expect": "요구사항 $499,999,999,999.50, 원함 $299,999,999,999.70, 저축 $199,999,999,999.80"}], "fields": ["income"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

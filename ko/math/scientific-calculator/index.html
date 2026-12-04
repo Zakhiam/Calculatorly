@@ -117,7 +117,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">14</div>
-        <div class="result-sentence" id="sentence">2+3*4 = 14. 각도는 도 단위이며 답은 소수점 이하 10자리까지 반올림됩니다.</div>
+        <div class="result-sentence" id="sentence">2+3*4 = 14. 각도는 도 단위이며 답은 소수점 이하 10자리에서 반올림됩니다.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -157,19 +157,19 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="답변 14를 표시하는 막대">
+      <div class="bar" role="img" id="bar" aria-label="답변을 표시하는 바 14">
         <div class="seg-a" style="width:14%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">답: 14</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">답변: 14</span></span>
         <span><span class="swatch b"></span><span id="legend-b">합계: 2+3*4</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>합계</td><td class="num">2+3*4</td></tr>
+            <tr><td>Sum</td><td class="num">2+3*4</td></tr>
             <tr><td>답변(결과)</td><td class="num">14</td></tr>
             <tr><td>소수점 2자리까지 답하세요</td><td class="num">14.00</td></tr>
           </tbody>
@@ -253,7 +253,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 수학 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "과학적", "chart": "바 테이블", "tests": [{"label": "2+3*4(덧셈 전 곱셈)", "inputs": {"expr": "2+3*4"}, "expect": "14"}, {"label": "제곱(16)+2^3", "inputs": {"expr": "제곱(16)+2^3"}, "expect": "12"}, {"label": "sin(30)(도)", "inputs": {"expr": "죄(30)"}, "expect": "0.5"}, {"label": "빈 입력: 합계 상자가 비어 있습니다.", "inputs": {"expr": ""}, "expect_state": "비어 있음", "expect_text": "상태: 비어 있음"}, {"label": "읽을 수 없는 합계: 2++", "inputs": {"expr": "2++"}, "expect_state": "유효하지 않은", "expect_text": "합계를 읽을 수 없습니다. 결과가 없습니다."}], "fields": ["특급"], "keypad": true}</script>
+    <script type="application/json" id="tool-config">{"tool": "scientific", "chart": "바 테이블", "tests": [{"label": "2+3*4(덧셈 전 곱셈)", "inputs": {"expr": "2+3*4"}, "expect": "14"}, {"label": "제곱(16)+2^3", "inputs": {"expr": "sqrt(16)+2^3"}, "expect": "12"}, {"label": "sin(30)(도)", "inputs": {"expr": "sin(30)"}, "expect": "0.5"}, {"label": "빈 입력: 합계 상자가 비어 있습니다.", "inputs": {"expr": ""}, "expect_state": "empty", "expect_text": "상태: 비어 있음"}, {"label": "읽을 수 없는 합계: 2++", "inputs": {"expr": "2++"}, "expect_state": "invalid", "expect_text": "합계를 읽을 수 없습니다. 결과가 없습니다."}], "fields": ["expr"], "keypad": true}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">127.00</div>
-        <div class="result-sentence" id="sentence">100.00 při kurzu 1.27 se převede na 127.00. Tento web nenačítá aktuální kurzy — kurz je ten, který jste zadali.</div>
+        <div class="result-sentence" id="sentence">100.00 při sazbě ve výši 1.27 se převede na 127.00. This site does not fetch live rates — the rate is the one you typed.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující částku 100.00 oproti převedené částce 127.00">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující částku 100.00 vůči převedené částce 127.00">
         <div class="seg-a" style="width:78.74%"></div>
         <div class="seg-b"></div>
       </div>
@@ -144,8 +144,8 @@
             <tr><td>Částka k převodu</td><td class="num">100.00</td></tr>
             <tr><td>Směnný kurz (zadaný vámi)</td><td class="num">1.27</td></tr>
             <tr><td>Převedená částka (váš výsledek)</td><td class="num">127.00</td></tr>
-            <tr><td>Obrácená sazba</td><td class="num">0.7874</td></tr>
-            <tr><td>Stejná částka při sazbě 1.00</td><td class="num">100.00</td></tr>
+            <tr><td>Opačný kurz</td><td class="num">0.7874</td></tr>
+            <tr><td>Stejná částka při kurzu 1.00</td><td class="num">100.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Peníze, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "currency-converter", "chart": "pruh", "tests": [{"label": "100 při kurzu 1.27", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "250 při kurzu 0.85", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "1,000 při kurzu 110", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "Prázdný vstup: políčko s částkou nevyplněno", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velká částka: 999,999,999,999 při sazbě 1.5", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["částka", "rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "currency-converter", "chart": "pruh", "tests": [{"label": "100 při kurzu 1.27", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "250 při kurzu 0.85", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "1,000 při kurzu 110", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "Prázdný vstup: políčko s částkou nevyplněno", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velká částka: 999,999,999,999 při sazbě 1.5", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["amount", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

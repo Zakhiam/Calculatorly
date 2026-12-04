@@ -84,8 +84,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
-        <div class="result" id="result">10 мая 2027</div>
-        <div class="result-sentence" id="sentence">Это 40 недель с первого дня последней менструации. Сегодня вы беременны около 14 недель.</div>
+        <div class="result" id="result">10 May 2027</div>
+        <div class="result-sentence" id="sentence">Это 40 недель от первого дня последней менструации. Вы примерно 16 недель беременности сегодня.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -125,22 +125,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ваш результат, нарисованный</h2>
       <p>Эта полоса и таблица нарисованы из введённых вами чисел выше. Измените число, и они изменятся вместе с ним.</p>
-      <div class="bar" role="img" id="bar" aria-label="Полоса показывает 14 недель из 40">
+      <div class="bar" role="img" id="bar" aria-label="Полоса показывает 16 недель из 40">
         <div class="seg-a" style="width:35%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Недель беременности: 14</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Недель беременности: 16</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Полная беременность: 40 недель</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Предполагаемая дата родов (ваш результат)</td><td class="num">10 мая 2027</td></tr>
-            <tr><td>Неделя беременности</td><td class="num">14 недель</td></tr>
-            <tr><td>Триместр</td><td class="num">Второй триместр (недели 14–27)</td></tr>
-            <tr><td>Первый день последней менструации</td><td class="num">3 августа 2026</td></tr>
+            <tr><td>Предполагаемый срок (ваш результат)</td><td class="num">10 May 2027</td></tr>
+            <tr><td>Неделя беременности</td><td class="num">16 недель</td></tr>
+            <tr><td>Trimester</td><td class="num">Second trimester (weeks 14–27)</td></tr>
+            <tr><td>Первый день последней менструации</td><td class="num">3 August 2026</td></tr>
           </tbody>
         </table>
       </div>
@@ -182,7 +182,11 @@
         <li><a href="/ru/health/body-fat-calculator/">Калькулятор процента жира<span class="d">Процент жира по измерениям роста, талии, шеи и бедра.</span><span class="u mono">calculatorly.online/health/body-fat-calculator/</span></a></li>
         <li><a href="/ru/health/ideal-weight-calculator/">Калькулятор идеального веса<span class="d">Здоровый диапазон веса для роста, по распространённым формулам.</span><span class="u mono">calculatorly.online/health/ideal-weight-calculator/</span></a></li>
         <li><a href="/ru/health/macro-calculator/">Калькулятор макронутриентов<span class="d">Дневные макронутриенты в граммах по калориям и цели.</span><span class="u mono">calculatorly.online/health/macro-calculator/</span></a></li>
-      </ul>
+      
+        <li><a href="/ru/health/conception-calculator/">Калькулятор зачатия<span class="d">Наиболее вероятная дата зачатия от последней менструации, даты родов или даты сканирования.</span><span class="u mono">calculatorly.online/health/conception-calculator/</span></a></li>
+              <li><a href="https://calculatorly.online/ru/health/baby-age-calculator/">Калькулятор возраста малыша<span class="d">Точный возраст в годах, месяцах и днях, со следующей вехой.</span><span class="u mono">calculatorly.online/health/baby-age-calculator/</span></a></li>
+        <li><a href="https://calculatorly.online/ru/health/baby-names/">Имена для детей<span class="d">Имена для девочек, мальчиков и редкие имена со значениями, в одном центре.</span><span class="u mono">calculatorly.online/health/baby-names/</span></a></li>
+</ul>
     </section>
 
     <section class="part" aria-labelledby="testsH">
@@ -222,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Здоровье и фитнес», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pregnancy-due-date", "chart": "полоса", "tests": [{"label": "Последняя менструация началась 3 August 2026", "inputs": {"lmp": "2026-08-03"}, "expect": "10 мая 2027"}, {"label": "Последняя менструация началась 1 January 2026", "inputs": {"lmp": "2026-01-01"}, "expect": "8 октября 2026"}, {"label": "Последняя менструация началась 15 June 2026", "inputs": {"lmp": "2026-06-15"}, "expect": "22 марта 2027"}, {"label": "Пустой ввод: дата не выбрана", "inputs": {"lmp": ""}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Дата в будущем: 1 января 2100", "inputs": {"lmp": "2100-01-01"}, "expect_state": "invalid", "expect_text": "Последняя менструация не может начаться в будущем"}], "fields": ["lmp"]}</script>
+    <script type="application/json" id="tool-config">{"tool":"pregnancy-due-date","chart":"полоса","tests":[{"label":"Последняя менструация началась 3 August 2026","inputs":{"lmp":"2026-08-03"},"expect":"10 May 2027"},{"label":"Последняя менструация началась 1 January 2026","inputs":{"lmp":"2026-01-01"},"expect":"8 October 2026"},{"label":"Последняя менструация началась 15 June 2026","inputs":{"lmp":"2026-06-15"},"expect":"22 March 2027"},{"label":"Пустой ввод: дата не выбрана","inputs":{"lmp":""},"expect_state":"empty","expect_text":"Сообщение-подсказка, без результата, без NaN"},{"label":"Дата в будущем: 1 января 2100","inputs":{"lmp":"2100-01-01"},"expect_state":"invalid","expect_text":"Последняя менструация не может начаться в будущем"}],"fields":["lmp"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

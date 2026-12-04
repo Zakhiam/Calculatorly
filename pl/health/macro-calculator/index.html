@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sprawdzone ✓</div>
         <div class="result-label">Wynik</div>
         <div class="result" id="result">Białko 150 g, Węglowodany 200 g, Tłuszcz 67 g</div>
-        <div class="result-sentence" id="sentence">Białko daje 600 kalorii, węglowodany 800, a tłuszcz 603, z zaokrąglonych gramów.</div>
+        <div class="result-sentence" id="sentence">Białko daje 600 kalorii, węglowodany 800 i tłuszcz 603, z zaokrąglonych gramów.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Twój wynik, narysowany</h2>
       <p>Ten pasek i tabela są rysowane z liczb, które wpisałeś powyżej. Zmień liczbę, a zmienią się wraz z nią.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pasek pokazujący kalorie z białka spośród całości">
+      <div class="bar" role="img" id="bar" aria-label="Pasek pokazujący kalorie z białka z całości">
         <div class="seg-a" style="width:29.96%"></div>
         <div class="seg-b"></div>
       </div>
@@ -149,9 +149,9 @@
         <table>
           <thead><tr><th scope="col">Część Twojej sumy</th><th scope="col" class="num">Wartość</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Białko</td><td class="num">150 g (600 kalorii)</td></tr>
-            <tr><td>Węglowodany</td><td class="num">200 g (800 kalorii)</td></tr>
-            <tr><td>Tłuszcz</td><td class="num">67 g (603 kalorie)</td></tr>
+            <tr><td>Protein</td><td class="num">150 g (600 kalorii)</td></tr>
+            <tr><td>Carbs</td><td class="num">200 g (800 kalorii)</td></tr>
+            <tr><td>Fat</td><td class="num">67 g (603 kalorii)</td></tr>
             <tr><td>Suma z zaokrąglonych gramów</td><td class="num">2003 kalorie</td></tr>
           </tbody>
         </table>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan tego narzędzia:</strong> tylko jedna strona, w dziale Zdrowie i fitness, zbudowana ze wspólnego szablonu bez bibliotek i bez serwera. Elementy bezpieczeństwa wymagające serwera (logowanie, baza danych, zasady haseł) nie dotyczą — to statyczna strona bez logowania i bez przechowywanych danych.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "pasek", "tests": [{"label": "2,000 kalorii, 30% białka, 40% węglowodanów, 30% tłuszczu", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Białko 150 g, Węglowodany 200 g, Tłuszcz 67 g"}, {"label": "2,500 kalorii, 25% białka, 50% węglowodanów, 25% tłuszczu", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Białko 156 g, Węglowodany 313 g, Tłuszcz 69 g"}, {"label": "Podział sumuje się do 90, a nie 100", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "invalid", "expect_text": "Białko, węglowodany i tłuszcz muszą sumować się do 100%"}, {"label": "Puste dane: pole kalorii pozostawione puste", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "empty", "expect_text": "Komunikat zachęty, brak wyniku, brak NaN"}, {"label": "Bardzo duże kalorie: 100,000 dziennie, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Białko 7500 g, Węglowodany 10000 g, Tłuszcz 3333 g"}], "fields": ["kalorie", "protein", "carbs", "fat"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "pasek", "tests": [{"label": "2,000 kalorii, 30% białka, 40% węglowodanów, 30% tłuszczu", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Białko 150 g, Węglowodany 200 g, Tłuszcz 67 g"}, {"label": "2,500 kalorii, 25% białka, 50% węglowodanów, 25% tłuszczu", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Białko 156 g, Węglowodany 313 g, Tłuszcz 69 g"}, {"label": "Podział sumuje się do 90, a nie 100", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "invalid", "expect_text": "Białko, węglowodany i tłuszcz muszą sumować się do 100%"}, {"label": "Puste dane: pole kalorii pozostawione puste", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "empty", "expect_text": "Komunikat zachęty, brak wyniku, brak NaN"}, {"label": "Bardzo duże kalorie: 100,000 dziennie, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Białko 7500 g, Węglowodany 10000 g, Tłuszcz 3333 g"}], "fields": ["calories", "protein", "carbs", "fat"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

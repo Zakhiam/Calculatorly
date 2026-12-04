@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">Biến đổi rẻ hơn $25,196.07</div>
-        <div class="result-sentence" id="sentence">Chi phí cố định tổng cộng $500,249.23 và chi phí biến đổi tổng cộng $475,053.16 trong 300 tháng, nếu lãi suất biến đổi không bao giờ thay đổi.</div>
+        <div class="result-sentence" id="sentence">Chi phí cố định $500,249.23 tổng cộng và chi phí biến đổi $475,053.16 tổng cộng trong 300 tháng, nếu mức biến đổi không bao giờ thay đổi.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -149,8 +149,8 @@
         <table>
           <thead><tr><th scope="col">Phần của phép tính của bạn</th><th scope="col" class="num">Giá trị</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Khoản trả hàng tháng cố định</td><td class="num">$1,667.50</td></tr>
-            <tr><td>Khoản trả hàng tháng biến đổi</td><td class="num">$1,583.51</td></tr>
+            <tr><td>Khoản trả cố định hàng tháng</td><td class="num">$1,667.50</td></tr>
+            <tr><td>Khoản trả biến đổi hàng tháng</td><td class="num">$1,583.51</td></tr>
             <tr><td>Tổng chi phí cố định</td><td class="num">$500,249.23</td></tr>
             <tr><td>Tổng chi phí biến đổi</td><td class="num">$475,053.16</td></tr>
             <tr><td>Chênh lệch (kết quả của bạn)</td><td class="num">$25,196.07</td></tr>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Tiền bạc, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, cố định 4.5%, thả nổi 4%, 25 năm", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Biến đổi rẻ hơn $25,196.07"}, {"label": "$200,000, cố định 3%, thả nổi 5%, 20 năm", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "Cố định rẻ hơn $50,571.91"}, {"label": "Cùng mức cả hai chiều: $100,000 ở mức 4%, 10 năm", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "Cả hai khoản vay tốn như nhau: tổng cộng $121,494.17."}, {"label": "Nhập trống: khoản vay bị bỏ trống", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "trống", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Giá trị rất lớn: khoản vay $999,999,999,999", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Biến đổi rẻ hơn $83,986,912,992.59"}], "fields": ["khoản vay", "fixed_rate", "variable_rate", "kỳ hạn"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, cố định 4.5%, thả nổi 4%, 25 năm", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Biến đổi rẻ hơn $25,196.07"}, {"label": "$200,000, cố định 3%, thả nổi 5%, 20 năm", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "Cố định rẻ hơn $50,571.91"}, {"label": "Cùng mức cả hai chiều: $100,000 ở mức 4%, 10 năm", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "Cả hai khoản vay tốn như nhau: tổng cộng $121,494.17."}, {"label": "Nhập trống: khoản vay bị bỏ trống", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "empty", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Giá trị rất lớn: khoản vay $999,999,999,999", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Biến đổi rẻ hơn $83,986,912,992.59"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

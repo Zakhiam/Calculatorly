@@ -156,7 +156,7 @@
             <tr><td>Hvileforbrænding (BMR)</td><td class="num">1,649 kalorier om dagen</td></tr>
             <tr><td>Aktivitetsfaktor</td><td class="num">1.55</td></tr>
             <tr><td>Daglige kalorier, TDEE (dit resultat)</td><td class="num">2,556 kalorier om dagen</td></tr>
-            <tr><td>For at tabe ca. et halvt kilogram om ugen</td><td class="num">2,056 kalorier om dagen</td></tr>
+            <tr><td>For at tabe omkring et halvt kilo om ugen</td><td class="num">2,056 kalorier om dagen</td></tr>
             <tr><td>For at tage langsomt på i vægt</td><td class="num">3,056 kalorier om dagen</td></tr>
           </tbody>
         </table>
@@ -198,6 +198,7 @@
         <li><a href="../../guides/bmr-tdee-guide/">Lær, hvordan: BMR- og TDEE-vejledning: Hvileforbrænding og daglige kalorier<span class="d">Lær, hvordan hvileforbrænding og dagligt kaloriebehov regnes ud, og hvordan aktivitet ændrer svaret.</span><span class="u mono">calculatorly.online/guides/bmr-tdee-guide/</span></a></li>
         <li><a href="/da/health/bmr-calculator/">BMR-beregner<span class="d">Regn dit basalstofskifte ud, de kalorier du forbrænder i hvile.</span><span class="u mono">calculatorly.online/health/bmr-calculator/</span></a></li>
         <li><a href="/da/health/bmi-calculator/">BMI-beregner<span class="d">Regn dit Body Mass Index ud fra højde og vægt.</span><span class="u mono">calculatorly.online/health/bmi-calculator/</span></a></li>
+        <li><a href="/da/health/metabolic-age-calculator/">Metabolisk Aldersberegner<span class="d">Den alder, din hvileforbrænding svarer til, med eller uden kropsfedt.</span><span class="u mono">calculatorly.online/health/metabolic-age-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -238,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Sundhed og fitness-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "calorie-tdee", "chart": "bar-table", "tests": [{"label": "TDEE: mand, 30 år, 70 kg, 175 cm, moderat aktiv", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "mand", "activity": "1.55"}, "expect": "2,556"}, {"label": "TDEE: kvinde, 25 år, 60 kg, 165 cm, let aktiv", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "kvinde", "activity": "1.375"}, "expect": "1,850"}, {"label": "TDEE: mand, 45 år, 90 kg, 180 cm, stillesiddende", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "mand", "activity": "1.2"}, "expect": "2,166"}, {"label": "Tomt input: vægtfeltet efterladt tomt", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "mand", "activity": "1.55"}, "expect_state": "tom", "expect_text": "Stat: tom"}, {"label": "Uden for intervallet: alder på 5 år", "inputs": {"weight": "70", "height": "175", "age": "5", "sex": "mand", "activity": "1.55"}, "expect_state": "ugyldig", "expect_text": "Alder uden for intervallet, intet resultat"}], "fields": ["vægt", "højde", "alder", "køn", "aktivitet"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "calorie-tdee", "chart": "bar-table", "tests": [{"label": "TDEE: mand, 30 år, 70 kg, 175 cm, moderat aktiv", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect": "2,556"}, {"label": "TDEE: kvinde, 25 år, 60 kg, 165 cm, let aktiv", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "female", "activity": "1.375"}, "expect": "1,850"}, {"label": "TDEE: mand, 45 år, 90 kg, 180 cm, stillesiddende", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "male", "activity": "1.2"}, "expect": "2,166"}, {"label": "Tomt input: vægtfeltet efterladt tomt", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect_state": "empty", "expect_text": "Stat: tom"}, {"label": "Uden for intervallet: alder på 5 år", "inputs": {"weight": "70", "height": "175", "age": "5", "sex": "male", "activity": "1.55"}, "expect_state": "invalid", "expect_text": "Alder uden for intervallet, intet resultat"}], "fields": ["weight", "height", "age", "sex", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

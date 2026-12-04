@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>जाँचा गया ✓</div>
         <div class="result-label">परिणाम</div>
         <div class="result" id="result">33.33% मार्जिन</div>
-        <div class="result-sentence" id="sentence">लागत $60.00 और कीमत $90.00 से $30.00 का लाभ होता है: 33.33% का मार्जिन और 50.00% का मार्कअप।</div>
+        <div class="result-sentence" id="sentence">लागत $60.00 और मूल्य $90.00 का लाभ देते हैं $30.00: मार्जिन 33.33% और मार्कअप 50.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,7 +130,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>आपका परिणाम, चित्र में</h2>
       <p>यह बार और तालिका ऊपर डाली गई संख्याओं से बनाई गई हैं। कोई संख्या बदलें और वे उसके साथ बदल जाएँगी।</p>
-      <div class="bar" role="img" id="bar" aria-label="बार बिक्री मूल्य के हिस्से के रूप में लागत दिखाता है">
+      <div class="bar" role="img" id="bar" aria-label="बिक्री मूल्य के हिस्से के रूप में लागत दिखाता बार">
         <div class="seg-a" style="width:66.67%"></div>
         <div class="seg-b"></div>
       </div>
@@ -142,11 +142,11 @@
         <table>
           <thead><tr><th scope="col">आपके हिसाब का हिस्सा</th><th scope="col" class="num">मान</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>लागत</td><td class="num">$60.00</td></tr>
-            <tr><td>विक्रय मूल्य</td><td class="num">$90.00</td></tr>
-            <tr><td>लाभ</td><td class="num">$30.00</td></tr>
-            <tr><td>मार्जिन</td><td class="num">33.33%</td></tr>
-            <tr><td>मार्कअप</td><td class="num">50.00%</td></tr>
+            <tr><td>Cost</td><td class="num">$60.00</td></tr>
+            <tr><td>बिक्री मूल्य</td><td class="num">$90.00</td></tr>
+            <tr><td>Profit</td><td class="num">$30.00</td></tr>
+            <tr><td>Margin</td><td class="num">33.33%</td></tr>
+            <tr><td>Markup</td><td class="num">50.00%</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>इस टूल की योजना:</strong> सिर्फ़ एक पेज, पैसा हब में, साझा टेम्पलेट से बनाया गया, बिना लाइब्रेरी और बिना सर्वर। सुरक्षा चीज़ें जिनके लिए सर्वर चाहिए (लॉगिन, डेटाबेस, पासवर्ड नियम) N/A हैं — यह बिना लॉगिन और बिना सहेजे डेटा वाला स्थिर पेज है।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "margin", "chart": "margin", "tests": [{"label": "लागत $60.00, कीमत $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "33.33% मार्जिन"}, {"label": "लागत $40.00, कीमत $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "60.00% मार्जिन"}, {"label": "शून्य-लागत जाँच: लागत $0.00, मूल्य $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "100.00% मार्जिन"}, {"label": "बिना लाभ जाँच: लागत $80.00, कीमत $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "0.00% मार्जिन"}, {"label": "शून्य जाँच: बिक्री मूल्य शून्य है", "inputs": {"c": "50", "p": "0"}, "expect_state": "शून्य", "expect_text": "स्पष्ट संदेश: शून्य से भाग नहीं दे सकते"}], "fields": ["c", "p"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "margin", "chart": "margin", "tests": [{"label": "लागत $60.00, कीमत $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "33.33% मार्जिन"}, {"label": "लागत $40.00, कीमत $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "60.00% मार्जिन"}, {"label": "शून्य-लागत जाँच: लागत $0.00, मूल्य $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "100.00% मार्जिन"}, {"label": "बिना लाभ जाँच: लागत $80.00, कीमत $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "0.00% मार्जिन"}, {"label": "शून्य जाँच: बिक्री मूल्य शून्य है", "inputs": {"c": "50", "p": "0"}, "expect_state": "zero", "expect_text": "स्पष्ट संदेश: शून्य से भाग नहीं दे सकते"}], "fields": ["c", "p"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ελέγχθηκε ✓</div>
         <div class="result-label">Αποτέλεσμα</div>
-        <div class="result" id="result">5 Εργάσιμες ημέρες</div>
-        <div class="result-sentence" id="sentence">Από 2 Νοεμβρίου 2026 σε 6 Νοεμβρίου 2026 υπάρχουν 5 ημέρες συνολικά, 0 από αυτά Σαββατοκύριακο ημέρες, αφήνοντας 5 εργάσιμες ημέρες.</div>
+        <div class="result" id="result">5 εργάσιμες ημέρες</div>
+        <div class="result-sentence" id="sentence">Από 2 November 2026 σε 6 November 2026 υπάρχουν 5 ημέρες συνολικά, 0 από αυτά Σαββατοκύριακο ημέρες, αφήνοντας 5 εργάσιμες ημέρες.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,8 +141,8 @@
         <table>
           <thead><tr><th scope="col">Μέρος του σας άθροισμα</th><th scope="col" class="num">Τιμή</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Ημερομηνία έναρξης</td><td class="num">2 Νοεμβρίου 2026</td></tr>
-            <tr><td>Ημερομηνία λήξης</td><td class="num">6 Νοεμβρίου 2026</td></tr>
+            <tr><td>Ημερομηνία έναρξης</td><td class="num">2 November 2026</td></tr>
+            <tr><td>Ημερομηνία λήξης</td><td class="num">6 November 2026</td></tr>
             <tr><td>Σύνολο ημέρες (και τα δύο τελειώνει μετρήθηκε)</td><td class="num">5</td></tr>
             <tr><td>Σαββατοκύριακο ημέρες</td><td class="num">0</td></tr>
             <tr><td>Εργάσιμες ημέρες (το αποτέλεσμά σας)</td><td class="num">5</td></tr>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο ημερομηνία και ώρα κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "business-days", "chart": "bar-table", "tests": [{"label": "Δευτέρα 2 Νοεμβρίου σε Παρασκευή 6 Νοεμβρίου 2026", "inputs": {"start": "2026-11-02", "end": "2026-11-06"}, "expect": "5 Εργάσιμες ημέρες"}, {"label": "Σάββατο 7 Νοεμβρίου σε Κυριακή 8 Νοεμβρίου 2026", "inputs": {"start": "2026-11-07", "end": "2026-11-08"}, "expect": "0 Εργάσιμες ημέρες"}, {"label": "Δευτέρα 9 Νοεμβρίου σε Παρασκευή 13 Νοεμβρίου 2026", "inputs": {"start": "2026-11-09", "end": "2026-11-13"}, "expect": "5 Εργάσιμες ημέρες"}, {"label": "Κενός είσοδος: ημερομηνία λήξης απομένει κενό", "inputs": {"start": "2026-11-02", "end": ""}, "expect_state": "Κενός", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Ημερομηνία έναρξης μετά από ημερομηνία λήξης", "inputs": {"start": "2026-11-06", "end": "2026-11-02"}, "expect_state": "Εύρος", "expect_text": "Ημερομηνία έναρξης είναι μετά από ημερομηνία λήξης."}], "fields": ["Ξεκινήστε", "Τέλος"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "business-days", "chart": "bar-table", "tests": [{"label": "Δευτέρα 2 Νοεμβρίου σε Παρασκευή 6 Νοεμβρίου 2026", "inputs": {"start": "2026-11-02", "end": "2026-11-06"}, "expect": "5 εργάσιμες ημέρες"}, {"label": "Σάββατο 7 Νοεμβρίου σε Κυριακή 8 Νοεμβρίου 2026", "inputs": {"start": "2026-11-07", "end": "2026-11-08"}, "expect": "0 εργάσιμες ημέρες"}, {"label": "Δευτέρα 9 Νοεμβρίου σε Παρασκευή 13 Νοεμβρίου 2026", "inputs": {"start": "2026-11-09", "end": "2026-11-13"}, "expect": "5 εργάσιμες ημέρες"}, {"label": "Κενός είσοδος: ημερομηνία λήξης απομένει κενό", "inputs": {"start": "2026-11-02", "end": ""}, "expect_state": "empty", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Ημερομηνία έναρξης μετά από ημερομηνία λήξης", "inputs": {"start": "2026-11-06", "end": "2026-11-02"}, "expect_state": "range", "expect_text": "Ημερομηνία έναρξης είναι μετά από ημερομηνία λήξης."}], "fields": ["start", "end"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

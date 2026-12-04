@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ellenőrizve ✓</div>
         <div class="result-label">Eredmény</div>
         <div class="result" id="result">127.00</div>
-        <div class="result-sentence" id="sentence">100.00 1.27-es árfolyamon 127.00-re vált át. Ez az oldal nem kér le élő árfolyamokat — az árfolyam az, amelyet Ön beírt.</div>
+        <div class="result-sentence" id="sentence">100.00 ekkora kamatláb mellett: 1.27 átváltva 127.00. This site does not fetch live rates — the rate is the one you typed.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Az Ön eredménye, lerajzolva</h2>
       <p>Ez a sáv és táblázat a fent beírt számokból készül. Változtasson meg egy számot, és velük együtt változnak.</p>
-      <div class="bar" role="img" id="bar" aria-label="Sáv: a 100.00 összeg az átváltott 127.00 összeggel szemben">
+      <div class="bar" role="img" id="bar" aria-label="Sáv, amely az összeget mutatja: 100.00 az átváltott összeghez képest 127.00">
         <div class="seg-a" style="width:78.74%"></div>
         <div class="seg-b"></div>
       </div>
@@ -142,9 +142,9 @@
           <thead><tr><th scope="col">Az összeg része</th><th scope="col" class="num">Érték</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Átváltandó összeg</td><td class="num">100.00</td></tr>
-            <tr><td>Árfolyam (Ön által beírva)</td><td class="num">1.27</td></tr>
+            <tr><td>Árfolyam (Ön által beírt)</td><td class="num">1.27</td></tr>
             <tr><td>Átváltott összeg (az Ön eredménye)</td><td class="num">127.00</td></tr>
-            <tr><td>Fordított kamatláb</td><td class="num">0.7874</td></tr>
+            <tr><td>Fordított árfolyam</td><td class="num">0.7874</td></tr>
             <tr><td>Ugyanaz az összeg 1.00 kamatlábbal</td><td class="num">100.00</td></tr>
           </tbody>
         </table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Terv ehhez az eszközhöz:</strong> csak egy oldal, a Pénz központban, a megosztott sablonból építve, könyvtárak és szerver nélkül. A szervert igénylő biztonsági tételek (bejelentkezés, adatbázis, jelszószabályok) N/A — ez egy statikus oldal bejelentkezés és tárolt adatok nélkül.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "currency-converter", "chart": "sáv", "tests": [{"label": "100 1.27-es árfolyamon", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "250 0.85-ös árfolyamon", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "1,000 110-es árfolyamon", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "Üres bevitel: az összeg mező üresen maradt", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nagyon nagy összeg: 999,999,999,999 1.5-ös kamatlábbal", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["összeg", "rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "currency-converter", "chart": "sáv", "tests": [{"label": "100 1.27-es árfolyamon", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "250 0.85-ös árfolyamon", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "1,000 110-es árfolyamon", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "Üres bevitel: az összeg mező üresen maradt", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nagyon nagy összeg: 999,999,999,999 1.5-ös kamatlábbal", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["amount", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

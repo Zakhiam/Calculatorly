@@ -84,8 +84,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
-        <div class="result" id="result">Stærk (72 bit)</div>
-        <div class="result-sentence" id="sentence">Denne adgangskode er Stærk med 72 bit entropi. Den blev kun tjekket i din browser og blev aldrig sendt nogen steder.</div>
+        <div class="result" id="result">Meget stærk (99 bit)</div>
+        <div class="result-sentence" id="sentence">Denne adgangskode er Meget stærk med 99 bit entropi. Det blev kun kontrolleret i din browser og blev aldrig sendt nogen steder hen.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,21 +130,21 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Styrke: Stærk (72 bit)</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Længde: 11 tegn</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Styrke: Meget stærk (99 bit)</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Længde: 15 tegn</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Adgangskodelængde</td><td class="num">11 tegn</td></tr>
+            <tr><td>Adgangskodelængde</td><td class="num">15 tegn</td></tr>
             <tr><td>Små bogstaver (a-z)</td><td class="num">Ja (+26)</td></tr>
             <tr><td>Store bogstaver (A-Z)</td><td class="num">Ja (+26)</td></tr>
             <tr><td>Cifre (0-9)</td><td class="num">Ja (+10)</td></tr>
-            <tr><td>Symboler</td><td class="num">Ja (+33)</td></tr>
+            <tr><td>Symbols</td><td class="num">Ja (+33)</td></tr>
             <tr><td>Tegnsættets størrelse</td><td class="num">95</td></tr>
-            <tr><td>Entropi (dit resultat)</td><td class="num">72 bit</td></tr>
-            <tr><td>Anslået tid til at knække</td><td class="num">Ca. 9,012 år</td></tr>
+            <tr><td>Entropi (dit resultat)</td><td class="num">99 bit</td></tr>
+            <tr><td>Estimeret tid til at knække</td><td class="num">Omkring 734,040,659,239 år</td></tr>
           </tbody>
         </table>
       </div>
@@ -224,7 +224,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Hverdags-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "password-strength", "chart": "bar-table", "tests": [{"label": "Eksempeladgangskode Tr0ub4dor&3", "inputs": {"password": "Tr0ub4dor&3"}, "expect": "Stærk (72 bit)"}, {"label": "Almindeligt ord: password", "inputs": {"password": "adgangskode"}, "expect": "Rimelig (38 bit)"}, {"label": "Ét bogstav: a", "inputs": {"password": "a"}, "expect": "Meget svag (5 bit)"}, {"label": "Lang sætning: CorrectHorseBatteryStaple", "inputs": {"password": "CorrectHorseBatteryStaple"}, "expect": "Meget stærk (143 bit)"}, {"label": "Tomt input: ingen adgangskode skrevet", "inputs": {"password": ""}, "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}], "fields": ["adgangskode"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "password-strength", "chart": "bar-table", "tests": [{"label": "Eksempeladgangskode Tr0ub4dor&3", "inputs": {"password": "Tr0ub4dor&3"}, "expect": "Stærk (72 bit)"}, {"label": "Almindeligt ord: password", "inputs": {"password": "password"}, "expect": "Rimelig (38 bit)"}, {"label": "Ét bogstav: a", "inputs": {"password": "a"}, "expect": "Meget svag (5 bit)"}, {"label": "Lang sætning: CorrectHorseBatteryStaple", "inputs": {"password": "CorrectHorseBatteryStaple"}, "expect": "Meget stærk (143 bit)"}, {"label": "Tomt input: ingen adgangskode skrevet", "inputs": {"password": ""}, "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}], "fields": ["password"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

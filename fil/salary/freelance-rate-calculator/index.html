@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">$60.00 kada oras</div>
-        <div class="result-sentence" id="sentence">Para masaklaw ang $72,000.00 sa loob ng 1,200.00 oras na masisingil, maningil ng $60.00 kada oras.</div>
+        <div class="result-sentence" id="sentence">Para masakop ang $72,000.00 sa loob ng 1,200.00 billable hours, singilin ng $60.00 kada oras.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,21 +133,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng target income sa taunang kabuuang kailangang sakupin">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng target income mula sa taunang kabuuang sasakupin">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Target income: $60,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Business costs: $12,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Mga gastos sa negosyo: $12,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Target yearly income</td><td class="num">$60,000.00</td></tr>
-            <tr><td>Taunang gastos sa negosyo</td><td class="num">$12,000.00</td></tr>
-            <tr><td>Taunang kabuuan na sasagutin</td><td class="num">$72,000.00</td></tr>
+            <tr><td>Taunang business costs</td><td class="num">$12,000.00</td></tr>
+            <tr><td>Taunang kabuuang sasakupin</td><td class="num">$72,000.00</td></tr>
             <tr><td>Billable hours</td><td class="num">1,200.00</td></tr>
             <tr><td>Hourly rate (ang iyong resulta)</td><td class="num">$60.00 kada oras</td></tr>
           </tbody>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Salary and Tax hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "$60,000 na kita, $12,000 na gastos, 1,200 oras", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 kada oras"}, {"label": "$80,000 na kita, $10,000 na gastos, 1,500 oras", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 kada oras"}, {"label": "$50,000 na kita, $5,000 na gastos, 1,000 oras", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 kada oras"}, {"label": "Bakanteng input: blangko ang billable hours", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "bakante", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Zero billable hours", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "zero", "expect_text": "Hindi maaaring mag-divide sa zero."}], "fields": ["salary", "mga gastos", "mga oras"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "$60,000 na kita, $12,000 na gastos, 1,200 oras", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 kada oras"}, {"label": "$80,000 na kita, $10,000 na gastos, 1,500 oras", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 kada oras"}, {"label": "$50,000 na kita, $5,000 na gastos, 1,000 oras", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 kada oras"}, {"label": "Bakanteng input: blangko ang billable hours", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "empty", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Zero billable hours", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "zero", "expect_text": "Hindi maaaring mag-divide sa zero."}], "fields": ["salary", "costs", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

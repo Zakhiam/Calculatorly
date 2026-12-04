@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>சரிபார்க்கப்பட்டது ✓</div>
         <div class="result-label">முடிவு</div>
         <div class="result" id="result">5:00 நிமி/கிமீ, 8:03 நிமி/மைல்</div>
-        <div class="result-sentence" id="sentence">50.00 நிமிடங்களில் 10.00 கிமீ-க்கு மேல் வேகம் 12.00 கிமீ/மணி (7.46 மைல்/மணி).</div>
+        <div class="result-sentence" id="sentence">வேகம் 12.00 கிமீ/மணி (7.46 மைல்/மணி) மேல் 10.00 கிமீ இல் 50.00 நிமிடங்கள்.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,13 +129,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>உங்கள் முடிவு, வரையப்பட்டது</h2>
       <p>இந்த பட்டை மற்றும் அட்டவணை மேலே நீங்கள் தட்டச்சு செய்த எண்களிலிருந்து வரையப்பட்டுள்ளன. ஒரு எண்ணை மாற்றுங்கள் மற்றும் அவை அதனுடன் மாறுகின்றன.</p>
-      <div class="bar" role="img" id="bar" aria-label="20 km/h-இல் 12.00 km/h வேகத்தைக் காட்டும் பட்டை">
+      <div class="bar" role="img" id="bar" aria-label="வேகத்தைக் காட்டும் பட்டை 12.00 கிமீ/மணி 20 கிமீ/மணியில்">
         <div class="seg-a" style="width:60%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">km-க்கு வேகம்: 5:00 min/km</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">மைலுக்கு வேகம்: 8:03 min/mile</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">கிமீக்கு வேகம்: 5:00 நிமி/கிமீ</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">மைலுக்கு வேகம்: 8:03 நிமி/மைல்</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -143,10 +143,10 @@
           <tbody id="break-body">
             <tr><td>கிலோமீட்டருக்கு வேகம்</td><td class="num">5:00 நிமி/கிமீ</td></tr>
             <tr><td>மைலுக்கு வேகம்</td><td class="num">8:03 நிமி/மைல்</td></tr>
-            <tr><td>வேகம்</td><td class="num">12.00 கி.மீ/மணி</td></tr>
-            <tr><td>வேகம்</td><td class="num">7.46 மைல்/மணி</td></tr>
-            <tr><td>தூரம்</td><td class="num">10.00 கி.மீ</td></tr>
-            <tr><td>நேரம்</td><td class="num">50.00 நிமிடங்கள்</td></tr>
+            <tr><td>Speed</td><td class="num">12.00 கிமீ/மணி</td></tr>
+            <tr><td>Speed</td><td class="num">7.46 மைல்/மணி</td></tr>
+            <tr><td>Distance</td><td class="num">10.00 கிமீ</td></tr>
+            <tr><td>Time</td><td class="num">50.00 நிமிடங்கள்</td></tr>
           </tbody>
         </table>
       </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>இந்த கருவிக்கான திட்டம்:</strong> ஒரு பக்கம் மட்டும், சுகாதாரம் மற்றும் உடற்தகுதி மையத்தில், நூலகங்கள் இல்லாமல் மற்றும் சேவையகம் இல்லாமல் பகிரப்பட்ட வார்ப்புருவிலிருந்து கட்டப்பட்டது. சேவையகம் தேவைப்படும் பாதுகாப்பு உருப்படிகள் (உள்நுழைவு, தரவுத்தளம், கடவுச்சொல் விதிகள்) N/A — இது உள்நுழைவு இல்லாத மற்றும் சேமிக்கப்பட்ட தரவு இல்லாத நிலையான பக்கம்.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "வேகம்", "chart": "பட்டை", "tests": [{"label": "50 நிமிடங்களில் 10 கி.மீ", "inputs": {"distance": "10", "time": "50"}, "expect": "5:00 நிமி/கிமீ, 8:03 நிமி/மைல்"}, {"label": "மாரத்தான்: 240 நிமிடங்களில் 42.195 கிமீ", "inputs": {"distance": "42.195", "time": "240"}, "expect": "5:41 நிமி/கிமீ, 9:09 நிமி/மைல்"}, {"label": "18 நிமிடங்களில் 3 கிமீ", "inputs": {"distance": "3", "time": "18"}, "expect": "6:00 நிமி/கிமீ, 9:39 நிமி/மைல்"}, {"label": "காலி உள்ளீடு: தூர பெட்டி காலியாக விடப்பட்டது", "inputs": {"distance": "", "time": "50"}, "expect_state": "காலி", "expect_text": "தூண்டுதல் செய்தி, முடிவு இல்லை, NaN இல்லை"}, {"label": "மிகப் பெரிய தூரம்: 500,000 நிமிடங்களில் 100,000 கிமீ", "inputs": {"distance": "100000", "time": "500000"}, "expect": "5:00 நிமி/கிமீ, 8:03 நிமி/மைல்"}], "fields": ["தூரம்", "நேரம்"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pace", "chart": "பட்டை", "tests": [{"label": "50 நிமிடங்களில் 10 கி.மீ", "inputs": {"distance": "10", "time": "50"}, "expect": "5:00 நிமி/கிமீ, 8:03 நிமி/மைல்"}, {"label": "மாரத்தான்: 240 நிமிடங்களில் 42.195 கிமீ", "inputs": {"distance": "42.195", "time": "240"}, "expect": "5:41 நிமி/கிமீ, 9:09 நிமி/மைல்"}, {"label": "18 நிமிடங்களில் 3 கிமீ", "inputs": {"distance": "3", "time": "18"}, "expect": "6:00 நிமி/கிமீ, 9:39 நிமி/மைல்"}, {"label": "காலி உள்ளீடு: தூர பெட்டி காலியாக விடப்பட்டது", "inputs": {"distance": "", "time": "50"}, "expect_state": "empty", "expect_text": "தூண்டுதல் செய்தி, முடிவு இல்லை, NaN இல்லை"}, {"label": "மிகப் பெரிய தூரம்: 500,000 நிமிடங்களில் 100,000 கிமீ", "inputs": {"distance": "100000", "time": "500000"}, "expect": "5:00 நிமி/கிமீ, 8:03 நிமி/மைல்"}], "fields": ["distance", "time"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
-        <div class="result" id="result">Variable ถูกกว่า $25,196.07</div>
-        <div class="result-sentence" id="sentence">อัตราคงที่มีค่าใช้จ่ายรวม $500,249.23 และอัตราผันแปรมีค่าใช้จ่ายรวม $475,053.16 ใน 300 เดือน ถ้าอัตราผันแปรไม่เคยขยับ</div>
+        <div class="result" id="result">อัตราผันแปรถูกกว่า $25,196.07</div>
+        <div class="result-sentence" id="sentence">ต้นทุนคงที่ $500,249.23 รวมกันและอัตราผันแปรเสีย $475,053.16 รวมกันตลอด 300 เดือน หากอัตราผันแปรไม่เคยเปลี่ยน</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,16 +142,16 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">ยอดรวมอัตราคงที่: $500,249.23</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">ยอดรวมแบบคงที่: $500,249.23</span></span>
         <span><span class="swatch b"></span><span id="legend-b">ยอดรวมแบบผันแปร: $475,053.16</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">ส่วนของผลรวมของคุณ</th><th scope="col" class="num">มูลค่า</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>ค่างวดรายเดือนคงที่</td><td class="num">$1,667.50</td></tr>
+            <tr><td>ค่างวดรายเดือนแบบคงที่</td><td class="num">$1,667.50</td></tr>
             <tr><td>ค่างวดรายเดือนแบบผันแปร</td><td class="num">$1,583.51</td></tr>
-            <tr><td>ต้นทุนรวมอัตราคงที่</td><td class="num">$500,249.23</td></tr>
+            <tr><td>ค่าใช้จ่ายรวมแบบคงที่</td><td class="num">$500,249.23</td></tr>
             <tr><td>ค่าใช้จ่ายรวมแบบผันแปร</td><td class="num">$475,053.16</td></tr>
             <tr><td>ส่วนต่าง (ผลลัพธ์ของคุณ)</td><td class="num">$25,196.07</td></tr>
           </tbody>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมการเงิน สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000 อัตราคงที่ 4.5% อัตราผันแปร 4% 25 ปี", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Variable ถูกกว่า $25,196.07"}, {"label": "$200,000 อัตราคงที่ 3% อัตราผันแปร 5% 20 ปี", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "อัตราคงที่ถูกกว่า $50,571.91"}, {"label": "อัตราเดียวกันทั้งสองทาง: $100,000 ที่ 4% 10 ปี", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "เงินกู้ทั้งสองมีค่าใช้จ่ายเท่ากัน: รวม $121,494.17"}, {"label": "ข้อมูลว่าง: เงินกู้ปล่อยว่างไว้", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "ว่างเปล่า", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "ค่าที่ใหญ่มาก: เงินกู้ $999,999,999,999", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Variable ถูกกว่า $83,986,912,992.59"}], "fields": ["เงินกู้", "fixed_rate", "variable_rate", "term"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000 อัตราคงที่ 4.5% อัตราผันแปร 4% 25 ปี", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "อัตราผันแปรถูกกว่า $25,196.07"}, {"label": "$200,000 อัตราคงที่ 3% อัตราผันแปร 5% 20 ปี", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "อัตราคงที่ถูกกว่า $50,571.91"}, {"label": "อัตราเดียวกันทั้งสองทาง: $100,000 ที่ 4% 10 ปี", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "เงินกู้ทั้งสองมีค่าใช้จ่ายเท่ากัน: รวม $121,494.17"}, {"label": "ข้อมูลว่าง: เงินกู้ปล่อยว่างไว้", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "empty", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "ค่าที่ใหญ่มาก: เงินกู้ $999,999,999,999", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "อัตราผันแปรถูกกว่า $83,986,912,992.59"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

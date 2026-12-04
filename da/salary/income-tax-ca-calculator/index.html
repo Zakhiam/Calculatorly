@@ -143,9 +143,9 @@
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Bruttoløn</td><td class="num">C$70,000.00</td></tr>
-            <tr><td>Skat på satserne, før kreditter</td><td class="num">C$10,546.01</td></tr>
+            <tr><td>Skat på trinnene, før fradrag</td><td class="num">C$10,546.01</td></tr>
             <tr><td>Grundlæggende personligt beløb</td><td class="num">C$16,452.00</td></tr>
-            <tr><td>Fradrag med 14 % (grundlæggende personligt beløb × 14 %)</td><td class="num">−C$2,303.28</td></tr>
+            <tr><td>Credit at 14% (basic personal amount × 14%)</td><td class="num">−C$2,303.28</td></tr>
             <tr><td>Føderal indkomstskat (dit resultat)</td><td class="num">C$8,242.73</td></tr>
             <tr><td>Føderal skat om måneden</td><td class="num">C$686.89</td></tr>
             <tr><td>Effektiv skattesats</td><td class="num">11.78%</td></tr>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Løn og skat-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-ca", "chart": "bar-table", "tests": [{"label": "Føderal skat: C$70,000 i 2026", "inputs": {"salary": "70000"}, "expect": "C$8,242.73"}, {"label": "Føderal skat: C$40,000 i 2026", "inputs": {"salary": "40000"}, "expect": "C$3,296.72"}, {"label": "Føderal skat: C$150,000 i 2026", "inputs": {"salary": "150000"}, "expect": "C$26,455.25"}, {"label": "Tomt input: lønfeltet efterladt tomt", "inputs": {"salary": ""}, "expect_state": "tom", "expect_text": "Stat: tom"}, {"label": "Meget stor værdi: C$999,999,999,999 i 2026", "inputs": {"salary": "999999999999"}, "expect": "C$329,999,971,899.66"}], "fields": ["løn"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-ca", "chart": "bar-table", "tests": [{"label": "Føderal skat: C$70,000 i 2026", "inputs": {"salary": "70000"}, "expect": "C$8,242.73"}, {"label": "Føderal skat: C$40,000 i 2026", "inputs": {"salary": "40000"}, "expect": "C$3,296.72"}, {"label": "Føderal skat: C$150,000 i 2026", "inputs": {"salary": "150000"}, "expect": "C$26,455.25"}, {"label": "Tomt input: lønfeltet efterladt tomt", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Stat: tom"}, {"label": "Meget stor værdi: C$999,999,999,999 i 2026", "inputs": {"salary": "999999999999"}, "expect": "C$329,999,971,899.66"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -15,7 +15,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: "Kertamaksu " + fmtMoney("USD", r.p) + " " + fmtNum(r.r, 2) + "% vuodessa maksettuna " + r.y + " " + pluralWord(r.y, "year", "years") + " antaa " + fmtMoney("USD", r.value) + " kuukaudessa."
+sentenceText: "Kertamaksu " + fmtMoney("USD", r.p) + " " + fmtNum(r.r, 2) + "% vuodessa maksettuna " + r.y + " " + pluralWord(r.y, "vuosi", "vuotta") + " antaa " + fmtMoney("USD", r.value) + " kuukaudessa."
 });
 renderBar(ctx.bar, r.total > 0 ? r.p / r.total * 100 : 0);
 ctx.legendA.textContent = "Kertamaksu: " + fmtMoney("USD", r.p);
@@ -91,7 +91,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: "Lukukausimaksu " + fmtMoney("USD", r.t) + " vuodessa ja elinkustannukset " + fmtMoney("USD", r.l) + " vuodessa " + r.y + " " + pluralWord(r.y, "year", "years") + ", miinus " + fmtMoney("USD", r.a) + " vuodessa tukea, ovat yhteensä " + fmtMoney("USD", r.value) + " yhteensä."
+sentenceText: "Lukukausimaksu " + fmtMoney("USD", r.t) + " vuodessa ja elinkustannukset " + fmtMoney("USD", r.l) + " vuodessa " + r.y + " " + pluralWord(r.y, "vuosi", "vuotta") + ", miinus " + fmtMoney("USD", r.a) + " vuodessa tukea, ovat yhteensä " + fmtMoney("USD", r.value) + " yhteensä."
 });
 renderBar(ctx.bar, (r.tt + r.lt) > 0 ? r.tt / (r.tt + r.lt) * 100 : 0);
 ctx.legendA.textContent = "Lukukausimaksu yhteensä: " + fmtMoney("USD", r.tt);
@@ -149,12 +149,12 @@ var margin = z * se;
 return { state: "ok", value: margin, m: v.m, s: v.s, n: v.n, conf: conf,
 lo: v.m - margin, hi: v.m + margin, se: se, margin: margin };
 },
-format: function (r) { return fmtNum(r.lo, 4) + " " + fmtNum(r.hi, 4); },
+format: function (r) { return fmtNum(r.lo, 4) + "–" + fmtNum(r.hi, 4); },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
-valid: true, resultText: fmtNum(r.lo, 4) + " " + fmtNum(r.hi, 4),
-sentenceText: " " + r.conf + "% luottamuksella todellinen keskiarvo on " + fmtNum(r.lo, 4) + " ja " + fmtNum(r.hi, 4) + "."
+valid: true, resultText: fmtNum(r.lo, 4) + "–" + fmtNum(r.hi, 4),
+sentenceText:  r.conf + "% luottamuksella todellinen keskiarvo on " + fmtNum(r.lo, 4) + " ja " + fmtNum(r.hi, 4) + "."
 });
 renderBar(ctx.bar, r.m !== 0 ? Math.min(100, r.margin / Math.abs(r.m) * 100) : 0);
 ctx.legendA.textContent = "Virhemarginaali: " + fmtNum(r.margin, 4);
@@ -192,7 +192,7 @@ var mx = r.d * r.s;
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: "Yhteensä " + r.total,
-sentenceText: r.d + " " + pluralWord(r.d, "die", "dice") + " heitetty " + r.rolls.join(" ja ") + ", yhteensä " + r.total + " mahdollisesta " + mx + "."
+sentenceText: r.d + " " + pluralWord(r.d, "noppa", "noppaa") + " heitetty " + r.rolls.join(" ja ") + ", yhteensä " + r.total + " mahdollisesta " + mx + "."
 });
 renderBar(ctx.bar, mx > 0 ? r.total / mx * 100 : 0);
 ctx.legendA.textContent = "Yhteensä: " + r.total;
@@ -253,7 +253,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: fmtMoney("USD", r.p) + " " + fmtNum(r.r, 2) + "% vuodessa " + r.y + " " + pluralWord(r.y, "year", "years") + " kasvaa " + fmtMoney("USD", r.value) + "."
+sentenceText: fmtMoney("USD", r.p) + " " + fmtNum(r.r, 2) + "% vuodessa " + r.y + " " + pluralWord(r.y, "vuosi", "vuotta") + " kasvaa " + fmtMoney("USD", r.value) + "."
 });
 renderBar(ctx.bar, r.value > 0 ? r.p / r.value * 100 : 0);
 ctx.legendA.textContent = "Aloitussumma: " + fmtMoney("USD", r.p);
@@ -404,7 +404,7 @@ var yrs = v.i / v.c;
 var whole = Math.floor(yrs);
 var months = Math.round((yrs - whole) * 12);
 if (months === 12) { whole += 1; months = 0; }
-var text = whole + " " + pluralWord(whole, "year", "years") + ", " + months + " " + pluralWord(months, "month", "months");
+var text = whole + " " + pluralWord(whole, "vuosi", "vuotta") + ", " + months + " " + pluralWord(months, "kuukausi", "kuukautta");
 return { state: "ok", value: yrs, i: v.i, c: v.c, whole: whole, months: months, text: text };
 },
 format: function (r) { return r.text; },
@@ -452,7 +452,7 @@ var sym = info.code;
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney(sym, r.value),
-sentenceText: " " + info.name + ", maksaen " + fmtMoney(sym, r.m) + " kuukaudessa " + r.y + " " + pluralWord(r.y, "year", "years") + " " + fmtNum(r.g, 2) + "% vuosikasvu antaa " + fmtMoney(sym, r.value) + "."
+sentenceText:  info.name + ", maksaen " + fmtMoney(sym, r.m) + " kuukaudessa " + r.y + " " + pluralWord(r.y, "vuosi", "vuotta") + " " + fmtNum(r.g, 2) + "% vuosikasvu antaa " + fmtMoney(sym, r.value) + "."
 });
 renderBar(ctx.bar, r.value > 0 ? r.paidIn / r.value * 100 : 0);
 ctx.legendA.textContent = "Maksettu sisään: " + fmtMoney(sym, r.paidIn);
@@ -484,7 +484,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: fmtMoney("USD", r.f) + " " + r.y + " " + pluralWord(r.y, "year", "years") + " diskonttokorolla " + fmtNum(r.r, 2) + "% vuodessa on arvoltaan " + fmtMoney("USD", r.value) + " tänään."
+sentenceText: fmtMoney("USD", r.f) + " " + r.y + " " + pluralWord(r.y, "vuosi", "vuotta") + " diskonttokorolla " + fmtNum(r.r, 2) + "% vuodessa on arvoltaan " + fmtMoney("USD", r.value) + " tänään."
 });
 renderBar(ctx.bar, r.f > 0 ? r.value / r.f * 100 : 0);
 ctx.legendA.textContent = "Nykyarvo: " + fmtMoney("USD", r.value);
@@ -531,10 +531,10 @@ return first ? (v < 0 ? "\u2212" + s : s) : (v < 0 ? " \u2212 " + s : " + " + s)
 var eq = term(r.a, "x\u00b2", true) + term(r.b, "x", false) + term(r.c, "", false) + " = 0";
 if (r.repeated) {
 resultText = "x = " + fmtNum(r.r1, 4) + " (toistuva juuri)";
-sent = " " + eq + ", diskriminantti on 0, joten on yksi toistuva juuri: x = " + fmtNum(r.r1, 4) + ".";
+sent = eq + ", diskriminantti on 0, joten on yksi toistuva juuri: x = " + fmtNum(r.r1, 4) + ".";
 } else {
 resultText = "x = " + fmtNum(r.r1, 4) + ", x = " + fmtNum(r.r2, 4);
-sent = " " + eq + ", juuret ovat x = " + fmtNum(r.r1, 4) + " ja x = " + fmtNum(r.r2, 4) + ".";
+sent = eq + ", juuret ovat x = " + fmtNum(r.r1, 4) + " ja x = " + fmtNum(r.r2, 4) + ".";
 }
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -647,7 +647,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: String(r.value),
-sentenceText: "Kysely " + r.value + " " + pluralWord(r.value, "person", "people") + " väestöstä " + fmtNum(r.pop, 0) + " saadaksesi " + r.conf + "% luottamustaso, jossa " + fmtNum(r.e, 2) + "% virhemarginaali."
+sentenceText: "Kysely " + r.value + " " + pluralWord(r.value, "henkilö", "henkilöä") + " väestöstä " + fmtNum(r.pop, 0) + " saadaksesi " + r.conf + "% luottamustaso, jossa " + fmtNum(r.e, 2) + "% virhemarginaali."
 });
 renderBar(ctx.bar, Math.min(100, r.value / r.pop * 100));
 ctx.legendA.textContent = "Tarvittava otos: " + r.value + " henkilöä";
@@ -715,7 +715,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: "Lainaten " + fmtMoney("USD", r.p) + " " + fmtNum(r.r, 2) + "% vuodessa " + r.y + " " + pluralWord(r.y, "year", "years") + " maksaa " + fmtMoney("USD", r.value) + " kuukaudessa."
+sentenceText: "Lainaten " + fmtMoney("USD", r.p) + " " + fmtNum(r.r, 2) + "% vuodessa " + r.y + " " + pluralWord(r.y, "vuosi", "vuotta") + " maksaa " + fmtMoney("USD", r.value) + " kuukaudessa."
 });
 renderBar(ctx.bar, r.total > 0 ? r.p / r.total * 100 : 0);
 ctx.legendA.textContent = "Lainan summa: " + fmtMoney("USD", r.p);
@@ -875,3 +875,200 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+    ENGINES["graph-shading"] = {
+      compute: function (v) {
+        var op = v.op || "gt";
+        if (op !== "gt" && op !== "ge" && op !== "lt" && op !== "le") op = "gt";
+        var g = readNums(v, [
+          { id: "m", label: "Kulmakerroin (m)", min: -50, max: 50 },
+          { id: "b", label: "Y-leikkauspiste (b)", min: -50, max: 50 }
+        ], "Kirjoita kulmakerroin ja leikkauspiste, valitse ep\u00e4yht\u00e4l\u00f6merkki, niin kaavio ilmestyy t\u00e4h\u00e4n \u2014 ei painettavaa painiketta.");
+        if (!g.ok) return g;
+        var m = g.values.m, b = g.values.b;
+        var strict = op === "gt" || op === "lt";
+        var above = op === "gt" || op === "ge";
+        var symbol = op === "gt" ? ">" : op === "ge" ? "\u2265" : op === "lt" ? "<" : "\u2264";
+        var slopePart = "";
+        if (m === 1) slopePart = "x";
+        else if (m === -1) slopePart = "-x";
+        else if (m !== 0) slopePart = fmtSci(m) + "x";
+        var rhs;
+        if (m === 0) rhs = fmtSci(b);
+        else if (b === 0) rhs = slopePart;
+        else rhs = slopePart + (b > 0 ? " + " + fmtSci(b) : " - " + fmtSci(-b));
+        var ineq = "y " + symbol + " " + rhs;
+        function side(x, y) { return (y - (m * x + b)) * (above ? 1 : -1); }
+        /* Boundary segment clipped to the [-10, 10] box. */
+        var cand = [];
+        function addCand(x, y) {
+          if (x < -10.000001 || x > 10.000001 || y < -10.000001 || y > 10.000001) return;
+          x = Math.max(-10, Math.min(10, x)); y = Math.max(-10, Math.min(10, y));
+          for (var i = 0; i < cand.length; i++) if (Math.abs(cand[i][0] - x) < 1e-9 && Math.abs(cand[i][1] - y) < 1e-9) return;
+          cand.push([x, y]);
+        }
+        addCand(-10, m * -10 + b); addCand(10, m * 10 + b);
+        if (m !== 0) { addCand((-10 - b) / m, -10); addCand((10 - b) / m, 10); }
+        var seg = cand.length >= 2 ? [cand[0], cand[1]] : null;
+        /* Shade polygon: Sutherland\u2013Hodgman clip of the box against the half-plane. */
+        var box = [[-10, -10], [10, -10], [10, 10], [-10, 10]];
+        var poly = [];
+        for (var i2 = 0; i2 < box.length; i2++) {
+          var cur = box[i2], nxt = box[(i2 + 1) % box.length];
+          var sc = side(cur[0], cur[1]), sn = side(nxt[0], nxt[1]);
+          if (sc >= 0) poly.push(cur);
+          if ((sc >= 0 && sn < 0) || (sc < 0 && sn >= 0)) {
+            var t = sc / (sc - sn);
+            poly.push([cur[0] + (nxt[0] - cur[0]) * t, cur[1] + (nxt[1] - cur[1]) * t]);
+          }
+        }
+        /* Test point: first candidate that is not on the line. */
+        var cands = [[0, 0], [0, 1], [1, 0], [0, -1], [-1, 0], [1, 1]];
+        var tp = null;
+        for (var i3 = 0; i3 < cands.length; i3++) {
+          var cx = cands[i3][0], cy = cands[i3][1];
+          if (Math.abs(cy - (m * cx + b)) > 1e-9) {
+            var lhs = cy, rv = m * cx + b;
+            var sat = op === "gt" ? lhs > rv : op === "ge" ? lhs >= rv : op === "lt" ? lhs < rv : lhs <= rv;
+            tp = { x: cx, y: cy, rhs: rv, sat: sat };
+            break;
+          }
+        }
+        return { state: "ok", value: ineq, ineq: ineq, m: m, b: b, op: op, symbol: symbol, strict: strict,
+                 above: above, seg: seg, poly: poly, tp: tp };
+      },
+      format: function (r) { return r.ineq; },
+      render: function (ctx, r) {
+        var sideWord = r.above ? "yl\u00e4puolella" : "alapuolella";
+        var tpText = r.tp
+          ? "Testaa piste (" + r.tp.x + ", " + r.tp.y + "): se antaa " + r.tp.y + " " + r.symbol + " " + fmtSci(r.tp.rhs) + ", mik\u00e4 on " + (r.tp.sat ? "tosi \u2014 joten puoli, joka sis\u00e4lt\u00e4\u00e4 pisteen (" + r.tp.x + ", " + r.tp.y + ") varjostetaan." : "ep\u00e4tosi \u2014 joten puoli ilman pistett\u00e4 (" + r.tp.x + ", " + r.tp.y + ") varjostetaan.")
+          : "";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.ineq,
+          sentenceText: "Varjosta " + sideWord + " " + (r.strict ? "katkoviiva" : "yhten\u00e4inen") + " rajaviiva y = " + r.ineq.slice(4) + ". " + tpText
+        });
+        if (ctx.legendA) ctx.legendA.textContent = "Varjostettu puoli: " + sideWord + " suora";
+        if (ctx.legendB) ctx.legendB.textContent = "Raja: " + (r.strict ? "katkoviiva (suoralla olevat pisteet eiv\u00e4t laske)" : "yhten\u00e4inen (suoralla olevat pisteet laskevat)");
+        renderTable(ctx.breakBody, [
+          ["Ep\u00e4yht\u00e4l\u00f6 (tuloksesi)", r.ineq],
+          ["Rajaviiva", "y = " + r.ineq.slice(4) + " \u2014 " + (r.strict ? "katkoviiva, koska merkki on tiukka" : "yhten\u00e4inen, koska merkki sis\u00e4lt\u00e4\u00e4 yht\u00e4suuruuden")],
+          ["Varjostettu puoli", sideWord.charAt(0).toUpperCase() + sideWord.slice(1) + " suora"],
+          ["Testipiste", r.tp ? "(" + r.tp.x + ", " + r.tp.y + ") \u2192 " + (r.tp.sat ? "tosi, joten sen puoli varjostetaan" : "ep\u00e4tosi, joten toinen puoli varjostetaan") : "\u2014"],
+          ["Kulmakerroin (m)", fmtSci(r.m)],
+          ["Y-leikkauspiste (b)", fmtSci(r.b)]
+        ]);
+        var cv = document.getElementById("plot");
+        if (cv && cv.getContext) {
+          var g2 = cv.getContext("2d");
+          var W = cv.width, H = cv.height;
+          function px(x) { return (x + 10) / 20 * W; }
+          function py(y) { return (1 - (y + 10) / 20) * H; }
+          g2.clearRect(0, 0, W, H);
+          g2.strokeStyle = "#e3ddcb"; g2.lineWidth = 1;
+          for (var gx = -10; gx <= 10; gx += 2) { g2.beginPath(); g2.moveTo(px(gx), 0); g2.lineTo(px(gx), H); g2.stroke(); }
+          for (var gy = -10; gy <= 10; gy += 2) { g2.beginPath(); g2.moveTo(0, py(gy)); g2.lineTo(W, py(gy)); g2.stroke(); }
+          if (r.poly.length) {
+            g2.beginPath();
+            r.poly.forEach(function (p, ix) { if (ix === 0) g2.moveTo(px(p[0]), py(p[1])); else g2.lineTo(px(p[0]), py(p[1])); });
+            g2.closePath();
+            g2.fillStyle = "rgba(26, 110, 84, 0.28)";
+            g2.fill();
+          }
+          g2.strokeStyle = "#8a8266"; g2.lineWidth = 1.5;
+          g2.beginPath(); g2.moveTo(px(0), 0); g2.lineTo(px(0), H); g2.stroke();
+          g2.beginPath(); g2.moveTo(0, py(0)); g2.lineTo(W, py(0)); g2.stroke();
+          if (r.seg) {
+            g2.strokeStyle = "#0D352A"; g2.lineWidth = 2.5;
+            g2.setLineDash(r.strict ? [7, 5] : []);
+            g2.beginPath(); g2.moveTo(px(r.seg[0][0]), py(r.seg[0][1])); g2.lineTo(px(r.seg[1][0]), py(r.seg[1][1])); g2.stroke();
+            g2.setLineDash([]);
+          }
+          if (r.tp) {
+            g2.fillStyle = "#B8860B";
+            g2.beginPath(); g2.arc(px(r.tp.x), py(r.tp.y), 5, 0, 2 * Math.PI); g2.fill();
+          }
+          g2.fillStyle = "#0D352A";
+          g2.font = "12px sans-serif";
+          g2.fillText("x", W - 14, py(0) - 6);
+          g2.fillText("y", px(0) + 6, 14);
+        }
+      }
+    };
+
+    ENGINES["x-axis-reflection"] = {
+      compute: function (v) {
+        var mode = v.mode || "x";
+        if (mode !== "x" && mode !== "y" && mode !== "origin") mode = "x";
+        var raw = v.points == null ? "" : String(v.points).trim();
+        if (raw === "") return { state: "empty", message: "Kirjoita yksi tai useampi piste yll\u00e4 \u2014 kuten 3,-2 tai useita puolipisteill\u00e4 erotettuina, kuten 3,-2; 5,4 \u2014 niin peilaus ilmestyy t\u00e4h\u00e4n. Ei painettavaa painiketta." };
+        var parts = raw.split(/[;\n]+/).map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+        var orig = [], bad = null;
+        for (var i = 0; i < parts.length; i++) {
+          var xy = parts[i].split(",");
+          if (xy.length !== 2) { bad = parts[i]; break; }
+          var x = parseFloat(xy[0]), y = parseFloat(xy[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(xy[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(xy[1]).trim()) || !isFinite(x) || !isFinite(y)) { bad = parts[i]; break; }
+          if (Math.abs(x) > 1e6 || Math.abs(y) > 1e6) { bad = parts[i]; break; }
+          orig.push([x, y]);
+        }
+        if (bad !== null) return { state: "invalid", message: "\u201C" + bad + "\u201d ei ole piste, jonka t\u00e4m\u00e4 ty\u00f6kalu voi lukea. Kirjoita jokainen piste muodossa x,y luvuilla, ja erota useat pisteet puolipisteill\u00e4." };
+        if (!orig.length) return { state: "empty", message: "Kirjoita yksi tai useampi piste yll\u00e4 \u2014 kuten 3,-2 \u2014 niin peilaus ilmestyy t\u00e4h\u00e4n." };
+        function refl(p) {
+          if (mode === "x") return [p[0], -p[1]];
+          if (mode === "y") return [-p[0], p[1]];
+          return [-p[0], -p[1]];
+        }
+        var reflPts = orig.map(refl);
+        var modeLabel = mode === "x" ? "x-axis" : mode === "y" ? "y-axis" : "origin";
+        var rule = mode === "x" ? "(x, y) \u2192 (x, \u2212y): x-koordinaatti pysyy, y-koordinaatti k\u00e4\u00e4nt\u00e4\u00e4 merkin."
+          : mode === "y" ? "(x, y) \u2192 (\u2212x, y): y-koordinaatti pysyy, x-koordinaatti k\u00e4\u00e4nt\u00e4\u00e4 merkin."
+          : "(x, y) \u2192 (\u2212x, \u2212y): molemmat koordinaatit k\u00e4\u00e4nt\u00e4v\u00e4t merkin.";
+        var extent = 5;
+        orig.concat(reflPts).forEach(function (p) { extent = Math.max(extent, Math.ceil(Math.max(Math.abs(p[0]), Math.abs(p[1]))) + 1); });
+        return { state: "ok", value: reflPts.map(function (p) { return "(" + fmtSci(p[0]) + ", " + fmtSci(p[1]) + ")"; }).join("; "),
+                 orig: orig, refl: reflPts, mode: mode, modeLabel: modeLabel, rule: rule, extent: extent };
+      },
+      format: function (r) { return r.value; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.value,
+          sentenceText: "Peilattuna: " + r.modeLabel + ": " + r.value + ". S\u00e4\u00e4nt\u00f6 on " + r.rule
+        });
+        if (ctx.legendA) ctx.legendA.textContent = "Peiliviiva: " + r.modeLabel;
+        if (ctx.legendB) ctx.legendB.textContent = "Pisteet: " + r.orig.length;
+        var rows = r.orig.map(function (p, ix) {
+          return ["(" + fmtSci(p[0]) + ", " + fmtSci(p[1]) + ") peilattuna: " + r.modeLabel,
+                  "(" + fmtSci(r.refl[ix][0]) + ", " + fmtSci(r.refl[ix][1]) + ")"];
+        });
+        rows.push(["S\u00e4\u00e4nt\u00f6", r.rule]);
+        renderTable(ctx.breakBody, rows);
+        var cv = document.getElementById("plot");
+        if (cv && cv.getContext) {
+          var g2 = cv.getContext("2d");
+          var W = cv.width, H = cv.height, E = r.extent;
+          function px(x) { return (x + E) / (2 * E) * W; }
+          function py(y) { return (1 - (y + E) / (2 * E)) * H; }
+          g2.clearRect(0, 0, W, H);
+          g2.strokeStyle = "#e3ddcb"; g2.lineWidth = 1;
+          for (var gx = -E; gx <= E; gx++) { g2.beginPath(); g2.moveTo(px(gx), 0); g2.lineTo(px(gx), H); g2.stroke(); }
+          for (var gy = -E; gy <= E; gy++) { g2.beginPath(); g2.moveTo(0, py(gy)); g2.lineTo(W, py(gy)); g2.stroke(); }
+          g2.strokeStyle = "#8a8266"; g2.lineWidth = 1.5;
+          g2.beginPath(); g2.moveTo(px(0), 0); g2.lineTo(px(0), H); g2.stroke();
+          g2.beginPath(); g2.moveTo(0, py(0)); g2.lineTo(W, py(0)); g2.stroke();
+          g2.strokeStyle = "#B8860B"; g2.lineWidth = 2;
+          if (r.mode === "x") { g2.beginPath(); g2.moveTo(0, py(0)); g2.lineTo(W, py(0)); g2.stroke(); }
+          if (r.mode === "y") { g2.beginPath(); g2.moveTo(px(0), 0); g2.lineTo(px(0), H); g2.stroke(); }
+          g2.setLineDash([4, 4]); g2.strokeStyle = "#8a8266"; g2.lineWidth = 1;
+          r.orig.forEach(function (p, ix) {
+            g2.beginPath(); g2.moveTo(px(p[0]), py(p[1])); g2.lineTo(px(r.refl[ix][0]), py(r.refl[ix][1])); g2.stroke();
+          });
+          g2.setLineDash([]);
+          r.orig.forEach(function (p) { g2.fillStyle = "#8a8266"; g2.beginPath(); g2.arc(px(p[0]), py(p[1]), 5, 0, 2 * Math.PI); g2.fill(); });
+          r.refl.forEach(function (p) { g2.fillStyle = "#1A6E54"; g2.beginPath(); g2.arc(px(p[0]), py(p[1]), 5, 0, 2 * Math.PI); g2.fill(); });
+          g2.fillStyle = "#0D352A"; g2.font = "12px sans-serif";
+          g2.fillText("harmaa = alkuper\u00e4inen, vihre\u00e4 = peilattu", 8, 16);
+        }
+      }
+    };
+

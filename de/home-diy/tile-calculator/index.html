@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">147 Fliesen</div>
-        <div class="result-sentence" id="sentence">Für 12.00 m² brauchen Sie 147 Fliesen, das sind 15 Kartons à 10 Stück.</div>
+        <div class="result-sentence" id="sentence">Für 12.00 m² brauchen Sie 147 Fliesen, das sind 15 Kartons zu 10.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -143,7 +143,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Benötigte Fliesen: 147</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Kartons mit je 10 Stück: 15</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">10er-Kartons: 15</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -153,7 +153,7 @@
             <tr><td>Fläche einer Fliese</td><td class="num">0.0900 m²</td></tr>
             <tr><td>Fliesen ohne Verschnitt</td><td class="num">134</td></tr>
             <tr><td>Benötigte Fliesen (Ihr Ergebnis)</td><td class="num">147</td></tr>
-            <tr><td>Kartons mit je 10 Stück benötigt</td><td class="num">15</td></tr>
+            <tr><td>Benötigte 10er-Kartons</td><td class="num">15</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Haus und Heimwerken“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "Fliese", "chart": "bar-table", "tests": [{"label": "12 m², Fliesen 0.3 m mal 0.3 m, 10% Verschnitt", "inputs": {"area": "12", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect": "147 Fliesen"}, {"label": "10 m², Fliesen 0.5 m mal 0.5 m, ohne Verschnitt", "inputs": {"area": "10", "tile_length": "0.5", "tile_width": "0.5", "waste": "0"}, "expect": "40 Fliesen"}, {"label": "20 m², Fliesen 0.6 m mal 0.3 m, 5% Verschnitt", "inputs": {"area": "20", "tile_length": "0.6", "tile_width": "0.3", "waste": "5"}, "expect": "117 Fliesen"}, {"label": "Leere Eingabe: Fläche leer gelassen", "inputs": {"area": "", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Null Fliesenlänge", "inputs": {"area": "12", "tile_length": "0", "tile_width": "0.3", "waste": "10"}, "expect_state": "null", "expect_text": "Division durch null nicht möglich."}], "fields": ["Fläche", "tile_length", "tile_width", "Verschnitt"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tile", "chart": "bar-table", "tests": [{"label": "12 m², Fliesen 0.3 m mal 0.3 m, 10% Verschnitt", "inputs": {"area": "12", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect": "147 Fliesen"}, {"label": "10 m², Fliesen 0.5 m mal 0.5 m, ohne Verschnitt", "inputs": {"area": "10", "tile_length": "0.5", "tile_width": "0.5", "waste": "0"}, "expect": "40 Fliesen"}, {"label": "20 m², Fliesen 0.6 m mal 0.3 m, 5% Verschnitt", "inputs": {"area": "20", "tile_length": "0.6", "tile_width": "0.3", "waste": "5"}, "expect": "117 Fliesen"}, {"label": "Leere Eingabe: Fläche leer gelassen", "inputs": {"area": "", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Null Fliesenlänge", "inputs": {"area": "12", "tile_length": "0", "tile_width": "0.3", "waste": "10"}, "expect_state": "zero", "expect_text": "Division durch null nicht möglich."}], "fields": ["area", "tile_length", "tile_width", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

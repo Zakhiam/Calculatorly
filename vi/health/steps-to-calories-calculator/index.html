@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">400 calo</div>
-        <div class="result-sentence" id="sentence">10,000 bước chân với cân nặng 70.00 kg đốt khoảng 400 calo. Đây chỉ là hướng dẫn chung, không phải lời khuyên y tế.</div>
+        <div class="result-sentence" id="sentence">10,000 bước với 70.00 kg đốt khoảng 400 calo. Đây chỉ là hướng dẫn chung, không phải lời khuyên y tế.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị số bước trên 10,000 bước">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị bước trên 10,000 bước">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
@@ -141,8 +141,8 @@
         <table>
           <thead><tr><th scope="col">Phần của phép tính của bạn</th><th scope="col" class="num">Giá trị</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Bước</td><td class="num">10,000</td></tr>
-            <tr><td>Cân nặng cơ thể</td><td class="num">70.00 kg</td></tr>
+            <tr><td>Steps</td><td class="num">10,000</td></tr>
+            <tr><td>Cân nặng</td><td class="num">70.00 kg</td></tr>
             <tr><td>Calo cho 5,000 bước</td><td class="num">200</td></tr>
             <tr><td>Calo cho 10,000 bước</td><td class="num">400</td></tr>
             <tr><td>Calo cho 15,000 bước</td><td class="num">600</td></tr>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Sức khỏe và thể hình, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "steps-to-calories", "chart": "bar-table", "tests": [{"label": "10,000 bước chân với cân nặng 70 kg", "inputs": {"steps": "10000", "weight": "70"}, "expect": "400 calo"}, {"label": "5,000 bước chân với cân nặng 70 kg", "inputs": {"steps": "5000", "weight": "70"}, "expect": "200 calo"}, {"label": "10,000 bước chân với cân nặng 84 kg", "inputs": {"steps": "10000", "weight": "84"}, "expect": "480 calo"}, {"label": "Nhập trống: số bước bị bỏ trống", "inputs": {"steps": "", "weight": "70"}, "expect_state": "trống", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Bước vượt giới hạn: 150,000 bước", "inputs": {"steps": "150000", "weight": "70"}, "expect_state": "khoảng", "expect_text": "Bước phải nằm giữa 0 và 100,000 mỗi ngày."}], "fields": ["bước", "cân nặng"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "steps-to-calories", "chart": "bar-table", "tests": [{"label": "10,000 bước chân với cân nặng 70 kg", "inputs": {"steps": "10000", "weight": "70"}, "expect": "400 calo"}, {"label": "5,000 bước chân với cân nặng 70 kg", "inputs": {"steps": "5000", "weight": "70"}, "expect": "200 calo"}, {"label": "10,000 bước chân với cân nặng 84 kg", "inputs": {"steps": "10000", "weight": "84"}, "expect": "480 calo"}, {"label": "Nhập trống: số bước bị bỏ trống", "inputs": {"steps": "", "weight": "70"}, "expect_state": "empty", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Bước vượt giới hạn: 150,000 bước", "inputs": {"steps": "150000", "weight": "70"}, "expect_state": "range", "expect_text": "Bước phải nằm giữa 0 và 100,000 mỗi ngày."}], "fields": ["steps", "weight"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

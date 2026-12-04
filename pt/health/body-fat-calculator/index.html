@@ -109,7 +109,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">18.4%</div>
-        <div class="result-sentence" id="sentence">Gordura corporal cerca de 18.4% (método da Marinha dos EUA). Categoria: Média.</div>
+        <div class="result-sentence" id="sentence">Gordura corporal cerca de 18.4% (método da Marinha dos EUA). Categoria: Average.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -155,19 +155,19 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">A sua gordura corporal: 18.4%</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Categoria: Média</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Categoria: Average</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte da sua conta</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Percentagem de gordura corporal (o seu resultado)</td><td class="num">18.4%</td></tr>
-            <tr><td>Categoria</td><td class="num">Média</td></tr>
-            <tr><td>Peso</td><td class="num">80.00 kg</td></tr>
+            <tr><td>Category</td><td class="num">Average</td></tr>
+            <tr><td>Weight</td><td class="num">80.00 kg</td></tr>
             <tr><td>Massa gorda</td><td class="num">14.7 kg</td></tr>
             <tr><td>Massa magra</td><td class="num">65.3 kg</td></tr>
             <tr><td>Cintura menos pescoço</td><td class="num">50.00 cm</td></tr>
-            <tr><td>Altura</td><td class="num">180.00 cm</td></tr>
+            <tr><td>Height</td><td class="num">180.00 cm</td></tr>
           </tbody>
         </table>
       </div>
@@ -249,7 +249,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Saúde e Forma Física, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "body-fat", "chart": "barra", "tests": [{"label": "Homem, 180 cm, cintura 90 cm, pescoço 40 cm", "inputs": {"sex": "male", "age": "30", "height": "180", "waist": "90", "neck": "40", "hip": "0", "weight": "80"}, "expect": "18.4%"}, {"label": "Mulher, 165 cm, cintura 75 cm, pescoço 32 cm, anca 100 cm", "inputs": {"sex": "feminino", "age": "30", "height": "165", "waist": "75", "neck": "32", "hip": "100", "weight": "65"}, "expect": "29.9%"}, {"label": "Cintura menor do que o pescoço: cintura 35 cm, pescoço 40 cm", "inputs": {"sex": "male", "age": "30", "height": "180", "waist": "35", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "inválido", "expect_text": "A cintura tem de ser maior do que o pescoço para esta fórmula"}, {"label": "Entrada vazia: a caixa da cintura deixada em branco", "inputs": {"sex": "male", "age": "30", "height": "180", "waist": "", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "vazio", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Altura fora do intervalo: 300 cm", "inputs": {"sex": "male", "age": "30", "height": "300", "waist": "90", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "inválido", "expect_text": "A altura tem de estar entre 100 e 250 cm"}], "fields": ["sex", "idade", "altura", "waist", "neck", "anca", "weight"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "body-fat", "chart": "barra", "tests": [{"label": "Homem, 180 cm, cintura 90 cm, pescoço 40 cm", "inputs": {"sex": "male", "age": "30", "height": "180", "waist": "90", "neck": "40", "hip": "0", "weight": "80"}, "expect": "18.4%"}, {"label": "Mulher, 165 cm, cintura 75 cm, pescoço 32 cm, anca 100 cm", "inputs": {"sex": "female", "age": "30", "height": "165", "waist": "75", "neck": "32", "hip": "100", "weight": "65"}, "expect": "29.9%"}, {"label": "Cintura menor do que o pescoço: cintura 35 cm, pescoço 40 cm", "inputs": {"sex": "male", "age": "30", "height": "180", "waist": "35", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "invalid", "expect_text": "A cintura tem de ser maior do que o pescoço para esta fórmula"}, {"label": "Entrada vazia: a caixa da cintura deixada em branco", "inputs": {"sex": "male", "age": "30", "height": "180", "waist": "", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "empty", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Altura fora do intervalo: 300 cm", "inputs": {"sex": "male", "age": "30", "height": "300", "waist": "90", "neck": "40", "hip": "0", "weight": "80"}, "expect_state": "invalid", "expect_text": "A altura tem de estar entre 100 e 250 cm"}], "fields": ["sex", "age", "height", "waist", "neck", "hip", "weight"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

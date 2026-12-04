@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die Gesamtzinsen 2,545.63 vom Gesamtbetrag 22,545.63">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt Gesamtzinsen 2,545.63 von der gezahlten Summe 22,545.63">
         <div class="seg-a" style="width:11.29%"></div>
         <div class="seg-b"></div>
       </div>
@@ -150,11 +150,11 @@
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Autopreis</td><td class="num">25,000.00</td></tr>
-            <tr><td>Anzahlung</td><td class="num">−5,000.00</td></tr>
+            <tr><td>Deposit</td><td class="num">−5,000.00</td></tr>
             <tr><td>Geliehener Betrag</td><td class="num">20,000.00</td></tr>
-            <tr><td>Monatszahlung (Ihr Ergebnis)</td><td class="num">469.70</td></tr>
-            <tr><td>Zinsen gesamt</td><td class="num">2,545.63</td></tr>
-            <tr><td>Gesamt gezahlt über 4 Jahre</td><td class="num">22,545.63</td></tr>
+            <tr><td>Monatsrate (Ihr Ergebnis)</td><td class="num">469.70</td></tr>
+            <tr><td>Gesamtzinsen</td><td class="num">2,545.63</td></tr>
+            <tr><td>Gezahlt gesamt über 4 Jahre</td><td class="num">22,545.63</td></tr>
           </tbody>
         </table>
       </div>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Geld“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "Monatszahlung: Auto für 25,000, Anzahlung 5,000, 6 % über 4 Jahre", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "Monatszahlung: Auto für 20,000, keine Anzahlung, 5 % über 5 Jahre", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "Die Anzahlung deckt den ganzen Preis: Auto 30,000, Anzahlung 30,000", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "Leere Eingabe: das Autopreis-Feld leer gelassen", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "leer", "expect_text": "Bundesstaat: leer"}, {"label": "Anzahlung höher als der Preis: Auto 20,000, Anzahlung 25,000", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "invalid", "expect_text": "Anzahlung höher als der Preis, kein Ergebnis"}], "fields": ["price", "deposit", "rate", "Jahre"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "Monatszahlung: Auto für 25,000, Anzahlung 5,000, 6 % über 4 Jahre", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "Monatszahlung: Auto für 20,000, keine Anzahlung, 5 % über 5 Jahre", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "Die Anzahlung deckt den ganzen Preis: Auto 30,000, Anzahlung 30,000", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "Leere Eingabe: das Autopreis-Feld leer gelassen", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "empty", "expect_text": "Bundesstaat: leer"}, {"label": "Anzahlung höher als der Preis: Auto 20,000, Anzahlung 25,000", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "invalid", "expect_text": "Anzahlung höher als der Preis, kein Ergebnis"}], "fields": ["price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

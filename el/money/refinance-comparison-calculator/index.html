@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ελέγχθηκε ✓</div>
         <div class="result-label">Αποτέλεσμα</div>
         <div class="result" id="result">Αποταμιεύστε $256.96 τον μήνα</div>
-        <div class="result-sentence" id="sentence">Παλιός δόση $1,330.60, νέος δόση $1,073.64. $4,000.00 έξοδα αμοιβή για οι ίδιοι σε 16 μήνες.</div>
+        <div class="result-sentence" id="sentence">Παλιός δόση $1,330.60, νέος δόση $1,073.64. Το $4,000.00 έξοδα αμοιβή για οι ίδιοι σε 16 μήνες.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -157,7 +157,7 @@
             <tr><td>Νέος μηνιαία δόση</td><td class="num">$1,073.64</td></tr>
             <tr><td>Μηνιαία αποταμίευση (το αποτέλεσμά σας)</td><td class="num">$256.96</td></tr>
             <tr><td>Αναχρηματοδότηση έξοδα</td><td class="num">$4,000.00</td></tr>
-            <tr><td>Μήνας νεκρού σημείου</td><td class="num">16 Μήνες</td></tr>
+            <tr><td>Μήνας νεκρού σημείου</td><td class="num">16 μήνες</td></tr>
             <tr><td>Αποταμίευση για πλήρης διάρκεια (μετά από έξοδα)</td><td class="num">$88,506.23</td></tr>
           </tbody>
         </table>
@@ -240,7 +240,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο χρήματα κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "refinance-comparison", "chart": "Μπάρα", "tests": [{"label": "$200,000 Από 7% σε 5%, 30 χρόνια, $4,000 έξοδα", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Αποταμιεύστε $256.96 τον μήνα"}, {"label": "$150,000 Από 6.5% σε 5%, 20 χρόνια, $3,000 έξοδα", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "Αποταμιεύστε $128.43 τον μήνα"}, {"label": "Νέος επιτόκιο υψηλότερο: $200,000 από 5% σε 6%, 30 χρόνια", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "Κόστη $125.46 περισσότερο τον μήνα"}, {"label": "Κενός είσοδος: το υπόλοιπο κουτί απομένει κενό", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "Κενός", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Πολύ μεγάλο υπόλοιπο: $999,999,999,999 από 7% σε 5%", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Αποταμιεύστε $1,284,808,721.67 τον μήνα"}], "fields": ["Υπόλοιπο", "current_rate", "new_rate", "Χρόνια", "Κόστη"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "refinance-comparison", "chart": "Μπάρα", "tests": [{"label": "$200,000 Από 7% σε 5%, 30 χρόνια, $4,000 έξοδα", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Αποταμιεύστε $256.96 τον μήνα"}, {"label": "$150,000 Από 6.5% σε 5%, 20 χρόνια, $3,000 έξοδα", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "Αποταμιεύστε $128.43 τον μήνα"}, {"label": "Νέος επιτόκιο υψηλότερο: $200,000 από 5% σε 6%, 30 χρόνια", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "Κόστη $125.46 περισσότερο τον μήνα"}, {"label": "Κενός είσοδος: το υπόλοιπο κουτί απομένει κενό", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "empty", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Πολύ μεγάλο υπόλοιπο: $999,999,999,999 από 7% σε 5%", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Αποταμιεύστε $1,284,808,721.67 τον μήνα"}], "fields": ["balance", "current_rate", "new_rate", "years", "costs"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

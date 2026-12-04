@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">23:15</div>
-        <div class="result-sentence" id="sentence">90분의 5번의 수면 주기를 거친 후 07:00에 일어나려면 23:15에 잠자리에 드세요. 6주기 동안 21시 45분에 잠자리에 들고, 4주기 동안 00:45에 잠자리에 듭니다.</div>
+        <div class="result-sentence" id="sentence">깨어날 시간 07:00 90분씩 5번의 수면 주기를 거친 후 잠자리에 드세요. 23:15. 6주기 동안 잠자리에 들다 21:45, 그리고 4주기 동안 00:45.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,7 +135,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">최적의 취침 시간(5주기, 7.5시간): 23:15</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">6사이클(9시간): 21:45 | 4사이클(6시간): 00:45</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">6사이클(9시간): 21:45  |  4사이클(6시간): 00:45</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 건강 및 피트니스 허브의 한 페이지만 라이브러리나 서버 없이 공유 템플릿으로 구축되었습니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "자다", "chart": "바 테이블", "tests": [{"label": "Wake 07:00, 15 minutes to fall asleep", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Wake 06:00, 30 minutes to fall asleep", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Wake 08:30, no time to fall asleep", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "빈 입력: 깨우기 시간이 비어 있습니다.", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 값: 잠들기까지 999분", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "범위", "expect_text": "잠들기까지의 시간은 0~120분 사이여야 합니다."}], "fields": ["일어나다", "잠들다"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "바 테이블", "tests": [{"label": "Wake 07:00, 15 minutes to fall asleep", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Wake 06:00, 30 minutes to fall asleep", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Wake 08:30, no time to fall asleep", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "빈 입력: 깨우기 시간이 비어 있습니다.", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 값: 잠들기까지 999분", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "잠들기까지의 시간은 0~120분 사이여야 합니다."}], "fields": ["wake", "fall_asleep"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

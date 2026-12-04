@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">USA: $50,390.00</div>
-        <div class="result-sentence" id="sentence">Bei 60,000.00 in jeder Währung lässt das Vereinigte Königreich £45,357.40 übrig, die USA lassen $50,390.00 übrig, Australien lässt A$50,280.00 übrig und Kanada lässt C$49,467.52 übrig. Dies ist nur eine Schätzung, keine professionelle Beratung.</div>
+        <div class="result-sentence" id="sentence">Am 60,000.00 in jeder Währung, das Vereinigte Königreich lässt £45,357.40, die USA lassen $50,390.00, Australien lässt A$50,280.00 und Kanada lässt C$49,467.52. Dies ist nur eine Schätzung, keine professionelle Beratung.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -139,9 +139,9 @@
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Britisches Nettogehalt</td><td class="num">£45,357.40</td></tr>
-            <tr><td>US-Nettogehalt</td><td class="num">$50,390.00</td></tr>
-            <tr><td>Australien Nettogehalt</td><td class="num">A$50,280.00</td></tr>
-            <tr><td>Kanada Nettogehalt</td><td class="num">C$49,467.52</td></tr>
+            <tr><td>Nettogehalt USA</td><td class="num">$50,390.00</td></tr>
+            <tr><td>Australisches Nettogehalt</td><td class="num">A$50,280.00</td></tr>
+            <tr><td>Kanadisches Nettogehalt</td><td class="num">C$49,467.52</td></tr>
             <tr><td>Höchstes Nettogehalt (Ihr Ergebnis)</td><td class="num">USA: $50,390.00</td></tr>
           </tbody>
         </table>
@@ -224,7 +224,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Gehalt und Steuern“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-country-comparison", "chart": "bar-table", "tests": [{"label": "Gehalt 60,000", "inputs": {"salary": "60000"}, "expect": "USA: $50,390.00"}, {"label": "Gehalt 30,000", "inputs": {"salary": "30000"}, "expect": "Australien: A$28,031.10"}, {"label": "Gehalt 120,000", "inputs": {"salary": "120000"}, "expect": "Kanada: C$95,575.23"}, {"label": "Leere Eingabe: Gehalt leer gelassen", "inputs": {"salary": ""}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr großer Wert: Gehalt 999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "Kanada: C$670,000,022,329.82"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-country-comparison", "chart": "bar-table", "tests": [{"label": "Gehalt 60,000", "inputs": {"salary": "60000"}, "expect": "USA: $50,390.00"}, {"label": "Gehalt 30,000", "inputs": {"salary": "30000"}, "expect": "Australien: A$28,031.10"}, {"label": "Gehalt 120,000", "inputs": {"salary": "120000"}, "expect": "Kanada: C$95,575.23"}, {"label": "Leere Eingabe: Gehalt leer gelassen", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr großer Wert: Gehalt 999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "Kanada: C$670,000,022,329.82"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

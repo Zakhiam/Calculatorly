@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">$32.88</div>
-        <div class="result-sentence" id="sentence">En faktura på $5,000.00 till 8.00 % per år, som betalas 30 dagar sent, ger $32.88 i ränta.</div>
+        <div class="result-sentence" id="sentence">A $5,000.00 faktura till 8.00 % om året, betalt 30 dagar sena, är skyldig $32.88 i ränta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,12 +137,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ditt resultat, ritat</h2>
       <p>Den här stapeln och tabellen ritas från talen du skrev in ovan. Ändra ett tal så ändras de med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Stapel som visar sena dagar av ett år">
+      <div class="bar" role="img" id="bar" aria-label="Stapel som visar de sena dagarna av ett år">
         <div class="seg-a" style="width:8.22%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Dagar försenade: 30</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Dagar sena: 30</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Ränta: $32.88</span></span>
       </div>
       <div class="table-scroll">
@@ -151,7 +151,7 @@
           <tbody id="break-body">
             <tr><td>Fakturabelopp</td><td class="num">$5,000.00</td></tr>
             <tr><td>Årlig ränta</td><td class="num">8.00%</td></tr>
-            <tr><td>Dagar försenade</td><td class="num">30</td></tr>
+            <tr><td>Dagar sena</td><td class="num">30</td></tr>
             <tr><td>Ränta skyldig (ditt resultat)</td><td class="num">$32.88</td></tr>
             <tr><td>Totalt att betala (faktura + ränta)</td><td class="num">$5,032.88</td></tr>
           </tbody>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i löne- och skattehubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 till 8 %, 30 dagar sent", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 till 10 %, 90 dagar sent", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Betald på förfallodatumet: ingen ränta", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Tom inmatning: beloppet lämnas tomt", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Betald före förfallodatumet", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "Betalningsdatumet är före förfallodatumet, så ingen sen ränta är skyldig."}], "fields": ["belopp", "rate", "förfallen", "paid"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 till 8 %, 30 dagar sent", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 till 10 %, 90 dagar sent", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Betald på förfallodatumet: ingen ränta", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Tom inmatning: beloppet lämnas tomt", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Betald före förfallodatumet", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "Betalningsdatumet är före förfallodatumet, så ingen sen ränta är skyldig."}], "fields": ["amount", "rate", "due", "paid"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

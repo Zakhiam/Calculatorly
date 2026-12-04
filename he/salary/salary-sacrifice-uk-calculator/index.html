@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">£2,100.00</div>
-        <div class="result-sentence" id="sentence">הקרבת £5,000.00 חוסכת £2,100.00 במס ובביטוח לאומי; שכר נטו יורד ל-£42,457.40 ו-£5,000.00 נכנסים לפנסיה שלך.</div>
+        <div class="result-sentence" id="sentence">הקרבה של £5,000.00 חוסך £2,100.00 במס וביטוח לאומי; שכר הנטו יורד ל-£42,457.40 ו-£5,000.00 הולך לפנסיה שלכם.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,13 +134,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="פס המראה את החיסכון מתוך הסכום שהוקרב">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את החיסכון מתוך הסכום שהוקרב">
         <div class="seg-a" style="width:42%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">חסכון מס וביטוח לאומי: £2,100.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">הקרבה: £5,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">מס וביטוח לאומי שנחסכו: £2,100.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">הוקרב: £5,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -148,10 +148,10 @@
           <tbody id="break-body">
             <tr><td>מס הכנסה לפני</td><td class="num">£11,432.00</td></tr>
             <tr><td>ביטוח לאומי לפני</td><td class="num">£3,210.60</td></tr>
-            <tr><td>מס הכנסה לאחר</td><td class="num">£9,432.00</td></tr>
-            <tr><td>ביטוח לאומי לאחר</td><td class="num">£3,110.60</td></tr>
+            <tr><td>מס הכנסה אחרי</td><td class="num">£9,432.00</td></tr>
+            <tr><td>ביטוח לאומי אחרי</td><td class="num">£3,110.60</td></tr>
             <tr><td>סכום שנחסך (התוצאה שלכם)</td><td class="num">£2,100.00</td></tr>
-            <tr><td>תשלום קח הביתה לאחר</td><td class="num">£42,457.40</td></tr>
+            <tr><td>שכר נטו אחרי</td><td class="num">£42,457.40</td></tr>
             <tr><td>סכום לפנסיה</td><td class="num">£5,000.00</td></tr>
           </tbody>
         </table>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז השכר והמס, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "משכורת-הקרבה-בריטניה", "chart": "בר-שולחן", "tests": [{"label": "שכר (£60,000), £5,000 מוקרבים", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "שכר (£40,000), £4,000 מוקרבים", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "שכר (£30,000), £2,000 מוקרבים", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "קלט ריק: משכורת נותרה ריקה", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "ריק", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "ערך גדול מאוד: משכורת של £999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["משכורת", "להקריב"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-uk", "chart": "בר-שולחן", "tests": [{"label": "שכר (£60,000), £5,000 מוקרבים", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "שכר (£40,000), £4,000 מוקרבים", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "שכר (£30,000), £2,000 מוקרבים", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "קלט ריק: משכורת נותרה ריקה", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "empty", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "ערך גדול מאוד: משכורת של £999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

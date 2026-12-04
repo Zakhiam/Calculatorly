@@ -143,7 +143,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Billigare förpackning: $0.0050 per styck</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Dyraste förpackningen: $0.0060 per styck</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Dyraste förpackning: $0.0060 per styck</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i vardagshubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "stapel", "tests": [{"label": "Paket A $3.00 för 500, paket B $5.00 för 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Paket B är bättre värde"}, {"label": "Paket A $1.00 för 100, paket B $3.00 för 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Paket A är bättre värde"}, {"label": "Paketstorlek noll: paket A:s storlek är 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "En förpackningsstorlek kan inte vara noll"}, {"label": "Tom inmatning: Förpackning A-priset lämnas tomt", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stora paket: $999,999,999,999 för 1,000,000 mot $5 för 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Paket B är bättre värde"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "stapel", "tests": [{"label": "Paket A $3.00 för 500, paket B $5.00 för 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Paket B är bättre värde"}, {"label": "Paket A $1.00 för 100, paket B $3.00 för 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Paket A är bättre värde"}, {"label": "Paketstorlek noll: paket A:s storlek är 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "En förpackningsstorlek kan inte vara noll"}, {"label": "Tom inmatning: Förpackning A-priset lämnas tomt", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stora paket: $999,999,999,999 för 1,000,000 mot $5 för 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Paket B är bättre värde"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

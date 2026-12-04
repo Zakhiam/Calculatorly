@@ -137,13 +137,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Keputusan anda, dilukis</h2>
       <p>Bar dan jadual ini dilukis daripada nombor yang anda taip di atas. Ubah nombor dan ia berubah bersamanya.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar menunjukkan harga seunit termurah berbanding termahal">
+      <div class="bar" role="img" id="bar" aria-label="Bar menunjukkan harga seunit yang lebih murah berbanding yang paling mahal">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Pek termurah: $0.0050 seunit</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Pek termahal: $0.0060 seunit</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Pek yang lebih murah: $0.0050 seunit</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Pek yang paling mahal: $0.0060 seunit</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -152,7 +152,7 @@
             <tr><td>Harga seunit Pek A</td><td class="num">$0.0060 seunit</td></tr>
             <tr><td>Harga seunit Pek B</td><td class="num">$0.0050 seunit</td></tr>
             <tr><td>Perbezaan seunit</td><td class="num">$0.0010</td></tr>
-            <tr><td>Nilai lebih baik (keputusan anda)</td><td class="num">Pek B lebih berbaloi</td></tr>
+            <tr><td>Nilai yang lebih baik (keputusan anda)</td><td class="num">Pek B lebih berbaloi</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Harian, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "bar", "tests": [{"label": "Pek A $3.00 bagi 500, Pek B $5.00 bagi 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Pek B lebih berbaloi"}, {"label": "Pek A $1.00 bagi 100, Pek B $3.00 bagi 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Pek A lebih berbaloi"}, {"label": "Saiz pek sifar: Saiz Pek A ialah 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "sifar", "expect_text": "Saiz pek tidak boleh sifar"}, {"label": "Input kosong: harga Pek A dibiarkan kosong", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "kosong", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Pek sangat besar: $999,999,999,999 untuk 1,000,000 lawan $5 untuk 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Pek B lebih berbaloi"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "bar", "tests": [{"label": "Pek A $3.00 bagi 500, Pek B $5.00 bagi 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Pek B lebih berbaloi"}, {"label": "Pek A $1.00 bagi 100, Pek B $3.00 bagi 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Pek A lebih berbaloi"}, {"label": "Saiz pek sifar: Saiz Pek A ialah 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "Saiz pek tidak boleh sifar"}, {"label": "Input kosong: harga Pek A dibiarkan kosong", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Pek sangat besar: $999,999,999,999 untuk 1,000,000 lawan $5 untuk 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Pek B lebih berbaloi"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

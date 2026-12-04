@@ -135,7 +135,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Καλύτερος ώρα ύπνου (5 κύκλοι, 7.5 ώρες): 23:15</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">6 Κύκλοι (9 ώρες): 21:45 | 4 κύκλοι (6 ώρες): 00:45</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">6 κύκλοι (9 ώρες): 21:45  | 4 κύκλοι (6 ώρες): 00:45</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο υγεία και φυσική κατάσταση κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "Ύπνος", "chart": "bar-table", "tests": [{"label": "Ξύπνημα 07:00, 15 λεπτά σε πτώση κοιμισμένος", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Ξύπνημα 06:00, 30 λεπτά σε πτώση κοιμισμένος", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Ξύπνημα 08:30, όχι ώρα σε πτώση κοιμισμένος", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Κενός είσοδος: ώρα αφύπνισης απομένει κενό", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "Κενός", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Πολύ μεγάλο τιμή: 999 λεπτά σε πτώση κοιμισμένος", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "Εύρος", "expect_text": "Λεπτά σε πτώση κοιμισμένος πρέπει να είναι μεταξύ 0 και 120."}], "fields": ["Ξύπνημα", "fall_asleep"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "Ξύπνημα 07:00, 15 λεπτά σε πτώση κοιμισμένος", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Ξύπνημα 06:00, 30 λεπτά σε πτώση κοιμισμένος", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Ξύπνημα 08:30, όχι ώρα σε πτώση κοιμισμένος", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Κενός είσοδος: ώρα αφύπνισης απομένει κενό", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "empty", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Πολύ μεγάλο τιμή: 999 λεπτά σε πτώση κοιμισμένος", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "Λεπτά σε πτώση κοιμισμένος πρέπει να είναι μεταξύ 0 και 120."}], "fields": ["wake", "fall_asleep"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

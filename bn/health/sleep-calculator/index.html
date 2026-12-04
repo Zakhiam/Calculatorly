@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
         <div class="result" id="result">23:15</div>
-        <div class="result-sentence" id="sentence">5টি 90 মিনিটের ঘুমের চক্রের পর 07:00-এ জাগতে, 23:15-এ ঘুমাতে যান। 6 চক্রের জন্য 21:45-এ ঘুমাতে যান, আর 4 চক্রের জন্য 00:45-এ।</div>
+        <div class="result-sentence" id="sentence">জাগতে 07:00 90 মিনিটের 5টি ঘুমের চক্রের পর, ঘুমাতে যান 23:15। 6টি চক্রের জন্য ঘুমাতে যান 21:45, এবং 4টি চক্র 00:45.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,20 +129,20 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: 9 ঘণ্টার মধ্যে 7.5 ঘণ্টা ঘুম">
+      <div class="bar" role="img" id="bar" aria-label="9 ঘণ্টার মধ্যে 7.5 ঘণ্টা ঘুমের বার">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">সেরা ঘুমের সময় (5 চক্র, 7.5 ঘণ্টা): 23:15</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">6 চক্র (9 ঘণ্টা): 21:45 | 4 চক্র (6 ঘণ্টা): 00:45</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">6 চক্র (9 ঘণ্টা): 21:45  |  4 চক্র (6 ঘণ্টা): 00:45</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">আপনার হিসাবের অংশ</th><th scope="col" class="num">মান</th></tr></thead>
           <tbody id="break-body">
             <tr><td>জাগার সময়</td><td class="num">07:00</td></tr>
-            <tr><td>ঘুমাতে মিনিট</td><td class="num">15</td></tr>
+            <tr><td>ঘুম আসতে সময় (মিনিট)</td><td class="num">15</td></tr>
             <tr><td>6 চক্রের (9 ঘণ্টা) ঘুমের সময়</td><td class="num">21:45</td></tr>
             <tr><td>5 চক্রের (7.5 ঘণ্টা, আপনার ফলাফল) ঘুমের সময়</td><td class="num">23:15</td></tr>
             <tr><td>4 চক্রের (6 ঘণ্টা) ঘুমের সময়</td><td class="num">00:45</td></tr>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, স্বাস্থ্য আর ফিটনেস হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "জাগা 07:00, ঘুমাতে 15 মিনিট", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "জাগা 06:00, ঘুমাতে 30 মিনিট", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "জাগা 08:30, ঘুমানোর সময় নেই", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "খালি লেখা: জাগার সময় খালি রাখা হয়েছে", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "খালি", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় মান: ঘুমাতে 999 মিনিট", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "ঘুমাতে মিনিট 0 থেকে 120-এর মধ্যে হতে হবে।"}], "fields": ["wake", "fall_asleep"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "জাগা 07:00, ঘুমাতে 15 মিনিট", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "জাগা 06:00, ঘুমাতে 30 মিনিট", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "জাগা 08:30, ঘুমানোর সময় নেই", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "খালি লেখা: জাগার সময় খালি রাখা হয়েছে", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "empty", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় মান: ঘুমাতে 999 মিনিট", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "ঘুমাতে মিনিট 0 থেকে 120-এর মধ্যে হতে হবে।"}], "fields": ["wake", "fall_asleep"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

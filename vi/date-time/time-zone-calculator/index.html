@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">09:00</div>
-        <div class="result-sentence" id="sentence">14:00 ngày 11 tháng 11 năm 2026 ở Europe/London là 09:00 ngày 11 tháng 11 năm 2026 ở America/New_York (chậm 5 giờ).</div>
+        <div class="result-sentence" id="sentence">14:00 vào 11 Nov 2026 trong Europe/London là 09:00 vào 11 Nov 2026 trong America/New_York (5 hours behind).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -138,22 +138,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị thời gian trong ngày ở múi giờ mới">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị giờ trong ngày ở múi giờ mới">
         <div class="seg-a" style="width:37.5%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Giờ ở America/New_York: 09:00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Giờ trong ngày ở múi mới</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Thời gian trong America/New_York: 09:00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Giờ trong ngày ở múi giờ mới</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Phần của phép tính của bạn</th><th scope="col" class="num">Giá trị</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Ngày</td><td class="num">11 tháng 11 năm 2026</td></tr>
-            <tr><td>Giờ ở Europe/London</td><td class="num">14:00</td></tr>
-            <tr><td>Giờ ở America/New_York</td><td class="num">09:00</td></tr>
-            <tr><td>Chênh lệch</td><td class="num">chậm 5 giờ</td></tr>
+            <tr><td>Date</td><td class="num">11 Nov 2026</td></tr>
+            <tr><td>Thời gian trong Europe/London</td><td class="num">14:00</td></tr>
+            <tr><td>Thời gian trong America/New_York</td><td class="num">09:00</td></tr>
+            <tr><td>Difference</td><td class="num">5 hours behind</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Ngày và giờ, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time-zone", "chart": "time-zone", "tests": [{"label": "14:00 ở London ngày 11 tháng 11 năm 2026 → New York", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 ở London ngày 11 tháng 6 năm 2026 → New York", "inputs": {"date": "2026-06-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 ở Tokyo ngày 11 tháng 11 năm 2026 → London", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Asia/Tokyo", "to": "Europe/London"}, "expect": "05:00"}, {"label": "12:00 ở Sydney ngày 15 tháng 1 năm 2026 → Los Angeles", "inputs": {"date": "2026-01-15", "time": "12:00", "frm": "Australia/Sydney", "to": "America/Los_Angeles"}, "expect": "17:00"}, {"label": "Thời gian không hợp lệ: 25:00 không phải thời gian", "inputs": {"date": "2026-11-11", "time": "25:00", "frm": "Europe/London", "to": "America/New_York"}, "expect_state": "lỗi", "expect_text": "Thông báo rõ ràng: thời gian phải là HH:MM, giờ 00-23"}], "fields": ["ngày", "thời gian", "frm", "đến"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time-zone", "chart": "time-zone", "tests": [{"label": "14:00 ở London ngày 11 tháng 11 năm 2026 → New York", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 ở London ngày 11 tháng 6 năm 2026 → New York", "inputs": {"date": "2026-06-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 ở Tokyo ngày 11 tháng 11 năm 2026 → London", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Asia/Tokyo", "to": "Europe/London"}, "expect": "05:00"}, {"label": "12:00 ở Sydney ngày 15 tháng 1 năm 2026 → Los Angeles", "inputs": {"date": "2026-01-15", "time": "12:00", "frm": "Australia/Sydney", "to": "America/Los_Angeles"}, "expect": "17:00"}, {"label": "Thời gian không hợp lệ: 25:00 không phải thời gian", "inputs": {"date": "2026-11-11", "time": "25:00", "frm": "Europe/London", "to": "America/New_York"}, "expect_state": "error", "expect_text": "Thông báo rõ ràng: thời gian phải là HH:MM, giờ 00-23"}], "fields": ["date", "time", "frm", "to"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

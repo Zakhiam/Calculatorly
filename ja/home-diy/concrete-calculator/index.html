@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">0.99 m³</div>
-        <div class="result-sentence" id="sentence">スラブには、ロスを含めて0.99 m³のコンクリートが必要です。これは25 kgの袋80袋で、重さは2,376.00 kgです。</div>
+        <div class="result-sentence" id="sentence">スラブに必要なのは 0.99 m³のコンクリート（ロス込み）、つまり 80 25 kgの袋で、重さは 2,376.00 kg。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,8 +142,8 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">注文する体積：0.99 m³</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">ロスなしの体積：0.90 m³</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">注文する体積： 0.99 m³</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">ロスなしの体積： 0.90 m³</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -151,7 +151,7 @@
           <tbody id="break-body">
             <tr><td>ロスなしの体積</td><td class="num">0.90 m³</td></tr>
             <tr><td>ロス込みの体積（あなたの結果）</td><td class="num">0.99 m³</td></tr>
-            <tr><td>25 kgの袋が必要</td><td class="num">80</td></tr>
+            <tr><td>必要な25 kgの袋</td><td class="num">80</td></tr>
             <tr><td>コンクリートの重さ</td><td class="num">2,376.00 kg</td></tr>
           </tbody>
         </table>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 家とDIYのハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "コンクリート", "chart": "bar-table", "tests": [{"label": "3 m × 2 m、深さ0.15 m、ロス10%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m × 1 m、深さ0.10 m、ロスなし", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m × 4 m、深さ0.20 m、ロス5%", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "空の入力：長さが空欄です", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "空", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "ロスが100%を超えています", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "ロスは0%〜100%の間でなければなりません。"}], "fields": ["length", "width", "深さ", "waste"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "concrete", "chart": "bar-table", "tests": [{"label": "3 m × 2 m、深さ0.15 m、ロス10%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m × 1 m、深さ0.10 m、ロスなし", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m × 4 m、深さ0.20 m、ロス5%", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "空の入力：長さが空欄です", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "empty", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "ロスが100%を超えています", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "ロスは0%〜100%の間でなければなりません。"}], "fields": ["length", "width", "depth", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

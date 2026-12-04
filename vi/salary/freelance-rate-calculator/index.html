@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">$60.00 mỗi giờ</div>
-        <div class="result-sentence" id="sentence">Để bao trả $72,000.00 trên 1,200.00 giờ có thể tính phí, tính $60.00 mỗi giờ.</div>
+        <div class="result-sentence" id="sentence">Để bao trả $72,000.00 trong 1,200.00 giờ có thể tính phí, tính $60.00 mỗi giờ.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị thu nhập mục tiêu trên tổng số hàng năm cần bao phủ">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị thu nhập mục tiêu trên tổng hàng năm cần bao trả">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
@@ -148,7 +148,7 @@
             <tr><td>Thu nhập hàng năm mục tiêu</td><td class="num">$60,000.00</td></tr>
             <tr><td>Chi phí kinh doanh hàng năm</td><td class="num">$12,000.00</td></tr>
             <tr><td>Tổng hàng năm cần bao trả</td><td class="num">$72,000.00</td></tr>
-            <tr><td>Số giờ có thể tính phí</td><td class="num">1,200.00</td></tr>
+            <tr><td>Giờ có thể tính phí</td><td class="num">1,200.00</td></tr>
             <tr><td>Mức lương theo giờ (kết quả của bạn)</td><td class="num">$60.00 mỗi giờ</td></tr>
           </tbody>
         </table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Lương và thuế, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "Thu nhập $60,000, chi phí $12,000, 1,200 giờ", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 mỗi giờ"}, {"label": "Thu nhập $80,000, chi phí $10,000, 1,500 giờ", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 mỗi giờ"}, {"label": "Thu nhập $50,000, chi phí $5,000, 1,000 giờ", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 mỗi giờ"}, {"label": "Nhập trống: số giờ có thể tính phí bị bỏ trống", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "trống", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "0 giờ có thể tính phí", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "0", "expect_text": "Không thể chia cho 0."}], "fields": ["lương", "chi phí", "giờ"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "Thu nhập $60,000, chi phí $12,000, 1,200 giờ", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 mỗi giờ"}, {"label": "Thu nhập $80,000, chi phí $10,000, 1,500 giờ", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 mỗi giờ"}, {"label": "Thu nhập $50,000, chi phí $5,000, 1,000 giờ", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 mỗi giờ"}, {"label": "Nhập trống: số giờ có thể tính phí bị bỏ trống", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "empty", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "0 giờ có thể tính phí", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "zero", "expect_text": "Không thể chia cho 0."}], "fields": ["salary", "costs", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

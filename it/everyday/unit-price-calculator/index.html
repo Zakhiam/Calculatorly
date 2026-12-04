@@ -96,7 +96,7 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Controllato ✓</div>
         <div class="result-label">Risultato</div>
-        <div class="result" id="result">La confezione B è la migliore in valore</div>
+        <div class="result" id="result">La confezione B è il miglior rapporto qualità-prezzo</div>
         <div class="result-sentence" id="sentence">Confezione A: $0.0060 per unità. Confezione B: $0.0050 per unità. La confezione B fa risparmiare $0.0010 per unità.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
@@ -137,22 +137,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Il tuo risultato, disegnato</h2>
       <p>Questa barra e tabella sono disegnate dai numeri che hai digitato qui sopra. Cambia un numero e cambiano con esso.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra che mostra il prezzo unitario più economico rispetto al più caro">
+      <div class="bar" role="img" id="bar" aria-label="Barra che mostra il prezzo unitario più economico contro il più caro">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Pacco più economico: $0.0050 per unità</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Pacco più caro: $0.0060 per unità</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Confezione più economica: $0.0050 per unità</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Confezione più cara: $0.0060 per unità</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte del tuo calcolo</th><th scope="col" class="num">Valore</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Prezzo unitario confezione A</td><td class="num">$0.0060 per unità</td></tr>
-            <tr><td>Prezzo unitario confezione B</td><td class="num">$0.0050 per unità</td></tr>
+            <tr><td>Prezzo unitario della confezione A</td><td class="num">$0.0060 per unità</td></tr>
+            <tr><td>Prezzo unitario della confezione B</td><td class="num">$0.0050 per unità</td></tr>
             <tr><td>Differenza per unità</td><td class="num">$0.0010</td></tr>
-            <tr><td>Migliore valore (il tuo risultato)</td><td class="num">La confezione B è la migliore in valore</td></tr>
+            <tr><td>Miglior rapporto qualità-prezzo (il tuo risultato)</td><td class="num">La confezione B è il miglior rapporto qualità-prezzo</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Piano per questo strumento:</strong> una pagina soltanto, nell'hub Quotidiano, costruita dal modello condiviso senza librerie e senza server. Le voci di sicurezza che richiedono un server (accesso, database, regole per le password) sono N/D — questa è una pagina statica senza accesso e senza dati memorizzati.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "barra", "tests": [{"label": "Confezione A $3.00 per 500, Confezione B $5.00 per 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "La confezione B è la migliore in valore"}, {"label": "Confezione A $1.00 per 100, Confezione B $3.00 per 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "La confezione A è la migliore in valore"}, {"label": "Dimensione confezione zero: la dimensione della confezione A è 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "La dimensione di una confezione non può essere zero"}, {"label": "Dato vuoto: prezzo del pacco A lasciato vuoto", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "vuoto", "expect_text": "Messaggio di richiesta, nessun risultato, nessun NaN"}, {"label": "Confezioni molto grandi: $999,999,999,999 per 1,000,000 contro $5 per 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "La confezione B è la migliore in valore"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "barra", "tests": [{"label": "Confezione A $3.00 per 500, Confezione B $5.00 per 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "La confezione B è il miglior rapporto qualità-prezzo"}, {"label": "Confezione A $1.00 per 100, Confezione B $3.00 per 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "La confezione A è il miglior rapporto qualità-prezzo"}, {"label": "Dimensione confezione zero: la dimensione della confezione A è 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "La dimensione di una confezione non può essere zero"}, {"label": "Dato vuoto: prezzo del pacco A lasciato vuoto", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "Messaggio di richiesta, nessun risultato, nessun NaN"}, {"label": "Confezioni molto grandi: $999,999,999,999 per 1,000,000 contro $5 per 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "La confezione B è il miglior rapporto qualità-prezzo"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

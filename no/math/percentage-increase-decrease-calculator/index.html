@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">+25.00%</div>
-        <div class="result-sentence" id="sentence">Fra 80.00 til 100.00 er en økning på 25.00%.</div>
+        <div class="result-sentence" id="sentence">Fra 80.00 til 100.00 er en økning av 25.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,7 +130,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser den nye verdien 100.00 mot den gamle verdien 80.00">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser den nye verdien 100.00 mot den gamle verdien 80.00">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Math-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "prosentvis-økning-nedgang", "chart": "endre", "tests": [{"label": "Endre fra 80 til 100", "a": "80", "b": "100", "expect": "+25.00 % økning"}, {"label": "Endre fra 100 til 80", "a": "100", "b": "80", "expect": "-20.00 % nedgang"}, {"label": "Ingen endringssjekk: fra 60 til 60", "a": "60", "b": "60", "expect": "+0.00% ingen endring"}, {"label": "Nullkontroll: endre fra 0 til 50", "a": "0", "b": "50", "expect_state": "null", "expect_text": "Fjern meldingen \"kan ikke dele på null\"."}, {"label": "Tom input: den gamle verdiboksen er tom", "a": "", "b": "100", "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}], "fields": ["a", "b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "percentage-increase-decrease", "chart": "endre", "tests": [{"label": "Endre fra 80 til 100", "a": "80", "b": "100", "expect": "+25.00% økning"}, {"label": "Endre fra 100 til 80", "a": "100", "b": "80", "expect": "-20.00% nedgang"}, {"label": "Ingen endringssjekk: fra 60 til 60", "a": "60", "b": "60", "expect": "+0.00% ingen endring"}, {"label": "Nullkontroll: endre fra 0 til 50", "a": "0", "b": "50", "expect_state": "zero", "expect_text": "Fjern meldingen \"kan ikke dele på null\"."}, {"label": "Tom input: den gamle verdiboksen er tom", "a": "", "b": "100", "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}], "fields": ["a", "b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

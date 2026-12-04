@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
         <div class="result" id="result">469.70</div>
-        <div class="result-sentence" id="sentence">আপনার মাসিক কিস্তি হলো 469.70, বছরে 6.00%-এ 4 বছরে 20,000.00 ধারের জন্য (25,000.00 দামের গাড়ি বিয়োগ 5,000.00 জমা), আপনার নিজের মুদ্রায়।</div>
+        <div class="result-sentence" id="sentence">আপনার মাসিক পেমেন্ট 469.70 ধার নেওয়ার জন্য 20,000.00 (একটি গাড়ির দাম 25,000.00 জমা বাদে 5,000.00) 4 years এ 6.00% প্রতি বছর, আপনার নিজের মুদ্রায়।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,24 +137,24 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: মোট পরিশোধ 22,545.63-এর মধ্যে মোট সুদ 2,545.63">
+      <div class="bar" role="img" id="bar" aria-label="মোট সুদের বার 2,545.63 মোট প্রদত্ত অর্থের মধ্যে 22,545.63">
         <div class="seg-a" style="width:11.29%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">মোট সুদ: 2,545.63</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">ধারের পরিমাণ: 20,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">ধার নেওয়া পরিমাণ: 20,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">আপনার হিসাবের অংশ</th><th scope="col" class="num">মান</th></tr></thead>
           <tbody id="break-body">
             <tr><td>গাড়ির দাম</td><td class="num">25,000.00</td></tr>
-            <tr><td>জমা</td><td class="num">−5,000.00</td></tr>
-            <tr><td>ধারের পরিমাণ</td><td class="num">20,000.00</td></tr>
-            <tr><td>মাসিক কিস্তি (আপনার ফলাফল)</td><td class="num">469.70</td></tr>
+            <tr><td>Deposit</td><td class="num">−5,000.00</td></tr>
+            <tr><td>ধার নেওয়া পরিমাণ</td><td class="num">20,000.00</td></tr>
+            <tr><td>মাসিক পেমেন্ট (আপনার ফলাফল)</td><td class="num">469.70</td></tr>
             <tr><td>মোট সুদ</td><td class="num">2,545.63</td></tr>
-            <tr><td>4 বছরে মোট দেওয়া</td><td class="num">22,545.63</td></tr>
+            <tr><td>মোট প্রদত্ত 4 বছর</td><td class="num">22,545.63</td></tr>
           </tbody>
         </table>
       </div>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, টাকা হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "মাসিক কিস্তি: 25,000 গাড়ি, 5,000 জমা, 4 বছরে 6%", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "মাসিক কিস্তি: 20,000 গাড়ি, জমা নেই, 5 বছরে 5%", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "জমায় পুরো দাম মিটে যায়: 30,000 গাড়ি, 30,000 জমা", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "খালি লেখা: গাড়ির দামের ঘর খালি রাখা হয়েছে", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "খালি", "expect_text": "অবস্থা: খালি"}, {"label": "জমা দামের চেয়ে বেশি: 20,000 গাড়ি, 25,000 জমা", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "invalid", "expect_text": "জমা দামের চেয়ে বেশি, কোনো ফলাফল নেই"}], "fields": ["price", "জমা", "rate", "years"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "মাসিক কিস্তি: 25,000 গাড়ি, 5,000 জমা, 4 বছরে 6%", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "মাসিক কিস্তি: 20,000 গাড়ি, জমা নেই, 5 বছরে 5%", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "জমায় পুরো দাম মিটে যায়: 30,000 গাড়ি, 30,000 জমা", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "খালি লেখা: গাড়ির দামের ঘর খালি রাখা হয়েছে", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "empty", "expect_text": "অবস্থা: খালি"}, {"label": "জমা দামের চেয়ে বেশি: 20,000 গাড়ি, 25,000 জমা", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "invalid", "expect_text": "জমা দামের চেয়ে বেশি, কোনো ফলাফল নেই"}], "fields": ["price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

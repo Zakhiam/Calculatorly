@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">การเช่าถูกกว่า $34,604.63</div>
-        <div class="result-sentence" id="sentence">การซื้อมีค่าใช้จ่าย $214,604.63 ใน 10 ปี; การเช่ามีค่าใช้จ่าย $180,000.00 ยอดรวมทั้งสองเท่ากันหลังจากประมาณ 23.63 ปี</div>
+        <div class="result-sentence" id="sentence">ค่าใช้จ่ายในการซื้อ $214,604.63 ชั่วโมงล่วงเวลาที่ 10 ปี การเช่าเสียค่าใช้จ่าย $180,000.00. ยอดรวมทั้งสองเท่ากันหลังจากประมาณ 23.63 ปี</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -146,18 +146,18 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">ยอดรวมของตัวเลือกที่ถูกกว่า: $180,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">ยอดรวมของตัวเลือกที่แพงที่สุด: $214,604.63</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">ยอดรวมของทางเลือกที่ถูกกว่า: $180,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">ยอดรวมของทางเลือกที่แพงที่สุด: $214,604.63</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">ส่วนของผลรวมของคุณ</th><th scope="col" class="num">มูลค่า</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>ค่างวดสินเชื่อบ้านรายเดือน (ระยะเวลา 30 ปี)</td><td class="num">$1,288.37</td></tr>
+            <tr><td>ค่างวดรายเดือนสินเชื่อบ้าน (ระยะเวลา 30 ปี)</td><td class="num">$1,288.37</td></tr>
             <tr><td>ค่าใช้จ่ายรวมของการซื้อตลอด 10 ปี</td><td class="num">$214,604.63</td></tr>
             <tr><td>ค่าใช้จ่ายรวมของการเช่าตลอด 10 ปี</td><td class="num">$180,000.00</td></tr>
-            <tr><td>ส่วนต่าง</td><td class="num">$34,604.63</td></tr>
-            <tr><td>ปีที่คุ้มทุน</td><td class="num">ประมาณ 23.63 ปี</td></tr>
+            <tr><td>Difference</td><td class="num">$34,604.63</td></tr>
+            <tr><td>ปีคุ้มทุน</td><td class="num">ประมาณ 23.63 ปี</td></tr>
           </tbody>
         </table>
       </div>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมการเงิน สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "แถบ", "tests": [{"label": "ค่าเช่า $1,500 บ้าน $300,000 เงินดาวน์ $60,000 5% 10 ปี", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "การเช่าถูกกว่า $34,604.63"}, {"label": "ค่าเช่า $2,500 บ้าน $200,000 เงินดาวน์ $40,000 4% 20 ปี", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "การซื้อถูกกว่า $376,672.53"}, {"label": "ค่าเช่า $1,200 บ้าน $150,000 เงินดาวน์ $30,000 6% 5 ปี", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "การเช่าถูกกว่า $1,167.64"}, {"label": "ข้อมูลว่าง: ช่องค่าเช่าปล่อยว่างไว้", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "ว่างเปล่า", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "ค่าที่ใหญ่มาก: ค่าเช่า $50,000 บ้าน $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "การเช่าถูกกว่า $71,528,875,809.17"}], "fields": ["ค่าเช่า", "ราคา", "เงินดาวน์", "อัตรา", "years"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "แถบ", "tests": [{"label": "ค่าเช่า $1,500 บ้าน $300,000 เงินดาวน์ $60,000 5% 10 ปี", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "การเช่าถูกกว่า $34,604.63"}, {"label": "ค่าเช่า $2,500 บ้าน $200,000 เงินดาวน์ $40,000 4% 20 ปี", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "การซื้อถูกกว่า $376,672.53"}, {"label": "ค่าเช่า $1,200 บ้าน $150,000 เงินดาวน์ $30,000 6% 5 ปี", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "การเช่าถูกกว่า $1,167.64"}, {"label": "ข้อมูลว่าง: ช่องค่าเช่าปล่อยว่างไว้", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "empty", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "ค่าที่ใหญ่มาก: ค่าเช่า $50,000 บ้าน $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "การเช่าถูกกว่า $71,528,875,809.17"}], "fields": ["rent", "price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -126,7 +126,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser nummeret mot 3,999">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser tallet mot 3,999">
         <div class="seg-a" style="width:50.66%"></div>
         <div class="seg-b"></div>
       </div>
@@ -138,11 +138,11 @@
         <table>
           <thead><tr><th scope="col">En del av summen din</th><th scope="col" class="num">Verdi</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Tall</td><td class="num">2,026</td></tr>
+            <tr><td>Number</td><td class="num">2,026</td></tr>
             <tr><td>romertall</td><td class="num">MMXXVI</td></tr>
-            <tr><td>Tusenvis</td><td class="num">MM (2,000)</td></tr>
-            <tr><td>Hundrevis</td><td class="num">— (0)</td></tr>
-            <tr><td>Tiere</td><td class="num">XX (20)</td></tr>
+            <tr><td>Thousands</td><td class="num">MM (2,000)</td></tr>
+            <tr><td>Hundreds</td><td class="num">— (0)</td></tr>
+            <tr><td>Tens</td><td class="num">XX (20)</td></tr>
             <tr><td>Ones</td><td class="num">VI (6)</td></tr>
           </tbody>
         </table>
@@ -224,7 +224,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Math-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "romertall", "chart": "romersk", "tests": [{"label": "2026 til romertall", "inputs": {"val": "2026"}, "expect": "2,026 = MMXXVI"}, {"label": "3999 til romertall", "inputs": {"val": "3999"}, "expect": "3,999 = MMMCMXCIX"}, {"label": "1 til romertall", "inputs": {"val": "1"}, "expect": "1 = I"}, {"label": "XIV tilbake til et tall", "inputs": {"val": "XIV"}, "expect": "XIV = 14"}, {"label": "Utenfor rekkevidde: 4000 har ingen standard romertall", "inputs": {"val": "4000"}, "expect_state": "feil", "expect_text": "Klar melding: Romertall dekker kun 1 til 3,999"}], "fields": ["val"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "roman-numerals", "chart": "romersk", "tests": [{"label": "2026 til romertall", "inputs": {"val": "2026"}, "expect": "2,026 = MMXXVI"}, {"label": "3999 til romertall", "inputs": {"val": "3999"}, "expect": "3,999 = MMMCMXCIX"}, {"label": "1 til romertall", "inputs": {"val": "1"}, "expect": "1 = I"}, {"label": "XIV tilbake til et tall", "inputs": {"val": "XIV"}, "expect": "XIV = 14"}, {"label": "Utenfor rekkevidde: 4000 har ingen standard romertall", "inputs": {"val": "4000"}, "expect_state": "error", "expect_text": "Klar melding: Romertall dekker kun 1 til 3,999"}], "fields": ["val"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

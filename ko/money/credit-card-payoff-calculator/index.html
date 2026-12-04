@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">33개월, 이자 $1,522.10</div>
-        <div class="result-sentence" id="sentence">33개월 동안 총 지불액은 $6,522.10입니다. 첫 달 이자는 $83.33입니다.</div>
+        <div class="result-sentence" id="sentence">지불된 총액 $6,522.10 이상 33 개월. 첫 달 이자 $83.33.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="총 결제 금액 $6,522.10 중 카드 잔액 $5,000.00를 보여주는 막대">
+      <div class="bar" role="img" id="bar" aria-label="카드 잔액을 표시하는 막대 $5,000.00 지불한 총액 중에서 $6,522.10">
         <div class="seg-a" style="width:76.66%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,7 +145,7 @@
         <table>
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>카드를 삭제하는 데 몇 개월이 소요됩니다.</td><td class="num">33개월</td></tr>
+            <tr><td>카드를 삭제하는 데 몇 개월이 소요됩니다.</td><td class="num">33 개월</td></tr>
             <tr><td>지불된 총액</td><td class="num">$6,522.10</td></tr>
             <tr><td>총 이자(결과)</td><td class="num">$1,522.10</td></tr>
             <tr><td>첫 달 이자</td><td class="num">$83.33</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Money 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "신용카드 결제", "chart": "바", "tests": [{"label": "20% $5,000, 월 $200 지불", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33개월, 이자 $1,522.10"}, {"label": "15%에 $1,000, 월 $100 지불", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11개월, 이자 $75.03"}, {"label": "지불액이 너무 적음: 20%로 $5,000에 월 $50", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "유효하지 않은", "expect_text": "월별 이자를 지불하지 않으므로 잔액이 떨어지지 않습니다."}, {"label": "빈 입력: 잔액 상자가 비어 있습니다.", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 잔고: 12%로 $999,999,999,999, 월 $20,000,000,000 지불", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70개월, 이자 $393,236,631,603.61"}], "fields": ["균형", "비율", "결제"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "바", "tests": [{"label": "20% $5,000, 월 $200 지불", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33개월, 이자 $1,522.10"}, {"label": "15%에 $1,000, 월 $100 지불", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11개월, 이자 $75.03"}, {"label": "지불액이 너무 적음: 20%로 $5,000에 월 $50", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "월별 이자를 지불하지 않으므로 잔액이 떨어지지 않습니다."}, {"label": "빈 입력: 잔액 상자가 비어 있습니다.", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 잔고: 12%로 $999,999,999,999, 월 $20,000,000,000 지불", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70개월, 이자 $393,236,631,603.61"}], "fields": ["balance", "rate", "payment"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

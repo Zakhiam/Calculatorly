@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
-        <div class="result" id="result">প্যাক B ভালো মূল্য</div>
-        <div class="result-sentence" id="sentence">প্যাক A: প্রতি ইউনিটে $0.0060। প্যাক B: প্রতি ইউনিটে $0.0050। প্যাক B প্রতি ইউনিটে $0.0010 বাঁচায়।</div>
+        <div class="result" id="result">প্যাক B ভালো মান</div>
+        <div class="result-sentence" id="sentence">প্যাক A: $0.0060 প্রতি ইউনিট। প্যাক B: $0.0050 প্রতি ইউনিট। প্যাক B সাশ্রয় করে $0.0010 প্রতি ইউনিট।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,22 +137,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: সবচেয়ে দামি একক মূল্যের সাথে সস্তা একক মূল্য">
+      <div class="bar" role="img" id="bar" aria-label="সবচেয়ে দামির বিপরীতে সস্তা একক দামের বার">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">সস্তা প্যাক: প্রতি ইউনিট $0.0050</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">সবচেয়ে দামি প্যাক: প্রতি ইউনিট $0.0060</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">সস্তা প্যাক: $0.0050 প্রতি ইউনিট</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">দামি প্যাক: $0.0060 প্রতি ইউনিট</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">আপনার হিসাবের অংশ</th><th scope="col" class="num">মান</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>প্যাক A-এর প্রতি ইউনিটের দাম</td><td class="num">$0.0060 প্রতি ইউনিট</td></tr>
-            <tr><td>প্যাক B-এর প্রতি ইউনিটের দাম</td><td class="num">$0.0050 প্রতি ইউনিট</td></tr>
-            <tr><td>প্রতি ইউনিটে পার্থক্য</td><td class="num">$0.0010</td></tr>
-            <tr><td>ভালো মূল্য (আপনার ফলাফল)</td><td class="num">প্যাক B ভালো মূল্য</td></tr>
+            <tr><td>প্যাক A একক দাম</td><td class="num">$0.0060 প্রতি ইউনিট</td></tr>
+            <tr><td>প্যাক B একক দাম</td><td class="num">$0.0050 প্রতি ইউনিট</td></tr>
+            <tr><td>প্রতি ইউনিট পার্থক্য</td><td class="num">$0.0010</td></tr>
+            <tr><td>ভালো মান (আপনার ফলাফল)</td><td class="num">প্যাক B ভালো মান</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, দৈনন্দিন হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "বার", "tests": [{"label": "প্যাক A $3.00-এ 500, প্যাক B $5.00-এ 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "প্যাক B ভালো মূল্য"}, {"label": "প্যাক A $1.00-এ 100, প্যাক B $3.00-এ 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "প্যাক A ভালো মূল্য"}, {"label": "প্যাকের আকার শূন্য: প্যাক A-এর আকার 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "প্যাকের আকার শূন্য হতে পারে না"}, {"label": "খালি লেখা: প্যাক A-এর দাম খালি রাখা হয়েছে", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "খালি", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় প্যাক: 1,000,000-এর জন্য $999,999,999,999 বনাম 1,000-এর জন্য $5", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "প্যাক B ভালো মূল্য"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "বার", "tests": [{"label": "প্যাক A $3.00-এ 500, প্যাক B $5.00-এ 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "প্যাক B ভালো মান"}, {"label": "প্যাক A $1.00-এ 100, প্যাক B $3.00-এ 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "প্যাক A ভালো মান"}, {"label": "প্যাকের আকার শূন্য: প্যাক A-এর আকার 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "প্যাকের আকার শূন্য হতে পারে না"}, {"label": "খালি লেখা: প্যাক A-এর দাম খালি রাখা হয়েছে", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় প্যাক: 1,000,000-এর জন্য $999,999,999,999 বনাম 1,000-এর জন্য $5", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "প্যাক B ভালো মান"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

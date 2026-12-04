@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">États-Unis : $50,390.00</div>
-        <div class="result-sentence" id="sentence">Sur 60,000.00 dans chaque devise, le Royaume-Uni laisse £45,357.40, les États-Unis laissent $50,390.00, l'Australie laisse A$50,280.00 et le Canada laisse C$49,467.52. Ceci est une estimation seulement, pas un conseil professionnel.</div>
+        <div class="result-sentence" id="sentence">Le 60,000.00 dans chaque monnaie, le Royaume-Uni laisse £45,357.40, les États-Unis laissent $50,390.00, l'Australie laisse A$50,280.00 et le Canada laisse C$49,467.52. Ce n'est qu'une estimation, pas un conseil professionnel.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -132,7 +132,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Meilleur salaire net : États-Unis $50,390.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Salaire brut : 60,000.00 dans chaque devise</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Salaire brut : 60,000.00 dans chaque monnaie</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -140,9 +140,9 @@
           <tbody id="break-body">
             <tr><td>Salaire net au Royaume-Uni</td><td class="num">£45,357.40</td></tr>
             <tr><td>Salaire net aux États-Unis</td><td class="num">$50,390.00</td></tr>
-            <tr><td>Salaire net d'Australie</td><td class="num">A$50,280.00</td></tr>
-            <tr><td>Salaire net du Canada</td><td class="num">C$49,467.52</td></tr>
-            <tr><td>Salaire net le plus élevé (votre résultat)</td><td class="num">États-Unis : $50,390.00</td></tr>
+            <tr><td>Salaire net en Australie</td><td class="num">A$50,280.00</td></tr>
+            <tr><td>Salaire net au Canada</td><td class="num">C$49,467.52</td></tr>
+            <tr><td>Salaire net le plus élevé (votre résultat)</td><td class="num">États-Unis: $50,390.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -224,7 +224,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Salaire et impôt, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-country-comparison", "chart": "bar-table", "tests": [{"label": "Salaire 60,000", "inputs": {"salary": "60000"}, "expect": "États-Unis : $50,390.00"}, {"label": "Salaire 30,000", "inputs": {"salary": "30000"}, "expect": "Australie : A$28,031.10"}, {"label": "Salaire 120,000", "inputs": {"salary": "120000"}, "expect": "Canada : C$95,575.23"}, {"label": "Saisie vide : salaire laissé vide", "inputs": {"salary": ""}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Valeur très élevée : salaire de 999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "Canada : C$670,000,022,329.82"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-country-comparison", "chart": "bar-table", "tests": [{"label": "Salaire 60,000", "inputs": {"salary": "60000"}, "expect": "États-Unis : $50,390.00"}, {"label": "Salaire 30,000", "inputs": {"salary": "30000"}, "expect": "Australie : A$28,031.10"}, {"label": "Salaire 120,000", "inputs": {"salary": "120000"}, "expect": "Canada : C$95,575.23"}, {"label": "Saisie vide : salaire laissé vide", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Valeur très élevée : salaire de 999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "Canada : C$670,000,022,329.82"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

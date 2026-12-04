@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">$659.96</div>
-        <div class="result-sentence" id="sentence">Ein Einmalbetrag von $100,000.00 bei 5.00% pro Jahr, ausgezahlt über 20 Jahre, ergibt $659.96 pro Monat.</div>
+        <div class="result-sentence" id="sentence">Ein Einmalbetrag von $100,000.00 zu 5.00% pro Jahr, gezahlt über 20 Jahre ergibt $659.96 pro Monat.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -147,9 +147,9 @@
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Monatseinkommen</td><td class="num">$659.96</td></tr>
-            <tr><td>Monate</td><td class="num">240</td></tr>
+            <tr><td>Months</td><td class="num">240</td></tr>
             <tr><td>Einmalbetrag</td><td class="num">$100,000.00</td></tr>
-            <tr><td>Einkommen gesamt</td><td class="num">$158,389.38</td></tr>
+            <tr><td>Gesamteinkommen</td><td class="num">$158,389.38</td></tr>
             <tr><td>Zinsanteil</td><td class="num">$58,389.38</td></tr>
           </tbody>
         </table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Geld“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "Rente", "chart": "Rente", "tests": [{"label": "Einmalbetrag $100,000.00 mit 5 % über 20 Jahre", "inputs": {"p": "100000", "r": "5", "y": "20"}, "expect": "$659.96"}, {"label": "Prüfung ohne Zinsen: $120,000.00 mit 0 % über 10 Jahre", "inputs": {"p": "120000", "r": "0", "y": "10"}, "expect": "$1,000.00"}, {"label": "Einmalbetrag $50,000.00 mit 4 % über 10 Jahre", "inputs": {"p": "50000", "r": "4", "y": "10"}, "expect": "$506.23"}, {"label": "Einmalbetrag $250,000.00 mit 6 % über 25 Jahre", "inputs": {"p": "250000", "r": "6", "y": "25"}, "expect": "$1,610.75"}, {"label": "Leere Eingabe: das Einmalbetrags-Feld leer gelassen", "inputs": {"p": "", "r": "5", "y": "20"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}], "fields": ["p", "r", "y"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "annuity", "chart": "Rente", "tests": [{"label": "Einmalbetrag $100,000.00 mit 5 % über 20 Jahre", "inputs": {"p": "100000", "r": "5", "y": "20"}, "expect": "$659.96"}, {"label": "Prüfung ohne Zinsen: $120,000.00 mit 0 % über 10 Jahre", "inputs": {"p": "120000", "r": "0", "y": "10"}, "expect": "$1,000.00"}, {"label": "Einmalbetrag $50,000.00 mit 4 % über 10 Jahre", "inputs": {"p": "50000", "r": "4", "y": "10"}, "expect": "$506.23"}, {"label": "Einmalbetrag $250,000.00 mit 6 % über 25 Jahre", "inputs": {"p": "250000", "r": "6", "y": "25"}, "expect": "$1,610.75"}, {"label": "Leere Eingabe: das Einmalbetrags-Feld leer gelassen", "inputs": {"p": "", "r": "5", "y": "20"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}], "fields": ["p", "r", "y"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -84,7 +84,7 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
-        <div class="result" id="result">Trenger $2,000.00, ønsker $1,200.00, Sparing $800.00</div>
+        <div class="result" id="result">Behov $2,000.00, ønsker $1,200.00, Sparing $800.00</div>
         <div class="result-sentence" id="sentence">50% for behov, 30% for ønsker og 20% for sparing, fra $4,000.00 en måned etter skatt.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
@@ -125,7 +125,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar som viser behov på 50 % av inntekten">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser behov på 50 % av inntekten">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
@@ -222,7 +222,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Money-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "budsjett-50-30-20", "chart": "bar", "tests": [{"label": "Månedlig inntekt $4,000 etter skatt", "inputs": {"income": "4000"}, "expect": "Trenger $2,000.00, ønsker $1,200.00, Sparing $800.00"}, {"label": "Månedlig inntekt $3,000 etter skatt", "inputs": {"income": "3000"}, "expect": "Trenger $1,500.00, ønsker $900.00, Sparing $600.00"}, {"label": "Null inntekt: $0 i måneden", "inputs": {"income": "0"}, "expect": "Trenger $0.00, ønsker $0.00, Sparing $0.00"}, {"label": "Tom inntasting: inntektsboksen er tom", "inputs": {"income": ""}, "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Veldig stor inntekt: $999,999,999,999 i måneden", "inputs": {"income": "999999999999"}, "expect": "Trenger $499,999,999,999.50, ønsker $299,999,999,999.70, Sparing $199,999,999,999.80"}], "fields": ["inntekt"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "bar", "tests": [{"label": "Månedlig inntekt $4,000 etter skatt", "inputs": {"income": "4000"}, "expect": "Behov $2,000.00, ønsker $1,200.00, Sparing $800.00"}, {"label": "Månedlig inntekt $3,000 etter skatt", "inputs": {"income": "3000"}, "expect": "Behov $1,500.00, ønsker $900.00, Sparing $600.00"}, {"label": "Null inntekt: $0 i måneden", "inputs": {"income": "0"}, "expect": "Behov $0.00, ønsker $0.00, Sparing $0.00"}, {"label": "Tom inntasting: inntektsboksen er tom", "inputs": {"income": ""}, "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Veldig stor inntekt: $999,999,999,999 i måneden", "inputs": {"income": "999999999999"}, "expect": "Behov $499,999,999,999.50, ønsker $299,999,999,999.70, Sparing $199,999,999,999.80"}], "fields": ["income"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

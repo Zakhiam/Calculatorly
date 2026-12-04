@@ -104,8 +104,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
-        <div class="result" id="result">הצעה ב' טובה יותר ב-$3,000.00</div>
-        <div class="result-sentence" id="sentence">הצעה א' שווה $68,000.00 לשנה והצעה ב' שווה $71,000.00 בשנה.</div>
+        <div class="result" id="result">הצעה B טובה יותר ב-$3,000.00</div>
+        <div class="result-sentence" id="sentence">הצעה A שווה $68,000.00 בשנה והצעה B שווה $71,000.00 בשנה.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -145,25 +145,25 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את ההצעה הטובה יותר מבין שני הסכומים">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את ההצעה הטובה יותר מתוך שני הסכומים הכוללים">
         <div class="seg-a" style="width:51.08%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">הצעה סה"כ: $68,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">הצעה ב' סך הכל: $71,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">סכום הצעה A: $68,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">סכום הצעה B: $71,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>הצעה א': שכר</td><td class="num">$60,000.00</td></tr>
-            <tr><td>הצעה א': בונוס + הטבות</td><td class="num">$8,000.00</td></tr>
-            <tr><td>הצעת סה"כ (התוצאה שלך)</td><td class="num">$68,000.00</td></tr>
-            <tr><td>הצעה ב': שכר</td><td class="num">$58,000.00</td></tr>
-            <tr><td>הצעה ב': בונוס + הטבות</td><td class="num">$13,000.00</td></tr>
-            <tr><td>הצעה ב' סך הכל</td><td class="num">$71,000.00</td></tr>
-            <tr><td>הבדל</td><td class="num">$3,000.00</td></tr>
+            <tr><td>הצעה A: שכר</td><td class="num">$60,000.00</td></tr>
+            <tr><td>הצעה A: בונוס + הטבות</td><td class="num">$8,000.00</td></tr>
+            <tr><td>סכום הצעה A (התוצאה שלכם)</td><td class="num">$68,000.00</td></tr>
+            <tr><td>הצעה B: שכר</td><td class="num">$58,000.00</td></tr>
+            <tr><td>הצעה B: בונוס + הטבות</td><td class="num">$13,000.00</td></tr>
+            <tr><td>סכום הצעה B</td><td class="num">$71,000.00</td></tr>
+            <tr><td>Difference</td><td class="num">$3,000.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -245,7 +245,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז השכר והמס, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "השוואת הצעת עבודה", "chart": "בר-שולחן", "tests": [{"label": "הצעה A $68,000 מול הצעה B $71,000", "inputs": {"a_salary": "60000", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect": "הצעה ב' טובה יותר ב-$3,000.00"}, {"label": "הצעה א' זוכה: $70,000 מול $60,000", "inputs": {"a_salary": "70000", "a_bonus": "0", "a_benefits": "0", "b_salary": "60000", "b_bonus": "0", "b_benefits": "0"}, "expect": "הצעה א' טובה יותר ב-$10,000.00"}, {"label": "שתי ההצעות שוות ל-$50,000", "inputs": {"a_salary": "50000", "a_bonus": "0", "a_benefits": "0", "b_salary": "45000", "b_bonus": "5000", "b_benefits": "0"}, "expect": "שתי ההצעות שוות: $50,000.00 כל אחת."}, {"label": "קלט ריק: הצעה משכורת נותרה ריקה", "inputs": {"a_salary": "", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect_state": "ריק", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "ערך גדול מאוד: שתי ההצעות קרובות לטריליון אחד", "inputs": {"a_salary": "999999999999", "a_bonus": "0", "a_benefits": "0", "b_salary": "999999999998", "b_bonus": "0", "b_benefits": "0"}, "expect": "הצעה א' טובה יותר ב-$1.00"}], "fields": ["a_salary", "a_bonus", "a_benefits", "b_salary", "b_bonus", "b_benefits"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "job-offer-comparison", "chart": "בר-שולחן", "tests": [{"label": "הצעה A $68,000 מול הצעה B $71,000", "inputs": {"a_salary": "60000", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect": "הצעה B טובה יותר ב-$3,000.00"}, {"label": "הצעה A זוכה: $70,000 מול $60,000", "inputs": {"a_salary": "70000", "a_bonus": "0", "a_benefits": "0", "b_salary": "60000", "b_bonus": "0", "b_benefits": "0"}, "expect": "הצעה A טובה יותר ב-$10,000.00"}, {"label": "שתי ההצעות שוות ל-$50,000", "inputs": {"a_salary": "50000", "a_bonus": "0", "a_benefits": "0", "b_salary": "45000", "b_bonus": "5000", "b_benefits": "0"}, "expect": "שתי ההצעות שוות: $50,000.00 כל אחת."}, {"label": "קלט ריק: הצעה משכורת נותרה ריקה", "inputs": {"a_salary": "", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect_state": "empty", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "ערך גדול מאוד: שתי ההצעות קרובות לטריליון אחד", "inputs": {"a_salary": "999999999999", "a_bonus": "0", "a_benefits": "0", "b_salary": "999999999998", "b_bonus": "0", "b_benefits": "0"}, "expect": "הצעה A טובה יותר ב-$1.00"}], "fields": ["a_salary", "a_bonus", "a_benefits", "b_salary", "b_bonus", "b_benefits"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">$50,390.00</div>
-        <div class="result-sentence" id="sentence">O seu salário líquido é $50,390.00 por ano ($4,199.17 por mês) a partir de um salário de $60,000.00 depois do imposto federal sobre o rendimento e do FICA. O imposto estadual não está incluído.</div>
+        <div class="result-sentence" id="sentence">O seu salário líquido é $50,390.00 por ano ($4,199.17 por mês) de um salário de $60,000.00 após o imposto federal sobre o rendimento e o FICA. O imposto estadual não está incluído.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -149,7 +149,7 @@
             <tr><td>Salário bruto</td><td class="num">$60,000.00</td></tr>
             <tr><td>Imposto federal sobre o rendimento</td><td class="num">−$5,020.00</td></tr>
             <tr><td>Segurança Social (6.2%)</td><td class="num">−$3,720.00</td></tr>
-            <tr><td>Medicare (1.45% mais 0.9% extra se se aplicar)</td><td class="num">−$870.00</td></tr>
+            <tr><td>Medicare (1.45% mais 0.9% extra se aplicável)</td><td class="num">−$870.00</td></tr>
             <tr><td>Salário líquido por ano (o seu resultado)</td><td class="num">$50,390.00</td></tr>
             <tr><td>Salário líquido por mês</td><td class="num">$4,199.17</td></tr>
           </tbody>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Salário e Impostos, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "take-home-pay-us", "chart": "bar-table", "tests": [{"label": "Salário líquido: declarante solteiro sobre $60,000 em 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$50,390.00"}, {"label": "Salário líquido: declarante solteiro sobre $30,000 em 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$26,285.00"}, {"label": "Salário líquido: casados que declaram em conjunto sobre $100,000 em 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$84,710.00"}, {"label": "Entrada vazia: a caixa do salário deixada em branco", "inputs": {"salary": "", "status": "single"}, "expect_state": "vazio", "expect_text": "Estado: vazio"}, {"label": "Valor muito grande: declarante solteiro sobre $999,999,999,999 em 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$606,500,040,360.14"}], "fields": ["salary", "status"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-us", "chart": "bar-table", "tests": [{"label": "Salário líquido: declarante solteiro sobre $60,000 em 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$50,390.00"}, {"label": "Salário líquido: declarante solteiro sobre $30,000 em 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$26,285.00"}, {"label": "Salário líquido: casados que declaram em conjunto sobre $100,000 em 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$84,710.00"}, {"label": "Entrada vazia: a caixa do salário deixada em branco", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "Estado: vazio"}, {"label": "Valor muito grande: declarante solteiro sobre $999,999,999,999 em 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$606,500,040,360.14"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

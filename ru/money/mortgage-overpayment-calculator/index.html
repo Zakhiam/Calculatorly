@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">$25,381.91</div>
-        <div class="result-sentence" id="sentence">Платёж $100.00 дополнительно в месяц экономит $25,381.91 процентов и заканчивает кредит на 35 месяцев раньше.</div>
+        <div class="result-sentence" id="sentence">Выплата $100.00 дополнительно в месяц экономит $25,381.91 процентов и заканчивает кредит 35 месяцев раньше.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ваш результат, нарисованный</h2>
       <p>Эта полоса и таблица нарисованы из введённых вами чисел выше. Измените число, и они изменятся вместе с ним.</p>
-      <div class="bar" role="img" id="bar" aria-label="Полоса показывает сэкономленные проценты из процентов без доплат">
+      <div class="bar" role="img" id="bar" aria-label="Полоса показывает сэкономленные проценты из процентов без дополнительных платежей">
         <div class="seg-a" style="width:13.47%"></div>
         <div class="seg-b"></div>
       </div>
@@ -150,12 +150,12 @@
           <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Обычный ежемесячный платёж</td><td class="num">$1,461.48</td></tr>
-            <tr><td>Месяцы без дополнительных платежей</td><td class="num">300</td></tr>
+            <tr><td>Месяцев без дополнительных платежей</td><td class="num">300</td></tr>
             <tr><td>Проценты без дополнительных платежей</td><td class="num">$188,442.53</td></tr>
-            <tr><td>Месяцы с дополнительными платежами</td><td class="num">265</td></tr>
+            <tr><td>Месяцев с дополнительными платежами</td><td class="num">265</td></tr>
             <tr><td>Проценты с дополнительными платежами</td><td class="num">$163,060.62</td></tr>
             <tr><td>Сэкономленные проценты (ваш результат)</td><td class="num">$25,381.91</td></tr>
-            <tr><td>Сэкономленные месяцы</td><td class="num">35</td></tr>
+            <tr><td>Месяцев сэкономлено</td><td class="num">35</td></tr>
           </tbody>
         </table>
       </div>
@@ -237,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Деньги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "mortgage-overpayment", "chart": "bar-table", "tests": [{"label": "$250,000 под 5%, 25 лет, доплата $100", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "$250,000 под 5%, 25 лет, доплата $500", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000 под 5%, 25 лет, без доплаты", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "Пустой ввод: дополнительный платёж не заполнен", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большая сумма: кредит $999,999,999,999", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["loan", "rate", "term", "extra"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "mortgage-overpayment", "chart": "bar-table", "tests": [{"label": "$250,000 под 5%, 25 лет, доплата $100", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "$250,000 под 5%, 25 лет, доплата $500", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000 под 5%, 25 лет, без доплаты", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "Пустой ввод: дополнительный платёж не заполнен", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большая сумма: кредит $999,999,999,999", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["loan", "rate", "term", "extra"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

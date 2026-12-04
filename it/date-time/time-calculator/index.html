@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Controllato ✓</div>
         <div class="result-label">Risultato</div>
         <div class="result" id="result">8 ore 15 minuti</div>
-        <div class="result-sentence" id="sentence">Il tempo tra le 09:30 e le 17:45 è 8 ore 15 minuti. Le 09:30 più 2 ore 30 minuti fa 12:00.</div>
+        <div class="result-sentence" id="sentence">Il tempo tra 09:30 e 17:45 è 8 ore 15 minuti. 09:30 più 2 ore 30 minuti è 12:00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Il tuo risultato, disegnato</h2>
       <p>Questa barra e tabella sono disegnate dai numeri che hai digitato qui sopra. Cambia un numero e cambiano con esso.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra che mostra 8 ore 15 minuti su un giorno intero">
+      <div class="bar" role="img" id="bar" aria-label="Barra che mostra 8 ore 15 minuti su un'intera giornata">
         <div class="seg-a" style="width:34.38%"></div>
         <div class="seg-b"></div>
       </div>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Piano per questo strumento:</strong> una pagina soltanto, nell'hub Data e ora, costruita dal modello condiviso senza librerie e senza server. Le voci di sicurezza che richiedono un server (accesso, database, regole per le password) sono N/D — questa è una pagina statica senza accesso e senza dati memorizzati.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tempo", "chart": "bar-table", "tests": [{"label": "Tempo tra le 09:30 e le 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "aggiungi"}, "expect": "8 ore 15 minuti"}, {"label": "Turno di notte: orario tra le 22:00 e le 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "aggiungi"}, "expect": "8 ore 30 minuti"}, {"label": "Stesso orario due volte: 12:00 a 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "sottrai"}, "expect": "0 ore 0 minuti"}, {"label": "Dato vuoto: la casella dell'ora di inizio lasciata vuota", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "aggiungi"}, "expect_state": "vuoto", "expect_text": "Stato: vuoto"}, {"label": "Fuori intervallo: 75 minuti da aggiungere", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "aggiungi"}, "expect_state": "non valido", "expect_text": "Minuti sopra 59, nessun risultato"}], "fields": ["inizio", "fine", "ore", "minuti", "direzione"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "Tempo tra le 09:30 e le 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect": "8 ore 15 minuti"}, {"label": "Turno di notte: orario tra le 22:00 e le 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "add"}, "expect": "8 ore 30 minuti"}, {"label": "Stesso orario due volte: 12:00 a 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 ore 0 minuti"}, {"label": "Dato vuoto: la casella dell'ora di inizio lasciata vuota", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect_state": "empty", "expect_text": "Stato: vuoto"}, {"label": "Fuori intervallo: 75 minuti da aggiungere", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "add"}, "expect_state": "invalid", "expect_text": "Minuti sopra 59, nessun risultato"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

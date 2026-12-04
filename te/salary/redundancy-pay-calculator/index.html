@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>తనిఖీ చేయబడింది ✓</div>
         <div class="result-label">ఫలితం</div>
         <div class="result" id="result">£7,200.00</div>
-        <div class="result-sentence" id="sentence">వారానికి £600.00 చొప్పున 12.00 వారాల జీతం వల్ల చట్టబద్ధమైన రిడండెన్సీ చెల్లింపు £7,200.00 వస్తుంది.</div>
+        <div class="result-sentence" id="sentence">12.00 వారాల జీతం వద్ద £600.00 వారానికి చట్టబద్ధమైన redundancy జీతం ఇస్తుంది £7,200.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,21 +133,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>మీ ఫలితం, గీయబడింది</h2>
       <p>ఈ బార్, పట్టిక మీరు పైన టైప్ చేసిన సంఖ్యల నుంచి గీయబడ్డాయి. సంఖ్యను మార్చండి, అవి దానితో మారుతాయి.</p>
-      <div class="bar" role="img" id="bar" aria-label="30 వారాల గరిష్ఠంలో వేతన వారాలను చూపే బార్">
+      <div class="bar" role="img" id="bar" aria-label="30-వారాల గరిష్ఠంలో జీతం వారాలను చూపే బార్">
         <div class="seg-a" style="width:40%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">జీతం వారాలు: 12.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">చాలా మందికి లభించేది: 30 వారాలు</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">ఎవరైనా పొందగలిగే గరిష్ఠం: 30 వారాలు</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">మీ మొత్తంలో భాగం</th><th scope="col" class="num">విలువ</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>22 కంటే తక్కువ సంవత్సరాలు (ప్రతిదానికి 0.5 వారం)</td><td class="num">0</td></tr>
-            <tr><td>22 నుంచి 40 సంవత్సరాల వయస్సు (ప్రతిదానికి 1 వారం)</td><td class="num">6</td></tr>
-            <tr><td>41 లేదా అంతకంటే ఎక్కువ వయస్సు (ప్రతిదానికి 1.5 వారాలు)</td><td class="num">4</td></tr>
+            <tr><td>22 కంటే తక్కువ సంవత్సరాలు (ఒక్కోదానికి 0.5 వారం)</td><td class="num">0</td></tr>
+            <tr><td>22 నుంచి 40 సంవత్సరాల వయస్సు (ఒక్కోదానికి 1 వారం)</td><td class="num">6</td></tr>
+            <tr><td>41 లేదా అంతకంటే ఎక్కువ వయస్సు (ఒక్కోదానికి 1.5 వారాలు)</td><td class="num">4</td></tr>
             <tr><td>జీతం మొత్తం వారాలు</td><td class="num">12.00</td></tr>
             <tr><td>ఉపయోగించిన వారపు జీతం (£751.00 వద్ద capped)</td><td class="num">£600.00</td></tr>
             <tr><td>చట్టబద్ధమైన redundancy జీతం (మీ ఫలితం)</td><td class="num">£7,200.00</td></tr>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>ఈ టూల్ కోసం ప్రణాళిక:</strong> ఒక పేజీ మాత్రమే, Salary and Tax hubలో, లైబ్రరీలు లేకుండా, సర్వర్ లేకుండా భాగస్వామ్య టెంప్లేట్ నుంచి నిర్మించబడింది. సర్వర్ అవసరమైన భద్రతా అంశాలు (login, database, password నియమాలు) N/A — ఇది లాగిన్ లేకుండా, నిల్వ చేసిన డేటా లేకుండా static పేజీ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "bar-table", "tests": [{"label": "వయస్సు 45, 10 సంవత్సరాలు, వారానికి £600", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "వయస్సు 30, 8 సంవత్సరాలు, వారానికి £800 (£751కి పరిమితం)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "వయస్సు 20, 2 సంవత్సరాలు, వారానికి £400", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "ఖాళీ ఇన్‌పుట్: సంవత్సరాలు ఖాళీగా వదిలేయబడ్డాయి", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "empty", "expect_text": "Prompt సందేశం, ఫలితం లేదు, NaN లేదు"}, {"label": "2 సంవత్సరాల కంటే తక్కువ సేవ", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "range", "expect_text": "చట్టబద్ధమైన redundancy జీతానికి కనీసం 2 పూర్తి సంవత్సరాల సేవ అవసరం."}], "fields": ["వయస్సు", "సంవత్సరాలు", "weekly_pay"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "bar-table", "tests": [{"label": "వయస్సు 45, 10 సంవత్సరాలు, వారానికి £600", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "వయస్సు 30, 8 సంవత్సరాలు, వారానికి £800 (£751కి పరిమితం)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "వయస్సు 20, 2 సంవత్సరాలు, వారానికి £400", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "ఖాళీ ఇన్‌పుట్: సంవత్సరాలు ఖాళీగా వదిలేయబడ్డాయి", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "empty", "expect_text": "Prompt సందేశం, ఫలితం లేదు, NaN లేదు"}, {"label": "2 సంవత్సరాల కంటే తక్కువ సేవ", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "range", "expect_text": "చట్టబద్ధమైన redundancy జీతానికి కనీసం 2 పూర్తి సంవత్సరాల సేవ అవసరం."}], "fields": ["age", "years", "weekly_pay"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -84,8 +84,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
-        <div class="result" id="result">$2,000.00 کی ضرورت ہے، $1,200.00 کی ضرورت ہے، $800.00 کی بچت</div>
-        <div class="result-sentence" id="sentence">ٹیکس کے ایک ماہ بعد $4,000.00 سے ضروریات کے لیے 50%، خواہشات کے لیے 30% اور بچت کے لیے 20%۔</div>
+        <div class="result" id="result">ضروریات $2,000.00، خواہشات $1,200.00، بچت $800.00</div>
+        <div class="result-sentence" id="sentence">50% ضروریات کے لیے، 30% خواہشات کے لیے اور 20% بچت کے لیے $4,000.00 ٹیکس کے بعد ایک ماہ.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -131,7 +131,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">ضروریات (50%): $2,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">چاہتا ہے (30%) اور بچت (20%): $2,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">مطلوبہ (30%) اور بچت (20%): $2,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -222,7 +222,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، منی ہب میں، بغیر کسی لائبریری اور سرور کے مشترکہ ٹیمپلیٹ سے بنایا گیا ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "بجٹ-50-30-20", "chart": "بار", "tests": [{"label": "ٹیکس کے بعد ماہانہ آمدنی $4,000", "inputs": {"income": "4000"}, "expect": "$2,000.00 کی ضرورت ہے، $1,200.00 کی ضرورت ہے، $800.00 کی بچت"}, {"label": "ٹیکس کے بعد ماہانہ آمدنی $3,000", "inputs": {"income": "3000"}, "expect": "$1,500.00 کی ضرورت ہے، $900.00 کی ضرورت ہے، $600.00 کی بچت"}, {"label": "صفر آمدنی: ماہانہ $0", "inputs": {"income": "0"}, "expect": "$0.00 کی ضرورت ہے، $0.00 کی ضرورت ہے، $0.00 کی بچت"}, {"label": "خالی ان پٹ: آمدنی کا خانہ خالی چھوڑ دیا گیا۔", "inputs": {"income": ""}, "expect_state": "خالی", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑی آمدنی: $999,999,999,999 ایک ماہ", "inputs": {"income": "999999999999"}, "expect": "$499,999,999,999.50 کی ضرورت ہے، $299,999,999,999.70 کی ضرورت ہے، $199,999,999,999.80 کی بچت"}], "fields": ["آمدنی"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "بار", "tests": [{"label": "ٹیکس کے بعد ماہانہ آمدنی $4,000", "inputs": {"income": "4000"}, "expect": "ضروریات $2,000.00، خواہشات $1,200.00، بچت $800.00"}, {"label": "ٹیکس کے بعد ماہانہ آمدنی $3,000", "inputs": {"income": "3000"}, "expect": "ضروریات $1,500.00، خواہشات $900.00، بچت $600.00"}, {"label": "صفر آمدنی: ماہانہ $0", "inputs": {"income": "0"}, "expect": "ضروریات $0.00، خواہشات $0.00، بچت $0.00"}, {"label": "خالی ان پٹ: آمدنی کا خانہ خالی چھوڑ دیا گیا۔", "inputs": {"income": ""}, "expect_state": "empty", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑی آمدنی: $999,999,999,999 ایک ماہ", "inputs": {"income": "999999999999"}, "expect": "ضروریات $499,999,999,999.50، خواہشات $299,999,999,999.70، بچت $199,999,999,999.80"}], "fields": ["income"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

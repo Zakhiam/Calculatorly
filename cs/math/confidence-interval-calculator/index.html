@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
-        <div class="result" id="result">48.0400 až 51.9600</div>
-        <div class="result-sentence" id="sentence">S 95% spolehlivostí leží skutečný průměr mezi 48.0400 a 51.9600.</div>
+        <div class="result" id="result">48.0400 do 51.9600</div>
+        <div class="result-sentence" id="sentence">S 95% spolehlivosti, skutečný průměr leží mezi 48.0400 a 51.9600.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -138,13 +138,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující mezní chybu jako podíl průměru">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující chybovou marži jako podíl z průměru">
         <div class="seg-a" style="width:3.92%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Chyba vzorku: 1.9600</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Marže jako podíl průměru</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Chybová marže: 1.9600</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Marže jako podíl z průměru</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -152,9 +152,9 @@
           <tbody id="break-body">
             <tr><td>Průměr vzorku</td><td class="num">50.0000</td></tr>
             <tr><td>Standardní chyba</td><td class="num">1.0000</td></tr>
-            <tr><td>Chyba vzorku</td><td class="num">1.9600</td></tr>
-            <tr><td>Dolní limit</td><td class="num">48.0400</td></tr>
-            <tr><td>Horní limit</td><td class="num">51.9600</td></tr>
+            <tr><td>Chybová marže</td><td class="num">1.9600</td></tr>
+            <tr><td>Dolní mez</td><td class="num">48.0400</td></tr>
+            <tr><td>Horní mez</td><td class="num">51.9600</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Matematika, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "confidence-interval", "chart": "confidence-interval", "tests": [{"label": "Průměr 50, směrodatná odchylka 5, vzorek 25, 95%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "95"}, "expect": "48.0400 až 51.9600"}, {"label": "Průměr 100, směrodatná odchylka 10, vzorek 100, 95%", "inputs": {"m": "100", "s": "10", "n": "100", "conf": "95"}, "expect": "98.0400 až 101.9600"}, {"label": "Průměr 50, směrodatná odchylka 5, vzorek 25, 99%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "99"}, "expect": "47.4240 až 52.5760"}, {"label": "Průměr 20, směrodatná odchylka 2, vzorek 16, 90%", "inputs": {"m": "20", "s": "2", "n": "16", "conf": "90"}, "expect": "19.1775 až 20.8225"}, {"label": "Příliš malé: velikost vzorku je 1", "inputs": {"m": "50", "s": "5", "n": "1", "conf": "95"}, "expect_state": "chyba", "expect_text": "Jasná zpráva: velikost vzorku musí být alespoň 2"}], "fields": ["m", "s", "n", "conf"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "confidence-interval", "chart": "confidence-interval", "tests": [{"label": "Průměr 50, směrodatná odchylka 5, vzorek 25, 95%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "95"}, "expect": "48.0400 do 51.9600"}, {"label": "Průměr 100, směrodatná odchylka 10, vzorek 100, 95%", "inputs": {"m": "100", "s": "10", "n": "100", "conf": "95"}, "expect": "98.0400 do 101.9600"}, {"label": "Průměr 50, směrodatná odchylka 5, vzorek 25, 99%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "99"}, "expect": "47.4240 do 52.5760"}, {"label": "Průměr 20, směrodatná odchylka 2, vzorek 16, 90%", "inputs": {"m": "20", "s": "2", "n": "16", "conf": "90"}, "expect": "19.1775 do 20.8225"}, {"label": "Příliš malé: velikost vzorku je 1", "inputs": {"m": "50", "s": "5", "n": "1", "conf": "95"}, "expect_state": "error", "expect_text": "Jasná zpráva: velikost vzorku musí být alespoň 2"}], "fields": ["m", "s", "n", "conf"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

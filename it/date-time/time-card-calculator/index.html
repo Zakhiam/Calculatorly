@@ -129,7 +129,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Controllato ✓</div>
         <div class="result-label">Risultato</div>
         <div class="result" id="result">37.50 ore</div>
-        <div class="result-sentence" id="sentence">Questa settimana: 37.50 ore in totale, incluse 0.00 ore di straordinario, a $25.00 l'ora — retribuzione $937.50.</div>
+        <div class="result-sentence" id="sentence">Questa settimana: 37.50 ore in totale, incluse 0.00 ore di straordinario, a $25.00 an hour — pay $937.50.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -170,23 +170,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Il tuo risultato, disegnato</h2>
       <p>Questa barra e tabella sono disegnate dai numeri che hai digitato qui sopra. Cambia un numero e cambiano con esso.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra che mostra le ore totali rispetto a una settimana di 40 ore">
+      <div class="bar" role="img" id="bar" aria-label="Barra che mostra le ore totali contro una settimana di 40 ore">
         <div class="seg-a" style="width:93.75%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Ore totali: 37.50</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Ore rispetto a una settimana di 40 ore</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Ore contro una settimana di 40 ore</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte del tuo calcolo</th><th scope="col" class="num">Valore</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Lunedì</td><td class="num">7.50</td></tr>
-            <tr><td>Martedì</td><td class="num">7.50</td></tr>
-            <tr><td>Mercoledì</td><td class="num">7.50</td></tr>
-            <tr><td>Giovedì</td><td class="num">7.50</td></tr>
-            <tr><td>Venerdì</td><td class="num">7.50</td></tr>
+            <tr><td>Monday</td><td class="num">7.50</td></tr>
+            <tr><td>Tuesday</td><td class="num">7.50</td></tr>
+            <tr><td>Wednesday</td><td class="num">7.50</td></tr>
+            <tr><td>Thursday</td><td class="num">7.50</td></tr>
+            <tr><td>Friday</td><td class="num">7.50</td></tr>
             <tr><td>Ore totali</td><td class="num">37.50</td></tr>
             <tr><td>Ore di straordinario</td><td class="num">0.00</td></tr>
             <tr><td>Tariffa oraria</td><td class="num">$25.00</td></tr>
@@ -270,7 +270,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Piano per questo strumento:</strong> una pagina soltanto, nell'hub Data e ora, costruita dal modello condiviso senza librerie e senza server. Le voci di sicurezza che richiedono un server (accesso, database, regole per le password) sono N/D — questa è una pagina statica senza accesso e senza dati memorizzati.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time-card", "chart": "time-card", "tests": [{"label": "09:00-17:00, pausa di 30 minuti, $25.00 all'ora", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect": "37.50 ore"}, {"label": "08:00-18:00, pausa di 60 minuti, $20.00 all'ora (settimana con straordinari)", "inputs": {"mon_in": "08:00", "mon_out": "18:00", "tue_in": "08:00", "tue_out": "18:00", "wed_in": "08:00", "wed_out": "18:00", "thu_in": "08:00", "thu_out": "18:00", "fri_in": "08:00", "fri_out": "18:00", "brk": "60", "rate": "20"}, "expect": "45.00 ore"}, {"label": "Giorni brevi: 09:00-13:00, nessuna pausa, $15.00 all'ora", "inputs": {"mon_in": "09:00", "mon_out": "13:00", "tue_in": "09:00", "tue_out": "13:00", "wed_in": "09:00", "wed_out": "13:00", "thu_in": "09:00", "thu_out": "13:00", "fri_in": "09:00", "fri_out": "13:00", "brk": "0", "rate": "15"}, "expect": "20.00 ore"}, {"label": "Tariffa zero: 09:00-17:00, pausa di 30 minuti, $0.00 all'ora", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "0"}, "expect": "37.50 ore"}, {"label": "Uscita prima dell'entrata il lunedì", "inputs": {"mon_in": "17:00", "mon_out": "09:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect_state": "errore", "expect_text": "Messaggio chiaro: l'uscita deve essere dopo l'entrata il lunedì"}], "fields": ["mon_in", "mon_out", "tue_in", "tue_out", "wed_in", "wed_out", "thu_in", "thu_out", "fri_in", "fri_out", "brk", "aliquota"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time-card", "chart": "time-card", "tests": [{"label": "09:00-17:00, pausa di 30 minuti, $25.00 all'ora", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect": "37.50 ore"}, {"label": "08:00-18:00, pausa di 60 minuti, $20.00 all'ora (settimana con straordinari)", "inputs": {"mon_in": "08:00", "mon_out": "18:00", "tue_in": "08:00", "tue_out": "18:00", "wed_in": "08:00", "wed_out": "18:00", "thu_in": "08:00", "thu_out": "18:00", "fri_in": "08:00", "fri_out": "18:00", "brk": "60", "rate": "20"}, "expect": "45.00 ore"}, {"label": "Giorni brevi: 09:00-13:00, nessuna pausa, $15.00 all'ora", "inputs": {"mon_in": "09:00", "mon_out": "13:00", "tue_in": "09:00", "tue_out": "13:00", "wed_in": "09:00", "wed_out": "13:00", "thu_in": "09:00", "thu_out": "13:00", "fri_in": "09:00", "fri_out": "13:00", "brk": "0", "rate": "15"}, "expect": "20.00 ore"}, {"label": "Tariffa zero: 09:00-17:00, pausa di 30 minuti, $0.00 all'ora", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "0"}, "expect": "37.50 ore"}, {"label": "Uscita prima dell'entrata il lunedì", "inputs": {"mon_in": "17:00", "mon_out": "09:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect_state": "error", "expect_text": "Messaggio chiaro: l'uscita deve essere dopo l'entrata il lunedì"}], "fields": ["mon_in", "mon_out", "tue_in", "tue_out", "wed_in", "wed_out", "thu_in", "thu_out", "fri_in", "fri_out", "brk", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

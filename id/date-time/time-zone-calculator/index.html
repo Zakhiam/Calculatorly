@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Dicentang ✓</div>
         <div class="result-label">Hasil</div>
         <div class="result" id="result">09:00</div>
-        <div class="result-sentence" id="sentence">14:00 pada 11 Nov 2026 di Europe/London adalah 09:00 pada 11 Nov 2026 di America/New_York (5 jam lebih lambat).</div>
+        <div class="result-sentence" id="sentence">14:00 pada 11 Nov 2026 dalam Europe/London adalah 09:00 pada 11 Nov 2026 dalam America/New_York (5 hours behind).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -138,22 +138,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Hasil Anda, digambarkan</h2>
       <p>Diagram batang dan tabel ini digambar dari angka-angka yang Anda ketik di atas. Ubah suatu bilangan dan keduanya berubah bersamanya.</p>
-      <div class="bar" role="img" id="bar" aria-label="Diagram batang menunjukkan waktu hari di zona baru">
+      <div class="bar" role="img" id="bar" aria-label="Diagram batang menunjukkan waktu dalam zona baru">
         <div class="seg-a" style="width:37.5%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Waktu di America/New_York: 09:00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Waktu dalam hari di zona baru</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Waktu dalam zona baru</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Bagian dari jumlah Anda</th><th scope="col" class="num">Nilai</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Tanggal</td><td class="num">11 Nov 2026</td></tr>
+            <tr><td>Date</td><td class="num">11 Nov 2026</td></tr>
             <tr><td>Waktu di Europe/London</td><td class="num">14:00</td></tr>
             <tr><td>Waktu di America/New_York</td><td class="num">09:00</td></tr>
-            <tr><td>Selisih</td><td class="num">5 jam lebih lambat</td></tr>
+            <tr><td>Difference</td><td class="num">5 hours behind</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rencana untuk alat ini:</strong> satu halaman saja, di hub Tanggal dan Waktu, dibangun dari templat bersama tanpa pustaka dan tanpa server. Item keamanan yang membutuhkan server (login, basis data, aturan kata sandi) adalah N/A — ini adalah halaman statis tanpa login dan tanpa data yang disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time-zone", "chart": "time-zone", "tests": [{"label": "14:00 di London pada 11 Nov 2026 → New York", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 di London pada 11 Jun 2026 → New York", "inputs": {"date": "2026-06-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 di Tokyo pada 11 Nov 2026 → London", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Asia/Tokyo", "to": "Europe/London"}, "expect": "05:00"}, {"label": "12:00 di Sydney pada 15 Jan 2026 → Los Angeles", "inputs": {"date": "2026-01-15", "time": "12:00", "frm": "Australia/Sydney", "to": "America/Los_Angeles"}, "expect": "17:00"}, {"label": "Waktu tidak valid: 25:00 bukan waktu", "inputs": {"date": "2026-11-11", "time": "25:00", "frm": "Europe/London", "to": "America/New_York"}, "expect_state": "error", "expect_text": "Pesan yang jelas: waktu harus JJ:MM, jam 00-23"}], "fields": ["date", "time", "frm", "ke"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time-zone", "chart": "time-zone", "tests": [{"label": "14:00 di London pada 11 Nov 2026 → New York", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 di London pada 11 Jun 2026 → New York", "inputs": {"date": "2026-06-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 di Tokyo pada 11 Nov 2026 → London", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Asia/Tokyo", "to": "Europe/London"}, "expect": "05:00"}, {"label": "12:00 di Sydney pada 15 Jan 2026 → Los Angeles", "inputs": {"date": "2026-01-15", "time": "12:00", "frm": "Australia/Sydney", "to": "America/Los_Angeles"}, "expect": "17:00"}, {"label": "Waktu tidak valid: 25:00 bukan waktu", "inputs": {"date": "2026-11-11", "time": "25:00", "frm": "Europe/London", "to": "America/New_York"}, "expect_state": "error", "expect_text": "Pesan yang jelas: waktu harus JJ:MM, jam 00-23"}], "fields": ["date", "time", "frm", "to"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

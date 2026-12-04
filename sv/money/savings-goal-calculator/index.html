@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">150.83</div>
-        <div class="result-sentence" id="sentence">Spara 150.83 i månaden i 60 månader för att nå 10,000.00 på 5 år till 4.00 % om året, i din egen valuta.</div>
+        <div class="result-sentence" id="sentence">Spara 150.83 i månaden för 60 månader för att nå 10,000.00 i 5 år vid 4.00 % om året, i din egen valuta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,13 +133,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ditt resultat, ritat</h2>
       <p>Den här stapeln och tabellen ritas från talen du skrev in ovan. Ändra ett tal så ändras de med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Stapel som visar det du betalar in 9,049.91 av målet 10,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Stapel som visar vad du betalar in 9,049.91 av målet 10,000.00">
         <div class="seg-a" style="width:90.5%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Du betalar in: 9,049.91</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Räntan lägger till: 950.09</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Ränta tillägger: 950.09</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -147,9 +147,9 @@
           <tbody id="break-body">
             <tr><td>Målbelopp</td><td class="num">10,000.00</td></tr>
             <tr><td>Månatligt sparande (ditt resultat)</td><td class="num">150.83</td></tr>
-            <tr><td>Månader med sparande</td><td class="num">60</td></tr>
+            <tr><td>Månader av sparande</td><td class="num">60</td></tr>
             <tr><td>Total du betalar in</td><td class="num">9,049.91</td></tr>
-            <tr><td>Ränta som tjänas in under tiden</td><td class="num">950.09</td></tr>
+            <tr><td>Ränta tjänad på vägen</td><td class="num">950.09</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i pengahubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "savings-goal", "chart": "bar-table", "tests": [{"label": "Spara till 10,000 på 5 år till 4 %", "inputs": {"target": "10000", "years": "5", "rate": "4"}, "expect": "150.83"}, {"label": "Noll ränta: spara till 5,000 på 3 år är 5,000 / 36 månader", "inputs": {"target": "5000", "years": "3", "rate": "0"}, "expect": "138.89"}, {"label": "Spara till 20,000 på 10 år till 6 %", "inputs": {"target": "20000", "years": "10", "rate": "6"}, "expect": "122.04"}, {"label": "Tom inmatning: målrutan lämnas tom", "inputs": {"target": "", "years": "5", "rate": "4"}, "expect_state": "tom", "expect_text": "Delstat: tom"}, {"label": "Mycket stort värde: spara till 999,999,999,999 på 5 år till 4 %", "inputs": {"target": "999999999999", "years": "5", "rate": "4"}, "expect": "15,083,188,721.92"}], "fields": ["target", "years", "rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "savings-goal", "chart": "bar-table", "tests": [{"label": "Spara till 10,000 på 5 år till 4 %", "inputs": {"target": "10000", "years": "5", "rate": "4"}, "expect": "150.83"}, {"label": "Noll ränta: spara till 5,000 på 3 år är 5,000 / 36 månader", "inputs": {"target": "5000", "years": "3", "rate": "0"}, "expect": "138.89"}, {"label": "Spara till 20,000 på 10 år till 6 %", "inputs": {"target": "20000", "years": "10", "rate": "6"}, "expect": "122.04"}, {"label": "Tom inmatning: målrutan lämnas tom", "inputs": {"target": "", "years": "5", "rate": "4"}, "expect_state": "empty", "expect_text": "Delstat: tom"}, {"label": "Mycket stort värde: spara till 999,999,999,999 på 5 år till 4 %", "inputs": {"target": "999999999999", "years": "5", "rate": "4"}, "expect": "15,083,188,721.92"}], "fields": ["target", "years", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">$7.25</div>
-        <div class="result-sentence" id="sentence">При покупке на $100.00 в Калифорнии базовый налог с продаж равен $7.25, поэтому итог равен $107.25. Налог округа и города может добавить ещё.</div>
+        <div class="result-sentence" id="sentence">На $100.00 покупка за California базовый налог с продаж равен $7.25 , поэтому итог — $107.25 . Налог округа и города может добавить ещё.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,16 +135,16 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Базовый налог с продаж: $7.25</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Цена до вычета налога: $100.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Цена до налога: $100.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Цена до вычета налога</td><td class="num">$100.00</td></tr>
-            <tr><td>Базовая ставка в Калифорнии</td><td class="num">7.250%</td></tr>
+            <tr><td>Цена до налога</td><td class="num">$100.00</td></tr>
+            <tr><td>Базовая ставка в California</td><td class="num">7.250%</td></tr>
             <tr><td>Базовый налог с продаж (ваш результат)</td><td class="num">$7.25</td></tr>
-            <tr><td>Всего к оплате</td><td class="num">$107.25</td></tr>
+            <tr><td>Итог к оплате</td><td class="num">$107.25</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Деньги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "$100 в Калифорнии (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 в Техасе (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 в Орегоне (без налога с продаж)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "$100 в Онтарио, Канада (13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "Пустой ввод: цена не заполнена", "inputs": {"price": "", "state": "ca"}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}], "fields": ["price", "state"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "$100 в Калифорнии (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 в Техасе (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 в Орегоне (без налога с продаж)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "$100 в Онтарио, Канада (13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "Пустой ввод: цена не заполнена", "inputs": {"price": "", "state": "ca"}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}], "fields": ["price", "state"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>తనిఖీ చేయబడింది ✓</div>
         <div class="result-label">ఫలితం</div>
         <div class="result" id="result">+25.00%</div>
-        <div class="result-sentence" id="sentence">80.00 నుంచి 100.00 వరకు 25.00% పెరుగుదల.</div>
+        <div class="result-sentence" id="sentence">నుంచి 80.00 కు 100.00 అంటే పెరుగుదల యొక్క 25.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,13 +130,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>మీ ఫలితం, గీయబడింది</h2>
       <p>ఈ బార్, పట్టిక మీరు పైన టైప్ చేసిన సంఖ్యల నుంచి గీయబడ్డాయి. సంఖ్యను మార్చండి, అవి దానితో మారుతాయి.</p>
-      <div class="bar" role="img" id="bar" aria-label="పాత విలువ 80.00కు వ్యతిరేకంగా కొత్త విలువ 100.00ను చూపే బార్">
+      <div class="bar" role="img" id="bar" aria-label="కొత్త విలువను చూపే బార్ 100.00 పాత విలువకు వ్యతిరేకంగా 80.00">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">కొత్త విలువ: 100.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">రెండు విలువలలో పెద్ద దానితో పోల్చబడింది</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">రెండు విలువలలో పెద్దదానికి వ్యతిరేకంగా కొలవబడింది</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>ఈ టూల్ కోసం ప్రణాళిక:</strong> ఒక పేజీ మాత్రమే, Math hubలో, లైబ్రరీలు లేకుండా, సర్వర్ లేకుండా భాగస్వామ్య టెంప్లేట్ నుంచి నిర్మించబడింది. సర్వర్ అవసరమైన భద్రతా అంశాలు (login, database, password నియమాలు) N/A — ఇది లాగిన్ లేకుండా, నిల్వ చేసిన డేటా లేకుండా static పేజీ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "percentage-increase-decrease", "chart": "change", "tests": [{"label": "80 నుంచి 100కి మార్పు", "a": "80", "b": "100", "expect": "+25.00% పెరుగుదల"}, {"label": "100 నుంచి 80కి మార్పు", "a": "100", "b": "80", "expect": "-20.00% తగ్గుదల"}, {"label": "మార్పు లేని తనిఖీ: 60 నుంచి 60కు", "a": "60", "b": "60", "expect": "+0.00% మార్పు లేదు"}, {"label": "సున్నా తనిఖీ: 0 నుంచి 50కి మార్పు", "a": "0", "b": "50", "expect_state": "సున్నా", "expect_text": "స్పష్టమైన “cannot divide by zero” సందేశం"}, {"label": "ఖాళీ ఇన్‌పుట్: పాత విలువ పెట్టె ఖాళీగా వదిలేయబడింది", "a": "", "b": "100", "expect_state": "empty", "expect_text": "Prompt సందేశం, ఫలితం లేదు, NaN లేదు"}], "fields": ["a", "b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "percentage-increase-decrease", "chart": "change", "tests": [{"label": "80 నుంచి 100కి మార్పు", "a": "80", "b": "100", "expect": "+25.00% పెరుగుదల"}, {"label": "100 నుంచి 80కి మార్పు", "a": "100", "b": "80", "expect": "-20.00% తగ్గుదల"}, {"label": "మార్పు లేని తనిఖీ: 60 నుంచి 60కు", "a": "60", "b": "60", "expect": "+0.00% మార్పు లేదు"}, {"label": "సున్నా తనిఖీ: 0 నుంచి 50కి మార్పు", "a": "0", "b": "50", "expect_state": "zero", "expect_text": "స్పష్టమైన “cannot divide by zero” సందేశం"}, {"label": "ఖాళీ ఇన్‌పుట్: పాత విలువ పెట్టె ఖాళీగా వదిలేయబడింది", "a": "", "b": "100", "expect_state": "empty", "expect_text": "Prompt సందేశం, ఫలితం లేదు, NaN లేదు"}], "fields": ["a", "b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

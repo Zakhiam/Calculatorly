@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
-        <div class="result" id="result">מרווח של 33.33%.</div>
-        <div class="result-sentence" id="sentence">עלות של $60.00 ומחיר $90.00 נותנים רווח של $30.00: מרווח של 33.33% וסימון של 50.00%.</div>
+        <div class="result" id="result">33.33% מרווח</div>
+        <div class="result-sentence" id="sentence">עלות $60.00 ומחיר $90.00 נותנים רווח של $30.00: מרווח של 33.33% ותוספת של 50.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,7 +130,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את העלות כחלק ממחיר המכירה">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את העלות כחלק ממחיר המכירה">
         <div class="seg-a" style="width:66.67%"></div>
         <div class="seg-b"></div>
       </div>
@@ -142,11 +142,11 @@
         <table>
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>עלות</td><td class="num">$60.00</td></tr>
+            <tr><td>Cost</td><td class="num">$60.00</td></tr>
             <tr><td>מחיר מכירה</td><td class="num">$90.00</td></tr>
-            <tr><td>להרויח</td><td class="num">$30.00</td></tr>
-            <tr><td>מתח</td><td class="num">33.33%</td></tr>
-            <tr><td>סימון</td><td class="num">50.00%</td></tr>
+            <tr><td>Profit</td><td class="num">$30.00</td></tr>
+            <tr><td>Margin</td><td class="num">33.33%</td></tr>
+            <tr><td>Markup</td><td class="num">50.00%</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, ב-Money hub, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "מתח", "chart": "מתח", "tests": [{"label": "עלות $60.00, מחיר $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "מרווח של 33.33%."}, {"label": "עלות $40.00, מחיר $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "מרווח של 60.00%."}, {"label": "בדיקת עלות אפס: עלות $0.00, מחיר $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "מרווח של 100.00%."}, {"label": "המחאה ללא מטרות רווח: עלות $80.00, מחיר $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "מרווח של 0.00%."}, {"label": "בדיקת אפס: מחיר המכירה הוא אפס", "inputs": {"c": "50", "p": "0"}, "expect_state": "אפס", "expect_text": "הודעה ברורה: לא ניתן לחלק באפס"}], "fields": ["ג", "ע"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "margin", "chart": "מתח", "tests": [{"label": "עלות $60.00, מחיר $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "מרווח של 33.33%."}, {"label": "עלות $40.00, מחיר $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "מרווח של 60.00%."}, {"label": "בדיקת עלות אפס: עלות $0.00, מחיר $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "מרווח של 100.00%."}, {"label": "המחאה ללא מטרות רווח: עלות $80.00, מחיר $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "מרווח של 0.00%."}, {"label": "בדיקת אפס: מחיר המכירה הוא אפס", "inputs": {"c": "50", "p": "0"}, "expect_state": "zero", "expect_text": "הודעה ברורה: לא ניתן לחלק באפס"}], "fields": ["c", "p"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

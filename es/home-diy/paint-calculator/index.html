@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">7.33 litros</div>
-        <div class="result-sentence" id="sentence">Para 40.00 m² con 2.00 manos necesitas 7.33 litros de pintura, que son 2 botes de 5 litros.</div>
+        <div class="result-sentence" id="sentence">Para 40.00 m² con 2.00 capas que necesitas 7.33 litros de pintura, que son 2 latas de 5 litros.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,23 +137,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tu resultado, dibujado</h2>
       <p>Esta barra y esta tabla se dibujan a partir de los números que escribiste arriba. Cambia un número y cambian con él.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra que muestra los litros necesarios de 20 litros">
+      <div class="bar" role="img" id="bar" aria-label="Barra que muestra los litros necesarios sobre 20 litros">
         <div class="seg-a" style="width:36.67%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Pintura necesaria: 7.33 litros</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Botes de 5 litros: 2</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Latas de 5 litros: 2</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte de tu suma</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Área de pared</td><td class="num">40.00 m²</td></tr>
-            <tr><td>Manos</td><td class="num">2.00</td></tr>
+            <tr><td>Superficie de la pared</td><td class="num">40.00 m²</td></tr>
+            <tr><td>Coats</td><td class="num">2.00</td></tr>
             <tr><td>Pintura para una mano</td><td class="num">3.33 litros</td></tr>
             <tr><td>Pintura necesaria (tu resultado)</td><td class="num">7.33 litros</td></tr>
-            <tr><td>Botes de 5 litros necesarios</td><td class="num">2</td></tr>
+            <tr><td>latas de 5 litros necesarias</td><td class="num">2</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de hogar y bricolaje, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "paint", "chart": "bar-table", "tests": [{"label": "40 m², 2 manos, 12 m² por litro, 10% de desperdicio", "inputs": {"area": "40", "coats": "2", "coverage": "12", "waste": "10"}, "expect": "7.33 litros"}, {"label": "24 m², 1 mano, 12 m² por litro, sin desperdicio", "inputs": {"area": "24", "coats": "1", "coverage": "12", "waste": "0"}, "expect": "2.00 litros"}, {"label": "100 m², 2 manos, 10 m² por litro, 10% de desperdicio", "inputs": {"area": "100", "coats": "2", "coverage": "10", "waste": "10"}, "expect": "22.00 litros"}, {"label": "Entrada vacía: superficie en blanco", "inputs": {"area": "", "coats": "2", "coverage": "12", "waste": "10"}, "expect_state": "vacío", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Cero cobertura por litro", "inputs": {"area": "40", "coats": "2", "coverage": "0", "waste": "10"}, "expect_state": "zero", "expect_text": "No se puede dividir entre cero."}], "fields": ["superficie", "manos", "cobertura", "waste"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "paint", "chart": "bar-table", "tests": [{"label": "40 m², 2 manos, 12 m² por litro, 10% de desperdicio", "inputs": {"area": "40", "coats": "2", "coverage": "12", "waste": "10"}, "expect": "7.33 litros"}, {"label": "24 m², 1 mano, 12 m² por litro, sin desperdicio", "inputs": {"area": "24", "coats": "1", "coverage": "12", "waste": "0"}, "expect": "2.00 litros"}, {"label": "100 m², 2 manos, 10 m² por litro, 10% de desperdicio", "inputs": {"area": "100", "coats": "2", "coverage": "10", "waste": "10"}, "expect": "22.00 litros"}, {"label": "Entrada vacía: superficie en blanco", "inputs": {"area": "", "coats": "2", "coverage": "12", "waste": "10"}, "expect_state": "empty", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Cero cobertura por litro", "inputs": {"area": "40", "coats": "2", "coverage": "0", "waste": "10"}, "expect_state": "zero", "expect_text": "No se puede dividir entre cero."}], "fields": ["area", "coats", "coverage", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

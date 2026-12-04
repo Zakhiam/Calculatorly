@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">8.8963%</div>
-        <div class="result-sentence" id="sentence">Kontantstrømmene -1,000.00, 300.00, 400.00, 500.00 gir en intern avkastning på 8.8963 % i året.</div>
+        <div class="result-sentence" id="sentence">Kontantstrømmene -1,000.00, 300.00, 400.00, 500.00 gi en internrente på 8.8963% i året.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -126,12 +126,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser avkastningen, av 100 %">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser avkastningen, av 100 %">
         <div class="seg-a" style="width:8.9%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Intern avkastning: 8.8963 %</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Intern avkastning: 8.8963%</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Netto gevinst: $200.00</span></span>
       </div>
       <div class="table-scroll">
@@ -223,7 +223,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Money-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "irr", "chart": "irr", "tests": [{"label": "Invester $100.00, motta $110.00 etter ett år", "inputs": {"flows": "-100, 110"}, "expect": "10.0000%"}, {"label": "Invester $100.00, motta $60.00 og $60.00", "inputs": {"flows": "-100, 60, 60"}, "expect": "13.0662%"}, {"label": "Invester $1,000.00, motta $300.00, $400.00, $500.00", "inputs": {"flows": "-1000, 300, 400, 500"}, "expect": "8.8963%"}, {"label": "Invester $5,000.00, motta $1,500.00, $2,000.00, $2,500.00, $1,000.00", "inputs": {"flows": "-5000, 1500, 2000, 2500, 1000"}, "expect": "15.3221%"}, {"label": "Ingen tegnendring: alle strømmer positive, så ingen IRR eksisterer", "inputs": {"flows": "100, 110"}, "expect_state": "feil", "expect_text": "Klar melding: ingen internrente eksisterer"}], "fields": ["flyter"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "irr", "chart": "irr", "tests": [{"label": "Invester $100.00, motta $110.00 etter ett år", "inputs": {"flows": "-100, 110"}, "expect": "10.0000%"}, {"label": "Invester $100.00, motta $60.00 og $60.00", "inputs": {"flows": "-100, 60, 60"}, "expect": "13.0662%"}, {"label": "Invester $1,000.00, motta $300.00, $400.00, $500.00", "inputs": {"flows": "-1000, 300, 400, 500"}, "expect": "8.8963%"}, {"label": "Invester $5,000.00, motta $1,500.00, $2,000.00, $2,500.00, $1,000.00", "inputs": {"flows": "-5000, 1500, 2000, 2500, 1000"}, "expect": "15.3221%"}, {"label": "Ingen tegnendring: alle strømmer positive, så ingen IRR eksisterer", "inputs": {"flows": "100, 110"}, "expect_state": "error", "expect_text": "Klar melding: ingen internrente eksisterer"}], "fields": ["flows"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

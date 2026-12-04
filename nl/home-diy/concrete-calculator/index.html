@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">0.99 m³</div>
-        <div class="result-sentence" id="sentence">De plaat heeft 0.99 m³ beton nodig inclusief verspilling, wat 80 zakken van 25 kg is en 2,376.00 kg weegt.</div>
+        <div class="result-sentence" id="sentence">De plaat heeft nodig 0.99 m³ beton met snijverlies inbegrepen, dat is 80 zakken van 25 kg en weegt 2,376.00 kg.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,22 +137,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk die het te bestellen volume toont uit 5 kubieke meter">
+      <div class="bar" role="img" id="bar" aria-label="Balk met het te bestellen volume van 5 kubieke meter">
         <div class="seg-a" style="width:19.8%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Te bestellen volume: 0.99 m³</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Volume zonder snijverlies: 0.90 m³</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Volume zonder afval: 0.90 m³</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Volume zonder snijverlies</td><td class="num">0.90 m³</td></tr>
-            <tr><td>Volume met snijverlies (uw resultaat)</td><td class="num">0.99 m³</td></tr>
-            <tr><td>25 kg zakken nodig</td><td class="num">80</td></tr>
-            <tr><td>Gewicht van het beton</td><td class="num">2,376.00kg</td></tr>
+            <tr><td>Volume zonder afval</td><td class="num">0.90 m³</td></tr>
+            <tr><td>Volume met afval (uw resultaat)</td><td class="num">0.99 m³</td></tr>
+            <tr><td>zakken van 25 kg nodig</td><td class="num">80</td></tr>
+            <tr><td>Gewicht van het beton</td><td class="num">2,376.00 kg</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Thuis en doe-het-zelf, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "beton", "chart": "bar-tafel", "tests": [{"label": "3 m bij 2 m, 0.15 m diep, 10% afval", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m bij 1 m, 0.10 m diep, geen verspilling", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m bij 4 m, 0.20 m diep, 5% afval", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "Lege invoer: lengte blanco gelaten", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Snijverlies boven 100%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "bereik", "expect_text": "Snijverlies moet tussen 0% en 100% liggen."}], "fields": ["lengte", "width", "diepte", "waste"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "concrete", "chart": "bar-tafel", "tests": [{"label": "3 m bij 2 m, 0.15 m diep, 10% afval", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m bij 1 m, 0.10 m diep, geen verspilling", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m bij 4 m, 0.20 m diep, 5% afval", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "Lege invoer: lengte blanco gelaten", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Snijverlies boven 100%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "Snijverlies moet tussen 0% en 100% liggen."}], "fields": ["length", "width", "depth", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

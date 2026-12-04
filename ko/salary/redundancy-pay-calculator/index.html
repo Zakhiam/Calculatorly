@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">£7,200.00</div>
-        <div class="result-sentence" id="sentence">주당 £600.00의 12.00주 급여는 £7,200.00의 법정 정리해고 수당을 제공합니다.</div>
+        <div class="result-sentence" id="sentence">12.00 몇 주 동안 급여를 받음 £600.00 일주일에 법정 정리해고 수당이 지급됩니다. £7,200.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -138,7 +138,7 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">주급: 12.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">급여 주수: 12.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">대부분의 사람이 받을 수 있는 기간: 30주</span></span>
       </div>
       <div class="table-scroll">
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 급여 및 세금 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "해고수당", "chart": "바 테이블", "tests": [{"label": "45세, 10년, 주당 £600", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "30세, 8세, 주당 £800(최대 £751)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "20세, 2세, 주당 £400", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "빈 입력: 공백으로 남은 연도", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "근속 2년 미만", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "범위", "expect_text": "법정 정리해고 수당은 최소 2년의 근무 기간이 필요합니다."}], "fields": ["나이", "년", "주간_지불"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "바 테이블", "tests": [{"label": "45세, 10년, 주당 £600", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "30세, 8세, 주당 £800(최대 £751)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "20세, 2세, 주당 £400", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "빈 입력: 공백으로 남은 연도", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "근속 2년 미만", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "range", "expect_text": "법정 정리해고 수당은 최소 2년의 근무 기간이 필요합니다."}], "fields": ["age", "years", "weekly_pay"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">108.00</div>
-        <div class="result-sentence" id="sentence">Summen som skal betales er 108.00: prisen på 100.00 pluss omsetningsavgift på 8.00 ved 8.00%, i din egen valuta.</div>
+        <div class="result-sentence" id="sentence">Summen å betale er 108.00: prisen på 100.00 pluss merverdiavgift på 8.00 kl 8.00%, i din egen valuta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser omsetningsavgift 8.00 av den totale 108.00">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser omsetningsavgift 8.00 ut av totalen 108.00">
         <div class="seg-a" style="width:7.41%"></div>
         <div class="seg-b"></div>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Money-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-bord", "tests": [{"label": "Omsetningsavgift: 8 % på 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Omsetningsavgift: 20 % på 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Ingen skatt: 0 % på 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Tom inntasting: prisboksen er tom", "inputs": {"price": "", "rate": "8"}, "expect_state": "tømme", "expect_text": "Tilstand: tom"}, {"label": "Sats over 100 %: 150 % på 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "ugyldig", "expect_text": "Sats over 100 %, ingen resultat"}], "fields": ["pris", "sats"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-bord", "tests": [{"label": "Omsetningsavgift: 8 % på 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Omsetningsavgift: 20 % på 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Ingen skatt: 0 % på 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Tom inntasting: prisboksen er tom", "inputs": {"price": "", "rate": "8"}, "expect_state": "empty", "expect_text": "Tilstand: tom"}, {"label": "Sats over 100 %: 150 % på 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "Sats over 100 %, ingen resultat"}], "fields": ["price", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

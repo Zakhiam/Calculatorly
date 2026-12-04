@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">1,647.01</div>
-        <div class="result-sentence" id="sentence">1,000.00은 10년 후에 1,647.01로 늘어나며, 연 5.00%씩 1년에 12번 복리로 계산됩니다.</div>
+        <div class="result-sentence" id="sentence">1,000.00 성장하다 1,647.01 안으로 10 years ~에 5.00연간 %(복리) 12 일년에 몇번, 자국 통화로.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,12 +137,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="미래 가치 1,647.01 중 이자 수익이 647.01임을 보여주는 바">
+      <div class="bar" role="img" id="bar" aria-label="받은 이자를 표시하는 막대 647.01 미래 가치에서 1,647.01">
         <div class="seg-a" style="width:39.28%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">이자수익: 647.01</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">벌어들인 이자: 647.01</span></span>
         <span><span class="swatch b"></span><span id="legend-b">시작 금액: 1,000.00</span></span>
       </div>
       <div class="table-scroll">
@@ -194,6 +194,9 @@
         <li><a href="/ko/money/simple-interest-calculator/">단순이자 계산기<span class="d">시간이 지남에 따라 합계에 대한 단리를 계산합니다.</span><span class="u mono">calculatorly.online/money/simple-interest-calculator/</span></a></li>
         <li><a href="/ko/money/savings-goal-calculator/">저축 목표 계산기<span class="d">목표를 달성하기 위해 매달 얼마를 저축해야 하는지 계산해 보세요.</span><span class="u mono">calculatorly.online/money/savings-goal-calculator/</span></a></li>
         <li><a href="/ko/money/retirement-calculator/">퇴직금 계산기<span class="d">은퇴 저축이 얼마나 가치가 있는지 알아보세요.</span><span class="u mono">calculatorly.online/money/은퇴 계산기/</span></a></li>
+        <li><a href="/ko/money/iul-compound-interest-calculator/">IUL 복리 계산기<span class="d">캡, 플로어, 참여율로 지수 적립을 예시합니다.</span><span class="u mono">calculatorly.online/money/iul-compound-interest-calculator/</span></a></li>
+        <li><a href="/ko/money/reverse-compound-interest-calculator/">역복리 계산기<span class="d">목표에 필요한 시작 금액, 이율 또는 시간을 풉니다.</span><span class="u mono">calculatorly.online/money/reverse-compound-interest-calculator/</span></a></li>
+        <li><a href="/ko/money/compound-interest-with-withdrawals-calculator/">인출이 있는 복리 계산기<span class="d">기간마다 돈을 인출하면서 성장시키기.</span><span class="u mono">calculatorly.online/money/compound-interest-with-withdrawals-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -234,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Money 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "복리", "chart": "바 테이블", "tests": [{"label": "10년 동안 5%로 1,000, 월 복리", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "20년 동안 4%로 5,000, 1년에 한 번 복리 적용", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "무이자: 5년 동안 0%로 2,000 2,000 유지", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "빈 입력: 시작 금액 상자가 비어 있습니다.", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "비어 있음", "expect_text": "상태: 비어 있음"}, {"label": "매우 큰 값: 10년 동안 5%로 월별 999,999,999,999", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["교장", "비율", "년", "배"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "바 테이블", "tests": [{"label": "10년 동안 5%로 1,000, 월 복리", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "20년 동안 4%로 5,000, 1년에 한 번 복리 적용", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "무이자: 5년 동안 0%로 2,000 2,000 유지", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "빈 입력: 시작 금액 상자가 비어 있습니다.", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "empty", "expect_text": "상태: 비어 있음"}, {"label": "매우 큰 값: 10년 동안 5%로 월별 999,999,999,999", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["principal", "rate", "years", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
-        <div class="result" id="result">10進数の255 = 2進数で11111111、8進数で377、16進数でFF</div>
-        <div class="result-sentence" id="sentence">10進数の255は、2進数で11111111、8進数で377、16進数でFFです。</div>
+        <div class="result" id="result">255 10進数で = 11111111 2進数で、 377 8進数で、 FF 16進数で</div>
+        <div class="result-sentence" id="sentence">255 で decimal は 11111111 2進数で、 377 8進数で FF 16進数で。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,23 +130,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：2進数における1のビットの割合">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：2進数での1ビットの割合">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">2進数形式の1の数：8ビット中8個</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">2進数形式の1のビットの割合</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">2進数での1の数： 8 の 8 ビット</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">2進数での1ビットの割合</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>2進数</td><td class="num">11111111</td></tr>
-            <tr><td>8進数</td><td class="num">377</td></tr>
-            <tr><td>10進数</td><td class="num">255</td></tr>
-            <tr><td>16進数</td><td class="num">FF</td></tr>
-            <tr><td>1のビットの数</td><td class="num">8</td></tr>
+            <tr><td>Binary</td><td class="num">11111111</td></tr>
+            <tr><td>Octal</td><td class="num">377</td></tr>
+            <tr><td>Decimal</td><td class="num">255</td></tr>
+            <tr><td>Hexadecimal</td><td class="num">FF</td></tr>
+            <tr><td>1ビットの数</td><td class="num">8</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 数学のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "10進数の255", "inputs": {"val": "255", "frm": "10"}, "expect": "10進数の255 = 2進数で11111111、8進数で377、16進数でFF"}, {"label": "2進数の1010", "inputs": {"val": "1010", "frm": "2"}, "expect": "10進数の10 = 2進数で1010、8進数で12、16進数でA"}, {"label": "16進数のFF", "inputs": {"val": "FF", "frm": "16"}, "expect": "10進数の255 = 2進数で11111111、8進数で377、16進数でFF"}, {"label": "8進数の17", "inputs": {"val": "17", "frm": "8"}, "expect": "10進数の15 = 2進数で1111、8進数で17、16進数でF"}, {"label": "2進数ではありません：102には2が含まれ、2進数では使えません", "inputs": {"val": "102", "frm": "2"}, "expect_state": "エラー", "expect_text": "分かりやすいメッセージ：2進数の数字は0と1のみです"}], "fields": ["val", "frm"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "10進数の255", "inputs": {"val": "255", "frm": "10"}, "expect": "10進数の255 = 2進数で11111111、8進数で377、16進数でFF"}, {"label": "2進数の1010", "inputs": {"val": "1010", "frm": "2"}, "expect": "10進数の10 = 2進数で1010、8進数で12、16進数でA"}, {"label": "16進数のFF", "inputs": {"val": "FF", "frm": "16"}, "expect": "10進数の255 = 2進数で11111111、8進数で377、16進数でFF"}, {"label": "8進数の17", "inputs": {"val": "17", "frm": "8"}, "expect": "10進数の15 = 2進数で1111、8進数で17、16進数でF"}, {"label": "2進数ではありません：102には2が含まれ、2進数では使えません", "inputs": {"val": "102", "frm": "2"}, "expect_state": "error", "expect_text": "分かりやすいメッセージ：2進数の数字は0と1のみです"}], "fields": ["val", "frm"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -127,7 +127,7 @@ fixedPay: fPay, varPay: vPay,
 fixedTotal: fPay * months, varTotal: vPay * months };
 },
 format: function (r) {
-if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "Mindkét hitel ugyanannyiba kerül összesen: $" + fmtNum(r.fixedTotal, 2) + " összesen.";
+if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "Mindkét hitel ugyanannyiba kerül: összesen $" + fmtNum(r.fixedTotal, 2) + ".";
 if (r.fixedTotal < r.varTotal) return "A fix kamatláb olcsóbb ennyivel: $" + fmtNum(r.varTotal - r.fixedTotal, 2);
 return "A változó kamatláb olcsóbb ennyivel: $" + fmtNum(r.fixedTotal - r.varTotal, 2);
 },
@@ -427,7 +427,7 @@ if (/[0-9]/.test(pw)) { pool += 10; hasDigit = true; }
 if (/[^a-zA-Z0-9]/.test(pw)) { pool += 33; hasSymbol = true; }
 var entropy = pw.length * Math.log(pool) / Math.log(2);
 var bits = wholeHalfUp(entropy);
-var band = entropy < 28 ? "Nagyon gyenge" : (entropy < 36 ? "Weak" : (entropy < 60 ? "Fair" : (entropy < 80 ? "Strong" : "Nagyon erős")));
+var band = entropy < 28 ? "Nagyon gyenge" : (entropy < 36 ? "Gyenge" : (entropy < 60 ? "Közepes" : (entropy < 80 ? "Erős" : "Nagyon erős")));
 var crackSec = Math.pow(2, entropy - 1) / 10000000000;
 return { state: "ok", length: pw.length, pool: pool, bits: bits, band: band,
 crackSec: crackSec, hasLower: hasLower, hasUpper: hasUpper,
@@ -577,7 +577,7 @@ var uk = s - ukTax(s) - ukNI(s);
 var us = s - usTax(s) - usFica(s).total;
 var au = s - auTax(s) - auLevy(s);
 var ca = s - caTax(s) - caCpp(s).total - caEi(s);
-var rows = [["UK", "£", uk], ["USA", "$", us], ["Australia", "A$", au], ["Canada", "C$", ca]];
+var rows = [["UK", "£", uk], ["USA", "$", us], ["Ausztrália", "A$", au], ["Kanada", "C$", ca]];
 var best = rows[0];
 for (var i = 1; i < rows.length; i++) if (rows[i][2] > best[2]) best = rows[i];
 return { state: "ok", salary: s, uk: uk, us: us, au: au, ca: ca, best: best };
@@ -990,3 +990,91 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "A kutya életkora (év)", min: 0, allowZero: false, max: 30 }
+        ], "Írja be a kutyája életkorát években, és az emberi években kifejezett megfelelője megjelenik itt \u2014 nem kell gombot megnyomni.");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "A logaritmikus képlet szerint egy " + fmtSci(r.age) + " éves kutya körülbelül " + fmtNum(r.log, 0) + " emberi éves. A mérettáblázat szerint " + fmtNum(r.table, 0) + " egy " + (r.size === "small" ? "kicsi" : r.size === "large" ? "nagy" : "közepes") + " kutyánál. A régi \u201Cszorozd meg 7-tel\u201D szabály szerint " + fmtNum(r.myth, 0) + " \u2014 ez mítosz, mert a kutyák az első két évükön átszaladnak, utána sokkal lassabban öregszenek."
+          : "Egy " + fmtSci(r.age) + " éves kölyök körülbelül " + fmtNum(r.table, 0) + " emberi éves a mérettáblázat szerint (a kutya életének első éve nagyjából 15 emberi év). A logaritmikus képlet csak 1 éves kortól érvényes. A régi \u201Cszorozd meg 7-tel\u201D szabály szerint " + fmtNum(r.myth, 0) + " \u2014 ez mítosz, mert a kutyák korán sokkal gyorsabban érnek.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + " emberi év",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "Emberi évek: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "Kutyaévek: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "Sáv: " + fmtNum(r.value, 0) + " emberi év 100-as skálán");
+        var rows = [
+          ["A kutya életkora", fmtSci(r.age) + pluralWord(r.age, " év", " év")],
+          ["Emberi évek, logaritmikus képlet (az Ön eredménye)", r.log !== null ? fmtNum(r.log, 0) : "1 éves kortól érvényes"],
+          ["Emberi évek, mérettáblázat \u2014 kicsi kutya", fmtNum(r.small, 0)],
+          ["Emberi évek, mérettáblázat \u2014 közepes kutya", fmtNum(r.medium, 0)],
+          ["Emberi évek, mérettáblázat \u2014 nagy kutya", fmtNum(r.large, 0)],
+          ["A régi 7 éves szabály (mítosz)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "Válasszon dátumot fent, és az aznapi holdfázis megjelenik itt \u2014 nem kell gombot megnyomni." };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "Ez a dátum nem volt olvasható. Kérjük, válassza ki a dátumot újra." };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["Újhold", "Növő sarló", "Első negyed", "Növő púpos", "Telihold", "Fogyó púpos", "Utolsó negyed", "Fogyó sarló"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "Ekkor: " + fmtDateLong(r.date) + " a hold fázisa: " + r.name + ", " + fmtNum(r.age, 1) + " napja a 29,53 napos ciklusnak, és " + fmtNum(r.illum, 0) + "%-ban megvilágított. A következő újhold: " + fmtDateLong(r.nextNew) + ", a következő telihold: " + fmtDateLong(r.nextFull) + "."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "A nap megvilágítja: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "A hold kora: " + fmtNum(r.age, 1) + " nap";
+        ctx.bar.setAttribute("aria-label", "Sáv: a hold " + fmtNum(r.illum, 0) + " százaléka megvilágított");
+        renderTable(ctx.breakBody, [
+          ["Holdfázis (az Ön eredménye)", r.name],
+          ["Megvilágítottság", fmtNum(r.illum, 1) + "%"],
+          ["A hold kora", fmtNum(r.age, 1) + " nap"],
+          ["Következő újhold", fmtDateLong(r.nextNew)],
+          ["Következő telihold", fmtDateLong(r.nextFull)],
+          ["Ellenőrzött dátum", fmtDateLong(r.date)]
+        ]);
+      }
+    };
+

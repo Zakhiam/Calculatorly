@@ -134,13 +134,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt das Nettogehalt £28,719.60 vom Gehalt £35,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt Nettogehalt £28,719.60 vom Gehalt £35,000.00">
         <div class="seg-a" style="width:82.06%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Nettogehalt: £28,719.60</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Abgezogene Steuer und Sozialversicherung: £6,280.40</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Steuer und Sozialversicherung abgezogen: £6,280.40</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -148,7 +148,7 @@
           <tbody id="break-body">
             <tr><td>Bruttogehalt</td><td class="num">£35,000.00</td></tr>
             <tr><td>Einkommensteuer</td><td class="num">−£4,486.00</td></tr>
-            <tr><td>National Insurance (Klasse 1)</td><td class="num">−£1,794.40</td></tr>
+            <tr><td>Sozialversicherung (Klasse 1)</td><td class="num">−£1,794.40</td></tr>
             <tr><td>Nettogehalt pro Jahr (Ihr Ergebnis)</td><td class="num">£28,719.60</td></tr>
             <tr><td>Nettogehalt pro Monat</td><td class="num">£2,393.30</td></tr>
           </tbody>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Gehalt und Steuern“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "take-home-pay-uk", "chart": "bar-table", "tests": [{"label": "Nettogehalt: £35,000 in 2026/27, Code 1257L", "inputs": {"salary": "35000", "code": "1257"}, "expect": "£28,719.60"}, {"label": "Nettogehalt: £60,000 in 2026/27, Code 1257L", "inputs": {"salary": "60000", "code": "1257"}, "expect": "£45,357.40"}, {"label": "Nettogehalt: £120,000 in 2026/27, Code 1257L (Freibetrag gekürzt)", "inputs": {"salary": "120000", "code": "1257"}, "expect": "£76,157.40"}, {"label": "Leere Eingabe: das Gehalts-Feld leer gelassen", "inputs": {"salary": "", "code": "1257"}, "expect_state": "leer", "expect_text": "Bundesstaat: leer"}, {"label": "Sehr großer Wert: £999,999,999,999 in 2026/27, Code 1257L", "inputs": {"salary": "999999999999", "code": "1257"}, "expect": "£530,000,011,785.87"}], "fields": ["salary", "code"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-uk", "chart": "bar-table", "tests": [{"label": "Nettogehalt: £35,000 in 2026/27, Code 1257L", "inputs": {"salary": "35000", "code": "1257"}, "expect": "£28,719.60"}, {"label": "Nettogehalt: £60,000 in 2026/27, Code 1257L", "inputs": {"salary": "60000", "code": "1257"}, "expect": "£45,357.40"}, {"label": "Nettogehalt: £120,000 in 2026/27, Code 1257L (Freibetrag gekürzt)", "inputs": {"salary": "120000", "code": "1257"}, "expect": "£76,157.40"}, {"label": "Leere Eingabe: das Gehalts-Feld leer gelassen", "inputs": {"salary": "", "code": "1257"}, "expect_state": "empty", "expect_text": "Bundesstaat: leer"}, {"label": "Sehr großer Wert: £999,999,999,999 in 2026/27, Code 1257L", "inputs": {"salary": "999999999999", "code": "1257"}, "expect": "£530,000,011,785.87"}], "fields": ["salary", "code"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

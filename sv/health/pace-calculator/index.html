@@ -143,10 +143,10 @@
           <tbody id="break-body">
             <tr><td>Tempo per kilometer</td><td class="num">5:00 min/km</td></tr>
             <tr><td>Tempo per mile</td><td class="num">8:03 min/mile</td></tr>
-            <tr><td>Hastighet</td><td class="num">12.00 km/h</td></tr>
-            <tr><td>Hastighet</td><td class="num">7.46 mph</td></tr>
-            <tr><td>Sträcka</td><td class="num">10.00 km</td></tr>
-            <tr><td>Tid</td><td class="num">50.00 minuter</td></tr>
+            <tr><td>Speed</td><td class="num">12.00 km/h</td></tr>
+            <tr><td>Speed</td><td class="num">7.46 mph</td></tr>
+            <tr><td>Distance</td><td class="num">10.00 km</td></tr>
+            <tr><td>Time</td><td class="num">50.00 minuter</td></tr>
           </tbody>
         </table>
       </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i hälso- och träningshubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pace", "chart": "stapel", "tests": [{"label": "10 km på 50 minuter", "inputs": {"distance": "10", "time": "50"}, "expect": "5:00 min/km, 8:03 min/mile"}, {"label": "Maraton: 42.195 km på 240 minuter", "inputs": {"distance": "42.195", "time": "240"}, "expect": "5:41 min/km, 9:09 min/mile"}, {"label": "3 km på 18 minuter", "inputs": {"distance": "3", "time": "18"}, "expect": "6:00 min/km, 9:39 min/mile"}, {"label": "Tom inmatning: sträckrutan lämnas tom", "inputs": {"distance": "", "time": "50"}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stor sträcka: 100,000 km på 500,000 minuter", "inputs": {"distance": "100000", "time": "500000"}, "expect": "5:00 min/km, 8:03 min/mile"}], "fields": ["sträcka", "time"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pace", "chart": "stapel", "tests": [{"label": "10 km på 50 minuter", "inputs": {"distance": "10", "time": "50"}, "expect": "5:00 min/km, 8:03 min/mile"}, {"label": "Maraton: 42.195 km på 240 minuter", "inputs": {"distance": "42.195", "time": "240"}, "expect": "5:41 min/km, 9:09 min/mile"}, {"label": "3 km på 18 minuter", "inputs": {"distance": "3", "time": "18"}, "expect": "6:00 min/km, 9:39 min/mile"}, {"label": "Tom inmatning: sträckrutan lämnas tom", "inputs": {"distance": "", "time": "50"}, "expect_state": "empty", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stor sträcka: 100,000 km på 500,000 minuter", "inputs": {"distance": "100000", "time": "500000"}, "expect": "5:00 min/km, 8:03 min/mile"}], "fields": ["distance", "time"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

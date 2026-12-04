@@ -15,7 +15,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: "Kwota jednorazowa " + fmtMoney("USD", r.p) + "  przy " + fmtNum(r.r, 2) + "% rocznie, płacone przez " + r.y + " " + pluralWord(r.y, "year", "years") + " daje " + fmtMoney("USD", r.value) + "  miesięcznie."
+sentenceText: "Kwota jednorazowa " + fmtMoney("USD", r.p) + " przy " + fmtNum(r.r, 2) + "% rocznie, płacone przez " + r.y + " " + pluralWord(r.y, "rok", "lat") + " daje " + fmtMoney("USD", r.value) + " miesięcznie."
 });
 renderBar(ctx.bar, r.total > 0 ? r.p / r.total * 100 : 0);
 ctx.legendA.textContent = "Kwota jednorazowa: " + fmtMoney("USD", r.p);
@@ -62,7 +62,7 @@ valid: true, resultText: dd + " w systemie dziesiętnym = " + b + " w systemie b
 sentenceText: shown + " w " + names[r.frm] + " do " + b + " w systemie binarnym, " + o + " w systemie ósemkowym i " + h + " w systemie szesnastkowym."
 });
 renderBar(ctx.bar, b.length ? ones / b.length * 100 : 0);
-ctx.legendA.textContent = "Jedynki w formie binarnej: " + ones + " z " + b.length + "  bity";
+ctx.legendA.textContent = "Jedynki w formie binarnej: " + ones + " z " + b.length + " bity";
 ctx.legendB.textContent = "Udział bitów 1 w formie binarnej";
 ctx.bar.setAttribute("aria-label", "Pasek pokazujący udział bitów 1 w formie binarnej");
 renderTable(ctx.breakBody, [
@@ -91,7 +91,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: "Czesne " + fmtMoney("USD", r.t) + "  rocznie i koszty utrzymania " + fmtMoney("USD", r.l) + "  rocznie dla " + r.y + " " + pluralWord(r.y, "year", "years") + ", minus " + fmtMoney("USD", r.a) + "  rocznie pomocy, daje łącznie " + fmtMoney("USD", r.value) + " łącznie."
+sentenceText: "Czesne " + fmtMoney("USD", r.t) + " rocznie i koszty utrzymania " + fmtMoney("USD", r.l) + " rocznie dla " + r.y + " " + pluralWord(r.y, "rok", "lat") + ", minus " + fmtMoney("USD", r.a) + " rocznie pomocy, daje łącznie " + fmtMoney("USD", r.value) + " łącznie."
 });
 renderBar(ctx.bar, (r.tt + r.lt) > 0 ? r.tt / (r.tt + r.lt) * 100 : 0);
 ctx.legendA.textContent = "Suma czesnego: " + fmtMoney("USD", r.tt);
@@ -119,7 +119,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: "Sprzedaż " + fmtMoney("USD", r.s) + "  przy stopie prowizji " + fmtNum(r.r, 2) + "% zarabia " + fmtMoney("USD", r.value) + " prowizji."
+sentenceText: "Sprzedaż " + fmtMoney("USD", r.s) + " przy stopie prowizji " + fmtNum(r.r, 2) + "% zarabia " + fmtMoney("USD", r.value) + " prowizji."
 });
 renderBar(ctx.bar, r.r);
 ctx.legendA.textContent = "Prowizja: " + fmtMoney("USD", r.value);
@@ -154,7 +154,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.lo, 4) + " do " + fmtNum(r.hi, 4),
-sentenceText: "Z " + r.conf + "% ufności, prawdziwa średnia leży między " + fmtNum(r.lo, 4) + "  i " + fmtNum(r.hi, 4) + "."
+sentenceText: "Z " + r.conf + "% ufności, prawdziwa średnia leży między " + fmtNum(r.lo, 4) + " i " + fmtNum(r.hi, 4) + "."
 });
 renderBar(ctx.bar, r.m !== 0 ? Math.min(100, r.margin / Math.abs(r.m) * 100) : 0);
 ctx.legendA.textContent = "Margines błędu: " + fmtNum(r.margin, 4);
@@ -192,7 +192,7 @@ var mx = r.d * r.s;
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: "Suma " + r.total,
-sentenceText: r.d + " " + pluralWord(r.d, "die", "dice") + " rzucone " + r.rolls.join("  i ") + ", łącznie " + r.total + " z możliwych " + mx + "."
+sentenceText: r.d + " " + pluralWord(r.d, "kostka", "kostki") + " rzucone " + r.rolls.join(" i ") + ", łącznie " + r.total + " z możliwych " + mx + "."
 });
 renderBar(ctx.bar, mx > 0 ? r.total / mx * 100 : 0);
 ctx.legendA.textContent = "Suma: " + r.total;
@@ -253,7 +253,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: fmtMoney("USD", r.p) + "  przy " + fmtNum(r.r, 2) + "% rocznie przez " + r.y + " " + pluralWord(r.y, "year", "years") + " rośnie do " + fmtMoney("USD", r.value) + "."
+sentenceText: fmtMoney("USD", r.p) + " przy " + fmtNum(r.r, 2) + "% rocznie przez " + r.y + " " + pluralWord(r.y, "rok", "lat") + " rośnie do " + fmtMoney("USD", r.value) + "."
 });
 renderBar(ctx.bar, r.value > 0 ? r.p / r.value * 100 : 0);
 ctx.legendA.textContent = "Kwota początkowa: " + fmtMoney("USD", r.p);
@@ -370,14 +370,14 @@ var profit = v.p - v.c;
 return { state: "ok", value: profit / v.p * 100, c: v.c, p: v.p, profit: profit,
 markup: (v.c !== 0) ? profit / v.c * 100 : null };
 },
-format: function (r) { return fmtNum(r.value, 2) + "% margines"; },
+format: function (r) { return fmtNum(r.value, 2) + "% marża"; },
 render: function (ctx, r) {
-var sent = "Koszt " + fmtMoney("USD", r.c) + "  i cena " + fmtMoney("USD", r.p) + " daje zysk " + fmtMoney("USD", r.profit) + ": marża " + fmtNum(r.value, 2) + "%";
-sent += (r.markup !== null) ? "  i narzut " + fmtNum(r.markup, 2) + "%."
+var sent = "Koszt " + fmtMoney("USD", r.c) + " i cena " + fmtMoney("USD", r.p) + " daje zysk " + fmtMoney("USD", r.profit) + ": marża " + fmtNum(r.value, 2) + "%";
+sent += (r.markup !== null) ? " i narzut " + fmtNum(r.markup, 2) + "%."
 : ". Narzut nie jest określony, gdy koszt wynosi zero.";
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
-valid: true, resultText: fmtNum(r.value, 2) + "% margines",
+valid: true, resultText: fmtNum(r.value, 2) + "% marża",
 sentenceText: sent
 });
 renderBar(ctx.bar, r.p > 0 ? r.c / r.p * 100 : 0);
@@ -404,7 +404,7 @@ var yrs = v.i / v.c;
 var whole = Math.floor(yrs);
 var months = Math.round((yrs - whole) * 12);
 if (months === 12) { whole += 1; months = 0; }
-var text = whole + " " + pluralWord(whole, "year", "years") + ", " + months + " " + pluralWord(months, "month", "months");
+var text = whole + " " + (whole === 1 ? "rok" : ((whole % 10 >= 2 && whole % 10 <= 4 && (whole % 100 < 12 || whole % 100 > 14)) ? "lata" : "lat")) + ", " + months + " " + (months === 1 ? "miesiąc" : ((months % 10 >= 2 && months % 10 <= 4 && (months % 100 < 12 || months % 100 > 14)) ? "miesiące" : "miesięcy"));
 return { state: "ok", value: yrs, i: v.i, c: v.c, whole: whole, months: months, text: text };
 },
 format: function (r) { return r.text; },
@@ -412,7 +412,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: r.text,
-sentenceText: "Inwestycja " + fmtMoney("USD", r.i) + " z " + fmtMoney("USD", r.c) + "  wracających każdego roku zwraca się w " + r.text + "."
+sentenceText: "Inwestycja " + fmtMoney("USD", r.i) + " z " + fmtMoney("USD", r.c) + " wracających każdego roku zwraca się w " + r.text + "."
 });
 renderBar(ctx.bar, Math.min(100, r.value / 10 * 100));
 ctx.legendA.textContent = "Czas zwrotu: " + r.text;
@@ -452,7 +452,7 @@ var sym = info.code;
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney(sym, r.value),
-sentenceText: "Z " + info.name + ", płacąc " + fmtMoney(sym, r.m) + "  miesięcznie dla " + r.y + " " + pluralWord(r.y, "year", "years") + "  przy " + fmtNum(r.g, 2) + "% roczny wzrost daje " + fmtMoney(sym, r.value) + "."
+sentenceText: "Z " + info.name + ", płacąc " + fmtMoney(sym, r.m) + " miesięcznie dla " + r.y + " " + pluralWord(r.y, "rok", "lat") + " przy " + fmtNum(r.g, 2) + "% roczny wzrost daje " + fmtMoney(sym, r.value) + "."
 });
 renderBar(ctx.bar, r.value > 0 ? r.paidIn / r.value * 100 : 0);
 ctx.legendA.textContent = "Wpłacone: " + fmtMoney(sym, r.paidIn);
@@ -484,7 +484,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: fmtMoney("USD", r.f) + " w " + r.y + " " + pluralWord(r.y, "year", "years") + "  przy stopie dyskontowej " + fmtNum(r.r, 2) + "% rocznie jest warte " + fmtMoney("USD", r.value) + " dziś."
+sentenceText: fmtMoney("USD", r.f) + " w " + r.y + " " + pluralWord(r.y, "rok", "lat") + " przy stopie dyskontowej " + fmtNum(r.r, 2) + "% rocznie jest warte " + fmtMoney("USD", r.value) + " dziś."
 });
 renderBar(ctx.bar, r.f > 0 ? r.value / r.f * 100 : 0);
 ctx.legendA.textContent = "Wartość bieżąca: " + fmtMoney("USD", r.value);
@@ -517,7 +517,7 @@ disc: disc, repeated: false,
 r1: (-v.b + sq) / (2 * v.a), r2: (-v.b - sq) / (2 * v.a) };
 },
 format: function (r) {
-if (r.repeated) return "x = " + fmtNum(r.r1, 4) + "  (powtarzający się pierwiastek)";
+if (r.repeated) return "x = " + fmtNum(r.r1, 4) + " (powtarzający się pierwiastek)";
 return "x = " + fmtNum(r.r1, 4) + ", x = " + fmtNum(r.r2, 4);
 },
 render: function (ctx, r) {
@@ -530,11 +530,11 @@ return first ? (v < 0 ? "\u2212" + s : s) : (v < 0 ? " \u2212 " + s : " + " + s)
 }
 var eq = term(r.a, "x\u00b2", true) + term(r.b, "x", false) + term(r.c, "", false) + " = 0";
 if (r.repeated) {
-resultText = "x = " + fmtNum(r.r1, 4) + "  (powtarzający się pierwiastek)";
+resultText = "x = " + fmtNum(r.r1, 4) + " (powtarzający się pierwiastek)";
 sent = "Dla " + eq + ", wyróżnik wynosi 0, więc jest jeden powtarzający się pierwiastek: x = " + fmtNum(r.r1, 4) + ".";
 } else {
 resultText = "x = " + fmtNum(r.r1, 4) + ", x = " + fmtNum(r.r2, 4);
-sent = "Dla " + eq + ", pierwiastki to x = " + fmtNum(r.r1, 4) + "  i x = " + fmtNum(r.r2, 4) + ".";
+sent = "Dla " + eq + ", pierwiastki to x = " + fmtNum(r.r1, 4) + " i x = " + fmtNum(r.r2, 4) + ".";
 }
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -568,7 +568,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2) + "%",
-sentenceText: "Inwestowanie " + fmtMoney("USD", r.c) + "  i otrzymywanie " + fmtMoney("USD", r.v) + " do " + (r.gain >= 0 ? "gain" : "loss") + " z " + fmtMoney("USD", Math.abs(r.gain)) + ", zwrot " + fmtNum(r.value, 2) + "%."
+sentenceText: "Inwestowanie " + fmtMoney("USD", r.c) + " i otrzymywanie " + fmtMoney("USD", r.v) + " do " + (r.gain >= 0 ? "gain" : "loss") + " z " + fmtMoney("USD", Math.abs(r.gain)) + ", zwrot " + fmtNum(r.value, 2) + "%."
 });
 var mx = Math.max(r.c, r.v);
 renderBar(ctx.bar, mx > 0 ? r.v / mx * 100 : 0);
@@ -608,7 +608,7 @@ render: function (ctx, r) {
 var resultText, sentenceText, rows;
 if (r.fromNumeral) {
 resultText = r.numeral + " = " + fmtNum(r.value, 0);
-sentenceText = r.numeral + "  jako liczba to " + fmtNum(r.value, 0) + ".";
+sentenceText = r.numeral + " jako liczba to " + fmtNum(r.value, 0) + ".";
 rows = [["Liczba rzymska", r.numeral], ["Number", fmtNum(r.value, 0)]].concat(romanRows(r.value));
 } else {
 resultText = fmtNum(r.value, 0) + " = " + r.numeral;
@@ -647,7 +647,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: String(r.value),
-sentenceText: "Ankieta " + r.value + " " + pluralWord(r.value, "person", "people") + " z populacji " + fmtNum(r.pop, 0) + " aby uzyskać " + r.conf + "% poziom ufności przy " + fmtNum(r.e, 2) + "% margines błędu."
+sentenceText: "Ankieta " + r.value + " " + pluralWord(r.value, "osoba", "osób") + " z populacji " + fmtNum(r.pop, 0) + " aby uzyskać " + r.conf + "% poziom ufności przy " + fmtNum(r.e, 2) + "% margines błędu."
 });
 renderBar(ctx.bar, Math.min(100, r.value / r.pop * 100));
 ctx.legendA.textContent = "Potrzebna próbka: " + r.value + " osób";
@@ -679,7 +679,7 @@ var eq = "y = " + fmtNum(r.value, 4) + "x " + (r.b >= 0 ? "+" : "\u2212") + " " 
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 4),
-sentenceText: "Linia przechodząca przez (" + fmtNum(r.x1, 2) + ", " + fmtNum(r.y1, 2) + ") i (" + fmtNum(r.x2, 2) + ", " + fmtNum(r.y2, 2) + ") ma nachylenie " + fmtNum(r.value, 4) + "  i równanie " + eq + "."
+sentenceText: "Linia przechodząca przez (" + fmtNum(r.x1, 2) + ", " + fmtNum(r.y1, 2) + ") i (" + fmtNum(r.x2, 2) + ", " + fmtNum(r.y2, 2) + ") ma nachylenie " + fmtNum(r.value, 4) + " i równanie " + eq + "."
 });
 renderBar(ctx.bar, Math.min(100, Math.abs(r.value) / 10 * 100));
 ctx.legendA.textContent = "Nachylenie: " + fmtNum(r.value, 4);
@@ -715,7 +715,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: "Pożyczanie " + fmtMoney("USD", r.p) + "  przy " + fmtNum(r.r, 2) + "% rocznie przez " + r.y + " " + pluralWord(r.y, "year", "years") + "  kosztuje " + fmtMoney("USD", r.value) + "  miesięcznie."
+sentenceText: "Pożyczanie " + fmtMoney("USD", r.p) + " przy " + fmtNum(r.r, 2) + "% rocznie przez " + r.y + " " + pluralWord(r.y, "rok", "lat") + " kosztuje " + fmtMoney("USD", r.value) + " miesięcznie."
 });
 renderBar(ctx.bar, r.total > 0 ? r.p / r.total * 100 : 0);
 ctx.legendA.textContent = "Kwota kredytu: " + fmtMoney("USD", r.p);
@@ -742,8 +742,8 @@ var inn = (inputs[days[i][1]] || "").trim();
 var out = (inputs[days[i][2]] || "").trim();
 if (inn === "" || out === "") return { state: "empty" };
 var pin = parseHHMM(inn), pout = parseHHMM(out);
-if (!pin) return { state: "error", message: "Wpisz godzinę wejścia w " + label + "  jako GG:MM, z godzinami od 00 do 23 i minutami od 00 do 59." };
-if (!pout) return { state: "error", message: "Wpisz godzinę wyjścia w " + label + "  jako GG:MM, z godzinami od 00 do 23 i minutami od 00 do 59." };
+if (!pin) return { state: "error", message: "Wpisz godzinę wejścia w " + label + " jako GG:MM, z godzinami od 00 do 23 i minutami od 00 do 59." };
+if (!pout) return { state: "error", message: "Wpisz godzinę wyjścia w " + label + " jako GG:MM, z godzinami od 00 do 23 i minutami od 00 do 59." };
 parsed.push({ label: label, inMin: pin.h * 60 + pin.m, outMin: pout.h * 60 + pout.m });
 }
 var c = collectNums(inputs, [{ id: "brk" }, { id: "rate" }]);
@@ -771,11 +771,11 @@ var overtime = Math.max(0, totalH - 40);
 return { state: "ok", value: totalH, rows: rows, totalH: totalH,
 overtime: overtime, rate: rate, pay: totalH * rate };
 },
-format: function (r) { return fmtNum(r.totalH, 2) + " godziny"; },
+format: function (r) { return fmtNum(r.totalH, 2) + (r.totalH % 1 === 0 ? " godzin" : " godziny"); },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
-valid: true, resultText: fmtNum(r.totalH, 2) + " godziny",
+valid: true, resultText: fmtNum(r.totalH, 2) + (r.totalH % 1 === 0 ? " godzin" : " godziny"),
 sentenceText: "Ten tydzień: " + fmtNum(r.totalH, 2) + " godzin łącznie, w tym " + fmtNum(r.overtime, 2) + " godzin nadgodzin, przy " + fmtMoney("USD", r.rate) + " an hour \u2014 pay " + fmtMoney("USD", r.pay) + "."
 });
 renderBar(ctx.bar, Math.min(100, r.totalH / 40 * 100));
@@ -860,7 +860,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 4),
-sentenceText: "Wartość " + fmtNum(r.v, 2) + " przy średniej " + fmtNum(r.m, 2) + "  i odchylenie standardowe " + fmtNum(r.s, 2) + " ma wynik z " + fmtNum(r.value, 4) + "."
+sentenceText: "Wartość " + fmtNum(r.v, 2) + " przy średniej " + fmtNum(r.m, 2) + " i odchylenie standardowe " + fmtNum(r.s, 2) + " ma wynik z " + fmtNum(r.value, 4) + "."
 });
 renderBar(ctx.bar, Math.max(0, Math.min(100, (r.value + 3) / 6 * 100)));
 ctx.legendA.textContent = "Wynik z: " + fmtNum(r.value, 4);
@@ -875,3 +875,202 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+
+    ENGINES["graph-shading"] = {
+      compute: function (v) {
+        var op = v.op || "gt";
+        if (op !== "gt" && op !== "ge" && op !== "lt" && op !== "le") op = "gt";
+        var g = readNums(v, [
+          { id: "m", label: "Nachylenie (m)", min: -50, max: 50 },
+          { id: "b", label: "Wyraz wolny (b)", min: -50, max: 50 }
+        ], "Wpisz nachylenie i wyraz wolny, wybierz znak nierówności, a wykres pojawi się tutaj — bez przycisku do naciśnięcia.");
+        if (!g.ok) return g;
+        var m = g.values.m, b = g.values.b;
+        var strict = op === "gt" || op === "lt";
+        var above = op === "gt" || op === "ge";
+        var symbol = op === "gt" ? ">" : op === "ge" ? "\u2265" : op === "lt" ? "<" : "\u2264";
+        var slopePart = "";
+        if (m === 1) slopePart = "x";
+        else if (m === -1) slopePart = "-x";
+        else if (m !== 0) slopePart = fmtSci(m) + "x";
+        var rhs;
+        if (m === 0) rhs = fmtSci(b);
+        else if (b === 0) rhs = slopePart;
+        else rhs = slopePart + (b > 0 ? " + " + fmtSci(b) : " - " + fmtSci(-b));
+        var ineq = "y " + symbol + " " + rhs;
+        function side(x, y) { return (y - (m * x + b)) * (above ? 1 : -1); }
+        /* Boundary segment clipped to the [-10, 10] box. */
+        var cand = [];
+        function addCand(x, y) {
+          if (x < -10.000001 || x > 10.000001 || y < -10.000001 || y > 10.000001) return;
+          x = Math.max(-10, Math.min(10, x)); y = Math.max(-10, Math.min(10, y));
+          for (var i = 0; i < cand.length; i++) if (Math.abs(cand[i][0] - x) < 1e-9 && Math.abs(cand[i][1] - y) < 1e-9) return;
+          cand.push([x, y]);
+        }
+        addCand(-10, m * -10 + b); addCand(10, m * 10 + b);
+        if (m !== 0) { addCand((-10 - b) / m, -10); addCand((10 - b) / m, 10); }
+        var seg = cand.length >= 2 ? [cand[0], cand[1]] : null;
+        /* Shade polygon: Sutherland\u2013Hodgman clip of the box against the half-plane. */
+        var box = [[-10, -10], [10, -10], [10, 10], [-10, 10]];
+        var poly = [];
+        for (var i2 = 0; i2 < box.length; i2++) {
+          var cur = box[i2], nxt = box[(i2 + 1) % box.length];
+          var sc = side(cur[0], cur[1]), sn = side(nxt[0], nxt[1]);
+          if (sc >= 0) poly.push(cur);
+          if ((sc >= 0 && sn < 0) || (sc < 0 && sn >= 0)) {
+            var t = sc / (sc - sn);
+            poly.push([cur[0] + (nxt[0] - cur[0]) * t, cur[1] + (nxt[1] - cur[1]) * t]);
+          }
+        }
+        /* Test point: first candidate that is not on the line. */
+        var cands = [[0, 0], [0, 1], [1, 0], [0, -1], [-1, 0], [1, 1]];
+        var tp = null;
+        for (var i3 = 0; i3 < cands.length; i3++) {
+          var cx = cands[i3][0], cy = cands[i3][1];
+          if (Math.abs(cy - (m * cx + b)) > 1e-9) {
+            var lhs = cy, rv = m * cx + b;
+            var sat = op === "gt" ? lhs > rv : op === "ge" ? lhs >= rv : op === "lt" ? lhs < rv : lhs <= rv;
+            tp = { x: cx, y: cy, rhs: rv, sat: sat };
+            break;
+          }
+        }
+        return { state: "ok", value: ineq, ineq: ineq, m: m, b: b, op: op, symbol: symbol, strict: strict,
+                 above: above, seg: seg, poly: poly, tp: tp };
+      },
+      format: function (r) { return r.ineq; },
+      render: function (ctx, r) {
+        var sideWord = r.above ? "powyżej" : "poniżej";
+        var tpText = r.tp
+          ? "Sprawdź punkt (" + r.tp.x + ", " + r.tp.y + "): daje " + r.tp.y + " " + r.symbol + " " + fmtSci(r.tp.rhs) + ", co jest " + (r.tp.sat ? "prawdą — więc strona zawierająca punkt (" + r.tp.x + ", " + r.tp.y + ") jest zacieniona." : "fałszem — więc strona niezawierająca punktu (" + r.tp.x + ", " + r.tp.y + ") jest zacieniona.")
+          : "";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.ineq,
+          sentenceText: "Zacieniuj obszar " + sideWord + " " + (r.strict ? "przerywanej" : "ciągłej") + " linii granicznej y = " + r.ineq.slice(4) + ". " + tpText
+        });
+        if (ctx.legendA) ctx.legendA.textContent = "Zacieniona strona: " + sideWord + " linii";
+        if (ctx.legendB) ctx.legendB.textContent = "Linia graniczna: " + (r.strict ? "przerywana (punkty na linii się nie liczą)" : "ciągła (punkty na linii się liczą)");
+        renderTable(ctx.breakBody, [
+          ["Nierówność (Twój wynik)", r.ineq],
+          ["Linia graniczna", "y = " + r.ineq.slice(4) + " — " + (r.strict ? "przerywana, ponieważ znak jest ostry" : "ciągła, ponieważ znak zawiera równość")],
+          ["Zacieniona strona", sideWord.charAt(0).toUpperCase() + sideWord.slice(1) + " linii"],
+          ["Punkt testowy", r.tp ? "(" + r.tp.x + ", " + r.tp.y + ") \u2192 " + (r.tp.sat ? "prawda, więc jej strona jest zacieniona" : "fałsz, więc zacieniona jest druga strona") : "\u2014"],
+          ["Nachylenie (m)", fmtSci(r.m)],
+          ["Wyraz wolny (b)", fmtSci(r.b)]
+        ]);
+        var cv = document.getElementById("plot");
+        if (cv && cv.getContext) {
+          var g2 = cv.getContext("2d");
+          var W = cv.width, H = cv.height;
+          function px(x) { return (x + 10) / 20 * W; }
+          function py(y) { return (1 - (y + 10) / 20) * H; }
+          g2.clearRect(0, 0, W, H);
+          g2.strokeStyle = "#e3ddcb"; g2.lineWidth = 1;
+          for (var gx = -10; gx <= 10; gx += 2) { g2.beginPath(); g2.moveTo(px(gx), 0); g2.lineTo(px(gx), H); g2.stroke(); }
+          for (var gy = -10; gy <= 10; gy += 2) { g2.beginPath(); g2.moveTo(0, py(gy)); g2.lineTo(W, py(gy)); g2.stroke(); }
+          if (r.poly.length) {
+            g2.beginPath();
+            r.poly.forEach(function (p, ix) { if (ix === 0) g2.moveTo(px(p[0]), py(p[1])); else g2.lineTo(px(p[0]), py(p[1])); });
+            g2.closePath();
+            g2.fillStyle = "rgba(26, 110, 84, 0.28)";
+            g2.fill();
+          }
+          g2.strokeStyle = "#8a8266"; g2.lineWidth = 1.5;
+          g2.beginPath(); g2.moveTo(px(0), 0); g2.lineTo(px(0), H); g2.stroke();
+          g2.beginPath(); g2.moveTo(0, py(0)); g2.lineTo(W, py(0)); g2.stroke();
+          if (r.seg) {
+            g2.strokeStyle = "#0D352A"; g2.lineWidth = 2.5;
+            g2.setLineDash(r.strict ? [7, 5] : []);
+            g2.beginPath(); g2.moveTo(px(r.seg[0][0]), py(r.seg[0][1])); g2.lineTo(px(r.seg[1][0]), py(r.seg[1][1])); g2.stroke();
+            g2.setLineDash([]);
+          }
+          if (r.tp) {
+            g2.fillStyle = "#B8860B";
+            g2.beginPath(); g2.arc(px(r.tp.x), py(r.tp.y), 5, 0, 2 * Math.PI); g2.fill();
+          }
+          g2.fillStyle = "#0D352A";
+          g2.font = "12px sans-serif";
+          g2.fillText("x", W - 14, py(0) - 6);
+          g2.fillText("y", px(0) + 6, 14);
+        }
+      }
+    };
+
+    ENGINES["x-axis-reflection"] = {
+      compute: function (v) {
+        var mode = v.mode || "x";
+        if (mode !== "x" && mode !== "y" && mode !== "origin") mode = "x";
+        var raw = v.points == null ? "" : String(v.points).trim();
+        if (raw === "") return { state: "empty", message: "Wpisz powyżej jeden lub więcej punktów — na przykład 3,-2 albo kilka oddzielonych średnikami, na przykład 3,-2; 5,4 — a odbicie pojawi się tutaj. Bez przycisku do naciśnięcia." };
+        var parts = raw.split(/[;\n]+/).map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+        var orig = [], bad = null;
+        for (var i = 0; i < parts.length; i++) {
+          var xy = parts[i].split(",");
+          if (xy.length !== 2) { bad = parts[i]; break; }
+          var x = parseFloat(xy[0]), y = parseFloat(xy[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(xy[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(xy[1]).trim()) || !isFinite(x) || !isFinite(y)) { bad = parts[i]; break; }
+          if (Math.abs(x) > 1e6 || Math.abs(y) > 1e6) { bad = parts[i]; break; }
+          orig.push([x, y]);
+        }
+        if (bad !== null) return { state: "invalid", message: "\u201C" + bad + "” nie jest punktem, który to narzędzie potrafi odczytać. Zapisz każdy punkt jako x,y liczbami i oddzielaj punkty średnikami." };
+        if (!orig.length) return { state: "empty", message: "Wpisz powyżej jeden lub więcej punktów — na przykład 3,-2 — a odbicie pojawi się tutaj." };
+        function refl(p) {
+          if (mode === "x") return [p[0], -p[1]];
+          if (mode === "y") return [-p[0], p[1]];
+          return [-p[0], -p[1]];
+        }
+        var reflPts = orig.map(refl);
+        var modeLabel = mode === "x" ? "oś x" : mode === "y" ? "oś y" : "początek układu współrzędnych";
+        var rule = mode === "x" ? "(x, y) → (x, −y): współrzędna x zostaje, współrzędna y zmienia znak."
+          : mode === "y" ? "(x, y) → (−x, y): współrzędna y zostaje, współrzędna x zmienia znak."
+          : "(x, y) → (−x, −y): obie współrzędne zmieniają znak.";
+        var extent = 5;
+        orig.concat(reflPts).forEach(function (p) { extent = Math.max(extent, Math.ceil(Math.max(Math.abs(p[0]), Math.abs(p[1]))) + 1); });
+        return { state: "ok", value: reflPts.map(function (p) { return "(" + fmtSci(p[0]) + ", " + fmtSci(p[1]) + ")"; }).join("; "),
+                 orig: orig, refl: reflPts, mode: mode, modeLabel: modeLabel, rule: rule, extent: extent };
+      },
+      format: function (r) { return r.value; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.value,
+          sentenceText: "Odbicie względem: " + r.modeLabel + ": " + r.value + ". Zasada brzmi: " + r.rule
+        });
+        if (ctx.legendA) ctx.legendA.textContent = "Prosta odbicia: " + r.modeLabel;
+        if (ctx.legendB) ctx.legendB.textContent = "Punkty: " + r.orig.length;
+        var rows = r.orig.map(function (p, ix) {
+          return ["(" + fmtSci(p[0]) + ", " + fmtSci(p[1]) + ") odbity względem: " + r.modeLabel,
+                  "(" + fmtSci(r.refl[ix][0]) + ", " + fmtSci(r.refl[ix][1]) + ")"];
+        });
+        rows.push(["Zasada", r.rule]);
+        renderTable(ctx.breakBody, rows);
+        var cv = document.getElementById("plot");
+        if (cv && cv.getContext) {
+          var g2 = cv.getContext("2d");
+          var W = cv.width, H = cv.height, E = r.extent;
+          function px(x) { return (x + E) / (2 * E) * W; }
+          function py(y) { return (1 - (y + E) / (2 * E)) * H; }
+          g2.clearRect(0, 0, W, H);
+          g2.strokeStyle = "#e3ddcb"; g2.lineWidth = 1;
+          for (var gx = -E; gx <= E; gx++) { g2.beginPath(); g2.moveTo(px(gx), 0); g2.lineTo(px(gx), H); g2.stroke(); }
+          for (var gy = -E; gy <= E; gy++) { g2.beginPath(); g2.moveTo(0, py(gy)); g2.lineTo(W, py(gy)); g2.stroke(); }
+          g2.strokeStyle = "#8a8266"; g2.lineWidth = 1.5;
+          g2.beginPath(); g2.moveTo(px(0), 0); g2.lineTo(px(0), H); g2.stroke();
+          g2.beginPath(); g2.moveTo(0, py(0)); g2.lineTo(W, py(0)); g2.stroke();
+          g2.strokeStyle = "#B8860B"; g2.lineWidth = 2;
+          if (r.mode === "x") { g2.beginPath(); g2.moveTo(0, py(0)); g2.lineTo(W, py(0)); g2.stroke(); }
+          if (r.mode === "y") { g2.beginPath(); g2.moveTo(px(0), 0); g2.lineTo(px(0), H); g2.stroke(); }
+          g2.setLineDash([4, 4]); g2.strokeStyle = "#8a8266"; g2.lineWidth = 1;
+          r.orig.forEach(function (p, ix) {
+            g2.beginPath(); g2.moveTo(px(p[0]), py(p[1])); g2.lineTo(px(r.refl[ix][0]), py(r.refl[ix][1])); g2.stroke();
+          });
+          g2.setLineDash([]);
+          r.orig.forEach(function (p) { g2.fillStyle = "#8a8266"; g2.beginPath(); g2.arc(px(p[0]), py(p[1]), 5, 0, 2 * Math.PI); g2.fill(); });
+          r.refl.forEach(function (p) { g2.fillStyle = "#1A6E54"; g2.beginPath(); g2.arc(px(p[0]), py(p[1]), 5, 0, 2 * Math.PI); g2.fill(); });
+          g2.fillStyle = "#0D352A"; g2.font = "12px sans-serif";
+          g2.fillText("szary = oryginał, zielony = odbicie", 8, 16);
+        }
+      }
+    };
+
+

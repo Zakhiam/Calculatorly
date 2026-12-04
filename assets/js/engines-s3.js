@@ -994,3 +994,91 @@ ENGINES["working-days-between"] = {
       ]);
     }
   };
+
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "Dog\u2019s age (years)", min: 0, allowZero: false, max: 30 }
+        ], "Type your dog\u2019s age in years and the human-years equivalent appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "By the logarithmic formula a " + fmtSci(r.age) + "-year-old dog is about " + fmtNum(r.log, 0) + " in human years. The size table gives " + fmtNum(r.table, 0) + " for a " + r.size + " dog. The old \u201Cmultiply by 7\u201D rule would say " + fmtNum(r.myth, 0) + " \u2014 it is a myth, because dogs race through their first two years and then age much more slowly."
+          : "A puppy of " + fmtSci(r.age) + " years is about " + fmtNum(r.table, 0) + " in human years on the size table (the first year of a dog\u2019s life is roughly 15 human years). The logarithmic formula only applies from age 1 up. The old \u201Cmultiply by 7\u201D rule would say " + fmtNum(r.myth, 0) + " \u2014 it is a myth, because dogs mature far faster than that early on.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + " human years",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "Human years: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "Dog years: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "Bar showing " + fmtNum(r.value, 0) + " human years on a scale to 100");
+        var rows = [
+          ["Dog\u2019s age", fmtSci(r.age) + pluralWord(r.age, " year", " years")],
+          ["Human years, logarithmic formula (your result)", r.log !== null ? fmtNum(r.log, 0) : "Applies from age 1 up"],
+          ["Human years, size table \u2014 small dog", fmtNum(r.small, 0)],
+          ["Human years, size table \u2014 medium dog", fmtNum(r.medium, 0)],
+          ["Human years, size table \u2014 large dog", fmtNum(r.large, 0)],
+          ["The old 7-year rule (a myth)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "Pick a date above and the moon phase for that night appears here \u2014 no button to press." };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "That date could not be read. Please pick the date again." };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["New Moon", "Waxing Crescent", "First Quarter", "Waxing Gibbous", "Full Moon", "Waning Gibbous", "Last Quarter", "Waning Crescent"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "On " + fmtDateLong(r.date) + " the moon is a " + r.name + ", " + fmtNum(r.age, 1) + " days into its 29.53-day cycle and " + fmtNum(r.illum, 0) + "% lit. The next new moon is " + fmtDateLong(r.nextNew) + " and the next full moon is " + fmtDateLong(r.nextFull) + "."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "Lit by the sun: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "Moon age: " + fmtNum(r.age, 1) + " days";
+        ctx.bar.setAttribute("aria-label", "Bar showing " + fmtNum(r.illum, 0) + " percent of the moon lit");
+        renderTable(ctx.breakBody, [
+          ["Moon phase (your result)", r.name],
+          ["Illumination", fmtNum(r.illum, 1) + "%"],
+          ["Moon age", fmtNum(r.age, 1) + " days"],
+          ["Next new moon", fmtDateLong(r.nextNew)],
+          ["Next full moon", fmtDateLong(r.nextFull)],
+          ["Date checked", fmtDateLong(r.date)]
+        ]);
+      }
+    };
+

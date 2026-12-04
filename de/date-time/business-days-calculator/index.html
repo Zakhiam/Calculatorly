@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">5 Werktage</div>
-        <div class="result-sentence" id="sentence">Vom 2 November 2026 bis zum 6 November 2026 gibt es insgesamt 5 Tage, davon 0 Wochenendtage, sodass 5 Werktage übrig bleiben.</div>
+        <div class="result-sentence" id="sentence">Von 2 November 2026 zu 6 November 2026 es gibt 5 Tage insgesamt, 0 davon Wochenendtage, sodass übrig bleiben 5 Werktage.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -143,7 +143,7 @@
           <tbody id="break-body">
             <tr><td>Startdatum</td><td class="num">2 November 2026</td></tr>
             <tr><td>Enddatum</td><td class="num">6 November 2026</td></tr>
-            <tr><td>Tage insgesamt (beide Enden gezählt)</td><td class="num">5</td></tr>
+            <tr><td>Tage gesamt (beide Enden gezählt)</td><td class="num">5</td></tr>
             <tr><td>Wochenendtage</td><td class="num">0</td></tr>
             <tr><td>Werktage (Ihr Ergebnis)</td><td class="num">5</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Datum und Uhrzeit“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "business-days", "chart": "bar-table", "tests": [{"label": "Montag 2 November bis Freitag 6 November 2026", "inputs": {"start": "2026-11-02", "end": "2026-11-06"}, "expect": "5 Werktage"}, {"label": "Saturday 7 November to Sunday 8 November 2026", "inputs": {"start": "2026-11-07", "end": "2026-11-08"}, "expect": "0 Werktage"}, {"label": "Montag 9 November bis Freitag 13 November 2026", "inputs": {"start": "2026-11-09", "end": "2026-11-13"}, "expect": "5 Werktage"}, {"label": "Leere Eingabe: Enddatum leer gelassen", "inputs": {"start": "2026-11-02", "end": ""}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Startdatum nach dem Enddatum", "inputs": {"start": "2026-11-06", "end": "2026-11-02"}, "expect_state": "range", "expect_text": "Das Startdatum liegt nach dem Enddatum."}], "fields": ["start", "end"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "business-days", "chart": "bar-table", "tests": [{"label": "Montag 2 November bis Freitag 6 November 2026", "inputs": {"start": "2026-11-02", "end": "2026-11-06"}, "expect": "5 Werktage"}, {"label": "Saturday 7 November to Sunday 8 November 2026", "inputs": {"start": "2026-11-07", "end": "2026-11-08"}, "expect": "0 Werktage"}, {"label": "Montag 9 November bis Freitag 13 November 2026", "inputs": {"start": "2026-11-09", "end": "2026-11-13"}, "expect": "5 Werktage"}, {"label": "Leere Eingabe: Enddatum leer gelassen", "inputs": {"start": "2026-11-02", "end": ""}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Startdatum nach dem Enddatum", "inputs": {"start": "2026-11-06", "end": "2026-11-02"}, "expect_state": "range", "expect_text": "Das Startdatum liegt nach dem Enddatum."}], "fields": ["start", "end"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

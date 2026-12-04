@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Controllato ✓</div>
         <div class="result-label">Risultato</div>
         <div class="result" id="result">469.70</div>
-        <div class="result-sentence" id="sentence">La tua rata mensile è 469.70 per prendere in prestito 20,000.00 (un'auto al prezzo di 25,000.00 meno un anticipo di 5,000.00) in 4 anni al 6.00% all'anno, nella tua valuta.</div>
+        <div class="result-sentence" id="sentence">La tua rata mensile è 469.70 per prendere in prestito 20,000.00 (un'auto al prezzo di 25,000.00 meno un anticipo di 5,000.00) in 4 anni a 6.00% all'anno, nella tua valuta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -150,7 +150,7 @@
           <thead><tr><th scope="col">Parte del tuo calcolo</th><th scope="col" class="num">Valore</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Prezzo dell'auto</td><td class="num">25,000.00</td></tr>
-            <tr><td>Anticipo</td><td class="num">−5,000.00</td></tr>
+            <tr><td>Deposit</td><td class="num">−5,000.00</td></tr>
             <tr><td>Importo preso in prestito</td><td class="num">20,000.00</td></tr>
             <tr><td>Rata mensile (il tuo risultato)</td><td class="num">469.70</td></tr>
             <tr><td>Interessi totali</td><td class="num">2,545.63</td></tr>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Piano per questo strumento:</strong> una pagina soltanto, nell'hub Denaro, costruita dal modello condiviso senza librerie e senza server. Le voci di sicurezza che richiedono un server (accesso, database, regole per le password) sono N/D — questa è una pagina statica senza accesso e senza dati memorizzati.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "Rata mensile: auto da 25,000, anticipo 5,000, 6% per 4 anni", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "Rata mensile: auto da 20,000, nessun anticipo, 5% per 5 anni", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "L'anticipo copre l'intero prezzo: auto da 30,000, anticipo di 30,000", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "Dato vuoto: la casella del prezzo dell'auto lasciata vuota", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "vuoto", "expect_text": "Stato: vuoto"}, {"label": "Anticipo più alto del prezzo: auto da 20,000, anticipo di 25,000", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "non valido", "expect_text": "Anticipo più alto del prezzo, nessun risultato"}], "fields": ["prezzo", "anticipo", "aliquota", "anni"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "Rata mensile: auto da 25,000, anticipo 5,000, 6% per 4 anni", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "Rata mensile: auto da 20,000, nessun anticipo, 5% per 5 anni", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "L'anticipo copre l'intero prezzo: auto da 30,000, anticipo di 30,000", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "Dato vuoto: la casella del prezzo dell'auto lasciata vuota", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "empty", "expect_text": "Stato: vuoto"}, {"label": "Anticipo più alto del prezzo: auto da 20,000, anticipo di 25,000", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "invalid", "expect_text": "Anticipo più alto del prezzo, nessun risultato"}], "fields": ["price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

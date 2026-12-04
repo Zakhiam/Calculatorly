@@ -135,7 +135,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Verkko: 192.168.1.0</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Lähetysosoite: 192.168.1.255</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Lähetys: 192.168.1.255</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -145,7 +145,7 @@
             <tr><td>Aliverkon peite</td><td class="num">255.255.255.0</td></tr>
             <tr><td>Verkko-osoite (tuloksesi)</td><td class="num">192.168.1.0/24</td></tr>
             <tr><td>Lähetysosoite</td><td class="num">192.168.1.255</td></tr>
-            <tr><td>Ensimmäinen käytettävissä oleva isäntä</td><td class="num">192.168.1.1</td></tr>
+            <tr><td>Ensimmäinen käytettävä isäntä</td><td class="num">192.168.1.1</td></tr>
             <tr><td>Viimeinen käytettävä isäntä</td><td class="num">192.168.1.254</td></tr>
             <tr><td>Käytettävät isännät</td><td class="num">254</td></tr>
           </tbody>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Arkipäivä-keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "subnet", "chart": "bar-table", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "Tyhjä syöte: osoite jätetty tyhjäksi", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "tyhjä", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Ei kelvollinen osoite: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "virheellinen", "expect_text": "Se ei ole kelvollinen IPv4-osoite."}], "fields": ["ip", "prefix"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "subnet", "chart": "bar-table", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "Tyhjä syöte: osoite jätetty tyhjäksi", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "empty", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Ei kelvollinen osoite: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "invalid", "expect_text": "Se ei ole kelvollinen IPv4-osoite."}], "fields": ["ip", "prefix"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

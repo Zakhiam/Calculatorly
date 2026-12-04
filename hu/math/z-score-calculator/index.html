@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ellenőrizve ✓</div>
         <div class="result-label">Eredmény</div>
         <div class="result" id="result">1.0000</div>
-        <div class="result-sentence" id="sentence">Egy 85.00 érték 75.00 átlaggal és 10.00 szórással 1.0000 z-pontszámot ad.</div>
+        <div class="result-sentence" id="sentence">Egy ekkora érték: 85.00 átlaggal: 75.00 és a szórás 10.00 z-értéke 1.0000.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Az Ön eredménye, lerajzolva</h2>
       <p>Ez a sáv és táblázat a fent beírt számokból készül. Változtasson meg egy számot, és velük együtt változnak.</p>
-      <div class="bar" role="img" id="bar" aria-label="Sáv: a z-pontszám -3-tól +3-ig terjedő skálán">
+      <div class="bar" role="img" id="bar" aria-label="Sáv, amely a z-értéket mutatja -3 és +3 közötti skálán">
         <div class="seg-a" style="width:66.67%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Z-érték: 1.0000</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">-3-tól +3-ig terjedő skálán mutatva</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">-3 és +3 közötti skálán</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Az összeg része</th><th scope="col" class="num">Érték</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Érték</td><td class="num">85.00</td></tr>
-            <tr><td>Átlag</td><td class="num">75.00</td></tr>
+            <tr><td>Value</td><td class="num">85.00</td></tr>
+            <tr><td>Mean</td><td class="num">75.00</td></tr>
             <tr><td>Szórás</td><td class="num">10.00</td></tr>
-            <tr><td>Eltérés az átlagtól</td><td class="num">10.00</td></tr>
-            <tr><td>Z-érték</td><td class="num">1.0000</td></tr>
+            <tr><td>Különbség az átlagtól</td><td class="num">10.00</td></tr>
+            <tr><td>Z-score</td><td class="num">1.0000</td></tr>
           </tbody>
         </table>
       </div>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Terv ehhez az eszközhöz:</strong> csak egy oldal, a Matematika központban, a megosztott sablonból építve, könyvtárak és szerver nélkül. A szervert igénylő biztonsági tételek (bejelentkezés, adatbázis, jelszószabályok) N/A — ez egy statikus oldal bejelentkezés és tárolt adatok nélkül.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "z-érték", "chart": "z-érték", "tests": [{"label": "Érték 85, átlag 75, szórás 10", "inputs": {"v": "85", "m": "75", "s": "10"}, "expect": "1.0000"}, {"label": "Az átlag alatt: érték 70, átlag 75, szórás 10", "inputs": {"v": "70", "m": "75", "s": "10"}, "expect": "-0.5000"}, {"label": "Az átlagnál: érték 75, átlag 75, szórás 10", "inputs": {"v": "75", "m": "75", "s": "10"}, "expect": "0.0000"}, {"label": "Érték 100, átlag 80, szórás 5", "inputs": {"v": "100", "m": "80", "s": "5"}, "expect": "4.0000"}, {"label": "Nulla ellenőrzés: a szórás nulla", "inputs": {"v": "50", "m": "50", "s": "0"}, "expect_state": "nulla", "expect_text": "Egyértelmű üzenet: nullával nem lehet osztani"}], "fields": ["v", "m", "s"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "z-score", "chart": "z-érték", "tests": [{"label": "Érték 85, átlag 75, szórás 10", "inputs": {"v": "85", "m": "75", "s": "10"}, "expect": "1.0000"}, {"label": "Az átlag alatt: érték 70, átlag 75, szórás 10", "inputs": {"v": "70", "m": "75", "s": "10"}, "expect": "-0.5000"}, {"label": "Az átlagnál: érték 75, átlag 75, szórás 10", "inputs": {"v": "75", "m": "75", "s": "10"}, "expect": "0.0000"}, {"label": "Érték 100, átlag 80, szórás 5", "inputs": {"v": "100", "m": "80", "s": "5"}, "expect": "4.0000"}, {"label": "Nulla ellenőrzés: a szórás nulla", "inputs": {"v": "50", "m": "50", "s": "0"}, "expect_state": "zero", "expect_text": "Egyértelmű üzenet: nullával nem lehet osztani"}], "fields": ["v", "m", "s"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

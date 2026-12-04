@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">12.50 dagen</div>
-        <div class="result-sentence" id="sentence">Met 130.00 van 260.00 gewerkte dagen gedaan, hebt u 12.50 dagen verdiend van uw vakantie van 25.00 dagen.</div>
+        <div class="result-sentence" id="sentence">Met 130.00 van 260.00 werkdagen gedaan, u hebt verdiend 12.50 dagen van uw 25.00-dagen vakantie.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk met de verdiende dagen uit de jaarvergoeding">
+      <div class="bar" role="img" id="bar" aria-label="Balk met de verdiende dagen van de jaarlijkse vakantie">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Verdiende dagen: 12.50</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Nog dagen te verdienen: 12.50</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Nog te verdienen dagen: 12.50</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Jaarlijkse vakantie</td><td class="num">25.00 dagen</td></tr>
-            <tr><td>Gewerkte werkdagen</td><td class="num">130.00</td></tr>
+            <tr><td>Voltooide werkdagen</td><td class="num">130.00</td></tr>
             <tr><td>Werkdagen in het jaar</td><td class="num">260.00</td></tr>
             <tr><td>Verdiende dagen (uw resultaat)</td><td class="num">12.50 dagen</td></tr>
-            <tr><td>Nog dagen te verdienen</td><td class="num">12.50 dagen</td></tr>
+            <tr><td>Nog te verdienen dagen</td><td class="num">12.50 dagen</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Salaris en Belastingen, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-tafel", "tests": [{"label": "25 dagen, 130 of 260 dagen gedaan", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 dagen"}, {"label": "20 dagen, 65 of 260 dagen gedaan", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 dagen"}, {"label": "28 dagen, een heel jaar voorbij", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 dagen"}, {"label": "Lege invoer: vergoeding blanco gelaten", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Er zijn meer dagen gewerkt dan in het jaar", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "bereik", "expect_text": "Het aantal gewerkte dagen kan niet meer bedragen dan het aantal werkdagen in het jaar."}], "fields": ["toelage", "worked", "year_days"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-tafel", "tests": [{"label": "25 dagen, 130 of 260 dagen gedaan", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 dagen"}, {"label": "20 dagen, 65 of 260 dagen gedaan", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 dagen"}, {"label": "28 dagen, een heel jaar voorbij", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 dagen"}, {"label": "Lege invoer: vergoeding blanco gelaten", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Er zijn meer dagen gewerkt dan in het jaar", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "Het aantal gewerkte dagen kan niet meer bedragen dan het aantal werkdagen in het jaar."}], "fields": ["allowance", "worked", "year_days"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">$25,381.91</div>
-        <div class="result-sentence" id="sentence">$100.00 ylimääräisen maksaminen kuukaudessa säästää $25,381.91 korkoa ja päättää lainan 35 kuukautta aikaisin.</div>
+        <div class="result-sentence" id="sentence">Maksaen $100.00 ylimääräistä kuukaudessa säästää $25,381.91 korkoa ja päättää lainan 35 kuukautta aikaisemmin.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -153,7 +153,7 @@
             <tr><td>Kuukaudet ilman ylimääräisiä maksuja</td><td class="num">300</td></tr>
             <tr><td>Korko ilman ylimääräisiä maksuja</td><td class="num">$188,442.53</td></tr>
             <tr><td>Kuukaudet ylimääräisillä maksuilla</td><td class="num">265</td></tr>
-            <tr><td>Korko ylimääräisten maksujen kanssa</td><td class="num">$163,060.62</td></tr>
+            <tr><td>Korko ylimääräisillä maksuilla</td><td class="num">$163,060.62</td></tr>
             <tr><td>Säästetty korko (tuloksesi)</td><td class="num">$25,381.91</td></tr>
             <tr><td>Säästetyt kuukaudet</td><td class="num">35</td></tr>
           </tbody>
@@ -237,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Raha-keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "mortgage-overpayment", "chart": "bar-table", "tests": [{"label": "$250,000 5%:lla, 25 vuotta, $100 ylimääräistä", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "$250,000 5%:lla, 25 vuotta, $500 ylimääräistä", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000 5%:lla, 25 vuotta, ei ylimääräistä maksua", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "Tyhjä syöte: ylimääräinen maksu jätetty tyhjäksi", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "tyhjä", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Erittäin suuri arvo: $999,999,999,999 laina", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["laina", "korko", "term", "lisä"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "mortgage-overpayment", "chart": "bar-table", "tests": [{"label": "$250,000 5%:lla, 25 vuotta, $100 ylimääräistä", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "$250,000 5%:lla, 25 vuotta, $500 ylimääräistä", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000 5%:lla, 25 vuotta, ei ylimääräistä maksua", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "Tyhjä syöte: ylimääräinen maksu jätetty tyhjäksi", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "empty", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Erittäin suuri arvo: $999,999,999,999 laina", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["loan", "rate", "term", "extra"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

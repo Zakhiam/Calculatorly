@@ -92,8 +92,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sprawdzone ✓</div>
         <div class="result-label">Wynik</div>
-        <div class="result" id="result">33 miesiące, odsetki $1,522.10</div>
-        <div class="result-sentence" id="sentence">Całkowita zapłata $6,522.10 przez 33 miesiące. Odsetki w pierwszym miesiącu $83.33.</div>
+        <div class="result" id="result">33 miesięcy, $1,522.10 odsetek</div>
+        <div class="result-sentence" id="sentence">Całkowita zapłata $6,522.10 przez 33 miesięcy. Odsetki w pierwszym miesiącu $83.33.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Twój wynik, narysowany</h2>
       <p>Ten pasek i tabela są rysowane z liczb, które wpisałeś powyżej. Zmień liczbę, a zmienią się wraz z nią.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pasek pokazujący saldo karty $5,000.00 z łącznej zapłaconej kwoty $6,522.10">
+      <div class="bar" role="img" id="bar" aria-label="Pasek pokazujący saldo karty $5,000.00 z całkowitej zapłaty $6,522.10">
         <div class="seg-a" style="width:76.66%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,11 +145,11 @@
         <table>
           <thead><tr><th scope="col">Część Twojej sumy</th><th scope="col" class="num">Wartość</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Miesiące do spłaty karty</td><td class="num">33 miesiące</td></tr>
+            <tr><td>Miesiące do spłaty karty</td><td class="num">33 miesięcy</td></tr>
             <tr><td>Całkowita zapłata</td><td class="num">$6,522.10</td></tr>
             <tr><td>Całkowite odsetki (Twój wynik)</td><td class="num">$1,522.10</td></tr>
-            <tr><td>Odsetki pierwszego miesiąca</td><td class="num">$83.33</td></tr>
-            <tr><td>Ostatnia wpłata</td><td class="num">$122.10</td></tr>
+            <tr><td>Odsetki w pierwszym miesiącu</td><td class="num">$83.33</td></tr>
+            <tr><td>Ostatnia rata</td><td class="num">$122.10</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan tego narzędzia:</strong> tylko jedna strona, w dziale Pieniądze, zbudowana ze wspólnego szablonu bez bibliotek i bez serwera. Elementy bezpieczeństwa wymagające serwera (logowanie, baza danych, zasady haseł) nie dotyczą — to statyczna strona bez logowania i bez przechowywanych danych.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "pasek", "tests": [{"label": "$5,000 przy 20%, spłata $200 miesięcznie", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 miesiące, odsetki $1,522.10"}, {"label": "$1,000 przy 15%, spłata $100 miesięcznie", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 miesięcy, odsetki $75.03"}, {"label": "Rata za mała: $50 miesięcznie przy $5,000 przy 20%", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "Rata nie pokrywa miesięcznych odsetek, więc saldo nigdy nie spada"}, {"label": "Puste dane: pole salda pozostawione puste", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "empty", "expect_text": "Komunikat zachęty, brak wyniku, brak NaN"}, {"label": "Bardzo duże saldo: $999,999,999,999 przy 12%, płacąc $20,000,000,000 miesięcznie", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 miesięcy, odsetki $393,236,631,603.61"}], "fields": ["saldo", "rate", "payment"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "pasek", "tests": [{"label": "$5,000 przy 20%, spłata $200 miesięcznie", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 miesięcy, $1,522.10 odsetek"}, {"label": "$1,000 przy 15%, spłata $100 miesięcznie", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 miesięcy, $75.03 odsetek"}, {"label": "Rata za mała: $50 miesięcznie przy $5,000 przy 20%", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "Rata nie pokrywa miesięcznych odsetek, więc saldo nigdy nie spada"}, {"label": "Puste dane: pole salda pozostawione puste", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "empty", "expect_text": "Komunikat zachęty, brak wyniku, brak NaN"}, {"label": "Bardzo duże saldo: $999,999,999,999 przy 12%, płacąc $20,000,000,000 miesięcznie", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 miesięcy, $393,236,631,603.61 odsetek"}], "fields": ["balance", "rate", "payment"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

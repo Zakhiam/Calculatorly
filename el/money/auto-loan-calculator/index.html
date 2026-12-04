@@ -150,7 +150,7 @@
           <thead><tr><th scope="col">Μέρος του σας άθροισμα</th><th scope="col" class="num">Τιμή</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Τιμή αυτοκινήτου</td><td class="num">25,000.00</td></tr>
-            <tr><td>Προκαταβολή</td><td class="num">−5,000.00</td></tr>
+            <tr><td>Deposit</td><td class="num">−5,000.00</td></tr>
             <tr><td>Ποσό που δανειστήκατε</td><td class="num">20,000.00</td></tr>
             <tr><td>Μηνιαία δόση (το αποτέλεσμά σας)</td><td class="num">469.70</td></tr>
             <tr><td>Συνολικοί τόκοι</td><td class="num">2,545.63</td></tr>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο χρήματα κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "Μηνιαία δόση: 25,000 αυτοκίνητο, 5,000 προκαταβολή, 6% για 4 χρόνια", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "Μηνιαία δόση: 20,000 αυτοκίνητο, όχι προκαταβολή, 5% για 5 χρόνια", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "Προκαταβολή καλύπτει σύνολο τιμή: 30,000 αυτοκίνητο, 30,000 προκαταβολή", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "Κενός είσοδος: τιμή αυτοκινήτου κουτί απομένει κενό", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "Κενός", "expect_text": "Πολιτεία: κενός"}, {"label": "Προκαταβολή περισσότερο από η τιμή: 20,000 αυτοκίνητο, 25,000 προκαταβολή", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "invalid", "expect_text": "Προκαταβολή περισσότερο από τιμή, όχι αποτέλεσμα"}], "fields": ["Τιμή", "Προκαταβολή", "Επιτόκιο", "Χρόνια"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "Μηνιαία δόση: 25,000 αυτοκίνητο, 5,000 προκαταβολή, 6% για 4 χρόνια", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "Μηνιαία δόση: 20,000 αυτοκίνητο, όχι προκαταβολή, 5% για 5 χρόνια", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "Προκαταβολή καλύπτει σύνολο τιμή: 30,000 αυτοκίνητο, 30,000 προκαταβολή", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "Κενός είσοδος: τιμή αυτοκινήτου κουτί απομένει κενό", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "empty", "expect_text": "Πολιτεία: κενός"}, {"label": "Προκαταβολή περισσότερο από η τιμή: 20,000 αυτοκίνητο, 25,000 προκαταβολή", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "invalid", "expect_text": "Προκαταβολή περισσότερο από τιμή, όχι αποτέλεσμα"}], "fields": ["price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

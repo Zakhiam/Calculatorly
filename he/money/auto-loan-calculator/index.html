@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">469.70</div>
-        <div class="result-sentence" id="sentence">התשלום החודשי שלכם הוא 469.70 עבור הלוואה של 20,000.00 (רכב במחיר 25,000.00 פחות מקדמה של 5,000.00) על פני 4 שנים ב-6.00% בשנה, במטבע שלכם.</div>
+        <div class="result-sentence" id="sentence">התשלום החודשי שלכם הוא 469.70 עבור הלוואה של 20,000.00 (רכב במחיר 25,000.00 פחות מקדמה של 5,000.00) על פני 4 years ב-6.00% בשנה, במטבע שלכם.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,22 +137,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג ריבית כוללת של 2,545.63 מתוך סך ששולמו 22,545.63">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את הריבית הכוללת 2,545.63 מתוך הסכום ששולם 22,545.63">
         <div class="seg-a" style="width:11.29%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">ריבית כוללת: 2,545.63</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">סכום בהשאלה: 20,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">סכום ההלוואה: 20,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
             <tr><td>מחיר רכב</td><td class="num">25,000.00</td></tr>
-            <tr><td>להפקיד</td><td class="num">−5,000.00</td></tr>
+            <tr><td>Deposit</td><td class="num">−5,000.00</td></tr>
             <tr><td>סכום ההלוואה</td><td class="num">20,000.00</td></tr>
-            <tr><td>תשלום חודשי (התוצאה שלך)</td><td class="num">469.70</td></tr>
+            <tr><td>תשלום חודשי (התוצאה שלכם)</td><td class="num">469.70</td></tr>
             <tr><td>ריבית כוללת</td><td class="num">2,545.63</td></tr>
             <tr><td>סכום ששולם על פני 4 שנים</td><td class="num">22,545.63</td></tr>
           </tbody>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, ב-Money hub, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "הלוואת רכב", "chart": "בר-שולחן", "tests": [{"label": "תשלום חודשי: 25,000 רכב, 5,000 פיקדון, 6% במשך 4 שנים", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "תשלום חודשי: 20,000 רכב, ללא פיקדון, 5% לאורך 5 שנים", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "הפיקדון מכסה את כל המחיר: 30,000 רכב, 30,000 פיקדון", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "קלט ריק: תיבת מחיר הרכב נותרה ריקה", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "ריק", "expect_text": "מצב: ריק"}, {"label": "פיקדון יותר מהמחיר: 20,000 רכב, 25,000 פיקדון", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "לא בתוקף", "expect_text": "הפקדה יותר מהמחיר, ללא תוצאה"}], "fields": ["מחיר", "להפקיד", "קצב", "שנים"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "בר-שולחן", "tests": [{"label": "תשלום חודשי: 25,000 רכב, 5,000 פיקדון, 6% במשך 4 שנים", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "תשלום חודשי: 20,000 רכב, ללא פיקדון, 5% לאורך 5 שנים", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "הפיקדון מכסה את כל המחיר: 30,000 רכב, 30,000 פיקדון", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "קלט ריק: תיבת מחיר הרכב נותרה ריקה", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "empty", "expect_text": "מצב: ריק"}, {"label": "פיקדון יותר מהמחיר: 20,000 רכב, 25,000 פיקדון", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "invalid", "expect_text": "הפקדה יותר מהמחיר, ללא תוצאה"}], "fields": ["price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>जाँचा गया ✓</div>
         <div class="result-label">परिणाम</div>
-        <div class="result" id="result">दशमलव में 255 = बाइनरी में 11111111, ऑक्टल में 377, हेक्साडेसिमल में FF</div>
-        <div class="result-sentence" id="sentence">दशमलव में 255 बाइनरी में 11111111, ऑक्टल में 377 और हेक्साडेसिमल में FF है।</div>
+        <div class="result" id="result">255 दशमलव में = 11111111 बाइनरी में, 377 ऑक्टल में, FF हेक्साडेसिमल में</div>
+        <div class="result-sentence" id="sentence">255 में decimal है 11111111 बाइनरी में, 377 ऑक्टल में और FF हेक्साडेसिमल में।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,23 +130,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>आपका परिणाम, चित्र में</h2>
       <p>यह बार और तालिका ऊपर डाली गई संख्याओं से बनाई गई हैं। कोई संख्या बदलें और वे उसके साथ बदल जाएँगी।</p>
-      <div class="bar" role="img" id="bar" aria-label="बार बाइनरी रूप में 1 बिट का हिस्सा दिखाता है">
+      <div class="bar" role="img" id="bar" aria-label="बाइनरी रूप में 1 बिट्स का हिस्सा दिखाता बार">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">बाइनरी रूप में इकाइयाँ: 8 में से 8 बिट</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">बाइनरी रूप में 1 बिट का हिस्सा</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">बाइनरी रूप में एक: 8 का 8 बिट्स</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">बाइनरी रूप में 1 बिट्स का हिस्सा</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">आपके हिसाब का हिस्सा</th><th scope="col" class="num">मान</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>बाइनरी</td><td class="num">11111111</td></tr>
-            <tr><td>ऑक्टल</td><td class="num">377</td></tr>
-            <tr><td>दशमलव</td><td class="num">255</td></tr>
-            <tr><td>हेक्साडेसिमल</td><td class="num">FF</td></tr>
-            <tr><td>1 बिट की संख्या</td><td class="num">8</td></tr>
+            <tr><td>Binary</td><td class="num">11111111</td></tr>
+            <tr><td>Octal</td><td class="num">377</td></tr>
+            <tr><td>Decimal</td><td class="num">255</td></tr>
+            <tr><td>Hexadecimal</td><td class="num">FF</td></tr>
+            <tr><td>1 बिट्स की संख्या</td><td class="num">8</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>इस टूल की योजना:</strong> सिर्फ़ एक पेज, गणित हब में, साझा टेम्पलेट से बनाया गया, बिना लाइब्रेरी और बिना सर्वर। सुरक्षा चीज़ें जिनके लिए सर्वर चाहिए (लॉगिन, डेटाबेस, पासवर्ड नियम) N/A हैं — यह बिना लॉगिन और बिना सहेजे डेटा वाला स्थिर पेज है।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "दशमलव में 255", "inputs": {"val": "255", "frm": "10"}, "expect": "दशमलव में 255 = बाइनरी में 11111111, ऑक्टल में 377, हेक्साडेसिमल में FF"}, {"label": "बाइनरी में 1010", "inputs": {"val": "1010", "frm": "2"}, "expect": "दशमलव में 10 = बाइनरी में 1010, ऑक्टल में 12, हेक्साडेसिमल में A"}, {"label": "हेक्साडेसिमल में FF", "inputs": {"val": "FF", "frm": "16"}, "expect": "दशमलव में 255 = बाइनरी में 11111111, ऑक्टल में 377, हेक्साडेसिमल में FF"}, {"label": "ऑक्टल में 17", "inputs": {"val": "17", "frm": "8"}, "expect": "दशमलव में 15 = बाइनरी में 1111, ऑक्टल में 17, हेक्साडेसिमल में F"}, {"label": "बाइनरी नहीं: 102 में 2 है, जिसे बाइनरी अनुमति नहीं देता", "inputs": {"val": "102", "frm": "2"}, "expect_state": "error", "expect_text": "स्पष्ट संदेश: बाइनरी अंक सिर्फ़ 0 और 1 हैं"}], "fields": ["val", "frm"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "दशमलव में 255", "inputs": {"val": "255", "frm": "10"}, "expect": "255 दशमलव में = 11111111 बाइनरी में, 377 ऑक्टल में, FF हेक्साडेसिमल में"}, {"label": "बाइनरी में 1010", "inputs": {"val": "1010", "frm": "2"}, "expect": "10 दशमलव में = 1010 बाइनरी में, 12 ऑक्टल में, A हेक्साडेसिमल में"}, {"label": "हेक्साडेसिमल में FF", "inputs": {"val": "FF", "frm": "16"}, "expect": "255 दशमलव में = 11111111 बाइनरी में, 377 ऑक्टल में, FF हेक्साडेसिमल में"}, {"label": "ऑक्टल में 17", "inputs": {"val": "17", "frm": "8"}, "expect": "15 दशमलव में = 1111 बाइनरी में, 17 ऑक्टल में, F हेक्साडेसिमल में"}, {"label": "बाइनरी नहीं: 102 में 2 है, जिसे बाइनरी अनुमति नहीं देता", "inputs": {"val": "102", "frm": "2"}, "expect_state": "error", "expect_text": "स्पष्ट संदेश: बाइनरी अंक सिर्फ़ 0 और 1 हैं"}], "fields": ["val", "frm"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

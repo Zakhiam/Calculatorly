@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">£4,486.00</div>
-        <div class="result-sentence" id="sentence">所得税は、年収£35,000.00に対して年£4,486.00で、税コード1,257Lでの個人控除額£12,570.00の後です。国民保険は含まれていません。</div>
+        <div class="result-sentence" id="sentence">所得税は £4,486.00 年間の給与 £35,000.00、個人控除額 £12,570.00 税コード 1,257L。国民保険は含まれていません。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,23 +134,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：給与£35,000.00のうち所得税£4,486.00">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：所得税 £4,486.00 給与から £35,000.00">
         <div class="seg-a" style="width:12.82%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">所得税：£4,486.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">課税所得：£22,430.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">所得税： £4,486.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">課税所得： £22,430.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>総支給額</td><td class="num">£35,000.00</td></tr>
+            <tr><td>総給与</td><td class="num">£35,000.00</td></tr>
             <tr><td>個人控除額</td><td class="num">−£12,570.00</td></tr>
             <tr><td>課税所得</td><td class="num">£22,430.00</td></tr>
             <tr><td>所得税（あなたの結果）</td><td class="num">£4,486.00</td></tr>
-            <tr><td>1か月の所得税</td><td class="num">£373.83</td></tr>
+            <tr><td>月あたりの所得税</td><td class="num">£373.83</td></tr>
             <tr><td>実効税率</td><td class="num">12.82%</td></tr>
           </tbody>
         </table>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 給与と税金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-uk", "chart": "bar-table", "tests": [{"label": "所得税：£35,000（2026/27年度、コード1257L）", "inputs": {"salary": "35000", "code": "1257"}, "expect": "£4,486.00"}, {"label": "所得税：£60,000（2026/27年度、コード1257L）", "inputs": {"salary": "60000", "code": "1257"}, "expect": "£11,432.00"}, {"label": "所得税：£20,000（2026/27年度、コード1257L）", "inputs": {"salary": "20000", "code": "1257"}, "expect": "£1,486.00"}, {"label": "空の入力：給与の欄が空欄です", "inputs": {"salary": "", "code": "1257"}, "expect_state": "空", "expect_text": "州：空欄"}, {"label": "所得税：£120,000（2026/27年度、コード1257L、控除額削減）", "inputs": {"salary": "120000", "code": "1257"}, "expect": "£39,432.00"}], "fields": ["salary", "コード"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-uk", "chart": "bar-table", "tests": [{"label": "所得税：£35,000（2026/27年度、コード1257L）", "inputs": {"salary": "35000", "code": "1257"}, "expect": "£4,486.00"}, {"label": "所得税：£60,000（2026/27年度、コード1257L）", "inputs": {"salary": "60000", "code": "1257"}, "expect": "£11,432.00"}, {"label": "所得税：£20,000（2026/27年度、コード1257L）", "inputs": {"salary": "20000", "code": "1257"}, "expect": "£1,486.00"}, {"label": "空の入力：給与の欄が空欄です", "inputs": {"salary": "", "code": "1257"}, "expect_state": "empty", "expect_text": "州：空欄"}, {"label": "所得税：£120,000（2026/27年度、コード1257L、控除額削減）", "inputs": {"salary": "120000", "code": "1257"}, "expect": "£39,432.00"}], "fields": ["salary", "code"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

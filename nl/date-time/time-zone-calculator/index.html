@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">09:00</div>
-        <div class="result-sentence" id="sentence">14:00 op 11 nov 2026 in Europa/Londen is 09:00 op 11 nov 2026 in Amerika/New_York (5 uren achter).</div>
+        <div class="result-sentence" id="sentence">14:00 op 11 Nov 2026 in Europe/London is 09:00 op 11 Nov 2026 in America/New_York (5 hours behind).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -138,22 +138,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk die de tijd van de dag in de nieuwe zone aangeeft">
+      <div class="bar" role="img" id="bar" aria-label="Balk met de tijd van de dag in de nieuwe zone">
         <div class="seg-a" style="width:37.5%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Tijd in America/New_York: 09:00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Tijdstip in de nieuwe zone</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Tijd van de dag in de nieuwe zone</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Datum</td><td class="num">11 november 2026</td></tr>
+            <tr><td>Date</td><td class="num">11 Nov 2026</td></tr>
             <tr><td>Tijd in Europe/London</td><td class="num">14:00</td></tr>
             <tr><td>Tijd in America/New_York</td><td class="num">09:00</td></tr>
-            <tr><td>Verschil</td><td class="num">5 uren achter</td></tr>
+            <tr><td>Difference</td><td class="num">5 hours behind</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Datum en tijd, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time-zone", "chart": "time-zone", "tests": [{"label": "14:00 in Londen op 11 nov 2026 → New York", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Europa/Londen", "to": "Amerika/New York"}, "expect": "09:00"}, {"label": "14:00 in Londen op 11 juni 2026 → New York", "inputs": {"date": "2026-06-11", "time": "14:00", "frm": "Europa/Londen", "to": "Amerika/New York"}, "expect": "09:00"}, {"label": "14:00 in Tokio op 11 november 2026 → Londen", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Azië/Tokio", "to": "Europa/Londen"}, "expect": "05:00"}, {"label": "12:00 in Sydney op 15 januari 2026 → Los Angeles", "inputs": {"date": "2026-01-15", "time": "12:00", "frm": "Australië/Sydney", "to": "Amerika/Los_Angeles"}, "expect": "17:00"}, {"label": "Ongeldige tijd: 25:00 is geen tijd", "inputs": {"date": "2026-11-11", "time": "25:00", "frm": "Europa/Londen", "to": "Amerika/New York"}, "expect_state": "fout", "expect_text": "Duidelijke boodschap: de tijd moet UU:MM zijn, uren 00-23"}], "fields": ["datum", "time", "vanaf", "tot"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time-zone", "chart": "time-zone", "tests": [{"label": "14:00 in Londen op 11 nov 2026 → New York", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 in Londen op 11 juni 2026 → New York", "inputs": {"date": "2026-06-11", "time": "14:00", "frm": "Europe/London", "to": "America/New_York"}, "expect": "09:00"}, {"label": "14:00 in Tokio op 11 november 2026 → Londen", "inputs": {"date": "2026-11-11", "time": "14:00", "frm": "Asia/Tokyo", "to": "Europe/London"}, "expect": "05:00"}, {"label": "12:00 in Sydney op 15 januari 2026 → Los Angeles", "inputs": {"date": "2026-01-15", "time": "12:00", "frm": "Australia/Sydney", "to": "America/Los_Angeles"}, "expect": "17:00"}, {"label": "Ongeldige tijd: 25:00 is geen tijd", "inputs": {"date": "2026-11-11", "time": "25:00", "frm": "Europe/London", "to": "America/New_York"}, "expect_state": "error", "expect_text": "Duidelijke boodschap: de tijd moet UU:MM zijn, uren 00-23"}], "fields": ["date", "time", "frm", "to"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

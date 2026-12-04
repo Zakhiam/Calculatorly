@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">108.00</div>
-        <div class="result-sentence" id="sentence">Totalen att betala är 108.00: priset 100.00 plus försäljningsskatt på 8.00 till 8.00 %, i din egen valuta.</div>
+        <div class="result-sentence" id="sentence">Totalen att betala är 108.00: priset på 100.00 plus försäljningsskatt på 8.00 vid 8.00 %, i din egen valuta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i pengahubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Försäljningsskatt: 8 % på 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Försäljningsskatt: 20 % på 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Ingen skatt: 0 % på 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Tom inmatning: prisrutan lämnas tom", "inputs": {"price": "", "rate": "8"}, "expect_state": "tom", "expect_text": "Delstat: tom"}, {"label": "Sats över 100 %: 150 % på 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "ogiltig", "expect_text": "Sats över 100 %, inget resultat"}], "fields": ["price", "rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Försäljningsskatt: 8 % på 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Försäljningsskatt: 20 % på 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Ingen skatt: 0 % på 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Tom inmatning: prisrutan lämnas tom", "inputs": {"price": "", "rate": "8"}, "expect_state": "empty", "expect_text": "Delstat: tom"}, {"label": "Sats över 100 %: 150 % på 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "Sats över 100 %, inget resultat"}], "fields": ["price", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

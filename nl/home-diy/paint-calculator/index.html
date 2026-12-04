@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">7.33 liter</div>
-        <div class="result-sentence" id="sentence">Voor 40.00 m² met 2.00-lagen heb je 7.33 liter verf nodig, dit zijn 2 blikken van 5 liter.</div>
+        <div class="result-sentence" id="sentence">Voor 40.00 m² met 2.00 lagen die u nodig hebt 7.33 liter verf, dat is 2 blikken van 5 liter.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk die het aantal benodigde liters van 20 liters weergeeft">
+      <div class="bar" role="img" id="bar" aria-label="Balk met de benodigde liters van 20 liter">
         <div class="seg-a" style="width:36.67%"></div>
         <div class="seg-b"></div>
       </div>
@@ -150,10 +150,10 @@
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Wandoppervlak</td><td class="num">40.00 m²</td></tr>
-            <tr><td>Jassen</td><td class="num">2.00</td></tr>
+            <tr><td>Coats</td><td class="num">2.00</td></tr>
             <tr><td>Verf voor één laag</td><td class="num">3.33 liter</td></tr>
             <tr><td>Benodigde verf (uw resultaat)</td><td class="num">7.33 liter</td></tr>
-            <tr><td>5-liter blikken nodig</td><td class="num">2</td></tr>
+            <tr><td>blikken van 5 liter nodig</td><td class="num">2</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Thuis en doe-het-zelf, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "verf", "chart": "bar-tafel", "tests": [{"label": "40 m², 2 lagen, 12 m² per liter, 10% afval", "inputs": {"area": "40", "coats": "2", "coverage": "12", "waste": "10"}, "expect": "7.33 liter"}, {"label": "24 m², 1 laag, 12 m² per liter, geen afval", "inputs": {"area": "24", "coats": "1", "coverage": "12", "waste": "0"}, "expect": "2.00 liter"}, {"label": "100 m², 2 lagen, 10 m² per liter, 10% afval", "inputs": {"area": "100", "coats": "2", "coverage": "10", "waste": "10"}, "expect": "22.00 liter"}, {"label": "Lege invoer: gebied leeg gelaten", "inputs": {"area": "", "coats": "2", "coverage": "12", "waste": "10"}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Nul dekking per liter", "inputs": {"area": "40", "coats": "2", "coverage": "0", "waste": "10"}, "expect_state": "zero", "expect_text": "Kan niet delen door nul."}], "fields": ["gebied", "jassen", "dekking", "waste"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "paint", "chart": "bar-tafel", "tests": [{"label": "40 m², 2 lagen, 12 m² per liter, 10% afval", "inputs": {"area": "40", "coats": "2", "coverage": "12", "waste": "10"}, "expect": "7.33 liter"}, {"label": "24 m², 1 laag, 12 m² per liter, geen afval", "inputs": {"area": "24", "coats": "1", "coverage": "12", "waste": "0"}, "expect": "2.00 liter"}, {"label": "100 m², 2 lagen, 10 m² per liter, 10% afval", "inputs": {"area": "100", "coats": "2", "coverage": "10", "waste": "10"}, "expect": "22.00 liter"}, {"label": "Lege invoer: gebied leeg gelaten", "inputs": {"area": "", "coats": "2", "coverage": "12", "waste": "10"}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Nul dekking per liter", "inputs": {"area": "40", "coats": "2", "coverage": "0", "waste": "10"}, "expect_state": "zero", "expect_text": "Kan niet delen door nul."}], "fields": ["area", "coats", "coverage", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

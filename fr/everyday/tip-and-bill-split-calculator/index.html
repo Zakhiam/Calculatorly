@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">23.00</div>
-        <div class="result-sentence" id="sentence">Chacune des 3 personnes paie 23.00 : l'addition de 60.00 plus un pourboire de 9.00 (15.00 %) fait 69.00 au total, dans votre propre devise.</div>
+        <div class="result-sentence" id="sentence">Chacun des 3 personnes paient 23.00: la facture de 60.00 plus un pourboire de 9.00 (15.00%) font 69.00 au total, dans votre propre monnaie.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -145,8 +145,8 @@
         <table>
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Addition</td><td class="num">60.00</td></tr>
-            <tr><td>Pourboire (15.00 %)</td><td class="num">9.00</td></tr>
+            <tr><td>Bill</td><td class="num">60.00</td></tr>
+            <tr><td>Pourboire (15.00%)</td><td class="num">9.00</td></tr>
             <tr><td>Total à payer</td><td class="num">69.00</td></tr>
             <tr><td>Nombre de personnes</td><td class="num">3</td></tr>
             <tr><td>Chaque personne paie (votre résultat)</td><td class="num">23.00</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Quotidien, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Addition de 60, pourboire de 15 %, 3 personnes", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Addition de 100, pourboire de 20 %, 4 personnes", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Addition de 45, sans pourboire, 1 personne", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Saisie vide : la case de l'addition laissée vide", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "vide", "expect_text": "État : vide"}, {"label": "Zéro personne : facture de 60, pourboire de 15 %, 0 personne", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalide", "expect_text": "Les personnes ne peuvent pas être nulles, pas de résultat"}], "fields": ["addition", "pourboire", "personnes"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Addition de 60, pourboire de 15 %, 3 personnes", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Addition de 100, pourboire de 20 %, 4 personnes", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Addition de 45, sans pourboire, 1 personne", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Saisie vide : la case de l'addition laissée vide", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "empty", "expect_text": "État : vide"}, {"label": "Zéro personne : facture de 60, pourboire de 15 %, 0 personne", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "Les personnes ne peuvent pas être nulles, pas de résultat"}], "fields": ["bill", "tip", "people"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

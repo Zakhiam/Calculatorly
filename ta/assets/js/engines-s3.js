@@ -90,13 +90,13 @@ return { state: "ok", target: target, days: days, hours: hours,
 minutes: minutes, seconds: seconds, fromMidnight: fromMidnight };
 },
 format: function (r) {
-return r.days + " நாட்கள், " + r.hours + " மணி நேரங்கள், " + r.minutes + " நிமிடங்கள், " + r.seconds + " வினாடிகள்";
+return r.days + " நாட்கள், " + r.hours + " மணி நேரம், " + r.minutes + " நிமிடங்கள், " + r.seconds + " வினாடிகள்";
 },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: "வரை " + fmtDate(r.target) + " உள்ளன " + r.days + " நாட்கள், " + r.hours + " மணி நேரங்கள், " + r.minutes + " நிமிடங்கள் மற்றும் " + r.seconds + " வினாடிகள் மீதமுள்ளன. எண்ணிக்கையைப் புதுப்பிக்க பக்கத்தைப் புதுப்பிக்கவும்."
+sentenceText: "வரை " + fmtDate(r.target) + " உள்ளன " + r.days + " நாட்கள், " + r.hours + " மணி நேரம், " + r.minutes + " நிமிடங்கள் மற்றும் " + r.seconds + " வினாடிகள் மீதமுள்ளன. எண்ணிக்கையைப் புதுப்பிக்க பக்கத்தைப் புதுப்பிக்கவும்."
 });
 renderBar(ctx.bar, Math.min(100, r.days / 365 * 100));
 ctx.legendA.textContent = "மீதமுள்ள நாட்கள்: " + r.days;
@@ -363,7 +363,7 @@ return { state: "ok", area: v.area, coats: v.coats, coverage: v.coverage,
 litres: litres, perCoat: v.area / v.coverage,
 tins: Math.ceil(litres / 5 - 1e-9) };
 },
-format: function (r) { return fmtNum(r.litres, 2) + " லிட்டர்கள்"; },
+format: function (r) { return fmtNum(r.litres, 2) + " லிட்டர்"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -371,14 +371,14 @@ valid: true, resultText: this.format(r),
 sentenceText: "க்கு " + fmtNum(r.area, 2) + " மீ² உடன் " + fmtNum(r.coats, 2) + " உங்களுக்கு தேவையான பூச்சுகள் " + fmtNum(r.litres, 2) + " லிட்டர் பெயிண்ட், அது " + r.tins + " 5 லிட்டர் டின்கள்."
 });
 renderBar(ctx.bar, Math.min(100, r.litres / 20 * 100));
-ctx.legendA.textContent = "தேவையான பெயிண்ட்: " + fmtNum(r.litres, 2) + " லிட்டர்கள்";
+ctx.legendA.textContent = "தேவையான பெயிண்ட்: " + fmtNum(r.litres, 2) + " லிட்டர்";
 ctx.legendB.textContent = "5 லிட்டர் டின்கள்: " + r.tins;
 ctx.bar.setAttribute("aria-label", "20 லிட்டரில் தேவையான லிட்டர்களைக் காட்டும் பட்டை");
 renderTable(ctx.breakBody, [
 ["சுவர் பரப்பளவு", fmtNum(r.area, 2) + " மீ²"],
 ["Coats", fmtNum(r.coats, 2)],
-["ஒரு பூச்சுக்கு பெயிண்ட்", fmtNum(r.perCoat, 2) + " லிட்டர்கள்"],
-["தேவையான பெயிண்ட் (உங்கள் முடிவு)", fmtNum(r.litres, 2) + " லிட்டர்கள்"],
+["ஒரு பூச்சுக்கு பெயிண்ட்", fmtNum(r.perCoat, 2) + " லிட்டர்"],
+["தேவையான பெயிண்ட் (உங்கள் முடிவு)", fmtNum(r.litres, 2) + " லிட்டர்"],
 ["5-லிட்டர் டின்கள் தேவை", "" + r.tins]
 ]);
 }
@@ -427,7 +427,7 @@ if (/[0-9]/.test(pw)) { pool += 10; hasDigit = true; }
 if (/[^a-zA-Z0-9]/.test(pw)) { pool += 33; hasSymbol = true; }
 var entropy = pw.length * Math.log(pool) / Math.log(2);
 var bits = wholeHalfUp(entropy);
-var band = entropy < 28 ? "மிகவும் பலவீனமான" : (entropy < 36 ? "Weak" : (entropy < 60 ? "Fair" : (entropy < 80 ? "Strong" : "மிகவும் வலுவான")));
+var band = entropy < 28 ? "மிகவும் பலவீனமான" : (entropy < 36 ? "பலவீனமான" : (entropy < 60 ? "நியாயமானது" : (entropy < 80 ? "வலுவான" : "மிகவும் வலுவான")));
 var crackSec = Math.pow(2, entropy - 1) / 10000000000;
 return { state: "ok", length: pw.length, pool: pool, bits: bits, band: band,
 crackSec: crackSec, hasLower: hasLower, hasUpper: hasUpper,
@@ -577,7 +577,7 @@ var uk = s - ukTax(s) - ukNI(s);
 var us = s - usTax(s) - usFica(s).total;
 var au = s - auTax(s) - auLevy(s);
 var ca = s - caTax(s) - caCpp(s).total - caEi(s);
-var rows = [["UK", "£", uk], ["USA", "$", us], ["Australia", "A$", au], ["Canada", "C$", ca]];
+var rows = [["UK", "£", uk], ["USA", "$", us], ["ஆஸ்திரேலியா", "A$", au], ["கனடா", "C$", ca]];
 var best = rows[0];
 for (var i = 1; i < rows.length; i++) if (rows[i][2] > best[2]) best = rows[i];
 return { state: "ok", salary: s, uk: uk, us: us, au: au, ca: ca, best: best };
@@ -934,7 +934,7 @@ var litres = v.weight * 0.035 + v.activity * 0.4;
 return { state: "ok", weight: v.weight, activity: v.activity, litres: litres,
 base: v.weight * 0.035, extra: v.activity * 0.4 };
 },
-format: function (r) { return fmtNum(r.litres, 1) + " லிட்டர்கள்"; },
+format: function (r) { return fmtNum(r.litres, 1) + " லிட்டர்"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -942,13 +942,13 @@ valid: true, resultText: this.format(r),
 sentenceText: "இல் " + fmtNum(r.weight, 2) + " கிலோ உடன் " + fmtNum(r.activity, 2) + " சுறுசுறுப்பான மணி நேரங்கள், இலக்கு " + fmtNum(r.litres, 1) + " ஒரு நாளைக்கு லிட்டர் தண்ணீர். இது பொதுவான வழிகாட்டி மட்டுமே, மருத்துவ ஆலோசனை அல்ல."
 });
 renderBar(ctx.bar, Math.min(100, r.litres / 4 * 100));
-ctx.legendA.textContent = "தினசரி உட்கொள்ளல்: " + fmtNum(r.litres, 1) + " லிட்டர்கள்";
+ctx.legendA.textContent = "தினசரி உட்கொள்ளல்: " + fmtNum(r.litres, 1) + " லிட்டர்";
 ctx.legendB.textContent = "வழிகாட்டி: ஒரு நாளைக்கு அதிகபட்சம் சுமார் 4 லிட்டர்";
 ctx.bar.setAttribute("aria-label", "4 லிட்டரில் தினசரி உட்கொள்ளலைக் காட்டும் பட்டை");
 renderTable(ctx.breakBody, [
-["அடிப்படை தொகை (கிலோவுக்கு 35 மிலி)", fmtNum(r.base, 2) + " லிட்டர்கள்"],
-["செயல்பாட்டிற்கு கூடுதல் (மணி நேரத்திற்கு 400 மிலி)", fmtNum(r.extra, 2) + " லிட்டர்கள்"],
-["தினசரி நீர் உட்கொள்ளல் (உங்கள் முடிவு)", fmtNum(r.litres, 1) + " லிட்டர்கள்"],
+["அடிப்படை தொகை (கிலோவுக்கு 35 மிலி)", fmtNum(r.base, 2) + " லிட்டர்"],
+["செயல்பாட்டிற்கு கூடுதல் (மணி நேரத்திற்கு 400 மிலி)", fmtNum(r.extra, 2) + " லிட்டர்"],
+["தினசரி நீர் உட்கொள்ளல் (உங்கள் முடிவு)", fmtNum(r.litres, 1) + " லிட்டர்"],
 ["மில்லிலிட்டர்களில்", fmtNum(r.litres * 1000, 0) + " மிலி"]
 ]);
 }
@@ -990,3 +990,103 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+
+
+/* Localised date names for the v3 engines in this file: the shared
+   fmtDate()/fmtDateLong() use English month names, while this language writes
+   dates with its own month names (same convention as the v2 conception block).
+   The engines below keep their logic unchanged and resolve fmtDate/fmtDateLong
+   to these localised versions inside this block only. */
+(function () {
+  var MONTH_NAMES_L = ["ஜனவரி", "பிப்ரவரி", "மார்ச்", "ஏப்ரல்", "மே", "ஜூன்", "ஜூலை", "ஆகஸ்ட்", "செப்டம்பர்", "அக்டோபர்", "நவம்பர்", "டிசம்பர்"];
+  function fmtDate(d) { return d.getUTCDate() + " " + MONTH_NAMES_L[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
+  function fmtDateLong(d) { return d.getUTCDate() + " " + MONTH_NAMES_L[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
+
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "நாயின் வயது (ஆண்டுகள்)", min: 0, allowZero: false, max: 30 }
+        ], "உங்கள் நாயின் வயதை ஆண்டுகளில் தட்டச்சு செய்யவும், மனித-ஆண்டுகள் சமானம் இங்கே தோன்றும் — அழுத்த வேண்டிய பொத்தான் இல்லை.");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "மடக்கைச் சூத்திரத்தின்படி ஒரு " + fmtSci(r.age) + "-வயது நாய் சுமார் " + fmtNum(r.log, 0) + " மனித ஆண்டுகளில். அளவு அட்டவணை தருகிறது " + fmtNum(r.table, 0) + " க்கு " + r.size + " நாய். பழைய “7 ஆல் பெருக்கு” விதி சொல்லும் " + fmtNum(r.myth, 0) + " — அது ஒரு கட்டுக்கதை, ஏனெனில் நாய்கள் முதல் இரண்டு ஆண்டுகளை வேகமாகக் கடந்து பின்னர் மிக மெதுவாக வயதாகின்றன."
+          : "நாய்க்குட்டி " + fmtSci(r.age) + " ஆண்டுகள் சுமார் " + fmtNum(r.table, 0) + " மனித ஆண்டுகளில் அளவு அட்டவணையில் (நாயின் வாழ்க்கையின் முதல் ஆண்டு சுமார் 15 மனித ஆண்டுகள்). மடக்கைச் சூத்திரம் 1 வயது முதல் மட்டுமே பொருந்தும். பழைய “7 ஆல் பெருக்கு” விதி சொல்லும் " + fmtNum(r.myth, 0) + " — அது ஒரு கட்டுக்கதை, ஏனெனில் நாய்கள் ஆரம்பத்தில் அதை விட மிக வேகமாக முதிர்ச்சியடைகின்றன.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + " மனித ஆண்டுகள்",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "மனித ஆண்டுகள்: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "நாய் ஆண்டுகள்: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "பட்டை காட்டுகிறது " + fmtNum(r.value, 0) + " 100 அளவில் மனித ஆண்டுகள்");
+        var rows = [
+          ["நாயின் வயது", fmtSci(r.age) + pluralWord(r.age, " ஆண்டு", " ஆண்டுகள்")],
+          ["மனித ஆண்டுகள், மடக்கைச் சூத்திரம் (உங்கள் முடிவு)", r.log !== null ? fmtNum(r.log, 0) : "1 வயது முதல் பொருந்தும்"],
+          ["மனித ஆண்டுகள், அளவு அட்டவணை — சிறிய நாய்", fmtNum(r.small, 0)],
+          ["மனித ஆண்டுகள், அளவு அட்டவணை — நடுத்தர நாய்", fmtNum(r.medium, 0)],
+          ["மனித ஆண்டுகள், அளவு அட்டவணை — பெரிய நாய்", fmtNum(r.large, 0)],
+          ["பழைய 7-ஆண்டு விதி (கட்டுக்கதை)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "மேலே தேதியைத் தேர்ந்தெடுக்கவும், அந்த இரவுக்கான சந்திர கட்டம் இங்கே தோன்றும் — அழுத்த வேண்டிய பொத்தான் இல்லை." };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "அந்தத் தேதியைப் படிக்க முடியவில்லை. தேதியை மீண்டும் தேர்ந்தெடுக்கவும்." };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["அமாவாசை", "வளரும் பிறை", "முதல் கால்பகுதி", "வளரும் கூன்நிலவு", "பௌர்ணமி", "தேயும் கூன்நிலவு", "கடைசி கால்பகுதி", "தேயும் பிறை"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "" + fmtDateLong(r.date) + " சந்திரன் ஒரு " + r.name + ", " + fmtNum(r.age, 1) + " நாட்கள் அதன் 29.53-நாள் சுழற்சியில் மற்றும் " + fmtNum(r.illum, 0) + "% ஒளிபெற்றது. அடுத்த அமாவாசை " + fmtDateLong(r.nextNew) + " மற்றும் அடுத்த பௌர்ணமி " + fmtDateLong(r.nextFull) + "."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "சூரியனால் ஒளிபெற்றது: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "சந்திர வயது: " + fmtNum(r.age, 1) + " நாட்கள்";
+        ctx.bar.setAttribute("aria-label", "பட்டை காட்டுகிறது " + fmtNum(r.illum, 0) + " சதவீதம் சந்திரன் ஒளிபெற்றது");
+        renderTable(ctx.breakBody, [
+          ["சந்திர கட்டம் (உங்கள் முடிவு)", r.name],
+          ["ஒளிர்வு", fmtNum(r.illum, 1) + "%"],
+          ["சந்திர வயது", fmtNum(r.age, 1) + " நாட்கள்"],
+          ["அடுத்த அமாவாசை", fmtDateLong(r.nextNew)],
+          ["அடுத்த பௌர்ணமி", fmtDateLong(r.nextFull)],
+          ["சரிபார்க்கப்பட்ட தேதி", fmtDateLong(r.date)]
+        ]);
+      }
+    };
+
+})();

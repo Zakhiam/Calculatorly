@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">$60.00 pro Stunde</div>
-        <div class="result-sentence" id="sentence">Um $72,000.00 über 1,200.00 abrechenbare Stunden abzudecken, verlangen Sie $60.00 pro Stunde.</div>
+        <div class="result-sentence" id="sentence">Um zu decken $72,000.00 über 1,200.00 abrechenbare Stunden, verlangen Sie $60.00 pro Stunde.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt das Zieleinkommen vom jährlichen Gesamtbetrag, der zu decken ist">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt das Zieleinkommen von der jährlich zu deckenden Summe">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Gehalt und Steuern“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "$60,000 Einkommen, $12,000 Kosten, 1,200 Stunden", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 pro Stunde"}, {"label": "$80,000 Einkommen, $10,000 Kosten, 1,500 Stunden", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 pro Stunde"}, {"label": "$50,000 Einkommen, $5,000 Kosten, 1,000 Stunden", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 pro Stunde"}, {"label": "Leere Eingabe: abrechenbare Stunden leer gelassen", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Null abrechenbare Stunden", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "null", "expect_text": "Division durch null nicht möglich."}], "fields": ["salary", "costs", "hours"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "$60,000 Einkommen, $12,000 Kosten, 1,200 Stunden", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 pro Stunde"}, {"label": "$80,000 Einkommen, $10,000 Kosten, 1,500 Stunden", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 pro Stunde"}, {"label": "$50,000 Einkommen, $5,000 Kosten, 1,000 Stunden", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 pro Stunde"}, {"label": "Leere Eingabe: abrechenbare Stunden leer gelassen", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Null abrechenbare Stunden", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "zero", "expect_text": "Division durch null nicht möglich."}], "fields": ["salary", "costs", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

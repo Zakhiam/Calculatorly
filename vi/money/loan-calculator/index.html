@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">198.01</div>
-        <div class="result-sentence" id="sentence">Khoản trả hàng tháng của bạn là 198.01 cho khoản vay 10,000.00 trong 5 năm ở mức 7.00% mỗi năm, theo tiền tệ của bạn.</div>
+        <div class="result-sentence" id="sentence">Khoản trả hàng tháng của bạn là 198.01 cho khoản vay 10,000.00 trong 5 years lúc 7.00% mỗi năm, theo tiền tệ của bạn.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị tổng tiền lãi 1,880.72 trên tổng số tiền đã trả 11,880.72">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị tổng lãi 1,880.72 trên tổng đã trả 11,880.72">
         <div class="seg-a" style="width:15.83%"></div>
         <div class="seg-b"></div>
       </div>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Tiền bạc, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "khoản vay", "chart": "bar-table", "tests": [{"label": "Khoản trả hàng tháng trên 10,000 ở mức 7% trong 5 năm", "inputs": {"loan": "10000", "rate": "7", "years": "5"}, "expect": "198.01"}, {"label": "Lãi bằng 0: 5,000 trong 2 năm là 5,000 / 24 tháng", "inputs": {"loan": "5000", "rate": "0", "years": "2"}, "expect": "208.33"}, {"label": "Khoản trả hàng tháng trên 20,000 ở mức 9.5% trong 7 năm", "inputs": {"loan": "20000", "rate": "9.5", "years": "7"}, "expect": "326.88"}, {"label": "Nhập trống: ô số tiền vay bị bỏ trống", "inputs": {"loan": "", "rate": "7", "years": "5"}, "expect_state": "trống", "expect_text": "Tiểu bang: trống"}, {"label": "Giá trị rất lớn: 999,999,999,999 ở mức 7% trong 5 năm", "inputs": {"loan": "999999999999", "rate": "7", "years": "5"}, "expect": "19,801,198,540.33"}], "fields": ["khoản vay", "mức", "năm"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "loan", "chart": "bar-table", "tests": [{"label": "Khoản trả hàng tháng trên 10,000 ở mức 7% trong 5 năm", "inputs": {"loan": "10000", "rate": "7", "years": "5"}, "expect": "198.01"}, {"label": "Lãi bằng 0: 5,000 trong 2 năm là 5,000 / 24 tháng", "inputs": {"loan": "5000", "rate": "0", "years": "2"}, "expect": "208.33"}, {"label": "Khoản trả hàng tháng trên 20,000 ở mức 9.5% trong 7 năm", "inputs": {"loan": "20000", "rate": "9.5", "years": "7"}, "expect": "326.88"}, {"label": "Nhập trống: ô số tiền vay bị bỏ trống", "inputs": {"loan": "", "rate": "7", "years": "5"}, "expect_state": "empty", "expect_text": "Tiểu bang: trống"}, {"label": "Giá trị rất lớn: 999,999,999,999 ở mức 7% trong 5 năm", "inputs": {"loan": "999999999999", "rate": "7", "years": "5"}, "expect": "19,801,198,540.33"}], "fields": ["loan", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

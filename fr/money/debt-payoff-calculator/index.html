@@ -109,7 +109,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">Boule de neige : 11 mois, $614.09 d'intérêts. Avalanche : 11 mois, $584.66 d'intérêts.</div>
-        <div class="result-sentence" id="sentence">Dette totale de $10,000.00. Ordre boule de neige : Dette 3, Dette 1, Dette 2. Ordre avalanche : Dette 1, Dette 3, Dette 2.</div>
+        <div class="result-sentence" id="sentence">Dette totale $10,000.00. Ordre boule de neige : Dette 3, Dette 1, Dette 2. Ordre avalanche : Dette 1, Dette 3, Dette 2.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -149,7 +149,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Votre résultat, en graphique</h2>
       <p>Cette barre et ce tableau sont établis à partir des chiffres que vous avez saisis ci-dessus. Changez un chiffre et ils changent avec lui.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barre montrant la dette totale $10,000.00 sur la dette plus les intérêts avalanche">
+      <div class="bar" role="img" id="bar" aria-label="Barre montrant la dette totale $10,000.00 sans dette plus les intérêts avalanche">
         <div class="seg-a" style="width:94.48%"></div>
         <div class="seg-b"></div>
       </div>
@@ -162,7 +162,7 @@
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Dette totale</td><td class="num">$10,000.00</td></tr>
-            <tr><td>Mensualité</td><td class="num">$1,000.00</td></tr>
+            <tr><td>Paiement mensuel</td><td class="num">$1,000.00</td></tr>
             <tr><td>Mois boule de neige</td><td class="num">11 mois</td></tr>
             <tr><td>Intérêts boule de neige</td><td class="num">$614.09</td></tr>
             <tr><td>Mois avalanche</td><td class="num">11 mois</td></tr>
@@ -250,7 +250,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Argent, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "barre", "tests": [{"label": "Dettes $3,000 à 20 %, $5,000 à 10 %, $2,000 à 15 %, $1,000 par mois", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "Boule de neige : 11 mois, $614.09 d'intérêts. Avalanche : 11 mois, $584.66 d'intérêts."}, {"label": "Dettes $1,000 à 5 % et $2,000 à 25 %, $500 par mois", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "Boule de neige : 7 mois, $211.02 d'intérêts. Avalanche : 7 mois, $135.04 d'intérêts."}, {"label": "Versement trop petit : $50 par mois sur $5,000 à 20 %", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "invalide", "expect_text": "Le versement ne couvre pas les intérêts mensuels, donc les dettes ne baissent jamais"}, {"label": "Saisie vide : la case de la mensualité laissée vide", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Dettes très élevées : $999,999,999,999 à 12 % et $500,000,000,000 à 8 %", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "Boule de neige : 154 mois, $1,477,698,345,013.24 d'intérêts. Avalanche : 125 mois, $884,107,241,256.08 d'intérêts."}], "fields": ["versement", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "barre", "tests": [{"label": "Dettes $3,000 à 20 %, $5,000 à 10 %, $2,000 à 15 %, $1,000 par mois", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "Boule de neige : 11 mois, $614.09 d'intérêts. Avalanche : 11 mois, $584.66 d'intérêts."}, {"label": "Dettes $1,000 à 5 % et $2,000 à 25 %, $500 par mois", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "Boule de neige : 7 mois, $211.02 d'intérêts. Avalanche : 7 mois, $135.04 d'intérêts."}, {"label": "Versement trop petit : $50 par mois sur $5,000 à 20 %", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "invalid", "expect_text": "Le versement ne couvre pas les intérêts mensuels, donc les dettes ne baissent jamais"}, {"label": "Saisie vide : la case de la mensualité laissée vide", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Dettes très élevées : $999,999,999,999 à 12 % et $500,000,000,000 à 8 %", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "Boule de neige : 154 mois, $1,477,698,345,013.24 d'intérêts. Avalanche : 125 mois, $884,107,241,256.08 d'intérêts."}], "fields": ["payment", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">$32.88</div>
-        <div class="result-sentence" id="sentence">En faktura på $5,000.00 til 8.00 % om året, der betales 30 dage for sent, skylder $32.88 i renter.</div>
+        <div class="result-sentence" id="sentence">A $5,000.00 faktura til 8.00% om året, betalt 30 dage forsinket, skylder $32.88 i renter.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,7 +142,7 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Dage for sent: 30</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Dage forsinket: 30</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Renter: $32.88</span></span>
       </div>
       <div class="table-scroll">
@@ -150,9 +150,9 @@
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Fakturabeløb</td><td class="num">$5,000.00</td></tr>
-            <tr><td>Årlig rente</td><td class="num">8.00%</td></tr>
-            <tr><td>Dage for sent</td><td class="num">30</td></tr>
-            <tr><td>Skyldige renter (dit resultat)</td><td class="num">$32.88</td></tr>
+            <tr><td>Årlig rentesats</td><td class="num">8.00%</td></tr>
+            <tr><td>Dage forsinket</td><td class="num">30</td></tr>
+            <tr><td>Renter skyldt (dit resultat)</td><td class="num">$32.88</td></tr>
             <tr><td>Total at betale (faktura + renter)</td><td class="num">$5,032.88</td></tr>
           </tbody>
         </table>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Løn og skat-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 til 8 %, 30 dage forsinket", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 til 10 %, 90 dage forsinket", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Betalt på forfaldsdatoen: ingen renter", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Tomt input: beløb efterladt tomt", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Betalt før forfaldsdatoen", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "interval", "expect_text": "Betalingsdatoen er før forfaldsdatoen, så der skyldes ingen renter for sen betaling."}], "fields": ["beløb", "sats", "forfalden", "betalt"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 til 8 %, 30 dage forsinket", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 til 10 %, 90 dage forsinket", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Betalt på forfaldsdatoen: ingen renter", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Tomt input: beløb efterladt tomt", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Betalt før forfaldsdatoen", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "Betalingsdatoen er før forfaldsdatoen, så der skyldes ingen renter for sen betaling."}], "fields": ["amount", "rate", "due", "paid"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">33 ay, $1,522.10 faiz</div>
-        <div class="result-sentence" id="sentence">33 ay boyunca ödenen toplam $6,522.10. İlk ayın faizi $83.33.</div>
+        <div class="result-sentence" id="sentence">Toplam ödenen $6,522.10 33 ay. İlk ayın faizi $83.33.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: $6,522.10 toplam ödemeden $5,000.00 kart bakiyesi">
+      <div class="bar" role="img" id="bar" aria-label="Kart bakiyesini gösteren çubuk $5,000.00 ödenen toplamdan $6,522.10">
         <div class="seg-a" style="width:76.66%"></div>
         <div class="seg-b"></div>
       </div>
@@ -146,7 +146,7 @@
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Kartı kapatmak için aylar</td><td class="num">33 ay</td></tr>
-            <tr><td>Ödenen toplam</td><td class="num">$6,522.10</td></tr>
+            <tr><td>Toplam ödenen</td><td class="num">$6,522.10</td></tr>
             <tr><td>Toplam faiz (sonucunuz)</td><td class="num">$1,522.10</td></tr>
             <tr><td>İlk ayın faizi</td><td class="num">$83.33</td></tr>
             <tr><td>Son ödeme</td><td class="num">$122.10</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Para merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "çubuk", "tests": [{"label": "%20 ile $5,000, ayda $200 ödeyerek", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 ay, $1,522.10 faiz"}, {"label": "%15 ile $1,000, ayda $100 ödeyerek", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 ay, $75.03 faiz"}, {"label": "Ödeme çok küçük: %20 ile $5,000 üzerinde ayda $50", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "geçersiz", "expect_text": "Ödeme aylık faizi karşılamıyor; bu yüzden bakiye hiç düşmüyor"}, {"label": "Boş girdi: bakiye kutusu boş bırakıldı", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük bakiye: %12 ile $999,999,999,999, ayda $20,000,000,000 ödeme", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 ay, $393,236,631,603.61 faiz"}], "fields": ["bakiye", "oran", "taksit"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "çubuk", "tests": [{"label": "%20 ile $5,000, ayda $200 ödeyerek", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 ay, $1,522.10 faiz"}, {"label": "%15 ile $1,000, ayda $100 ödeyerek", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 ay, $75.03 faiz"}, {"label": "Ödeme çok küçük: %20 ile $5,000 üzerinde ayda $50", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "Ödeme aylık faizi karşılamıyor; bu yüzden bakiye hiç düşmüyor"}, {"label": "Boş girdi: bakiye kutusu boş bırakıldı", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük bakiye: %12 ile $999,999,999,999, ayda $20,000,000,000 ödeme", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 ay, $393,236,631,603.61 faiz"}], "fields": ["balance", "rate", "payment"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

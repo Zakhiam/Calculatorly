@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">23:15</div>
-        <div class="result-sentence" id="sentence">Pour vous réveiller à 07:00 après 5 cycles de sommeil de 90 minutes, couchez-vous à 23:15. Pour 6 cycles, couchez-vous à 21:45, et pour 4 cycles à 00:45.</div>
+        <div class="result-sentence" id="sentence">Pour se réveiller à 07:00 après 5 cycles de sommeil de 90 minutes, couchez-vous à 23:15. Pour 6 cycles, couchez-vous à 21:45, et pour 4 cycles à 00:45.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,7 +135,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Meilleure heure de coucher (5 cycles, 7.5 heures) : 23:15</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">6 cycles (9 heures) : 21:45 | 4 cycles (6 heures) : 00:45</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">6 cycles (9 heures) : 21:45  |  4 cycles (6 heures) : 00:45</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -143,9 +143,9 @@
           <tbody id="break-body">
             <tr><td>Heure de réveil</td><td class="num">07:00</td></tr>
             <tr><td>Minutes pour s'endormir</td><td class="num">15</td></tr>
-            <tr><td>Heure du coucher pour 6 cycles (9 heures)</td><td class="num">21:45</td></tr>
-            <tr><td>Heure du coucher pour 5 cycles (7.5 heures, votre résultat)</td><td class="num">23:15</td></tr>
-            <tr><td>Heure du coucher pour 4 cycles (6 heures)</td><td class="num">00:45</td></tr>
+            <tr><td>Heure de coucher pour 6 cycles (9 heures)</td><td class="num">21:45</td></tr>
+            <tr><td>Heure de coucher pour 5 cycles (7.5 heures, votre résultat)</td><td class="num">23:15</td></tr>
+            <tr><td>Heure de coucher pour 4 cycles (6 heures)</td><td class="num">00:45</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Santé et forme, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "Réveil à 07:00, 15 minutes pour s'endormir", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Réveil à 06:00, 30 minutes pour s'endormir", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Réveil à 08:30, pas de temps pour s'endormir", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Saisie vide : heure de réveil laissée vide", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Valeur très élevée : 999 minutes pour s'endormir", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "Plage", "expect_text": "Les minutes pour s'endormir doivent être entre 0 et 120."}], "fields": ["réveil", "fall_asleep"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "Réveil à 07:00, 15 minutes pour s'endormir", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Réveil à 06:00, 30 minutes pour s'endormir", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Réveil à 08:30, pas de temps pour s'endormir", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Saisie vide : heure de réveil laissée vide", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Valeur très élevée : 999 minutes pour s'endormir", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "Les minutes pour s'endormir doivent être entre 0 et 120."}], "fields": ["wake", "fall_asleep"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

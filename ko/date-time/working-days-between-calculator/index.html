@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">영업일 기준 4일</div>
-        <div class="result-sentence" id="sentence">2026년 11월 2일부터 2026년 11월 6일까지 영업일은 5일이며, 공휴일 1개가 빠지면 ​​영업일이 4일이 됩니다.</div>
+        <div class="result-sentence" id="sentence">에서 2 November 2026 에 6 November 2026 있다 5 영업일, 그리고 1 공휴일 벗어났어 거기에는 4 근무일.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -139,14 +139,14 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">근무일: 4</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">공휴일 전 영업일 : 5일</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">공휴일 전 영업일: 5</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>시작일</td><td class="num">2026년 11월 2일</td></tr>
-            <tr><td>종료일</td><td class="num">2026년 11월 6일</td></tr>
+            <tr><td>시작일</td><td class="num">2 November 2026</td></tr>
+            <tr><td>종료일</td><td class="num">6 November 2026</td></tr>
             <tr><td>총 일수(양 끝 포함)</td><td class="num">5</td></tr>
             <tr><td>주말</td><td class="num">0</td></tr>
             <tr><td>영업일</td><td class="num">5</td></tr>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 날짜 및 시간 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "근무일 사이", "chart": "바 테이블", "tests": [{"label": "2026년 11월 2일~6일, 1일 휴무", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "1"}, "expect": "영업일 기준 4일"}, {"label": "2026년 11월 2일~6일, 무휴", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "0"}, "expect": "영업일 기준 5일"}, {"label": "2026년 11월 7일 토요일~8일 일요일, 무휴", "inputs": {"start": "2026-11-07", "end": "2026-11-08", "holidays": "0"}, "expect": "영업일 기준 0일"}, {"label": "빈 입력: 종료 날짜가 비어 있습니다.", "inputs": {"start": "2026-11-02", "end": "", "holidays": "1"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "영업일보다 휴일이 더 많음", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "9"}, "expect_state": "범위", "expect_text": "휴일은 해당 범위의 영업일보다 길 수 없습니다."}], "fields": ["시작", "끝", "휴일"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "working-days-between", "chart": "바 테이블", "tests": [{"label": "2026년 11월 2일~6일, 1일 휴무", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "1"}, "expect": "영업일 기준 4일"}, {"label": "2026년 11월 2일~6일, 무휴", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "0"}, "expect": "영업일 기준 5일"}, {"label": "2026년 11월 7일 토요일~8일 일요일, 무휴", "inputs": {"start": "2026-11-07", "end": "2026-11-08", "holidays": "0"}, "expect": "영업일 기준 0일"}, {"label": "빈 입력: 종료 날짜가 비어 있습니다.", "inputs": {"start": "2026-11-02", "end": "", "holidays": "1"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "영업일보다 휴일이 더 많음", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "9"}, "expect_state": "range", "expect_text": "휴일은 해당 범위의 영업일보다 길 수 없습니다."}], "fields": ["start", "end", "holidays"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

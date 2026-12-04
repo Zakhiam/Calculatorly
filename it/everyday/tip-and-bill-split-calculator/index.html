@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Controllato ✓</div>
         <div class="result-label">Risultato</div>
         <div class="result" id="result">23.00</div>
-        <div class="result-sentence" id="sentence">Ognuna delle 3 persone paga 23.00: il conto di 60.00 più una mancia di 9.00 (15.00%) fa 69.00 in totale, nella tua valuta.</div>
+        <div class="result-sentence" id="sentence">Ciascuno dei 3 persone pagano 23.00: il conto di 60.00 più una mancia di 9.00 (15.00%) è 69.00 in totale, nella tua valuta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -138,18 +138,18 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Ognuno paga: 23.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Ogni persona paga: 23.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Mancia: 9.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte del tuo calcolo</th><th scope="col" class="num">Valore</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Conto</td><td class="num">60.00</td></tr>
+            <tr><td>Bill</td><td class="num">60.00</td></tr>
             <tr><td>Mancia (15.00%)</td><td class="num">9.00</td></tr>
             <tr><td>Totale da pagare</td><td class="num">69.00</td></tr>
             <tr><td>Numero di persone</td><td class="num">3</td></tr>
-            <tr><td>Ognuno paga (il tuo risultato)</td><td class="num">23.00</td></tr>
+            <tr><td>Ogni persona paga (il tuo risultato)</td><td class="num">23.00</td></tr>
             <tr><td>Mancia per persona</td><td class="num">3.00</td></tr>
           </tbody>
         </table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Piano per questo strumento:</strong> una pagina soltanto, nell'hub Quotidiano, costruita dal modello condiviso senza librerie e senza server. Le voci di sicurezza che richiedono un server (accesso, database, regole per le password) sono N/D — questa è una pagina statica senza accesso e senza dati memorizzati.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Conto di 60, mancia del 15%, 3 persone", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Conto di 100, mancia del 20%, 4 persone", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Conto di 45, nessuna mancia, 1 persona", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Dato vuoto: la casella del conto lasciata vuota", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "vuoto", "expect_text": "Stato: vuoto"}, {"label": "Zero persone: conto di 60, mancia 15%, 0 persone", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "non valido", "expect_text": "Le persone non possono essere zero, nessun risultato"}], "fields": ["conto", "mancia", "persone"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Conto di 60, mancia del 15%, 3 persone", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Conto di 100, mancia del 20%, 4 persone", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Conto di 45, nessuna mancia, 1 persona", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Dato vuoto: la casella del conto lasciata vuota", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "empty", "expect_text": "Stato: vuoto"}, {"label": "Zero persone: conto di 60, mancia 15%, 0 persone", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "Le persone non possono essere zero, nessun risultato"}], "fields": ["bill", "tip", "people"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

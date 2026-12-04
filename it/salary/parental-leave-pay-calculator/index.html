@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Controllato ✓</div>
         <div class="result-label">Risultato</div>
         <div class="result" id="result">$13,846.15</div>
-        <div class="result-sentence" id="sentence">La retribuzione settimanale $1,153.85 per 12.00 settimane al 100.00% dà $13,846.15 per il congedo.</div>
+        <div class="result-sentence" id="sentence">Retribuzione settimanale $1,153.85 per 12.00 settimane a 100.00% dà $13,846.15 per il congedo.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -148,7 +148,7 @@
             <tr><td>Stipendio annuale</td><td class="num">$60,000.00</td></tr>
             <tr><td>Retribuzione settimanale</td><td class="num">$1,153.85</td></tr>
             <tr><td>Settimane di congedo</td><td class="num">12.00</td></tr>
-            <tr><td>Aliquota di retribuzione</td><td class="num">100.00%</td></tr>
+            <tr><td>Tariffa di retribuzione</td><td class="num">100.00%</td></tr>
             <tr><td>Retribuzione totale del congedo (il tuo risultato)</td><td class="num">$13,846.15</td></tr>
           </tbody>
         </table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Piano per questo strumento:</strong> una pagina soltanto, nell'hub Stipendio e imposte, costruita dal modello condiviso senza librerie e senza server. Le voci di sicurezza che richiedono un server (accesso, database, regole per le password) sono N/D — questa è una pagina statica senza accesso e senza dati memorizzati.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "bar-table", "tests": [{"label": "Stipendio di $60,000, 12 settimane al 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "Stipendio di $52,000, 10 settimane al 50%", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "Stipendio di $78,000, 26 settimane all'80%", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "Dato vuoto: settimane lasciate vuote", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "vuoto", "expect_text": "Messaggio di richiesta, nessun risultato, nessun NaN"}, {"label": "Aliquota di retribuzione oltre il 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "intervallo", "expect_text": "L'aliquota di retribuzione non può essere più del 100%."}], "fields": ["stipendio", "settimane", "pay_rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "bar-table", "tests": [{"label": "Stipendio di $60,000, 12 settimane al 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "Stipendio di $52,000, 10 settimane al 50%", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "Stipendio di $78,000, 26 settimane all'80%", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "Dato vuoto: settimane lasciate vuote", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "empty", "expect_text": "Messaggio di richiesta, nessun risultato, nessun NaN"}, {"label": "Aliquota di retribuzione oltre il 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "range", "expect_text": "L'aliquota di retribuzione non può essere più del 100%."}], "fields": ["salary", "weeks", "pay_rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

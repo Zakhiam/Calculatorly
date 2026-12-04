@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">$60.00 por hora</div>
-        <div class="result-sentence" id="sentence">Para cubrir $72,000.00 en 1,200.00 horas facturables, cobra $60.00 la hora.</div>
+        <div class="result-sentence" id="sentence">Para cubrir $72,000.00 durante 1,200.00 horas facturables, cobra $60.00 la hora.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,20 +133,20 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tu resultado, dibujado</h2>
       <p>Esta barra y esta tabla se dibujan a partir de los números que escribiste arriba. Cambia un número y cambian con él.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra que muestra los ingresos objetivo del total anual a cubrir">
+      <div class="bar" role="img" id="bar" aria-label="Barra que muestra los ingresos objetivo sobre el total anual a cubrir">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Ingreso objetivo: $60,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Costes de negocio: $12,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Ingresos objetivo: $60,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Costes del negocio: $12,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte de tu suma</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Ingreso anual objetivo</td><td class="num">$60,000.00</td></tr>
-            <tr><td>Costes de negocio anuales</td><td class="num">$12,000.00</td></tr>
+            <tr><td>Ingresos anuales objetivo</td><td class="num">$60,000.00</td></tr>
+            <tr><td>Costes anuales del negocio</td><td class="num">$12,000.00</td></tr>
             <tr><td>Total anual a cubrir</td><td class="num">$72,000.00</td></tr>
             <tr><td>Horas facturables</td><td class="num">1,200.00</td></tr>
             <tr><td>Tarifa por hora (tu resultado)</td><td class="num">$60.00 por hora</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de salario e impuestos, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "$60,000 de ingresos, $12,000 de costes, 1,200 horas", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 por hora"}, {"label": "$80,000 de ingresos, $10,000 de costes, 1,500 horas", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 por hora"}, {"label": "$50,000 de ingresos, $5,000 de costes, 1,000 horas", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 por hora"}, {"label": "Entrada vacía: horas facturables en blanco", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "vacío", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Cero horas facturables", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "zero", "expect_text": "No se puede dividir entre cero."}], "fields": ["salary", "costes", "horas"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "$60,000 de ingresos, $12,000 de costes, 1,200 horas", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 por hora"}, {"label": "$80,000 de ingresos, $10,000 de costes, 1,500 horas", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 por hora"}, {"label": "$50,000 de ingresos, $5,000 de costes, 1,000 horas", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 por hora"}, {"label": "Entrada vacía: horas facturables en blanco", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "empty", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Cero horas facturables", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "zero", "expect_text": "No se puede dividir entre cero."}], "fields": ["salary", "costs", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

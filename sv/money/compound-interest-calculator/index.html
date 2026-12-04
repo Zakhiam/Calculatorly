@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">1,647.01</div>
-        <div class="result-sentence" id="sentence">1,000.00 växer till 1,647.01 på 10 år till 5.00 % per år, med ränta-på-ränta 12 gånger om året, i din egen valuta.</div>
+        <div class="result-sentence" id="sentence">1,000.00 växer till 1,647.01 i 10 år vid 5.00 % om året, sammansatt 12 gånger om året, i din egen valuta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,12 +137,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ditt resultat, ritat</h2>
       <p>Den här stapeln och tabellen ritas från talen du skrev in ovan. Ändra ett tal så ändras de med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Stapel som visar intjänad ränta 647.01 av det framtida värdet 1,647.01">
+      <div class="bar" role="img" id="bar" aria-label="Stapel som visar ränta som tjänats 647.01 av det framtida värdet 1,647.01">
         <div class="seg-a" style="width:39.28%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Ränta intjänad: 647.01</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Ränta tjänad: 647.01</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Startbelopp: 1,000.00</span></span>
       </div>
       <div class="table-scroll">
@@ -150,9 +150,9 @@
           <thead><tr><th scope="col">Del av din summa</th><th scope="col" class="num">Värde</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Startbelopp</td><td class="num">1,000.00</td></tr>
-            <tr><td>Ränta intjänad</td><td class="num">647.01</td></tr>
+            <tr><td>Ränta tjänad</td><td class="num">647.01</td></tr>
             <tr><td>Framtida värde (ditt resultat)</td><td class="num">1,647.01</td></tr>
-            <tr><td>Effektiv årsränta</td><td class="num">5.12%</td></tr>
+            <tr><td>Effektiv årlig sats</td><td class="num">5.12%</td></tr>
           </tbody>
         </table>
       </div>
@@ -194,6 +194,9 @@
         <li><a href="/sv/money/simple-interest-calculator/">Kalkylator för enkel ränta<span class="d">Räkna ut enkel ränta på en summa över tid.</span><span class="u mono">calculatorly.online/money/simple-interest-calculator/</span></a></li>
         <li><a href="/sv/money/savings-goal-calculator/">Sparkalkylator<span class="d">Räkna ut hur mycket du ska spara varje månad för att nå ett mål.</span><span class="u mono">calculatorly.online/money/savings-goal-calculator/</span></a></li>
         <li><a href="/sv/money/retirement-calculator/">Pensionskalkylator<span class="d">Räkna ut hur mycket dina pensionssparande kan vara värda.</span><span class="u mono">calculatorly.online/money/retirement-calculator/</span></a></li>
+<li><a href="/sv/money/iul-compound-interest-calculator/">IUL Ränta-på-ränta-kalkylator<span class="d">Illustrera indexkreditering med ett tak, ett golv och en deltagandegrad.</span><span class="u mono">calculatorly.online/money/iul-compound-interest-calculator/</span></a></li>
+        <li><a href="/sv/money/reverse-compound-interest-calculator/">Omvänd Ränta-på-ränta-kalkylator<span class="d">Lös för startbeloppet, räntan eller tiden ett mål behöver.</span><span class="u mono">calculatorly.online/money/reverse-compound-interest-calculator/</span></a></li>
+        <li><a href="/sv/money/compound-interest-with-withdrawals-calculator/">Ränta-på-ränta-kalkylator med Uttag<span class="d">Tillväxt medan du tar ut pengar varje period.</span><span class="u mono">calculatorly.online/money/compound-interest-with-withdrawals-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -234,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i pengahubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-table", "tests": [{"label": "1,000 till 5 % i 10 år, med månatlig ränta-på-ränta", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "5,000 till 4 % i 20 år, med årlig ränta-på-ränta", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Noll ränta: 2,000 till 0 % i 5 år förblir 2,000", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Tom inmatning: rutan för startbelopp lämnas tom", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "tom", "expect_text": "Delstat: tom"}, {"label": "Mycket stort värde: 999,999,999,999 till 5 % i 10 år, månadsvis", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["principal", "rate", "years", "times"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-table", "tests": [{"label": "1,000 till 5 % i 10 år, med månatlig ränta-på-ränta", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "5,000 till 4 % i 20 år, med årlig ränta-på-ränta", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Noll ränta: 2,000 till 0 % i 5 år förblir 2,000", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Tom inmatning: rutan för startbelopp lämnas tom", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "empty", "expect_text": "Delstat: tom"}, {"label": "Mycket stort värde: 999,999,999,999 till 5 % i 10 år, månadsvis", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["principal", "rate", "years", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

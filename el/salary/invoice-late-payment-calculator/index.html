@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ελέγχθηκε ✓</div>
         <div class="result-label">Αποτέλεσμα</div>
         <div class="result" id="result">$32.88</div>
-        <div class="result-sentence" id="sentence">$5,000.00 Τιμολόγιο σε 8.00% τον χρόνο, πληρωμένος 30 ημέρες καθυστερημένα, owes $32.88 σε τόκος.</div>
+        <div class="result-sentence" id="sentence">A $5,000.00 τιμολόγιο σε 8.00% τον χρόνο, πληρωμένος 30 ημέρες καθυστερημένα, owes $32.88 σε τόκος.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο μισθός και φόρος κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 Σε 8%, 30 ημέρες καθυστερημένα", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 Σε 10%, 90 ημέρες καθυστερημένα", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Πληρωμένος στο πιθανή ημερομηνία τοκετού: όχι τόκος", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Κενός είσοδος: ποσό που απομένει κενό", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "Κενός", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Πληρωμένος πριν από πιθανή ημερομηνία τοκετού", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "Εύρος", "expect_text": "Η δόση ημερομηνία είναι πριν από πιθανή ημερομηνία τοκετού, έτσι όχι καθυστερημένα τόκος είναι οφειλόμενο."}], "fields": ["Ποσό", "Επιτόκιο", "due", "Πληρωμένος"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 Σε 8%, 30 ημέρες καθυστερημένα", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 Σε 10%, 90 ημέρες καθυστερημένα", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Πληρωμένος στο πιθανή ημερομηνία τοκετού: όχι τόκος", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Κενός είσοδος: ποσό που απομένει κενό", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Πληρωμένος πριν από πιθανή ημερομηνία τοκετού", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "Η δόση ημερομηνία είναι πριν από πιθανή ημερομηνία τοκετού, έτσι όχι καθυστερημένα τόκος είναι οφειλόμενο."}], "fields": ["amount", "rate", "due", "paid"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

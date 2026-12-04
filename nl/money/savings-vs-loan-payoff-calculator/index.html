@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">De lening aflossen wint met $383.77</div>
-        <div class="result-sentence" id="sentence">Over 12 maanden bespaart het aflossen van de lening $495.00 aan rente en levert sparen $111.23 aan rente op.</div>
+        <div class="result-sentence" id="sentence">Meer dan 12 maanden, het aflossen van de lening bespaart $495.00 aan rente en sparen levert op $111.23 aan rente.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk die de winnende keuze uit de twee winsten weergeeft">
+      <div class="bar" role="img" id="bar" aria-label="Balk met de winnende keuze van de twee winsten">
         <div class="seg-a" style="width:81.65%"></div>
         <div class="seg-b"></div>
       </div>
@@ -149,9 +149,9 @@
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Maandelijks bedrag</td><td class="num">$500.00</td></tr>
-            <tr><td>Maanden vergeleken</td><td class="num">12</td></tr>
-            <tr><td>Leningrente bespaard</td><td class="num">$495.00</td></tr>
+            <tr><td>Maandbedrag</td><td class="num">$500.00</td></tr>
+            <tr><td>Vergeleken maanden</td><td class="num">12</td></tr>
+            <tr><td>Bespaarde leningrente</td><td class="num">$495.00</td></tr>
             <tr><td>Verdiende spaarrente</td><td class="num">$111.23</td></tr>
             <tr><td>Winnaar (uw resultaat)</td><td class="num">De lening aflossen wint met $383.77</td></tr>
           </tbody>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Geld, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "savings-vs-loan-payoff", "chart": "bar-tafel", "tests": [{"label": "$500 per maand, lening 18%, spaargeld 4%, 12 maanden", "inputs": {"amount": "500", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "De lening aflossen wint met $383.77"}, {"label": "$500 per maand, lening 5%, spaargeld 4%, 12 maanden", "inputs": {"amount": "500", "loan_rate": "5", "savings_rate": "4", "months": "12"}, "expect": "De lening aflossen wint met $26.27"}, {"label": "$500 per maand, lening 3%, spaargeld 5%, 12 maanden", "inputs": {"amount": "500", "loan_rate": "3", "savings_rate": "5", "months": "12"}, "expect": "Sparen wint met $56.93"}, {"label": "Lege invoer: maandbedrag blanco gelaten", "inputs": {"amount": "", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer grote waarde: $999,999,999,999 per maand", "inputs": {"amount": "999999999999", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "De lening aflossen wint met $767,537,124,062.05"}], "fields": ["bedrag", "lening_rente", "savings_rate", "maanden"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "savings-vs-loan-payoff", "chart": "bar-tafel", "tests": [{"label": "$500 per maand, lening 18%, spaargeld 4%, 12 maanden", "inputs": {"amount": "500", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "De lening aflossen wint met $383.77"}, {"label": "$500 per maand, lening 5%, spaargeld 4%, 12 maanden", "inputs": {"amount": "500", "loan_rate": "5", "savings_rate": "4", "months": "12"}, "expect": "De lening aflossen wint met $26.27"}, {"label": "$500 per maand, lening 3%, spaargeld 5%, 12 maanden", "inputs": {"amount": "500", "loan_rate": "3", "savings_rate": "5", "months": "12"}, "expect": "Sparen wint met $56.93"}, {"label": "Lege invoer: maandbedrag blanco gelaten", "inputs": {"amount": "", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer grote waarde: $999,999,999,999 per maand", "inputs": {"amount": "999999999999", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "De lening aflossen wint met $767,537,124,062.05"}], "fields": ["amount", "loan_rate", "savings_rate", "months"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">A$3,200.00</div>
-        <div class="result-sentence" id="sentence">A$10,000.00 کو قربان کرنے سے ٹیکس میں A$3,200.00 کی بچت ہوتی ہے۔ گھر لے جانے کی تنخواہ A$70,680.00 پر آتی ہے اور A$8,500.00 سپر میں جاتی ہے۔</div>
+        <div class="result-sentence" id="sentence">قربانی دینا A$10,000.00 بچاتا ہے A$3,200.00 ٹیکس میں؛ خالص تنخواہ گر کر A$70,680.00 اور A$8,500.00 سپر میں جاتا ہے.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,13 +134,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>آپ کا نتیجہ، خاکے میں</h2>
       <p>یہ بار اور ٹیبل آپ کے اوپر ٹائپ کردہ نمبروں سے تیار کیے گئے ہیں۔ ایک نمبر تبدیل کریں اور وہ اس کے ساتھ بدل جاتے ہیں۔</p>
-      <div class="bar" role="img" id="bar" aria-label="قربانی کی رقم میں سے بچائے گئے ٹیکس کو ظاہر کرنے والا بار">
+      <div class="bar" role="img" id="bar" aria-label="قربان کی گئی رقم میں سے بچائے گئے ٹیکس کو ظاہر کرنے والا بار">
         <div class="seg-a" style="width:32%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">ٹیکس بچایا گیا: A$3,200.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">قُربانی: A$10,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">ٹیکس بچایا: A$3,200.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">قربانی: A$10,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -150,7 +150,7 @@
             <tr><td>قربانی کے بعد ٹیکس</td><td class="num">A$19,320.00</td></tr>
             <tr><td>ٹیکس بچ گیا (آپ کا نتیجہ)</td><td class="num">A$3,200.00</td></tr>
             <tr><td>ٹیک ہوم ادائیگی سے پہلے</td><td class="num">A$77,480.00</td></tr>
-            <tr><td>گھر لے جانے کے بعد تنخواہ</td><td class="num">A$70,680.00</td></tr>
+            <tr><td>خالص تنخواہ بعد</td><td class="num">A$70,680.00</td></tr>
             <tr><td>رقم سپر میں (15% فنڈ ٹیکس کے بعد)</td><td class="num">A$8,500.00</td></tr>
           </tbody>
         </table>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، تنخواہ اور ٹیکس کے مرکز میں، مشترکہ ٹیمپلیٹ سے بنایا گیا ہے جس میں کوئی لائبریری اور کوئی سرور نہیں ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "تنخواہ-قربانی", "chart": "بار ٹیبل", "tests": [{"label": "A$100,000 تنخواہ، A$10,000 قربان", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "A$60,000 تنخواہ، A$5,000 قربان", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "A$45,000 تنخواہ، A$5,000 قربان", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "خالی ان پٹ: قربانی کو خالی چھوڑ دیا گیا۔", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "خالی", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑی قیمت: A$999,999,999,999 تنخواہ", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["تنخواہ", "قربانی"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-au", "chart": "بار ٹیبل", "tests": [{"label": "A$100,000 تنخواہ، A$10,000 قربان", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "A$60,000 تنخواہ، A$5,000 قربان", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "A$45,000 تنخواہ، A$5,000 قربان", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "خالی ان پٹ: قربانی کو خالی چھوڑ دیا گیا۔", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "empty", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑی قیمت: A$999,999,999,999 تنخواہ", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

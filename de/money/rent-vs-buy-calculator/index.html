@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">Mieten ist um $34,604.63 günstiger</div>
-        <div class="result-sentence" id="sentence">Kaufen kostet über 10 Jahre $214,604.63; Mieten kostet $180,000.00. Die beiden Summen treffen sich nach etwa 23.63 Jahren.</div>
+        <div class="result-sentence" id="sentence">Kaufkosten $214,604.63 über 10 Jahre; Mieten kostet $180,000.00. Die beiden Summen treffen sich nach etwa 23.63 Jahre.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die günstigere Summe $180,000.00 im Vergleich zur teuersten Summe $214,604.63">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die günstigere Summe $180,000.00 gegenüber der teuersten Summe $214,604.63">
         <div class="seg-a" style="width:83.88%"></div>
         <div class="seg-b"></div>
       </div>
@@ -153,10 +153,10 @@
         <table>
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Monatliche Hypothekenzahlung (30 Jahre Laufzeit)</td><td class="num">$1,288.37</td></tr>
+            <tr><td>Monatliche Hypothekenrate (30 Jahre Laufzeit)</td><td class="num">$1,288.37</td></tr>
             <tr><td>Gesamtkosten des Kaufs über 10 Jahre</td><td class="num">$214,604.63</td></tr>
             <tr><td>Gesamtkosten der Miete über 10 Jahre</td><td class="num">$180,000.00</td></tr>
-            <tr><td>Differenz</td><td class="num">$34,604.63</td></tr>
+            <tr><td>Difference</td><td class="num">$34,604.63</td></tr>
             <tr><td>Break-even-Jahr</td><td class="num">Etwa 23.63 Jahre</td></tr>
           </tbody>
         </table>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Geld“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "Balken", "tests": [{"label": "Miete $1,500, Haus $300,000, Anzahlung $60,000, 5 %, 10 Jahre", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "Mieten ist um $34,604.63 günstiger"}, {"label": "Miete $2,500, Haus $200,000, Anzahlung $40,000, 4 %, 20 Jahre", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "Kaufen ist um $376,672.53 günstiger"}, {"label": "Miete $1,200, Haus $150,000, Anzahlung $30,000, 6 %, 5 Jahre", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "Mieten ist um $1,167.64 günstiger"}, {"label": "Leere Eingabe: das Miet-Feld leer gelassen", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr große Werte: Miete $50,000, Haus $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "Mieten ist um $71,528,875,809.17 günstiger"}], "fields": ["rent", "price", "deposit", "rate", "Jahre"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "Balken", "tests": [{"label": "Miete $1,500, Haus $300,000, Anzahlung $60,000, 5 %, 10 Jahre", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "Mieten ist um $34,604.63 günstiger"}, {"label": "Miete $2,500, Haus $200,000, Anzahlung $40,000, 4 %, 20 Jahre", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "Kaufen ist um $376,672.53 günstiger"}, {"label": "Miete $1,200, Haus $150,000, Anzahlung $30,000, 6 %, 5 Jahre", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "Mieten ist um $1,167.64 günstiger"}, {"label": "Leere Eingabe: das Miet-Feld leer gelassen", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr große Werte: Miete $50,000, Haus $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "Mieten ist um $71,528,875,809.17 günstiger"}], "fields": ["rent", "price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

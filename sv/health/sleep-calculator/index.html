@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">23:15</div>
-        <div class="result-sentence" id="sentence">För att vakna 07:00 efter 5 sömncykler på 90 minuter, gå och lägg dig 23:15. För 6 cykler gå och lägg dig 21:45, och för 4 cykler 00:45.</div>
+        <div class="result-sentence" id="sentence">För att vakna 07:00 efter 5 sömncykler på 90 minuter, gå och lägg dig 23:15. För 6 cykler, gå och lägg dig 21:45, och för 4 cykler vid 00:45.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,8 +134,8 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Bästa läggtid (5 cykler, 7.5 timmar): 23:15</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">6 cykler (9 timmar): 21:45 | 4 cykler (6 timmar): 00:45</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Bästa läggdags (5 cykler, 7.5 timmar): 23:15</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">6 cykler (9 timmar): 21:45  |  4 cykler (6 timmar): 00:45</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -143,9 +143,9 @@
           <tbody id="break-body">
             <tr><td>Väckningstid</td><td class="num">07:00</td></tr>
             <tr><td>Minuter att somna</td><td class="num">15</td></tr>
-            <tr><td>Läggtid för 6 cykler (9 timmar)</td><td class="num">21:45</td></tr>
-            <tr><td>Läggtid för 5 cykler (7.5 timmar, ditt resultat)</td><td class="num">23:15</td></tr>
-            <tr><td>Läggtid för 4 cykler (6 timmar)</td><td class="num">00:45</td></tr>
+            <tr><td>Läggdags för 6 cykler (9 timmar)</td><td class="num">21:45</td></tr>
+            <tr><td>Läggdags för 5 cykler (7.5 timmar, ditt resultat)</td><td class="num">23:15</td></tr>
+            <tr><td>Läggdags för 4 cykler (6 timmar)</td><td class="num">00:45</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i hälso- och träningshubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "Vakna 07:00, 15 minuter att somna", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Vakna 06:00, 30 minuter att somna", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Vakna 08:30, ingen tid att somna", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Tom inmatning: väckningstiden lämnas tom", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stort värde: 999 minuter att somna", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "Minuter att somna måste vara mellan 0 och 120."}], "fields": ["wake", "fall_asleep"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "Vakna 07:00, 15 minuter att somna", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Vakna 06:00, 30 minuter att somna", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Vakna 08:30, ingen tid att somna", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Tom inmatning: väckningstiden lämnas tom", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "empty", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stort värde: 999 minuter att somna", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "Minuter att somna måste vara mellan 0 och 120."}], "fields": ["wake", "fall_asleep"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

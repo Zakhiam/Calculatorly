@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">$60.00 לשעה</div>
-        <div class="result-sentence" id="sentence">כדי לכסות $72,000.00 על פני 1,200.00 שעות חיוב, גבו $60.00 לשעה.</div>
+        <div class="result-sentence" id="sentence">כדי לכסות $72,000.00 על פני 1,200.00 שעות לחיוב, חייבו $60.00 לשעה.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את יעד ההכנסה מתוך הסכום השנתי לכיסוי">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את הכנסת היעד מתוך הסכום השנתי לכיסוי">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">הכנסה יעד: $60,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">עלויות העסק: $12,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">הכנסת יעד: $60,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">עלויות עסק: $12,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>יעד הכנסה שנתית</td><td class="num">$60,000.00</td></tr>
+            <tr><td>הכנסה שנתית יעד</td><td class="num">$60,000.00</td></tr>
             <tr><td>עלויות עסק שנתיות</td><td class="num">$12,000.00</td></tr>
             <tr><td>סכום שנתי לכיסוי</td><td class="num">$72,000.00</td></tr>
-            <tr><td>שעות ניתנות לחיוב</td><td class="num">1,200.00</td></tr>
-            <tr><td>תעריף לשעה (התוצאה שלך)</td><td class="num">$60.00 לשעה</td></tr>
+            <tr><td>שעות לחיוב</td><td class="num">1,200.00</td></tr>
+            <tr><td>שיעור שעתי (התוצאה שלכם)</td><td class="num">$60.00 לשעה</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז השכר והמס, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "שיעור עצמאי", "chart": "בר-שולחן", "tests": [{"label": "הכנסה של $60,000 עלויות של $12,000 1,200 שעות", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 לשעה"}, {"label": "הכנסה של $80,000 עלויות של $10,000 1,500 שעות", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 לשעה"}, {"label": "הכנסה של $50,000 עלויות של $5,000 1,000 שעות", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 לשעה"}, {"label": "קלט ריק: שעות הניתנות לחיוב נותרו ריקות", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "ריק", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "אפס שעות לחיוב", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "אפס", "expect_text": "לא ניתן לחלק באפס."}], "fields": ["משכורת", "עלויות", "שעות"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "בר-שולחן", "tests": [{"label": "הכנסה של $60,000 עלויות של $12,000 1,200 שעות", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 לשעה"}, {"label": "הכנסה של $80,000 עלויות של $10,000 1,500 שעות", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 לשעה"}, {"label": "הכנסה של $50,000 עלויות של $5,000 1,000 שעות", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 לשעה"}, {"label": "קלט ריק: שעות הניתנות לחיוב נותרו ריקות", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "empty", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "אפס שעות לחיוב", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "zero", "expect_text": "לא ניתן לחלק באפס."}], "fields": ["salary", "costs", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

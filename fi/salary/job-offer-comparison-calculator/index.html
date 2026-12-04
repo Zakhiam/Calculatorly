@@ -105,7 +105,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">Tarjous B on parempi $3,000.00:lla</div>
-        <div class="result-sentence" id="sentence">Tarjous A on arvoltaan $68,000.00 vuodessa ja tarjous B on arvoltaan $71,000.00 vuodessa.</div>
+        <div class="result-sentence" id="sentence">Tarjous A on arvoltaan $68,000.00 vuodessa ja Tarjous B on arvoltaan $71,000.00 vuodessa.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -150,8 +150,8 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Tarjous A yhteensä: $68,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Tarjous B yhteensä: $71,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Tarjous A kokonaissumma: $68,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Tarjous B kokonaissumma: $71,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -159,11 +159,11 @@
           <tbody id="break-body">
             <tr><td>Tarjous A: palkka</td><td class="num">$60,000.00</td></tr>
             <tr><td>Tarjous A: bonus + edut</td><td class="num">$8,000.00</td></tr>
-            <tr><td>Tarjous A yhteensä (tuloksesi)</td><td class="num">$68,000.00</td></tr>
+            <tr><td>Tarjous A kokonaissumma (tuloksesi)</td><td class="num">$68,000.00</td></tr>
             <tr><td>Tarjous B: palkka</td><td class="num">$58,000.00</td></tr>
             <tr><td>Tarjous B: bonus + edut</td><td class="num">$13,000.00</td></tr>
-            <tr><td>Tarjous B yhteensä</td><td class="num">$71,000.00</td></tr>
-            <tr><td>Ero</td><td class="num">$3,000.00</td></tr>
+            <tr><td>Tarjous B kokonaissumma</td><td class="num">$71,000.00</td></tr>
+            <tr><td>Difference</td><td class="num">$3,000.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -245,7 +245,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Palkka ja vero -keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "job-offer-comparison", "chart": "bar-table", "tests": [{"label": "Tarjous A $68,000 tarjousta B $71,000 vastaan", "inputs": {"a_salary": "60000", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect": "Tarjous B on parempi $3,000.00:lla"}, {"label": "Tarjous A voittaa: $70,000 $60,000 vastaan", "inputs": {"a_salary": "70000", "a_bonus": "0", "a_benefits": "0", "b_salary": "60000", "b_bonus": "0", "b_benefits": "0"}, "expect": "Tarjous A on parempi $10,000.00:lla"}, {"label": "Molemmat tarjoukset yhtä suuret $50,000", "inputs": {"a_salary": "50000", "a_bonus": "0", "a_benefits": "0", "b_salary": "45000", "b_bonus": "5000", "b_benefits": "0"}, "expect": "Molemmat tarjoukset ovat yhtä suuret: $50,000.00 kumpikin."}, {"label": "Tyhjä syöte: Tarjouksen A palkka jätetty tyhjäksi", "inputs": {"a_salary": "", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect_state": "tyhjä", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Erittäin suuri arvo: molemmat tarjoukset lähellä yhtä biljoonaa", "inputs": {"a_salary": "999999999999", "a_bonus": "0", "a_benefits": "0", "b_salary": "999999999998", "b_bonus": "0", "b_benefits": "0"}, "expect": "Tarjous A on parempi $1.00:lla"}], "fields": ["a_salary", "a_bonus", "a_benefits", "b_salary", "b_bonus", "b_benefits"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "job-offer-comparison", "chart": "bar-table", "tests": [{"label": "Tarjous A $68,000 tarjousta B $71,000 vastaan", "inputs": {"a_salary": "60000", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect": "Tarjous B on parempi $3,000.00:lla"}, {"label": "Tarjous A voittaa: $70,000 $60,000 vastaan", "inputs": {"a_salary": "70000", "a_bonus": "0", "a_benefits": "0", "b_salary": "60000", "b_bonus": "0", "b_benefits": "0"}, "expect": "Tarjous A on parempi $10,000.00:lla"}, {"label": "Molemmat tarjoukset yhtä suuret $50,000", "inputs": {"a_salary": "50000", "a_bonus": "0", "a_benefits": "0", "b_salary": "45000", "b_bonus": "5000", "b_benefits": "0"}, "expect": "Molemmat tarjoukset ovat yhtä suuret: $50,000.00 kukin."}, {"label": "Tyhjä syöte: Tarjouksen A palkka jätetty tyhjäksi", "inputs": {"a_salary": "", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect_state": "empty", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Erittäin suuri arvo: molemmat tarjoukset lähellä yhtä biljoonaa", "inputs": {"a_salary": "999999999999", "a_bonus": "0", "a_benefits": "0", "b_salary": "999999999998", "b_bonus": "0", "b_benefits": "0"}, "expect": "Tarjous A on parempi $1.00:lla"}], "fields": ["a_salary", "a_bonus", "a_benefits", "b_salary", "b_bonus", "b_benefits"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">8 saat 15 dakika</div>
-        <div class="result-sentence" id="sentence">09:30 ile 17:45 arasındaki süre 8 saat 15 dakikadır. 09:30 artı 2 saat 30 dakika 12:00 olur.</div>
+        <div class="result-sentence" id="sentence">Aradaki süre: 09:30 ve 17:45 8 saat 15 dakika. 09:30 artı 2 saat 30 dakika 12:00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,19 +141,19 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: tam bir günden 8 saat 15 dakika">
+      <div class="bar" role="img" id="bar" aria-label="Gösteren çubuk: 8 saat 15 dakika tam bir günden">
         <div class="seg-a" style="width:34.38%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">İki saat arasındaki süre: 8 saat 15 dakika</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">İki saat arası süre: 8 saat 15 dakika</span></span>
         <span><span class="swatch b"></span><span id="legend-b">09:30 artı 2 saat 30 dakika: 12:00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>İki saat arasındaki süre (sonucunuz)</td><td class="num">8 saat 15 dakika</td></tr>
+            <tr><td>İki saat arası süre (sonucunuz)</td><td class="num">8 saat 15 dakika</td></tr>
             <tr><td>09:30 artı 2 saat 30 dakika</td><td class="num">12:00</td></tr>
             <tr><td>09:30 eksi 2 saat 30 dakika</td><td class="num">07:00</td></tr>
           </tbody>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Tarih ve Saat merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "süre", "chart": "bar-table", "tests": [{"label": "09:30 ile 17:45 arasındaki süre", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "ekle"}, "expect": "8 saat 15 dakika"}, {"label": "Gece vardiyası: 22:00 ile 06:30 arası süre", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "ekle"}, "expect": "8 saat 30 dakika"}, {"label": "Aynı saat iki kez: 12:00 ile 12:00 arası", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "çıkar"}, "expect": "0 saat 0 dakika"}, {"label": "Boş girdi: başlangıç saati kutusu boş bırakıldı", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "ekle"}, "expect_state": "boş", "expect_text": "Eyalet: boş"}, {"label": "Aralık dışı: eklenecek 75 dakika", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "ekle"}, "expect_state": "geçersiz", "expect_text": "59'un üzerinde dakika, sonuç yok"}], "fields": ["başlangıç", "son", "hours", "dakika", "yön"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "09:30 ile 17:45 arasındaki süre", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect": "8 saat 15 dakika"}, {"label": "Gece vardiyası: 22:00 ile 06:30 arası süre", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "add"}, "expect": "8 saat 30 dakika"}, {"label": "Aynı saat iki kez: 12:00 ile 12:00 arası", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 saat 0 dakika"}, {"label": "Boş girdi: başlangıç saati kutusu boş bırakıldı", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect_state": "empty", "expect_text": "Eyalet: boş"}, {"label": "Aralık dışı: eklenecek 75 dakika", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "add"}, "expect_state": "invalid", "expect_text": "59'un üzerinde dakika, sonuç yok"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

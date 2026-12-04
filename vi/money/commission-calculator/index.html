@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">$500.00</div>
-        <div class="result-sentence" id="sentence">Doanh số $5,000.00 ở mức hoa hồng 10.00% kiếm được $500.00 hoa hồng.</div>
+        <div class="result-sentence" id="sentence">Doanh số $5,000.00 ở mức hoa hồng 10.00% kiếm $500.00 hoa hồng.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị hoa hồng dưới dạng tỷ lệ doanh số">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị hoa hồng tính theo phần của doanh số">
         <div class="seg-a" style="width:10%"></div>
         <div class="seg-b"></div>
       </div>
@@ -142,9 +142,9 @@
           <thead><tr><th scope="col">Phần của phép tính của bạn</th><th scope="col" class="num">Giá trị</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Tổng doanh số</td><td class="num">$5,000.00</td></tr>
-            <tr><td>Tỷ lệ hoa hồng</td><td class="num">10.00%</td></tr>
-            <tr><td>Hoa hồng đã kiếm được</td><td class="num">$500.00</td></tr>
-            <tr><td>Hoa hồng trên mỗi $1,000 doanh số</td><td class="num">$100.00</td></tr>
+            <tr><td>Mức hoa hồng</td><td class="num">10.00%</td></tr>
+            <tr><td>Hoa hồng kiếm được</td><td class="num">$500.00</td></tr>
+            <tr><td>Hoa hồng mỗi $1,000 doanh số</td><td class="num">$100.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -225,7 +225,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Tiền bạc, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "hoa hồng", "chart": "hoa hồng", "tests": [{"label": "Doanh số $5,000.00 ở mức 10%", "inputs": {"s": "5000", "r": "10"}, "expect": "$500.00"}, {"label": "Doanh số $12,500.00 ở mức 8%", "inputs": {"s": "12500", "r": "8"}, "expect": "$1,000.00"}, {"label": "Kiểm tra doanh số bằng 0: $0.00 ở mức 15%", "inputs": {"s": "0", "r": "15"}, "expect": "$0.00"}, {"label": "Kiểm tra làm tròn: doanh số $9,999.99 ở mức 7.5%", "inputs": {"s": "9999.99", "r": "7.5"}, "expect": "$750.00"}, {"label": "Nhập trống: ô doanh số bị bỏ trống", "inputs": {"s": "", "r": "10"}, "expect_state": "trống", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}], "fields": ["s", "r"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "commission", "chart": "hoa hồng", "tests": [{"label": "Doanh số $5,000.00 ở mức 10%", "inputs": {"s": "5000", "r": "10"}, "expect": "$500.00"}, {"label": "Doanh số $12,500.00 ở mức 8%", "inputs": {"s": "12500", "r": "8"}, "expect": "$1,000.00"}, {"label": "Kiểm tra doanh số bằng 0: $0.00 ở mức 15%", "inputs": {"s": "0", "r": "15"}, "expect": "$0.00"}, {"label": "Kiểm tra làm tròn: doanh số $9,999.99 ở mức 7.5%", "inputs": {"s": "9999.99", "r": "7.5"}, "expect": "$750.00"}, {"label": "Nhập trống: ô doanh số bị bỏ trống", "inputs": {"s": "", "r": "10"}, "expect_state": "empty", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}], "fields": ["s", "r"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

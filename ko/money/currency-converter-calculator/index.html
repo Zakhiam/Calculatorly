@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">127.00</div>
-        <div class="result-sentence" id="sentence">100.00을 1.27로 계산하면 127.00으로 변환됩니다. 이 사이트는 실시간 요금을 가져오지 않습니다. 요금은 귀하가 입력한 요금입니다.</div>
+        <div class="result-sentence" id="sentence">100.00 비율로 1.27 로 변환 127.00. This site does not fetch live rates — the rate is the one you typed.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,13 +129,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="변환된 금액 127.00에 대한 금액 100.00을 표시하는 막대">
+      <div class="bar" role="img" id="bar" aria-label="금액을 표시하는 막대 100.00 환산금액 대비 127.00">
         <div class="seg-a" style="width:78.74%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">금액: 100.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">환산금액: 127.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">변환된 금액: 127.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Money 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "통화 변환기", "chart": "바", "tests": [{"label": "1.27의 비율로 100", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "0.85 비율로 250", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "110의 비율로 1,000", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "빈 입력: 금액 상자가 비어 있습니다.", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 금액: 1.5 비율로 999,999,999,999", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["금액", "비율"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "currency-converter", "chart": "바", "tests": [{"label": "1.27의 비율로 100", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "0.85 비율로 250", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "110의 비율로 1,000", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "빈 입력: 금액 상자가 비어 있습니다.", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 금액: 1.5 비율로 999,999,999,999", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["amount", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

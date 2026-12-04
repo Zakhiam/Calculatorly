@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
-        <div class="result" id="result">পরিবর্তনশীল $25,196.07 সস্তা</div>
-        <div class="result-sentence" id="sentence">স্থির খরচ 300 মাসে মোট $500,249.23 আর পরিবর্তনশীল খরচ মোট $475,053.16, যদি পরিবর্তনশীল হার কখনো না নড়ে।</div>
+        <div class="result" id="result">পরিবর্তনশীল হার $25,196.07 সস্তা</div>
+        <div class="result-sentence" id="sentence">নির্দিষ্ট খরচ $500,249.23 মোট এবং পরিবর্তনশীল খরচ $475,053.16 মোট 300 মাস, যদি পরিবর্তনশীল হার কখনো না বদলায়।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: বেশি দামি মোটের মধ্যে সস্তা মোট">
+      <div class="bar" role="img" id="bar" aria-label="দামি মোটের মধ্যে সস্তা মোটের বার">
         <div class="seg-a" style="width:94.96%"></div>
         <div class="seg-b"></div>
       </div>
@@ -149,8 +149,8 @@
         <table>
           <thead><tr><th scope="col">আপনার হিসাবের অংশ</th><th scope="col" class="num">মান</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>স্থির মাসিক কিস্তি</td><td class="num">$1,667.50</td></tr>
-            <tr><td>পরিবর্তনশীল মাসিক কিস্তি</td><td class="num">$1,583.51</td></tr>
+            <tr><td>স্থির মাসিক পেমেন্ট</td><td class="num">$1,667.50</td></tr>
+            <tr><td>পরিবর্তনশীল মাসিক পেমেন্ট</td><td class="num">$1,583.51</td></tr>
             <tr><td>স্থির মোট খরচ</td><td class="num">$500,249.23</td></tr>
             <tr><td>পরিবর্তনশীল মোট খরচ</td><td class="num">$475,053.16</td></tr>
             <tr><td>পার্থক্য (আপনার ফলাফল)</td><td class="num">$25,196.07</td></tr>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, টাকা হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, স্থির 4.5%, পরিবর্তনশীল 4%, 25 বছর", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "পরিবর্তনশীল $25,196.07 সস্তা"}, {"label": "$200,000, স্থির 3%, পরিবর্তনশীল 5%, 20 বছর", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "স্থির সস্তা $50,571.91"}, {"label": "দুই দিকেই একই হার: 10 বছরে 4% হারে $100,000", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "দুটি ঋণের খরচই একই: মোট $121,494.17।"}, {"label": "খালি লেখা: ঋণ খালি রাখা হয়েছে", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "খালি", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় মান: $999,999,999,999 ঋণ", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "পরিবর্তনশীল $83,986,912,992.59 সস্তা"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, স্থির 4.5%, পরিবর্তনশীল 4%, 25 বছর", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "পরিবর্তনশীল হার $25,196.07 সস্তা"}, {"label": "$200,000, স্থির 3%, পরিবর্তনশীল 5%, 20 বছর", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "স্থির হার $50,571.91 সস্তা"}, {"label": "দুই দিকেই একই হার: 10 বছরে 4% হারে $100,000", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "দুটো ঋণের খরচ একই: $121,494.17 মোট।"}, {"label": "খালি লেখা: ঋণ খালি রাখা হয়েছে", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "empty", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় মান: $999,999,999,999 ঋণ", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "পরিবর্তনশীল হার $83,986,912,992.59 সস্তা"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

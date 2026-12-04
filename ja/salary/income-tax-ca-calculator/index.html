@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">C$8,242.73</div>
-        <div class="result-sentence" id="sentence">連邦所得税は、年収C$70,000.00に対して年C$8,242.73で、基本個人控除額C$2,303.28の後です。州税は含まれていません。</div>
+        <div class="result-sentence" id="sentence">連邦所得税は C$8,242.73 年間の給与 C$70,000.00、基本個人控除額の控除 C$2,303.28。州税は含まれていません。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,24 +130,24 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：給与C$70,000.00のうち連邦所得税C$8,242.73">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：連邦所得税 C$8,242.73 給与から C$70,000.00">
         <div class="seg-a" style="width:11.78%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">連邦所得税：C$8,242.73</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">基礎人的控除額：C$16,452.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">連邦所得税： C$8,242.73</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">基本個人控除額： C$16,452.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>総支給額</td><td class="num">C$70,000.00</td></tr>
-            <tr><td>控除前の税率帯に対する税金</td><td class="num">C$10,546.01</td></tr>
-            <tr><td>基礎人的控除額</td><td class="num">C$16,452.00</td></tr>
-            <tr><td>14%のクレジット（基礎人的控除額 × 14%）</td><td class="num">−C$2,303.28</td></tr>
+            <tr><td>総給与</td><td class="num">C$70,000.00</td></tr>
+            <tr><td>控除前の税率帯の税金</td><td class="num">C$10,546.01</td></tr>
+            <tr><td>基本個人控除額</td><td class="num">C$16,452.00</td></tr>
+            <tr><td>Credit at 14% (basic personal amount × 14%)</td><td class="num">−C$2,303.28</td></tr>
             <tr><td>連邦所得税（あなたの結果）</td><td class="num">C$8,242.73</td></tr>
-            <tr><td>1か月の連邦税</td><td class="num">C$686.89</td></tr>
+            <tr><td>月あたりの連邦税</td><td class="num">C$686.89</td></tr>
             <tr><td>実効税率</td><td class="num">11.78%</td></tr>
           </tbody>
         </table>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 給与と税金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-ca", "chart": "bar-table", "tests": [{"label": "連邦税：2026年にC$70,000", "inputs": {"salary": "70000"}, "expect": "C$8,242.73"}, {"label": "連邦税：2026年にC$40,000", "inputs": {"salary": "40000"}, "expect": "C$3,296.72"}, {"label": "連邦税：2026年にC$150,000", "inputs": {"salary": "150000"}, "expect": "C$26,455.25"}, {"label": "空の入力：給与の欄が空欄です", "inputs": {"salary": ""}, "expect_state": "空", "expect_text": "州：空欄"}, {"label": "非常に大きな値：2026年のC$999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "C$329,999,971,899.66"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-ca", "chart": "bar-table", "tests": [{"label": "連邦税：2026年にC$70,000", "inputs": {"salary": "70000"}, "expect": "C$8,242.73"}, {"label": "連邦税：2026年にC$40,000", "inputs": {"salary": "40000"}, "expect": "C$3,296.72"}, {"label": "連邦税：2026年にC$150,000", "inputs": {"salary": "150000"}, "expect": "C$26,455.25"}, {"label": "空の入力：給与の欄が空欄です", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "州：空欄"}, {"label": "非常に大きな値：2026年のC$999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "C$329,999,971,899.66"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
         <div class="result" id="result">$50,390.00</div>
-        <div class="result-sentence" id="sentence">আপনার হাতে পাওয়া বেতন হলো $60,000.00 বেতন থেকে ফেডারেল আয়কর আর FICA-এর পর বছরে $50,390.00 (মাসে $4,199.17)। রাজ্যের কর অন্তর্ভুক্ত নয়।</div>
+        <div class="result-sentence" id="sentence">আপনার হাতে পাওয়া বেতন $50,390.00 প্রতি বছর ($4,199.17 প্রতি মাসে) বেতন $60,000.00 ফেডারেল আয়কর এবং FICA-এর পর। রাজ্য কর অন্তর্ভুক্ত নয়।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,13 +134,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: $60,000.00 বেতনের মধ্যে হাতে পাওয়া বেতন $50,390.00">
+      <div class="bar" role="img" id="bar" aria-label="হাতে পাওয়া বেতনের বার $50,390.00 বেতনের মধ্যে $60,000.00">
         <div class="seg-a" style="width:83.98%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">হাতে পাওয়া বেতন: $50,390.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">কর আর FICA বাদ: $9,610.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">কর এবং FICA কাটা হয়েছে: $9,610.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -148,10 +148,10 @@
           <tbody id="break-body">
             <tr><td>মোট বেতন</td><td class="num">$60,000.00</td></tr>
             <tr><td>ফেডারেল আয়কর</td><td class="num">−$5,020.00</td></tr>
-            <tr><td>সোশ্যাল সিকিউরিটি (6.2%)</td><td class="num">−$3,720.00</td></tr>
-            <tr><td>Medicare (1.45% সাথে অতিরিক্ত 0.9% যদি প্রযোজ্য হয়)</td><td class="num">−$870.00</td></tr>
-            <tr><td>বছরে হাতে পাওয়া বেতন (আপনার ফলাফল)</td><td class="num">$50,390.00</td></tr>
-            <tr><td>মাসে হাতে পাওয়া বেতন</td><td class="num">$4,199.17</td></tr>
+            <tr><td>Social Security (6.2%)</td><td class="num">−$3,720.00</td></tr>
+            <tr><td>Medicare (1.45% প্লাস অতিরিক্ত 0.9% যদি প্রযোজ্য হয়)</td><td class="num">−$870.00</td></tr>
+            <tr><td>বার্ষিক হাতে পাওয়া বেতন (আপনার ফলাফল)</td><td class="num">$50,390.00</td></tr>
+            <tr><td>মাসিক হাতে পাওয়া বেতন</td><td class="num">$4,199.17</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, বেতন আর কর হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "take-home-pay-us", "chart": "bar-table", "tests": [{"label": "হাতে পাওয়া বেতন: 2026-এ $60,000-এ একক ফাইলার", "inputs": {"salary": "60000", "status": "single"}, "expect": "$50,390.00"}, {"label": "হাতে পাওয়া বেতন: 2026-এ $30,000-এ একক ফাইলার", "inputs": {"salary": "30000", "status": "single"}, "expect": "$26,285.00"}, {"label": "হাতে পাওয়া বেতন: 2026-এ $100,000-এ যৌথভাবে ফাইল করা বিবাহিত", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$84,710.00"}, {"label": "খালি লেখা: বেতনের ঘর খালি রাখা হয়েছে", "inputs": {"salary": "", "status": "single"}, "expect_state": "খালি", "expect_text": "অবস্থা: খালি"}, {"label": "খুব বড় মান: 2026-এ $999,999,999,999-এ একক ফাইলার", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$606,500,040,360.14"}], "fields": ["salary", "status"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-us", "chart": "bar-table", "tests": [{"label": "হাতে পাওয়া বেতন: 2026-এ $60,000-এ একক ফাইলার", "inputs": {"salary": "60000", "status": "single"}, "expect": "$50,390.00"}, {"label": "হাতে পাওয়া বেতন: 2026-এ $30,000-এ একক ফাইলার", "inputs": {"salary": "30000", "status": "single"}, "expect": "$26,285.00"}, {"label": "হাতে পাওয়া বেতন: 2026-এ $100,000-এ যৌথভাবে ফাইল করা বিবাহিত", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$84,710.00"}, {"label": "খালি লেখা: বেতনের ঘর খালি রাখা হয়েছে", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "অবস্থা: খালি"}, {"label": "খুব বড় মান: 2026-এ $999,999,999,999-এ একক ফাইলার", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$606,500,040,360.14"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

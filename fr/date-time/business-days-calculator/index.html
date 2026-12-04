@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
-        <div class="result" id="result">5 jours ouvrables</div>
-        <div class="result-sentence" id="sentence">Du 2 novembre 2026 au 6 novembre 2026, il y a 5 jours au total, dont 0 jour de week-end, ce qui laisse 5 jours ouvrables.</div>
+        <div class="result" id="result">5 jours ouvrés</div>
+        <div class="result-sentence" id="sentence">De 2 November 2026 à 6 November 2026 il y a 5 jours au total, 0 d'entre eux des jours de week-end, il reste 5 jours ouvrés.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,23 +129,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Votre résultat, en graphique</h2>
       <p>Cette barre et ce tableau sont établis à partir des chiffres que vous avez saisis ci-dessus. Changez un chiffre et ils changent avec lui.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barre montrant les jours ouvrables sur le total des jours">
+      <div class="bar" role="img" id="bar" aria-label="Barre montrant les jours ouvrés sur le nombre total de jours">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Jours ouvrables : 5</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Jours ouvrés : 5</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Jours de week-end : 0</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Date de début</td><td class="num">2 novembre 2026</td></tr>
-            <tr><td>Date de fin</td><td class="num">6 novembre 2026</td></tr>
+            <tr><td>Date de début</td><td class="num">2 November 2026</td></tr>
+            <tr><td>Date de fin</td><td class="num">6 November 2026</td></tr>
             <tr><td>Jours totaux (les deux extrémités comptées)</td><td class="num">5</td></tr>
             <tr><td>Jours de week-end</td><td class="num">0</td></tr>
-            <tr><td>Jours ouvrables (votre résultat)</td><td class="num">5</td></tr>
+            <tr><td>Jours ouvrés (votre résultat)</td><td class="num">5</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Date et heure, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "business-days", "chart": "bar-table", "tests": [{"label": "Lundi 2 novembre au vendredi 6 novembre 2026", "inputs": {"start": "2026-11-02", "end": "2026-11-06"}, "expect": "5 jours ouvrables"}, {"label": "Samedi 7 novembre au dimanche 8 novembre 2026", "inputs": {"start": "2026-11-07", "end": "2026-11-08"}, "expect": "0 jour ouvrable"}, {"label": "Lundi 9 novembre au vendredi 13 novembre 2026", "inputs": {"start": "2026-11-09", "end": "2026-11-13"}, "expect": "5 jours ouvrables"}, {"label": "Saisie vide : date de fin laissée vide", "inputs": {"start": "2026-11-02", "end": ""}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Date de début après la date de fin", "inputs": {"start": "2026-11-06", "end": "2026-11-02"}, "expect_state": "Plage", "expect_text": "La date de début est postérieure à la date de fin."}], "fields": ["start", "fin"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "business-days", "chart": "bar-table", "tests": [{"label": "Lundi 2 novembre au vendredi 6 novembre 2026", "inputs": {"start": "2026-11-02", "end": "2026-11-06"}, "expect": "5 jours ouvrés"}, {"label": "Samedi 7 novembre au dimanche 8 novembre 2026", "inputs": {"start": "2026-11-07", "end": "2026-11-08"}, "expect": "0 jour ouvré"}, {"label": "Lundi 9 novembre au vendredi 13 novembre 2026", "inputs": {"start": "2026-11-09", "end": "2026-11-13"}, "expect": "5 jours ouvrés"}, {"label": "Saisie vide : date de fin laissée vide", "inputs": {"start": "2026-11-02", "end": ""}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Date de début après la date de fin", "inputs": {"start": "2026-11-06", "end": "2026-11-02"}, "expect_state": "range", "expect_text": "La date de début est postérieure à la date de fin."}], "fields": ["start", "end"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

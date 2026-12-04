@@ -104,8 +104,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ellenőrizve ✓</div>
         <div class="result-label">Eredmény</div>
-        <div class="result" id="result">A B ajánlat $3,000.00-val jobb</div>
-        <div class="result-sentence" id="sentence">Az A ajánlat évi $68,000.00-t ér, a B ajánlat pedig évi $71,000.00-t ér.</div>
+        <div class="result" id="result">A B ajánlat jobb ennyivel: $3,000.00</div>
+        <div class="result-sentence" id="sentence">Az A ajánlat értéke $68,000.00 évente, és a B ajánlat értéke $71,000.00 évente.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -145,13 +145,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Az Ön eredménye, lerajzolva</h2>
       <p>Ez a sáv és táblázat a fent beírt számokból készül. Változtasson meg egy számot, és velük együtt változnak.</p>
-      <div class="bar" role="img" id="bar" aria-label="Sáv: a jobb ajánlat a két végösszegből">
+      <div class="bar" role="img" id="bar" aria-label="Sáv, amely a jobb ajánlatot mutatja a két végösszeg közül">
         <div class="seg-a" style="width:51.08%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">A ajánlat végösszege: $68,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">B ajánlat végösszege: $71,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Az A ajánlat végösszege: $68,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">A B ajánlat végösszege: $71,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -159,11 +159,11 @@
           <tbody id="break-body">
             <tr><td>A ajánlat: fizetés</td><td class="num">$60,000.00</td></tr>
             <tr><td>A ajánlat: bónusz + juttatások</td><td class="num">$8,000.00</td></tr>
-            <tr><td>A ajánlat végösszege (az Ön eredménye)</td><td class="num">$68,000.00</td></tr>
+            <tr><td>Az A ajánlat végösszege (az Ön eredménye)</td><td class="num">$68,000.00</td></tr>
             <tr><td>B ajánlat: fizetés</td><td class="num">$58,000.00</td></tr>
             <tr><td>B ajánlat: bónusz + juttatások</td><td class="num">$13,000.00</td></tr>
-            <tr><td>B ajánlat végösszege</td><td class="num">$71,000.00</td></tr>
-            <tr><td>Különbség</td><td class="num">$3,000.00</td></tr>
+            <tr><td>A B ajánlat végösszege</td><td class="num">$71,000.00</td></tr>
+            <tr><td>Difference</td><td class="num">$3,000.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -245,7 +245,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Terv ehhez az eszközhöz:</strong> csak egy oldal, a Fizetés és Adó központban, a megosztott sablonból építve, könyvtárak és szerver nélkül. A szervert igénylő biztonsági tételek (bejelentkezés, adatbázis, jelszószabályok) N/A — ez egy statikus oldal bejelentkezés és tárolt adatok nélkül.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "job-offer-comparison", "chart": "bar-table", "tests": [{"label": "A ajánlat $68,000 a B ajánlat $71,000 ellenében", "inputs": {"a_salary": "60000", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect": "A B ajánlat $3,000.00-val jobb"}, {"label": "Az A ajánlat nyer: $70,000 $60,000 ellenében", "inputs": {"a_salary": "70000", "a_bonus": "0", "a_benefits": "0", "b_salary": "60000", "b_bonus": "0", "b_benefits": "0"}, "expect": "Az A ajánlat $10,000.00-val jobb"}, {"label": "Mindkét ajánlat egyenlő $50,000-nál", "inputs": {"a_salary": "50000", "a_bonus": "0", "a_benefits": "0", "b_salary": "45000", "b_bonus": "5000", "b_benefits": "0"}, "expect": "Mindkét ajánlat egyenlő: egyenként $50,000.00."}, {"label": "Üres bevitel: A ajánlat fizetése üresen maradt", "inputs": {"a_salary": "", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nagyon nagy érték: mindkét ajánlat közel egy billióhoz", "inputs": {"a_salary": "999999999999", "a_bonus": "0", "a_benefits": "0", "b_salary": "999999999998", "b_bonus": "0", "b_benefits": "0"}, "expect": "Az A ajánlat $1.00-val jobb"}], "fields": ["a_salary", "a_bonus", "a_benefits", "b_salary", "b_bonus", "b_benefits"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "job-offer-comparison", "chart": "bar-table", "tests": [{"label": "A ajánlat $68,000 a B ajánlat $71,000 ellenében", "inputs": {"a_salary": "60000", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect": "A B ajánlat jobb ennyivel: $3,000.00"}, {"label": "Az A ajánlat nyer: $70,000 $60,000 ellenében", "inputs": {"a_salary": "70000", "a_bonus": "0", "a_benefits": "0", "b_salary": "60000", "b_bonus": "0", "b_benefits": "0"}, "expect": "Az A ajánlat jobb ennyivel: $10,000.00"}, {"label": "Mindkét ajánlat egyenlő $50,000-nál", "inputs": {"a_salary": "50000", "a_bonus": "0", "a_benefits": "0", "b_salary": "45000", "b_bonus": "5000", "b_benefits": "0"}, "expect": "Mindkét ajánlat egyenlő: $50,000.00 darabonként."}, {"label": "Üres bevitel: A ajánlat fizetése üresen maradt", "inputs": {"a_salary": "", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nagyon nagy érték: mindkét ajánlat közel egy billióhoz", "inputs": {"a_salary": "999999999999", "a_bonus": "0", "a_benefits": "0", "b_salary": "999999999998", "b_bonus": "0", "b_benefits": "0"}, "expect": "Az A ajánlat jobb ennyivel: $1.00"}], "fields": ["a_salary", "a_bonus", "a_benefits", "b_salary", "b_bonus", "b_benefits"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

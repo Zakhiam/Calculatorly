@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">23:15</div>
-        <div class="result-sentence" id="sentence">For å våkne kl. 07:00 etter 5 søvnsykluser på 90 minutter, gå i dvale kl. 23:15. Gå i dvale i 6 sykluser kl. 21:45, og i 4 sykluser kl. 00:45.</div>
+        <div class="result-sentence" id="sentence">Å våkne kl 07:00 etter 5 søvnsykluser på 90 minutter, gå i dvale kl 23:15. For 6 sykluser gå i dvale kl 21:45, og i 4 sykluser kl 00:45.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,13 +129,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser 7.5 timers søvn av 9 timer">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser 7.5 timers søvn av 9 timer">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Beste leggetid (5 sykluser, 7.5 timer): 23:15</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">6 sykluser (9 timer): 21:45 | 4 sykluser (6 timer): 00:45</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">6 sykluser (9 timer): 21:45  |  4 sykluser (6 timer): 00:45</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Health and Fitness-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sove", "chart": "bar-bord", "tests": [{"label": "Våkne 07:00, 15 minutter for å sovne", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Våkne 06:00, 30 minutter for å sovne", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Våkne 08:30, ingen tid til å sovne", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Tom inndata: vekketid forlatt", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Meget stor verdi: 999 minutter å sovne", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "periode", "expect_text": "Minutter for å sovne må være mellom 0 og 120."}], "fields": ["våkne", "sovner"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-bord", "tests": [{"label": "Våkne 07:00, 15 minutter for å sovne", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Våkne 06:00, 30 minutter for å sovne", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Våkne 08:30, ingen tid til å sovne", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Tom inndata: vekketid forlatt", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Meget stor verdi: 999 minutter å sovne", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "Minutter for å sovne må være mellom 0 og 120."}], "fields": ["wake", "fall_asleep"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

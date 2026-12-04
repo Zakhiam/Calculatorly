@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Eşitsizliklerin Grafiğini Çizme Rehberi: Doğrular, Tarama ve Test Noktaları | Calculatorly</title>
+<meta name="description" content="Doğrusal bir eşitsizliğin grafiğini nasıl çizeceğinizi öğrenin: sınır doğrusunu çizin (düz veya kesikli), bir noktayı test edin ve doğru tarafı tarayın — çalışılmış örneklerle." />
+<link rel="canonical" href="https://calculatorly.online/tr/guides/graphing-inequalities-guide/">
+<link rel="alternate" hreflang="en" href="https://calculatorly.online/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="fr" href="https://calculatorly.online/fr/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="de" href="https://calculatorly.online/de/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="no" href="https://calculatorly.online/no/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="da" href="https://calculatorly.online/da/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="nl" href="https://calculatorly.online/nl/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="sv" href="https://calculatorly.online/sv/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="fi" href="https://calculatorly.online/fi/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ja" href="https://calculatorly.online/ja/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="es" href="https://calculatorly.online/es/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="it" href="https://calculatorly.online/it/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ko" href="https://calculatorly.online/ko/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="pt" href="https://calculatorly.online/pt/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="pl" href="https://calculatorly.online/pl/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="hi" href="https://calculatorly.online/hi/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ur" href="https://calculatorly.online/ur/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="id" href="https://calculatorly.online/id/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="fil" href="https://calculatorly.online/fil/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="vi" href="https://calculatorly.online/vi/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ar" href="https://calculatorly.online/ar/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="he" href="https://calculatorly.online/he/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ru" href="https://calculatorly.online/ru/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="tr" href="https://calculatorly.online/tr/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="cs" href="https://calculatorly.online/cs/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="hu" href="https://calculatorly.online/hu/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ro" href="https://calculatorly.online/ro/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="el" href="https://calculatorly.online/el/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="th" href="https://calculatorly.online/th/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ms" href="https://calculatorly.online/ms/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="bn" href="https://calculatorly.online/bn/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="ta" href="https://calculatorly.online/ta/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="te" href="https://calculatorly.online/te/guides/graphing-inequalities-guide/" />
+<link rel="alternate" hreflang="x-default" href="https://calculatorly.online/" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana Sayfa","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Rehberler","item":"https://calculatorly.online/guides/"},{"@type":"ListItem","position":3,"name":"Doğrusal Bir Eşitsizliğin Grafiğini Nasıl Çizersiniz?","item":"https://calculatorly.online/guides/graphing-inequalities-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Soru","name":"Eşitsizliğim y = mx + b biçiminde değilse ne olur?","acceptedAnswer":{"@type":"Cevap","text":"Denge kuralını koruyarak yeniden düzenleyin: bir tarafa ne yaparsanız diğerine de yapın ve bir negatifle çarpar veya bölerseniz işareti çevirin. 2x + 3y < 6 için: 3y < −2x + 6 elde etmek için 2x çıkarın, ardından y < −(2/3)x + 2 elde etmek için 3'e bölün. Eğim −2/3 ≈ −0,6667 ve kesişim 2'dir."}},{"@type":"Soru","name":"Bir negatifle bölerken işareti neden çevirirsiniz?","acceptedAnswer":{"@type":"Cevap","text":"Çünkü bir eşitsizliği bir negatifle çarpmak veya bölmek sırayı tersine çevirir: 2 > 1 doğrudur, ancak −2 > −1 yanlıştır. Yani −2x > 6, işareti çevrilmiş olarak x < −3 olur. Çevirmeyi unutmak en yaygın grafik hatasıdır — test noktası onu yakalar, çünkü tarama yanlış tarafta çıkar ve kontrol başarısız olur."}},{"@type":"Soru","name":"İki eşitsizlik birlikte grafiği çizilebilir mi?","acceptedAnswer":{"@type":"Cevap","text":"Evet — bu bir eşitsizlik sistemidir. Her birinin grafiğini çizin ve her bölgeyi tarayın; sistemin çözümleri taranan bölgelerin örtüştüğü yerdir. Bu, örtüşme bölgesinin iki miktarın her uygulanabilir kombinasyonunu tuttuğu doğrusal programlamanın arkasındaki standart resimdir."}}]}</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Hesaplayıcı<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Her hesaplayıcı, tam olarak hesaplanmış.</div>
+  </header>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../../../guides/graphing-inequalities-guide/" hreflang="en">English</a> · <a href="../../../fr/guides/graphing-inequalities-guide/" hreflang="fr">Français</a> · <a href="../../../de/guides/graphing-inequalities-guide/" hreflang="de">Deutsch</a> · <a href="../../../no/guides/graphing-inequalities-guide/" hreflang="no">Norsk</a> · <a href="../../../da/guides/graphing-inequalities-guide/" hreflang="da">Dansk</a> · <a href="../../../nl/guides/graphing-inequalities-guide/" hreflang="nl">Nederlands</a> · <a href="../../../sv/guides/graphing-inequalities-guide/" hreflang="sv">Svenska</a> · <a href="../../../fi/guides/graphing-inequalities-guide/" hreflang="fi">Suomi</a> · <a href="../../../ja/guides/graphing-inequalities-guide/" hreflang="ja">日本語</a> · <a href="../../../es/guides/graphing-inequalities-guide/" hreflang="es">Español</a> · <a href="../../../it/guides/graphing-inequalities-guide/" hreflang="it">Italiano</a> · <a href="../../../ko/guides/graphing-inequalities-guide/" hreflang="ko">한국어</a> · <a href="../../../pt/guides/graphing-inequalities-guide/" hreflang="pt">Português</a> · <a href="../../../pl/guides/graphing-inequalities-guide/" hreflang="pl">Polski</a> · <a href="../../../hi/guides/graphing-inequalities-guide/" hreflang="hi">हिन्दी</a> · <a href="../../../ur/guides/graphing-inequalities-guide/" hreflang="ur">اردو</a> · <a href="../../../id/guides/graphing-inequalities-guide/" hreflang="id">Bahasa Indonesia</a> · <a href="../../../fil/guides/graphing-inequalities-guide/" hreflang="fil">Filipino</a> · <a href="../../../vi/guides/graphing-inequalities-guide/" hreflang="vi">Tiếng Việt</a> · <a href="../../../ar/guides/graphing-inequalities-guide/" hreflang="ar">العربية</a> · <a href="../../../he/guides/graphing-inequalities-guide/" hreflang="he">עברית</a> · <a href="../../../ru/guides/graphing-inequalities-guide/" hreflang="ru">Русский</a> · <a href="./" hreflang="tr" aria-current="true">Türkçe</a> · <a href="../../../cs/guides/graphing-inequalities-guide/" hreflang="cs">Čeština</a> · <a href="../../../hu/guides/graphing-inequalities-guide/" hreflang="hu">Magyar</a> · <a href="../../../ro/guides/graphing-inequalities-guide/" hreflang="ro">Română</a> · <a href="../../../el/guides/graphing-inequalities-guide/" hreflang="el">Ελληνικά</a> · <a href="../../../th/guides/graphing-inequalities-guide/" hreflang="th">ไทย</a> · <a href="../../../ms/guides/graphing-inequalities-guide/" hreflang="ms">Bahasa Melayu</a> · <a href="../../../bn/guides/graphing-inequalities-guide/" hreflang="bn">বাংলা</a> · <a href="../../../ta/guides/graphing-inequalities-guide/" hreflang="ta">தமிழ்</a> · <a href="../../../te/guides/graphing-inequalities-guide/" hreflang="te">తెలుగు</a>
+    </nav>
+  <main>
+    <nav class="crumbs" aria-label="Ekmek kırıntısı">
+      <ol>
+        <li><a href="https://calculatorly.online/tr/">Ana Sayfa</a></li>
+        <li><a href="https://calculatorly.online/tr/guides/">Rehberler</a></li>
+        <li aria-current="page">Doğrusal Bir Eşitsizliğin Grafiğini Nasıl Çizersiniz?</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Merkez: Matematik</span>
+
+    <h1>Doğrusal Bir Eşitsizliğin Grafiğini Nasıl Çizersiniz?</h1>
+    <p class="lede">y = 2x + 1 gibi bir denklemin bir doğru çözümü vardır. y gibi bir eşitsizlik &gt; 2x + 1'in onlardan bütün bir bölgesi vardır: o doğrunun bir tarafındaki her nokta. Grafiğini çizmek üç karar gerektirir — sınır doğrusunun nereye gideceği, doğrunun kendisinin sayılıp sayılmayacağı (düz) veya sayılmayacağı (kesikli) ve hangi tarafın taranacağı. Bir yerine koyma, test noktası, üçüncü kararı tartışmasız bir şekilde belirler.
+
+Bu sayfadaki her rakam Grafik Tarama Hesaplayıcı'da kontrol edilebilir: eğimi ve kesişimi yazın, işareti seçin; doğru, tarama ve test noktası çalışması sizin için çizilir.</p>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">1</span>Hızlı cevap</h2>
+      <p>Eşitsizliği y (işaret) mx + b biçiminde yeniden yazın. y = mx + b doğrusunu çizin — işaret ≥ veya ≤ ise düz, > veya ise kesikli <. Ardından doğru üzerinde olmayan bir test noktasını yerine koyun, genellikle (0, 0): eşitsizlik doğru çıkarsa o noktanın tarafını tarayın; yanlışsa diğer tarafı tarayın. y > 2x + 1 için doğru kesiklidir, (0, 0) yanlış olan 0 > 1 verir, yani orijinden uzak taraf taranır.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec0H">
+      <h2 id="sec0H"><span class="no">2</span>Adım 1: sınır doğrusu, düz veya kesikli</h2>
+      <p>Sınır, eşitsizlik işaretini bir eşittir işaretiyle değiştirerek elde ettiğiniz doğrudur. y eksenini b'de keser ve her adım sağa m tırmanır. Onu düz veya kesikli çizmeniz anlam taşır: düz bir doğru, doğru üzerindeki noktaların da çözüm olduğunu söyler; bu tam olarak işaret eşitliği içerdiğinde (≥, ≤) doğrudur. Kesikli bir doğru, sınırın hariç tutulduğunu söyler — katı bir işaretle (>, <), doğru üzerindeki noktalar eşitsizliği sağlamaz: y > 2x + 1'de, (0, 1) noktası 1 > 1 verir, bu yanlıştır.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec1H">
+      <h2 id="sec1H"><span class="no">3</span>Adım 2: test noktası taramayı belirler</h2>
+      <p>Doğrunun bir tarafındaki her nokta aynı kararı verir — doğru — ve diğer taraftaki her nokta yanlış verir. Yani uygun bir noktayı test edin. Orijin (0, 0) favoridir çünkü sıfırları yerine koymak zahmetsizdir: y > 2x + 1 için yanlış olan 0 > 1 verir, yani orijinin tarafı yanlış taraftır ve tarama uzak tarafa gider. Doğru orijinden geçerse (bu b = 0 olduğunda olur), orijin hiçbir şey kanıtlamaz — bunun yerine (0, 1), (1, 0) veya doğrudan açıkça uzakta herhangi bir nokta kullanın. Grafik Tarama Hesaplayıcı geçerli bir test noktasını otomatik olarak seçer ve gösterir.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec2H">
+      <h2 id="sec2H"><span class="no">4</span>Kısayol: yukarıda şunun için &gt;, aşağıda şunun için &lt;</h2>
+      <p>Eşitsizlik y biçiminde olduğunda güvenilir bir kısayol vardır: > ve ≥ doğrunun üstündeki tarafı tarar (her x için daha büyük y'ye sahip noktalar) ve < ve ≤ onun altını tarar. Bu işe yarar çünkü “y, doğrunun değerinden büyüktür” kelimenin tam anlamıyla doğrunun üstündeki noktaların tanımıdır. Test noktasını bilmek hâlâ değerlidir: herhangi bir biçimdeki eşitsizlikler için çalışır — 3x + 2y < 6, diyelim — kısayolun yeniden düzenlemeden okunamadığı yerde ve yeniden düzenleme hatalarını yakalar.</p>
+    </section>
+
+    <section class="part" aria-labelledby="sec3H">
+      <h2 id="sec3H"><span class="no">5</span>Çalışılmış örnek: y grafiği &gt; 2x + 1</h2>
+      <ol class="steps">
+        <li>Sınır: y = 2x + 1, y eksenini 1'de keser ve her 1 ilerlemede 2 yükselir. İşaret katıdır, yani kesikli çizin.</li>
+        <li>Test noktası (0, 0): 0 > 2×0 + 1, yani 0 > 1 elde etmek için y > 2x + 1'e yerine koyun.</li>
+        <li>0 > 1 yanlıştır, yani orijinin tarafı çözüm bölgesi değildir.</li>
+        <li class="ans">Cevap: orijini içermeyen kesikli doğrunun tarafını tarayın — doğrunun üstündeki bölge. Taranan bölgede olan (0, 2) ile kontrol edin: 2 > 2×0 + 1 = 1 doğrudur, olması gerektiği gibi.</li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Sık sorulan sorular</h2>
+      <details>
+        <summary>Eşitsizliğim y = mx + b biçiminde değilse ne olur?</summary>
+        <p>Denge kuralını koruyarak yeniden düzenleyin: bir tarafa ne yaparsanız diğerine de yapın ve bir negatifle çarpar veya bölerseniz işareti çevirin. 2x + 3y için &lt; 6: 3y elde etmek için 2x çıkarın &lt; −2x + 6, ardından y elde etmek için 3'e bölün &lt; −(2/3)x + 2. Eğim −2/3 ≈ −0,6667 ve kesişim 2'dir.</p>
+      </details>
+      <details>
+        <summary>Bir negatifle bölerken işareti neden çevirirsiniz?</summary>
+        <p>Çünkü bir eşitsizliği bir negatifle çarpmak veya bölmek sırayı tersine çevirir: 2 &gt; 1 doğrudur, ancak −2 &gt; −1 yanlıştır. Yani −2x &gt; 6, x olur &lt; −3, işareti çevrilmiş olarak. Çevirmeyi unutmak en yaygın grafik hatasıdır — test noktası onu yakalar, çünkü tarama yanlış tarafta çıkar ve kontrol başarısız olur.</p>
+      </details>
+      <details>
+        <summary>İki eşitsizlik birlikte grafiği çizilebilir mi?</summary>
+        <p>Evet — bu bir eşitsizlik sistemidir. Her birinin grafiğini çizin ve her bölgeyi tarayın; sistemin çözümleri taranan bölgelerin örtüştüğü yerdir. Bu, örtüşme bölgesinin iki miktarın her uygulanabilir kombinasyonunu tuttuğu doğrusal programlamanın arkasındaki standart resimdir.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="calcH">
+      <h2 id="calcH"><span class="no">7</span>Hesaplayıcıları kullanın</h2>
+      <p class="small">Kendi sayılarınızla hesaplayın — ücretsiz, kayıt yok: &mdash; Yaş Hesaplayıcı</p>
+      <ul class="related">
+        <li><a href="https://calculatorly.online/tr/math/graph-shading-calculator/">Grafik Tarama Hesaplayıcı<span class="d">Doğrusal bir eşitsizliğin grafiğini çizin: sınır doğrusu, taranan taraf ve test noktası.</span><span class="u mono">calculatorly.online/math/graph-shading-calculator/</span></a></li>
+        <li><a href="https://calculatorly.online/tr/math/x-axis-reflection-calculator/">X Ekseni Yansıma Hesaplayıcı<span class="d">Noktaları x ekseni, y ekseni veya orijin boyunca yansıtın, bir ızgara üzerine çizilir.</span><span class="u mono">calculatorly.online/math/x-axis-reflection-calculator/</span></a></li>
+        <li><a href="https://calculatorly.online/tr/math/slope-calculator/">İki noktadan eğim ve doğru denklemi.<span class="d">İki noktadan bir doğrunun eğimi, denklemle birlikte.</span><span class="u mono">← Tüm rehberler</span></a></li>
+      </ul>
+    </section>
+
+    <p><a href="https://calculatorly.online/tr/guides/">&larr; ·</a> &middot; <a href="https://calculatorly.online/tr/math/">Daha fazla Matematik hesaplayıcısı</a></p>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Altbilgi">
+      <a href="../../about/">Hakkında</a>
+      <a href="../../contact/">İletişim</a>
+      <a href="../../privacy/">Gizlilik</a>
+      <a href="../../terms/">Şartlar</a>
+      <a href="../../disclaimer/">Sorumluluk reddi</a>
+    </nav>
+    <span>Calculatorly — ücretsiz hesaplayıcılar, kayıt yok. calculatorly.online alan adı satın alındı; barındırma ayrıdır.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+</body>
+</html>

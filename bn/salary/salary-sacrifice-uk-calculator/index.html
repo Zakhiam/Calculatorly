@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
         <div class="result" id="result">£2,100.00</div>
-        <div class="result-sentence" id="sentence">£5,000.00 ত্যাগ করলে কর আর ন্যাশনাল ইনস্যুরেন্সে £2,100.00 বাঁচে; হাতে পাওয়া বেতন £42,457.40-এ কমে আর £5,000.00 আপনার পেনশনে যায়।</div>
+        <div class="result-sentence" id="sentence">ত্যাগ করা £5,000.00 সাশ্রয় করে £2,100.00 কর এবং National Insurance-এ; হাতে পাওয়া বেতন কমে হয় £42,457.40 এবং £5,000.00 আপনার পেনশনে যায়।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,25 +134,25 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: ত্যাগ করা পরিমাণের মধ্যে সাশ্রয়">
+      <div class="bar" role="img" id="bar" aria-label="ত্যাগ করা পরিমাণের মধ্যে সঞ্চয়ের বার">
         <div class="seg-a" style="width:42%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">সঞ্চয় করা কর আর ন্যাশনাল ইনস্যুরেন্স: £2,100.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">সাশ্রয় করা কর এবং National Insurance: £2,100.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">ত্যাগ করা হয়েছে: £5,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">আপনার হিসাবের অংশ</th><th scope="col" class="num">মান</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>আগের আয়কর</td><td class="num">£11,432.00</td></tr>
-            <tr><td>আগের ন্যাশনাল ইনস্যুরেন্স</td><td class="num">£3,210.60</td></tr>
-            <tr><td>পরের আয়কর</td><td class="num">£9,432.00</td></tr>
-            <tr><td>পরের ন্যাশনাল ইনস্যুরেন্স</td><td class="num">£3,110.60</td></tr>
-            <tr><td>মোট সঞ্চয় (আপনার ফলাফল)</td><td class="num">£2,100.00</td></tr>
-            <tr><td>পরে হাতে পাওয়া বেতন</td><td class="num">£42,457.40</td></tr>
-            <tr><td>পেনশনে দেওয়া পরিমাণ</td><td class="num">£5,000.00</td></tr>
+            <tr><td>আয়কর আগে</td><td class="num">£11,432.00</td></tr>
+            <tr><td>National Insurance আগে</td><td class="num">£3,210.60</td></tr>
+            <tr><td>আয়কর পরে</td><td class="num">£9,432.00</td></tr>
+            <tr><td>National Insurance পরে</td><td class="num">£3,110.60</td></tr>
+            <tr><td>মোট সাশ্রয় (আপনার ফলাফল)</td><td class="num">£2,100.00</td></tr>
+            <tr><td>হাতে পাওয়া বেতন পরে</td><td class="num">£42,457.40</td></tr>
+            <tr><td>পেনশনে পরিমাণ</td><td class="num">£5,000.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, বেতন আর কর হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-uk", "chart": "bar-table", "tests": [{"label": "£60,000 বেতন, £5,000 ত্যাগ", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "£40,000 বেতন, £4,000 ত্যাগ", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "£30,000 বেতন, £2,000 ত্যাগ", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "খালি লেখা: বেতন খালি রাখা হয়েছে", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "খালি", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় মান: £999,999,999,999 বেতন", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-uk", "chart": "bar-table", "tests": [{"label": "£60,000 বেতন, £5,000 ত্যাগ", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "£2,100.00"}, {"label": "£40,000 বেতন, £4,000 ত্যাগ", "inputs": {"salary": "40000", "sacrifice": "4000"}, "expect": "£1,120.00"}, {"label": "£30,000 বেতন, £2,000 ত্যাগ", "inputs": {"salary": "30000", "sacrifice": "2000"}, "expect": "£560.00"}, {"label": "খালি লেখা: বেতন খালি রাখা হয়েছে", "inputs": {"salary": "", "sacrifice": "5000"}, "expect_state": "empty", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় মান: £999,999,999,999 বেতন", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "£4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

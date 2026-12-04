@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
-        <div class="result" id="result">Variabel er billigere av $25,196.07</div>
-        <div class="result-sentence" id="sentence">Faste kostnader $500,249.23 totalt og variable kostnader $475,053.16 totalt over 300 måneder, hvis den variable renten aldri beveger seg.</div>
+        <div class="result" id="result">Variabel er billigere med $25,196.07</div>
+        <div class="result-sentence" id="sentence">Faste kostnader $500,249.23 i totale og variable kostnader $475,053.16 totalt over 300 måneder, hvis den variable renten aldri beveger seg.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,12 +137,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser den billigste summen av den dyrere totalen">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser den billigste summen av den dyrere totalen">
         <div class="seg-a" style="width:94.96%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Fast total: $500,249.23</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Fast totalsum: $500,249.23</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Variabel total: $475,053.16</span></span>
       </div>
       <div class="table-scroll">
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Money-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fast-vs-variabelt-lån", "chart": "bar-bord", "tests": [{"label": "$300,000, fast 4.5%, variabel 4%, 25 år", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Variabel er billigere av $25,196.07"}, {"label": "$200,000, fast 3 %, variabel 5 %, 20 år", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "Fast er billigere av $50,571.91"}, {"label": "Samme rate begge veier: $100,000 på 4 %, 10 år", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "Begge lånene koster det samme: $121,494.17 totalt."}, {"label": "Tomt innspill: lån stå tomt", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Svært stor verdi: $999,999,999,999 lån", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Variabel er billigere av $83,986,912,992.59"}], "fields": ["lån", "fast_rente", "variabel_rate", "periode"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-bord", "tests": [{"label": "$300,000, fast 4.5%, variabel 4%, 25 år", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Variabel er billigere med $25,196.07"}, {"label": "$200,000, fast 3 %, variabel 5 %, 20 år", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "Fast er billigere med $50,571.91"}, {"label": "Samme rate begge veier: $100,000 på 4 %, 10 år", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "Begge lånene koster det samme: $121,494.17 totalt."}, {"label": "Tomt innspill: lån stå tomt", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Svært stor verdi: $999,999,999,999 lån", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Variabel er billigere med $83,986,912,992.59"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

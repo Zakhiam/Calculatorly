@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">$7.25</div>
-        <div class="result-sentence" id="sentence">Kaliforniya'da $100.00 tutarındaki bir alışverişte taban satış vergisi $7.25 olur; bu yüzden toplam $107.25 olur. İlçe ve şehir vergisi daha fazla ekleyebilir.</div>
+        <div class="result-sentence" id="sentence"> $100.00 satın alma: California temel satış vergisi $7.25, bu yüzden toplam $107.25. İlçe ve şehir vergisi daha fazlasını ekleyebilir.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,12 +129,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: ödenecek toplamdan baz satış vergisi">
+      <div class="bar" role="img" id="bar" aria-label="Ödenecek toplam üzerinden temel satış vergisini gösteren çubuk">
         <div class="seg-a" style="width:6.76%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Baz satış vergisi: $7.25</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Temel satış vergisi: $7.25</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Vergi öncesi fiyat: $100.00</span></span>
       </div>
       <div class="table-scroll">
@@ -142,8 +142,8 @@
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Vergi öncesi fiyat</td><td class="num">$100.00</td></tr>
-            <tr><td>Kaliforniya'da baz oran</td><td class="num">7.250%</td></tr>
-            <tr><td>Baz satış vergisi (sonucunuz)</td><td class="num">$7.25</td></tr>
+            <tr><td>Temel oran: California</td><td class="num">7.250%</td></tr>
+            <tr><td>Temel satış vergisi (sonucunuz)</td><td class="num">$7.25</td></tr>
             <tr><td>Ödenecek toplam</td><td class="num">$107.25</td></tr>
           </tbody>
         </table>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Para merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "Kaliforniya'da $100 (%7.25)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "Teksas'ta $200 (%6.25)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "Oregon'da $100 (satış vergisi yok)", "inputs": {"price": "100", "state": "ya da"}, "expect": "$0.00"}, {"label": "Kanada, Ontario'da $100 (%13)", "inputs": {"price": "100", "state": "açık"}, "expect": "$13.00"}, {"label": "Boş girdi: fiyat boş bırakıldı", "inputs": {"price": "", "state": "ca"}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}], "fields": ["fiyat", "eyalet"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "Kaliforniya'da $100 (%7.25)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "Teksas'ta $200 (%6.25)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "Oregon'da $100 (satış vergisi yok)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "Kanada, Ontario'da $100 (%13)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "Boş girdi: fiyat boş bırakıldı", "inputs": {"price": "", "state": "ca"}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}], "fields": ["price", "state"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

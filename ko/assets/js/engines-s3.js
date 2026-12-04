@@ -9,7 +9,7 @@ var business = businessDaysBetween(s, e);
 return { state: "ok", start: s, end: e, total: total,
 business: business, weekend: total - business };
 },
-format: function (r) { return r.business + (r.business === 1 ? " 영업일" : " 영업일"); },
+format: function (r) { return "영업일 기준 " + r.business + "일"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -43,7 +43,7 @@ var withWaste = vol * (1 + v.waste / 100);
 return { state: "ok", vol: vol, withWaste: withWaste,
 bags: Math.ceil(withWaste / 0.0125 - 1e-9), weight: withWaste * 2400 };
 },
-format: function (r) { return fmtNum(r.withWaste, 2) + " m³"; },
+format: function (r) { return fmtNum(r.withWaste, 2) + "m³"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -90,7 +90,7 @@ return { state: "ok", target: target, days: days, hours: hours,
 minutes: minutes, seconds: seconds, fromMidnight: fromMidnight };
 },
 format: function (r) {
-return r.days + " 일, " + r.hours + " 시간, " + r.minutes + " 분, " + r.seconds + " 초";
+return r.days + "일, " + r.hours + "시간, " + r.minutes + "분, " + r.seconds + "초";
 },
 render: function (ctx, r) {
 setResult({
@@ -127,9 +127,9 @@ fixedPay: fPay, varPay: vPay,
 fixedTotal: fPay * months, varTotal: vPay * months };
 },
 format: function (r) {
-if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "두 대출 모두 비용은 같습니다: $" + fmtNum(r.fixedTotal, 2) + " 전체적으로.";
-if (r.fixedTotal < r.varTotal) return "고정 가격이 $만큼 저렴합니다." + fmtNum(r.varTotal - r.fixedTotal, 2);
-return "변수가 $만큼 저렴합니다." + fmtNum(r.fixedTotal - r.varTotal, 2);
+if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "두 대출 비용은 동일합니다: 총 $" + fmtNum(r.fixedTotal, 2) + ".";
+if (r.fixedTotal < r.varTotal) return "고정은 $" + fmtNum(r.varTotal - r.fixedTotal, 2) + "만큼 저렴합니다.";
+return "변수는 $" + fmtNum(r.fixedTotal - r.varTotal, 2) + "만큼 저렴합니다.";
 },
 render: function (ctx, r) {
 var cheaper = Math.min(r.fixedTotal, r.varTotal);
@@ -164,7 +164,7 @@ var total = v.salary + v.costs;
 return { state: "ok", salary: v.salary, costs: v.costs, hours: v.hours,
 total: total, rate: total / v.hours };
 },
-format: function (r) { return fmtMoney("USD", r.rate) + " 시간당"; },
+format: function (r) { return "시간당 " + fmtMoney("USD", r.rate); },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -232,9 +232,9 @@ var bt = v.b_salary + v.b_bonus + v.b_benefits;
 return { state: "ok", aTotal: at, bTotal: bt, a: v, b: v };
 },
 format: function (r) {
-if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "두 제안 모두 동일합니다: $" + fmtNum(r.aTotal, 2) + " 각각.";
-if (r.aTotal > r.bTotal) return "제안 A가 $만큼 더 좋음" + fmtNum(r.aTotal - r.bTotal, 2);
-return "제안 B가 $만큼 더 좋음" + fmtNum(r.bTotal - r.aTotal, 2);
+if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "두 제안 모두 동일합니다: 각각 $" + fmtNum(r.aTotal, 2) + ".";
+if (r.aTotal > r.bTotal) return "제안 A가 $" + fmtNum(r.aTotal - r.bTotal, 2) + "만큼 더 좋습니다.";
+return "제안 B가 $" + fmtNum(r.bTotal - r.aTotal, 2) + "만큼 더 좋습니다.";
 },
 render: function (ctx, r) {
 var better = Math.max(r.aTotal, r.bTotal);
@@ -363,7 +363,7 @@ return { state: "ok", area: v.area, coats: v.coats, coverage: v.coverage,
 litres: litres, perCoat: v.area / v.coverage,
 tins: Math.ceil(litres / 5 - 1e-9) };
 },
-format: function (r) { return fmtNum(r.litres, 2) + " 리터"; },
+format: function (r) { return fmtNum(r.litres, 2) + "리터"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -427,13 +427,13 @@ if (/[0-9]/.test(pw)) { pool += 10; hasDigit = true; }
 if (/[^a-zA-Z0-9]/.test(pw)) { pool += 33; hasSymbol = true; }
 var entropy = pw.length * Math.log(pool) / Math.log(2);
 var bits = wholeHalfUp(entropy);
-var band = entropy < 28 ? "매우 약함" : (entropy < 36 ? "Weak" : (entropy < 60 ? "Fair" : (entropy < 80 ? "Strong" : "매우 강함")));
+var band = entropy < 28 ? "매우 약함" : (entropy < 36 ? "약함" : (entropy < 60 ? "보통" : (entropy < 80 ? "강력" : "매우 강함")));
 var crackSec = Math.pow(2, entropy - 1) / 10000000000;
 return { state: "ok", length: pw.length, pool: pool, bits: bits, band: band,
 crackSec: crackSec, hasLower: hasLower, hasUpper: hasUpper,
 hasDigit: hasDigit, hasSymbol: hasSymbol };
 },
-format: function (r) { return r.band + " (" + r.bits + " 비트)"; },
+format: function (r) { return r.band + "(" + r.bits + "비트)"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -441,7 +441,7 @@ valid: true, resultText: this.format(r),
 sentenceText: "이 비밀번호는 " + r.band + " 와 " + r.bits + " 약간의 엔트로피. 귀하의 브라우저에서만 확인되었으며 아무데도 전송되지 않았습니다."
 });
 renderBar(ctx.bar, Math.min(100, r.bits / 128 * 100));
-ctx.legendA.textContent = "강도: " + r.band + " (" + r.bits + " 비트)";
+ctx.legendA.textContent = "강도: " + r.band + "(" + r.bits + "비트)";
 ctx.legendB.textContent = "길이: " + r.length + " 캐릭터";
 ctx.bar.setAttribute("aria-label", "128비트 중 엔트로피를 보여주는 막대");
 renderTable(ctx.breakBody, [
@@ -506,7 +506,7 @@ var earned = v.allowance * v.worked / v.year_days;
 return { state: "ok", allowance: v.allowance, worked: v.worked,
 yearDays: v.year_days, earned: earned };
 },
-format: function (r) { return fmtNum(r.earned, 2) + " 일"; },
+format: function (r) { return fmtNum(r.earned, 2) + "일"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -577,7 +577,7 @@ var uk = s - ukTax(s) - ukNI(s);
 var us = s - usTax(s) - usFica(s).total;
 var au = s - auTax(s) - auLevy(s);
 var ca = s - caTax(s) - caCpp(s).total - caEi(s);
-var rows = [["UK", "£", uk], ["USA", "$", us], ["Australia", "A$", au], ["Canada", "C$", ca]];
+var rows = [["UK", "£", uk], ["미국", "$", us], ["호주", "A$", au], ["캐나다", "C$", ca]];
 var best = rows[0];
 for (var i = 1; i < rows.length; i++) if (rows[i][2] > best[2]) best = rows[i];
 return { state: "ok", salary: s, uk: uk, us: us, au: au, ca: ca, best: best };
@@ -717,8 +717,8 @@ loanSaved: loanSaved, savInt: savInt };
 },
 format: function (r) {
 if (Math.abs(r.loanSaved - r.savInt) < 0.005) return "두 선택 사항이 모두 동일합니다: $" + fmtNum(r.loanSaved, 2) + " 어느 쪽이든 얻었습니다.";
-if (r.loanSaved > r.savInt) return "대출금을 지불하면 $만큼 유리합니다." + fmtNum(r.loanSaved - r.savInt, 2);
-return "$만큼 승리를 절약하세요" + fmtNum(r.savInt - r.loanSaved, 2);
+if (r.loanSaved > r.savInt) return "대출금을 지불하면 $" + fmtNum(r.loanSaved - r.savInt, 2) + "만큼 유리합니다.";
+return "저축하면 $" + fmtNum(r.savInt - r.loanSaved, 2) + "만큼 유리합니다.";
 },
 render: function (ctx, r) {
 var winner = Math.max(r.loanSaved, r.savInt);
@@ -818,7 +818,7 @@ var v = n.values;
 var kcal = wholeHalfUp(v.steps * 0.04 * v.weight / 70);
 return { state: "ok", steps: v.steps, weight: v.weight, kcal: kcal };
 },
-format: function (r) { return r.kcal + " 칼로리"; },
+format: function (r) { return r.kcal + "칼로리"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -904,7 +904,7 @@ var tiles = Math.ceil(v.area / tileArea * (1 + v.waste / 100) - 1e-9);
 return { state: "ok", area: v.area, tileArea: tileArea, tiles: tiles,
 boxes: Math.ceil(tiles / 10 - 1e-9) };
 },
-format: function (r) { return r.tiles + " 타일"; },
+format: function (r) { return "타일 " + r.tiles + "개"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -934,7 +934,7 @@ var litres = v.weight * 0.035 + v.activity * 0.4;
 return { state: "ok", weight: v.weight, activity: v.activity, litres: litres,
 base: v.weight * 0.035, extra: v.activity * 0.4 };
 },
-format: function (r) { return fmtNum(r.litres, 1) + " 리터"; },
+format: function (r) { return fmtNum(r.litres, 1) + "리터"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -968,7 +968,7 @@ if (hol > business) return { state: "range", message: "휴일은 해당 범위�
 return { state: "ok", start: s, end: e, total: total, business: business,
 weekend: total - business, holidays: hol, working: business - hol };
 },
-format: function (r) { return r.working + (r.working === 1 ? " 근무일" : " 근무일"); },
+format: function (r) { return "영업일 기준 " + r.working + "일"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -990,3 +990,90 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "개의 나이(년)", min: 0, allowZero: false, max: 30 }
+        ], "개의 나이를 년 단위로 입력하면 사람 나이로 환산한 값이 여기에 표시됩니다 — 버튼을 누를 필요가 없습니다.");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "로그 공식에 따르면 " + fmtSci(r.age) + "살 된 개는 사람 나이로 약 " + fmtNum(r.log, 0) + "살입니다. 크기 표에서는 " + fmtNum(r.table, 0) + "살로, " + r.size + " 개에 해당합니다. 오래된 “7을 곱하기” 규칙으로는 " + fmtNum(r.myth, 0) + "살이라고 합니다 — 하지만 이는 잘못된 믿음입니다. 개는 처음 2년을 빠르게 지나고 그 후에는 훨씬 천천히 나이 들기 때문입니다."
+          : "생후 " + fmtSci(r.age) + "년 된 강아지는 크기 표에서 사람 나이로 약 " + fmtNum(r.table, 0) + "살입니다(개의 생애 첫 1년은 사람 나이로 대략 15년입니다). 로그 공식은 1살부터만 적용됩니다. 오래된 “7을 곱하기” 규칙으로는 " + fmtNum(r.myth, 0) + " — 하지만 이는 잘못된 믿음입니다. 개는 어릴 때 그보다 훨씬 빠르게 성숙하기 때문입니다.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + "살",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "사람 나이: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "개 나이: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "" + fmtNum(r.value, 0) + "살(사람 나이 환산)을 100까지의 척도로 보여주는 막대");
+        var rows = [
+          ["개의 나이", fmtSci(r.age) + pluralWord(r.age, "살", "살")],
+          ["사람 나이, 로그 공식(결과)", r.log !== null ? fmtNum(r.log, 0) : "1살부터 적용"],
+          ["사람 나이, 크기 표 — 소형견", fmtNum(r.small, 0)],
+          ["사람 나이, 크기 표 — 중형견", fmtNum(r.medium, 0)],
+          ["사람 나이, 크기 표 — 대형견", fmtNum(r.large, 0)],
+          ["오래된 7년 규칙(잘못된 믿음)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "위에서 날짜를 선택하면 그날 밤의 달의 위상이 여기에 표시됩니다 — 버튼을 누를 필요가 없습니다." };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "그 날짜를 읽을 수 없었습니다. 날짜를 다시 선택해 주세요." };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["신월", "초승달", "상현달", "볼록달(차오르는)", "보름달", "볼록달(기우는)", "하현달", "그믐달"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "" + fmtDateLong(r.date) + "의 달은 " + r.name + "이며, 월령 " + fmtNum(r.age, 1) + "일(29.53일 주기)이고, 빛나는 비율은 " + fmtNum(r.illum, 0) + "%입니다. 다음 신월은 " + fmtDateLong(r.nextNew) + "이며, 다음 보름달은 " + fmtDateLong(r.nextFull) + "입니다."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "태양에 빛나는 비율: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "월령: " + fmtNum(r.age, 1) + "일";
+        ctx.bar.setAttribute("aria-label", "" + fmtNum(r.illum, 0) + "퍼센트 빛나는 달을 보여주는 막대");
+        renderTable(ctx.breakBody, [
+          ["달의 위상(결과)", r.name],
+          ["조명률", fmtNum(r.illum, 1) + "%"],
+          ["월령", fmtNum(r.age, 1) + "일"],
+          ["다음 신월", fmtDateLong(r.nextNew)],
+          ["다음 보름달", fmtDateLong(r.nextFull)],
+          ["확인한 날짜", fmtDateLong(r.date)]
+        ]);
+      }
+    };
+

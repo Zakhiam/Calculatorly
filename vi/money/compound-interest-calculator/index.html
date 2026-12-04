@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">1,647.01</div>
-        <div class="result-sentence" id="sentence">1,000.00 tăng lên 1,647.01 sau 10 năm với lãi suất 5.00% một năm, ghép lãi 12 lần một năm, theo đơn vị tiền tệ của bạn.</div>
+        <div class="result-sentence" id="sentence">1,000.00 tăng lên 1,647.01 trong 10 years lúc 5.00% mỗi năm, cộng dồn 12 lần mỗi năm, theo tiền tệ của bạn.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,12 +137,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị tiền lãi thu được 647.01 trên giá trị tương lai 1,647.01">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị lãi kiếm được 647.01 trên giá trị tương lai 1,647.01">
         <div class="seg-a" style="width:39.28%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Tiền lãi kiếm được: 647.01</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Lãi kiếm được: 647.01</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Số tiền ban đầu: 1,000.00</span></span>
       </div>
       <div class="table-scroll">
@@ -150,9 +150,9 @@
           <thead><tr><th scope="col">Phần của phép tính của bạn</th><th scope="col" class="num">Giá trị</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Số tiền ban đầu</td><td class="num">1,000.00</td></tr>
-            <tr><td>Tiền lãi kiếm được</td><td class="num">647.01</td></tr>
+            <tr><td>Lãi kiếm được</td><td class="num">647.01</td></tr>
             <tr><td>Giá trị tương lai (kết quả của bạn)</td><td class="num">1,647.01</td></tr>
-            <tr><td>Lãi suất thực tế hàng năm</td><td class="num">5.12%</td></tr>
+            <tr><td>Mức hiệu dụng hàng năm</td><td class="num">5.12%</td></tr>
           </tbody>
         </table>
       </div>
@@ -194,6 +194,9 @@
         <li><a href="/vi/money/simple-interest-calculator/">Máy tính lãi đơn<span class="d">Tính lãi đơn trên số tiền theo thời gian.</span><span class="u mono">calculatorly.online/money/simple-interest-calculator/</span></a></li>
         <li><a href="/vi/money/savings-goal-calculator/">Máy tính mục tiêu tiết kiệm<span class="d">Tính tiết kiệm bao nhiêu mỗi tháng để đạt mục tiêu.</span><span class="u mono">calculatorly.online/money/savings-goal-calculator/</span></a></li>
         <li><a href="/vi/money/retirement-calculator/">Máy tính hưu trí<span class="d">Tính khoản tiết kiệm hưu trí của bạn có thể trị giá bao nhiêu.</span><span class="u mono">calculatorly.online/money/retirement-calculator/</span></a></li>
+        <li><a href="/vi/money/iul-compound-interest-calculator/">Máy tính Lãi Kép IUL<span class="d">Minh họa việc ghi có theo chỉ số với trần, sàn và tỷ lệ tham gia.</span><span class="u mono">calculatorly.online/money/iul-compound-interest-calculator/</span></a></li>
+        <li><a href="/vi/money/reverse-compound-interest-calculator/">Máy tính Lãi Kép Ngược<span class="d">Giải số tiền ban đầu, lãi suất hoặc thời gian mà mục tiêu cần.</span><span class="u mono">calculatorly.online/money/reverse-compound-interest-calculator/</span></a></li>
+        <li><a href="/vi/money/compound-interest-with-withdrawals-calculator/">Máy tính Lãi Kép Có Rút Tiền<span class="d">Tăng trưởng trong khi bạn rút tiền ra mỗi kỳ.</span><span class="u mono">calculatorly.online/money/compound-interest-with-withdrawals-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -234,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Tiền bạc, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-table", "tests": [{"label": "1,000 với lãi suất 5% trong 10 năm, ghép lãi hàng tháng", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "5,000 với lãi suất 4% trong 20 năm, ghép lãi mỗi năm một lần", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Lãi bằng 0: 2,000 ở mức 0% trong 5 năm vẫn là 2,000", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Nhập trống: ô số tiền ban đầu bị bỏ trống", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "trống", "expect_text": "Tiểu bang: trống"}, {"label": "Giá trị rất lớn: 999,999,999,999 ở mức 5% trong 10 năm, hàng tháng", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["tiền gốc", "mức", "năm", "lần"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-table", "tests": [{"label": "1,000 với lãi suất 5% trong 10 năm, ghép lãi hàng tháng", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "5,000 với lãi suất 4% trong 20 năm, ghép lãi mỗi năm một lần", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Lãi bằng 0: 2,000 ở mức 0% trong 5 năm vẫn là 2,000", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Nhập trống: ô số tiền ban đầu bị bỏ trống", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "empty", "expect_text": "Tiểu bang: trống"}, {"label": "Giá trị rất lớn: 999,999,999,999 ở mức 5% trong 10 năm, hàng tháng", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["principal", "rate", "years", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

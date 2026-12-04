@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">23:15</div>
-        <div class="result-sentence" id="sentence">90 dakikalık 5 uyku döngüsü sonrası 07:00'de uyanmak için 23:15'te uyuyun. 6 döngü için 21:45'te uyuyun ve 4 döngü için 00:45'te.</div>
+        <div class="result-sentence" id="sentence">Uyanmak için: 07:00 90 dakikalık 5 uyku döngüsü sonrası, uyuyun: 23:15. 6 döngü için uyuyun: 21:45, ve 4 döngü için 00:45.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,13 +129,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: 9 saatten 7.5 saat uyku">
+      <div class="bar" role="img" id="bar" aria-label="9 saat üzerinden 7.5 saat uyku gösteren çubuk">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">En iyi yatma saati (5 döngü, 7.5 saat): 23:15</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">6 döngü (9 saat): 21:45 | 4 döngü (6 saat): 00:45</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">6 döngü (9 saat): 21:45  |  4 döngü (6 saat): 00:45</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Sağlık ve Fitness merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "uyku", "chart": "bar-table", "tests": [{"label": "Uyanma 07:00, uykuya dalmak için 15 dakika", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Uyanma 06:00, uykuya dalmak için 30 dakika", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Uyanma 08:30, uykuya dalma süresi yok", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Boş girdi: uyanma saati boş bırakıldı", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük değer: uykuya dalmak için 999 dakika", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "aralık", "expect_text": "Uykuya dalma dakikası 0 ile 120 arasında olmalıdır."}], "fields": ["uyanma", "fall_asleep"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "Uyanma 07:00, uykuya dalmak için 15 dakika", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Uyanma 06:00, uykuya dalmak için 30 dakika", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Uyanma 08:30, uykuya dalma süresi yok", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Boş girdi: uyanma saati boş bırakıldı", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük değer: uykuya dalmak için 999 dakika", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "Uykuya dalma dakikası 0 ile 120 arasında olmalıdır."}], "fields": ["wake", "fall_asleep"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

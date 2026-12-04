@@ -105,7 +105,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">Tilbud B er bedre med $3,000.00</div>
-        <div class="result-sentence" id="sentence">Tilbud A er $68,000.00 om året værd, og Tilbud B er $71,000.00 om året værd.</div>
+        <div class="result-sentence" id="sentence">Tilbud A er værd $68,000.00 om året, og Tilbud B er værd $71,000.00 om året.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -158,12 +158,12 @@
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Tilbud A: løn</td><td class="num">$60,000.00</td></tr>
-            <tr><td>Tilbud A: bonus + goder</td><td class="num">$8,000.00</td></tr>
+            <tr><td>Tilbud A: bonus + frynsegoder</td><td class="num">$8,000.00</td></tr>
             <tr><td>Tilbud A total (dit resultat)</td><td class="num">$68,000.00</td></tr>
             <tr><td>Tilbud B: løn</td><td class="num">$58,000.00</td></tr>
-            <tr><td>Tilbud B: bonus + goder</td><td class="num">$13,000.00</td></tr>
+            <tr><td>Tilbud B: bonus + frynsegoder</td><td class="num">$13,000.00</td></tr>
             <tr><td>Tilbud B total</td><td class="num">$71,000.00</td></tr>
-            <tr><td>Forskel</td><td class="num">$3,000.00</td></tr>
+            <tr><td>Difference</td><td class="num">$3,000.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -245,7 +245,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Løn og skat-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "job-offer-comparison", "chart": "bar-table", "tests": [{"label": "Tilbud A $68,000 mod Tilbud B $71,000", "inputs": {"a_salary": "60000", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect": "Tilbud B er bedre med $3,000.00"}, {"label": "Tilbud A vinder: $70,000 mod $60,000", "inputs": {"a_salary": "70000", "a_bonus": "0", "a_benefits": "0", "b_salary": "60000", "b_bonus": "0", "b_benefits": "0"}, "expect": "Tilbud A er bedre med $10,000.00"}, {"label": "Begge tilbud er lige ved $50,000", "inputs": {"a_salary": "50000", "a_bonus": "0", "a_benefits": "0", "b_salary": "45000", "b_bonus": "5000", "b_benefits": "0"}, "expect": "Begge tilbud er lige: $50,000.00 hver."}, {"label": "Tomt input: Tilbud A-løn efterladt tom", "inputs": {"a_salary": "", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget stor værdi: begge tilbud tæt på én billion", "inputs": {"a_salary": "999999999999", "a_bonus": "0", "a_benefits": "0", "b_salary": "999999999998", "b_bonus": "0", "b_benefits": "0"}, "expect": "Tilbud A er bedre med $1.00"}], "fields": ["a_salary", "a_bonus", "a_benefits", "b_salary", "b_bonus", "b_benefits"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "job-offer-comparison", "chart": "bar-table", "tests": [{"label": "Tilbud A $68,000 mod Tilbud B $71,000", "inputs": {"a_salary": "60000", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect": "Tilbud B er bedre med $3,000.00"}, {"label": "Tilbud A vinder: $70,000 mod $60,000", "inputs": {"a_salary": "70000", "a_bonus": "0", "a_benefits": "0", "b_salary": "60000", "b_bonus": "0", "b_benefits": "0"}, "expect": "Tilbud A er bedre med $10,000.00"}, {"label": "Begge tilbud er lige ved $50,000", "inputs": {"a_salary": "50000", "a_bonus": "0", "a_benefits": "0", "b_salary": "45000", "b_bonus": "5000", "b_benefits": "0"}, "expect": "Begge tilbud er ens: $50,000.00 hver."}, {"label": "Tomt input: Tilbud A-løn efterladt tom", "inputs": {"a_salary": "", "a_bonus": "5000", "a_benefits": "3000", "b_salary": "58000", "b_bonus": "8000", "b_benefits": "5000"}, "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget stor værdi: begge tilbud tæt på én billion", "inputs": {"a_salary": "999999999999", "a_bonus": "0", "a_benefits": "0", "b_salary": "999999999998", "b_bonus": "0", "b_benefits": "0"}, "expect": "Tilbud A er bedre med $1.00"}], "fields": ["a_salary", "a_bonus", "a_benefits", "b_salary", "b_bonus", "b_benefits"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

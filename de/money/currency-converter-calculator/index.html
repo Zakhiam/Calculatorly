@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">127.00</div>
-        <div class="result-sentence" id="sentence">100.00 bei einem Kurs von 1.27 sind 127.00. Diese Seite ruft keine Live-Kurse ab — der Kurs ist der, den Sie eingegeben haben.</div>
+        <div class="result-sentence" id="sentence">100.00 bei einem Satz von 1.27 werden zu 127.00. This site does not fetch live rates — the rate is the one you typed.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt den Betrag 100.00 im Vergleich zum umgerechneten Betrag 127.00">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt den Betrag 100.00 gegenüber dem umgerechneten Betrag 127.00">
         <div class="seg-a" style="width:78.74%"></div>
         <div class="seg-b"></div>
       </div>
@@ -144,8 +144,8 @@
             <tr><td>Umzurechnender Betrag</td><td class="num">100.00</td></tr>
             <tr><td>Wechselkurs (von Ihnen eingegeben)</td><td class="num">1.27</td></tr>
             <tr><td>Umrechneter Betrag (Ihr Ergebnis)</td><td class="num">127.00</td></tr>
-            <tr><td>Umgekehrter Satz</td><td class="num">0.7874</td></tr>
-            <tr><td>Derselbe Betrag bei einem Satz von 1.00</td><td class="num">100.00</td></tr>
+            <tr><td>Umgekehrter Kurs</td><td class="num">0.7874</td></tr>
+            <tr><td>Gleicher Betrag zu einem Satz von 1.00</td><td class="num">100.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Geld“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "currency-converter", "chart": "Balken", "tests": [{"label": "100 bei einem Kurs von 1.27", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "250 bei einem Kurs von 0.85", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "1,000 bei einem Kurs von 110", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "Leere Eingabe: das Betrags-Feld leer gelassen", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr großer Betrag: 999,999,999,999 bei einem Satz von 1.5", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["Betrag", "rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "currency-converter", "chart": "Balken", "tests": [{"label": "100 bei einem Kurs von 1.27", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "250 bei einem Kurs von 0.85", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "1,000 bei einem Kurs von 110", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "Leere Eingabe: das Betrags-Feld leer gelassen", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr großer Betrag: 999,999,999,999 bei einem Satz von 1.5", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["amount", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

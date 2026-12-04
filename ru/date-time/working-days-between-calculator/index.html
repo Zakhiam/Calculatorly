@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">4 рабочих дня</div>
-        <div class="result-sentence" id="sentence">С 2 November 2026 по 6 November 2026 — 5 рабочих дней, а с вычетом 1 государственного праздника — 4 рабочих дня.</div>
+        <div class="result-sentence" id="sentence">От 2 November 2026 до 6 November 2026 есть 5 рабочих дней , и при 1 государственный праздник снято, остаётся 4 рабочих дней.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,22 +133,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ваш результат, нарисованный</h2>
       <p>Эта полоса и таблица нарисованы из введённых вами чисел выше. Измените число, и они изменятся вместе с ним.</p>
-      <div class="bar" role="img" id="bar" aria-label="Полоса показывает отработанные дни из рабочих дней">
+      <div class="bar" role="img" id="bar" aria-label="Полоса показывает рабочие дни из деловых дней">
         <div class="seg-a" style="width:80%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Рабочие дни: 4</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Рабочих дней до праздников: 5</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Рабочие дни до праздников: 5</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Дата начала</td><td class="num">2 ноября 2026</td></tr>
-            <tr><td>Дата окончания</td><td class="num">6 ноября 2026</td></tr>
-            <tr><td>Всего дней (считая обе конечные даты)</td><td class="num">5</td></tr>
-            <tr><td>Дни выходных</td><td class="num">0</td></tr>
+            <tr><td>Дата начала</td><td class="num">2 November 2026</td></tr>
+            <tr><td>Дата окончания</td><td class="num">6 November 2026</td></tr>
+            <tr><td>Всего дней (оба конца посчитаны)</td><td class="num">5</td></tr>
+            <tr><td>Выходные дни</td><td class="num">0</td></tr>
             <tr><td>Рабочие дни</td><td class="num">5</td></tr>
             <tr><td>Государственные праздники</td><td class="num">1</td></tr>
             <tr><td>Рабочие дни (ваш результат)</td><td class="num">4</td></tr>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Дата и время», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "working-days-between", "chart": "bar-table", "tests": [{"label": "2–6 ноября 2026, 1 выходной", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "1"}, "expect": "4 рабочих дня"}, {"label": "2–6 ноября 2026, без выходных", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "0"}, "expect": "5 рабочих дней"}, {"label": "Суббота 7 — воскресенье 8 November 2026, без праздников", "inputs": {"start": "2026-11-07", "end": "2026-11-08", "holidays": "0"}, "expect": "0 рабочих дней"}, {"label": "Пустой ввод: конечная дата не заполнена", "inputs": {"start": "2026-11-02", "end": "", "holidays": "1"}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Праздников больше, чем рабочих дней", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "9"}, "expect_state": "range", "expect_text": "Праздники не могут превышать число рабочих дней в диапазоне."}], "fields": ["start", "end", "holidays"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "working-days-between", "chart": "bar-table", "tests": [{"label": "2–6 ноября 2026, 1 выходной", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "1"}, "expect": "4 рабочих дня"}, {"label": "2–6 ноября 2026, без выходных", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "0"}, "expect": "5 рабочих дней"}, {"label": "Суббота 7 — воскресенье 8 November 2026, без праздников", "inputs": {"start": "2026-11-07", "end": "2026-11-08", "holidays": "0"}, "expect": "0 рабочих дней"}, {"label": "Пустой ввод: конечная дата не заполнена", "inputs": {"start": "2026-11-02", "end": "", "holidays": "1"}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Праздников больше, чем рабочих дней", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "9"}, "expect_state": "range", "expect_text": "Праздники не могут превышать число рабочих дней в диапазоне."}], "fields": ["start", "end", "holidays"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

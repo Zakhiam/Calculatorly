@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">108.00</div>
-        <div class="result-sentence" id="sentence">Le total à payer est de 108.00 : le prix de 100.00 plus une taxe de vente de 8.00 à 8.00 %, dans votre propre monnaie.</div>
+        <div class="result-sentence" id="sentence">Le total à payer est 108.00: le prix de 100.00 plus la taxe de vente de 8.00 à 8.00%, dans votre propre monnaie.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Argent, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Taxe de vente : 8 % sur 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Taxe de vente : 20 % sur 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Pas de taxe : 0 % sur 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Saisie vide : la case du prix laissée vide", "inputs": {"price": "", "rate": "8"}, "expect_state": "vide", "expect_text": "État : vide"}, {"label": "Taux supérieur à 100 % : 150 % sur 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalide", "expect_text": "Taux supérieur à 100 %, aucun résultat"}], "fields": ["prix", "taux"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Taxe de vente : 8 % sur 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Taxe de vente : 20 % sur 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Pas de taxe : 0 % sur 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Saisie vide : la case du prix laissée vide", "inputs": {"price": "", "rate": "8"}, "expect_state": "empty", "expect_text": "État : vide"}, {"label": "Taux supérieur à 100 % : 150 % sur 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "Taux supérieur à 100 %, aucun résultat"}], "fields": ["price", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

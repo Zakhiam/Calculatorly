@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">127.00</div>
-        <div class="result-sentence" id="sentence">1.27 kuruyla 100.00, 127.00 eder. Bu site canlı kur çekmez — kur, sizin yazdığınız kurdur.</div>
+        <div class="result-sentence" id="sentence">100.00 oranında 1.27 çevrilir: 127.00. This site does not fetch live rates — the rate is the one you typed.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,23 +129,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: 127.00 dönüştürülen tutara karşı 100.00 tutar">
+      <div class="bar" role="img" id="bar" aria-label="Tutarı gösteren çubuk 100.00 çevrilen tutara karşı 127.00">
         <div class="seg-a" style="width:78.74%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Tutar: 100.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Dönüştürülen tutar: 127.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Çevrilen tutar: 127.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Dönüştürülecek tutar</td><td class="num">100.00</td></tr>
+            <tr><td>Çevrilecek tutar</td><td class="num">100.00</td></tr>
             <tr><td>Döviz kuru (sizin yazdığınız)</td><td class="num">1.27</td></tr>
-            <tr><td>Dönüştürülen tutar (sonucunuz)</td><td class="num">127.00</td></tr>
+            <tr><td>Çevrilen tutar (sonucunuz)</td><td class="num">127.00</td></tr>
             <tr><td>Ters oran</td><td class="num">0.7874</td></tr>
-            <tr><td>1.00 oranıyla aynı tutar</td><td class="num">100.00</td></tr>
+            <tr><td>Aynı tutar, 1.00 oranında</td><td class="num">100.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Para merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "currency-converter", "chart": "çubuk", "tests": [{"label": "1.27 kuruyla 100", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "0.85 kuruyla 250", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "110 kuruyla 1,000", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "Boş girdi: tutar kutusu boş bırakıldı", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük tutar: 1.5 oranında 999,999,999,999", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["tutar", "oran"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "currency-converter", "chart": "çubuk", "tests": [{"label": "1.27 kuruyla 100", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "0.85 kuruyla 250", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "110 kuruyla 1,000", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "Boş girdi: tutar kutusu boş bırakıldı", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük tutar: 1.5 oranında 999,999,999,999", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["amount", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

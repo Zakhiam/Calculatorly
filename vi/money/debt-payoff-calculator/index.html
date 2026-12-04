@@ -149,13 +149,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị tổng nợ $10,000.00 trên nợ cộng tiền lãi tuyết lở">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị tổng nợ $10,000.00 thoát nợ cộng lãi tuyết lở">
         <div class="seg-a" style="width:94.48%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Tổng nợ: $10,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Tiền lãi tuyết lở: $584.66</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Lãi tuyết lở: $584.66</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -164,9 +164,9 @@
             <tr><td>Tổng nợ</td><td class="num">$10,000.00</td></tr>
             <tr><td>Khoản trả hàng tháng</td><td class="num">$1,000.00</td></tr>
             <tr><td>Tháng quả cầu tuyết</td><td class="num">11 tháng</td></tr>
-            <tr><td>Tiền lãi quả cầu tuyết</td><td class="num">$614.09</td></tr>
-            <tr><td>Số tháng tuyết lở</td><td class="num">11 tháng</td></tr>
-            <tr><td>Tiền lãi tuyết lở</td><td class="num">$584.66</td></tr>
+            <tr><td>Lãi quả cầu tuyết</td><td class="num">$614.09</td></tr>
+            <tr><td>Tháng tuyết lở</td><td class="num">11 tháng</td></tr>
+            <tr><td>Lãi tuyết lở</td><td class="num">$584.66</td></tr>
             <tr><td>Thứ tự quả cầu tuyết</td><td class="num">Nợ 3, Nợ 1, Nợ 2</td></tr>
             <tr><td>Thứ tự tuyết lở</td><td class="num">Nợ 1, Nợ 3, Nợ 2</td></tr>
           </tbody>
@@ -250,7 +250,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Tiền bạc, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "thanh", "tests": [{"label": "Các khoản nợ $3,000 ở mức 20%, $5,000 ở mức 10%, $2,000 ở mức 15%, $1,000 một tháng", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "Quả cầu tuyết: 11 tháng, $614.09 tiền lãi. Tuyết lở: 11 tháng, $584.66 tiền lãi."}, {"label": "Các khoản nợ $1,000 ở mức 5% và $2,000 ở mức 25%, $500 một tháng", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "Quả cầu tuyết: 7 tháng, $211.02 tiền lãi. Tuyết lở: 7 tháng, $135.04 tiền lãi."}, {"label": "Khoản trả quá nhỏ: $50 mỗi tháng trên $5,000 ở mức 20%", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "không hợp lệ", "expect_text": "Khoản trả không đủ tiền lãi hàng tháng, vì vậy nợ không bao giờ giảm"}, {"label": "Nhập trống: ô khoản trả hàng tháng bị bỏ trống", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "trống", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Nợ rất lớn: $999,999,999,999 ở mức 12% và $500,000,000,000 ở mức 8%", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "Quả cầu tuyết: 154 tháng, $1,477,698,345,013.24 tiền lãi. Tuyết lở: 125 tháng, $884,107,241,256.08 tiền lãi."}], "fields": ["khoản trả", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "thanh", "tests": [{"label": "Các khoản nợ $3,000 ở mức 20%, $5,000 ở mức 10%, $2,000 ở mức 15%, $1,000 một tháng", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "Quả cầu tuyết: 11 tháng, $614.09 tiền lãi. Tuyết lở: 11 tháng, $584.66 tiền lãi."}, {"label": "Các khoản nợ $1,000 ở mức 5% và $2,000 ở mức 25%, $500 một tháng", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "Quả cầu tuyết: 7 tháng, $211.02 tiền lãi. Tuyết lở: 7 tháng, $135.04 tiền lãi."}, {"label": "Khoản trả quá nhỏ: $50 mỗi tháng trên $5,000 ở mức 20%", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "invalid", "expect_text": "Khoản trả không đủ tiền lãi hàng tháng, vì vậy nợ không bao giờ giảm"}, {"label": "Nhập trống: ô khoản trả hàng tháng bị bỏ trống", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "empty", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Nợ rất lớn: $999,999,999,999 ở mức 12% và $500,000,000,000 ở mức 8%", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "Quả cầu tuyết: 154 tháng, $1,477,698,345,013.24 tiền lãi. Tuyết lở: 125 tháng, $884,107,241,256.08 tiền lãi."}], "fields": ["payment", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

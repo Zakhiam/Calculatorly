@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">$7.25</div>
-        <div class="result-sentence" id="sentence">カリフォルニア州で$100.00の買い物をすると、基本消費税は$7.25なので、合計は$107.25です。郡や市の税金がさらに加わる場合があります。</div>
+        <div class="result-sentence" id="sentence"> における $100.00 購入では California 基本の消費税は $7.25、そのため合計は $107.25。郡と市の税金がさらに加わる場合があります。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,20 +129,20 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：支払総額のうち基本の消費税">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：支払い合計に対する基本の消費税">
         <div class="seg-a" style="width:6.76%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">基本の消費税：$7.25</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">税引き前の価格：$100.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">基本の消費税： $7.25</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">税金前の価格： $100.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>税引き前の価格</td><td class="num">$100.00</td></tr>
-            <tr><td>カリフォルニアの基本税率</td><td class="num">7.250%</td></tr>
+            <tr><td>税金前の価格</td><td class="num">$100.00</td></tr>
+            <tr><td>基本税率： California</td><td class="num">7.250%</td></tr>
             <tr><td>基本の消費税（あなたの結果）</td><td class="num">$7.25</td></tr>
             <tr><td>支払う合計</td><td class="num">$107.25</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> お金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "カリフォルニアの$100（7.25%）", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "テキサスの$200（6.25%）", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "オレゴンの$100（消費税なし）", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "カナダ・オンタリオの$100（13%）", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "空の入力：価格が空欄です", "inputs": {"price": "", "state": "ca"}, "expect_state": "空", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}], "fields": ["price", "state"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "カリフォルニアの$100（7.25%）", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "テキサスの$200（6.25%）", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "オレゴンの$100（消費税なし）", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "カナダ・オンタリオの$100（13%）", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "空の入力：価格が空欄です", "inputs": {"price": "", "state": "ca"}, "expect_state": "empty", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}], "fields": ["price", "state"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

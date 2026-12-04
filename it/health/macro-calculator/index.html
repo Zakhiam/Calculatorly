@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Controllato ✓</div>
         <div class="result-label">Risultato</div>
         <div class="result" id="result">Proteine 150 g, Carboidrati 200 g, Grassi 67 g</div>
-        <div class="result-sentence" id="sentence">Le proteine danno 600 calorie, i carboidrati 800 e i grassi 603, dai grammi arrotondati.</div>
+        <div class="result-sentence" id="sentence">Le proteine danno 600 calorie, carboidrati 800 e grassi 603, dai grammi arrotondati.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -149,9 +149,9 @@
         <table>
           <thead><tr><th scope="col">Parte del tuo calcolo</th><th scope="col" class="num">Valore</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Proteine</td><td class="num">150 g (600 calorie)</td></tr>
-            <tr><td>Carboidrati</td><td class="num">200 g (800 calorie)</td></tr>
-            <tr><td>Grassi</td><td class="num">67 g (603 calorie)</td></tr>
+            <tr><td>Protein</td><td class="num">150 g (600 calorie)</td></tr>
+            <tr><td>Carbs</td><td class="num">200 g (800 calorie)</td></tr>
+            <tr><td>Fat</td><td class="num">67 g (603 calorie)</td></tr>
             <tr><td>Totale dai grammi arrotondati</td><td class="num">2003 calorie</td></tr>
           </tbody>
         </table>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Piano per questo strumento:</strong> una pagina soltanto, nell'hub Salute e fitness, costruita dal modello condiviso senza librerie e senza server. Le voci di sicurezza che richiedono un server (accesso, database, regole per le password) sono N/D — questa è una pagina statica senza accesso e senza dati memorizzati.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "barra", "tests": [{"label": "2,000 calorie, 30% proteine, 40% carboidrati, 30% grassi", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Proteine 150 g, Carboidrati 200 g, Grassi 67 g"}, {"label": "2,500 calorie, 25% proteine, 50% carboidrati, 25% grassi", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Proteine 156 g, Carboidrati 313 g, Grassi 69 g"}, {"label": "La divisione fa 90, non 100", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "non valido", "expect_text": "Proteine, carboidrati e grassi devono fare 100%"}, {"label": "Dato vuoto: la casella delle calorie lasciata vuota", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "vuoto", "expect_text": "Messaggio di richiesta, nessun risultato, nessun NaN"}, {"label": "Calorie molto grandi: 100,000 al giorno, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Proteine 7500 g, Carboidrati 10000 g, Grassi 3333 g"}], "fields": ["calorie", "proteine", "carboidrati", "grassi"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "barra", "tests": [{"label": "2,000 calorie, 30% proteine, 40% carboidrati, 30% grassi", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Proteine 150 g, Carboidrati 200 g, Grassi 67 g"}, {"label": "2,500 calorie, 25% proteine, 50% carboidrati, 25% grassi", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Proteine 156 g, Carboidrati 313 g, Grassi 69 g"}, {"label": "La divisione fa 90, non 100", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "invalid", "expect_text": "Proteine, carboidrati e grassi devono fare 100%"}, {"label": "Dato vuoto: la casella delle calorie lasciata vuota", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "empty", "expect_text": "Messaggio di richiesta, nessun risultato, nessun NaN"}, {"label": "Calorie molto grandi: 100,000 al giorno, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Proteine 7500 g, Carboidrati 10000 g, Grassi 3333 g"}], "fields": ["calories", "protein", "carbs", "fat"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -9,7 +9,7 @@ var business = businessDaysBetween(s, e);
 return { state: "ok", start: s, end: e, total: total,
 business: business, weekend: total - business };
 },
-format: function (r) { return r.business + (r.business === 1 ? " يوم عمل" : " أيام عمل"); },
+format: function (r) { return r.business + " " + arQtyWord(r.business, "يوم عمل", "أيام عمل", "يوم عمل"); },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -90,7 +90,7 @@ return { state: "ok", target: target, days: days, hours: hours,
 minutes: minutes, seconds: seconds, fromMidnight: fromMidnight };
 },
 format: function (r) {
-return r.days + " أيام، " + r.hours + " ساعات، " + r.minutes + " دقائق، " + r.seconds + " ثوانٍ";
+return r.days + " " + arQtyWord(r.days, "يوم", "أيام", "يومًا") + "، " + r.hours + " " + arQtyWord(r.hours, "ساعة", "ساعات", "ساعة") + "، " + r.minutes + " " + arQtyWord(r.minutes, "دقيقة", "دقائق", "دقيقة") + "، " + r.seconds + " " + arQtyWord(r.seconds, "ثانية", "ثوانٍ", "ثانية");
 },
 render: function (ctx, r) {
 setResult({
@@ -427,13 +427,13 @@ if (/[0-9]/.test(pw)) { pool += 10; hasDigit = true; }
 if (/[^a-zA-Z0-9]/.test(pw)) { pool += 33; hasSymbol = true; }
 var entropy = pw.length * Math.log(pool) / Math.log(2);
 var bits = wholeHalfUp(entropy);
-var band = entropy < 28 ? "ضعيفة جدًا" : (entropy < 36 ? "Weak" : (entropy < 60 ? "Fair" : (entropy < 80 ? "Strong" : "قوية جدًا")));
+var band = entropy < 28 ? "ضعيف جدًا" : (entropy < 36 ? "ضعيف" : (entropy < 60 ? "مقبول" : (entropy < 80 ? "قوية" : "قوي جدًا")));
 var crackSec = Math.pow(2, entropy - 1) / 10000000000;
 return { state: "ok", length: pw.length, pool: pool, bits: bits, band: band,
 crackSec: crackSec, hasLower: hasLower, hasUpper: hasUpper,
 hasDigit: hasDigit, hasSymbol: hasSymbol };
 },
-format: function (r) { return r.band + " (" + r.bits + " بت)"; },
+format: function (r) { return r.band + " (" + r.bits + " " + arQtyWord(r.bits, "بت", "بتات", "بتًا") + ")"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -506,7 +506,7 @@ var earned = v.allowance * v.worked / v.year_days;
 return { state: "ok", allowance: v.allowance, worked: v.worked,
 yearDays: v.year_days, earned: earned };
 },
-format: function (r) { return fmtNum(r.earned, 2) + " أيام"; },
+format: function (r) { return fmtNum(r.earned, 2) + " " + arQtyWord(r.earned, "يوم", "أيام", "يومًا"); },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -577,7 +577,7 @@ var uk = s - ukTax(s) - ukNI(s);
 var us = s - usTax(s) - usFica(s).total;
 var au = s - auTax(s) - auLevy(s);
 var ca = s - caTax(s) - caCpp(s).total - caEi(s);
-var rows = [["UK", "£", uk], ["USA", "$", us], ["Australia", "A$", au], ["Canada", "C$", ca]];
+var rows = [["المملكة المتحدة", "£", uk], ["الولايات المتحدة", "$", us], ["أستراليا", "A$", au], ["كندا", "C$", ca]];
 var best = rows[0];
 for (var i = 1; i < rows.length; i++) if (rows[i][2] > best[2]) best = rows[i];
 return { state: "ok", salary: s, uk: uk, us: us, au: au, ca: ca, best: best };
@@ -904,7 +904,7 @@ var tiles = Math.ceil(v.area / tileArea * (1 + v.waste / 100) - 1e-9);
 return { state: "ok", area: v.area, tileArea: tileArea, tiles: tiles,
 boxes: Math.ceil(tiles / 10 - 1e-9) };
 },
-format: function (r) { return r.tiles + " بلاطات"; },
+format: function (r) { return r.tiles + " " + arQtyWord(r.tiles, "بلاطة", "بلاطات", "بلاطة"); },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -968,7 +968,7 @@ if (hol > business) return { state: "range", message: "لا يمكن أن تكو
 return { state: "ok", start: s, end: e, total: total, business: business,
 weekend: total - business, holidays: hol, working: business - hol };
 },
-format: function (r) { return r.working + (r.working === 1 ? " يوم عمل" : " أيام عمل"); },
+format: function (r) { return r.working + " " + arQtyWord(r.working, "يوم عمل", "أيام عمل", "يوم عمل"); },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -990,3 +990,91 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "عمر الكلب (بالسنوات)", min: 0, allowZero: false, max: 30 }
+        ], "اكتب عمر كلبك بالسنوات وسيظهر المعادل بالسنوات البشرية هنا — بدون زر للضغط عليه.");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "بصيغة اللوغاريتم، كلب " + fmtSci(r.age) + "-عام من العمر يبلغ حوالي " + fmtNum(r.log, 0) + " بالسنوات البشرية. يعطي جدول الحجم " + fmtNum(r.table, 0) + " لكلب " + r.size + " كلب. قاعدة «الضرب في 7» القديمة ستقول " + fmtNum(r.myth, 0) + " — إنها خرافة، لأن الكلاب تتسابق عبر أول عامين ثم تتقدم في العمر ببطء أكبر بكثير."
+          : "جرو عمره " + fmtSci(r.age) + " عاماً يبلغ حوالي " + fmtNum(r.table, 0) + " بالسنوات البشرية على جدول الحجم (السنة الأولى من حياة كلب تعادل تقريباً 15 عاماً بشرياً). تنطبق صيغة اللوغاريتم فقط من عمر عام واحد فأعلى. قاعدة «الضرب في 7» القديمة ستقول " + fmtNum(r.myth, 0) + " — إنها خرافة، لأن الكلاب تنضج أسرع بكثير من ذلك في البداية.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + " سنوات بشرية",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "سنوات بشرية: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "سنوات الكلب: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "شريط يوضح " + fmtNum(r.value, 0) + " سنوات بشرية على مقياس حتى 100");
+        var rows = [
+          ["عمر الكلب", fmtSci(r.age) + pluralWord(r.age, " عام", " years")],
+          ["سنوات بشرية، صيغة لوغاريتمية (نتيجتك)", r.log !== null ? fmtNum(r.log, 0) : "ينطبق من عمر عام واحد فأعلى"],
+          ["سنوات بشرية، جدول الحجم — كلب صغير", fmtNum(r.small, 0)],
+          ["سنوات بشرية، جدول الحجم — كلب متوسط", fmtNum(r.medium, 0)],
+          ["سنوات بشرية، جدول الحجم — كلب كبير", fmtNum(r.large, 0)],
+          ["قاعدة الـ 7 سنوات القديمة (خرافة)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "اختر تاريخاً أعلاه وسيظهر طور القمر لتلك الليلة هنا — بدون زر للضغط عليه." };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "تعذر قراءة ذلك التاريخ. يرجى اختيار التاريخ من جديد." };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["قمر جديد", "هلال متزايد", "الربع الأول", "أحدب متزايد", "قمر كامل", "أحدب متناقص", "الربع الأخير", "هلال متناقص"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "في " + fmtDateLong(r.date) + " القمر هو " + r.name + ", " + fmtNum(r.age, 1) + " يوماً في دورته البالغة 29.53 يوم و " + fmtNum(r.illum, 0) + "% مضاء. القمر الجديد التالي هو " + fmtDateLong(r.nextNew) + " والقمر الكامل التالي هو " + fmtDateLong(r.nextFull) + "."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "مضاء بالشمس: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "عمر القمر: " + fmtNum(r.age, 1) + " أيام";
+        ctx.bar.setAttribute("aria-label", "شريط يوضح " + fmtNum(r.illum, 0) + " بالمئة من القمر مضاءً");
+        renderTable(ctx.breakBody, [
+          ["طور القمر (نتيجتك)", r.name],
+          ["الإضاءة", fmtNum(r.illum, 1) + "%"],
+          ["عمر القمر", fmtNum(r.age, 1) + " أيام"],
+          ["القمر الجديد التالي", fmtDateLong(r.nextNew)],
+          ["القمر الكامل التالي", fmtDateLong(r.nextFull)],
+          ["التاريخ الذي تم فحصه", fmtDateLong(r.date)]
+        ]);
+      }
+    };
+
+

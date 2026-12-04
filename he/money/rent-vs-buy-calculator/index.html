@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">השכירות זולה יותר ב-$34,604.63</div>
-        <div class="result-sentence" id="sentence">הקנייה עולה $214,604.63 במשך 10 שנים; השכרה עולה $180,000.00. שני הסכומים נפגשים לאחר כ-23.63 שנים.</div>
+        <div class="result-sentence" id="sentence">עלויות קנייה $214,604.63 על פני 10 שנים; שכירות עולה $180,000.00. שני הסכומים הכוללים נפגשים אחרי כ-23.63 שנים.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,13 +141,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את הסכום הזול יותר של $180,000.00 לעומת הסכום היקר ביותר של $214,604.63">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את הסכום הכולל הזול יותר $180,000.00 מול הסכום היקר ביותר $214,604.63">
         <div class="seg-a" style="width:83.88%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">סה"כ בחירה זולה יותר: $180,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">סה"כ הבחירה היקרה ביותר: $214,604.63</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">סכום הבחירה הזולה יותר: $180,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">סכום הבחירה היקרה ביותר: $214,604.63</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -156,8 +156,8 @@
             <tr><td>תשלום משכנתא חודשי (תקופה של 30 שנה)</td><td class="num">$1,288.37</td></tr>
             <tr><td>עלות כוללת של קנייה על פני 10 שנים</td><td class="num">$214,604.63</td></tr>
             <tr><td>עלות כוללת של שכירות על פני 10 שנים</td><td class="num">$180,000.00</td></tr>
-            <tr><td>הבדל</td><td class="num">$34,604.63</td></tr>
-            <tr><td>שנת איזון</td><td class="num">כ-23.63 שנים</td></tr>
+            <tr><td>Difference</td><td class="num">$34,604.63</td></tr>
+            <tr><td>שנת איזון</td><td class="num">בערך 23.63 שנים</td></tr>
           </tbody>
         </table>
       </div>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, ב-Money hub, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "השכרה לעומת קניה", "chart": "בר", "tests": [{"label": "שכירות $1,500, בית $300,000, פיקדון $60,000, 5%, 10 שנים", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "השכירות זולה יותר ב-$34,604.63"}, {"label": "שכירות $2,500, בית $200,000, פיקדון $40,000, 4%, 20 שנה", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "הקנייה זולה יותר ב-$376,672.53"}, {"label": "שכירות $1,200, בית $150,000, פיקדון $30,000, 6%, 5 שנים", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "השכירות זולה יותר ב-$1,167.64"}, {"label": "קלט ריק: תיבת ההשכרה נותרה ריקה", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "ריק", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "ערכים גדולים מאוד: שכירות $50,000, בית $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "השכירות זולה יותר ב-$71,528,875,809.17"}], "fields": ["לשכור", "מחיר", "להפקיד", "קצב", "שנים"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "בר", "tests": [{"label": "שכירות $1,500, בית $300,000, פיקדון $60,000, 5%, 10 שנים", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "השכירות זולה יותר ב-$34,604.63"}, {"label": "שכירות $2,500, בית $200,000, פיקדון $40,000, 4%, 20 שנה", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "הקנייה זולה יותר ב-$376,672.53"}, {"label": "שכירות $1,200, בית $150,000, פיקדון $30,000, 6%, 5 שנים", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "השכירות זולה יותר ב-$1,167.64"}, {"label": "קלט ריק: תיבת ההשכרה נותרה ריקה", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "empty", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "ערכים גדולים מאוד: שכירות $50,000, בית $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "השכירות זולה יותר ב-$71,528,875,809.17"}], "fields": ["rent", "price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

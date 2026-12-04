@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">469.70</div>
-        <div class="result-sentence" id="sentence">Khoản trả hàng tháng của bạn là 469.70 cho khoản vay 20,000.00 (xe có giá 25,000.00 trừ tiền đặt cọc 5,000.00) trong 4 năm ở mức 6.00% mỗi năm, theo tiền tệ của bạn.</div>
+        <div class="result-sentence" id="sentence">Khoản trả hàng tháng của bạn là 469.70 cho khoản vay 20,000.00 (xe có giá 25,000.00 trừ tiền đặt cọc 5,000.00) trong 4 years lúc 6.00% mỗi năm, theo tiền tệ của bạn.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị tổng tiền lãi 2,545.63 trên tổng số tiền đã trả 22,545.63">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị tổng lãi 2,545.63 trên tổng đã trả 22,545.63">
         <div class="seg-a" style="width:11.29%"></div>
         <div class="seg-b"></div>
       </div>
@@ -150,7 +150,7 @@
           <thead><tr><th scope="col">Phần của phép tính của bạn</th><th scope="col" class="num">Giá trị</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Giá xe</td><td class="num">25,000.00</td></tr>
-            <tr><td>Tiền đặt cọc</td><td class="num">−5,000.00</td></tr>
+            <tr><td>Deposit</td><td class="num">−5,000.00</td></tr>
             <tr><td>Số tiền đã vay</td><td class="num">20,000.00</td></tr>
             <tr><td>Khoản trả hàng tháng (kết quả của bạn)</td><td class="num">469.70</td></tr>
             <tr><td>Tổng lãi</td><td class="num">2,545.63</td></tr>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Tiền bạc, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "Khoản trả hàng tháng: xe 25,000, tiền đặt cọc 5,000, 6% trong 4 năm", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "Khoản trả hàng tháng: xe 20,000, không tiền đặt cọc, 5% trong 5 năm", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "Tiền đặt cọc bao phủ toàn bộ giá: xe 30,000, tiền đặt cọc 30,000", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "Nhập trống: ô giá xe bị bỏ trống", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "trống", "expect_text": "Tiểu bang: trống"}, {"label": "Tiền đặt cọc lớn hơn giá: xe 20,000, tiền đặt cọc 25,000", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "không hợp lệ", "expect_text": "Tiền đặt cọc lớn hơn giá, không có kết quả"}], "fields": ["giá", "tiền đặt cọc", "mức", "năm"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "Khoản trả hàng tháng: xe 25,000, tiền đặt cọc 5,000, 6% trong 4 năm", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "Khoản trả hàng tháng: xe 20,000, không tiền đặt cọc, 5% trong 5 năm", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "Tiền đặt cọc bao phủ toàn bộ giá: xe 30,000, tiền đặt cọc 30,000", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "Nhập trống: ô giá xe bị bỏ trống", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "empty", "expect_text": "Tiểu bang: trống"}, {"label": "Tiền đặt cọc lớn hơn giá: xe 20,000, tiền đặt cọc 25,000", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "invalid", "expect_text": "Tiền đặt cọc lớn hơn giá, không có kết quả"}], "fields": ["price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

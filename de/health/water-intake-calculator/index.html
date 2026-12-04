@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">2.9 Liter</div>
-        <div class="result-sentence" id="sentence">Bei 70.00 kg mit 1.00 aktiven Stunden sollten Sie 2.9 Liter Wasser pro Tag anstreben. Dies ist nur eine allgemeine Orientierung, kein medizinischer Rat.</div>
+        <div class="result-sentence" id="sentence">Um 70.00 kg mit 1.00 aktive Stunden, streben Sie 2.9 Liter Wasser pro Tag. Dies ist nur eine allgemeine Orientierung, keine medizinische Beratung.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,14 +135,14 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Tägliche Aufnahme: 2.9 Liter</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Anleitung: höchstens etwa 4 Liter pro Tag</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Orientierung: höchstens etwa 4 Liter pro Tag</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Grundbetrag (35 ml pro kg)</td><td class="num">2.45 Liter</td></tr>
-            <tr><td>Extra für Aktivität (400 ml pro Stunde)</td><td class="num">0.40 Liter</td></tr>
+            <tr><td>Zusätzlich für Aktivität (400 ml pro Stunde)</td><td class="num">0.40 Liter</td></tr>
             <tr><td>Tägliche Wasseraufnahme (Ihr Ergebnis)</td><td class="num">2.9 Liter</td></tr>
             <tr><td>In Millilitern</td><td class="num">2,850 ml</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Gesundheit und Fitness“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 aktive Stunde", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 Liter"}, {"label": "80 kg, keine Aktivität", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 Liter"}, {"label": "60 kg, 2 aktive Stunden", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 Liter"}, {"label": "Leere Eingabe: Gewicht leer gelassen", "inputs": {"weight": "", "activity": "1"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Gewicht unter dem Bereich: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "Das Gewicht muss zwischen 20 und 300 kg liegen."}], "fields": ["Gewicht", "Aktivität"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 aktive Stunde", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 Liter"}, {"label": "80 kg, keine Aktivität", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 Liter"}, {"label": "60 kg, 2 aktive Stunden", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 Liter"}, {"label": "Leere Eingabe: Gewicht leer gelassen", "inputs": {"weight": "", "activity": "1"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Gewicht unter dem Bereich: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "Das Gewicht muss zwischen 20 und 300 kg liegen."}], "fields": ["weight", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

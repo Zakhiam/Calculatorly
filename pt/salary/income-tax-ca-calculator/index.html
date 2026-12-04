@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">C$8,242.73</div>
-        <div class="result-sentence" id="sentence">O seu imposto federal sobre o rendimento é C$8,242.73 por ano sobre um salário de C$70,000.00, depois do crédito do montante pessoal básico de C$2,303.28. O imposto provincial não está incluído.</div>
+        <div class="result-sentence" id="sentence">O seu imposto federal sobre o rendimento é C$8,242.73 por ano com um salário de C$70,000.00, após o crédito do montante pessoal básico de C$2,303.28. O imposto provincial não está incluído.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -145,7 +145,7 @@
             <tr><td>Salário bruto</td><td class="num">C$70,000.00</td></tr>
             <tr><td>Imposto sobre os escalões, antes dos créditos</td><td class="num">C$10,546.01</td></tr>
             <tr><td>Montante pessoal básico</td><td class="num">C$16,452.00</td></tr>
-            <tr><td>Crédito a 14% (montante pessoal básico × 14%)</td><td class="num">−C$2,303.28</td></tr>
+            <tr><td>Credit at 14% (basic personal amount × 14%)</td><td class="num">−C$2,303.28</td></tr>
             <tr><td>Imposto federal sobre o rendimento (o seu resultado)</td><td class="num">C$8,242.73</td></tr>
             <tr><td>Imposto federal por mês</td><td class="num">C$686.89</td></tr>
             <tr><td>Taxa efetiva de imposto</td><td class="num">11.78%</td></tr>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Salário e Impostos, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-ca", "chart": "bar-table", "tests": [{"label": "Imposto federal: C$70,000 em 2026", "inputs": {"salary": "70000"}, "expect": "C$8,242.73"}, {"label": "Imposto federal: C$40,000 em 2026", "inputs": {"salary": "40000"}, "expect": "C$3,296.72"}, {"label": "Imposto federal: C$150,000 em 2026", "inputs": {"salary": "150000"}, "expect": "C$26,455.25"}, {"label": "Entrada vazia: a caixa do salário deixada em branco", "inputs": {"salary": ""}, "expect_state": "vazio", "expect_text": "Estado: vazio"}, {"label": "Valor muito grande: C$999,999,999,999 em 2026", "inputs": {"salary": "999999999999"}, "expect": "C$329,999,971,899.66"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-ca", "chart": "bar-table", "tests": [{"label": "Imposto federal: C$70,000 em 2026", "inputs": {"salary": "70000"}, "expect": "C$8,242.73"}, {"label": "Imposto federal: C$40,000 em 2026", "inputs": {"salary": "40000"}, "expect": "C$3,296.72"}, {"label": "Imposto federal: C$150,000 em 2026", "inputs": {"salary": "150000"}, "expect": "C$26,455.25"}, {"label": "Entrada vazia: a caixa do salário deixada em branco", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Estado: vazio"}, {"label": "Valor muito grande: C$999,999,999,999 em 2026", "inputs": {"salary": "999999999999"}, "expect": "C$329,999,971,899.66"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

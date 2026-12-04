@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">56.7–76.3 kg</div>
-        <div class="result-sentence" id="sentence">Fourchette normale 56.7–76.3 kg (124.9–168.1 lb). Idéal Devine : 70.5 kg.</div>
+        <div class="result-sentence" id="sentence">Plage saine 56.7–76.3 kg (124.9–168.1 lb). Idéal de Devine : 70.5 kg.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,23 +129,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Votre résultat, en graphique</h2>
       <p>Cette barre et ce tableau sont établis à partir des chiffres que vous avez saisis ci-dessus. Changez un chiffre et ils changent avec lui.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barre montrant le poids idéal de Devine dans la plage normale">
+      <div class="bar" role="img" id="bar" aria-label="Barre montrant le poids idéal de Devine dans la plage saine">
         <div class="seg-a" style="width:70.45%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Fourchette normale : 56.7–76.3 kg</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Idéal Devine : 70.5 kg</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Plage saine : 56.7–76.3 kg</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Idéal de Devine : 70.5 kg</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Poids normal le plus bas</td><td class="num">56.7 kg</td></tr>
-            <tr><td>Poids normal le plus élevé</td><td class="num">76.3 kg</td></tr>
-            <tr><td>Poids normal le plus bas</td><td class="num">124.9 lb</td></tr>
-            <tr><td>Poids normal le plus élevé</td><td class="num">168.1 lb</td></tr>
-            <tr><td>Poids idéal Devine</td><td class="num">70.5 kg</td></tr>
+            <tr><td>Poids sain le plus bas</td><td class="num">56.7 kg</td></tr>
+            <tr><td>Poids sain le plus élevé</td><td class="num">76.3 kg</td></tr>
+            <tr><td>Poids sain le plus bas</td><td class="num">124.9 lb</td></tr>
+            <tr><td>Poids sain le plus élevé</td><td class="num">168.1 lb</td></tr>
+            <tr><td>Poids idéal de Devine</td><td class="num">70.5 kg</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Santé et forme, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ideal-weight", "chart": "barre", "tests": [{"label": "Homme, 175 cm", "inputs": {"sex": "homme", "height": "175"}, "expect": "56.7–76.3 kg"}, {"label": "Femme, 160 cm de taille", "inputs": {"sex": "femme", "height": "160"}, "expect": "47.4–63.7 kg"}, {"label": "100 cm de haut", "inputs": {"sex": "homme", "height": "100"}, "expect": "18.5–24.9 kg"}, {"label": "Saisie vide : la case de la taille laissée vide", "inputs": {"sex": "homme", "height": ""}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Taille hors limites : 300 cm", "inputs": {"sex": "homme", "height": "300"}, "expect_state": "invalide", "expect_text": "La taille doit être entre 100 et 250 cm"}], "fields": ["sex", "taille"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "ideal-weight", "chart": "barre", "tests": [{"label": "Homme, 175 cm", "inputs": {"sex": "male", "height": "175"}, "expect": "56.7–76.3 kg"}, {"label": "Femme, 160 cm de taille", "inputs": {"sex": "female", "height": "160"}, "expect": "47.4–63.7 kg"}, {"label": "100 cm de haut", "inputs": {"sex": "male", "height": "100"}, "expect": "18.5–24.9 kg"}, {"label": "Saisie vide : la case de la taille laissée vide", "inputs": {"sex": "male", "height": ""}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Taille hors limites : 300 cm", "inputs": {"sex": "male", "height": "300"}, "expect_state": "invalid", "expect_text": "La taille doit être entre 100 et 250 cm"}], "fields": ["sex", "height"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

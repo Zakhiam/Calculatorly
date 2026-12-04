@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
         <div class="result" id="result">8 ঘণ্টা 15 মিনিট</div>
-        <div class="result-sentence" id="sentence">09:30 থেকে 17:45-এর মধ্যে সময় হলো 8 ঘণ্টা 15 মিনিট। 09:30 প্লাস 2 ঘণ্টা 30 মিনিট হলো 12:00।</div>
+        <div class="result-sentence" id="sentence">মধ্যবর্তী সময় 09:30 এবং 17:45 হল 8 ঘণ্টা 15 মিনিট. 09:30 প্লাস 2 ঘণ্টা 30 মিনিট হল 12:00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,20 +141,20 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: পুরো দিনের মধ্যে 8 ঘণ্টা 15 মিনিট">
+      <div class="bar" role="img" id="bar" aria-label="বার দেখাচ্ছে 8 ঘণ্টা 15 মিনিট পুরো দিনের মধ্যে">
         <div class="seg-a" style="width:34.38%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">দুটি সময়ের মধ্যে সময়: 8 ঘণ্টা 15 মিনিট</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">09:30 যোগ 2 ঘণ্টা 30 মিনিট: 12:00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">দুটি সময়ের মধ্যবর্তী সময়: 8 ঘণ্টা 15 মিনিট</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">09:30 প্লাস 2 ঘণ্টা 30 মিনিট: 12:00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">আপনার হিসাবের অংশ</th><th scope="col" class="num">মান</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>দুটি সময়ের মধ্যে সময় (আপনার ফলাফল)</td><td class="num">8 ঘণ্টা 15 মিনিট</td></tr>
-            <tr><td>09:30 যোগ 2 ঘণ্টা 30 মিনিট</td><td class="num">12:00</td></tr>
+            <tr><td>দুটি সময়ের মধ্যবর্তী সময় (আপনার ফলাফল)</td><td class="num">8 ঘণ্টা 15 মিনিট</td></tr>
+            <tr><td>09:30 প্লাস 2 ঘণ্টা 30 মিনিট</td><td class="num">12:00</td></tr>
             <tr><td>09:30 বিয়োগ 2 ঘণ্টা 30 মিনিট</td><td class="num">07:00</td></tr>
           </tbody>
         </table>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, তারিখ আর সময় হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "09:30 থেকে 17:45-এর মধ্যে সময়", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "যোগ করুন"}, "expect": "8 ঘণ্টা 15 মিনিট"}, {"label": "রাতের শিফট: 22:00 থেকে 06:30-এর মধ্যে সময়", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "যোগ করুন"}, "expect": "8 ঘণ্টা 30 মিনিট"}, {"label": "একই সময় দুবার: 12:00 থেকে 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 ঘণ্টা 0 মিনিট"}, {"label": "খালি লেখা: শুরুর সময়ের ঘর খালি রাখা হয়েছে", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "যোগ করুন"}, "expect_state": "খালি", "expect_text": "অবস্থা: খালি"}, {"label": "সীমার বাইরে: যোগ করার 75 মিনিট", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "যোগ করুন"}, "expect_state": "invalid", "expect_text": "59-এর ওপরে মিনিট, কোনো ফলাফল নেই"}], "fields": ["start", "শেষ", "ঘণ্টা", "মিনিট", "দিক"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "09:30 থেকে 17:45-এর মধ্যে সময়", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect": "8 ঘণ্টা 15 মিনিট"}, {"label": "রাতের শিফট: 22:00 থেকে 06:30-এর মধ্যে সময়", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "add"}, "expect": "8 ঘণ্টা 30 মিনিট"}, {"label": "একই সময় দুবার: 12:00 থেকে 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 ঘণ্টা 0 মিনিট"}, {"label": "খালি লেখা: শুরুর সময়ের ঘর খালি রাখা হয়েছে", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect_state": "empty", "expect_text": "অবস্থা: খালি"}, {"label": "সীমার বাইরে: যোগ করার 75 মিনিট", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "add"}, "expect_state": "invalid", "expect_text": "59-এর ওপরে মিনিট, কোনো ফলাফল নেই"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sprawdzone ✓</div>
         <div class="result-label">Wynik</div>
         <div class="result" id="result">12.50 dni</div>
-        <div class="result-sentence" id="sentence">Przy 130.00 z 260.00 przepracowanych dni zarobiłeś 12.50 dni z 25.00-dniowego limitu.</div>
+        <div class="result-sentence" id="sentence">Z 130.00 z 260.00 dni pracujących wykonanych, zarobiłeś 12.50 dni z Twojego 25.00-dniowy limit.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -138,8 +138,8 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Wypracowane dni: 12.50</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Dni do wypracowania: 12.50</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Zarobione dni: 12.50</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Dni pozostałe do zarobienia: 12.50</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -148,8 +148,8 @@
             <tr><td>Roczny limit</td><td class="num">25.00 dni</td></tr>
             <tr><td>Przepracowane dni pracujące</td><td class="num">130.00</td></tr>
             <tr><td>Dni pracujące w roku</td><td class="num">260.00</td></tr>
-            <tr><td>Wypracowane dni (Twój wynik)</td><td class="num">12.50 dni</td></tr>
-            <tr><td>Dni do wypracowania</td><td class="num">12.50 dni</td></tr>
+            <tr><td>Zarobione dni (Twój wynik)</td><td class="num">12.50 dni</td></tr>
+            <tr><td>Dni pozostałe do zarobienia</td><td class="num">12.50 dni</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan tego narzędzia:</strong> tylko jedna strona, w dziale Pensja i podatki, zbudowana ze wspólnego szablonu bez bibliotek i bez serwera. Elementy bezpieczeństwa wymagające serwera (logowanie, baza danych, zasady haseł) nie dotyczą — to statyczna strona bez logowania i bez przechowywanych danych.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 dni, wykonano 130 z 260 dni", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 dni"}, {"label": "20 dni, wykonano 65 z 260 dni", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 dni"}, {"label": "28 dni, cały rok wykonany", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 dni"}, {"label": "Puste dane: wymiar pozostawiony pusty", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "Komunikat zachęty, brak wyniku, brak NaN"}, {"label": "Więcej przepracowanych dni niż w roku", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "Przepracowane dni nie mogą przekraczać liczby dni roboczych w roku."}], "fields": ["dodatek", "worked", "year_days"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 dni, wykonano 130 z 260 dni", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 dni"}, {"label": "20 dni, wykonano 65 z 260 dni", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 dni"}, {"label": "28 dni, cały rok wykonany", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 dni"}, {"label": "Puste dane: wymiar pozostawiony pusty", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "Komunikat zachęty, brak wyniku, brak NaN"}, {"label": "Więcej przepracowanych dni niż w roku", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "Przepracowane dni nie mogą przekraczać liczby dni roboczych w roku."}], "fields": ["allowance", "worked", "year_days"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

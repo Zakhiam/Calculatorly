@@ -127,7 +127,7 @@ fixedPay: fPay, varPay: vPay,
 fixedTotal: fPay * months, varTotal: vPay * months };
 },
 format: function (r) {
-if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "Parehong pareho ang gastos ng dalawang loan: $" + fmtNum(r.fixedTotal, 2) + " sa kabuuan.";
+if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "Pareho ang gastos ng parehong pautang: $" + fmtNum(r.fixedTotal, 2) + " sa kabuuan.";
 if (r.fixedTotal < r.varTotal) return "Mas mura ang Fixed ng $" + fmtNum(r.varTotal - r.fixedTotal, 2);
 return "Mas mura ang Variable ng $" + fmtNum(r.fixedTotal - r.varTotal, 2);
 },
@@ -232,9 +232,9 @@ var bt = v.b_salary + v.b_bonus + v.b_benefits;
 return { state: "ok", aTotal: at, bTotal: bt, a: v, b: v };
 },
 format: function (r) {
-if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "Parehong pantay ang dalawang offer: $" + fmtNum(r.aTotal, 2) + " bawat isa.";
-if (r.aTotal > r.bTotal) return "Mas mahusay ang Offer A ng $" + fmtNum(r.aTotal - r.bTotal, 2);
-return "Mas mahusay ang Offer B ng $" + fmtNum(r.bTotal - r.aTotal, 2);
+if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "Pareho ang parehong alok: $" + fmtNum(r.aTotal, 2) + " bawat isa.";
+if (r.aTotal > r.bTotal) return "Mas mainam ang Alok A ng $" + fmtNum(r.aTotal - r.bTotal, 2);
+return "Mas mainam ang Alok B ng $" + fmtNum(r.bTotal - r.aTotal, 2);
 },
 render: function (ctx, r) {
 var better = Math.max(r.aTotal, r.bTotal);
@@ -717,8 +717,8 @@ loanSaved: loanSaved, savInt: savInt };
 },
 format: function (r) {
 if (Math.abs(r.loanSaved - r.savInt) < 0.005) return "Parehong pantay ang dalawang pagpipilian: $" + fmtNum(r.loanSaved, 2) + " nakuha sa alinmang paraan.";
-if (r.loanSaved > r.savInt) return "Mas panalo ang pagbabayad ng loan ng $" + fmtNum(r.loanSaved - r.savInt, 2);
-return "Mas panalo ang pag-iipon ng $" + fmtNum(r.savInt - r.loanSaved, 2);
+if (r.loanSaved > r.savInt) return "Ang pagbabayad ng pautang ang nanalo ng $" + fmtNum(r.loanSaved - r.savInt, 2);
+return "Ang pag-iipon ang nanalo ng $" + fmtNum(r.savInt - r.loanSaved, 2);
 },
 render: function (ctx, r) {
 var winner = Math.max(r.loanSaved, r.savInt);
@@ -968,7 +968,7 @@ if (hol > business) return { state: "range", message: "Hindi maaaring mas marami
 return { state: "ok", start: s, end: e, total: total, business: business,
 weekend: total - business, holidays: hol, working: business - hol };
 },
-format: function (r) { return r.working + (r.working === 1 ? " araw ng trabaho" : " mga araw ng trabaho"); },
+format: function (r) { return r.working + " araw ng trabaho"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -990,3 +990,91 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "Edad ng aso (taon)", min: 0, allowZero: false, max: 30 }
+        ], "Ilagay ang edad ng iyong aso sa taon at lilitaw dito ang katumbas sa human years — walang button na pipindutin.");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "Ayon sa logarithmic formula, ang isang " + fmtSci(r.age) + " taong aso ay humigit-kumulang " + fmtNum(r.log, 0) + " sa human years. Ang size table ay nagbibigay ng " + fmtNum(r.table, 0) + " para sa isang " + r.size + " na aso. Ang lumang panuntunang “multiply by 7” ay magsasabing " + fmtNum(r.myth, 0) + " — isang mito iyon, dahil mabilis na lumalampas ang mga aso sa kanilang unang dalawang taon at pagkatapos ay mas mabagal nang tumatanda."
+          : "Ang isang tuta na " + fmtSci(r.age) + " taon ay humigit-kumulang " + fmtNum(r.table, 0) + " sa human years ayon sa size table (ang unang taon ng buhay ng aso ay humigit-kumulang 15 human years). Ang logarithmic formula ay para lang sa edad 1 pataas. Ang lumang panuntunang “multiply by 7” ay magsasabing " + fmtNum(r.myth, 0) + " — isang mito iyon, dahil mas mabilis tumanda ang mga aso sa simula.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + " human years",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "Human years: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "Dog years: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "Bar na nagpapakita ng " + fmtNum(r.value, 0) + " human years sa sukat na hanggang 100");
+        var rows = [
+          ["Edad ng aso", fmtSci(r.age) + pluralWord(r.age, " taon", " taon")],
+          ["Human years, logarithmic formula (iyong resulta)", r.log !== null ? fmtNum(r.log, 0) : "Para sa edad 1 pataas"],
+          ["Human years, size table — maliit na aso", fmtNum(r.small, 0)],
+          ["Human years, size table — katamtamang aso", fmtNum(r.medium, 0)],
+          ["Human years, size table — malaking aso", fmtNum(r.large, 0)],
+          ["Ang lumang 7-year rule (isang mito)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "Pumili ng petsa sa itaas at lilitaw dito ang moon phase para sa gabing iyon — walang button na pipindutin." };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "Hindi mabasa ang petsang iyon. Pakipili ulit ang petsa." };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["New Moon", "Waxing Crescent", "First Quarter", "Waxing Gibbous", "Full Moon", "Waning Gibbous", "Last Quarter", "Waning Crescent"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "Sa " + fmtDateLong(r.date) + " ang buwan ay isang " + r.name + ", " + fmtNum(r.age, 1) + " araw na sa 29.53-araw na cycle nito at " + fmtNum(r.illum, 0) + "% ang liwanag. Ang susunod na bagong buwan ay sa " + fmtDateLong(r.nextNew) + " at ang susunod na kabilugan ay sa " + fmtDateLong(r.nextFull) + "."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "Naliliwanagan ng araw: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "Edad ng buwan: " + fmtNum(r.age, 1) + " araw";
+        ctx.bar.setAttribute("aria-label", "Bar na nagpapakita ng " + fmtNum(r.illum, 0) + " porsyento ng buwan na naliliwanagan");
+        renderTable(ctx.breakBody, [
+          ["Moon phase (iyong resulta)", r.name],
+          ["Liwanag", fmtNum(r.illum, 1) + "%"],
+          ["Edad ng buwan", fmtNum(r.age, 1) + " araw"],
+          ["Susunod na bagong buwan", fmtDateLong(r.nextNew)],
+          ["Susunod na kabilugan", fmtDateLong(r.nextFull)],
+          ["Petsang sinuri", fmtDateLong(r.date)]
+        ]);
+      }
+    };
+

@@ -100,8 +100,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
-        <div class="result" id="result">Å leie er billigere av $34,604.63</div>
-        <div class="result-sentence" id="sentence">Kjøp koster $214,604.63 over 10 år; leiekostnader $180,000.00. De to totalene møtes etter omtrent 23.63 år.</div>
+        <div class="result" id="result">Å leie er billigere med $34,604.63</div>
+        <div class="result-sentence" id="sentence">Kjøpskostnader $214,604.63 over 10 år; leiekostnader $180,000.00. De to totalene møtes etter ca 23.63 år.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser den billigste totalen $180,000.00 mot den dyreste totalen $214,604.63">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser den billigere totalen $180,000.00 mot den dyreste summen $214,604.63">
         <div class="seg-a" style="width:83.88%"></div>
         <div class="seg-b"></div>
       </div>
@@ -154,9 +154,9 @@
           <thead><tr><th scope="col">En del av summen din</th><th scope="col" class="num">Verdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Månedlig boliglånsbetaling (30 års løpetid)</td><td class="num">$1,288.37</td></tr>
-            <tr><td>Totalkostnad ved kjøp over 10 år</td><td class="num">$214,604.63</td></tr>
-            <tr><td>Totale leiekostnader over 10 år</td><td class="num">$180,000.00</td></tr>
-            <tr><td>Forskjell</td><td class="num">$34,604.63</td></tr>
+            <tr><td>Totale kostnader ved å kjøpe over 10 år</td><td class="num">$214,604.63</td></tr>
+            <tr><td>Totale kostnader ved å leie over 10 år</td><td class="num">$180,000.00</td></tr>
+            <tr><td>Difference</td><td class="num">$34,604.63</td></tr>
             <tr><td>Break-even år</td><td class="num">Om 23.63 år</td></tr>
           </tbody>
         </table>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Money-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "leie-vs-kjøp", "chart": "bar", "tests": [{"label": "Lei $1,500, bolig $300,000, egenkapital $60,000, 5 %, 10 år", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "Å leie er billigere av $34,604.63"}, {"label": "Lei $2,500, bolig $200,000, egenkapital $40,000, 4 %, 20 år", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "Kjøp er billigere med $376,672.53"}, {"label": "Lei $1,200, bolig $150,000, egenkapital $30,000, 6 %, 5 år", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "Å leie er billigere av $1,167.64"}, {"label": "Tom inntasting: leieboksen forlates tom", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Svært store verdier: leie $50,000, hjem $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "Å leie er billigere av $71,528,875,809.17"}], "fields": ["leie", "pris", "egenkapital", "sats", "år"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "bar", "tests": [{"label": "Lei $1,500, bolig $300,000, egenkapital $60,000, 5 %, 10 år", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "Å leie er billigere med $34,604.63"}, {"label": "Lei $2,500, bolig $200,000, egenkapital $40,000, 4 %, 20 år", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "Kjøp er billigere med $376,672.53"}, {"label": "Lei $1,200, bolig $150,000, egenkapital $30,000, 6 %, 5 år", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "Å leie er billigere med $1,167.64"}, {"label": "Tom inntasting: leieboksen forlates tom", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Svært store verdier: leie $50,000, hjem $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "Å leie er billigere med $71,528,875,809.17"}], "fields": ["rent", "price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

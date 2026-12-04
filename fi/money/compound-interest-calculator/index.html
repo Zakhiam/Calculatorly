@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">1,647.01</div>
-        <div class="result-sentence" id="sentence">1,000.00 kasvaa 1,647.01:een 10 vuodessa 5.00%:n vuosikorolla, korkoa korolle 12 kertaa vuodessa, omassa valuutassasi.</div>
+        <div class="result-sentence" id="sentence">1,000.00 kasvaa 1,647.01 10 vuotta 5.00% vuodessa, korkoa korolle 12 kertaa vuodessa, omassa valuutassasi.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -152,7 +152,7 @@
             <tr><td>Aloitussumma</td><td class="num">1,000.00</td></tr>
             <tr><td>Ansaittu korko</td><td class="num">647.01</td></tr>
             <tr><td>Tuleva arvo (tuloksesi)</td><td class="num">1,647.01</td></tr>
-            <tr><td>Tehokas vuosikorko</td><td class="num">5.12%</td></tr>
+            <tr><td>Efektiivinen vuosikorko</td><td class="num">5.12%</td></tr>
           </tbody>
         </table>
       </div>
@@ -194,6 +194,9 @@
         <li><a href="/fi/money/simple-interest-calculator/">Yksinkertaisen koron laskuri<span class="d">Laske yksinkertainen korko summalle ajan myötä.</span><span class="u mono">calculatorly.online/money/simple-interest-calculator/</span></a></li>
         <li><a href="/fi/money/savings-goal-calculator/">Säästötavoitelaskuri<span class="d">Laske, kuinka paljon säästää joka kuukausi tavoitteen saavuttamiseksi.</span><span class="u mono">calculatorly.online/money/savings-goal-calculator/</span></a></li>
         <li><a href="/fi/money/retirement-calculator/">Eläkelaskuri<span class="d">Laske, kuinka paljon eläkesäästösi voisivat olla arvoisia.</span><span class="u mono">calculatorly.online/money/retirement-calculator/</span></a></li>
+<li><a href="/fi/money/iul-compound-interest-calculator/">IUL Korkoa Korolle -laskuri<span class="d">Havainnollista indeksihyvitystä katolla, alarajalla ja osallistumisasteella.</span><span class="u mono">calculatorly.online/money/iul-compound-interest-calculator/</span></a></li>
+        <li><a href="/fi/money/reverse-compound-interest-calculator/">Käänteinen Korkoa Korolle -laskuri<span class="d">Ratkaise aloitussumma, korko tai aika, jonka tavoite tarvitsee.</span><span class="u mono">calculatorly.online/money/reverse-compound-interest-calculator/</span></a></li>
+        <li><a href="/fi/money/compound-interest-with-withdrawals-calculator/">Korkoa Korolle -laskuri Nostoilla<span class="d">Kasvua samalla kun nostat rahaa joka jakso.</span><span class="u mono">calculatorly.online/money/compound-interest-with-withdrawals-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -234,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Raha-keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-table", "tests": [{"label": "1,000 5%:lla 10 vuoden ajan, korkoa korolle kuukausittain", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "5,000 4%:lla 20 vuoden ajan, korkoa korolle kerran vuodessa", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Nolla korko: 2,000 0%:lla 5 vuoden ajan pysyy 2,000:na", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Tyhjä syöte: aloitusmäärän laatikko jätetty tyhjäksi", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "tyhjä", "expect_text": "Osavaltio: tyhjä"}, {"label": "Erittäin suuri arvo: 999,999,999,999 5%:lla 10 vuoden ajan, kuukausittain", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["pääoma", "korko", "vuotta", "times"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-table", "tests": [{"label": "1,000 5%:lla 10 vuoden ajan, korkoa korolle kuukausittain", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "5,000 4%:lla 20 vuoden ajan, korkoa korolle kerran vuodessa", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Nolla korko: 2,000 0%:lla 5 vuoden ajan pysyy 2,000:na", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Tyhjä syöte: aloitusmäärän laatikko jätetty tyhjäksi", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "empty", "expect_text": "Osavaltio: tyhjä"}, {"label": "Erittäin suuri arvo: 999,999,999,999 5%:lla 10 vuoden ajan, kuukausittain", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["principal", "rate", "years", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

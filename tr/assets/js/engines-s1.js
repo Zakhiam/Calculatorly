@@ -575,8 +575,8 @@ if (s.a === 0) return { state: "zero" };
 return { state: "ok", value: ((s.b - s.a) / s.a) * 100, a: s.a, b: s.b };
 },
 format: function (r) {
-var w = r.value > 0 ? " artış" : (r.value < 0 ? " azalma" : " değişiklik yok");
-return (r.value >= 0 ? "+" : "") + fmtPct(r.value) + w;
+var w = r.value > 0 ? " artış" : (r.value < 0 ? " azalış" : " değişim yok");
+return (r.value >= 0 ? "+" : "-") + "%" + fmtNum(Math.abs(r.value), 2) + w;
 },
 render: function (ctx, r) {
 var diff = r.b - r.a;
@@ -1125,3 +1125,671 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+ENGINES["dividend"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "shares", label: "Hisse sayısı", min: 0, allowZero: false }, { id: "price", label: "Hisse fiyatı", min: 0, allowZero: false }, { id: "div", label: "Hisse başına yıllık temettü", min: 0 }, { id: "divgrowth", label: "Yıllık temettü büyümesi", min: -90, max: 100 }, { id: "pricegrowth", label: "Yıllık hisse fiyatı büyümesi", min: -90, max: 100 }, { id: "years", label: "Yıl", min: 0, allowZero: false, max: 50 }, { id: "tax", label: "Temettü vergi oranı", min: 0, max: 100 }],
+          "Hisseleri, fiyatı, temettüyü ve yılları yazın; projeksiyon burada görünür — basılacak düğme yok.");
+        if (!g.ok) return g;
+        var shares = g.values.shares, price = g.values.price, div = g.values.div;
+        var dg = g.values.divgrowth, pg = g.values.pricegrowth, years = g.values.years, tax = g.values.tax;
+        if (years !== Math.floor(years)) {
+          return { state: "invalid", message: "“Yıl” tam bir yıl sayısı olmalıdır, çünkü buradaki temettüler yılda bir kez ödenir. Lütfen tam bir sayı girin." };
+        }
+        var reinvest = (v.reinvest || "reinvest") !== "cash";
+        var startShares = shares, startPrice = price, startValue = shares * price;
+        var totalDiv = 0, finalYearDiv = 0, rows = [];
+        for (var y = 1; y <= years; y++) {
+          var gross = shares * div;
+          var net = gross * (1 - tax / 100);
+          totalDiv += net;
+          finalYearDiv = gross;
+          if (reinvest) shares += net / price;
+          rows.push({ year: y, gross: gross, net: net, sharesEnd: shares });
+          div *= (1 + dg / 100);
+          price *= (1 + pg / 100);
+        }
+        var endValue = shares * price;
+        var yoc = startValue > 0 ? finalYearDiv / startValue * 100 : 0;
+        return { state: "ok", value: endValue, startShares: startShares, startPrice: startPrice, startValue: startValue,
+                 endShares: shares, endPrice: price, totalDiv: totalDiv, finalYearDiv: finalYearDiv, yoc: yoc,
+                 years: years, reinvest: reinvest, tax: tax, rows: rows };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: fmtNum(r.startShares, 2) + " hisse, şu fiyata alındı: " + fmtNum(r.startValue, 2) + ", değeri olabilir: " + fmtNum(r.value, 2) +
+            " içinde, süre: " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "yıl", "yıl") + ", ödeyerek: " + fmtNum(r.totalDiv, 2) +
+            " vergi sonrası temettü olarak, kendi para biriminizde. Temettüler ve fiyatlar kendi varsayımlarınızdır, bir söz değildir."
+        });
+        var growth = r.value - r.startValue;
+        renderBar(ctx.bar, r.value > 0 ? Math.max(0, growth) / r.value * 100 : 0);
+        ctx.legendA.textContent = "Değerdeki büyüme: " + fmtNum(growth, 2);
+        ctx.legendB.textContent = "Başlangıç değeri: " + fmtNum(r.startValue, 2);
+        ctx.bar.setAttribute("aria-label", "Değerdeki büyümeyi gösteren çubuk: " + fmtNum(growth, 2) + ", bitiş değeri: " + fmtNum(r.value, 2));
+        var rows = [
+          ["Başlangıç değeri (" + fmtNum(r.startShares, 2) + " hisse, fiyattan: " + fmtNum(r.startPrice, 2) + ")", fmtNum(r.startValue, 2)],
+          ["Alınan toplam temettü (vergi sonrası)", fmtNum(r.totalDiv, 2)],
+          ["Sondaki hisseler", fmtNum(r.endShares, 2)],
+          ["Sondaki hisse fiyatı", fmtNum(r.endPrice, 2)],
+          ["Bitiş portföy değeri (sonucunuz)", fmtNum(r.value, 2)],
+          ["Son yıldaki temettü geliri (vergi öncesi)", fmtNum(r.finalYearDiv, 2)],
+          ["Maliyet getirisi (son yıl temettüsü ÷ başlangıç değeri)", fmtPct(r.yoc)]
+        ];
+        r.rows.forEach(function (row) {
+          rows.push(["Yıl " + row.year + " temettü (vergi sonrası)", fmtNum(row.net, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-yield"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "div", label: "Hisse başına yıllık temettü", min: 0 }, { id: "price", label: "Hisse fiyatı", min: 0, allowZero: false }],
+          "Hisse başına yıllık temettüyü ve hisse fiyatını yazın; getiri burada görünür — basılacak düğme yok.");
+        if (!g.ok) return g;
+        var div = g.values.div, price = g.values.price;
+        var y = div / price * 100;
+        return { state: "ok", value: y, div: div, price: price, yearly100: div * 100, monthly100: div * 100 / 12 };
+      },
+      format: function (r) { return fmtPct(r.value); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtPct(r.value),
+          sentenceText: "Temettü: " + fmtNum(r.div, 2) + ", yılda, fiyatı şu olan bir hissede: " + fmtNum(r.price, 2) +
+            ", temettü getirisi: " + fmtPct(r.value) + ". Yüz hisse öder: " + fmtNum(r.yearly100, 2) +
+            ", yılda, yaklaşık: " + fmtNum(r.monthly100, 2) + ", ayda, kendi para biriminizde."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 10 * 100)));
+        ctx.legendA.textContent = "Temettü getirisi: " + fmtPct(r.value);
+        ctx.legendB.textContent = "Hisse fiyatı: " + fmtNum(r.price, 2);
+        ctx.bar.setAttribute("aria-label", "Temettü getirisini gösteren çubuk: " + fmtPct(r.value) + ", 10%'a kadar bir ölçekte");
+        var rows = [
+          ["Hisse başına yıllık temettü", fmtNum(r.div, 2)],
+          ["Hisse fiyatı", fmtNum(r.price, 2)],
+          ["Temettü getirisi (sonucunuz)", fmtPct(r.value)],
+          ["100 hisseden yıllık temettü", fmtNum(r.yearly100, 2)],
+          ["100 hisseden ortalama aylık gelir", fmtNum(r.monthly100, 2)]
+        ];
+        [2, 4, 6, 8, 10].forEach(function (target) {
+          rows.push(["Şu getiri için gereken hisse başına temettü: " + target + "%, bu fiyatta", fmtNum(r.price * target / 100, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-tax"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "amount", label: "Temettü tutarı", min: 0, allowZero: false }],
+          "Temettü tutarını yazın ve ülkeyi ve oranları seçin; vergi burada görünür — basılacak düğme yok.");
+        if (!g.ok) return g;
+        var amount = g.values.amount;
+        var country = (v.country || "us") === "ca" ? "ca" : "us";
+        if (country === "us") {
+          var rate = Number(v.usrate) || 0;
+          var qualified = (v.ustype || "qualified") !== "nonqualified";
+          var base = amount * rate / 100;
+          var niit = (v.niit || "no") === "yes" ? amount * 0.038 : 0;
+          var tax = base + niit;
+          return { state: "ok", value: tax, country: country, amount: amount, tax: tax, after: amount - tax,
+                   rate: rate, qualified: qualified, niit: niit };
+        }
+        var eligible = String(v.catype || "eligible") !== "noneligible";
+        var crate = Number(v.carate) || 0;
+        var factor = eligible ? 1.38 : 1.15;
+        var taxable = amount * factor;
+        var fed = taxable * crate / 100;
+        var credit = taxable * (eligible ? 0.150198 : 0.090301);
+        var net = Math.max(0, fed - credit);
+        return { state: "ok", value: net, country: country, amount: amount, tax: net, after: amount - net,
+                 eligible: eligible, crate: crate, taxable: taxable, fed: fed, credit: credit };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var rows;
+        if (r.country === "us") {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "ABD federal vergisi: " + fmtNum(r.amount, 2) + " " + (r.qualified ? "qualified" : "niteliksiz") +
+              " temettü, oranda: " + fmtNum(r.rate, 2) + "%" + (r.niit > 0 ? ", artı %3,8 net yatırım geliri vergisi," : "") +
+              ", tutar: " + fmtNum(r.tax, 2) + ", kalan: " + fmtNum(r.after, 2) + ", vergi sonrası, ABD doları cinsinden. Eyalet vergisi dahil değildir."
+          });
+          rows = [
+            ["Temettü tutarı", fmtNum(r.amount, 2)],
+            ["Temettü türü", r.qualified ? "Nitelikli" : "Niteliksiz"],
+            ["Seçtiğiniz federal oran", fmtPct(r.rate)],
+            ["O oranda federal vergi", fmtNum(r.amount * r.rate / 100, 2)],
+            ["Net yatırım geliri vergisi (%3,8)", fmtNum(r.niit, 2)],
+            ["Toplam federal vergi (sonucunuz)", fmtNum(r.tax, 2)],
+            ["Vergi sonrası kalan temettü", fmtNum(r.after, 2)]
+          ];
+        } else {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "Kanada federal vergisi: " + fmtNum(r.amount, 2) + " " + (r.eligible ? "eligible" : "uygun olmayan") +
+              " temettü, federal marjinal oranda: " + fmtNum(r.crate, 2) + "%, tutar: " + fmtNum(r.tax, 2) +
+              ", federal temettü vergi kredisinden sonra, kalan: " + fmtNum(r.after, 2) + ", federal vergi sonrası, Kanada doları cinsinden. İl vergisi ve il kredisi dahil değildir."
+          });
+          rows = [
+            ["Temettü tutarı", fmtNum(r.amount, 2)],
+            ["Temettü türü", r.eligible ? "Uygun" : "Uygun değil"],
+            ["Artırılmış (vergilendirilebilir) tutar", fmtNum(r.taxable, 2)],
+            ["Krediden önce federal vergi", fmtNum(r.fed, 2)],
+            ["Federal temettü vergi kredisi", "\u2212" + fmtNum(r.credit, 2)],
+            ["Net federal vergi (sonucunuz)", fmtNum(r.tax, 2)],
+            ["Federal vergi sonrası kalan temettü", fmtNum(r.after, 2)]
+          ];
+        }
+        renderBar(ctx.bar, r.amount > 0 ? r.tax / r.amount * 100 : 0);
+        ctx.legendA.textContent = "Vergi: " + fmtNum(r.tax, 2);
+        ctx.legendB.textContent = "Sizde kalan: " + fmtNum(r.after, 2);
+        ctx.bar.setAttribute("aria-label", "Vergiyi gösteren çubuk: " + fmtNum(r.tax, 2) + ", temettüden: " + fmtNum(r.amount, 2));
+        renderTable(ctx.breakBody, rows);
+      },
+      init: function (ctx) {
+        var countryEl = ctx.inputs.country;
+        if (!countryEl) return;
+        var groups = { us: ["ustype", "usrate", "niit"], ca: ["catype", "carate"] };
+        var sync = function () {
+          var c = countryEl.value === "ca" ? "ca" : "us";
+          ["us", "ca"].forEach(function (k) {
+            groups[k].forEach(function (id) {
+              var el = ctx.inputs[id];
+              if (!el) return;
+              var wrap = el.closest ? el.closest(".field") : null;
+              if (wrap) wrap.style.display = (k === c) ? "" : "none";
+            });
+          });
+        };
+        countryEl.addEventListener("change", function () { sync(); if (ctx.rerender) ctx.rerender(); });
+        sync();
+      }
+    };
+    ENGINES["boat-loan"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "Tekne fiyatı", min: 0, allowZero: false },
+          { id: "down", label: "Peşinat", min: 0 },
+          { id: "years", label: "Kredi vadesi (yıl)", min: 0, allowZero: false, max: 30 },
+          { id: "apr", label: "Faiz oranı (APR)", min: 0, max: 40 }
+        ], "Tekne fiyatını, peşinatı, vadeyi ve oranı yazın; aylık ödeme burada görünür — basılacak düğme yok.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, years = g.values.years, apr = g.values.apr;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "“Kredi vadesi (yıllar)” tam bir yıl sayısı olmalıdır, 5 veya 10 gibi. Lütfen tam bir sayı girin." };
+        if (down >= price) return { state: "invalid", message: "Peşinat tekne fiyatından küçük olmalıdır, yoksa borçlanacak bir şey kalmaz. Lütfen daha küçük bir peşinat girin." };
+        if (price > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var s = amortSchedule(loan, apr, years);
+        var totalPayments = s.payment * years * 12;
+        return { state: "ok", value: s.payment, price: price, down: down, loan: loan, years: years, apr: apr,
+                 totalInterest: s.totalInterest, totalPayments: totalPayments, totalCost: down + totalPayments, yearly: s.yearly };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Borçlanılan " + fmtNum(r.loan, 2) + " over " + r.years + pluralWord(r.years, " yıl", " years") + " de " + fmtNum(r.apr, 2) + "% tutarındadır " + fmtNum(r.value, 2) + " ayda. Faiz tek başına şuna gelir " + fmtNum(r.totalInterest, 2) + ", yani teknenin maliyeti " + fmtNum(r.totalCost, 2) + " peşinatınız dahil toplam."
+        });
+        var ipct = r.totalPayments > 0 ? r.totalInterest / r.totalPayments * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "Faiz: " + fmtNum(r.totalInterest, 2);
+        ctx.legendB.textContent = "Geri ödenen kredi: " + fmtNum(r.loan, 2);
+        ctx.bar.setAttribute("aria-label", "Faizi gösteren çubuk: " + fmtNum(ipct, 1) + " kredi verene ödediğiniz her şeyin yüzdesi");
+        var rows = [
+          ["Tekne fiyatı", fmtNum(r.price, 2)],
+          ["Peşinat", fmtNum(r.down, 2)],
+          ["Ödünç alınan tutar", fmtNum(r.loan, 2)],
+          ["Aylık taksit (sonucunuz)", fmtNum(r.value, 2)],
+          ["Kredi boyunca toplam faiz", fmtNum(r.totalInterest, 2)],
+          ["Tüm ödemelerin toplamı", fmtNum(r.totalPayments, 2)],
+          ["Peşinat dahil toplam maliyet", fmtNum(r.totalCost, 2)]
+        ];
+        r.yearly.forEach(function (y) { rows.push(["Yıldan sonra kalan bakiye " + y.year, fmtNum(y.balance, 2)]); });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["savings-bond"] = {
+      compute: function (v) {
+        var series = (v.series || "i") === "ee" ? "ee" : "i";
+        var g = readNums(v, [
+          { id: "amount", label: "Satın alma tutarı", min: 0, allowZero: false },
+          { id: "rate", label: "Faiz oranı", min: 0, max: 20 },
+          { id: "years", label: "Elde tutulan yıllar", min: 0, allowZero: false, max: 30 }
+        ], "Bir seri seçin, tutarı, oranı ve tahvilin ne kadar süre tutulacağını yazın; değer burada görünür — basılacak düğme yok.");
+        if (!g.ok) return g;
+        var amount = g.values.amount, rate = g.values.rate, years = g.values.years;
+        var per = years * 2;
+        if (Math.abs(per - Math.round(per)) > 1e-9) return { state: "invalid", message: "“Elde tutulan yıllar” tam yarım yıllar halinde olmalıdır (0.5, 1, 1.5, 2 …) çünkü tasarruf tahvili faizi her altı ayda bir eklenir. Lütfen ayarlayın." };
+        if (amount > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var value = amount * Math.pow(1 + rate / 200, per);
+        var guaranteed = false;
+        if (series === "ee" && years >= 20 && value < amount * 2) { value = amount * 2; guaranteed = true; }
+        var redeem = value, penalty = 0;
+        if (years < 5) {
+          redeem = amount * Math.pow(1 + rate / 200, Math.max(0, per - 0.5));
+          if (series === "ee" && years >= 20) redeem = value;
+          penalty = value - redeem;
+        }
+        return { state: "ok", value: value, amount: amount, rate: rate, years: years, series: series,
+                 interest: value - amount, redeem: redeem, penalty: penalty, guaranteed: guaranteed };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var name = r.series === "ee" ? "Series EE" : "Series I";
+        var sentence = "Bir " + fmtNum(r.amount, 2) + " " + name + " bond earning " + fmtNum(r.rate, 2) + "% değeri " + fmtNum(r.value, 2) + " sonra " + fmtSci(r.years) + pluralWord(r.years, " yıl", " years") + " \u2014 " + fmtNum(r.interest, 2) + " bunun faizi şudur.";
+        if (r.guaranteed) sentence += " Rakam, Hazine'nin bir Series EE tahvilinin 20 yılda satın alma fiyatının en az iki katı değerinde olacağı garantisini kullanır, çünkü oran tek başına oraya ulaştırmaz.";
+        if (r.penalty > 0) sentence += " 5 yıldan önce bozdurmak, son 3 aylık faizi kaybettirir ve şunu verir " + fmtNum(r.redeem, 2) + " bunun yerine.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2), sentenceText: sentence
+        });
+        var ipct = r.value > 0 ? r.interest / r.value * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "Kazanılan faiz: " + fmtNum(r.interest, 2);
+        ctx.legendB.textContent = "Girdiğiniz: " + fmtNum(r.amount, 2);
+        ctx.bar.setAttribute("aria-label", "Faizi gösteren çubuk: " + fmtNum(ipct, 1) + " tahvilin değerinin yüzdesi");
+        var rows = [
+          ["Tahvil serisi", name],
+          ["Satın alma tutarı", fmtNum(r.amount, 2)],
+          ["Kullanılan faiz oranı", fmtNum(r.rate, 2) + "%"],
+          ["Elde tutulan yıllar", fmtSci(r.years)],
+          ["Kazanılan faiz", fmtNum(r.interest, 2)],
+          ["Güncel değer (sonucunuz)", fmtNum(r.value, 2)]
+        ];
+        if (r.guaranteed) rows.push(["20 yıllık ikiye katlama garantisi uygulandı", "Evet — değer şuna yükseltildi " + fmtNum(r.amount * 2, 2)]);
+        if (r.penalty > 0) rows.push(["Bugün bozdurulursa değer (3 aylık faiz kaybedilir)", fmtNum(r.redeem, 2)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["self-employed-mortgage"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "Ev fiyatı", min: 0, allowZero: false },
+          { id: "down", label: "Peşinat", min: 0 },
+          { id: "income", label: "Serbest çalışma geliri (2 yıllık ortalama)", min: 0, allowZero: false },
+          { id: "debts", label: "Aylık borçlar", min: 0 },
+          { id: "rate", label: "Faiz oranı", min: 0, max: 30 },
+          { id: "years", label: "Kredi vadesi (yıl)", min: 0, allowZero: false, max: 40 }
+        ], "Ev fiyatını, peşinatı, ortalama serbest çalışma gelirinizi, borçlarınızı, oranı ve vadeyi yazın; ödeme ve oranlar burada görünür — basılacak düğme yok.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, income = g.values.income, debts = g.values.debts, rate = g.values.rate, years = g.values.years;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "“Kredi vadesi (yıllar)” tam bir yıl sayısı olmalıdır, 15 veya 30 gibi. Lütfen tam bir sayı girin." };
+        if (down >= price) return { state: "invalid", message: "Peşinat ev fiyatından küçük olmalıdır, yoksa borçlanacak bir şey kalmaz. Lütfen daha küçük bir peşinat girin." };
+        if (price > LIMIT || income > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var pmt = monthlyPayment(loan, rate, years);
+        var mi = income / 12;
+        var front = pmt / mi * 100, back = (pmt + debts) / mi * 100;
+        var maxPmt = Math.min(0.28 * mi, 0.43 * mi - debts);
+        if (maxPmt < 0) maxPmt = 0;
+        var maxLoan = 0;
+        if (maxPmt > 0) {
+          if (rate === 0) maxLoan = maxPmt * years * 12;
+          else { var mr = rate / 100 / 12, n = years * 12; maxLoan = maxPmt * (1 - Math.pow(1 + mr, -n)) / mr; }
+        }
+        return { state: "ok", value: pmt, price: price, down: down, loan: loan, income: income, debts: debts,
+                 rate: rate, years: years, mi: mi, front: front, back: back, maxPmt: maxPmt,
+                 maxLoan: maxLoan, maxPrice: maxLoan + down, within: pmt <= maxPmt + 1e-9 };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var verdict = r.within
+          ? "Bu ödeme, kredi verenlerin yaygın olarak kullandığı 28/43 kılavuzunun içinde kalır."
+          : "Bu ödeme, kredi verenlerin yaygın olarak kullandığı 28/43 kılavuzunun üzerindedir — bu rakamlarla kılavuz içindeki en büyük ödeme şudur " + fmtNum(r.maxPmt, 2) + ", bu da yaklaşık şu fiyatta bir evi destekler " + fmtNum(r.maxPrice, 2) + " peşinatınızla birlikte.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Şunun ödemesi " + fmtNum(r.loan, 2) + " de " + fmtNum(r.rate, 2) + "% üzerinde " + r.years + " yıldır " + fmtNum(r.value, 2) + " ayda. Ortalama aylık gelire karşı " + fmtNum(r.mi, 2) + " bu, ön uç oranıdır: " + fmtNum(r.front, 2) + "% ve arka uç oranı " + fmtNum(r.back, 2) + "%. " + verdict
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.back / 43 * 100)));
+        ctx.legendA.textContent = "Arka uç oranı: " + fmtNum(r.back, 2) + "%";
+        ctx.legendB.textContent = "Yaygın kılavuz sınırı: %43";
+        ctx.bar.setAttribute("aria-label", "Arka uç oranını gösteren çubuk " + fmtNum(r.back, 2) + " yüzde 43 kılavuz sınırına karşı yüzde");
+        renderTable(ctx.breakBody, [
+          ["Ev fiyatı", fmtNum(r.price, 2)],
+          ["Peşinat", fmtNum(r.down, 2)],
+          ["Ödünç alınan tutar", fmtNum(r.loan, 2)],
+          ["Aylık taksit (sonucunuz)", fmtNum(r.value, 2)],
+          ["Ortalama aylık gelir (2 yıllık ortalama ÷ 12)", fmtNum(r.mi, 2)],
+          ["Ön uç oranı (yalnızca ödeme)", fmtNum(r.front, 2) + "%"],
+          ["Arka uç oranı (ödeme + borçlar)", fmtNum(r.back, 2) + "%"],
+          ["28/43 kılavuzu içindeki en büyük ödeme", fmtNum(r.maxPmt, 2)],
+          ["Kılavuz içindeki en pahalı ev (peşinatınızla birlikte)", fmtNum(r.maxPrice, 2)],
+          ["28/43 kılavuzu içinde mi?", r.within ? "Evet" : "Hayır"]
+        ]);
+      }
+    };
+
+    ENGINES["simplify"] = {
+      compute: function (v) {
+        var mode = v.mode || "fraction";
+        var raw = (v.expr == null ? "" : String(v.expr)).trim();
+        if (raw === "") return { state: "empty", message: "Yukarıya bir ifade yazın — örneğin 36/48, 7/4, 12:18 veya 2x+3x — ve sadeleştirilmiş biçim burada görünür. Önce ne tür bir ifade olduğunu seçin." };
+        function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+        var result = null, steps = [], barPct = 100, kindLabel = "";
+        var i, m;
+        if (mode === "fraction" || mode === "mixed") {
+          m = raw.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+          var single = raw.match(/^(-?\d+)$/);
+          if (!m && !single) return { state: "invalid", message: "\u201C" + raw + "” bu aracın okuyabileceği bir kesir değildir. Üst/alt biçimini tam sayılarla kullanın, 36/48 gibi." };
+          var num = single ? parseInt(single[1], 10) : parseInt(m[1], 10);
+          var den = single ? 1 : parseInt(m[2], 10);
+          if (den === 0) return { state: "invalid", message: "Bir kesrin altı 0 olamaz — sıfıra bölmenin cevabı yoktur. Lütfen alt sayıyı değiştirin." };
+          var d = gcd(num, den);
+          var rn = num / d, rd = den / d;
+          steps.push("Şunun en büyük ortak böleni " + Math.abs(num) + " ve " + den + " dir " + d + ".");
+          if (d > 1) steps.push("Üstü ve altı şuna bölün " + d + ": " + num + " \u00F7 " + d + " = " + rn + " ve " + den + " \u00F7 " + d + " = " + rd + ".");
+          else steps.push("Üst ve alt, 1'den büyük ortak bir çarpanı paylaşmaz, yani kesir zaten en sade halindedir.");
+          if (mode === "fraction") {
+            result = rd === 1 ? String(rn) : rn + "/" + rd;
+            barPct = rd !== 0 ? Math.max(0, Math.min(100, rn / rd * 100)) : 100;
+            kindLabel = "Kesir";
+          } else {
+            kindLabel = "Tam sayılı kesir";
+            if (rd === 1) { result = String(rn); steps.push("Alt, üstü tam olarak böler, yani cevap tam sayıdır " + rn + "."); }
+            else if (Math.abs(rn) < rd) { result = rn + "/" + rd; steps.push("Üst, alttan küçüktür, yani bileşik olmayan kesir olarak kalır: " + result + "."); }
+            else {
+              var whole = Math.trunc(rn / rd), rem = Math.abs(rn) % rd;
+              result = whole + " " + rem + "/" + rd;
+              steps.push("Böl " + rn + " ile " + rd + ": yani " + whole + " tam, şununla " + rem + " kalan, tam sayılı kesri verir " + result + ".");
+              barPct = Math.max(0, Math.min(100, (rn / rd - Math.floor(rn / rd)) * 100));
+            }
+            if (mode === "mixed" && rd !== 1 && Math.abs(rn) >= rd) { /* bar set above */ }
+            else if (mode === "mixed") barPct = Math.max(0, Math.min(100, rn / rd * 100));
+          }
+        } else if (mode === "ratio") {
+          var parts = raw.split(":");
+          if (parts.length !== 2) return { state: "invalid", message: "\u201C" + raw + "” bu aracın okuyabileceği bir oran değildir. a:b biçimini kullanın, 12:18 gibi." };
+          var a = parseFloat(parts[0]), b = parseFloat(parts[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(parts[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(parts[1]).trim()) || !isFinite(a) || !isFinite(b)) return { state: "invalid", message: "\u201C" + raw + "” bu aracın okuyabileceği bir oran değildir. a:b'nin her iki tarafı da sayı olmalıdır, 12:18 gibi." };
+          if (b === 0) return { state: "invalid", message: "Bir oranın ikinci sayısı 0 olamaz. Lütfen değiştirin." };
+          if (a < 0 || b < 0) return { state: "invalid", message: "Bu oran aracı pozitif sayılarla çalışır. Lütfen eksi işaretini kaldırın." };
+          var scale = 1;
+          while ((Math.abs(a * scale - Math.round(a * scale)) > 1e-9 || Math.abs(b * scale - Math.round(b * scale)) > 1e-9) && scale < 1e6) scale *= 10;
+          var ai = Math.round(a * scale), bi = Math.round(b * scale);
+          var g2 = gcd(ai, bi);
+          if (scale > 1) steps.push("Her iki tarafı şununla çarpın " + scale + " ondalıkları temizlemek için: " + ai + ":" + bi + ".");
+          steps.push("Şunun en büyük ortak böleni " + ai + " ve " + bi + " dir " + g2 + ".");
+          if (g2 > 1) steps.push("Her iki tarafı şuna bölün " + g2 + ": " + ai + " \u00F7 " + g2 + " = " + (ai / g2) + " ve " + bi + " \u00F7 " + g2 + " = " + (bi / g2) + ".");
+          result = (ai / g2) + ":" + (bi / g2);
+          barPct = (ai + bi) > 0 ? ai / (ai + bi) * 100 : 100;
+          kindLabel = "Oran";
+        } else {
+          kindLabel = "Cebir";
+          var slash = raw.match(/^([+-]?[^\/]+)\/(\d+)$/);
+          if (slash) {
+            var tm = slash[1].trim().match(/^(\d+(?:\.\d+)?)?([a-zA-Z]+)$/);
+            if (!tm) return { state: "invalid", message: "\u201C" + raw + "” bu aracın okuyabileceği bir cebirsel kesir değildir. 6x/9 biçimini kullanın — tam sayı üzerinde bir terim." };
+            var coef = tm[1] === undefined || tm[1] === "" ? 1 : parseFloat(tm[1]);
+            var vars = tm[2], dn = parseInt(slash[2], 10);
+            if (dn === 0) return { state: "invalid", message: "Bir kesrin altı 0 olamaz. Lütfen değiştirin." };
+            if (Math.abs(coef - Math.round(coef)) > 1e-9) return { state: "invalid", message: "Bu araç tam sayı katsayılarını sadeleştirir. Lütfen değişkenin önünde bir tam sayı kullanın." };
+            var ci = Math.round(coef), gg = gcd(ci, dn);
+            steps.push("Şunun en büyük ortak böleni " + ci + " ve " + dn + " dir " + gg + ".");
+            if (gg > 1) steps.push("Katsayıyı ve alt kısmı şuna bölün " + gg + ": " + ci + " \u00F7 " + gg + " = " + (ci / gg) + " ve " + dn + " \u00F7 " + gg + " = " + (dn / gg) + ".");
+            result = (dn / gg) === 1 ? (ci / gg) + vars : (ci / gg) + vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) !== 1) result = vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) === 1) result = vars;
+          } else {
+            var tokens = raw.replace(/\s+/g, "").match(/[+-]?[^+-]+/g);
+            if (!tokens) return { state: "invalid", message: "\u201C" + raw + "” bu aracın okuyabileceği bir ifade değildir. 2x+3x veya 10x-4x gibi terimler kullanın." };
+            var groups = {}, order = [], bad = null;
+            for (i = 0; i < tokens.length; i++) {
+              var tk = tokens[i], sign = 1;
+              if (tk.charAt(0) === "+") tk = tk.slice(1);
+              else if (tk.charAt(0) === "-") { sign = -1; tk = tk.slice(1); }
+              var mm = tk.match(/^(\d+(?:\.\d+)?)?([a-zA-Z]*)$/);
+              if (!mm || (mm[1] === undefined && mm[2] === "")) { bad = tokens[i]; break; }
+              var cf = mm[1] === undefined || mm[1] === "" ? 1 : parseFloat(mm[1]);
+              var key = mm[2] || "";
+              if (!(key in groups)) { groups[key] = 0; order.push(key); }
+              groups[key] += sign * cf;
+            }
+            if (bad !== null) return { state: "invalid", message: "\u201C" + raw + "” bu aracın okuyabileceği bir ifade değildir. 2x+3x, 10x-4x veya 3x+2y gibi basit terimler kullanın — terim başına bir değişken, parantez veya üs yok." };
+            var keys = order.filter(function (k) { return Math.abs(groups[k]) > 1e-12; });
+            keys.sort(function (x, y) { if (x === "") return 1; if (y === "") return -1; return x < y ? -1 : 1; });
+            if (!keys.length) result = "0";
+            else {
+              result = keys.map(function (k, ix) {
+                var c = groups[k], ac = Math.abs(c);
+                var term = k === "" ? fmtSci(ac) : (ac === 1 ? k : fmtSci(ac) + k);
+                if (ix === 0) return (c < 0 ? "-" : "") + term;
+                return (c < 0 ? " - " : " + ") + term;
+              }).join("");
+            }
+            var combined = order.filter(function (k) { return true; }).length;
+            steps.push("Benzer terimleri gruplandırın — tam olarak aynı değişken kısmına sahip terimler.");
+            steps.push("Her grubun içindeki katsayıları toplayın ve değişken kısmı değiştirmeden bırakın.");
+            if (keys.length < combined) steps.push("Toplamı sıfır olan gruplar tamamen düşer.");
+          }
+          barPct = 100;
+        }
+        return { state: "ok", value: result, result: result, steps: steps, barPct: barPct, kindLabel: kindLabel, typed: raw };
+      },
+      format: function (r) { return r.result; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.result,
+          sentenceText: r.typed + " şuna sadeleşir " + r.result + ". Aşağıdaki adımlar oraya tam olarak nasıl ulaştığını gösterir — hiçbir şey yuvarlanmaz veya gizlenmez."
+        });
+        renderBar(ctx.bar, r.barPct);
+        ctx.legendA.textContent = "Sadeleştirildi: " + r.result;
+        ctx.legendB.textContent = "Yazdığınız: " + r.typed;
+        ctx.bar.setAttribute("aria-label", "Sadeleştirilmiş sonuç için çubuk " + r.result);
+        var rows = r.steps.map(function (s, ix) { return ["Adım " + (ix + 1), s]; });
+        rows.push([r.kindLabel + " en sade halinde (sonucunuz)", r.result]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+
+
+
+ENGINES["iul-compound-interest"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "Başlangıç tutarı", min: 0 }, { id: "contribution", label: "Yıllık katkı", min: 0 }, { id: "years", label: "Yıllar", min: 0, allowZero: false, max: 100 }, { id: "index", label: "Varsayılan yıllık endeks getirisi", min: -100, max: 100 }, { id: "cap", label: "Tavan", min: 0, max: 100 }, { id: "floor", label: "Taban", min: 0, max: 100 }, { id: "participation", label: "Katılım oranı", min: 0, max: 1000 }],
+          "Başlangıç tutarını, yıllık katkıyı, yılları ve kredilendirme kurallarını yazın; gösterilen değer burada görünür — basılacak düğme yok.");
+        if (!g.ok) return g;
+        var p = g.values.principal, contrib = g.values.contribution, years = g.values.years;
+        var idx = g.values.index, cap = g.values.cap, floor = g.values.floor, part = g.values.participation;
+        if (floor > cap) return { state: "invalid", message: "Taban, tavanın üzerinde olamaz. Tabanı düşürün veya tavanı yükseltin; gösterim burada görünür." };
+        var credited = Math.min(cap, Math.max(floor, idx * part / 100));
+        var fullYears = Math.floor(years), frac = years - fullYears;
+        var bal = p, paidIn = p, y;
+        for (y = 0; y < fullYears; y++) { bal = bal * (1 + credited / 100) + contrib; paidIn += contrib; }
+        if (frac > 0) { bal = bal * (1 + credited / 100 * frac) + contrib * frac; paidIn += contrib * frac; }
+        return { state: "ok", value: bal, principal: p, contrib: contrib, years: years, credited: credited, paidIn: paidIn, growth: bal - paidIn };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Yılda kredilendirilen oran " + fmtPct(r.credited) + " ile, " + fmtNum(r.principal, 2) + " artı yılda " + fmtNum(r.contrib, 2) +
+            ", " + fmtNum(r.value, 2) + " içinde " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            " olur. Bu, endeks kredilendirmenin nasıl çalıştığının bir gösterimidir — poliçe teklifi değildir ve sigorta tavsiyesi değildir."
+        });
+        renderBar(ctx.bar, r.value > 0 ? r.growth / r.value * 100 : 0);
+        ctx.legendA.textContent = "Kredilendirilen büyüme: " + fmtNum(r.growth, 2);
+        ctx.legendB.textContent = "Koyduğunuz para: " + fmtNum(r.paidIn, 2);
+        ctx.bar.setAttribute("aria-label", "Kredilendirilen büyümeyi gösteren çubuk " + fmtNum(r.growth, 2) + " son değerden " + fmtNum(r.value, 2));
+        renderTable(ctx.breakBody, [
+          ["Başlangıç tutarı", fmtNum(r.principal, 2)],
+          ["Eklenen katkılar", fmtNum(r.paidIn - r.principal, 2)],
+          ["Toplam koyduğunuz", fmtNum(r.paidIn, 2)],
+          ["Kredilendirilen büyüme", fmtNum(r.growth, 2)],
+          ["Her yıl kredilendirilen oran", fmtPct(r.credited)],
+          ["Son değer (sonucunuz)", fmtNum(r.value, 2)]
+        ]);
+      }
+    };
+ENGINES["reverse-compound-interest"] = {
+      compute: function (v) {
+        var mode = v.solve || "principal";
+        var emptyMsg = "Hedef tutarı ve bildiğiniz rakamları yazın, neyin çözüleceğini seçin; eksik rakam burada görünür — basılacak düğme yok.";
+        var gF = readNums(v, [{ id: "futureValue", label: "Hedef gelecek değer", min: 0, allowZero: false }], emptyMsg);
+        if (!gF.ok) return gF;
+        var fv = gF.values.futureValue;
+        var n = Number(v.times) || 12;
+        var p, rate, years, g;
+        if (mode === "principal") {
+          g = readNums(v, [{ id: "rate", label: "Yıllık faiz oranı", min: 0, max: 100 }, { id: "years", label: "Yıllar", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          rate = g.values.rate; years = g.values.years;
+          p = fv / Math.pow(1 + rate / 100 / n, n * years);
+          return { state: "ok", mode: mode, value: p, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        if (mode === "rate") {
+          g = readNums(v, [{ id: "principal", label: "Başlangıç tutarı", min: 0, allowZero: false }, { id: "years", label: "Yıllar", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          p = g.values.principal; years = g.values.years;
+          rate = n * (Math.pow(fv / p, 1 / (n * years)) - 1) * 100;
+          return { state: "ok", mode: mode, value: rate, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        g = readNums(v, [{ id: "principal", label: "Başlangıç tutarı", min: 0, allowZero: false }, { id: "rate", label: "Yıllık faiz oranı", min: 0, max: 100 }], emptyMsg);
+        if (!g.ok) return g;
+        p = g.values.principal; rate = g.values.rate;
+        if (rate <= 0) return { state: "invalid", message: "Sıfır oranla para asla büyümez, bu yüzden süre hesaplanamaz. Sıfırın üzerinde bir oran girin." };
+        if (fv <= p) return { state: "invalid", message: "Hedef, başlangıç tutarının üzerinde değil, bu yüzden hesaplanacak bir büyüme süresi yok. Başlangıç tutarının üzerinde bir hedef girin." };
+        years = Math.log(fv / p) / (n * Math.log(1 + rate / 100 / n));
+        return { state: "ok", mode: mode, value: years, principal: p, rate: rate, years: years, fv: fv, n: n };
+      },
+      format: function (r) { return r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var nText = r.n === 1 ? "yılda bir kez" : r.n + " yılda kez";
+        var sentence;
+        if (r.mode === "principal") {
+          sentence = "" + fmtNum(r.fv, 2) + " içinde " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + ", yılda " + fmtPct(r.rate) +
+            " ile, " + nText + " bileşiklenerek ulaşmak için başlangıç tutarı: " + fmtNum(r.principal, 2) + ".";
+        } else if (r.mode === "rate") {
+          sentence = fmtNum(r.principal, 2) + " büyüyerek " + fmtNum(r.fv, 2) + " içinde " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            " içinde ulaşır, ancak yıllık oran " + fmtPct(r.rate) + " ise, " + nText + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + ", " + fmtNum(r.years, 2) + " yılda " + fmtNum(r.fv, 2) + ", yılda " + fmtPct(r.rate) +
+            " ile, " + nText + ".";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        if (r.mode === "principal") {
+          renderBar(ctx.bar, r.fv > 0 ? r.principal / r.fv * 100 : 0);
+          ctx.legendA.textContent = "Başlangıç tutarı (sonucunuz): " + fmtNum(r.principal, 2);
+          ctx.legendB.textContent = "Hedef gelecek değer: " + fmtNum(r.fv, 2);
+          ctx.bar.setAttribute("aria-label", "Başlangıç tutarını gösteren çubuk " + fmtNum(r.principal, 2) + " hedef gelecek değerden " + fmtNum(r.fv, 2));
+        } else {
+          renderBar(ctx.bar, r.fv > 0 ? (r.fv - r.principal) / r.fv * 100 : 0);
+          ctx.legendA.textContent = "Gereken büyüme: " + fmtNum(r.fv - r.principal, 2);
+          ctx.legendB.textContent = "Başlangıç tutarı: " + fmtNum(r.principal, 2);
+          ctx.bar.setAttribute("aria-label", "Gereken büyümeyi gösteren çubuk " + fmtNum(r.fv - r.principal, 2) + " hedef gelecek değerden " + fmtNum(r.fv, 2));
+        }
+        renderTable(ctx.breakBody, [
+          ["Hedef gelecek değer", fmtNum(r.fv, 2)],
+          ["Başlangıç tutarı" + (r.mode === "principal" ? " (sonucunuz)" : ""), fmtNum(r.principal, 2)],
+          ["Yıllık oran" + (r.mode === "rate" ? " (sonucunuz)" : ""), fmtPct(r.rate)],
+          ["Yıllar" + (r.mode === "years" ? " (sonucunuz)" : ""), fmtNum(r.years, 2)],
+          ["Bileşikleme", r.n === 1 ? "Yılda bir kez" : r.n + " yılda kez"]
+        ]);
+      }
+    };
+ENGINES["compound-withdrawals"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "Başlangıç tutarı", min: 0 }, { id: "rate", label: "Yıllık faiz oranı", min: 0, max: 100 }, { id: "years", label: "Yıllar", min: 0, allowZero: false, max: 100 }, { id: "withdrawal", label: "Her dönemde çekilen tutar", min: 0 }],
+          "Başlangıç tutarını, yıllık oranı, yılları ve çektiğiniz tutarı yazın; kalan bakiye burada görünür — basılacak düğme yok.");
+        if (!g.ok) return g;
+        var p = g.values.principal, rate = g.values.rate, years = g.values.years, w = g.values.withdrawal;
+        var n = Number(v.times) || 12;
+        var i = rate / 100 / n, periods = Math.round(n * years);
+        var bal = p, totW = 0, totI = 0, depPeriod = 0, k, interest, taken;
+        for (k = 1; k <= periods; k++) {
+          interest = bal * i; bal += interest; totI += interest;
+          taken = Math.min(w, bal); bal -= taken; totW += taken;
+          if (bal <= 0) { bal = 0; depPeriod = k; break; }
+        }
+        return { state: "ok", value: bal, principal: p, rate: rate, years: years, n: n, withdrawal: w, totW: totW, totI: totI, depPeriod: depPeriod, periods: periods };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var freq = r.n === 1 ? "her yıl" : r.n === 2 ? "her yarım yıl" : r.n === 4 ? "her çeyrek" : r.n === 12 ? "her ay" : "her dönem";
+        var sentence;
+        if (r.depPeriod > 0) {
+          sentence = fmtNum(r.principal, 2) + ", yılda " + fmtPct(r.rate) + " ile, " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", bittiği yıl: " + Math.ceil(r.depPeriod / r.n) + " — ondan sonra çekilecek bir şey kalmaz. Toplamda " + fmtNum(r.totW, 2) + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + ", yılda " + fmtPct(r.rate) + " ile, " + fmtNum(r.withdrawal, 2) + " " + freq +
+            " çekilerek, " + fmtNum(r.value, 2) + " bırakır; süre " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            ". Yol boyunca " + fmtNum(r.totW, 2) + " çektiniz.";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, (r.totI + r.principal) > 0 ? r.totI / (r.totI + r.principal) * 100 : 0);
+        ctx.legendA.textContent = "Kazanılan faiz: " + fmtNum(r.totI, 2);
+        ctx.legendB.textContent = "Başlangıç tutarı: " + fmtNum(r.principal, 2);
+        ctx.bar.setAttribute("aria-label", "Kazanılan faizi gösteren çubuk " + fmtNum(r.totI, 2) + " başlangıç tutarına karşı " + fmtNum(r.principal, 2));
+        var rows = [
+          ["Başlangıç tutarı", fmtNum(r.principal, 2)],
+          ["Kazanılan faiz", fmtNum(r.totI, 2)],
+          ["Toplam çekilen", fmtNum(r.totW, 2)],
+          ["Son bakiye (sonucunuz)", fmtNum(r.value, 2)]
+        ];
+        if (r.depPeriod > 0) rows.push(["Para biter", "Yıl " + Math.ceil(r.depPeriod / r.n)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["metabolic-age"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "age", label: "Yıl olarak yaş", min: 10, max: 100 }, { id: "weight", label: "Kilogram olarak ağırlık", min: 30, max: 300 }, { id: "height", label: "Santimetre olarak boy", min: 100, max: 250 }],
+          "Yaşınızı, kilonuzu ve boyunuzu yazın; metabolik yaşınız burada görünür — basılacak düğme yok.");
+        if (!g.ok) return g;
+        var age = g.values.age, w = g.values.weight, h = g.values.height;
+        var sex = v.sex || "male";
+        var bfRaw = (v.bodyfat === undefined || v.bodyfat === null) ? "" : String(v.bodyfat).trim();
+        var bf = null;
+        if (bfRaw !== "") {
+          bf = Number(bfRaw);
+          if (!isFinite(bf) || bf < 1 || bf > 70) return { state: "invalid", message: "“Vücut yağı” 1 ile 70 arasında bir yüzde olmalı veya kutu boş bırakılmalıdır. Rakamı kontrol edip tekrar deneyin." };
+        }
+        var c = 10 * w + 6.25 * h + (sex === "female" ? -161 : 5);
+        var bmr, method;
+        if (bf !== null) { bmr = 370 + 21.6 * (w * (1 - bf / 100)); method = "katch"; }
+        else { bmr = c - 5 * age; method = "msj"; }
+        var rawAge = (c - bmr) / 5;
+        var met = roundHalfUp(Math.max(10, Math.min(90, rawAge)), 0);
+        return { state: "ok", value: met, bmr: bmr, age: age, sex: sex, bf: bf, method: method, weight: w, height: h };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var diff = r.value - r.age;
+        var diffText = diff === 0 ? "gerçek yaşınızla aynı" :
+          Math.abs(diff) + (Math.abs(diff) === 1 ? " yıl " : " yıl ") + (diff > 0 ? "gerçek yaşınızdan büyük" : "gerçek yaşınızdan küçük");
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0),
+          sentenceText: "Dinlenme yakmanız (BMR) günde yaklaşık " + fmtNum(r.bmr, 0) + " kaloridir. Mifflin-St Jeor yaş eğrisinde bu, sizin yapınıza sahip " +
+            fmtNum(r.value, 0) + " yaşındaki birinin yakmasıdır, yani metabolik yaşınız yaklaşık " + fmtNum(r.value, 0) + " — " + diffText +
+            ". Bu yalnızca bir tahmindir, tıbbi bir ölçüm değildir."
+        });
+        renderBar(ctx.bar, r.value / 90 * 100);
+        ctx.legendA.textContent = "Metabolik yaş: " + fmtNum(r.value, 0) + " yıl";
+        ctx.legendB.textContent = "Gerçek yaşınız: " + fmtNum(r.age, 0) + " yıl";
+        ctx.bar.setAttribute("aria-label", "Metabolik yaşı gösteren çubuk " + fmtNum(r.value, 0) + " 90 yıllık bir ölçekte");
+        renderTable(ctx.breakBody, [
+          ["Gerçek yaşınız", fmtNum(r.age, 0) + " yıl"],
+          ["Dinlenme yakması (BMR)", fmtNum(r.bmr, 0) + " kalori/gün"],
+          ["BMR yöntemi", r.method === "katch" ? "Katch-McArdle (vücut yağınızı kullanır)" : "Mifflin-St Jeor denklemi"],
+          ["Metabolik yaş (sonucunuz)", fmtNum(r.value, 0) + " yıl"],
+          ["Gerçek yaşınızla karşılaştırıldığında", diff === 0 ? "Aynı" : Math.abs(diff) + (Math.abs(diff) === 1 ? " yıl " : " yıl ") + (diff > 0 ? "büyük" : "küçük")]
+        ]);
+      }
+    };
+

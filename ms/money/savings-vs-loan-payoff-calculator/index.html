@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Disemak ✓</div>
         <div class="result-label">Keputusan</div>
         <div class="result" id="result">Membayar pinjaman menang sebanyak $383.77</div>
-        <div class="result-sentence" id="sentence">Dalam 12 bulan, membayar pinjaman menjimatkan $495.00 dalam faedah dan menyimpan memperoleh $111.23 dalam faedah.</div>
+        <div class="result-sentence" id="sentence">Selama 12 bulan, membayar pinjaman menjimatkan $495.00 dalam faedah dan simpanan memperoleh $111.23 dalam faedah.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,21 +137,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Keputusan anda, dilukis</h2>
       <p>Bar dan jadual ini dilukis daripada nombor yang anda taip di atas. Ubah nombor dan ia berubah bersamanya.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar menunjukkan pilihan yang menang daripada dua keuntungan">
+      <div class="bar" role="img" id="bar" aria-label="Bar menunjukkan pilihan yang menang daripada kedua-dua keuntungan">
         <div class="seg-a" style="width:81.65%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Faedah pinjaman dijimatkan: $495.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Faedah pinjaman yang dijimatkan: $495.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Faedah simpanan diperoleh: $111.23</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Sebahagian daripada jumlah anda</th><th scope="col" class="num">Nilai</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Jumlah bulanan</td><td class="num">$500.00</td></tr>
-            <tr><td>Bulan dibandingkan</td><td class="num">12</td></tr>
-            <tr><td>Faedah pinjaman dijimatkan</td><td class="num">$495.00</td></tr>
+            <tr><td>Amaun bulanan</td><td class="num">$500.00</td></tr>
+            <tr><td>Bulan yang dibandingkan</td><td class="num">12</td></tr>
+            <tr><td>Faedah pinjaman yang dijimatkan</td><td class="num">$495.00</td></tr>
             <tr><td>Faedah simpanan diperoleh</td><td class="num">$111.23</td></tr>
             <tr><td>Pemenang (keputusan anda)</td><td class="num">Membayar pinjaman menang sebanyak $383.77</td></tr>
           </tbody>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Wang, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "savings-vs-loan-payoff", "chart": "bar-table", "tests": [{"label": "$500 sebulan, pinjaman 18%, simpanan 4%, 12 bulan", "inputs": {"amount": "500", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "Membayar pinjaman menang sebanyak $383.77"}, {"label": "$500 sebulan, pinjaman 5%, simpanan 4%, 12 bulan", "inputs": {"amount": "500", "loan_rate": "5", "savings_rate": "4", "months": "12"}, "expect": "Membayar pinjaman menang sebanyak $26.27"}, {"label": "$500 sebulan, pinjaman 3%, simpanan 5%, 12 bulan", "inputs": {"amount": "500", "loan_rate": "3", "savings_rate": "5", "months": "12"}, "expect": "Menyimpan menang sebanyak $56.93"}, {"label": "Input kosong: jumlah bulanan dibiarkan kosong", "inputs": {"amount": "", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect_state": "kosong", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Nilai sangat besar: $999,999,999,999 sebulan", "inputs": {"amount": "999999999999", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "Membayar pinjaman menang sebanyak $767,537,124,062.05"}], "fields": ["jumlah", "loan_rate", "savings_rate", "bulan"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "savings-vs-loan-payoff", "chart": "bar-table", "tests": [{"label": "$500 sebulan, pinjaman 18%, simpanan 4%, 12 bulan", "inputs": {"amount": "500", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "Membayar pinjaman menang sebanyak $383.77"}, {"label": "$500 sebulan, pinjaman 5%, simpanan 4%, 12 bulan", "inputs": {"amount": "500", "loan_rate": "5", "savings_rate": "4", "months": "12"}, "expect": "Membayar pinjaman menang sebanyak $26.27"}, {"label": "$500 sebulan, pinjaman 3%, simpanan 5%, 12 bulan", "inputs": {"amount": "500", "loan_rate": "3", "savings_rate": "5", "months": "12"}, "expect": "Simpanan menang sebanyak $56.93"}, {"label": "Input kosong: jumlah bulanan dibiarkan kosong", "inputs": {"amount": "", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect_state": "empty", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Nilai sangat besar: $999,999,999,999 sebulan", "inputs": {"amount": "999999999999", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "Membayar pinjaman menang sebanyak $767,537,124,062.05"}], "fields": ["amount", "loan_rate", "savings_rate", "months"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

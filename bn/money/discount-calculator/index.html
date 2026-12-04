@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
         <div class="result" id="result">60.00</div>
-        <div class="result-sentence" id="sentence">20.00 সঞ্চয় করে বিক্রয় দাম হলো 60.00 (80.00 দামের ওপর 25.00% ছাড়)।</div>
+        <div class="result-sentence" id="sentence">বিক্রয় মূল্য 60.00 সঞ্চয়ের পর 20.00 (25.00% ছাড় 80.00).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,13 +129,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: পুরো দাম 80.00-এর মধ্যে বিক্রয়মূল্য 60.00">
+      <div class="bar" role="img" id="bar" aria-label="বিক্রয় মূল্যের বার 60.00 পুরো দামের মধ্যে 80.00">
         <div class="seg-a" style="width:75%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">বিক্রয় দাম: 60.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">আপনি বাঁচান: 20.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">বিক্রয় মূল্য: 60.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">আপনি সাশ্রয় করেন: 20.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -143,8 +143,8 @@
           <tbody id="break-body">
             <tr><td>পুরো দাম</td><td class="num">80.00</td></tr>
             <tr><td>ছাড় (25.00%)</td><td class="num">−20.00</td></tr>
-            <tr><td>আপনি বাঁচান</td><td class="num">20.00</td></tr>
-            <tr><td>বিক্রয় দাম (আপনার ফলাফল)</td><td class="num">60.00</td></tr>
+            <tr><td>আপনি সাশ্রয় করেন</td><td class="num">20.00</td></tr>
+            <tr><td>বিক্রয় মূল্য (আপনার ফলাফল)</td><td class="num">60.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, টাকা হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ছাড়", "chart": "bar-table", "tests": [{"label": "25% ছাড়ে 80-এর বিক্রয় দাম কত?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "10% ছাড়ে 120-এর বিক্রয় দাম কত?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "গোল করার যাচাই: 49.99-এ 50% ছাড় (49.99-এর অর্ধেক হলো 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "খালি লেখা: দামের ঘর খালি রাখা হয়েছে", "inputs": {"price": "", "pct": "25"}, "expect_state": "খালি", "expect_text": "অবস্থা: খালি"}, {"label": "খুব বড় মান: 999,999,999,999-এ 50% ছাড়", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "discount", "chart": "bar-table", "tests": [{"label": "25% ছাড়ে 80-এর বিক্রয় দাম কত?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "10% ছাড়ে 120-এর বিক্রয় দাম কত?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "গোল করার যাচাই: 49.99-এ 50% ছাড় (49.99-এর অর্ধেক হলো 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "খালি লেখা: দামের ঘর খালি রাখা হয়েছে", "inputs": {"price": "", "pct": "25"}, "expect_state": "empty", "expect_text": "অবস্থা: খালি"}, {"label": "খুব বড় মান: 999,999,999,999-এ 50% ছাড়", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

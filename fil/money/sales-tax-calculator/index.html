@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">108.00</div>
-        <div class="result-sentence" id="sentence">Ang kabuuang babayaran ay 108.00: ang presyong 100.00 plus sales tax na 8.00 sa 8.00%, sa sarili mong currency.</div>
+        <div class="result-sentence" id="sentence">Ang kabuuang babayaran ay 108.00: ang presyo ng 100.00 plus sales tax na 8.00 sa 8.00%, sa sarili mong currency.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,19 +129,19 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng sales tax na 8.00 sa kabuuang 108.00">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng sales tax 8.00 mula sa kabuuan 108.00">
         <div class="seg-a" style="width:7.41%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Sales tax: 8.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Presyo bago ang tax: 100.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Presyo bago ang buwis: 100.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Presyo bago ang tax</td><td class="num">100.00</td></tr>
+            <tr><td>Presyo bago ang buwis</td><td class="num">100.00</td></tr>
             <tr><td>Sales tax rate</td><td class="num">8.00%</td></tr>
             <tr><td>Sales tax</td><td class="num">8.00</td></tr>
             <tr><td>Kabuuang babayaran (ang iyong resulta)</td><td class="num">108.00</td></tr>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Money hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Sales tax: 8% sa 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Sales tax: 20% sa 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Walang tax: 0% sa 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Bakanteng input: blangko ang kahon ng presyo", "inputs": {"price": "", "rate": "8"}, "expect_state": "bakante", "expect_text": "Estado: blangko"}, {"label": "Rate na higit sa 100%: 150% sa 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "Rate na higit sa 100%, walang resulta"}], "fields": ["price", "rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Sales tax: 8% sa 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Sales tax: 20% sa 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Walang tax: 0% sa 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Bakanteng input: blangko ang kahon ng presyo", "inputs": {"price": "", "rate": "8"}, "expect_state": "empty", "expect_text": "Estado: blangko"}, {"label": "Rate na higit sa 100%: 150% sa 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "Rate na higit sa 100%, walang resulta"}], "fields": ["price", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

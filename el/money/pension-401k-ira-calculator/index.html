@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ελέγχθηκε ✓</div>
         <div class="result-label">Αποτέλεσμα</div>
         <div class="result" id="result">£166,451.73</div>
-        <div class="result-sentence" id="sentence">Με Ηνωμένο Βασίλειο σύνταξη, πληρώνοντας £200.00 τον μήνα για 30 χρόνια σε 5.00% ετήσια ανάπτυξη δίνει £166,451.73.</div>
+        <div class="result-sentence" id="sentence">Με UK pension, πληρώνοντας £200.00 τον μήνα για 30 χρόνια σε 5.00% ετήσια ανάπτυξη δίνει £166,451.73.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -155,11 +155,11 @@
           <thead><tr><th scope="col">Μέρος του σας άθροισμα</th><th scope="col" class="num">Τιμή</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Μηνιαία δόση</td><td class="num">£200.00</td></tr>
-            <tr><td>Μήνες</td><td class="num">360</td></tr>
+            <tr><td>Months</td><td class="num">360</td></tr>
             <tr><td>Σύνολο πληρωμένος σε</td><td class="num">£72,000.00</td></tr>
-            <tr><td>Ανάπτυξη</td><td class="num">£94,451.73</td></tr>
+            <tr><td>Growth</td><td class="num">£94,451.73</td></tr>
             <tr><td>Προβλεπόμενο τιμή</td><td class="num">£166,451.73</td></tr>
-            <tr><td>Σημείωση για το Ηνωμένο Βασίλειο</td><td class="num">Ηνωμένο Βασίλειο pensions: φόρος ανακούφιση και ετησίως όρια εφαρμόζεται. Ελέγξτε κανόνες πριν από εσείς πράξη.</td></tr>
+            <tr><td>Σημείωση για το UK</td><td class="num">UK pensions: tax relief and yearly limits apply. Check the rules before you act.</td></tr>
           </tbody>
         </table>
       </div>
@@ -240,7 +240,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο χρήματα κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pension-401k-ira", "chart": "Σύνταξη", "tests": [{"label": "Ηνωμένο Βασίλειο: £200.00 τον μήνα, 5% ανάπτυξη, 30 χρόνια, όχι αποταμίευση", "inputs": {"country": "Ηνωμένο Βασίλειο", "m": "200", "g": "5", "y": "30", "b": "0"}, "expect": "£166,451.73"}, {"label": "ΗΠΑ: $500.00 τον μήνα, 6% ανάπτυξη, 20 χρόνια, $10,000.00 εξοικονομήθηκε", "inputs": {"country": "ΗΠΑ", "m": "500", "g": "6", "y": "20", "b": "10000"}, "expect": "$264,122.49"}, {"label": "Αυστραλία: A$100.00 τον μήνα, 0% ανάπτυξη, 10 χρόνια, A$5,000.00 εξοικονομήθηκε", "inputs": {"country": "au", "m": "100", "g": "0", "y": "10", "b": "5000"}, "expect": "A$17,000.00"}, {"label": "Καναδάς: όχι μηνιαία δόση, 5% ανάπτυξη, 25 χρόνια, C$20,000.00 εξοικονομήθηκε", "inputs": {"country": "ca", "m": "0", "g": "5", "y": "25", "b": "20000"}, "expect": "C$69,625.81"}, {"label": "Κενός είσοδος: η μηνιαία δόση κουτί απομένει κενό", "inputs": {"country": "Ηνωμένο Βασίλειο", "m": "", "g": "5", "y": "30", "b": "0"}, "expect_state": "Κενός", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}], "fields": ["Χώρα", "m", "g", "y", "b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pension-401k-ira", "chart": "Σύνταξη", "tests": [{"label": "Ηνωμένο Βασίλειο: £200.00 τον μήνα, 5% ανάπτυξη, 30 χρόνια, όχι αποταμίευση", "inputs": {"country": "uk", "m": "200", "g": "5", "y": "30", "b": "0"}, "expect": "£166,451.73"}, {"label": "ΗΠΑ: $500.00 τον μήνα, 6% ανάπτυξη, 20 χρόνια, $10,000.00 εξοικονομήθηκε", "inputs": {"country": "us", "m": "500", "g": "6", "y": "20", "b": "10000"}, "expect": "$264,122.49"}, {"label": "Αυστραλία: A$100.00 τον μήνα, 0% ανάπτυξη, 10 χρόνια, A$5,000.00 εξοικονομήθηκε", "inputs": {"country": "au", "m": "100", "g": "0", "y": "10", "b": "5000"}, "expect": "A$17,000.00"}, {"label": "Καναδάς: όχι μηνιαία δόση, 5% ανάπτυξη, 25 χρόνια, C$20,000.00 εξοικονομήθηκε", "inputs": {"country": "ca", "m": "0", "g": "5", "y": "25", "b": "20000"}, "expect": "C$69,625.81"}, {"label": "Κενός είσοδος: η μηνιαία δόση κουτί απομένει κενό", "inputs": {"country": "uk", "m": "", "g": "5", "y": "30", "b": "0"}, "expect_state": "empty", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}], "fields": ["country", "m", "g", "y", "b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

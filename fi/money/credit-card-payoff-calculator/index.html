@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">33 kuukautta, $1,522.10 korkoa</div>
-        <div class="result-sentence" id="sentence">Maksettu yhteensä $6,522.10 33 kuukauden aikana. Ensimmäisen kuukauden korko $83.33.</div>
+        <div class="result-sentence" id="sentence">Maksettu yhteensä $6,522.10 33 kuukautta. Ensimmäisen kuukauden korko $83.33.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tuloksesi, piirrettynä</h2>
       <p>Tämä palkki ja taulukko piirretään yllä kirjoittamistasi luvuista. Muuta lukua, niin ne muuttuvat sen mukana.</p>
-      <div class="bar" role="img" id="bar" aria-label="Palkki näyttää korttivelan $5,000.00 maksetusta kokonaissummasta $6,522.10">
+      <div class="bar" role="img" id="bar" aria-label="Palkki näyttää kortin saldon $5,000.00 maksetusta kokonaissummasta $6,522.10">
         <div class="seg-a" style="width:76.66%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,7 +145,7 @@
         <table>
           <thead><tr><th scope="col">Osa laskustasi</th><th scope="col" class="num">Arvo</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Kuukaudet kortin tyhjentämiseen</td><td class="num">33 kuukautta</td></tr>
+            <tr><td>Kuukautta kortin tyhjentämiseen</td><td class="num">33 kuukautta</td></tr>
             <tr><td>Maksettu yhteensä</td><td class="num">$6,522.10</td></tr>
             <tr><td>Kokonaiskorko (tuloksesi)</td><td class="num">$1,522.10</td></tr>
             <tr><td>Ensimmäisen kuukauden korko</td><td class="num">$83.33</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Raha-keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "palkki", "tests": [{"label": "$5,000 20%:lla, maksamalla $200 kuukaudessa", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 kuukautta, $1,522.10 korkoa"}, {"label": "$1,000 15%:lla, maksamalla $100 kuukaudessa", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 kuukautta, $75.03 korkoa"}, {"label": "Maksu liian pieni: $50 kuukaudessa $5,000:sta 20%:lla", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "virheellinen", "expect_text": "Maksu ei kata kuukausikorkoa, joten saldo ei koskaan laske"}, {"label": "Tyhjä syöte: saldolaatikko jätetty tyhjäksi", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "tyhjä", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Erittäin suuri saldo: $999,999,999,999 12%:lla, maksaen $20,000,000,000 kuukaudessa", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 kuukautta, $393,236,631,603.61 korkoa"}], "fields": ["saldo", "korko", "maksu"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "palkki", "tests": [{"label": "$5,000 20%:lla, maksamalla $200 kuukaudessa", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 kuukautta, $1,522.10 korkoa"}, {"label": "$1,000 15%:lla, maksamalla $100 kuukaudessa", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 kuukautta, $75.03 korkoa"}, {"label": "Maksu liian pieni: $50 kuukaudessa $5,000:sta 20%:lla", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "Maksu ei kata kuukausikorkoa, joten saldo ei koskaan laske"}, {"label": "Tyhjä syöte: saldolaatikko jätetty tyhjäksi", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "empty", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Erittäin suuri saldo: $999,999,999,999 12%:lla, maksaen $20,000,000,000 kuukaudessa", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 kuukautta, $393,236,631,603.61 korkoa"}], "fields": ["balance", "rate", "payment"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

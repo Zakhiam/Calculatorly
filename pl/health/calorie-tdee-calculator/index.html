@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sprawdzone ✓</div>
         <div class="result-label">Wynik</div>
         <div class="result" id="result">2,556</div>
-        <div class="result-sentence" id="sentence">Twoje dzienne zapotrzebowanie kaloryczne (TDEE) to około 2,556 kalorii dziennie. To Twoje spoczynkowe spalanie 1,649 kalorii razy współczynnik aktywności 1.55. To tylko wskazówka, a nie plan diety.</div>
+        <div class="result-sentence" id="sentence">Twoje dzienne zapotrzebowanie na kalorie (TDEE) to około 2,556 kalorii dziennie. To Twoje spoczynkowe spalanie 1,649 kalorii razy współczynnik aktywności 1.55. To tylko wskazówka, a nie plan diety.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,22 +141,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Twój wynik, narysowany</h2>
       <p>Ten pasek i tabela są rysowane z liczb, które wpisałeś powyżej. Zmień liczbę, a zmienią się wraz z nią.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pasek pokazujący dzienne kalorie 2,556 na skali do 4,000">
+      <div class="bar" role="img" id="bar" aria-label="Pasek pokazujący dzienne kalorie 2,556 w skali do 4,000">
         <div class="seg-a" style="width:63.9%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Dzienne kalorie (TDEE): 2,556</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Spoczynkowe spalanie (BMR): 1,649</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Spalanie spoczynkowe (BMR): 1,649</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Część Twojej sumy</th><th scope="col" class="num">Wartość</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Spoczynkowe spalanie (BMR)</td><td class="num">1,649 kalorii dziennie</td></tr>
+            <tr><td>Spalanie spoczynkowe (BMR)</td><td class="num">1,649 kalorii dziennie</td></tr>
             <tr><td>Współczynnik aktywności</td><td class="num">1.55</td></tr>
             <tr><td>Dzienne kalorie, TDEE (Twój wynik)</td><td class="num">2,556 kalorii dziennie</td></tr>
-            <tr><td>Aby schudnąć około pół kilograma tygodniowo</td><td class="num">2,056 kalorii dziennie</td></tr>
+            <tr><td>Aby stracić około pół kilograma tygodniowo</td><td class="num">2,056 kalorii dziennie</td></tr>
             <tr><td>Aby powoli przytyć</td><td class="num">3,056 kalorii dziennie</td></tr>
           </tbody>
         </table>
@@ -198,6 +198,7 @@
         <li><a href="../../guides/bmr-tdee-guide/">Dowiedz się, jak: BMR i TDEE — poradnik: spoczynkowe spalanie i dzienne kalorie<span class="d">Dowiedz się, jak oblicza się spoczynkowe spalanie i dzienne zapotrzebowanie kaloryczne oraz jak aktywność zmienia odpowiedź.</span><span class="u mono">calculatorly.online/guides/bmr-tdee-guide/</span></a></li>
         <li><a href="/pl/health/bmr-calculator/">Kalkulator BMR<span class="d">Oblicz swoją podstawową przemianę materii, kalorie spalane w spoczynku.</span><span class="u mono">calculatorly.online/health/bmr-calculator/</span></a></li>
         <li><a href="/pl/health/bmi-calculator/">Kalkulator BMI<span class="d">Oblicz swój wskaźnik masy ciała ze wzrostu i wagi.</span><span class="u mono">calculatorly.online/health/bmi-calculator/</span></a></li>
+        <li><a href="/pl/health/metabolic-age-calculator/">Kalkulator wieku metabolicznego<span class="d">Wiek, któremu odpowiada Twoje spalanie spoczynkowe, z tkanką tłuszczową lub bez niej.</span><span class="u mono">calculatorly.online/health/metabolic-age-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -238,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan tego narzędzia:</strong> tylko jedna strona, w dziale Zdrowie i fitness, zbudowana ze wspólnego szablonu bez bibliotek i bez serwera. Elementy bezpieczeństwa wymagające serwera (logowanie, baza danych, zasady haseł) nie dotyczą — to statyczna strona bez logowania i bez przechowywanych danych.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "calorie-tdee", "chart": "bar-table", "tests": [{"label": "TDEE: mężczyzna, 30 lat, 70 kg, 175 cm, umiarkowanie aktywny", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect": "2,556"}, {"label": "TDEE: kobieta, 25 lat, 60 kg, 165 cm, lekko aktywna", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "female", "activity": "1.375"}, "expect": "1,850"}, {"label": "TDEE: mężczyzna, 45 lat, 90 kg, 180 cm, siedzący", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "male", "activity": "1.2"}, "expect": "2,166"}, {"label": "Puste dane: pole wagi pozostawione puste", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect_state": "empty", "expect_text": "Stan: pusty"}, {"label": "Poza zakresem: wiek 5 lat", "inputs": {"weight": "70", "height": "175", "age": "5", "sex": "male", "activity": "1.55"}, "expect_state": "invalid", "expect_text": "Wiek poza zakresem, brak wyniku"}], "fields": ["weight", "height", "wiek", "sex", "aktywność"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "calorie-tdee", "chart": "bar-table", "tests": [{"label": "TDEE: mężczyzna, 30 lat, 70 kg, 175 cm, umiarkowanie aktywny", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect": "2,556"}, {"label": "TDEE: kobieta, 25 lat, 60 kg, 165 cm, lekko aktywna", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "female", "activity": "1.375"}, "expect": "1,850"}, {"label": "TDEE: mężczyzna, 45 lat, 90 kg, 180 cm, siedzący", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "male", "activity": "1.2"}, "expect": "2,166"}, {"label": "Puste dane: pole wagi pozostawione puste", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect_state": "empty", "expect_text": "Stan: pusty"}, {"label": "Poza zakresem: wiek 5 lat", "inputs": {"weight": "70", "height": "175", "age": "5", "sex": "male", "activity": "1.55"}, "expect_state": "invalid", "expect_text": "Wiek poza zakresem, brak wyniku"}], "fields": ["weight", "height", "age", "sex", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

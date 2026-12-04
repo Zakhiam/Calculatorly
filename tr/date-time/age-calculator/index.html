@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">36 yıl, 4 ay, 27 gün</div>
-        <div class="result-sentence" id="sentence">Yaşınız 36 yıl, 4 ay, 27 gün — toplam 13,298 gündür.</div>
+        <div class="result-sentence" id="sentence">Yaşınız 36 yıl, 4 ay, 27 gün — that is 13,298 toplam gün.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: 100 ölçeğinde 36 yaş">
+      <div class="bar" role="img" id="bar" aria-label="Yıl olarak yaş gösteren çubuk 36 100 üzerinden">
         <div class="seg-a" style="width:36%"></div>
         <div class="seg-b"></div>
       </div>
@@ -142,9 +142,9 @@
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Yaş (sonucunuz)</td><td class="num">36 yıl, 4 ay, 27 gün</td></tr>
-            <tr><td>Toplam ay</td><td class="num">436</td></tr>
-            <tr><td>Toplam hafta</td><td class="num">1,899</td></tr>
-            <tr><td>Toplam gün</td><td class="num">13,298</td></tr>
+            <tr><td>Toplam aylar</td><td class="num">436</td></tr>
+            <tr><td>Toplam haftalar</td><td class="num">1,899</td></tr>
+            <tr><td>Toplam günler</td><td class="num">13,298</td></tr>
           </tbody>
         </table>
       </div>
@@ -225,7 +225,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Tarih ve Saat merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "yaş", "chart": "bar-table", "tests": [{"label": "Yaş: 15 Haziran 1990 doğumlu, 11 Kasım 2026'da ölçüldü", "inputs": {"dob": "1990-06-15", "asof": "2026-11-11"}, "expect": "36 yıl, 4 ay, 27 gün"}, {"label": "Yaş: 1 Ocak 2000 doğumlu, 11 Kasım 2026'da ölçüldü", "inputs": {"dob": "2000-01-01", "asof": "2026-11-11"}, "expect": "26 yıl, 10 ay, 10 gün"}, {"label": "Yaş: 15 Haziran 1990 doğumlu, 15 Haziran 2026'da ölçüldü (tam doğum günü)", "inputs": {"dob": "1990-06-15", "asof": "2026-06-15"}, "expect": "36 yıl, 0 ay, 0 gün"}, {"label": "Boş girdi: doğum tarihi kutusu boş bırakıldı", "inputs": {"dob": "", "asof": "2026-11-11"}, "expect_state": "boş", "expect_text": "Eyalet: boş"}, {"label": "Ölçüm tarihinden sonra doğum tarihi: 2027 doğumlu, 2026'da ölçüldü", "inputs": {"dob": "2027-01-01", "asof": "2026-11-11"}, "expect_state": "geçersiz", "expect_text": "Ölçüm tarihinden sonra doğum tarihi, sonuç yok"}], "fields": ["dob", "asof"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "age", "chart": "bar-table", "tests": [{"label": "Yaş: 15 Haziran 1990 doğumlu, 11 Kasım 2026'da ölçüldü", "inputs": {"dob": "1990-06-15", "asof": "2026-11-11"}, "expect": "36 yıl, 4 ay, 27 gün"}, {"label": "Yaş: 1 Ocak 2000 doğumlu, 11 Kasım 2026'da ölçüldü", "inputs": {"dob": "2000-01-01", "asof": "2026-11-11"}, "expect": "26 yıl, 10 ay, 10 gün"}, {"label": "Yaş: 15 Haziran 1990 doğumlu, 15 Haziran 2026'da ölçüldü (tam doğum günü)", "inputs": {"dob": "1990-06-15", "asof": "2026-06-15"}, "expect": "36 yıl, 0 ay, 0 gün"}, {"label": "Boş girdi: doğum tarihi kutusu boş bırakıldı", "inputs": {"dob": "", "asof": "2026-11-11"}, "expect_state": "empty", "expect_text": "Eyalet: boş"}, {"label": "Ölçüm tarihinden sonra doğum tarihi: 2027 doğumlu, 2026'da ölçüldü", "inputs": {"dob": "2027-01-01", "asof": "2026-11-11"}, "expect_state": "invalid", "expect_text": "Ölçüm tarihinden sonra doğum tarihi, sonuç yok"}], "fields": ["dob", "asof"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

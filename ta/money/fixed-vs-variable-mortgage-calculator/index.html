@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>சரிபார்க்கப்பட்டது ✓</div>
         <div class="result-label">முடிவு</div>
-        <div class="result" id="result">Variable is cheaper by $25,196.07</div>
-        <div class="result-sentence" id="sentence">300 மாதங்களில் நிலையான செலவுகள் மொத்தம் $500,249.23, மாறும் செலவுகள் மொத்தம் $475,053.16, மாறும் விகிதம் ஒருபோதும் நகராவிட்டால்.</div>
+        <div class="result" id="result">மாறும் மலிவானது $25,196.07</div>
+        <div class="result-sentence" id="sentence">நிலையான செலவுகள் $500,249.23 மொத்தம் மற்றும் மாறும் செலவுகள் $475,053.16 மொத்தம் 300 மாதங்கள், மாறும் விகிதம் ஒருபோதும் நகராவிட்டால்.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -153,7 +153,7 @@
             <tr><td>மாறும் மாதத் தவணை</td><td class="num">$1,583.51</td></tr>
             <tr><td>நிலையான மொத்த செலவு</td><td class="num">$500,249.23</td></tr>
             <tr><td>மாறும் மொத்த செலவு</td><td class="num">$475,053.16</td></tr>
-            <tr><td>வேறுபாடு (உங்கள் முடிவு)</td><td class="num">$25,196.07</td></tr>
+            <tr><td>வித்தியாசம் (உங்கள் முடிவு)</td><td class="num">$25,196.07</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>இந்த கருவிக்கான திட்டம்:</strong> ஒரு பக்கம் மட்டும், பண மையத்தில், நூலகங்கள் இல்லாமல் மற்றும் சேவையகம் இல்லாமல் பகிரப்பட்ட வார்ப்புருவிலிருந்து கட்டப்பட்டது. சேவையகம் தேவைப்படும் பாதுகாப்பு உருப்படிகள் (உள்நுழைவு, தரவுத்தளம், கடவுச்சொல் விதிகள்) N/A — இது உள்நுழைவு இல்லாத மற்றும் சேமிக்கப்பட்ட தரவு இல்லாத நிலையான பக்கம்.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, நிலையான 4.5%, மாறுபடும் 4%, 25 ஆண்டுகள்", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Variable is cheaper by $25,196.07"}, {"label": "$200,000, நிலையான 3%, மாறுபடும் 5%, 20 ஆண்டுகள்", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "நிலையானது $50,571.91 மலிவானது"}, {"label": "இரு வழிகளிலும் அதே விகிதம்: 4%-இல் $100,000, 10 ஆண்டுகள்", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "இரு கடன்களும் ஒரே செலவு: மொத்தம் $121,494.17."}, {"label": "காலி உள்ளீடு: கடன் காலியாக விடப்பட்டது", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "காலி", "expect_text": "தூண்டுதல் செய்தி, முடிவு இல்லை, NaN இல்லை"}, {"label": "மிகப் பெரிய மதிப்பு: $999,999,999,999 கடன்", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Variable is cheaper by $83,986,912,992.59"}], "fields": ["கடன்", "fixed_rate", "variable_rate", "காலம்"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, நிலையான 4.5%, மாறுபடும் 4%, 25 ஆண்டுகள்", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "மாறும் மலிவானது $25,196.07"}, {"label": "$200,000, நிலையான 3%, மாறுபடும் 5%, 20 ஆண்டுகள்", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "நிலையானது மலிவானது $50,571.91"}, {"label": "இரு வழிகளிலும் அதே விகிதம்: 4%-இல் $100,000, 10 ஆண்டுகள்", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "இரு கடன்களும் ஒரே செலவு: $121,494.17 மொத்தம்."}, {"label": "காலி உள்ளீடு: கடன் காலியாக விடப்பட்டது", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "empty", "expect_text": "தூண்டுதல் செய்தி, முடிவு இல்லை, NaN இல்லை"}, {"label": "மிகப் பெரிய மதிப்பு: $999,999,999,999 கடன்", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "மாறும் மலிவானது $83,986,912,992.59"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

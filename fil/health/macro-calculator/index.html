@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
-        <div class="result" id="result">Protein 150 g, Carbs 200 g, Fat 67 g</div>
-        <div class="result-sentence" id="sentence">Ang protein ay nagbibigay ng 600 calories, ang carbs ay 800 at ang fat ay 603, mula sa mga ni-round na gramo.</div>
+        <div class="result" id="result">Protein 150 g, Carbs 200 g, Taba 67 g</div>
+        <div class="result-sentence" id="sentence">Ang protein ay nagbibigay ng 600 calories, carbs 800 at taba 603, mula sa rounded grams.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,13 +137,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng protein calories sa kabuuan">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng protein calories mula sa kabuuan">
         <div class="seg-a" style="width:29.96%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Calories ng protein: 600</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Carbs at fat calories: 1403</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Calories ng carbs at taba: 1403</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -152,7 +152,7 @@
             <tr><td>Protein</td><td class="num">150 g (600 calories)</td></tr>
             <tr><td>Carbs</td><td class="num">200 g (800 calories)</td></tr>
             <tr><td>Fat</td><td class="num">67 g (603 calories)</td></tr>
-            <tr><td>Kabuuang mula sa mga ni-round na gramo</td><td class="num">2003 calories</td></tr>
+            <tr><td>Kabuuan mula sa rounded grams</td><td class="num">2003 calories</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Health and Fitness hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "bar", "tests": [{"label": "2,000 calories, 30% protein, 40% carbs, 30% fat", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Protein 150 g, Carbs 200 g, Fat 67 g"}, {"label": "2,500 calories, 25% protein, 50% carbs, 25% fat", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Protein 156 g, Carbs 313 g, Fat 69 g"}, {"label": "Ang hati ay nagdaragdag sa 90, hindi 100", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "invalid", "expect_text": "Ang protein, carbs at fat ay dapat magdagdag sa 100%"}, {"label": "Bakanteng input: blangko ang kahon ng calories", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "bakante", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking calories: 100,000 kada araw, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Protein 7500 g, Carbs 10000 g, Fat 3333 g"}], "fields": ["calories", "protein", "carbs", "fat"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "bar", "tests": [{"label": "2,000 calories, 30% protein, 40% carbs, 30% fat", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Protein 150 g, Carbs 200 g, Taba 67 g"}, {"label": "2,500 calories, 25% protein, 50% carbs, 25% fat", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Protein 156 g, Carbs 313 g, Taba 69 g"}, {"label": "Ang hati ay nagdaragdag sa 90, hindi 100", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "invalid", "expect_text": "Ang protein, carbs at fat ay dapat magdagdag sa 100%"}, {"label": "Bakanteng input: blangko ang kahon ng calories", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "empty", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking calories: 100,000 kada araw, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Protein 7500 g, Carbs 10000 g, Taba 3333 g"}], "fields": ["calories", "protein", "carbs", "fat"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

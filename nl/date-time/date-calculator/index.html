@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">30 dagen</div>
-        <div class="result-sentence" id="sentence">Er liggen 30 dagen tussen 11 november 2026 en 11 december 2026. 30 dagen na 11 november 2026 is 11 december 2026.</div>
+        <div class="result-sentence" id="sentence">Er zijn 30 dagen tussen 11 November 2026 en 11 December 2026. 30 dagen na 11 November 2026 is 11 December 2026.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,21 +137,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk met 30-dagen op een schaal van één jaar">
+      <div class="bar" role="img" id="bar" aria-label="Balk met 30 dagen op een schaal tot één jaar">
         <div class="seg-a" style="width:8.22%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Dagen tussen de data: 30-dagen</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">30 dagen na 11 november 2026: 11 december 2026</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Dagen tussen de datums: 30 dagen</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">30 dagen na 11 November 2026: 11 December 2026</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Dagen tussen de twee datums (uw resultaat)</td><td class="num">30 dagen</td></tr>
-            <tr><td>30 dagen na 11 november 2026</td><td class="num">11 december 2026</td></tr>
-            <tr><td>30 dagen vóór 11 november 2026</td><td class="num">12 oktober 2026</td></tr>
+            <tr><td>30 dagen na 11 November 2026</td><td class="num">11 December 2026</td></tr>
+            <tr><td>30 dagen vóór 11 November 2026</td><td class="num">12 October 2026</td></tr>
           </tbody>
         </table>
       </div>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Datum en tijd, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "datum", "chart": "bar-tafel", "tests": [{"label": "Dagen tussen 11 november 2026 en 11 december 2026", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "30", "direction": "na"}, "expect": "30 dagen"}, {"label": "Dagen tussen 1 januari 2026 en 31 januari 2026", "inputs": {"start": "2026-01-01", "second": "2026-01-31", "days": "30", "direction": "na"}, "expect": "30 dagen"}, {"label": "Schrikkeljaar: dagen tussen 28 februari 2024 en 1 maart 2024", "inputs": {"start": "2024-02-28", "second": "2024-03-01", "days": "2", "direction": "na"}, "expect": "2 dagen"}, {"label": "Lege invoer: het eerste datumvak is leeg gelaten", "inputs": {"start": "", "second": "2026-12-11", "days": "30", "direction": "na"}, "expect_state": "leeg", "expect_text": "Staat: leeg"}, {"label": "Te veel dagen: 40,000 dagen om op te tellen", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "40000", "direction": "na"}, "expect_state": "ongeldig", "expect_text": "Dagen boven de limiet, geen resultaat"}], "fields": ["begin", "seconde", "dagen", "richting"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "date", "chart": "bar-tafel", "tests": [{"label": "Dagen tussen 11 november 2026 en 11 december 2026", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "30", "direction": "after"}, "expect": "30 dagen"}, {"label": "Dagen tussen 1 januari 2026 en 31 januari 2026", "inputs": {"start": "2026-01-01", "second": "2026-01-31", "days": "30", "direction": "after"}, "expect": "30 dagen"}, {"label": "Schrikkeljaar: dagen tussen 28 februari 2024 en 1 maart 2024", "inputs": {"start": "2024-02-28", "second": "2024-03-01", "days": "2", "direction": "after"}, "expect": "2 dagen"}, {"label": "Lege invoer: het eerste datumvak is leeg gelaten", "inputs": {"start": "", "second": "2026-12-11", "days": "30", "direction": "after"}, "expect_state": "empty", "expect_text": "Staat: leeg"}, {"label": "Te veel dagen: 40,000 dagen om op te tellen", "inputs": {"start": "2026-11-11", "second": "2026-12-11", "days": "40000", "direction": "after"}, "expect_state": "invalid", "expect_text": "Dagen boven de limiet, geen resultaat"}], "fields": ["start", "second", "days", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

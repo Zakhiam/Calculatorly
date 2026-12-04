@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">Proteínas 150 g, carbohidratos 200 g, grasas 67 g</div>
-        <div class="result-sentence" id="sentence">Las proteínas dan 600 calorías, los carbohidratos 800 y la grasa 603, a partir de los gramos redondeados.</div>
+        <div class="result-sentence" id="sentence">Las proteínas dan 600 calorías, carbohidratos 800 y grasa 603, a partir de los gramos redondeados.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,21 +137,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tu resultado, dibujado</h2>
       <p>Esta barra y esta tabla se dibujan a partir de los números que escribiste arriba. Cambia un número y cambian con él.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra que muestra las calorías de proteínas del total">
+      <div class="bar" role="img" id="bar" aria-label="Barra que muestra las calorías de proteínas sobre el total">
         <div class="seg-a" style="width:29.96%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Calorías de las proteínas: 600</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Calorías de proteínas: 600</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Calorías de carbohidratos y grasas: 1403</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte de tu suma</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Proteínas</td><td class="num">150 g (600 calorías)</td></tr>
-            <tr><td>Carbohidratos</td><td class="num">200 g (800 calorías)</td></tr>
-            <tr><td>Grasas</td><td class="num">67 g (603 calorías)</td></tr>
+            <tr><td>Protein</td><td class="num">150 g (600 calorías)</td></tr>
+            <tr><td>Carbs</td><td class="num">200 g (800 calorías)</td></tr>
+            <tr><td>Fat</td><td class="num">67 g (603 calorías)</td></tr>
             <tr><td>Total de los gramos redondeados</td><td class="num">2003 calorías</td></tr>
           </tbody>
         </table>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de salud y forma física, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "barra", "tests": [{"label": "2,000 calorías, 30% proteínas, 40% carbohidratos, 30% grasas", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Proteínas 150 g, carbohidratos 200 g, grasas 67 g"}, {"label": "2,500 calorías, 25% proteínas, 50% carbohidratos, 25% grasas", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Proteínas 156 g, carbohidratos 313 g, grasas 69 g"}, {"label": "El reparto suma 90, no 100", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "invalid", "expect_text": "Las proteínas, los carbohidratos y las grasas deben sumar 100%"}, {"label": "Entrada vacía: la casilla de calorías en blanco", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "vacío", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Calorías muy grandes: 100,000 al día, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Proteínas 7500 g, carbohidratos 10000 g, grasas 3333 g"}], "fields": ["calorías", "protein", "carbs", "fat"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "barra", "tests": [{"label": "2,000 calorías, 30% proteínas, 40% carbohidratos, 30% grasas", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Proteínas 150 g, carbohidratos 200 g, grasas 67 g"}, {"label": "2,500 calorías, 25% proteínas, 50% carbohidratos, 25% grasas", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Proteínas 156 g, carbohidratos 313 g, grasas 69 g"}, {"label": "El reparto suma 90, no 100", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "invalid", "expect_text": "Las proteínas, los carbohidratos y las grasas deben sumar 100%"}, {"label": "Entrada vacía: la casilla de calorías en blanco", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "empty", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Calorías muy grandes: 100,000 al día, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Proteínas 7500 g, carbohidratos 10000 g, grasas 3333 g"}], "fields": ["calories", "protein", "carbs", "fat"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

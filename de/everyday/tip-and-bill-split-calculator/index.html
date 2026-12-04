@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">23.00</div>
-        <div class="result-sentence" id="sentence">Jede der 3 Personen zahlt 23.00: Die Rechnung von 60.00 plus ein Trinkgeld von 9.00 (15.00 %) ergibt insgesamt 69.00, in Ihrer eigenen Währung.</div>
+        <div class="result-sentence" id="sentence">Jede der 3 Personen zahlen 23.00: die Rechnung von 60.00 plus ein Trinkgeld von 9.00 (15.00%) ist 69.00 insgesamt, in Ihrer eigenen Währung.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -145,9 +145,9 @@
         <table>
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Rechnung</td><td class="num">60.00</td></tr>
+            <tr><td>Bill</td><td class="num">60.00</td></tr>
             <tr><td>Trinkgeld (15.00%)</td><td class="num">9.00</td></tr>
-            <tr><td>Zu zahlender Gesamtbetrag</td><td class="num">69.00</td></tr>
+            <tr><td>Zu zahlende Summe</td><td class="num">69.00</td></tr>
             <tr><td>Anzahl der Personen</td><td class="num">3</td></tr>
             <tr><td>Jede Person zahlt (Ihr Ergebnis)</td><td class="num">23.00</td></tr>
             <tr><td>Trinkgeld pro Person</td><td class="num">3.00</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Alltag“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Rechnung über 60, 15% Trinkgeld, 3 Personen", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Rechnung über 100, 20% Trinkgeld, 4 Personen", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Rechnung über 45, kein Trinkgeld, 1 Person", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Leere Eingabe: das Rechnungs-Feld leer gelassen", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "leer", "expect_text": "Bundesstaat: leer"}, {"label": "Null Personen: Rechnung von 60, 15% Trinkgeld, 0 Personen", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "Personen können nicht null sein, kein Ergebnis"}], "fields": ["Rechnung", "Trinkgeld", "people"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Rechnung über 60, 15% Trinkgeld, 3 Personen", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Rechnung über 100, 20% Trinkgeld, 4 Personen", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Rechnung über 45, kein Trinkgeld, 1 Person", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Leere Eingabe: das Rechnungs-Feld leer gelassen", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "empty", "expect_text": "Bundesstaat: leer"}, {"label": "Null Personen: Rechnung von 60, 15% Trinkgeld, 0 Personen", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "Personen können nicht null sein, kein Ergebnis"}], "fields": ["bill", "tip", "people"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

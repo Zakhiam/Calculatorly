@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">469.70</div>
-        <div class="result-sentence" id="sentence">Kuukausimaksusi on 469.70 lainaamalla 20,000.00 (auto, jonka hinta on 25,000.00 miinus käsiraha 5,000.00) 4 vuoden aikana 6.00%:lla vuodessa, omassa valuutassasi.</div>
+        <div class="result-sentence" id="sentence">Kuukausimaksusi on 469.70 lainaamalla 20,000.00 (auto, jonka hinta on 25,000.00 miinus käsiraha 5,000.00) 4 vuotta 6.00% vuodessa, omassa valuutassasi.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -143,18 +143,18 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Kokonaiskorko: 2,545.63</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Lainattu määrä: 20,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Lainattu summa: 20,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Osa laskustasi</th><th scope="col" class="num">Arvo</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Auton hinta</td><td class="num">25,000.00</td></tr>
-            <tr><td>Käsiraha</td><td class="num">−5,000.00</td></tr>
-            <tr><td>Lainattu määrä</td><td class="num">20,000.00</td></tr>
+            <tr><td>Deposit</td><td class="num">−5,000.00</td></tr>
+            <tr><td>Lainattu summa</td><td class="num">20,000.00</td></tr>
             <tr><td>Kuukausimaksu (tuloksesi)</td><td class="num">469.70</td></tr>
             <tr><td>Kokonaiskorko</td><td class="num">2,545.63</td></tr>
-            <tr><td>Maksettu yhteensä 4 vuoden aikana</td><td class="num">22,545.63</td></tr>
+            <tr><td>Maksettu yhteensä 4 vuotta</td><td class="num">22,545.63</td></tr>
           </tbody>
         </table>
       </div>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Raha-keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "Kuukausimaksu: 25,000 auto, 5,000 käsiraha, 6% 4 vuoden aikana", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "Kuukausimaksu: 20,000 auto, ei käsirahaa, 5% 5 vuoden aikana", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "Käsiraha kattaa koko hinnan: 30,000 auto, 30,000 käsiraha", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "Tyhjä syöte: auton hintalaatikko jätetty tyhjäksi", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "tyhjä", "expect_text": "Osavaltio: tyhjä"}, {"label": "Käsiraha suurempi kuin hinta: 20,000 auto, 25,000 käsiraha", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "virheellinen", "expect_text": "Käsiraha suurempi kuin hinta, ei tulosta"}], "fields": ["hinta", "käsiraha", "korko", "vuotta"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "Kuukausimaksu: 25,000 auto, 5,000 käsiraha, 6% 4 vuoden aikana", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "Kuukausimaksu: 20,000 auto, ei käsirahaa, 5% 5 vuoden aikana", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "Käsiraha kattaa koko hinnan: 30,000 auto, 30,000 käsiraha", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "Tyhjä syöte: auton hintalaatikko jätetty tyhjäksi", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "empty", "expect_text": "Osavaltio: tyhjä"}, {"label": "Käsiraha suurempi kuin hinta: 20,000 auto, 25,000 käsiraha", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "invalid", "expect_text": "Käsiraha suurempi kuin hinta, ei tulosta"}], "fields": ["price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

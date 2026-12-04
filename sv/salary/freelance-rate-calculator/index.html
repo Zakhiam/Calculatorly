@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ditt resultat, ritat</h2>
       <p>Den här stapeln och tabellen ritas från talen du skrev in ovan. Ändra ett tal så ändras de med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Stapel som visar målbeloppet av årstotalen att täcka">
+      <div class="bar" role="img" id="bar" aria-label="Stapel som visar målinkomsten av den årliga totalen att täcka">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,7 +145,7 @@
         <table>
           <thead><tr><th scope="col">Del av din summa</th><th scope="col" class="num">Värde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Mål årlig inkomst</td><td class="num">$60,000.00</td></tr>
+            <tr><td>Målårsinkomst</td><td class="num">$60,000.00</td></tr>
             <tr><td>Årliga företagskostnader</td><td class="num">$12,000.00</td></tr>
             <tr><td>Årlig total att täcka</td><td class="num">$72,000.00</td></tr>
             <tr><td>Fakturerbara timmar</td><td class="num">1,200.00</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i löne- och skattehubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "$60,000 i inkomst, $12,000 i kostnader, 1,200 timmar", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 i timmen"}, {"label": "$80,000 i inkomst, $10,000 i kostnader, 1,500 timmar", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 i timmen"}, {"label": "$50,000 i inkomst, $5,000 i kostnader, 1,000 timmar", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 i timmen"}, {"label": "Tom inmatning: fakturerbara timmar lämnas tomma", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Noll fakturerbara timmar", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "zero", "expect_text": "Kan inte dividera med noll."}], "fields": ["salary", "kostar", "timmar"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-table", "tests": [{"label": "$60,000 i inkomst, $12,000 i kostnader, 1,200 timmar", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 i timmen"}, {"label": "$80,000 i inkomst, $10,000 i kostnader, 1,500 timmar", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 i timmen"}, {"label": "$50,000 i inkomst, $5,000 i kostnader, 1,000 timmar", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 i timmen"}, {"label": "Tom inmatning: fakturerbara timmar lämnas tomma", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "empty", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Noll fakturerbara timmar", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "zero", "expect_text": "Kan inte dividera med noll."}], "fields": ["salary", "costs", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

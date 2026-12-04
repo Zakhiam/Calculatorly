@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">Mag-ipon ng $256.96 bawat buwan</div>
-        <div class="result-sentence" id="sentence">Lumang bayad $1,330.60, bagong bayad $1,073.64. Ang $4,000.00 na bayarin ay babayaran ang kanilang sarili sa loob ng 16 buwan.</div>
+        <div class="result-sentence" id="sentence">Lumang bayad $1,330.60, bagong bayad $1,073.64. Ang $4,000.00 ang mga bayarin ay babayaran ang sarili nila sa loob ng 16 buwan.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng buwanang matitipid na $256.96 laban sa lumang bayad na $1,330.60">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng buwanang ipon $256.96 laban sa lumang bayad $1,330.60">
         <div class="seg-a" style="width:19.31%"></div>
         <div class="seg-b"></div>
       </div>
@@ -156,9 +156,9 @@
             <tr><td>Lumang buwanang bayad</td><td class="num">$1,330.60</td></tr>
             <tr><td>Bagong buwanang bayad</td><td class="num">$1,073.64</td></tr>
             <tr><td>Buwanang ipon (ang iyong resulta)</td><td class="num">$256.96</td></tr>
-            <tr><td>Mga bayarin sa refinancing</td><td class="num">$4,000.00</td></tr>
+            <tr><td>Mga refinancing fee</td><td class="num">$4,000.00</td></tr>
             <tr><td>Break-even month</td><td class="num">16 buwan</td></tr>
-            <tr><td>Tipid sa buong term (pagkatapos ng mga bayarin)</td><td class="num">$88,506.23</td></tr>
+            <tr><td>Ipon sa buong term (pagkatapos ng fees)</td><td class="num">$88,506.23</td></tr>
           </tbody>
         </table>
       </div>
@@ -240,7 +240,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Money hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "refinance-comparison", "chart": "bar", "tests": [{"label": "$200,000 mula 7% pababa sa 5%, 30 taon, $4,000 na bayarin", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Mag-ipon ng $256.96 bawat buwan"}, {"label": "$150,000 mula 6.5% pababa sa 5%, 20 taon, $3,000 na bayarin", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "Mag-ipon ng $128.43 bawat buwan"}, {"label": "Mas mataas na bagong rate: $200,000 mula 5% hanggang 6%, 30 taon", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "Nagkakahalaga ng $125.46 na mas marami kada buwan"}, {"label": "Bakanteng input: blangko ang kahon ng balanse", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "bakante", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking balanse: $999,999,999,999 mula 7% hanggang 5%", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Mag-ipon ng $1,284,808,721.67 bawat buwan"}], "fields": ["balanse", "current_rate", "new_rate", "years", "mga gastos"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "refinance-comparison", "chart": "bar", "tests": [{"label": "$200,000 mula 7% pababa sa 5%, 30 taon, $4,000 na bayarin", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Mag-ipon ng $256.96 bawat buwan"}, {"label": "$150,000 mula 6.5% pababa sa 5%, 20 taon, $3,000 na bayarin", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "Mag-ipon ng $128.43 bawat buwan"}, {"label": "Mas mataas na bagong rate: $200,000 mula 5% hanggang 6%, 30 taon", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "Nagkakahalaga ng $125.46 na mas marami kada buwan"}, {"label": "Bakanteng input: blangko ang kahon ng balanse", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "empty", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking balanse: $999,999,999,999 mula 7% hanggang 5%", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Mag-ipon ng $1,284,808,721.67 bawat buwan"}], "fields": ["balance", "current_rate", "new_rate", "years", "costs"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

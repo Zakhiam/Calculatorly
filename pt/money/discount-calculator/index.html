@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">60.00</div>
-        <div class="result-sentence" id="sentence">O preço de saldo é 60.00 após poupar 20.00 (25.00% de desconto sobre o preço de 80.00).</div>
+        <div class="result-sentence" id="sentence">O preço de venda é 60.00 após poupar 20.00 (25.00% de desconto no preço de 80.00).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,22 +129,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>O seu resultado, desenhado</h2>
       <p>Esta barra e tabela são desenhadas a partir dos números que introduziu acima. Mude um número e elas mudam com ele.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra a mostrar o preço de venda 60.00 do preço completo 80.00">
+      <div class="bar" role="img" id="bar" aria-label="Barra a mostrar o preço de venda 60.00 do preço total 80.00">
         <div class="seg-a" style="width:75%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Preço de saldo: 60.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Preço de venda: 60.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Poupa: 20.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte da sua conta</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Preço completo</td><td class="num">80.00</td></tr>
+            <tr><td>Preço total</td><td class="num">80.00</td></tr>
             <tr><td>Desconto (25.00%)</td><td class="num">−20.00</td></tr>
             <tr><td>Poupa</td><td class="num">20.00</td></tr>
-            <tr><td>Preço de saldo (o seu resultado)</td><td class="num">60.00</td></tr>
+            <tr><td>Preço de venda (o seu resultado)</td><td class="num">60.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Dinheiro, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "desconto", "chart": "bar-table", "tests": [{"label": "Qual é o preço de saldo de 80 com 25% de desconto?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "Qual é o preço de saldo de 120 com 10% de desconto?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Verificação de arredondamento: 50% de desconto em 49.99 (metade de 49.99 é 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Entrada vazia: a caixa do preço deixada em branco", "inputs": {"price": "", "pct": "25"}, "expect_state": "vazio", "expect_text": "Estado: vazio"}, {"label": "Valor muito grande: 50% de desconto sobre 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "discount", "chart": "bar-table", "tests": [{"label": "Qual é o preço de saldo de 80 com 25% de desconto?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "Qual é o preço de saldo de 120 com 10% de desconto?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Verificação de arredondamento: 50% de desconto em 49.99 (metade de 49.99 é 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Entrada vazia: a caixa do preço deixada em branco", "inputs": {"price": "", "pct": "25"}, "expect_state": "empty", "expect_text": "Estado: vazio"}, {"label": "Valor muito grande: 50% de desconto sobre 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

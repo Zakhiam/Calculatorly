@@ -100,8 +100,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ellenőrizve ✓</div>
         <div class="result-label">Eredmény</div>
-        <div class="result" id="result">A bérlés $34,604.63-mal olcsóbb</div>
-        <div class="result-sentence" id="sentence">A vásárlás 10 év alatt $214,604.63-ba kerül; a bérlés $180,000.00-ba. A két végösszeg kb. 23.63 év után találkozik.</div>
+        <div class="result" id="result">A bérlés olcsóbb ennyivel: $34,604.63</div>
+        <div class="result-sentence" id="sentence">Vásárlási költségek $214,604.63 alatt 10 év; a bérlés költsége $180,000.00. A két összeg körülbelül 23.63 év.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Az Ön eredménye, lerajzolva</h2>
       <p>Ez a sáv és táblázat a fent beírt számokból készül. Változtasson meg egy számot, és velük együtt változnak.</p>
-      <div class="bar" role="img" id="bar" aria-label="Sáv: az olcsóbb végösszeg $180,000.00 a legdrágább $214,604.63-mal szemben">
+      <div class="bar" role="img" id="bar" aria-label="Sáv, amely az olcsóbb végösszeget mutatja: $180,000.00 a legdrágább végösszeghez képest $214,604.63">
         <div class="seg-a" style="width:83.88%"></div>
         <div class="seg-b"></div>
       </div>
@@ -153,11 +153,11 @@
         <table>
           <thead><tr><th scope="col">Az összeg része</th><th scope="col" class="num">Érték</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Havi jelzálog-törlesztés (30 éves futamidő)</td><td class="num">$1,288.37</td></tr>
-            <tr><td>A vásárlás teljes költsége 10 év alatt</td><td class="num">$214,604.63</td></tr>
-            <tr><td>A bérlés teljes költsége 10 év alatt</td><td class="num">$180,000.00</td></tr>
-            <tr><td>Különbség</td><td class="num">$34,604.63</td></tr>
-            <tr><td>Megtérülési év</td><td class="num">Kb. 23.63 év</td></tr>
+            <tr><td>Havi jelzáloghitel-törlesztés (30 éves futamidő)</td><td class="num">$1,288.37</td></tr>
+            <tr><td>A vásárlás teljes költsége 10 év</td><td class="num">$214,604.63</td></tr>
+            <tr><td>A bérlés teljes költsége 10 év</td><td class="num">$180,000.00</td></tr>
+            <tr><td>Difference</td><td class="num">$34,604.63</td></tr>
+            <tr><td>Megtérülési év</td><td class="num">Körülbelül 23.63 év</td></tr>
           </tbody>
         </table>
       </div>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Terv ehhez az eszközhöz:</strong> csak egy oldal, a Pénz központban, a megosztott sablonból építve, könyvtárak és szerver nélkül. A szervert igénylő biztonsági tételek (bejelentkezés, adatbázis, jelszószabályok) N/A — ez egy statikus oldal bejelentkezés és tárolt adatok nélkül.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "sáv", "tests": [{"label": "Bérleti díj $1,500, lakás $300,000, önerő $60,000, 5%, 10 év", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "A bérlés $34,604.63-mal olcsóbb"}, {"label": "Bérleti díj $2,500, lakás $200,000, önerő $40,000, 4%, 20 év", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "A vásárlás $376,672.53-mal olcsóbb"}, {"label": "Bérleti díj $1,200, lakás $150,000, önerő $30,000, 6%, 5 év", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "A bérlés $1,167.64-gyel olcsóbb"}, {"label": "Üres bevitel: a lakbér mező üresen maradt", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nagyon nagy értékek: bérleti díj $50,000, lakás $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "A bérlés $71,528,875,809.17-tel olcsóbb"}], "fields": ["rent", "price", "deposit", "rate", "év"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "sáv", "tests": [{"label": "Bérleti díj $1,500, lakás $300,000, önerő $60,000, 5%, 10 év", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "A bérlés olcsóbb ennyivel: $34,604.63"}, {"label": "Bérleti díj $2,500, lakás $200,000, önerő $40,000, 4%, 20 év", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "A vásárlás olcsóbb ennyivel: $376,672.53"}, {"label": "Bérleti díj $1,200, lakás $150,000, önerő $30,000, 6%, 5 év", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "A bérlés olcsóbb ennyivel: $1,167.64"}, {"label": "Üres bevitel: a lakbér mező üresen maradt", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nagyon nagy értékek: bérleti díj $50,000, lakás $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "A bérlés olcsóbb ennyivel: $71,528,875,809.17"}], "fields": ["rent", "price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

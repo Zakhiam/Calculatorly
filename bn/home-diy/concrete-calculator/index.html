@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
-        <div class="result" id="result">0.99 m³</div>
-        <div class="result-sentence" id="sentence">স্ল্যাবে অপচয়সহ 0.99 m³ কংক্রিট দরকার, যা 25 kg-এর 80 ব্যাগ আর ওজন 2,376.00 kg।</div>
+        <div class="result" id="result">0.99 ঘনমিটার</div>
+        <div class="result-sentence" id="sentence">স্ল্যাবের প্রয়োজন 0.99 ঘনমিটার কংক্রিট বর্জ্যসহ, যা 80 25 kg-এর ব্যাগ এবং ওজন 2,376.00 কেজি।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,22 +137,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: 5 ঘনমিটারের মধ্যে অর্ডার করার আয়তন">
+      <div class="bar" role="img" id="bar" aria-label="5 ঘনমিটারের মধ্যে অর্ডার করার আয়তনের বার">
         <div class="seg-a" style="width:19.8%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">অর্ডার করার আয়তন: 0.99 m³</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">অপচয় ছাড়া আয়তন: 0.90 m³</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">অর্ডার করার আয়তন: 0.99 ঘনমিটার</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">বর্জ্য ছাড়া আয়তন: 0.90 ঘনমিটার</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">আপনার হিসাবের অংশ</th><th scope="col" class="num">মান</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>অপচয় ছাড়া আয়তন</td><td class="num">0.90 m³</td></tr>
-            <tr><td>অপচয়সহ আয়তন (আপনার ফলাফল)</td><td class="num">0.99 m³</td></tr>
-            <tr><td>25 kg ব্যাগ দরকার</td><td class="num">80</td></tr>
-            <tr><td>কংক্রিটের ওজন</td><td class="num">2,376.00 kg</td></tr>
+            <tr><td>বর্জ্য ছাড়া আয়তন</td><td class="num">0.90 ঘনমিটার</td></tr>
+            <tr><td>বর্জ্যসহ আয়তন (আপনার ফলাফল)</td><td class="num">0.99 ঘনমিটার</td></tr>
+            <tr><td>25 kg ব্যাগ লাগবে</td><td class="num">80</td></tr>
+            <tr><td>কংক্রিটের ওজন</td><td class="num">2,376.00 কেজি</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, বাড়ি আর DIY হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "কংক্রিট", "chart": "bar-table", "tests": [{"label": "3 m × 2 m, 0.15 m গভীর, 10% অপচয়", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m × 1 m, 0.10 m গভীর, অপচয় নেই", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m × 4 m, 0.20 m গভীর, 5% অপচয়", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "খালি লেখা: দৈর্ঘ্য খালি রাখা হয়েছে", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "খালি", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "100%-এর ওপরে অপচয়", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "অপচয় 0% থেকে 100%-এর মধ্যে হতে হবে।"}], "fields": ["দৈর্ঘ্য", "width", "গভীরতা", "waste"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "concrete", "chart": "bar-table", "tests": [{"label": "3 m × 2 m, 0.15 m গভীর, 10% অপচয়", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 ঘনমিটার"}, {"label": "1 m × 1 m, 0.10 m গভীর, অপচয় নেই", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 ঘনমিটার"}, {"label": "5 m × 4 m, 0.20 m গভীর, 5% অপচয়", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 ঘনমিটার"}, {"label": "খালি লেখা: দৈর্ঘ্য খালি রাখা হয়েছে", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "empty", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "100%-এর ওপরে অপচয়", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "অপচয় 0% থেকে 100%-এর মধ্যে হতে হবে।"}], "fields": ["length", "width", "depth", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

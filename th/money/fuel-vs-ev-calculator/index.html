@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">น้ำมัน: $1,000.00 ต่อปี ไฟฟ้า: $450.00 ต่อปี</div>
-        <div class="result-sentence" id="sentence">รถไฟฟ้าถูกกว่า $550.00 ต่อปี น้ำมันคือ $0.10 ต่อไมล์; ไฟฟ้าคือ $0.05 ต่อไมล์</div>
+        <div class="result-sentence" id="sentence">ค่าไฟฟ้าคือ $550.00 น้อยกว่าต่อปี น้ำมันเบนซินคือ $0.10 ต่อหน่วย$0.05 ต่อไมล์ ไฟฟ้าคือ </div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -154,10 +154,10 @@
           <thead><tr><th scope="col">ส่วนของผลรวมของคุณ</th><th scope="col" class="num">มูลค่า</th></tr></thead>
           <tbody id="break-body">
             <tr><td>ค่าน้ำมันต่อปี</td><td class="num">$1,000.00</td></tr>
-            <tr><td>ต้นทุนไฟฟ้าต่อปี</td><td class="num">$450.00</td></tr>
+            <tr><td>ค่าไฟฟ้าต่อปี</td><td class="num">$450.00</td></tr>
             <tr><td>ส่วนต่างต่อปี</td><td class="num">$550.00</td></tr>
             <tr><td>ค่าน้ำมันต่อไมล์</td><td class="num">$0.10</td></tr>
-            <tr><td>ต้นทุนไฟฟ้าต่อไมล์</td><td class="num">$0.05</td></tr>
+            <tr><td>ค่าไฟฟ้า ต่อไมล์</td><td class="num">$0.05</td></tr>
           </tbody>
         </table>
       </div>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมการเงิน สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fuel-vs-ev", "chart": "แถบ", "tests": [{"label": "10,000 ไมล์ 35 ไมล์ต่อแกลลอน ที่ $3.50 รถ EV 0.30 kWh/ไมล์ ที่ $0.15", "inputs": {"miles": "10000", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "น้ำมัน: $1,000.00 ต่อปี ไฟฟ้า: $450.00 ต่อปี"}, {"label": "12,000 ไมล์ 25 ไมล์ต่อแกลลอน ที่ $4.00 รถ EV 0.35 kWh/ไมล์ ที่ $0.20", "inputs": {"miles": "12000", "mpg": "25", "fuel_price": "4", "kwh_per_mile": "0.35", "elec_price": "0.2"}, "expect": "น้ำมัน: $1,920.00 ต่อปี ไฟฟ้า: $840.00 ต่อปี"}, {"label": "8,000 ไมล์ 50 ไมล์ต่อแกลลอน ที่ $3.00 รถ EV 0.40 kWh/ไมล์ ที่ $0.30", "inputs": {"miles": "8000", "mpg": "50", "fuel_price": "3", "kwh_per_mile": "0.4", "elec_price": "0.3"}, "expect": "น้ำมัน: $480.00 ต่อปี ไฟฟ้า: $960.00 ต่อปี"}, {"label": "ข้อมูลว่าง: ช่องไมล์ปล่อยว่างไว้", "inputs": {"miles": "", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect_state": "ว่างเปล่า", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "ไมล์ที่ใหญ่มาก: 1,000,000,000 ไมล์ต่อปี", "inputs": {"miles": "1000000000", "mpg": "30", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "น้ำมัน: $116,666,666.67 ต่อปี ไฟฟ้า: $45,000,000.00 ต่อปี"}], "fields": ["ไมล์", "mpg", "fuel_price", "kwh_per_mile", "elec_price"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fuel-vs-ev", "chart": "แถบ", "tests": [{"label": "10,000 ไมล์ 35 ไมล์ต่อแกลลอน ที่ $3.50 รถ EV 0.30 kWh/ไมล์ ที่ $0.15", "inputs": {"miles": "10000", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "น้ำมัน: $1,000.00 ต่อปี ไฟฟ้า: $450.00 ต่อปี"}, {"label": "12,000 ไมล์ 25 ไมล์ต่อแกลลอน ที่ $4.00 รถ EV 0.35 kWh/ไมล์ ที่ $0.20", "inputs": {"miles": "12000", "mpg": "25", "fuel_price": "4", "kwh_per_mile": "0.35", "elec_price": "0.2"}, "expect": "น้ำมัน: $1,920.00 ต่อปี ไฟฟ้า: $840.00 ต่อปี"}, {"label": "8,000 ไมล์ 50 ไมล์ต่อแกลลอน ที่ $3.00 รถ EV 0.40 kWh/ไมล์ ที่ $0.30", "inputs": {"miles": "8000", "mpg": "50", "fuel_price": "3", "kwh_per_mile": "0.4", "elec_price": "0.3"}, "expect": "น้ำมัน: $480.00 ต่อปี ไฟฟ้า: $960.00 ต่อปี"}, {"label": "ข้อมูลว่าง: ช่องไมล์ปล่อยว่างไว้", "inputs": {"miles": "", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect_state": "empty", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "ไมล์ที่ใหญ่มาก: 1,000,000,000 ไมล์ต่อปี", "inputs": {"miles": "1000000000", "mpg": "30", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "น้ำมัน: $116,666,666.67 ต่อปี ไฟฟ้า: $45,000,000.00 ต่อปี"}], "fields": ["miles", "mpg", "fuel_price", "kwh_per_mile", "elec_price"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

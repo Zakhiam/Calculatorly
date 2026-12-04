@@ -14,7 +14,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: " " + fmtDate(r.start) + " " + fmtDate(r.end) + " " + r.total + " päivää yhteensä, " + r.weekend + " niistä viikonloppupäiviä, jättäen " + r.business + " arkipäivää."
+sentenceText:  fmtDate(r.start) + " " + fmtDate(r.end) + " " + r.total + " päivää yhteensä, " + r.weekend + " niistä viikonloppupäiviä, jättäen " + r.business + " arkipäivää."
 });
 renderBar(ctx.bar, r.total > 0 ? r.business / r.total * 100 : 0);
 ctx.legendA.textContent = "Arkipäivät: " + r.business;
@@ -129,7 +129,7 @@ fixedTotal: fPay * months, varTotal: vPay * months };
 format: function (r) {
 if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "Molemmat lainat maksavat saman: $" + fmtNum(r.fixedTotal, 2) + " yhteensä.";
 if (r.fixedTotal < r.varTotal) return "Kiinteä on halvempi $" + fmtNum(r.varTotal - r.fixedTotal, 2);
-return "Muuttuva on halvempi $" + fmtNum(r.fixedTotal - r.varTotal, 2);
+return "Muuttuva on halvempi $" + fmtNum(r.fixedTotal - r.varTotal, 2) + ":lla";
 },
 render: function (ctx, r) {
 var cheaper = Math.min(r.fixedTotal, r.varTotal);
@@ -233,8 +233,8 @@ return { state: "ok", aTotal: at, bTotal: bt, a: v, b: v };
 },
 format: function (r) {
 if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "Molemmat tarjoukset ovat yhtä suuret: $" + fmtNum(r.aTotal, 2) + " kukin.";
-if (r.aTotal > r.bTotal) return "Tarjous A on parempi $" + fmtNum(r.aTotal - r.bTotal, 2);
-return "Tarjous B on parempi $" + fmtNum(r.bTotal - r.aTotal, 2);
+if (r.aTotal > r.bTotal) return "Tarjous A on parempi $" + fmtNum(r.aTotal - r.bTotal, 2) + ":lla";
+return "Tarjous B on parempi $" + fmtNum(r.bTotal - r.aTotal, 2) + ":lla";
 },
 render: function (ctx, r) {
 var better = Math.max(r.aTotal, r.bTotal);
@@ -368,7 +368,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: " " + fmtNum(r.area, 2) + " m² " + fmtNum(r.coats, 2) + " kerrosta tarvitset " + fmtNum(r.litres, 2) + " litraa maalia, mikä on " + r.tins + " purkkia 5 litraa."
+sentenceText:  fmtNum(r.area, 2) + " m² " + fmtNum(r.coats, 2) + " kerrosta tarvitset " + fmtNum(r.litres, 2) + " litraa maalia, mikä on " + r.tins + " purkkia 5 litraa."
 });
 renderBar(ctx.bar, Math.min(100, r.litres / 20 * 100));
 ctx.legendA.textContent = "Tarvittava maali: " + fmtNum(r.litres, 2) + " litraa";
@@ -427,7 +427,7 @@ if (/[0-9]/.test(pw)) { pool += 10; hasDigit = true; }
 if (/[^a-zA-Z0-9]/.test(pw)) { pool += 33; hasSymbol = true; }
 var entropy = pw.length * Math.log(pool) / Math.log(2);
 var bits = wholeHalfUp(entropy);
-var band = entropy < 28 ? "Erittäin heikko" : (entropy < 36 ? "Weak" : (entropy < 60 ? "Fair" : (entropy < 80 ? "Strong" : "Erittäin vahva")));
+var band = entropy < 28 ? "Erittäin heikko" : (entropy < 36 ? "Heikko" : (entropy < 60 ? "Kohtalainen" : (entropy < 80 ? "Vahva" : "Erittäin vahva")));
 var crackSec = Math.pow(2, entropy - 1) / 10000000000;
 return { state: "ok", length: pw.length, pool: pool, bits: bits, band: band,
 crackSec: crackSec, hasLower: hasLower, hasUpper: hasUpper,
@@ -511,7 +511,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: " " + fmtNum(r.worked, 2) + " " + fmtNum(r.yearDays, 2) + " työpäivää tehty, olet ansainnut " + fmtNum(r.earned, 2) + " päivää " + fmtNum(r.allowance, 2) + "-päivän loma."
+sentenceText:  fmtNum(r.worked, 2) + " " + fmtNum(r.yearDays, 2) + " työpäivää tehty, olet ansainnut " + fmtNum(r.earned, 2) + " päivää " + fmtNum(r.allowance, 2) + "-päivän loma."
 });
 renderBar(ctx.bar, r.allowance > 0 ? r.earned / r.allowance * 100 : 0);
 ctx.legendA.textContent = "Ansaitut päivät: " + fmtNum(r.earned, 2);
@@ -577,7 +577,7 @@ var uk = s - ukTax(s) - ukNI(s);
 var us = s - usTax(s) - usFica(s).total;
 var au = s - auTax(s) - auLevy(s);
 var ca = s - caTax(s) - caCpp(s).total - caEi(s);
-var rows = [["UK", "£", uk], ["USA", "$", us], ["Australia", "A$", au], ["Canada", "C$", ca]];
+var rows = [["UK", "£", uk], ["Yhdysvallat", "$", us], ["Australia", "A$", au], ["Kanada", "C$", ca]];
 var best = rows[0];
 for (var i = 1; i < rows.length; i++) if (rows[i][2] > best[2]) best = rows[i];
 return { state: "ok", salary: s, uk: uk, us: us, au: au, ca: ca, best: best };
@@ -587,7 +587,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: " " + fmtNum(r.salary, 2) + " jokaisessa valuutassa, Yhdistynyt kuningaskunta jättää £" + fmtNum(r.uk, 2) + ", Yhdysvallat jättää $" + fmtNum(r.us, 2) + ", Australia jättää A$" + fmtNum(r.au, 2) + " ja Kanada jättää C$" + fmtNum(r.ca, 2) + ". Tämä on vain arvio, ei ammatillinen neuvo."
+sentenceText:  fmtNum(r.salary, 2) + " jokaisessa valuutassa, Yhdistynyt kuningaskunta jättää £" + fmtNum(r.uk, 2) + ", Yhdysvallat jättää $" + fmtNum(r.us, 2) + ", Australia jättää A$" + fmtNum(r.au, 2) + " ja Kanada jättää C$" + fmtNum(r.ca, 2) + ". Tämä on vain arvio, ei ammatillinen neuvo."
 });
 renderBar(ctx.bar, r.salary > 0 ? Math.min(100, r.best[2] / r.salary * 100) : 0);
 ctx.legendA.textContent = "Paras käteen jäävä: " + r.best[0] + " " + r.best[1] + fmtNum(r.best[2], 2);
@@ -686,7 +686,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: " " + fmtMoney("USD", r.price) + " osto " + r.name + " perusmyyntivero on " + fmtMoney("USD", r.tax) + ", joten kokonaissumma on " + fmtMoney("USD", r.price + r.tax) + ". Piirikunnan ja kaupungin vero voivat lisätä enemmän."
+sentenceText:  fmtMoney("USD", r.price) + " osto " + r.name + " perusmyyntivero on " + fmtMoney("USD", r.tax) + ", joten kokonaissumma on " + fmtMoney("USD", r.price + r.tax) + ". Piirikunnan ja kaupungin vero voivat lisätä enemmän."
 });
 renderBar(ctx.bar, (r.price + r.tax) > 0 ? r.tax / (r.price + r.tax) * 100 : 0);
 ctx.legendA.textContent = "Perusmyyntivero: " + fmtMoney("USD", r.tax);
@@ -717,8 +717,8 @@ loanSaved: loanSaved, savInt: savInt };
 },
 format: function (r) {
 if (Math.abs(r.loanSaved - r.savInt) < 0.005) return "Molemmat valinnat ovat yhtä suuret: $" + fmtNum(r.loanSaved, 2) + " voitettu kummallakin tavalla.";
-if (r.loanSaved > r.savInt) return "Lainan maksaminen voittaa $" + fmtNum(r.loanSaved - r.savInt, 2);
-return "Säästäminen voittaa $" + fmtNum(r.savInt - r.loanSaved, 2);
+if (r.loanSaved > r.savInt) return "Lainan maksaminen voittaa $" + fmtNum(r.loanSaved - r.savInt, 2) + ":lla";
+return "Säästäminen voittaa $" + fmtNum(r.savInt - r.loanSaved, 2) + ":lla";
 },
 render: function (ctx, r) {
 var winner = Math.max(r.loanSaved, r.savInt);
@@ -726,7 +726,7 @@ var total = r.loanSaved + r.savInt;
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: " " + r.months + " kuukautta, lainan maksaminen säästää " + fmtMoney("USD", r.loanSaved) + " korkoa ja säästäminen ansaitsee " + fmtMoney("USD", r.savInt) + " korkoa."
+sentenceText:  r.months + " kuukautta, lainan maksaminen säästää " + fmtMoney("USD", r.loanSaved) + " korkoa ja säästäminen ansaitsee " + fmtMoney("USD", r.savInt) + " korkoa."
 });
 renderBar(ctx.bar, total > 0 ? winner / total * 100 : 0);
 ctx.legendA.textContent = "Säästetty lainakorko: " + fmtMoney("USD", r.loanSaved);
@@ -909,7 +909,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: " " + fmtNum(r.area, 2) + " m² tarvitset " + r.tiles + " laattaa, mikä on " + r.boxes + " laatikkoa 10 kpl."
+sentenceText:  fmtNum(r.area, 2) + " m² tarvitset " + r.tiles + " laattaa, mikä on " + r.boxes + " laatikkoa 10 kpl."
 });
 renderBar(ctx.bar, Math.min(100, r.tiles / 500 * 100));
 ctx.legendA.textContent = "Tarvittavat laatat: " + r.tiles;
@@ -939,7 +939,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: " " + fmtNum(r.weight, 2) + " kg " + fmtNum(r.activity, 2) + " aktiivista tuntia, pyri " + fmtNum(r.litres, 1) + " litraa vettä päivässä. Tämä on vain yleinen ohje, ei lääketieteellinen neuvo."
+sentenceText:  fmtNum(r.weight, 2) + " kg " + fmtNum(r.activity, 2) + " aktiivista tuntia, pyri " + fmtNum(r.litres, 1) + " litraa vettä päivässä. Tämä on vain yleinen ohje, ei lääketieteellinen neuvo."
 });
 renderBar(ctx.bar, Math.min(100, r.litres / 4 * 100));
 ctx.legendA.textContent = "Päivittäinen saanti: " + fmtNum(r.litres, 1) + " litraa";
@@ -973,7 +973,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: " " + fmtDate(r.start) + " " + fmtDate(r.end) + " " + r.business + " " + pluralWord(r.business, "arkipäivä", "arkipäivää") + ", ja " + r.holidays + " " + pluralWord(r.holidays, "pyhäpäivä", "pyhäpäiviä") + " pois otettuna on " + r.working + " " + pluralWord(r.working, "työpäivä", "työpäivää") + "."
+sentenceText:  fmtDate(r.start) + " " + fmtDate(r.end) + " " + r.business + " " + pluralWord(r.business, "arkipäivä", "arkipäivää") + ", ja " + r.holidays + " " + pluralWord(r.holidays, "pyhäpäivä", "pyhäpäiviä") + " pois otettuna on " + r.working + " " + pluralWord(r.working, "työpäivä", "työpäivää") + "."
 });
 renderBar(ctx.bar, r.business > 0 ? r.working / r.business * 100 : 0);
 ctx.legendA.textContent = "Työpäivät: " + r.working;
@@ -990,3 +990,90 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "Koiran ik\u00e4 (vuotta)", min: 0, allowZero: false, max: 30 }
+        ], "Kirjoita koirasi ik\u00e4 vuosina, niin ihmisen vuosien vastine ilmestyy t\u00e4h\u00e4n \u2014 ei painettavaa painiketta.");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "Logaritmisella kaavalla " + fmtSci(r.age) + "-vuotias koira on noin " + fmtNum(r.log, 0) + " ihmisen vuosina. Kokotaulukko antaa " + fmtNum(r.table, 0) + " " + r.size + " koira. Vanha \u201dkerro 7:ll\u00e4\u201d -s\u00e4\u00e4nt\u00f6 sanoisi " + fmtNum(r.myth, 0) + " \u2014 se on myytti, koska koirat kiit\u00e4v\u00e4t kahden ensimm\u00e4isen vuotensa l\u00e4pi ja ik\u00e4\u00e4ntyv\u00e4t sitten paljon hitaammin."
+          : "Pentu, jonka ik\u00e4 on " + fmtSci(r.age) + " vuotta on noin " + fmtNum(r.table, 0) + " ihmisen vuosina kokotaulukossa (koiran el\u00e4m\u00e4n ensimm\u00e4inen vuosi on karkeasti 15 ihmisen vuotta). Logaritminen kaava p\u00e4tee vain i\u00e4st\u00e4 1 yl\u00f6sp\u00e4in. Vanha \u201dkerro 7:ll\u00e4\u201d -s\u00e4\u00e4nt\u00f6 sanoisi " + fmtNum(r.myth, 0) + " \u2014 se on myytti, koska koirat kypsyv\u00e4t paljon nopeammin kuin niin varhain.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + " ihmisen vuotta",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "Ihmisen vuodet: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "Koiranvuodet: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "Palkki, joka n\u00e4ytt\u00e4\u00e4 " + fmtNum(r.value, 0) + " ihmisen vuotta asteikolla 100");
+        var rows = [
+          ["Koiran ik\u00e4", fmtSci(r.age) + pluralWord(r.age, " vuosi", " vuotta")],
+          ["Ihmisvuodet, logaritminen kaava (tuloksesi)", r.log !== null ? fmtNum(r.log, 0) : "P\u00e4tee i\u00e4st\u00e4 1 yl\u00f6sp\u00e4in"],
+          ["Ihmisvuodet, kokotaulukko \u2014 pieni koira", fmtNum(r.small, 0)],
+          ["Ihmisvuodet, kokotaulukko \u2014 keskikokoinen koira", fmtNum(r.medium, 0)],
+          ["Ihmisvuodet, kokotaulukko \u2014 suuri koira", fmtNum(r.large, 0)],
+          ["Vanha 7 vuoden s\u00e4\u00e4nt\u00f6 (myytti)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "Valitse p\u00e4iv\u00e4m\u00e4\u00e4r\u00e4 yll\u00e4, niin sen y\u00f6n kuunvaihe ilmestyy t\u00e4h\u00e4n \u2014 ei painettavaa painiketta." };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "Sit\u00e4 p\u00e4iv\u00e4m\u00e4\u00e4r\u00e4\u00e4 ei voitu lukea. Valitse p\u00e4iv\u00e4m\u00e4\u00e4r\u00e4 uudelleen." };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["Uusikuu", "Kasvava sirppi", "Ensimm\u00e4inen nelj\u00e4nnes", "Kasvava kupera kuu", "T\u00e4ysikuu", "V\u00e4henev\u00e4 kupera kuu", "Viimeinen nelj\u00e4nnes", "V\u00e4henev\u00e4 sirppi"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "P\u00e4iv\u00e4n\u00e4 " + fmtDateLong(r.date) + " kuu on " + r.name + ", " + fmtNum(r.age, 1) + " p\u00e4iv\u00e4\u00e4 29.53 p\u00e4iv\u00e4n jaksossaan ja " + fmtNum(r.illum, 0) + "% valaistu. Seuraava uusikuu on " + fmtDateLong(r.nextNew) + " ja seuraava t\u00e4ysikuu on " + fmtDateLong(r.nextFull) + "."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "Auringon valaisema: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "Kuun ik\u00e4: " + fmtNum(r.age, 1) + " p\u00e4iv\u00e4\u00e4";
+        ctx.bar.setAttribute("aria-label", "Palkki, joka n\u00e4ytt\u00e4\u00e4 " + fmtNum(r.illum, 0) + " prosenttia kuusta valaistuna");
+        renderTable(ctx.breakBody, [
+          ["Kuunvaihe (tuloksesi)", r.name],
+          ["Valaistus", fmtNum(r.illum, 1) + "%"],
+          ["Kuun ik\u00e4", fmtNum(r.age, 1) + " p\u00e4iv\u00e4\u00e4"],
+          ["Seuraava uusikuu", fmtDateLong(r.nextNew)],
+          ["Seuraava t\u00e4ysikuu", fmtDateLong(r.nextFull)],
+          ["P\u00e4iv\u00e4m\u00e4\u00e4r\u00e4 tarkistettu", fmtDateLong(r.date)]
+        ]);
+      }
+    };
+

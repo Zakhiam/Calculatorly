@@ -149,7 +149,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Twój wynik, narysowany</h2>
       <p>Ten pasek i tabela są rysowane z liczb, które wpisałeś powyżej. Zmień liczbę, a zmienią się wraz z nią.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pasek pokazujący łączny dług $10,000.00 z długu plus odsetki lawiny">
+      <div class="bar" role="img" id="bar" aria-label="Pasek pokazujący całkowity dług $10,000.00 poza długiem plus odsetki lawiny">
         <div class="seg-a" style="width:94.48%"></div>
         <div class="seg-b"></div>
       </div>
@@ -162,7 +162,7 @@
           <thead><tr><th scope="col">Część Twojej sumy</th><th scope="col" class="num">Wartość</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Całkowity dług</td><td class="num">$10,000.00</td></tr>
-            <tr><td>Rata miesięczna</td><td class="num">$1,000.00</td></tr>
+            <tr><td>Miesięczna rata</td><td class="num">$1,000.00</td></tr>
             <tr><td>Miesiące kuli śnieżnej</td><td class="num">11 miesięcy</td></tr>
             <tr><td>Odsetki kuli śnieżnej</td><td class="num">$614.09</td></tr>
             <tr><td>Miesiące lawiny</td><td class="num">11 miesięcy</td></tr>
@@ -250,7 +250,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan tego narzędzia:</strong> tylko jedna strona, w dziale Pieniądze, zbudowana ze wspólnego szablonu bez bibliotek i bez serwera. Elementy bezpieczeństwa wymagające serwera (logowanie, baza danych, zasady haseł) nie dotyczą — to statyczna strona bez logowania i bez przechowywanych danych.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "pasek", "tests": [{"label": "Długi $3,000 przy 20%, $5,000 przy 10%, $2,000 przy 15%, $1,000 miesięcznie", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "Kula śnieżna: 11 miesięcy, $614.09 odsetek. Lawina: 11 miesięcy, $584.66 odsetek."}, {"label": "Długi $1,000 przy 5% i $2,000 przy 25%, $500 miesięcznie", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "Kula śnieżna: 7 miesięcy, $211.02 odsetek. Lawina: 7 miesięcy, $135.04 odsetek."}, {"label": "Rata za mała: $50 miesięcznie przy $5,000 przy 20%", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "invalid", "expect_text": "Rata nie pokrywa miesięcznych odsetek, więc długi nigdy nie spadają"}, {"label": "Puste dane: pole raty miesięcznej pozostawione puste", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "empty", "expect_text": "Komunikat zachęty, brak wyniku, brak NaN"}, {"label": "Bardzo duże długi: $999,999,999,999 przy 12% i $500,000,000,000 przy 8%", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "Kula śnieżna: 154 miesiące, $1,477,698,345,013.24 odsetek. Lawina: 125 miesięcy, $884,107,241,256.08 odsetek."}], "fields": ["payment", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "pasek", "tests": [{"label": "Długi $3,000 przy 20%, $5,000 przy 10%, $2,000 przy 15%, $1,000 miesięcznie", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "Kula śnieżna: 11 miesięcy, $614.09 odsetek. Lawina: 11 miesięcy, $584.66 odsetek."}, {"label": "Długi $1,000 przy 5% i $2,000 przy 25%, $500 miesięcznie", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "Kula śnieżna: 7 miesięcy, $211.02 odsetek. Lawina: 7 miesięcy, $135.04 odsetek."}, {"label": "Rata za mała: $50 miesięcznie przy $5,000 przy 20%", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "invalid", "expect_text": "Rata nie pokrywa miesięcznych odsetek, więc długi nigdy nie spadają"}, {"label": "Puste dane: pole raty miesięcznej pozostawione puste", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "empty", "expect_text": "Komunikat zachęty, brak wyniku, brak NaN"}, {"label": "Bardzo duże długi: $999,999,999,999 przy 12% i $500,000,000,000 przy 8%", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "Kula śnieżna: 154 miesięcy, $1,477,698,345,013.24 odsetek. Lawina: 125 miesięcy, $884,107,241,256.08 odsetek."}], "fields": ["payment", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

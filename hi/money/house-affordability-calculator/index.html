@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>जाँचा गया ✓</div>
         <div class="result-label">परिणाम</div>
         <div class="result" id="result">$341,841.20</div>
-        <div class="result-sentence" id="sentence">सबसे बड़ा मासिक भुगतान $1,566.67 $291,841.20 के लोन का समर्थन करता है; आपके $50,000.00 डाउन पेमेंट के साथ सबसे ज़्यादा कीमत $341,841.20 है।</div>
+        <div class="result-sentence" id="sentence">सबसे बड़ा मासिक भुगतान $1,566.67 के ऋण को सहारा देता है $291,841.20; आपके $50,000.00 जमा, सबसे ऊँची कीमत है $341,841.20.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,13 +141,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>आपका परिणाम, चित्र में</h2>
       <p>यह बार और तालिका ऊपर डाली गई संख्याओं से बनाई गई हैं। कोई संख्या बदलें और वे उसके साथ बदल जाएँगी।</p>
-      <div class="bar" role="img" id="bar" aria-label="बार सबसे ज़्यादा कीमत $341,841.20 में से सबसे बड़ा लोन $291,841.20 दिखाता है">
+      <div class="bar" role="img" id="bar" aria-label="सबसे बड़ा ऋण दिखाता बार $291,841.20 सबसे ऊँची कीमत में से $341,841.20">
         <div class="seg-a" style="width:85.37%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">सबसे बड़ा लोन: $291,841.20</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">डाउन पेमेंट: $50,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">सबसे बड़ा ऋण: $291,841.20</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">जमा: $50,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -155,10 +155,10 @@
           <tbody id="break-body">
             <tr><td>मासिक आय</td><td class="num">$6,666.67</td></tr>
             <tr><td>मासिक आय का 28%</td><td class="num">$1,866.67</td></tr>
-            <tr><td>सबसे बड़ा मासिक भुगतान (ऋण के बाद)</td><td class="num">$1,566.67</td></tr>
-            <tr><td>सबसे बड़ा लोन</td><td class="num">$291,841.20</td></tr>
-            <tr><td>डाउन पेमेंट</td><td class="num">$50,000.00</td></tr>
-            <tr><td>सबसे ज़्यादा घर की कीमत</td><td class="num">$341,841.20</td></tr>
+            <tr><td>सबसे बड़ा मासिक भुगतान (ऋणों के बाद)</td><td class="num">$1,566.67</td></tr>
+            <tr><td>सबसे बड़ा ऋण</td><td class="num">$291,841.20</td></tr>
+            <tr><td>Deposit</td><td class="num">$50,000.00</td></tr>
+            <tr><td>सबसे ऊँची घर कीमत</td><td class="num">$341,841.20</td></tr>
           </tbody>
         </table>
       </div>
@@ -240,7 +240,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>इस टूल की योजना:</strong> सिर्फ़ एक पेज, पैसा हब में, साझा टेम्पलेट से बनाया गया, बिना लाइब्रेरी और बिना सर्वर। सुरक्षा चीज़ें जिनके लिए सर्वर चाहिए (लॉगिन, डेटाबेस, पासवर्ड नियम) N/A हैं — यह बिना लॉगिन और बिना सहेजे डेटा वाला स्थिर पेज है।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "house-affordability", "chart": "बार", "tests": [{"label": "आय $80,000, डाउन पेमेंट $50,000, ऋण $300, 5%, 30 साल", "inputs": {"income": "80000", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect": "$341,841.20"}, {"label": "आय $120,000, डाउन पेमेंट $20,000, कोई ऋण नहीं, 6%, 30 साल", "inputs": {"income": "120000", "deposit": "20000", "debts": "0", "rate": "6", "years": "30"}, "expect": "$487,016.52"}, {"label": "आय $60,000, डाउन पेमेंट $10,000, ऋण $1,200, 5%, 30 साल", "inputs": {"income": "60000", "deposit": "10000", "debts": "1200", "rate": "5", "years": "30"}, "expect": "$47,256.32"}, {"label": "खाली इनपुट: आय बॉक्स खाली छोड़ा गया", "inputs": {"income": "", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect_state": "empty", "expect_text": "प्रॉम्प्ट संदेश, कोई परिणाम नहीं, कोई NaN नहीं"}, {"label": "बहुत बड़ी आय: सालाना $1,000,000,000", "inputs": {"income": "1000000000", "deposit": "50000000", "debts": "0", "rate": "5", "years": "30"}, "expect": "$4,396,571,064.41"}], "fields": ["income", "deposit", "debts", "rate", "वर्ष"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "house-affordability", "chart": "बार", "tests": [{"label": "आय $80,000, डाउन पेमेंट $50,000, ऋण $300, 5%, 30 साल", "inputs": {"income": "80000", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect": "$341,841.20"}, {"label": "आय $120,000, डाउन पेमेंट $20,000, कोई ऋण नहीं, 6%, 30 साल", "inputs": {"income": "120000", "deposit": "20000", "debts": "0", "rate": "6", "years": "30"}, "expect": "$487,016.52"}, {"label": "आय $60,000, डाउन पेमेंट $10,000, ऋण $1,200, 5%, 30 साल", "inputs": {"income": "60000", "deposit": "10000", "debts": "1200", "rate": "5", "years": "30"}, "expect": "$47,256.32"}, {"label": "खाली इनपुट: आय बॉक्स खाली छोड़ा गया", "inputs": {"income": "", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect_state": "empty", "expect_text": "प्रॉम्प्ट संदेश, कोई परिणाम नहीं, कोई NaN नहीं"}, {"label": "बहुत बड़ी आय: सालाना $1,000,000,000", "inputs": {"income": "1000000000", "deposit": "50000000", "debts": "0", "rate": "5", "years": "30"}, "expect": "$4,396,571,064.41"}], "fields": ["income", "deposit", "debts", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

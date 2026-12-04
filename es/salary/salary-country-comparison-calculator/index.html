@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">EE. UU.: $50,390.00</div>
-        <div class="result-sentence" id="sentence">Con 60,000.00 en cada moneda, el Reino Unido deja £45,357.40, EE. UU. deja $50,390.00, Australia deja A$50,280.00 y Canadá deja C$49,467.52. Esto es solo una estimación, no asesoramiento profesional.</div>
+        <div class="result-sentence" id="sentence">El 60,000.00 en cada moneda, el Reino Unido deja £45,357.40, EE. UU. deja $50,390.00, Australia deja A$50,280.00 y Canadá deja C$49,467.52. Esto es solo una estimación, no un consejo profesional.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -126,7 +126,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tu resultado, dibujado</h2>
       <p>Esta barra y esta tabla se dibujan a partir de los números que escribiste arriba. Cambia un número y cambian con él.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra que muestra el mejor sueldo neto del salario bruto">
+      <div class="bar" role="img" id="bar" aria-label="Barra que muestra el mejor sueldo neto sobre el salario bruto">
         <div class="seg-a" style="width:83.98%"></div>
         <div class="seg-b"></div>
       </div>
@@ -142,7 +142,7 @@
             <tr><td>Sueldo neto de EE. UU.</td><td class="num">$50,390.00</td></tr>
             <tr><td>Sueldo neto de Australia</td><td class="num">A$50,280.00</td></tr>
             <tr><td>Sueldo neto de Canadá</td><td class="num">C$49,467.52</td></tr>
-            <tr><td>Mayor sueldo neto (tu resultado)</td><td class="num">EE. UU.: $50,390.00</td></tr>
+            <tr><td>Sueldo neto más alto (tu resultado)</td><td class="num">EE. UU.: $50,390.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -224,7 +224,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de salario e impuestos, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-country-comparison", "chart": "bar-table", "tests": [{"label": "Salario 60,000", "inputs": {"salary": "60000"}, "expect": "EE. UU.: $50,390.00"}, {"label": "Salario 30,000", "inputs": {"salary": "30000"}, "expect": "Australia: A$28,031.10"}, {"label": "Salario 120,000", "inputs": {"salary": "120000"}, "expect": "Canadá: C$95,575.23"}, {"label": "Entrada vacía: salario en blanco", "inputs": {"salary": ""}, "expect_state": "vacío", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Valor muy grande: salario 999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "Canadá: C$670,000,022,329.82"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-country-comparison", "chart": "bar-table", "tests": [{"label": "Salario 60,000", "inputs": {"salary": "60000"}, "expect": "EE. UU.: $50,390.00"}, {"label": "Salario 30,000", "inputs": {"salary": "30000"}, "expect": "Australia: A$28,031.10"}, {"label": "Salario 120,000", "inputs": {"salary": "120000"}, "expect": "Canadá: C$95,575.23"}, {"label": "Entrada vacía: salario en blanco", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Valor muy grande: salario 999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "Canadá: C$670,000,022,329.82"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">60.00</div>
-        <div class="result-sentence" id="sentence">Salgsprisen er 60.00 efter at have sparet 20.00 (25.00% rabat på prisen 80.00).</div>
+        <div class="result-sentence" id="sentence">Salgsprisen er 60.00 efter at have sparet 20.00 (25.00% rabat på prisen på 80.00).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,7 +142,7 @@
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Fuld pris</td><td class="num">80.00</td></tr>
-            <tr><td>Rabat (25.00 %)</td><td class="num">−20.00</td></tr>
+            <tr><td>Rabat (25.00%)</td><td class="num">−20.00</td></tr>
             <tr><td>Du sparer</td><td class="num">20.00</td></tr>
             <tr><td>Salgspris (dit resultat)</td><td class="num">60.00</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Penge-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "rabat", "chart": "bar-table", "tests": [{"label": "Hvad er salgsprisen på 80 med 25% rabat?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "Hvad er salgsprisen på 120 med 10% rabat?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Afrundingstjek: 50% rabat på 49.99 (halvdelen af 49.99 er 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Tomt input: prisfeltet efterladt tomt", "inputs": {"price": "", "pct": "25"}, "expect_state": "tom", "expect_text": "Stat: tom"}, {"label": "Meget stor værdi: 50% rabat på 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["pris", "pct"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "discount", "chart": "bar-table", "tests": [{"label": "Hvad er salgsprisen på 80 med 25% rabat?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "Hvad er salgsprisen på 120 med 10% rabat?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Afrundingstjek: 50% rabat på 49.99 (halvdelen af 49.99 er 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Tomt input: prisfeltet efterladt tomt", "inputs": {"price": "", "pct": "25"}, "expect_state": "empty", "expect_text": "Stat: tom"}, {"label": "Meget stor værdi: 50% rabat på 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

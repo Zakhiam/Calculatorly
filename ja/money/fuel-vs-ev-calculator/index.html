@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">ガソリン：年間$1,000.00、電気：年間$450.00</div>
-        <div class="result-sentence" id="sentence">電気自動車のほうが年間$550.00安いです。ガソリンは1マイルあたり$0.10、電気は1マイルあたり$0.05です。</div>
+        <div class="result-sentence" id="sentence">電気代 $550.00 年あたり少なく。ガソリンは $0.10 1マイルあたり。電気は $0.05 1マイルあたり。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,23 +141,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：最も高い年間費用に対する最も安い年間費用">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：最も高いものに対する安い方の年間のコスト">
         <div class="seg-a" style="width:45%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">ガソリン：年間$1,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">電気：年$450.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">ガソリン： $1,000.00 年間</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">電気： $450.00 年間</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>ガソリンの1年あたりのコスト</td><td class="num">$1,000.00</td></tr>
-            <tr><td>電気の年間費用</td><td class="num">$450.00</td></tr>
-            <tr><td>1年あたりの差</td><td class="num">$550.00</td></tr>
-            <tr><td>ガソリンの1マイルあたりのコスト</td><td class="num">$0.10</td></tr>
-            <tr><td>電気の1マイルあたりの費用</td><td class="num">$0.05</td></tr>
+            <tr><td>年間のガソリン代</td><td class="num">$1,000.00</td></tr>
+            <tr><td>年間の電気代</td><td class="num">$450.00</td></tr>
+            <tr><td>1年あたりの差額</td><td class="num">$550.00</td></tr>
+            <tr><td>1マイルあたりのガソリン代</td><td class="num">$0.10</td></tr>
+            <tr><td>1マイルあたりの電気代</td><td class="num">$0.05</td></tr>
           </tbody>
         </table>
       </div>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> お金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fuel-vs-ev", "chart": "バー", "tests": [{"label": "10,000マイル、35 mpgで$3.50、EVは0.30 kWh/マイルで$0.15", "inputs": {"miles": "10000", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "ガソリン：年間$1,000.00、電気：年間$450.00"}, {"label": "12,000マイル、25 mpgで$4.00、EVは0.35 kWh/マイルで$0.20", "inputs": {"miles": "12000", "mpg": "25", "fuel_price": "4", "kwh_per_mile": "0.35", "elec_price": "0.2"}, "expect": "ガソリン：年間$1,920.00、電気：年間$840.00"}, {"label": "8,000マイル、50 mpgで$3.00、EVは0.40 kWh/マイルで$0.30", "inputs": {"miles": "8000", "mpg": "50", "fuel_price": "3", "kwh_per_mile": "0.4", "elec_price": "0.3"}, "expect": "ガソリン：年間$480.00、電気：年間$960.00"}, {"label": "空の入力：マイル数の欄が空欄です", "inputs": {"miles": "", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect_state": "空", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きなマイル数：年1,000,000,000マイル", "inputs": {"miles": "1000000000", "mpg": "30", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "ガソリン：年間$116,666,666.67、電気：年間$45,000,000.00"}], "fields": ["miles", "mpg", "fuel_price", "kwh_per_mile", "elec_price"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fuel-vs-ev", "chart": "バー", "tests": [{"label": "10,000マイル、35 mpgで$3.50、EVは0.30 kWh/マイルで$0.15", "inputs": {"miles": "10000", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "ガソリン：年間$1,000.00、電気：年間$450.00"}, {"label": "12,000マイル、25 mpgで$4.00、EVは0.35 kWh/マイルで$0.20", "inputs": {"miles": "12000", "mpg": "25", "fuel_price": "4", "kwh_per_mile": "0.35", "elec_price": "0.2"}, "expect": "ガソリン：年間$1,920.00、電気：年間$840.00"}, {"label": "8,000マイル、50 mpgで$3.00、EVは0.40 kWh/マイルで$0.30", "inputs": {"miles": "8000", "mpg": "50", "fuel_price": "3", "kwh_per_mile": "0.4", "elec_price": "0.3"}, "expect": "ガソリン：年間$480.00、電気：年間$960.00"}, {"label": "空の入力：マイル数の欄が空欄です", "inputs": {"miles": "", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect_state": "empty", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きなマイル数：年1,000,000,000マイル", "inputs": {"miles": "1000000000", "mpg": "30", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "ガソリン：年間$116,666,666.67、電気：年間$45,000,000.00"}], "fields": ["miles", "mpg", "fuel_price", "kwh_per_mile", "elec_price"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

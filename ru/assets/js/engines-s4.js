@@ -15,7 +15,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: "Единовременная сумма " + fmtMoney("USD", r.p) + "  по " + fmtNum(r.r, 2) + "  % в год, выплачиваемых за " + r.y + " " + pluralWord(r.y, "year", "years") + "  даёт " + fmtMoney("USD", r.value) + "  в месяц."
+sentenceText: "Единовременная сумма " + fmtMoney("USD", r.p) + " по " + fmtNum(r.r, 2) + " % в год, выплачиваемых за " + r.y + " " + pluralWord(r.y, "year", "years") + " даёт " + fmtMoney("USD", r.value) + " в месяц."
 });
 renderBar(ctx.bar, r.total > 0 ? r.p / r.total * 100 : 0);
 ctx.legendA.textContent = "Единовременная сумма: " + fmtMoney("USD", r.p);
@@ -39,7 +39,7 @@ if ([2, 8, 10, 16].indexOf(frm) === -1) return { state: "error", message: "Вы�
 var re = { 2: /^[01]+$/, 8: /^[0-7]+$/, 10: /^[0-9]+$/, 16: /^[0-9a-fA-F]+$/ }[frm];
 var name = { 2: "binary", 8: "octal", 10: "decimal", 16: "hexadecimal" }[frm];
 var digits = { 2: "только 0 и 1", 8: "только от 0 до 7", 10: "только от 0 до 9", 16: "только 0–9 и A–F" }[frm];
-if (!re.test(val)) return { state: "error", message: "Это не " + name + "  число: " + name + "  цифр — " + digits + "." };
+if (!re.test(val)) return { state: "error", message: "Это не " + name + " число: " + name + " цифр — " + digits + "." };
 if (val.length > 64) return { state: "error", message: "В этом числе больше 64 цифр. Введите число, содержащее не более 64 цифр." };
 var value = parseInt(val, frm);
 if (!isFinite(value)) return { state: "limit" };
@@ -47,7 +47,7 @@ if (value > LIMIT) return { state: "limit" };
 return { state: "ok", value: value, frm: frm };
 },
 format: function (r) {
-return r.value.toString(10) + "  в десятичной системе = " + r.value.toString(2) + "  в двоичной системе, " + r.value.toString(8) + "  в восьмеричной системе, " + r.value.toString(16).toUpperCase() + "  в шестнадцатеричной системе";
+return r.value.toString(10) + " в десятичной системе = " + r.value.toString(2) + " в двоичной, " + r.value.toString(8) + " в восьмеричной, " + r.value.toString(16).toUpperCase() + " в шестнадцатеричной";
 },
 render: function (ctx, r) {
 var b = r.value.toString(2), o = r.value.toString(8),
@@ -58,11 +58,11 @@ var ones = 0;
 for (var i = 0; i < b.length; i++) if (b[i] === "1") ones++;
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
-valid: true, resultText: dd + "  в десятичной системе = " + b + "  в двоичной системе, " + o + "  в восьмеричной системе, " + h + "  в шестнадцатеричной системе",
-sentenceText: shown + "  в " + names[r.frm] + "  — " + b + "  в двоичной системе, " + o + "  в восьмеричной системе и " + h + "  в шестнадцатеричной системе."
+valid: true, resultText: dd + " в десятичной системе = " + b + " в двоичной, " + o + " в восьмеричной, " + h + " в шестнадцатеричной",
+sentenceText: shown + " в " + names[r.frm] + " — " + b + " в двоичной, " + o + " в восьмеричной системе и " + h + " в шестнадцатеричной."
 });
 renderBar(ctx.bar, b.length ? ones / b.length * 100 : 0);
-ctx.legendA.textContent = "Единицы в двоичной форме: " + ones + "  из " + b.length + "  бит";
+ctx.legendA.textContent = "Единицы в двоичной форме: " + ones + " из " + b.length + " бит";
 ctx.legendB.textContent = "Доля единиц в двоичной форме";
 ctx.bar.setAttribute("aria-label", "Полоса показывает долю единиц в двоичной форме");
 renderTable(ctx.breakBody, [
@@ -91,7 +91,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: "Оплата обучения " + fmtMoney("USD", r.t) + "  в год и расходы на жизнь в размере " + fmtMoney("USD", r.l) + "  в год за " + r.y + " " + pluralWord(r.y, "year", "years") + "  , минус " + fmtMoney("USD", r.a) + "  в год помощи, составляют " + fmtMoney("USD", r.value) + "  в итоге."
+sentenceText: "Оплата обучения " + fmtMoney("USD", r.t) + " в год и расходы на жизнь в размере " + fmtMoney("USD", r.l) + " в год за " + r.y + " " + pluralWord(r.y, "year", "years") + " , минус " + fmtMoney("USD", r.a) + " в год помощи, составляют " + fmtMoney("USD", r.value) + " в итоге."
 });
 renderBar(ctx.bar, (r.tt + r.lt) > 0 ? r.tt / (r.tt + r.lt) * 100 : 0);
 ctx.legendA.textContent = "Итог оплаты обучения: " + fmtMoney("USD", r.tt);
@@ -119,7 +119,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: "Продажи " + fmtMoney("USD", r.s) + "  при ставке комиссии " + fmtNum(r.r, 2) + "  % зарабатывают " + fmtMoney("USD", r.value) + "  комиссии."
+sentenceText: "Продажи " + fmtMoney("USD", r.s) + " при ставке комиссии " + fmtNum(r.r, 2) + " % зарабатывают " + fmtMoney("USD", r.value) + " комиссии."
 });
 renderBar(ctx.bar, r.r);
 ctx.legendA.textContent = "Комиссия: " + fmtMoney("USD", r.value);
@@ -149,12 +149,12 @@ var margin = z * se;
 return { state: "ok", value: margin, m: v.m, s: v.s, n: v.n, conf: conf,
 lo: v.m - margin, hi: v.m + margin, se: se, margin: margin };
 },
-format: function (r) { return fmtNum(r.lo, 4) + "  до " + fmtNum(r.hi, 4); },
+format: function (r) { return fmtNum(r.lo, 4) + "\u2013" + fmtNum(r.hi, 4); },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
-valid: true, resultText: fmtNum(r.lo, 4) + "  до " + fmtNum(r.hi, 4),
-sentenceText: "С " + r.conf + "  % доверия, истинное среднее лежит между " + fmtNum(r.lo, 4) + "  и " + fmtNum(r.hi, 4) + "."
+valid: true, resultText: fmtNum(r.lo, 4) + " до " + fmtNum(r.hi, 4),
+sentenceText: "С " + r.conf + " % доверия, истинное среднее лежит между " + fmtNum(r.lo, 4) + " и " + fmtNum(r.hi, 4) + "."
 });
 renderBar(ctx.bar, r.m !== 0 ? Math.min(100, r.margin / Math.abs(r.m) * 100) : 0);
 ctx.legendA.textContent = "Погрешность: " + fmtNum(r.margin, 4);
@@ -192,7 +192,7 @@ var mx = r.d * r.s;
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: "Итог " + r.total,
-sentenceText: r.d + " " + pluralWord(r.d, "die", "dice") + "  выпало " + r.rolls.join("  и ") + "  , в итоге " + r.total + "  из возможных " + mx + "."
+sentenceText: r.d + " " + pluralWord(r.d, "die", "dice") + " выпало " + r.rolls.join(" и ") + " , в итоге " + r.total + " из возможных " + mx + "."
 });
 renderBar(ctx.bar, mx > 0 ? r.total / mx * 100 : 0);
 ctx.legendA.textContent = "Итог: " + r.total;
@@ -221,7 +221,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 4),
-sentenceText: fmtNum(r.a, 2) + "  в степени " + fmtNum(r.b, 2) + "  — " + fmtNum(r.value, 4) + "."
+sentenceText: fmtNum(r.a, 2) + " в степени " + fmtNum(r.b, 2) + " — " + fmtNum(r.value, 4) + "."
 });
 renderBar(ctx.bar, r.value >= 0 ? Math.min(100, Math.abs(r.value)) : 0);
 ctx.legendA.textContent = "Результат: " + fmtNum(r.value, 4);
@@ -253,7 +253,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: fmtMoney("USD", r.p) + "  по " + fmtNum(r.r, 2) + "  % в год за " + r.y + " " + pluralWord(r.y, "year", "years") + "  вырастает до " + fmtMoney("USD", r.value) + "."
+sentenceText: fmtMoney("USD", r.p) + " по " + fmtNum(r.r, 2) + " % в год за " + r.y + " " + pluralWord(r.y, "year", "years") + " вырастает до " + fmtMoney("USD", r.value) + "."
 });
 renderBar(ctx.bar, r.value > 0 ? r.p / r.value * 100 : 0);
 ctx.legendA.textContent = "Начальная сумма: " + fmtMoney("USD", r.p);
@@ -314,7 +314,7 @@ var joined = r.flows.map(function (cf) { return fmtNum(cf, 2); }).join(", ");
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 4) + "%",
-sentenceText: "Денежные потоки " + joined + "  дают внутреннюю норму доходности " + fmtNum(r.value, 4) + "  % в год."
+sentenceText: "Денежные потоки " + joined + " дают внутреннюю норму доходности " + fmtNum(r.value, 4) + " % в год."
 });
 renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
 ctx.legendA.textContent = "Внутренняя норма доходности: " + fmtNum(r.value, 4) + "%";
@@ -344,7 +344,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 10),
-sentenceText: "Логарифм " + fmtNum(r.x, 2) + "  до базы " + fmtNum(r.b, 2) + "  — " + fmtNum(r.value, 10) + "."
+sentenceText: "Логарифм " + fmtNum(r.x, 2) + " до базы " + fmtNum(r.b, 2) + " — " + fmtNum(r.value, 10) + "."
 });
 renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 10 * 100)));
 ctx.legendA.textContent = "Результат логарифма: " + fmtNum(r.value, 10);
@@ -370,14 +370,14 @@ var profit = v.p - v.c;
 return { state: "ok", value: profit / v.p * 100, c: v.c, p: v.p, profit: profit,
 markup: (v.c !== 0) ? profit / v.c * 100 : null };
 },
-format: function (r) { return fmtNum(r.value, 2) + "  % маржа"; },
+format: function (r) { return "Маржа " + fmtNum(r.value, 2) + "%"; },
 render: function (ctx, r) {
-var sent = "Стоимость " + fmtMoney("USD", r.c) + "  и цена " + fmtMoney("USD", r.p) + "  дают прибыль " + fmtMoney("USD", r.profit) + ": маржа " + fmtNum(r.value, 2) + "%";
-sent += (r.markup !== null) ? "  и наценка " + fmtNum(r.markup, 2) + "%."
+var sent = "Стоимость " + fmtMoney("USD", r.c) + " и цена " + fmtMoney("USD", r.p) + " дают прибыль " + fmtMoney("USD", r.profit) + ": маржа " + fmtNum(r.value, 2) + "%";
+sent += (r.markup !== null) ? " и наценка " + fmtNum(r.markup, 2) + "%."
 : ". Наценка не определена, когда себестоимость равна нулю.";
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
-valid: true, resultText: fmtNum(r.value, 2) + "  % маржа",
+valid: true, resultText: "Маржа " + fmtNum(r.value, 2) + "%",
 sentenceText: sent
 });
 renderBar(ctx.bar, r.p > 0 ? r.c / r.p * 100 : 0);
@@ -404,7 +404,7 @@ var yrs = v.i / v.c;
 var whole = Math.floor(yrs);
 var months = Math.round((yrs - whole) * 12);
 if (months === 12) { whole += 1; months = 0; }
-var text = whole + " " + pluralWord(whole, "year", "years") + ", " + months + " " + pluralWord(months, "month", "months");
+var text = whole + " " + ruPlural(whole, "год", "года", "лет") + ", " + months + " " + ruPlural(months, "месяц", "месяца", "месяцев");
 return { state: "ok", value: yrs, i: v.i, c: v.c, whole: whole, months: months, text: text };
 },
 format: function (r) { return r.text; },
@@ -412,7 +412,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: r.text,
-sentenceText: "Вложение " + fmtMoney("USD", r.i) + "  с " + fmtMoney("USD", r.c) + "  возврат каждый год окупается за " + r.text + "."
+sentenceText: "Вложение " + fmtMoney("USD", r.i) + " с " + fmtMoney("USD", r.c) + " возврат каждый год окупается за " + r.text + "."
 });
 renderBar(ctx.bar, Math.min(100, r.value / 10 * 100));
 ctx.legendA.textContent = "Время окупаемости: " + r.text;
@@ -452,7 +452,7 @@ var sym = info.code;
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney(sym, r.value),
-sentenceText: "С " + info.name + "  , выплачивая " + fmtMoney(sym, r.m) + "  в месяц за " + r.y + " " + pluralWord(r.y, "year", "years") + "  по " + fmtNum(r.g, 2) + "  % годового роста даёт " + fmtMoney(sym, r.value) + "."
+sentenceText: "С " + info.name + " , выплачивая " + fmtMoney(sym, r.m) + " в месяц за " + r.y + " " + pluralWord(r.y, "year", "years") + " по " + fmtNum(r.g, 2) + " % годового роста даёт " + fmtMoney(sym, r.value) + "."
 });
 renderBar(ctx.bar, r.value > 0 ? r.paidIn / r.value * 100 : 0);
 ctx.legendA.textContent = "Внесено: " + fmtMoney(sym, r.paidIn);
@@ -484,7 +484,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: fmtMoney("USD", r.f) + "  в " + r.y + " " + pluralWord(r.y, "year", "years") + "  при ставке скидки " + fmtNum(r.r, 2) + "  % в год стоит " + fmtMoney("USD", r.value) + "  сегодня."
+sentenceText: fmtMoney("USD", r.f) + " в " + r.y + " " + pluralWord(r.y, "year", "years") + " при ставке скидки " + fmtNum(r.r, 2) + " % в год стоит " + fmtMoney("USD", r.value) + " сегодня."
 });
 renderBar(ctx.bar, r.f > 0 ? r.value / r.f * 100 : 0);
 ctx.legendA.textContent = "Приведённая стоимость: " + fmtMoney("USD", r.value);
@@ -505,7 +505,7 @@ if (c.state !== "ok") return c;
 var v = c.vals;
 if (v.a === 0) return { state: "error", message: "Первое число (a) равно нулю, поэтому это не квадратное уравнение. Введите значение a, не равное нулю." };
 var disc = v.b * v.b - 4 * v.a * v.c;
-if (disc < 0) return { state: "error", message: "Нет вещественных корней: дискриминант равен " + fmtNum(disc, 4) + "  , что ниже нуля, поэтому его квадратный корень — не вещественное число, и кривая никогда не пересекает ось x." };
+if (disc < 0) return { state: "error", message: "Нет вещественных корней: дискриминант равен " + fmtNum(disc, 4) + " , что ниже нуля, поэтому его квадратный корень — не вещественное число, и кривая никогда не пересекает ось x." };
 if (disc === 0) {
 var root = -v.b / (2 * v.a);
 return { state: "ok", value: root, a: v.a, b: v.b, c: v.c, disc: disc,
@@ -517,8 +517,8 @@ disc: disc, repeated: false,
 r1: (-v.b + sq) / (2 * v.a), r2: (-v.b - sq) / (2 * v.a) };
 },
 format: function (r) {
-if (r.repeated) return "x = " + fmtNum(r.r1, 4) + "  (кратный корень)";
-return "x = " + fmtNum(r.r1, 4) + "  , x = " + fmtNum(r.r2, 4);
+if (r.repeated) return "x = " + fmtNum(r.r1, 4) + " (повторный корень)";
+return "x = " + fmtNum(r.r1, 4) + ", x = " + fmtNum(r.r2, 4);
 },
 render: function (ctx, r) {
 var sent, resultText;
@@ -530,11 +530,11 @@ return first ? (v < 0 ? "\u2212" + s : s) : (v < 0 ? " \u2212 " + s : " + " + s)
 }
 var eq = term(r.a, "x\u00b2", true) + term(r.b, "x", false) + term(r.c, "", false) + " = 0";
 if (r.repeated) {
-resultText = "x = " + fmtNum(r.r1, 4) + "  (кратный корень)";
-sent = "За " + eq + "  , дискриминант равен 0, поэтому есть один кратный корень: x = " + fmtNum(r.r1, 4) + ".";
+resultText = "x = " + fmtNum(r.r1, 4) + " (повторный корень)";
+sent = "За " + eq + " , дискриминант равен 0, поэтому есть один кратный корень: x = " + fmtNum(r.r1, 4) + ".";
 } else {
-resultText = "x = " + fmtNum(r.r1, 4) + "  , x = " + fmtNum(r.r2, 4);
-sent = "За " + eq + "  , корни — x = " + fmtNum(r.r1, 4) + "  и x = " + fmtNum(r.r2, 4) + ".";
+resultText = "x = " + fmtNum(r.r1, 4) + " , x = " + fmtNum(r.r2, 4);
+sent = "За " + eq + " , корни — x = " + fmtNum(r.r1, 4) + " и x = " + fmtNum(r.r2, 4) + ".";
 }
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -568,7 +568,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 2) + "%",
-sentenceText: "Вложение " + fmtMoney("USD", r.c) + "  и получение " + fmtMoney("USD", r.v) + "  — это " + (r.gain >= 0 ? "gain" : "loss") + "  из " + fmtMoney("USD", Math.abs(r.gain)) + "  , доход " + fmtNum(r.value, 2) + "%."
+sentenceText: "Вложение " + fmtMoney("USD", r.c) + " и получение " + fmtMoney("USD", r.v) + " — это " + (r.gain >= 0 ? "gain" : "loss") + " из " + fmtMoney("USD", Math.abs(r.gain)) + " , доход " + fmtNum(r.value, 2) + "%."
 });
 var mx = Math.max(r.c, r.v);
 renderBar(ctx.bar, mx > 0 ? r.v / mx * 100 : 0);
@@ -608,11 +608,11 @@ render: function (ctx, r) {
 var resultText, sentenceText, rows;
 if (r.fromNumeral) {
 resultText = r.numeral + " = " + fmtNum(r.value, 0);
-sentenceText = r.numeral + "  в виде числа равно " + fmtNum(r.value, 0) + ".";
+sentenceText = r.numeral + " в виде числа равно " + fmtNum(r.value, 0) + ".";
 rows = [["Римская цифра", r.numeral], ["Number", fmtNum(r.value, 0)]].concat(romanRows(r.value));
 } else {
 resultText = fmtNum(r.value, 0) + " = " + r.numeral;
-sentenceText = fmtNum(r.value, 0) + "  римскими цифрами — " + r.numeral + ".";
+sentenceText = fmtNum(r.value, 0) + " римскими цифрами — " + r.numeral + ".";
 rows = [["Number", fmtNum(r.value, 0)], ["Римская цифра", r.numeral]].concat(romanRows(r.value));
 }
 setResult({
@@ -647,10 +647,10 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: String(r.value),
-sentenceText: "Опрос " + r.value + " " + pluralWord(r.value, "person", "people") + "  из населения " + fmtNum(r.pop, 0) + "  чтобы получить " + r.conf + "  % уровень доверия при " + fmtNum(r.e, 2) + "  % погрешность."
+sentenceText: "Опрос " + r.value + " " + pluralWord(r.value, "person", "people") + " из населения " + fmtNum(r.pop, 0) + " чтобы получить " + r.conf + " % уровень доверия при " + fmtNum(r.e, 2) + " % погрешность."
 });
 renderBar(ctx.bar, Math.min(100, r.value / r.pop * 100));
-ctx.legendA.textContent = "Нужно выборки: " + r.value + "  человек";
+ctx.legendA.textContent = "Нужно выборки: " + r.value + " человек";
 ctx.legendB.textContent = "Выборка как доля от генеральной совокупности";
 ctx.bar.setAttribute("aria-label", "Полоса показывает выборку как долю от генеральной совокупности");
 renderTable(ctx.breakBody, [
@@ -679,7 +679,7 @@ var eq = "y = " + fmtNum(r.value, 4) + "x " + (r.b >= 0 ? "+" : "\u2212") + " " 
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 4),
-sentenceText: "Прямая через (" + fmtNum(r.x1, 2) + ", " + fmtNum(r.y1, 2) + "  ) и (" + fmtNum(r.x2, 2) + ", " + fmtNum(r.y2, 2) + "  ) имеет наклон " + fmtNum(r.value, 4) + "  и уравнение " + eq + "."
+sentenceText: "Прямая через (" + fmtNum(r.x1, 2) + ", " + fmtNum(r.y1, 2) + " ) и (" + fmtNum(r.x2, 2) + ", " + fmtNum(r.y2, 2) + " ) имеет наклон " + fmtNum(r.value, 4) + " и уравнение " + eq + "."
 });
 renderBar(ctx.bar, Math.min(100, Math.abs(r.value) / 10 * 100));
 ctx.legendA.textContent = "Наклон: " + fmtNum(r.value, 4);
@@ -715,7 +715,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("USD", r.value),
-sentenceText: "Заём " + fmtMoney("USD", r.p) + "  по " + fmtNum(r.r, 2) + "  % в год за " + r.y + " " + pluralWord(r.y, "year", "years") + "  стоит " + fmtMoney("USD", r.value) + "  в месяц."
+sentenceText: "Заём " + fmtMoney("USD", r.p) + " по " + fmtNum(r.r, 2) + " % в год за " + r.y + " " + pluralWord(r.y, "year", "years") + " стоит " + fmtMoney("USD", r.value) + " в месяц."
 });
 renderBar(ctx.bar, r.total > 0 ? r.p / r.total * 100 : 0);
 ctx.legendA.textContent = "Сумма кредита: " + fmtMoney("USD", r.p);
@@ -742,8 +742,8 @@ var inn = (inputs[days[i][1]] || "").trim();
 var out = (inputs[days[i][2]] || "").trim();
 if (inn === "" || out === "") return { state: "empty" };
 var pin = parseHHMM(inn), pout = parseHHMM(out);
-if (!pin) return { state: "error", message: "Введите время прихода " + label + "  в виде ЧЧ:ММ, часы от 00 до 23, минуты от 00 до 59." };
-if (!pout) return { state: "error", message: "Введите время ухода " + label + "  в виде ЧЧ:ММ, часы от 00 до 23, минуты от 00 до 59." };
+if (!pin) return { state: "error", message: "Введите время прихода " + label + " в виде ЧЧ:ММ, часы от 00 до 23, минуты от 00 до 59." };
+if (!pout) return { state: "error", message: "Введите время ухода " + label + " в виде ЧЧ:ММ, часы от 00 до 23, минуты от 00 до 59." };
 parsed.push({ label: label, inMin: pin.h * 60 + pin.m, outMin: pout.h * 60 + pout.m });
 }
 var c = collectNums(inputs, [{ id: "brk" }, { id: "rate" }]);
@@ -758,10 +758,10 @@ var mins;
 if (day.outMin === day.inMin) {
 mins = 0;
 } else if (day.outMin < day.inMin) {
-return { state: "error", message: "Время ухода должно быть после времени прихода " + day.label + "  . Смены, переходящие через полночь, здесь не охвачены." };
+return { state: "error", message: "Время ухода должно быть после времени прихода " + day.label + " . Смены, переходящие через полночь, здесь не охвачены." };
 } else {
 mins = day.outMin - day.inMin - brk;
-if (mins < 0) return { state: "error", message: "Перерыв длиннее смены " + day.label + "  . Сократите перерыв или проверьте время." };
+if (mins < 0) return { state: "error", message: "Перерыв длиннее смены " + day.label + " . Сократите перерыв или проверьте время." };
 }
 totalMin += mins;
 rows.push([day.label, fmtNum(mins / 60, 2)]);
@@ -771,12 +771,12 @@ var overtime = Math.max(0, totalH - 40);
 return { state: "ok", value: totalH, rows: rows, totalH: totalH,
 overtime: overtime, rate: rate, pay: totalH * rate };
 },
-format: function (r) { return fmtNum(r.totalH, 2) + "  часов"; },
+format: function (r) { return fmtNum(r.totalH, 2) + " часов"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
-valid: true, resultText: fmtNum(r.totalH, 2) + "  часов",
-sentenceText: "На этой неделе: " + fmtNum(r.totalH, 2) + "  часов в итоге, включая " + fmtNum(r.overtime, 2) + "  часов сверхурочных, по " + fmtMoney("USD", r.rate) + " an hour \u2014 pay " + fmtMoney("USD", r.pay) + "."
+valid: true, resultText: fmtNum(r.totalH, 2) + " часов",
+sentenceText: "На этой неделе: " + fmtNum(r.totalH, 2) + " часов в итоге, включая " + fmtNum(r.overtime, 2) + " часов сверхурочных, по " + fmtMoney("USD", r.rate) + " an hour \u2014 pay " + fmtMoney("USD", r.pay) + "."
 });
 renderBar(ctx.bar, Math.min(100, r.totalH / 40 * 100));
 ctx.legendA.textContent = "Всего часов: " + fmtNum(r.totalH, 2);
@@ -832,7 +832,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: r.value,
-sentenceText: r.timeRaw + "  на " + r.srcDate + "  в " + r.fromTz + "  — " + r.value + "  на " + r.dstDate + "  в " + r.toTz + " (" + fmtDiffMinutes(r.diff) + ")."
+sentenceText: r.timeRaw + " на " + r.srcDate + " в " + r.fromTz + " — " + r.value + " на " + r.dstDate + " в " + r.toTz + " (" + fmtDiffMinutes(r.diff) + ")."
 });
 renderBar(ctx.bar, (r.hour + r.minute / 60) / 24 * 100);
 ctx.legendA.textContent = "Время в " + r.toTz + ": " + r.value;
@@ -860,7 +860,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtNum(r.value, 4),
-sentenceText: "Значение " + fmtNum(r.v, 2) + "  со средним " + fmtNum(r.m, 2) + "  и стандартное отклонение " + fmtNum(r.s, 2) + "  имеет z-показатель " + fmtNum(r.value, 4) + "."
+sentenceText: "Значение " + fmtNum(r.v, 2) + " со средним " + fmtNum(r.m, 2) + " и стандартное отклонение " + fmtNum(r.s, 2) + " имеет z-показатель " + fmtNum(r.value, 4) + "."
 });
 renderBar(ctx.bar, Math.max(0, Math.min(100, (r.value + 3) / 6 * 100)));
 ctx.legendA.textContent = "Z-показатель: " + fmtNum(r.value, 4);
@@ -875,3 +875,201 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+    ENGINES["graph-shading"] = {
+      compute: function (v) {
+        var op = v.op || "gt";
+        if (op !== "gt" && op !== "ge" && op !== "lt" && op !== "le") op = "gt";
+        var g = readNums(v, [
+          { id: "m", label: "Угловой коэффициент (m)", min: -50, max: 50 },
+          { id: "b", label: "Свободный член (b)", min: -50, max: 50 }
+        ], "Введите угловой коэффициент и свободный член, выберите знак неравенства — и график появится здесь, без нажатия кнопки.");
+        if (!g.ok) return g;
+        var m = g.values.m, b = g.values.b;
+        var strict = op === "gt" || op === "lt";
+        var above = op === "gt" || op === "ge";
+        var symbol = op === "gt" ? ">" : op === "ge" ? "\u2265" : op === "lt" ? "<" : "\u2264";
+        var slopePart = "";
+        if (m === 1) slopePart = "x";
+        else if (m === -1) slopePart = "-x";
+        else if (m !== 0) slopePart = fmtSci(m) + "x";
+        var rhs;
+        if (m === 0) rhs = fmtSci(b);
+        else if (b === 0) rhs = slopePart;
+        else rhs = slopePart + (b > 0 ? " + " + fmtSci(b) : " - " + fmtSci(-b));
+        var ineq = "y " + symbol + " " + rhs;
+        function side(x, y) { return (y - (m * x + b)) * (above ? 1 : -1); }
+        /* Boundary segment clipped to the [-10, 10] box. */
+        var cand = [];
+        function addCand(x, y) {
+          if (x < -10.000001 || x > 10.000001 || y < -10.000001 || y > 10.000001) return;
+          x = Math.max(-10, Math.min(10, x)); y = Math.max(-10, Math.min(10, y));
+          for (var i = 0; i < cand.length; i++) if (Math.abs(cand[i][0] - x) < 1e-9 && Math.abs(cand[i][1] - y) < 1e-9) return;
+          cand.push([x, y]);
+        }
+        addCand(-10, m * -10 + b); addCand(10, m * 10 + b);
+        if (m !== 0) { addCand((-10 - b) / m, -10); addCand((10 - b) / m, 10); }
+        var seg = cand.length >= 2 ? [cand[0], cand[1]] : null;
+        /* Shade polygon: Sutherland\u2013Hodgman clip of the box against the half-plane. */
+        var box = [[-10, -10], [10, -10], [10, 10], [-10, 10]];
+        var poly = [];
+        for (var i2 = 0; i2 < box.length; i2++) {
+          var cur = box[i2], nxt = box[(i2 + 1) % box.length];
+          var sc = side(cur[0], cur[1]), sn = side(nxt[0], nxt[1]);
+          if (sc >= 0) poly.push(cur);
+          if ((sc >= 0 && sn < 0) || (sc < 0 && sn >= 0)) {
+            var t = sc / (sc - sn);
+            poly.push([cur[0] + (nxt[0] - cur[0]) * t, cur[1] + (nxt[1] - cur[1]) * t]);
+          }
+        }
+        /* Test point: first candidate that is not on the line. */
+        var cands = [[0, 0], [0, 1], [1, 0], [0, -1], [-1, 0], [1, 1]];
+        var tp = null;
+        for (var i3 = 0; i3 < cands.length; i3++) {
+          var cx = cands[i3][0], cy = cands[i3][1];
+          if (Math.abs(cy - (m * cx + b)) > 1e-9) {
+            var lhs = cy, rv = m * cx + b;
+            var sat = op === "gt" ? lhs > rv : op === "ge" ? lhs >= rv : op === "lt" ? lhs < rv : lhs <= rv;
+            tp = { x: cx, y: cy, rhs: rv, sat: sat };
+            break;
+          }
+        }
+        return { state: "ok", value: ineq, ineq: ineq, m: m, b: b, op: op, symbol: symbol, strict: strict,
+                 above: above, seg: seg, poly: poly, tp: tp };
+      },
+      format: function (r) { return r.ineq; },
+      render: function (ctx, r) {
+        var sideWord = r.above ? "выше" : "ниже";
+        var tpText = r.tp
+          ? "Проверьте точку (" + r.tp.x + ", " + r.tp.y + "): она даёт " + r.tp.y + " " + r.symbol + " " + fmtSci(r.tp.rhs) + ", что составляет " + (r.tp.sat ? "истинно — значит, заштриховывается сторона, содержащая (" + r.tp.x + ", " + r.tp.y + ") заштрихована." : "ложно — значит, заштриховывается сторона без (" + r.tp.x + ", " + r.tp.y + ") заштрихована.")
+          : "";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.ineq,
+          sentenceText: "Заштриховать " + sideWord + " " + (r.strict ? "пунктирная" : "сплошная") + " граничная прямая y = " + r.ineq.slice(4) + ". " + tpText
+        });
+        if (ctx.legendA) ctx.legendA.textContent = "Заштрихованная сторона: " + sideWord + " прямая";
+        if (ctx.legendB) ctx.legendB.textContent = "Граница: " + (r.strict ? "пунктирная (точки на прямой не засчитываются)" : "сплошная (точки на прямой засчитываются)");
+        renderTable(ctx.breakBody, [
+          ["Неравенство (ваш результат)", r.ineq],
+          ["Граничная прямая", "y = " + r.ineq.slice(4) + " \u2014 " + (r.strict ? "пунктирная, потому что знак строгий" : "сплошная, потому что знак включает равенство")],
+          ["Заштрихованная сторона", sideWord.charAt(0).toUpperCase() + sideWord.slice(1) + " прямая"],
+          ["Контрольная точка", r.tp ? "(" + r.tp.x + ", " + r.tp.y + ") \u2192 " + (r.tp.sat ? "истинно, поэтому заштрихована её сторона" : "ложно, поэтому заштрихована другая сторона") : "\u2014"],
+          ["Угловой коэффициент (m)", fmtSci(r.m)],
+          ["Свободный член (b)", fmtSci(r.b)]
+        ]);
+        var cv = document.getElementById("plot");
+        if (cv && cv.getContext) {
+          var g2 = cv.getContext("2d");
+          var W = cv.width, H = cv.height;
+          function px(x) { return (x + 10) / 20 * W; }
+          function py(y) { return (1 - (y + 10) / 20) * H; }
+          g2.clearRect(0, 0, W, H);
+          g2.strokeStyle = "#e3ddcb"; g2.lineWidth = 1;
+          for (var gx = -10; gx <= 10; gx += 2) { g2.beginPath(); g2.moveTo(px(gx), 0); g2.lineTo(px(gx), H); g2.stroke(); }
+          for (var gy = -10; gy <= 10; gy += 2) { g2.beginPath(); g2.moveTo(0, py(gy)); g2.lineTo(W, py(gy)); g2.stroke(); }
+          if (r.poly.length) {
+            g2.beginPath();
+            r.poly.forEach(function (p, ix) { if (ix === 0) g2.moveTo(px(p[0]), py(p[1])); else g2.lineTo(px(p[0]), py(p[1])); });
+            g2.closePath();
+            g2.fillStyle = "rgba(26, 110, 84, 0.28)";
+            g2.fill();
+          }
+          g2.strokeStyle = "#8a8266"; g2.lineWidth = 1.5;
+          g2.beginPath(); g2.moveTo(px(0), 0); g2.lineTo(px(0), H); g2.stroke();
+          g2.beginPath(); g2.moveTo(0, py(0)); g2.lineTo(W, py(0)); g2.stroke();
+          if (r.seg) {
+            g2.strokeStyle = "#0D352A"; g2.lineWidth = 2.5;
+            g2.setLineDash(r.strict ? [7, 5] : []);
+            g2.beginPath(); g2.moveTo(px(r.seg[0][0]), py(r.seg[0][1])); g2.lineTo(px(r.seg[1][0]), py(r.seg[1][1])); g2.stroke();
+            g2.setLineDash([]);
+          }
+          if (r.tp) {
+            g2.fillStyle = "#B8860B";
+            g2.beginPath(); g2.arc(px(r.tp.x), py(r.tp.y), 5, 0, 2 * Math.PI); g2.fill();
+          }
+          g2.fillStyle = "#0D352A";
+          g2.font = "12px sans-serif";
+          g2.fillText("x", W - 14, py(0) - 6);
+          g2.fillText("y", px(0) + 6, 14);
+        }
+      }
+    };
+
+    ENGINES["x-axis-reflection"] = {
+      compute: function (v) {
+        var mode = v.mode || "x";
+        if (mode !== "x" && mode !== "y" && mode !== "origin") mode = "x";
+        var raw = v.points == null ? "" : String(v.points).trim();
+        if (raw === "") return { state: "empty", message: "Введите выше одну или несколько точек — например 3,-2 или несколько, разделённых точками с запятой, например 3,-2; 5,4 — и отражение появится здесь. Кнопку нажимать не нужно." };
+        var parts = raw.split(/[;\n]+/).map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+        var orig = [], bad = null;
+        for (var i = 0; i < parts.length; i++) {
+          var xy = parts[i].split(",");
+          if (xy.length !== 2) { bad = parts[i]; break; }
+          var x = parseFloat(xy[0]), y = parseFloat(xy[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(xy[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(xy[1]).trim()) || !isFinite(x) || !isFinite(y)) { bad = parts[i]; break; }
+          if (Math.abs(x) > 1e6 || Math.abs(y) > 1e6) { bad = parts[i]; break; }
+          orig.push([x, y]);
+        }
+        if (bad !== null) return { state: "invalid", message: "\u201C" + bad + "» — это не точка, которую может прочитать этот инструмент. Записывайте каждую точку как x,y с числами и разделяйте несколько точек точками с запятой." };
+        if (!orig.length) return { state: "empty", message: "Введите выше одну или несколько точек — например 3,-2 — и отражение появится здесь." };
+        function refl(p) {
+          if (mode === "x") return [p[0], -p[1]];
+          if (mode === "y") return [-p[0], p[1]];
+          return [-p[0], -p[1]];
+        }
+        var reflPts = orig.map(refl);
+        var modeLabel = mode === "x" ? "ось x" : mode === "y" ? "ось y" : "origin";
+        var rule = mode === "x" ? "(x, y) → (x, −y): координата x остаётся, знак координаты y меняется на противоположный."
+          : mode === "y" ? "(x, y) → (−x, y): координата y остаётся, знак координаты x меняется на противоположный."
+          : "(x, y) → (−x, −y): знаки обеих координат меняются на противоположные.";
+        var extent = 5;
+        orig.concat(reflPts).forEach(function (p) { extent = Math.max(extent, Math.ceil(Math.max(Math.abs(p[0]), Math.abs(p[1]))) + 1); });
+        return { state: "ok", value: reflPts.map(function (p) { return "(" + fmtSci(p[0]) + ", " + fmtSci(p[1]) + ")"; }).join("; "),
+                 orig: orig, refl: reflPts, mode: mode, modeLabel: modeLabel, rule: rule, extent: extent };
+      },
+      format: function (r) { return r.value; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.value,
+          sentenceText: "Отражено относительно " + r.modeLabel + ": " + r.value + ". Правило таково: " + r.rule
+        });
+        if (ctx.legendA) ctx.legendA.textContent = "Зеркальная прямая: " + r.modeLabel;
+        if (ctx.legendB) ctx.legendB.textContent = "Точки: " + r.orig.length;
+        var rows = r.orig.map(function (p, ix) {
+          return ["(" + fmtSci(p[0]) + ", " + fmtSci(p[1]) + ") отражённая относительно " + r.modeLabel,
+                  "(" + fmtSci(r.refl[ix][0]) + ", " + fmtSci(r.refl[ix][1]) + ")"];
+        });
+        rows.push(["Правило", r.rule]);
+        renderTable(ctx.breakBody, rows);
+        var cv = document.getElementById("plot");
+        if (cv && cv.getContext) {
+          var g2 = cv.getContext("2d");
+          var W = cv.width, H = cv.height, E = r.extent;
+          function px(x) { return (x + E) / (2 * E) * W; }
+          function py(y) { return (1 - (y + E) / (2 * E)) * H; }
+          g2.clearRect(0, 0, W, H);
+          g2.strokeStyle = "#e3ddcb"; g2.lineWidth = 1;
+          for (var gx = -E; gx <= E; gx++) { g2.beginPath(); g2.moveTo(px(gx), 0); g2.lineTo(px(gx), H); g2.stroke(); }
+          for (var gy = -E; gy <= E; gy++) { g2.beginPath(); g2.moveTo(0, py(gy)); g2.lineTo(W, py(gy)); g2.stroke(); }
+          g2.strokeStyle = "#8a8266"; g2.lineWidth = 1.5;
+          g2.beginPath(); g2.moveTo(px(0), 0); g2.lineTo(px(0), H); g2.stroke();
+          g2.beginPath(); g2.moveTo(0, py(0)); g2.lineTo(W, py(0)); g2.stroke();
+          g2.strokeStyle = "#B8860B"; g2.lineWidth = 2;
+          if (r.mode === "x") { g2.beginPath(); g2.moveTo(0, py(0)); g2.lineTo(W, py(0)); g2.stroke(); }
+          if (r.mode === "y") { g2.beginPath(); g2.moveTo(px(0), 0); g2.lineTo(px(0), H); g2.stroke(); }
+          g2.setLineDash([4, 4]); g2.strokeStyle = "#8a8266"; g2.lineWidth = 1;
+          r.orig.forEach(function (p, ix) {
+            g2.beginPath(); g2.moveTo(px(p[0]), py(p[1])); g2.lineTo(px(r.refl[ix][0]), py(r.refl[ix][1])); g2.stroke();
+          });
+          g2.setLineDash([]);
+          r.orig.forEach(function (p) { g2.fillStyle = "#8a8266"; g2.beginPath(); g2.arc(px(p[0]), py(p[1]), 5, 0, 2 * Math.PI); g2.fill(); });
+          r.refl.forEach(function (p) { g2.fillStyle = "#1A6E54"; g2.beginPath(); g2.arc(px(p[0]), py(p[1]), 5, 0, 2 * Math.PI); g2.fill(); });
+          g2.fillStyle = "#0D352A"; g2.font = "12px sans-serif";
+          g2.fillText("серый = оригинал, зелёный = отражение", 8, 16);
+        }
+      }
+    };
+
+

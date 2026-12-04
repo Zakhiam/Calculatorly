@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">56.7–76.3 kg</div>
-        <div class="result-sentence" id="sentence">Hälsosamt intervall 56.7–76.3 kg (124.9–168.1 lb). Devine-ideal: 70.5 kg.</div>
+        <div class="result-sentence" id="sentence">Hälsosamt intervall 56.7–76.3 kg (124.9–168.1 lb). Devine-idealet: 70.5 kg.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,16 +135,16 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Hälsosamt intervall: 56.7–76.3 kg</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Devine-ideal: 70.5 kg</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Devine-idealet: 70.5 kg</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Del av din summa</th><th scope="col" class="num">Värde</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Lägsta hälsosamma vikt</td><td class="num">56.7 kg</td></tr>
-            <tr><td>Högsta hälsosamma vikten</td><td class="num">76.3 kg</td></tr>
+            <tr><td>Högsta hälsosamma vikt</td><td class="num">76.3 kg</td></tr>
             <tr><td>Lägsta hälsosamma vikt</td><td class="num">124.9 lb</td></tr>
-            <tr><td>Högsta hälsosamma vikten</td><td class="num">168.1 lb</td></tr>
+            <tr><td>Högsta hälsosamma vikt</td><td class="num">168.1 lb</td></tr>
             <tr><td>Devine-idealvikt</td><td class="num">70.5 kg</td></tr>
           </tbody>
         </table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i hälso- och träningshubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ideal-weight", "chart": "stapel", "tests": [{"label": "Man, 175 cm lång", "inputs": {"sex": "male", "height": "175"}, "expect": "56.7–76.3 kg"}, {"label": "Kvinna, 160 cm lång", "inputs": {"sex": "kvinna", "height": "160"}, "expect": "47.4–63.7 kg"}, {"label": "100 cm lång", "inputs": {"sex": "male", "height": "100"}, "expect": "18.5–24.9 kg"}, {"label": "Tom inmatning: längdrutan lämnas tom", "inputs": {"sex": "male", "height": ""}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Längd utanför intervallet: 300 cm", "inputs": {"sex": "male", "height": "300"}, "expect_state": "ogiltig", "expect_text": "Längden måste vara mellan 100 och 250 cm"}], "fields": ["sex", "längd"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "ideal-weight", "chart": "stapel", "tests": [{"label": "Man, 175 cm lång", "inputs": {"sex": "male", "height": "175"}, "expect": "56.7–76.3 kg"}, {"label": "Kvinna, 160 cm lång", "inputs": {"sex": "female", "height": "160"}, "expect": "47.4–63.7 kg"}, {"label": "100 cm lång", "inputs": {"sex": "male", "height": "100"}, "expect": "18.5–24.9 kg"}, {"label": "Tom inmatning: längdrutan lämnas tom", "inputs": {"sex": "male", "height": ""}, "expect_state": "empty", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Längd utanför intervallet: 300 cm", "inputs": {"sex": "male", "height": "300"}, "expect_state": "invalid", "expect_text": "Längden måste vara mellan 100 och 250 cm"}], "fields": ["sex", "height"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

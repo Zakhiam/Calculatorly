@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">4 ימי עבודה</div>
-        <div class="result-sentence" id="sentence">מה-2 בנובמבר 2026 עד ה-6 בנובמבר 2026 יש 5 ימי עסקים, ובחופשה של 1 יום חג אחד יש 4 ימי עבודה.</div>
+        <div class="result-sentence" id="sentence">מ-2 November 2026 ל-6 November 2026 יש 5 ימי עסקים, ועם 1 חג ציבורי שהורדו נשארו 4 ימי עבודה.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את ימי העבודה מחוץ לימי העסקים">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את ימי העבודה מתוך ימי העסקים">
         <div class="seg-a" style="width:80%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,8 +145,8 @@
         <table>
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>תאריך התחלה</td><td class="num">2 בנובמבר 2026</td></tr>
-            <tr><td>תאריך סיום</td><td class="num">6 בנובמבר 2026</td></tr>
+            <tr><td>תאריך התחלה</td><td class="num">2 November 2026</td></tr>
+            <tr><td>תאריך סיום</td><td class="num">6 November 2026</td></tr>
             <tr><td>סך ימים (שני הקצוות נספרים)</td><td class="num">5</td></tr>
             <tr><td>ימי סוף שבוע</td><td class="num">0</td></tr>
             <tr><td>ימי עסקים</td><td class="num">5</td></tr>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, ברכזת תאריך ושעה, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "working-days-between", "chart": "בר-שולחן", "tests": [{"label": "2 עד 6 בנובמבר 2026, 1 חג", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "1"}, "expect": "4 ימי עבודה"}, {"label": "2 עד 6 בנובמבר 2026, ללא חגים", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "0"}, "expect": "5 ימי עבודה"}, {"label": "שבת 7 עד יום ראשון 8 בנובמבר 2026, ללא חגים", "inputs": {"start": "2026-11-07", "end": "2026-11-08", "holidays": "0"}, "expect": "0 ימי עבודה"}, {"label": "קלט ריק: תאריך הסיום נותר ריק", "inputs": {"start": "2026-11-02", "end": "", "holidays": "1"}, "expect_state": "ריק", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "יותר חגים מימי עסקים", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "9"}, "expect_state": "לנוע", "expect_text": "חגים לא יכולים להיות יותר מימי העסקים בטווח."}], "fields": ["התחלה", "סוף", "חגים"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "working-days-between", "chart": "בר-שולחן", "tests": [{"label": "2 עד 6 בנובמבר 2026, 1 חג", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "1"}, "expect": "4 ימי עבודה"}, {"label": "2 עד 6 בנובמבר 2026, ללא חגים", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "0"}, "expect": "5 ימי עבודה"}, {"label": "שבת 7 עד יום ראשון 8 בנובמבר 2026, ללא חגים", "inputs": {"start": "2026-11-07", "end": "2026-11-08", "holidays": "0"}, "expect": "0 ימי עבודה"}, {"label": "קלט ריק: תאריך הסיום נותר ריק", "inputs": {"start": "2026-11-02", "end": "", "holidays": "1"}, "expect_state": "empty", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "יותר חגים מימי עסקים", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "9"}, "expect_state": "range", "expect_text": "חגים לא יכולים להיות יותר מימי העסקים בטווח."}], "fields": ["start", "end", "holidays"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

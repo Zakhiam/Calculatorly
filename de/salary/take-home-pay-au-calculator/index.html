@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">A$63,880.00</div>
-        <div class="result-sentence" id="sentence">Ihr Nettogehalt beträgt A$63,880.00 pro Jahr (A$5,323.33 pro Monat) aus einem Gehalt von A$80,000.00 nach Einkommensteuer und Medicare-Abgabe. Ihr Arbeitgeber zahlt außerdem A$9,600.00 Superannuation zusätzlich zu Ihrem Gehalt – sie wird nicht von Ihrem Lohn abgezogen.</div>
+        <div class="result-sentence" id="sentence">Ihr Nettogehalt beträgt A$63,880.00 pro Jahr (A$5,323.33 pro Monat) aus einem Gehalt von A$80,000.00 nach Einkommensteuer und Medicare-Abgabe. Ihr Arbeitgeber zahlt außerdem A$9,600.00 of super on top of your salary — it is not taken out of your pay.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,13 +130,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt das Nettogehalt A$63,880.00 vom Gehalt A$80,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt Nettogehalt A$63,880.00 vom Gehalt A$80,000.00">
         <div class="seg-a" style="width:79.85%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Nettogehalt: A$63,880.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Abgezogene Steuer und Abgabe: A$16,120.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Steuer und Abgabe abgezogen: A$16,120.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -144,10 +144,10 @@
           <tbody id="break-body">
             <tr><td>Bruttogehalt</td><td class="num">A$80,000.00</td></tr>
             <tr><td>Einkommensteuer</td><td class="num">−A$14,520.00</td></tr>
-            <tr><td>Medicare-Abgabe (2 %)</td><td class="num">−A$1,600.00</td></tr>
+            <tr><td>Medicare-Abgabe (2%)</td><td class="num">−A$1,600.00</td></tr>
             <tr><td>Nettogehalt pro Jahr (Ihr Ergebnis)</td><td class="num">A$63,880.00</td></tr>
             <tr><td>Nettogehalt pro Monat</td><td class="num">A$5,323.33</td></tr>
-            <tr><td>Super, von Ihrem Arbeitgeber gezahlt (12 %, obendrauf)</td><td class="num">A$9,600.00</td></tr>
+            <tr><td>Superannuation, vom Arbeitgeber gezahlt (12%, zusätzlich)</td><td class="num">A$9,600.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Gehalt und Steuern“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "take-home-pay-au", "chart": "bar-table", "tests": [{"label": "Nettogehalt: A$80,000 in 2026-27", "inputs": {"salary": "80000"}, "expect": "A$63,880.00"}, {"label": "Nettogehalt: A$50,000 in 2026-27", "inputs": {"salary": "50000"}, "expect": "A$43,480.00"}, {"label": "Nettogehalt: A$30,000 in 2026-27 (ermäßigte Medicare-Abgabe)", "inputs": {"salary": "30000"}, "expect": "A$28,031.10"}, {"label": "Leere Eingabe: das Gehalts-Feld leer gelassen", "inputs": {"salary": ""}, "expect_state": "leer", "expect_text": "Bundesstaat: leer"}, {"label": "Sehr großer Wert: A$999,999,999,999 in 2026–27", "inputs": {"salary": "999999999999"}, "expect": "A$530,000,034,129.47"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-au", "chart": "bar-table", "tests": [{"label": "Nettogehalt: A$80,000 in 2026-27", "inputs": {"salary": "80000"}, "expect": "A$63,880.00"}, {"label": "Nettogehalt: A$50,000 in 2026-27", "inputs": {"salary": "50000"}, "expect": "A$43,480.00"}, {"label": "Nettogehalt: A$30,000 in 2026-27 (ermäßigte Medicare-Abgabe)", "inputs": {"salary": "30000"}, "expect": "A$28,031.10"}, {"label": "Leere Eingabe: das Gehalts-Feld leer gelassen", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Bundesstaat: leer"}, {"label": "Sehr großer Wert: A$999,999,999,999 in 2026–27", "inputs": {"salary": "999999999999"}, "expect": "A$530,000,034,129.47"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

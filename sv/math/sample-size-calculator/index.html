@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">278</div>
-        <div class="result-sentence" id="sentence">Undersök 278 personer av en population på 1,000 för att få en konfidensnivå på 95 % med en felmarginal på 5.00 %.</div>
+        <div class="result-sentence" id="sentence">Undersökning 278 personer av en population på 1,000 för att få en 95 % konfidensnivå med en 5.00 % felmarginal.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,13 +134,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ditt resultat, ritat</h2>
       <p>Den här stapeln och tabellen ritas från talen du skrev in ovan. Ändra ett tal så ändras de med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Stapel som visar stickprovet som andel av populationen">
+      <div class="bar" role="img" id="bar" aria-label="Stapel som visar stickprovet som en andel av populationen">
         <div class="seg-a" style="width:27.8%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Stickprov som behövs: 278 personer</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Stickprov som andel av populationen</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Stickprov behövs: 278 personer</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Stickprov som en andel av populationen</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -150,7 +150,7 @@
             <tr><td>Konfidensnivå</td><td class="num">95%</td></tr>
             <tr><td>Felmarginal</td><td class="num">5.00%</td></tr>
             <tr><td>Ojusterad storlek</td><td class="num">385</td></tr>
-            <tr><td>Stickprovsstorlek som behövs</td><td class="num">278</td></tr>
+            <tr><td>Stickprovsstorlek behövs</td><td class="num">278</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i mattehubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sample-size", "chart": "sample-size", "tests": [{"label": "Population 1,000,000, 95 % konfidens, 5 % felmarginal", "inputs": {"pop": "1000000", "conf": "95", "e": "5"}, "expect": "385"}, {"label": "Population 1,000, 95 % konfidens, 5 % felmarginal", "inputs": {"pop": "1000", "conf": "95", "e": "5"}, "expect": "278"}, {"label": "Population 500, 90 % konfidens, 5 % felmarginal", "inputs": {"pop": "500", "conf": "90", "e": "5"}, "expect": "176"}, {"label": "Population 10,000, 99 % konfidens, 3 % felmarginal", "inputs": {"pop": "10000", "conf": "99", "e": "3"}, "expect": "1557"}, {"label": "För liten: populationen är 5", "inputs": {"pop": "5", "conf": "95", "e": "5"}, "expect_state": "fel", "expect_text": "Tydligt meddelande: populationen måste vara minst 10"}], "fields": ["pop", "conf", "e"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sample-size", "chart": "sample-size", "tests": [{"label": "Population 1,000,000, 95 % konfidens, 5 % felmarginal", "inputs": {"pop": "1000000", "conf": "95", "e": "5"}, "expect": "385"}, {"label": "Population 1,000, 95 % konfidens, 5 % felmarginal", "inputs": {"pop": "1000", "conf": "95", "e": "5"}, "expect": "278"}, {"label": "Population 500, 90 % konfidens, 5 % felmarginal", "inputs": {"pop": "500", "conf": "90", "e": "5"}, "expect": "176"}, {"label": "Population 10,000, 99 % konfidens, 3 % felmarginal", "inputs": {"pop": "10000", "conf": "99", "e": "3"}, "expect": "1557"}, {"label": "För liten: populationen är 5", "inputs": {"pop": "5", "conf": "95", "e": "5"}, "expect_state": "error", "expect_text": "Tydligt meddelande: populationen måste vara minst 10"}], "fields": ["pop", "conf", "e"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

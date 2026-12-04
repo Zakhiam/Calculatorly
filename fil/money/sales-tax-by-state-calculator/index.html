@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">$7.25</div>
-        <div class="result-sentence" id="sentence">Sa $100.00 na pagbili sa California, ang base sales tax ay $7.25, kaya ang kabuuan ay $107.25. Maaaring magdagdag pa ang county at city tax.</div>
+        <div class="result-sentence" id="sentence">Sa isang $100.00 pagbili sa California ang base sales tax ay $7.25, kaya ang kabuuan ay $107.25. Maaaring magdagdag pa ang county at city tax.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,19 +129,19 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng base sales tax sa kabuuang babayaran">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng base sales tax mula sa kabuuang babayaran">
         <div class="seg-a" style="width:6.76%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Base sales tax: $7.25</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Presyo bago ang tax: $100.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Presyo bago ang buwis: $100.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Presyo bago ang tax</td><td class="num">$100.00</td></tr>
+            <tr><td>Presyo bago ang buwis</td><td class="num">$100.00</td></tr>
             <tr><td>Base rate sa California</td><td class="num">7.250%</td></tr>
             <tr><td>Base sales tax (ang iyong resulta)</td><td class="num">$7.25</td></tr>
             <tr><td>Kabuuang babayaran</td><td class="num">$107.25</td></tr>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Money hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "$100 sa California (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 sa Texas (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 sa Oregon (walang sales tax)", "inputs": {"price": "100", "state": "o"}, "expect": "$0.00"}, {"label": "$100 sa Ontario, Canada (13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "Bakanteng input: blangko ang presyo", "inputs": {"price": "", "state": "ca"}, "expect_state": "bakante", "expect_text": "Prompt message, walang resulta, walang NaN"}], "fields": ["price", "state"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "$100 sa California (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 sa Texas (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 sa Oregon (walang sales tax)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "$100 sa Ontario, Canada (13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "Bakanteng input: blangko ang presyo", "inputs": {"price": "", "state": "ca"}, "expect_state": "empty", "expect_text": "Prompt message, walang resulta, walang NaN"}], "fields": ["price", "state"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

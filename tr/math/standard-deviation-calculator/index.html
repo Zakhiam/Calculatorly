@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">2.0000</div>
-        <div class="result-sentence" id="sentence">8 sayınızın standart sapması 2.0000'dir (5.0000 ortalamasından hesaplanan popülasyon standart sapması).</div>
+        <div class="result-sentence" id="sentence">Standart sapmanız: 8 sayı 2.0000 (nüfus standart sapması, ortalaması 5.0000).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -125,7 +125,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: 2.0000 standart sapma">
+      <div class="bar" role="img" id="bar" aria-label="Standart sapmayı gösteren çubuk 2.0000">
         <div class="seg-a" style="width:2%"></div>
         <div class="seg-b"></div>
       </div>
@@ -138,8 +138,8 @@
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Kaç sayı</td><td class="num">8</td></tr>
-            <tr><td>Ortalama</td><td class="num">5.0000</td></tr>
-            <tr><td>Varyans</td><td class="num">4.0000</td></tr>
+            <tr><td>Mean</td><td class="num">5.0000</td></tr>
+            <tr><td>Variance</td><td class="num">4.0000</td></tr>
             <tr><td>Standart sapma (sonucunuz)</td><td class="num">2.0000</td></tr>
           </tbody>
         </table>
@@ -222,7 +222,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Matematik merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "standard-deviation", "chart": "bar-table", "tests": [{"label": "2, 4, 4, 4, 5, 5, 7, 9'un standart sapması", "inputs": {"list": "2, 4, 4, 4, 5, 5, 7, 9"}, "expect": "2.0000"}, {"label": "10, 20, 30'un standart sapması", "inputs": {"list": "10, 20, 30"}, "expect": "8.1650"}, {"label": "5, 5, 5, 5'in standart sapması (dağılım yok)", "inputs": {"list": "5, 5, 5, 5"}, "expect": "0.0000"}, {"label": "Boş girdi: sayılar kutusu boş bırakıldı", "inputs": {"list": ""}, "expect_state": "boş", "expect_text": "Eyalet: boş"}, {"label": "Yalnızca bir sayı: 7", "inputs": {"list": "7"}, "expect_state": "geçersiz", "expect_text": "En az iki sayı gerekli, sonuç yok"}], "fields": ["liste"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "standard-deviation", "chart": "bar-table", "tests": [{"label": "2, 4, 4, 4, 5, 5, 7, 9'un standart sapması", "inputs": {"list": "2, 4, 4, 4, 5, 5, 7, 9"}, "expect": "2.0000"}, {"label": "10, 20, 30'un standart sapması", "inputs": {"list": "10, 20, 30"}, "expect": "8.1650"}, {"label": "5, 5, 5, 5'in standart sapması (dağılım yok)", "inputs": {"list": "5, 5, 5, 5"}, "expect": "0.0000"}, {"label": "Boş girdi: sayılar kutusu boş bırakıldı", "inputs": {"list": ""}, "expect_state": "empty", "expect_text": "Eyalet: boş"}, {"label": "Yalnızca bir sayı: 7", "inputs": {"list": "7"}, "expect_state": "invalid", "expect_text": "En az iki sayı gerekli, sonuç yok"}], "fields": ["list"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

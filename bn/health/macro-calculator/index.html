@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
-        <div class="result" id="result">প্রোটিন 150 g, কার্ব 200 g, ফ্যাট 67 g</div>
-        <div class="result-sentence" id="sentence">গোল করা গ্রাম থেকে, প্রোটিন দেয় 600 ক্যালরি, কার্ব 800 আর ফ্যাট 603।</div>
+        <div class="result" id="result">প্রোটিন 150 গ্রাম, কার্বোহাইড্রেট 200 গ্রাম, ফ্যাট 67 গ্রাম</div>
+        <div class="result-sentence" id="sentence">প্রোটিন দেয় 600 ক্যালোরি, কার্বোহাইড্রেট 800 এবং ফ্যাট 603, গোল করা গ্রাম থেকে।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,22 +137,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: মোটের মধ্যে প্রোটিনের ক্যালরি">
+      <div class="bar" role="img" id="bar" aria-label="মোটের মধ্যে প্রোটিন ক্যালোরির বার">
         <div class="seg-a" style="width:29.96%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">প্রোটিনের ক্যালরি: 600</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">কার্ব আর ফ্যাটের ক্যালরি: 1403</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">প্রোটিন ক্যালোরি: 600</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">কার্বোহাইড্রেট ও ফ্যাট ক্যালোরি: 1403</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">আপনার হিসাবের অংশ</th><th scope="col" class="num">মান</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>প্রোটিন</td><td class="num">150 g (600 ক্যালরি)</td></tr>
-            <tr><td>কার্ব</td><td class="num">200 g (800 ক্যালরি)</td></tr>
-            <tr><td>ফ্যাট</td><td class="num">67 g (603 ক্যালরি)</td></tr>
-            <tr><td>গোল করা গ্রাম থেকে মোট</td><td class="num">2003 ক্যালরি</td></tr>
+            <tr><td>Protein</td><td class="num">150 গ্রাম (600 ক্যালোরি)</td></tr>
+            <tr><td>Carbs</td><td class="num">200 গ্রাম (800 ক্যালোরি)</td></tr>
+            <tr><td>Fat</td><td class="num">67 গ্রাম (603 ক্যালোরি)</td></tr>
+            <tr><td>গোল করা গ্রাম থেকে মোট</td><td class="num">2003 ক্যালোরি</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, স্বাস্থ্য আর ফিটনেস হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "বার", "tests": [{"label": "2,000 ক্যালরি, 30% প্রোটিন, 40% কার্ব, 30% ফ্যাট", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "প্রোটিন 150 g, কার্ব 200 g, ফ্যাট 67 g"}, {"label": "2,500 ক্যালরি, 25% প্রোটিন, 50% কার্ব, 25% ফ্যাট", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "প্রোটিন 156 g, কার্ব 313 g, ফ্যাট 69 g"}, {"label": "ভাগ মিলে 90 হয়, 100 নয়", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "invalid", "expect_text": "প্রোটিন, কার্ব আর ফ্যাট মিলে 100% হতে হবে"}, {"label": "খালি লেখা: ক্যালরির ঘর খালি রাখা হয়েছে", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "খালি", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় ক্যালরি: দিনে 100,000, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "প্রোটিন 7500 g, কার্ব 10000 g, ফ্যাট 3333 g"}], "fields": ["ক্যালরি", "protein", "কার্ব", "ফ্যাট"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "বার", "tests": [{"label": "2,000 ক্যালরি, 30% প্রোটিন, 40% কার্ব, 30% ফ্যাট", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "প্রোটিন 150 গ্রাম, কার্বোহাইড্রেট 200 গ্রাম, ফ্যাট 67 গ্রাম"}, {"label": "2,500 ক্যালরি, 25% প্রোটিন, 50% কার্ব, 25% ফ্যাট", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "প্রোটিন 156 গ্রাম, কার্বোহাইড্রেট 313 গ্রাম, ফ্যাট 69 গ্রাম"}, {"label": "ভাগ মিলে 90 হয়, 100 নয়", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "invalid", "expect_text": "প্রোটিন, কার্ব আর ফ্যাট মিলে 100% হতে হবে"}, {"label": "খালি লেখা: ক্যালরির ঘর খালি রাখা হয়েছে", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "empty", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় ক্যালরি: দিনে 100,000, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "প্রোটিন 7500 গ্রাম, কার্বোহাইড্রেট 10000 গ্রাম, ফ্যাট 3333 গ্রাম"}], "fields": ["calories", "protein", "carbs", "fat"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

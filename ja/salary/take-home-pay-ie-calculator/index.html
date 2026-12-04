@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">€39,667.18</div>
-        <div class="result-sentence" id="sentence">手取りは、年収€50,000.00から所得税、ユニバーサル・ソーシャル・チャージ、PRSIを引いた年€39,667.18（月€3,305.60）です。</div>
+        <div class="result-sentence" id="sentence">手取りは €39,667.18 年間（€3,305.60 か月） 給与 €50,000.00 所得税、ユニバーサル・ソーシャル・チャージ、PRSIの後。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -131,24 +131,24 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：給与€50,000.00のうち手取り€39,667.18">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：手取り €39,667.18 給与から €50,000.00">
         <div class="seg-a" style="width:79.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">手取り：€39,667.18</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">所得税、USC、PRSIを差し引いた額：€10,332.82</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">手取り： €39,667.18</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">所得税、USC、PRSIの差し引き： €10,332.82</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>総支給額</td><td class="num">€50,000.00</td></tr>
+            <tr><td>総給与</td><td class="num">€50,000.00</td></tr>
             <tr><td>所得税</td><td class="num">−€7,200.00</td></tr>
             <tr><td>ユニバーサル・ソーシャル・チャージ (USC)</td><td class="num">−€1,032.82</td></tr>
             <tr><td>PRSI</td><td class="num">−€2,100.00</td></tr>
-            <tr><td>年間の手取り（あなたの結果）</td><td class="num">€39,667.18</td></tr>
-            <tr><td>月々の手取り</td><td class="num">€3,305.60</td></tr>
+            <tr><td>年あたりの手取り（あなたの結果）</td><td class="num">€39,667.18</td></tr>
+            <tr><td>月あたりの手取り</td><td class="num">€3,305.60</td></tr>
           </tbody>
         </table>
       </div>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 給与と税金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "take-home-pay-ie", "chart": "bar-table", "tests": [{"label": "手取り：€50,000（2026年）", "inputs": {"salary": "50000"}, "expect": "€39,667.18"}, {"label": "手取り：€35,000（2026年）", "inputs": {"salary": "35000"}, "expect": "€29,947.18"}, {"label": "手取り：€120,000（2026年）", "inputs": {"salary": "120000"}, "expect": "€74,129.38"}, {"label": "空の入力：給与の欄が空欄です", "inputs": {"salary": ""}, "expect_state": "空", "expect_text": "州：空欄"}, {"label": "非常に大きな値：2026年の€999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "€478,000,016,768.90"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-ie", "chart": "bar-table", "tests": [{"label": "手取り：€50,000（2026年）", "inputs": {"salary": "50000"}, "expect": "€39,667.18"}, {"label": "手取り：€35,000（2026年）", "inputs": {"salary": "35000"}, "expect": "€29,947.18"}, {"label": "手取り：€120,000（2026年）", "inputs": {"salary": "120000"}, "expect": "€74,129.38"}, {"label": "空の入力：給与の欄が空欄です", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "州：空欄"}, {"label": "非常に大きな値：2026年の€999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "€478,000,016,768.90"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

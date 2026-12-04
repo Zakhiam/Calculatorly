@@ -143,7 +143,7 @@
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Bruttoløn</td><td class="num">€60,000.00</td></tr>
-            <tr><td>Grundbeløb (Grundfreibetrag)</td><td class="num">€12,348</td></tr>
+            <tr><td>Grundfradrag (Grundfreibetrag)</td><td class="num">€12,348</td></tr>
             <tr><td>Indkomstskat (dit resultat)</td><td class="num">€9,321.04</td></tr>
             <tr><td>Indkomstskat om måneden</td><td class="num">€776.75</td></tr>
             <tr><td>Effektiv skattesats</td><td class="num">15.54%</td></tr>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Løn og skat-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-de", "chart": "bar-table", "tests": [{"label": "Indkomstskat: €60,000 i 2026", "inputs": {"salary": "60000"}, "expect": "€9,321.04"}, {"label": "Indkomstskat: €40,000 i 2026", "inputs": {"salary": "40000"}, "expect": "€3,233.71"}, {"label": "Indkomstskat: €120,000 i 2026", "inputs": {"salary": "120000"}, "expect": "€33,570.24"}, {"label": "Tomt input: lønfeltet efterladt tomt", "inputs": {"salary": ""}, "expect_state": "tom", "expect_text": "Stat: tom"}, {"label": "Meget stor værdi: €999,999,999,999 i 2026", "inputs": {"salary": "999999999999"}, "expect": "€884,999,847,666.96"}], "fields": ["løn"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-de", "chart": "bar-table", "tests": [{"label": "Indkomstskat: €60,000 i 2026", "inputs": {"salary": "60000"}, "expect": "€9,321.04"}, {"label": "Indkomstskat: €40,000 i 2026", "inputs": {"salary": "40000"}, "expect": "€3,233.71"}, {"label": "Indkomstskat: €120,000 i 2026", "inputs": {"salary": "120000"}, "expect": "€33,570.24"}, {"label": "Tomt input: lønfeltet efterladt tomt", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Stat: tom"}, {"label": "Meget stor værdi: €999,999,999,999 i 2026", "inputs": {"salary": "999999999999"}, "expect": "€884,999,847,666.96"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

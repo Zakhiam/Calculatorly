@@ -130,7 +130,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị chi phí dưới dạng tỷ lệ giá bán">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị chi phí tính theo phần của giá bán">
         <div class="seg-a" style="width:66.67%"></div>
         <div class="seg-b"></div>
       </div>
@@ -142,11 +142,11 @@
         <table>
           <thead><tr><th scope="col">Phần của phép tính của bạn</th><th scope="col" class="num">Giá trị</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Chi phí</td><td class="num">$60.00</td></tr>
+            <tr><td>Cost</td><td class="num">$60.00</td></tr>
             <tr><td>Giá bán</td><td class="num">$90.00</td></tr>
-            <tr><td>Lợi nhuận</td><td class="num">$30.00</td></tr>
-            <tr><td>Biên lợi nhuận</td><td class="num">33.33%</td></tr>
-            <tr><td>Mức tăng giá</td><td class="num">50.00%</td></tr>
+            <tr><td>Profit</td><td class="num">$30.00</td></tr>
+            <tr><td>Margin</td><td class="num">33.33%</td></tr>
+            <tr><td>Markup</td><td class="num">50.00%</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Tiền bạc, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "biên lợi nhuận", "chart": "biên lợi nhuận", "tests": [{"label": "Chi phí $60.00, giá $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "Biên lợi nhuận 33.33%"}, {"label": "Chi phí $40.00, giá $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "Biên lợi nhuận 60.00%"}, {"label": "Kiểm tra chi phí bằng 0: chi phí $0.00, giá $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "Biên lợi nhuận 100.00%"}, {"label": "Kiểm tra không lợi nhuận: chi phí $80.00, giá $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "Biên lợi nhuận 0.00%"}, {"label": "Kiểm tra 0: giá bán bằng 0", "inputs": {"c": "50", "p": "0"}, "expect_state": "0", "expect_text": "Thông báo rõ ràng: không thể chia cho 0"}], "fields": ["c", "p"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "margin", "chart": "biên lợi nhuận", "tests": [{"label": "Chi phí $60.00, giá $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "Biên lợi nhuận 33.33%"}, {"label": "Chi phí $40.00, giá $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "Biên lợi nhuận 60.00%"}, {"label": "Kiểm tra chi phí bằng 0: chi phí $0.00, giá $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "Biên lợi nhuận 100.00%"}, {"label": "Kiểm tra không lợi nhuận: chi phí $80.00, giá $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "Biên lợi nhuận 0.00%"}, {"label": "Kiểm tra 0: giá bán bằng 0", "inputs": {"c": "50", "p": "0"}, "expect_state": "zero", "expect_text": "Thông báo rõ ràng: không thể chia cho 0"}], "fields": ["c", "p"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">$25,381.91</div>
-        <div class="result-sentence" id="sentence">Payer $100.00 de plus par mois économise $25,381.91 d'intérêts et termine le prêt 35 mois plus tôt.</div>
+        <div class="result-sentence" id="sentence">En payant $100.00 de plus par mois économisent $25,381.91 d'intérêts et termine le prêt 35 mois plus tôt.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -143,17 +143,17 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Intérêts économisés : $25,381.91</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Intérêts sans versements supplémentaires : $188,442.53</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Intérêts sans paiements supplémentaires : $188,442.53</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Mensualité normale</td><td class="num">$1,461.48</td></tr>
-            <tr><td>Mois sans versements supplémentaires</td><td class="num">300</td></tr>
-            <tr><td>Intérêts sans versements supplémentaires</td><td class="num">$188,442.53</td></tr>
-            <tr><td>Mois avec versements supplémentaires</td><td class="num">265</td></tr>
-            <tr><td>Intérêts avec versements supplémentaires</td><td class="num">$163,060.62</td></tr>
+            <tr><td>Paiement mensuel normal</td><td class="num">$1,461.48</td></tr>
+            <tr><td>Mois sans paiements supplémentaires</td><td class="num">300</td></tr>
+            <tr><td>Intérêts sans paiements supplémentaires</td><td class="num">$188,442.53</td></tr>
+            <tr><td>Mois avec paiements supplémentaires</td><td class="num">265</td></tr>
+            <tr><td>Intérêts avec paiements supplémentaires</td><td class="num">$163,060.62</td></tr>
             <tr><td>Intérêts économisés (votre résultat)</td><td class="num">$25,381.91</td></tr>
             <tr><td>Mois économisés</td><td class="num">35</td></tr>
           </tbody>
@@ -237,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Argent, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "mortgage-overpayment", "chart": "bar-table", "tests": [{"label": "$250,000 à 5 %, 25 ans, $100 de plus", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "$250,000 à 5 %, 25 ans, $500 de plus", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000 à 5 %, 25 ans, sans paiement supplémentaire", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "Saisie vide : versement supplémentaire laissé vide", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Valeur très élevée : prêt de $999,999,999,999", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["prêt", "taux", "term", "extra"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "mortgage-overpayment", "chart": "bar-table", "tests": [{"label": "$250,000 à 5 %, 25 ans, $100 de plus", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "$250,000 à 5 %, 25 ans, $500 de plus", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000 à 5 %, 25 ans, sans paiement supplémentaire", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "Saisie vide : versement supplémentaire laissé vide", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Valeur très élevée : prêt de $999,999,999,999", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["loan", "rate", "term", "extra"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
         <div class="result" id="result">$134.39</div>
-        <div class="result-sentence" id="sentence">10 বছর আগের $100.00 বছরে 3.00% হারে আজ $134.39 — বেড়েছে $34.39 (34.39%)।</div>
+        <div class="result-sentence" id="sentence">$100.00 থেকে 10 বছর আগে 3.00% প্রতি বছর হল $134.39 today — a rise of $34.39 (34.39%).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,12 +133,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: আজকের পরিমাণ $134.39-এর মধ্যে গত পরিমাণ $100.00">
+      <div class="bar" role="img" id="bar" aria-label="অতীত পরিমাণের বার $100.00 আজকের পরিমাণের মধ্যে $134.39">
         <div class="seg-a" style="width:74.41%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">অতীতের পরিমাণ: $100.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">অতীত পরিমাণ: $100.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">আজকের পরিমাণ: $134.39</span></span>
       </div>
       <div class="table-scroll">
@@ -149,8 +149,8 @@
             <tr><td>আজকের টাকায় পরিমাণ (আপনার ফলাফল)</td><td class="num">$134.39</td></tr>
             <tr><td>ডলারে বৃদ্ধি</td><td class="num">$34.39</td></tr>
             <tr><td>শতাংশে বৃদ্ধি</td><td class="num">34.39%</td></tr>
-            <tr><td>বছরে 2% হারে একই পরিমাণ</td><td class="num">$121.90</td></tr>
-            <tr><td>বছরে 5% হারে একই পরিমাণ</td><td class="num">$162.89</td></tr>
+            <tr><td>2% বার্ষিক হারে একই পরিমাণ</td><td class="num">$121.90</td></tr>
+            <tr><td>5% বার্ষিক হারে একই পরিমাণ</td><td class="num">$162.89</td></tr>
           </tbody>
         </table>
       </div>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, টাকা হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "inflation", "chart": "বার", "tests": [{"label": "10 বছর আগের $100, বছরে 3% হারে", "inputs": {"amount": "100", "years": "10", "rate": "3"}, "expect": "$134.39"}, {"label": "20 বছর আগের $1,000, বছরে 2% হারে", "inputs": {"amount": "1000", "years": "20", "rate": "2"}, "expect": "$1,485.95"}, {"label": "5 বছর আগের $50, বছরে 5% হারে", "inputs": {"amount": "50", "years": "5", "rate": "5"}, "expect": "$63.81"}, {"label": "খালি লেখা: পরিমাণের ঘর খালি রাখা হয়েছে", "inputs": {"amount": "", "years": "10", "rate": "3"}, "expect_state": "খালি", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় পরিমাণ: 10 বছর আগে 3%-এ $999,999,999,999", "inputs": {"amount": "999999999999", "years": "10", "rate": "3"}, "expect": "$1,343,916,379,342.78"}], "fields": ["পরিমাণ", "years", "rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "inflation", "chart": "বার", "tests": [{"label": "10 বছর আগের $100, বছরে 3% হারে", "inputs": {"amount": "100", "years": "10", "rate": "3"}, "expect": "$134.39"}, {"label": "20 বছর আগের $1,000, বছরে 2% হারে", "inputs": {"amount": "1000", "years": "20", "rate": "2"}, "expect": "$1,485.95"}, {"label": "5 বছর আগের $50, বছরে 5% হারে", "inputs": {"amount": "50", "years": "5", "rate": "5"}, "expect": "$63.81"}, {"label": "খালি লেখা: পরিমাণের ঘর খালি রাখা হয়েছে", "inputs": {"amount": "", "years": "10", "rate": "3"}, "expect_state": "empty", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় পরিমাণ: 10 বছর আগে 3%-এ $999,999,999,999", "inputs": {"amount": "999999999999", "years": "10", "rate": "3"}, "expect": "$1,343,916,379,342.78"}], "fields": ["amount", "years", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

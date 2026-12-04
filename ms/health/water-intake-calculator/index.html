@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Disemak ✓</div>
         <div class="result-label">Keputusan</div>
         <div class="result" id="result">2.9 liter</div>
-        <div class="result-sentence" id="sentence">Pada 70.00 kg dengan 1.00 jam aktif, sasarkan 2.9 liter air sehari. Ini panduan umum sahaja, bukan nasihat perubatan.</div>
+        <div class="result-sentence" id="sentence">Pada 70.00 kg dengan 1.00 jam aktif, sasarkan 2.9 liter air sehari. Ini hanya panduan am, bukan nasihat perubatan.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,8 +141,8 @@
         <table>
           <thead><tr><th scope="col">Sebahagian daripada jumlah anda</th><th scope="col" class="num">Nilai</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Jumlah asas (35 ml per kg)</td><td class="num">2.45 liter</td></tr>
-            <tr><td>Tambahan untuk aktiviti (400 ml sejam)</td><td class="num">0.40 liter</td></tr>
+            <tr><td>Amaun asas (35 ml sekilogram)</td><td class="num">2.45 liter</td></tr>
+            <tr><td>Tambahan bagi aktiviti (400 ml sejam)</td><td class="num">0.40 liter</td></tr>
             <tr><td>Pengambilan air harian (keputusan anda)</td><td class="num">2.9 liter</td></tr>
             <tr><td>Dalam mililiter</td><td class="num">2,850 ml</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rancangan bagi alat ini:</strong> satu halaman sahaja, dalam hab Kesihatan dan Kecergasan, dibina daripada templat dikongsi tanpa pustaka dan tanpa pelayan. Item keselamatan yang memerlukan pelayan (log masuk, pangkalan data, peraturan kata laluan) adalah T/B — ini halaman statik tanpa log masuk dan tanpa data disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 jam aktif", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 liter"}, {"label": "80 kg, tiada aktiviti", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 liter"}, {"label": "60 kg, 2 jam aktif", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 liter"}, {"label": "Input kosong: berat dibiarkan kosong", "inputs": {"weight": "", "activity": "1"}, "expect_state": "kosong", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Berat di bawah julat: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "julat", "expect_text": "Berat mestilah antara 20 dan 300 kg."}], "fields": ["berat", "aktiviti"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 jam aktif", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 liter"}, {"label": "80 kg, tiada aktiviti", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 liter"}, {"label": "60 kg, 2 jam aktif", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 liter"}, {"label": "Input kosong: berat dibiarkan kosong", "inputs": {"weight": "", "activity": "1"}, "expect_state": "empty", "expect_text": "Mesej gesaan, tiada keputusan, tiada NaN"}, {"label": "Berat di bawah julat: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "Berat mestilah antara 20 dan 300 kg."}], "fields": ["weight", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

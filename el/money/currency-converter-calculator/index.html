@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ελέγχθηκε ✓</div>
         <div class="result-label">Αποτέλεσμα</div>
         <div class="result" id="result">127.00</div>
-        <div class="result-sentence" id="sentence">100.00 Σε επιτόκιο του 1.27 μετατρέπει σε 127.00. Αυτός ο ιστότοπος δεν αντλεί ζωντανές ισοτιμίες — το επιτόκιο είναι το ένα εσείς πληκτρολογήθηκε.</div>
+        <div class="result-sentence" id="sentence">100.00 σε επιτόκιο του 1.27 μετατρέπει σε 127.00. This site does not fetch live rates — the rate is the one you typed.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο χρήματα κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "currency-converter", "chart": "Μπάρα", "tests": [{"label": "100 Σε επιτόκιο του 1.27", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "250 Σε επιτόκιο του 0.85", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "1,000 Σε επιτόκιο του 110", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "Κενός είσοδος: το ποσό κουτί απομένει κενό", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "Κενός", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Πολύ μεγάλο ποσό: 999,999,999,999 σε επιτόκιο του 1.5", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["Ποσό", "Επιτόκιο"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "currency-converter", "chart": "Μπάρα", "tests": [{"label": "100 Σε επιτόκιο του 1.27", "inputs": {"amount": "100", "rate": "1.27"}, "expect": "127.00"}, {"label": "250 Σε επιτόκιο του 0.85", "inputs": {"amount": "250", "rate": "0.85"}, "expect": "212.50"}, {"label": "1,000 Σε επιτόκιο του 110", "inputs": {"amount": "1000", "rate": "110"}, "expect": "110,000.00"}, {"label": "Κενός είσοδος: το ποσό κουτί απομένει κενό", "inputs": {"amount": "", "rate": "1.27"}, "expect_state": "empty", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Πολύ μεγάλο ποσό: 999,999,999,999 σε επιτόκιο του 1.5", "inputs": {"amount": "999999999999", "rate": "1.5"}, "expect": "1,499,999,999,998.50"}], "fields": ["amount", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">22.9</div>
-        <div class="result-sentence" id="sentence">Ihr BMI beträgt 22.9 (ein gesundes Gewicht). Der BMI ist nur eine Orientierung – er misst allein weder Körperfett, Muskeln noch Gesundheit.</div>
+        <div class="result-sentence" id="sentence">Ihr BMI ist 22.9 (ein gesundes Gewicht). BMI is a guide only — it does not measure body fat, muscle or health on its own.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -139,17 +139,17 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Ihr BMI: 22.9</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Gesundes Gewicht für Ihre Größe: 56.7 bis 76.3 kg</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Gesundes Gewicht für Ihre Größe: 56.7 zu 76.3 kg</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Gewicht</td><td class="num">70.0 kg</td></tr>
-            <tr><td>Größe</td><td class="num">175.0 cm</td></tr>
+            <tr><td>Weight</td><td class="num">70.0 kg</td></tr>
+            <tr><td>Height</td><td class="num">175.0 cm</td></tr>
             <tr><td>BMI (Ihr Ergebnis)</td><td class="num">22.9</td></tr>
-            <tr><td>Kategorie</td><td class="num">ein gesundes Gewicht</td></tr>
-            <tr><td>Gesunder Gewichtsbereich für Ihre Größe</td><td class="num">56.7 bis 76.3 kg</td></tr>
+            <tr><td>Category</td><td class="num">ein gesundes Gewicht</td></tr>
+            <tr><td>Gesunder Gewichtsbereich für Ihre Größe</td><td class="num">56.7 zu 76.3 kg</td></tr>
           </tbody>
         </table>
       </div>
@@ -190,6 +190,7 @@
         <li><a href="../../guides/bmi-guide/">Erfahren Sie, wie: BMI-Anleitung: Was Ihr Body-Mass-Index bedeutet<span class="d">Lernen Sie, was der BMI bedeutet, wie die Formel funktioniert und was Ihr Ergebnis über das Gewicht im Verhältnis zur Größe sagt.</span><span class="u mono">calculatorly.online/guides/bmi-guide/</span></a></li>
         <li><a href="/de/health/bmr-calculator/">Grundumsatz-Rechner<span class="d">Berechnen Sie Ihren Grundumsatz, die Kalorien, die Sie in Ruhe verbrennen.</span><span class="u mono">calculatorly.online/health/bmr-calculator/</span></a></li>
         <li><a href="/de/health/calorie-tdee-calculator/">Kalorien-TDEE-Rechner<span class="d">Berechnen Sie Ihren täglichen Kalorienbedarf (TDEE) aus dem Aktivitätsniveau.</span><span class="u mono">calculatorly.online/health/calorie-tdee-calculator/</span></a></li>
+        <li><a href="/de/health/child-bmi-calculator/">Kinder-BMI-Rechner<span class="d">Das BMI-Perzentil eines Kindes auf den CDC-Wachstumstabellen, Alter 2 bis 20.</span><span class="u mono">calculatorly.online/health/child-bmi-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -230,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Gesundheit und Fitness“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "bmi", "chart": "bar-table", "tests": [{"label": "BMI: 70 kg bei 175 cm", "inputs": {"weight": "70", "height": "175", "units": "metric"}, "expect": "22.9"}, {"label": "BMI: 154 lb bei 69 in", "inputs": {"weight": "154", "height": "69", "units": "imperial"}, "expect": "22.7"}, {"label": "BMI: 50 kg bei 160 cm", "inputs": {"weight": "50", "height": "160", "units": "metric"}, "expect": "19.5"}, {"label": "Leere Eingabe: das Gewichts-Feld leer gelassen", "inputs": {"weight": "", "height": "175", "units": "metric"}, "expect_state": "leer", "expect_text": "Bundesstaat: leer"}, {"label": "Außerhalb des Bereichs: Größe von 300 cm", "inputs": {"weight": "70", "height": "300", "units": "metric"}, "expect_state": "invalid", "expect_text": "Größe außerhalb des Bereichs, kein Ergebnis"}], "fields": ["Gewicht", "height", "Einheiten"]}</script>
+    <script type="application/json" id="tool-config">{"tool":"bmi","chart":"bar-table","tests":[{"label":"BMI: 70 kg bei 175 cm","inputs":{"weight":"70","height":"175","units":"metric"},"expect":"22.9"},{"label":"BMI: 154 lb bei 69 in","inputs":{"weight":"154","height":"69","units":"imperial"},"expect":"22.7"},{"label":"BMI: 50 kg bei 160 cm","inputs":{"weight":"50","height":"160","units":"metric"},"expect":"19.5"},{"label":"Leere Eingabe: das Gewichts-Feld leer gelassen","inputs":{"weight":"","height":"175","units":"metric"},"expect_state":"empty","expect_text":"Bundesstaat: leer"},{"label":"Außerhalb des Bereichs: Größe von 300 cm","inputs":{"weight":"70","height":"300","units":"metric"},"expect_state":"invalid","expect_text":"Größe außerhalb des Bereichs, kein Ergebnis"}],"fields":["weight","height","units"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

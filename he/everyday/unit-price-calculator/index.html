@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
-        <div class="result" id="result">חבילה B שווה יותר</div>
-        <div class="result-sentence" id="sentence">חבילה א': $0.0060 ליחידה. חבילה B: $0.0050 ליחידה. חבילה ב' חוסכת $0.0010 ליחידה.</div>
+        <div class="result" id="result">חבילה B היא הערך הטוב יותר</div>
+        <div class="result-sentence" id="sentence">חבילה A: $0.0060 ליחידה. חבילה B: $0.0050 ליחידה. חבילה B חוסכת $0.0010 ליחידה.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,22 +137,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את מחיר היחידה הזול יותר לעומת היקר ביותר">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את מחיר היחידה הזול יותר מול היקר ביותר">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">חבילה זולה יותר: $0.0050 ליחידה</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">החבילה היקרה ביותר: $0.0060 ליחידה</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">חבילה יקרה יותר: $0.0060 ליחידה</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>חבילה א' מחיר יחידה</td><td class="num">$0.0060 ליחידה</td></tr>
-            <tr><td>מחיר יחידה של חבילה ב'</td><td class="num">$0.0050 ליחידה</td></tr>
+            <tr><td>מחיר יחידה של חבילה A</td><td class="num">$0.0060 ליחידה</td></tr>
+            <tr><td>מחיר יחידה של חבילה B</td><td class="num">$0.0050 ליחידה</td></tr>
             <tr><td>הפרש ליחידה</td><td class="num">$0.0010</td></tr>
-            <tr><td>ערך טוב יותר (התוצאה שלך)</td><td class="num">חבילה B שווה יותר</td></tr>
+            <tr><td>ערך טוב יותר (התוצאה שלכם)</td><td class="num">חבילה B היא הערך הטוב יותר</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז Everyday, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "בר", "tests": [{"label": "חבילה A $3.00 עבור 500, Pack B $5.00 עבור 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "חבילה B שווה יותר"}, {"label": "חבילה A $1.00 עבור 100, חבילה B $3.00 עבור 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "חבילה A שווה יותר"}, {"label": "גודל חבילה אפס: גודל חבילה A הוא 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "אפס", "expect_text": "גודל אריזה לא יכול להיות אפס"}, {"label": "קלט ריק: חבילה מחיר נותר ריק", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "ריק", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "חבילות גדולות מאוד: $999,999,999,999 ל-1,000,000 מול $5 ל-1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "חבילה B שווה יותר"}], "fields": ["price_a", "size_a", "מחיר_ב", "size_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "בר", "tests": [{"label": "חבילה A $3.00 עבור 500, Pack B $5.00 עבור 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "חבילה B היא הערך הטוב יותר"}, {"label": "חבילה A $1.00 עבור 100, חבילה B $3.00 עבור 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "חבילה A היא הערך הטוב יותר"}, {"label": "גודל חבילה אפס: גודל חבילה A הוא 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "גודל אריזה לא יכול להיות אפס"}, {"label": "קלט ריק: חבילה מחיר נותר ריק", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "חבילות גדולות מאוד: $999,999,999,999 ל-1,000,000 מול $5 ל-1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "חבילה B היא הערך הטוב יותר"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">İhtiyaçlar $2,000.00, İstekler $1,200.00, Birikimler $800.00</div>
-        <div class="result-sentence" id="sentence">Vergi sonrası aylık $4,000.00 gelirden %50 ihtiyaçlara, %30 isteklere ve %20 birikime.</div>
+        <div class="result-sentence" id="sentence">ihtiyaçlar için %50, istekler için %30 ve birikim için %20, $4,000.00 vergi sonrası ayda.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -125,13 +125,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: gelirin %50&amp;#x27;sinde ihtiyaçlar">
+      <div class="bar" role="img" id="bar" aria-label="Gelirin %50'sinde ihtiyaçları gösteren çubuk">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">İhtiyaçlar (%50): $2,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">İstekler (%30) ve birikimler (%20): $2,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">İstekler (%30) ve birikim (%20): $2,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -140,7 +140,7 @@
             <tr><td>Vergi sonrası aylık gelir</td><td class="num">$4,000.00</td></tr>
             <tr><td>İhtiyaçlar (%50)</td><td class="num">$2,000.00</td></tr>
             <tr><td>İstekler (%30)</td><td class="num">$1,200.00</td></tr>
-            <tr><td>Birikimler (%20)</td><td class="num">$800.00</td></tr>
+            <tr><td>Birikim (%20)</td><td class="num">$800.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -222,7 +222,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Para merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "çubuk", "tests": [{"label": "Vergi sonrası aylık gelir $4,000", "inputs": {"income": "4000"}, "expect": "İhtiyaçlar $2,000.00, İstekler $1,200.00, Birikimler $800.00"}, {"label": "Vergi sonrası aylık gelir $3,000", "inputs": {"income": "3000"}, "expect": "İhtiyaçlar $1,500.00, İstekler $900.00, Birikimler $600.00"}, {"label": "Sıfır gelir: ayda $0", "inputs": {"income": "0"}, "expect": "İhtiyaçlar $0.00, İstekler $0.00, Birikimler $0.00"}, {"label": "Boş girdi: gelir kutusu boş bırakıldı", "inputs": {"income": ""}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük gelir: ayda $999,999,999,999", "inputs": {"income": "999999999999"}, "expect": "İhtiyaçlar $499,999,999,999.50, İstekler $299,999,999,999.70, Birikimler $199,999,999,999.80"}], "fields": ["gelir"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "çubuk", "tests": [{"label": "Vergi sonrası aylık gelir $4,000", "inputs": {"income": "4000"}, "expect": "İhtiyaçlar $2,000.00, İstekler $1,200.00, Birikimler $800.00"}, {"label": "Vergi sonrası aylık gelir $3,000", "inputs": {"income": "3000"}, "expect": "İhtiyaçlar $1,500.00, İstekler $900.00, Birikimler $600.00"}, {"label": "Sıfır gelir: ayda $0", "inputs": {"income": "0"}, "expect": "İhtiyaçlar $0.00, İstekler $0.00, Birikimler $0.00"}, {"label": "Boş girdi: gelir kutusu boş bırakıldı", "inputs": {"income": ""}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük gelir: ayda $999,999,999,999", "inputs": {"income": "999999999999"}, "expect": "İhtiyaçlar $499,999,999,999.50, İstekler $299,999,999,999.70, Birikimler $199,999,999,999.80"}], "fields": ["income"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

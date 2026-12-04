@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">33か月、利息$1,522.10</div>
-        <div class="result-sentence" id="sentence">33か月間で支払い合計$6,522.10。最初の月の利息$83.33。</div>
+        <div class="result-sentence" id="sentence">支払い合計 $6,522.10 を超えて 33 か月。最初の月の利息 $83.33.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,19 +133,19 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：支払総額$6,522.10のうちカード残高$5,000.00">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：カードの残高 $5,000.00 支払い合計から $6,522.10">
         <div class="seg-a" style="width:76.66%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">カード残高：$5,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">利息の合計：$1,522.10</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">カードの残高： $5,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">利息の合計： $1,522.10</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>カードを完済するまでの月数</td><td class="num">33か月</td></tr>
+            <tr><td>カードを返済するまでの月数</td><td class="num">33 か月</td></tr>
             <tr><td>支払い合計</td><td class="num">$6,522.10</td></tr>
             <tr><td>利息の合計（あなたの結果）</td><td class="num">$1,522.10</td></tr>
             <tr><td>最初の月の利息</td><td class="num">$83.33</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> お金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "バー", "tests": [{"label": "20%で$5,000、月$200ずつ返済", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33か月、利息$1,522.10"}, {"label": "15%で$1,000、月$100ずつ返済", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11か月、利息$75.03"}, {"label": "支払いが少なすぎます：$5,000に対して月$50、金利20%", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "支払いが月々の利息をまかなえないので、残高は決して減りません"}, {"label": "空の入力：残高の欄が空欄です", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "空", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きな残高：12%の$999,999,999,999、月$20,000,000,000を支払う", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70か月、利息$393,236,631,603.61"}], "fields": ["残高", "rate", "payment"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "バー", "tests": [{"label": "20%で$5,000、月$200ずつ返済", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33か月、利息$1,522.10"}, {"label": "15%で$1,000、月$100ずつ返済", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11か月、利息$75.03"}, {"label": "支払いが少なすぎます：$5,000に対して月$50、金利20%", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "支払いが月々の利息をまかなえないので、残高は決して減りません"}, {"label": "空の入力：残高の欄が空欄です", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "empty", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きな残高：12%の$999,999,999,999、月$20,000,000,000を支払う", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70か月、利息$393,236,631,603.61"}], "fields": ["balance", "rate", "payment"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

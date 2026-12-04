@@ -109,7 +109,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">Snöbollsmetoden: 11 månader, $614.09 ränta. Lavinmetoden: 11 månader, $584.66 ränta.</div>
-        <div class="result-sentence" id="sentence">Total skuld $10,000.00. Snöbollsordning: Skuld 3, Skuld 1, Skuld 2. Lavinordning: Skuld 1, Skuld 3, Skuld 2.</div>
+        <div class="result-sentence" id="sentence">Total skuld $10,000.00. Snöbollordning: Skuld 3, Skuld 1, Skuld 2. Lavinordning: Skuld 1, Skuld 3, Skuld 2.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -149,13 +149,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ditt resultat, ritat</h2>
       <p>Den här stapeln och tabellen ritas från talen du skrev in ovan. Ändra ett tal så ändras de med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Stapel som visar den totala skulden $10,000.00 av skuld plus lavinmetodens ränta">
+      <div class="bar" role="img" id="bar" aria-label="Stapel som visar den totala skulden $10,000.00 ur skuld plus lavinränta">
         <div class="seg-a" style="width:94.48%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Total skuld: $10,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Lavinmetodens ränta: $584.66</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Lavinränta: $584.66</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -165,10 +165,10 @@
             <tr><td>Månadsbetalning</td><td class="num">$1,000.00</td></tr>
             <tr><td>Snöbollsmetodens månader</td><td class="num">11 månader</td></tr>
             <tr><td>Snöbollsmetodens ränta</td><td class="num">$614.09</td></tr>
-            <tr><td>Lavinmetodens månader</td><td class="num">11 månader</td></tr>
-            <tr><td>Lavinmetodens ränta</td><td class="num">$584.66</td></tr>
+            <tr><td>Lavinmånader</td><td class="num">11 månader</td></tr>
+            <tr><td>Lavinränta</td><td class="num">$584.66</td></tr>
             <tr><td>Snöbollsordning</td><td class="num">Skuld 3, Skuld 1, Skuld 2</td></tr>
-            <tr><td>Lavinmetodens ordning</td><td class="num">Skuld 1, Skuld 3, Skuld 2</td></tr>
+            <tr><td>Lavinordning</td><td class="num">Skuld 1, Skuld 3, Skuld 2</td></tr>
           </tbody>
         </table>
       </div>
@@ -250,7 +250,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i pengahubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "stapel", "tests": [{"label": "Skulder $3,000 till 20 %, $5,000 till 10 %, $2,000 till 15 %, $1,000 i månaden", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "Snöbollsmetoden: 11 månader, $614.09 ränta. Lavinmetoden: 11 månader, $584.66 ränta."}, {"label": "Skulder $1,000 till 5 % och $2,000 till 25 %, $500 i månaden", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "Snöbollsmetoden: 7 månader, $211.02 ränta. Lavinmetoden: 7 månader, $135.04 ränta."}, {"label": "Betalningen för liten: $50 i månaden på $5,000 till 20 %", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "ogiltig", "expect_text": "Betalningen täcker inte den månatliga räntan, så skulderna minskar aldrig"}, {"label": "Tom inmatning: rutan för månadsbetalning lämnas tom", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stora skulder: $999,999,999,999 till 12 % och $500,000,000,000 till 8 %", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "Snöbollsmetoden: 154 månader, $1,477,698,345,013.24 ränta. Lavinmetoden: 125 månader, $884,107,241,256.08 ränta."}], "fields": ["payment", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "stapel", "tests": [{"label": "Skulder $3,000 till 20 %, $5,000 till 10 %, $2,000 till 15 %, $1,000 i månaden", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "Snöbollsmetoden: 11 månader, $614.09 ränta. Lavinmetoden: 11 månader, $584.66 ränta."}, {"label": "Skulder $1,000 till 5 % och $2,000 till 25 %, $500 i månaden", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "Snöbollsmetoden: 7 månader, $211.02 ränta. Lavinmetoden: 7 månader, $135.04 ränta."}, {"label": "Betalningen för liten: $50 i månaden på $5,000 till 20 %", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "invalid", "expect_text": "Betalningen täcker inte den månatliga räntan, så skulderna minskar aldrig"}, {"label": "Tom inmatning: rutan för månadsbetalning lämnas tom", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "empty", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stora skulder: $999,999,999,999 till 12 % och $500,000,000,000 till 8 %", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "Snöbollsmetoden: 154 månader, $1,477,698,345,013.24 ränta. Lavinmetoden: 125 månader, $884,107,241,256.08 ränta."}], "fields": ["payment", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

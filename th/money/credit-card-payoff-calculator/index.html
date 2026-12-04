@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">33 เดือน ดอกเบี้ย $1,522.10</div>
-        <div class="result-sentence" id="sentence">ยอดรวมที่จ่าย $6,522.10 ตลอด 33 เดือน ดอกเบี้ยเดือนแรก $83.33</div>
+        <div class="result-sentence" id="sentence">ยอดรวมที่จ่าย $6,522.10 ชั่วโมงล่วงเวลาที่ 33 มากขึ้นต่อเดือน$83.33.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>ผลลัพธ์ของคุณ วาดไว้</h2>
       <p>แถบและตารางนี้วาดจากตัวเลขที่คุณกรอกด้านบน เปลี่ยนตัวเลขแล้วมันจะเปลี่ยนตาม</p>
-      <div class="bar" role="img" id="bar" aria-label="แถบแสดงยอดบัตร $5,000.00 จากยอดที่จ่ายทั้งหมด $6,522.10">
+      <div class="bar" role="img" id="bar" aria-label="แถบแสดงยอดคงเหลือของบัตร $5,000.00 จากจำนวนเงินวันนี้ $6,522.10">
         <div class="seg-a" style="width:76.66%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">ยอดบัตร: $5,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">ยอดคงเหลือของบัตร: $5,000.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">ดอกเบี้ยรวม: $1,522.10</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">ส่วนของผลรวมของคุณ</th><th scope="col" class="num">มูลค่า</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>เดือนที่ใช้เคลียร์บัตร</td><td class="num">33 เดือน</td></tr>
+            <tr><td>เดือนที่จะเคลียร์บัตร</td><td class="num">33 เดือน</td></tr>
             <tr><td>ยอดรวมที่จ่าย</td><td class="num">$6,522.10</td></tr>
             <tr><td>ดอกเบี้ยรวม (ผลลัพธ์ของคุณ)</td><td class="num">$1,522.10</td></tr>
             <tr><td>ดอกเบี้ยเดือนแรก</td><td class="num">$83.33</td></tr>
-            <tr><td>การชำระครั้งสุดท้าย</td><td class="num">$122.10</td></tr>
+            <tr><td>ค่างวดสุดท้าย</td><td class="num">$122.10</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมการเงิน สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "แถบ", "tests": [{"label": "$5,000 ที่ 20% จ่ายเดือนละ $200", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 เดือน ดอกเบี้ย $1,522.10"}, {"label": "$1,000 ที่ 15% จ่ายเดือนละ $100", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 เดือน ดอกเบี้ย $75.03"}, {"label": "ค่างวดน้อยเกินไป: $50 ต่อเดือนสำหรับ $5,000 ที่ 20%", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "ค่างวดไม่ครอบคลุมดอกเบี้ยรายเดือน ดังนั้นยอดคงเหลือจึงไม่มีวันลดลง"}, {"label": "ข้อมูลว่าง: ช่องยอดคงเหลือปล่อยว่างไว้", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "ว่างเปล่า", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "ยอดคงเหลือที่ใหญ่มาก: $999,999,999,999 ที่ 12% จ่าย $20,000,000,000 ต่อเดือน", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 เดือน ดอกเบี้ย $393,236,631,603.61"}], "fields": ["ยอดคงเหลือ", "อัตรา", "payment"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "แถบ", "tests": [{"label": "$5,000 ที่ 20% จ่ายเดือนละ $200", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 เดือน ดอกเบี้ย $1,522.10"}, {"label": "$1,000 ที่ 15% จ่ายเดือนละ $100", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 เดือน ดอกเบี้ย $75.03"}, {"label": "ค่างวดน้อยเกินไป: $50 ต่อเดือนสำหรับ $5,000 ที่ 20%", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "ค่างวดไม่ครอบคลุมดอกเบี้ยรายเดือน ดังนั้นยอดคงเหลือจึงไม่มีวันลดลง"}, {"label": "ข้อมูลว่าง: ช่องยอดคงเหลือปล่อยว่างไว้", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "empty", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}, {"label": "ยอดคงเหลือที่ใหญ่มาก: $999,999,999,999 ที่ 12% จ่าย $20,000,000,000 ต่อเดือน", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 เดือน ดอกเบี้ย $393,236,631,603.61"}], "fields": ["balance", "rate", "payment"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

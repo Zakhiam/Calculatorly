@@ -92,8 +92,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
-        <div class="result" id="result">33 měsíců, úrok $1,522.10</div>
-        <div class="result-sentence" id="sentence">Celkem zaplaceno $6,522.10 za 33 měsíců. Úrok prvního měsíce $83.33.</div>
+        <div class="result" id="result">33 měsíců, $1,522.10 úrok</div>
+        <div class="result-sentence" id="sentence">Celkem zaplaceno $6,522.10 za 33 měsíců. Úrok za první měsíc $83.33.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,22 +133,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující zůstatek na kartě $5,000.00 z celkem zaplacených $6,522.10">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující zůstatek na kartě $5,000.00 z celkové zaplacené částky $6,522.10">
         <div class="seg-a" style="width:76.66%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Zůstatek karty: $5,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Celkový úrok: $1,522.10</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Zůstatek na kartě: $5,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Celkové úroky: $1,522.10</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Měsíce k vyčištění karty</td><td class="num">33 měsíců</td></tr>
+            <tr><td>Měsíce do splacení karty</td><td class="num">33 měsíců</td></tr>
             <tr><td>Celkem zaplaceno</td><td class="num">$6,522.10</td></tr>
-            <tr><td>Celkový úrok (váš výsledek)</td><td class="num">$1,522.10</td></tr>
-            <tr><td>Úrok prvního měsíce</td><td class="num">$83.33</td></tr>
+            <tr><td>Celkové úroky (váš výsledek)</td><td class="num">$1,522.10</td></tr>
+            <tr><td>Úrok za první měsíc</td><td class="num">$83.33</td></tr>
             <tr><td>Poslední splátka</td><td class="num">$122.10</td></tr>
           </tbody>
         </table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Peníze, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "pruh", "tests": [{"label": "$5,000 při 20%, splátka $200 měsíčně", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 měsíců, úrok $1,522.10"}, {"label": "$1,000 při 15%, splátka $100 měsíčně", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 měsíců, úrok $75.03"}, {"label": "Příliš malá splátka: $50 měsíčně na $5,000 při 20%", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "neplatný", "expect_text": "Splátka nepokrývá měsíční úrok, takže zůstatek nikdy neklesne"}, {"label": "Prázdný vstup: políčko se zůstatkem nevyplněno", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velký zůstatek: $999,999,999,999 při 12%, platba $20,000,000,000 měsíčně", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 měsíců, úrok $393,236,631,603.61"}], "fields": ["zůstatek", "rate", "payment"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "pruh", "tests": [{"label": "$5,000 při 20%, splátka $200 měsíčně", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 měsíců, $1,522.10 úrok"}, {"label": "$1,000 při 15%, splátka $100 měsíčně", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 měsíců, $75.03 úrok"}, {"label": "Příliš malá splátka: $50 měsíčně na $5,000 při 20%", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "Splátka nepokrývá měsíční úrok, takže zůstatek nikdy neklesne"}, {"label": "Prázdný vstup: políčko se zůstatkem nevyplněno", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velký zůstatek: $999,999,999,999 při 12%, platba $20,000,000,000 měsíčně", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 měsíců, $393,236,631,603.61 úrok"}], "fields": ["balance", "rate", "payment"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

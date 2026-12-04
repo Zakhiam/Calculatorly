@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ellenőrizve ✓</div>
         <div class="result-label">Eredmény</div>
         <div class="result" id="result">$32.88</div>
-        <div class="result-sentence" id="sentence">Egy $5,000.00-os számla évi 8.00%-kal, 30 nap késéssel $32.88 kamatot jelent.</div>
+        <div class="result-sentence" id="sentence">A $5,000.00 számla, 8.00% évente, fizetve 30 nap késedelem, tartozik $32.88 kamatban.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Az Ön eredménye, lerajzolva</h2>
       <p>Ez a sáv és táblázat a fent beírt számokból készül. Változtasson meg egy számot, és velük együtt változnak.</p>
-      <div class="bar" role="img" id="bar" aria-label="Sáv: a késedelmes napok egy évből">
+      <div class="bar" role="img" id="bar" aria-label="Sáv, amely a késedelmes napokat mutatja egy évhez képest">
         <div class="seg-a" style="width:8.22%"></div>
         <div class="seg-b"></div>
       </div>
@@ -152,8 +152,8 @@
             <tr><td>Számla összege</td><td class="num">$5,000.00</td></tr>
             <tr><td>Éves kamatláb</td><td class="num">8.00%</td></tr>
             <tr><td>Késedelmes napok</td><td class="num">30</td></tr>
-            <tr><td>Tartozott kamat (az Ön eredménye)</td><td class="num">$32.88</td></tr>
-            <tr><td>Fizetendő végösszeg (számla + kamat)</td><td class="num">$5,032.88</td></tr>
+            <tr><td>Tartozó kamat (az Ön eredménye)</td><td class="num">$32.88</td></tr>
+            <tr><td>Fizetendő összeg (számla + kamat)</td><td class="num">$5,032.88</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Terv ehhez az eszközhöz:</strong> csak egy oldal, a Fizetés és Adó központban, a megosztott sablonból építve, könyvtárak és szerver nélkül. A szervert igénylő biztonsági tételek (bejelentkezés, adatbázis, jelszószabályok) N/A — ez egy statikus oldal bejelentkezés és tárolt adatok nélkül.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 8%-kal, 30 nap késéssel", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 10%-kal, 90 nap késéssel", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Az esedékesség napján fizetve: nincs kamat", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Üres bevitel: összeg üresen maradt", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Az esedékesség előtt fizetve", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "A fizetés dátuma az esedékesség előtt van, így nem tartozik késedelmi kamat."}], "fields": ["összeg", "rate", "due", "paid"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 8%-kal, 30 nap késéssel", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 10%-kal, 90 nap késéssel", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Az esedékesség napján fizetve: nincs kamat", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Üres bevitel: összeg üresen maradt", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Az esedékesség előtt fizetve", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "A fizetés dátuma az esedékesség előtt van, így nem tartozik késedelmi kamat."}], "fields": ["amount", "rate", "due", "paid"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

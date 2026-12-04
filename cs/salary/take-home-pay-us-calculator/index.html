@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">$50,390.00</div>
-        <div class="result-sentence" id="sentence">Vaše čistá mzda je $50,390.00 ročně ($4,199.17 měsíčně) z mzdy $60,000.00 po federální dani z příjmu a FICA. Státní daň není zahrnuta.</div>
+        <div class="result-sentence" id="sentence">Vaše čistá mzda je $50,390.00 ročně ($4,199.17 měsíčně) z platu ve výši $60,000.00 po federální dani z příjmu a FICA. Státní daň není zahrnuta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,22 +134,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující čistou mzdu $50,390.00 z platu $60,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující čistou mzdu $50,390.00 z platu $60,000.00">
         <div class="seg-a" style="width:83.98%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Čistá mzda: $50,390.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Daň a FICA odebrány: $9,610.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Odvedeno na daň a FICA: $9,610.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Hrubá mzda</td><td class="num">$60,000.00</td></tr>
+            <tr><td>Hrubý plat</td><td class="num">$60,000.00</td></tr>
             <tr><td>Federální daň z příjmu</td><td class="num">−$5,020.00</td></tr>
             <tr><td>Sociální zabezpečení (6.2%)</td><td class="num">−$3,720.00</td></tr>
-            <tr><td>Medicare (1.45% plus dodatečných 0.9%, pokud platí)</td><td class="num">−$870.00</td></tr>
+            <tr><td>Medicare (1.45% plus dalších 0.9%, pokud se vztahuje)</td><td class="num">−$870.00</td></tr>
             <tr><td>Čistá mzda ročně (váš výsledek)</td><td class="num">$50,390.00</td></tr>
             <tr><td>Čistá mzda měsíčně</td><td class="num">$4,199.17</td></tr>
           </tbody>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Mzda a daně, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "take-home-pay-us", "chart": "bar-table", "tests": [{"label": "Čistá mzda: svobodný podavač při $60,000 v 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$50,390.00"}, {"label": "Čistá mzda: svobodný podavač při $30,000 v 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$26,285.00"}, {"label": "Čistá mzda: manželé podávající společně při $100,000 v 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$84,710.00"}, {"label": "Prázdný vstup: políčko se mzdou nevyplněno", "inputs": {"salary": "", "status": "single"}, "expect_state": "prázdné", "expect_text": "Stát: prázdný"}, {"label": "Velmi velká hodnota: svobodný podavač na $999,999,999,999 v 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$606,500,040,360.14"}], "fields": ["salary", "status"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-us", "chart": "bar-table", "tests": [{"label": "Čistá mzda: svobodný podavač při $60,000 v 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$50,390.00"}, {"label": "Čistá mzda: svobodný podavač při $30,000 v 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$26,285.00"}, {"label": "Čistá mzda: manželé podávající společně při $100,000 v 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$84,710.00"}, {"label": "Prázdný vstup: políčko se mzdou nevyplněno", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "Stát: prázdný"}, {"label": "Velmi velká hodnota: svobodný podavač na $999,999,999,999 v 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$606,500,040,360.14"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

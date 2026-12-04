@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">1.0000</div>
-        <div class="result-sentence" id="sentence">Ortalaması 75.00 ve standart sapması 10.00 olan 85.00 değerinin z skoru 1.0000'dir.</div>
+        <div class="result-sentence" id="sentence">Değer: 85.00 ortalaması 75.00 ve standart sapma 10.00 z-skoru: 1.0000.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: -3 ile +3 arasında ölçekte z skoru">
+      <div class="bar" role="img" id="bar" aria-label="-3 ile +3 arası ölçekte z-skorunu gösteren çubuk">
         <div class="seg-a" style="width:66.67%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Z-skoru: 1.0000</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">-3 ile +3 arasında bir ölçekte gösterilir</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">-3 ile +3 arası ölçekte gösterildi</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Değer</td><td class="num">85.00</td></tr>
-            <tr><td>Ortalama</td><td class="num">75.00</td></tr>
+            <tr><td>Value</td><td class="num">85.00</td></tr>
+            <tr><td>Mean</td><td class="num">75.00</td></tr>
             <tr><td>Standart sapma</td><td class="num">10.00</td></tr>
             <tr><td>Ortalamadan fark</td><td class="num">10.00</td></tr>
-            <tr><td>Z-skoru</td><td class="num">1.0000</td></tr>
+            <tr><td>Z-score</td><td class="num">1.0000</td></tr>
           </tbody>
         </table>
       </div>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Matematik merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "z-skoru", "chart": "z-skoru", "tests": [{"label": "Değer 85, ortalama 75, standart sapma 10", "inputs": {"v": "85", "m": "75", "s": "10"}, "expect": "1.0000"}, {"label": "Ortalamanın altında: değer 70, ortalama 75, standart sapma 10", "inputs": {"v": "70", "m": "75", "s": "10"}, "expect": "-0.5000"}, {"label": "Ortalamada: değer 75, ortalama 75, standart sapma 10", "inputs": {"v": "75", "m": "75", "s": "10"}, "expect": "0.0000"}, {"label": "Değer 100, ortalama 80, standart sapma 5", "inputs": {"v": "100", "m": "80", "s": "5"}, "expect": "4.0000"}, {"label": "Sıfır kontrolü: standart sapma sıfır", "inputs": {"v": "50", "m": "50", "s": "0"}, "expect_state": "sıfır", "expect_text": "Açık mesaj: sıfıra bölünemez"}], "fields": ["v", "m", "s"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "z-score", "chart": "z-skoru", "tests": [{"label": "Değer 85, ortalama 75, standart sapma 10", "inputs": {"v": "85", "m": "75", "s": "10"}, "expect": "1.0000"}, {"label": "Ortalamanın altında: değer 70, ortalama 75, standart sapma 10", "inputs": {"v": "70", "m": "75", "s": "10"}, "expect": "-0.5000"}, {"label": "Ortalamada: değer 75, ortalama 75, standart sapma 10", "inputs": {"v": "75", "m": "75", "s": "10"}, "expect": "0.0000"}, {"label": "Değer 100, ortalama 80, standart sapma 5", "inputs": {"v": "100", "m": "80", "s": "5"}, "expect": "4.0000"}, {"label": "Sıfır kontrolü: standart sapma sıfır", "inputs": {"v": "50", "m": "50", "s": "0"}, "expect_state": "zero", "expect_text": "Açık mesaj: sıfıra bölünemez"}], "fields": ["v", "m", "s"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

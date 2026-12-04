@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">255 en décimal = 11111111 en binaire, 377 en octal, FF en hexadécimal</div>
-        <div class="result-sentence" id="sentence">255 en décimal, c'est 11111111 en binaire, 377 en octal et FF en hexadécimal.</div>
+        <div class="result-sentence" id="sentence">255 en decimal est 11111111 en binaire, 377 en octal et FF en hexadécimal.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,23 +130,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Votre résultat, en graphique</h2>
       <p>Cette barre et ce tableau sont établis à partir des chiffres que vous avez saisis ci-dessus. Changez un chiffre et ils changent avec lui.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barre montrant la part des bits à 1 dans la forme binaire">
+      <div class="bar" role="img" id="bar" aria-label="Barre montrant la part des bits 1 dans la forme binaire">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Uns dans la forme binaire : 8 bits sur 8</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Part de bits à 1 dans la forme binaire</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Les uns dans la forme binaire : 8 de 8 bits</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Part des bits 1 dans la forme binaire</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Binaire</td><td class="num">11111111</td></tr>
+            <tr><td>Binary</td><td class="num">11111111</td></tr>
             <tr><td>Octal</td><td class="num">377</td></tr>
-            <tr><td>Décimal</td><td class="num">255</td></tr>
-            <tr><td>Hexadécimal</td><td class="num">FF</td></tr>
-            <tr><td>Nombre de bits à 1</td><td class="num">8</td></tr>
+            <tr><td>Decimal</td><td class="num">255</td></tr>
+            <tr><td>Hexadecimal</td><td class="num">FF</td></tr>
+            <tr><td>Nombre de bits 1</td><td class="num">8</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Maths, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "255 en décimal", "inputs": {"val": "255", "frm": "10"}, "expect": "255 en décimal = 11111111 en binaire, 377 en octal, FF en hexadécimal"}, {"label": "1010 en binaire", "inputs": {"val": "1010", "frm": "2"}, "expect": "10 en décimal = 1010 en binaire, 12 en octal, A en hexadécimal"}, {"label": "FF en hexadécimal", "inputs": {"val": "FF", "frm": "16"}, "expect": "255 en décimal = 11111111 en binaire, 377 en octal, FF en hexadécimal"}, {"label": "17 en octal", "inputs": {"val": "17", "frm": "8"}, "expect": "15 en décimal = 1111 en binaire, 17 en octal, F en hexadécimal"}, {"label": "Pas binaire : 102 a un 2, que le binaire n'autorise pas", "inputs": {"val": "102", "frm": "2"}, "expect_state": "erreur", "expect_text": "Message clair : les chiffres binaires sont 0 et 1 seulement"}], "fields": ["val", "frm"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "255 en décimal", "inputs": {"val": "255", "frm": "10"}, "expect": "255 en décimal = 11111111 en binaire, 377 en octal, FF en hexadécimal"}, {"label": "1010 en binaire", "inputs": {"val": "1010", "frm": "2"}, "expect": "10 en décimal = 1010 en binaire, 12 en octal, A en hexadécimal"}, {"label": "FF en hexadécimal", "inputs": {"val": "FF", "frm": "16"}, "expect": "255 en décimal = 11111111 en binaire, 377 en octal, FF en hexadécimal"}, {"label": "17 en octal", "inputs": {"val": "17", "frm": "8"}, "expect": "15 en décimal = 1111 en binaire, 17 en octal, F en hexadécimal"}, {"label": "Pas binaire : 102 a un 2, que le binaire n'autorise pas", "inputs": {"val": "102", "frm": "2"}, "expect_state": "error", "expect_text": "Message clair : les chiffres binaires sont 0 et 1 seulement"}], "fields": ["val", "frm"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">2.9リットル</div>
-        <div class="result-sentence" id="sentence">70.00 kgで活動1.00時間の場合、1日2.9リットルの水を目指してください。これは一般的な目安にすぎず、医療的な助言ではありません。</div>
+        <div class="result-sentence" id="sentence">で 70.00 kgで 1.00 活動時間、目標は 2.9 リットルの水を1日に飲んでください。これは一般的な目安にすぎず、医学的な助言ではありません。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,21 +129,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：4リットルのうち1日の摂取量">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：4リットルのうちの1日の摂取量">
         <div class="seg-a" style="width:71.25%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">1日の摂取量：2.9リットル</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">ガイド：1日最大で約4リットル</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">1日の摂取量： 2.9 リットル</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">目安：1日最大約4リットル</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>基本額（1 kgあたり35 ml）</td><td class="num">2.45リットル</td></tr>
-            <tr><td>活動による追加（1時間あたり400 ml）</td><td class="num">0.40リットル</td></tr>
-            <tr><td>1日の水分摂取量（あなたの結果）</td><td class="num">2.9リットル</td></tr>
+            <tr><td>基本量（1 kgあたり35 ml）</td><td class="num">2.45 リットル</td></tr>
+            <tr><td>活動のための追加（1時間あたり400 ml）</td><td class="num">0.40 リットル</td></tr>
+            <tr><td>1日の水分摂取量（あなたの結果）</td><td class="num">2.9 リットル</td></tr>
             <tr><td>ミリリットルで</td><td class="num">2,850 ml</td></tr>
           </tbody>
         </table>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 健康とフィットネスのハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg、活動1時間", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9リットル"}, {"label": "80 kg、活動なし", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8リットル"}, {"label": "60 kg、活動2時間", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9リットル"}, {"label": "空の入力：体重が空欄です", "inputs": {"weight": "", "activity": "1"}, "expect_state": "空", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "範囲を下回る体重：10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "体重は20〜300 kgの間でなければなりません。"}], "fields": ["weight", "活動"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg、活動1時間", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9リットル"}, {"label": "80 kg、活動なし", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8リットル"}, {"label": "60 kg、活動2時間", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9リットル"}, {"label": "空の入力：体重が空欄です", "inputs": {"weight": "", "activity": "1"}, "expect_state": "empty", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "範囲を下回る体重：10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "体重は20〜300 kgの間でなければなりません。"}], "fields": ["weight", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

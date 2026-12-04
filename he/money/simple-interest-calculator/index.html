@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">1,150.00</div>
-        <div class="result-sentence" id="sentence">הסכום הכולל הוא 1,150.00: 1,000.00 ועוד 150.00 של ריבית פשוטה ב-5.00% בשנה למשך 3 שנים, במטבע שלכם.</div>
+        <div class="result-sentence" id="sentence">הסכום הכולל הוא 1,150.00: 1,000.00 ועוד 150.00 של ריבית פשוטה ב-5.00% בשנה עבור 3 years, במטבע שלכם.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,19 +133,19 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל מראה ריבית 150.00 מתוך סך 1,150.00">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג ריבית 150.00 מתוך הסכום הכולל 1,150.00">
         <div class="seg-a" style="width:13.04%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">ריבית שהתקבלה: 150.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">ריבית שנצברה: 150.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">סכום התחלתי: 1,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>כמות התחלתית</td><td class="num">1,000.00</td></tr>
+            <tr><td>סכום התחלתי</td><td class="num">1,000.00</td></tr>
             <tr><td>ריבית פשוטה</td><td class="num">150.00</td></tr>
             <tr><td>סכום כולל (התוצאה שלכם)</td><td class="num">1,150.00</td></tr>
           </tbody>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, ב-Money hub, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ריבית פשוטה", "chart": "בר-שולחן", "tests": [{"label": "ריבית פשוטה על 1,000 ב-5% למשך 3 שנים", "inputs": {"principal": "1000", "rate": "5", "years": "3"}, "expect": "1,150.00"}, {"label": "ריבית פשוטה על 2,500 ב-8% למשך 2.5 שנים", "inputs": {"principal": "2500", "rate": "8", "years": "2.5"}, "expect": "3,000.00"}, {"label": "ריבית פשוטה על 10,000 ב-3.5% למשך 10 שנים", "inputs": {"principal": "10000", "rate": "3.5", "years": "10"}, "expect": "13,500.00"}, {"label": "קלט ריק: תיבת הסכום ההתחלתי נותרה ריקה", "inputs": {"principal": "", "rate": "5", "years": "3"}, "expect_state": "ריק", "expect_text": "מצב: ריק"}, {"label": "ערך גדול מאוד: 999,999,999,999 ב-5% למשך 3 שנים", "inputs": {"principal": "999999999999", "rate": "5", "years": "3"}, "expect": "1,149,999,999,998.85"}], "fields": ["קרן", "קצב", "שנים"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "simple-interest", "chart": "בר-שולחן", "tests": [{"label": "ריבית פשוטה על 1,000 ב-5% למשך 3 שנים", "inputs": {"principal": "1000", "rate": "5", "years": "3"}, "expect": "1,150.00"}, {"label": "ריבית פשוטה על 2,500 ב-8% למשך 2.5 שנים", "inputs": {"principal": "2500", "rate": "8", "years": "2.5"}, "expect": "3,000.00"}, {"label": "ריבית פשוטה על 10,000 ב-3.5% למשך 10 שנים", "inputs": {"principal": "10000", "rate": "3.5", "years": "10"}, "expect": "13,500.00"}, {"label": "קלט ריק: תיבת הסכום ההתחלתי נותרה ריקה", "inputs": {"principal": "", "rate": "5", "years": "3"}, "expect_state": "empty", "expect_text": "מצב: ריק"}, {"label": "ערך גדול מאוד: 999,999,999,999 ב-5% למשך 3 שנים", "inputs": {"principal": "999999999999", "rate": "5", "years": "3"}, "expect": "1,149,999,999,998.85"}], "fields": ["principal", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

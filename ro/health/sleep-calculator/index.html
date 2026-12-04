@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificat ✓</div>
         <div class="result-label">Rezultat</div>
         <div class="result" id="result">23:15</div>
-        <div class="result-sentence" id="sentence">Pentru a te trezi la 07:00 după 5 cicluri de somn de 90 de minute, culcă-te la 23:15. Pentru 6 cicluri, culcă-te la 21:45, iar pentru 4 cicluri, la 00:45.</div>
+        <div class="result-sentence" id="sentence">Pentru a te trezi la 07:00 după 5 cicluri de somn de 90 de minute, mergi la culcare la 23:15. Pentru 6 cicluri mergi la culcare la 21:45, și pentru 4 cicluri la 00:45.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,14 +135,14 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Cea mai bună oră de culcare (5 cicluri, 7.5 ore): 23:15</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">6 cicluri (9 ore): 21:45 | 4 cicluri (6 ore): 00:45</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">6 cicluri (9 ore): 21:45  |  4 cicluri (6 ore): 00:45</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partea din suma ta</th><th scope="col" class="num">Valoare</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Ora de trezire</td><td class="num">07:00</td></tr>
-            <tr><td>Minute până la adormire</td><td class="num">15</td></tr>
+            <tr><td>Minute până să adormi</td><td class="num">15</td></tr>
             <tr><td>Ora de culcare pentru 6 cicluri (9 ore)</td><td class="num">21:45</td></tr>
             <tr><td>Ora de culcare pentru 5 cicluri (7.5 ore, rezultatul tău)</td><td class="num">23:15</td></tr>
             <tr><td>Ora de culcare pentru 4 cicluri (6 ore)</td><td class="num">00:45</td></tr>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Sănătate și fitness, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "Trezire 07:00, 15 minute până să adormi", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Trezire 06:00, 30 de minute până să adormi", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Trezire 08:30, fără timp până să adormi", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Intrare goală: ora de trezire lăsată goală", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "gol", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Valoare foarte mare: 999 de minute până să adormi", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "interval", "expect_text": "Minutele până la adormire trebuie să fie între 0 și 120."}], "fields": ["wake", "fall_asleep"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "Trezire 07:00, 15 minute până să adormi", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Trezire 06:00, 30 de minute până să adormi", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Trezire 08:30, fără timp până să adormi", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Intrare goală: ora de trezire lăsată goală", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "empty", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Valoare foarte mare: 999 de minute până să adormi", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "Minutele până la adormire trebuie să fie între 0 și 120."}], "fields": ["wake", "fall_asleep"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

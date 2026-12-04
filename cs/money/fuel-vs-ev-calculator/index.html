@@ -100,8 +100,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
-        <div class="result" id="result">Benzín: $1,000.00 ročně, Elektřina: $450.00 ročně</div>
-        <div class="result-sentence" id="sentence">Elektřina stojí o $550.00 méně ročně. Benzín je $0.10 na míli; elektřina je $0.05 na míli.</div>
+        <div class="result" id="result">Benzín: $1,000.00 ročně, elektřina: $450.00 ročně</div>
+        <div class="result-sentence" id="sentence">Náklady na elektřinu $550.00 méně za rok. Benzín je $0.10 za míli; elektřina je $0.05 za míli.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující levnější roční náklady oproti nejdražším">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující levnější roční náklady vůči nejdražším">
         <div class="seg-a" style="width:45%"></div>
         <div class="seg-b"></div>
       </div>
@@ -153,7 +153,7 @@
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Náklady na benzín ročně</td><td class="num">$1,000.00</td></tr>
+            <tr><td>Náklady na benzín za rok</td><td class="num">$1,000.00</td></tr>
             <tr><td>Náklady na elektřinu za rok</td><td class="num">$450.00</td></tr>
             <tr><td>Rozdíl za rok</td><td class="num">$550.00</td></tr>
             <tr><td>Náklady na benzín na míli</td><td class="num">$0.10</td></tr>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Peníze, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fuel-vs-ev", "chart": "pruh", "tests": [{"label": "10,000 mil, 35 mpg při $3.50, elektromobil 0.30 kWh/míle při $0.15", "inputs": {"miles": "10000", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "Benzín: $1,000.00 ročně, Elektřina: $450.00 ročně"}, {"label": "12,000 mil, 25 mpg při $4.00, elektromobil 0.35 kWh/míle při $0.20", "inputs": {"miles": "12000", "mpg": "25", "fuel_price": "4", "kwh_per_mile": "0.35", "elec_price": "0.2"}, "expect": "Benzín: $1,920.00 ročně, Elektřina: $840.00 ročně"}, {"label": "8,000 mil, 50 mpg při $3.00, elektromobil 0.40 kWh/míle při $0.30", "inputs": {"miles": "8000", "mpg": "50", "fuel_price": "3", "kwh_per_mile": "0.4", "elec_price": "0.3"}, "expect": "Benzín: $480.00 ročně, Elektřina: $960.00 ročně"}, {"label": "Prázdný vstup: políčko s mílemi nevyplněno", "inputs": {"miles": "", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velké míle: 1,000,000,000 mil ročně", "inputs": {"miles": "1000000000", "mpg": "30", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "Benzín: $116,666,666.67 ročně, Elektřina: $45,000,000.00 ročně"}], "fields": ["míle", "mpg", "fuel_price", "kwh_per_mile", "elec_price"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fuel-vs-ev", "chart": "pruh", "tests": [{"label": "10,000 mil, 35 mpg při $3.50, elektromobil 0.30 kWh/míle při $0.15", "inputs": {"miles": "10000", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "Benzín: $1,000.00 ročně, elektřina: $450.00 ročně"}, {"label": "12,000 mil, 25 mpg při $4.00, elektromobil 0.35 kWh/míle při $0.20", "inputs": {"miles": "12000", "mpg": "25", "fuel_price": "4", "kwh_per_mile": "0.35", "elec_price": "0.2"}, "expect": "Benzín: $1,920.00 ročně, elektřina: $840.00 ročně"}, {"label": "8,000 mil, 50 mpg při $3.00, elektromobil 0.40 kWh/míle při $0.30", "inputs": {"miles": "8000", "mpg": "50", "fuel_price": "3", "kwh_per_mile": "0.4", "elec_price": "0.3"}, "expect": "Benzín: $480.00 ročně, elektřina: $960.00 ročně"}, {"label": "Prázdný vstup: políčko s mílemi nevyplněno", "inputs": {"miles": "", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velké míle: 1,000,000,000 mil ročně", "inputs": {"miles": "1000000000", "mpg": "30", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "Benzín: $116,666,666.67 ročně, elektřina: $45,000,000.00 ročně"}], "fields": ["miles", "mpg", "fuel_price", "kwh_per_mile", "elec_price"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

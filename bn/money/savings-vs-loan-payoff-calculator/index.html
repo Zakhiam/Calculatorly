@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
-        <div class="result" id="result">ঋণ শোধ করলে $383.77 জেতে</div>
-        <div class="result-sentence" id="sentence">12 মাসে, ঋণ শোধ করলে সুদে $495.00 বাঁচে আর সঞ্চয়ে সুদে $111.23 আয় হয়।</div>
+        <div class="result" id="result">ঋণ শোধ করা $383.77 জেতে</div>
+        <div class="result-sentence" id="sentence">ধরে 12 মাস, ঋণ শোধ করলে সাশ্রয় হয় $495.00 সুদে এবং সঞ্চয় আয় করে $111.23 সুদে।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,12 +137,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: দুটি লাভের মধ্যে জয়ী পছন্দ">
+      <div class="bar" role="img" id="bar" aria-label="দুটি লাভের মধ্যে জয়ী পছন্দের বার">
         <div class="seg-a" style="width:81.65%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">ঋণের বাঁচানো সুদ: $495.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">ঋণের সুদ সাশ্রয়: $495.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">অর্জিত সঞ্চয়ের সুদ: $111.23</span></span>
       </div>
       <div class="table-scroll">
@@ -151,9 +151,9 @@
           <tbody id="break-body">
             <tr><td>মাসিক পরিমাণ</td><td class="num">$500.00</td></tr>
             <tr><td>তুলনা করা মাস</td><td class="num">12</td></tr>
-            <tr><td>ঋণের বাঁচানো সুদ</td><td class="num">$495.00</td></tr>
+            <tr><td>ঋণের সুদ সাশ্রয়</td><td class="num">$495.00</td></tr>
             <tr><td>অর্জিত সঞ্চয়ের সুদ</td><td class="num">$111.23</td></tr>
-            <tr><td>বিজয়ী (আপনার ফলাফল)</td><td class="num">ঋণ শোধ করলে $383.77 জেতে</td></tr>
+            <tr><td>বিজয়ী (আপনার ফলাফল)</td><td class="num">ঋণ শোধ করা $383.77 জেতে</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, টাকা হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "savings-vs-loan-payoff", "chart": "bar-table", "tests": [{"label": "মাসে $500, ঋণ 18%, সঞ্চয় 4%, 12 মাস", "inputs": {"amount": "500", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "ঋণ শোধ করলে $383.77 জেতে"}, {"label": "মাসে $500, ঋণ 5%, সঞ্চয় 4%, 12 মাস", "inputs": {"amount": "500", "loan_rate": "5", "savings_rate": "4", "months": "12"}, "expect": "ঋণ শোধ করলে $26.27 জেতে"}, {"label": "মাসে $500, ঋণ 3%, সঞ্চয় 5%, 12 মাস", "inputs": {"amount": "500", "loan_rate": "3", "savings_rate": "5", "months": "12"}, "expect": "সঞ্চয় $56.93 জেতে"}, {"label": "খালি লেখা: মাসিক পরিমাণ খালি রাখা হয়েছে", "inputs": {"amount": "", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect_state": "খালি", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় মান: মাসে $999,999,999,999", "inputs": {"amount": "999999999999", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "ঋণ শোধ করলে $767,537,124,062.05 জেতে"}], "fields": ["পরিমাণ", "loan_rate", "savings_rate", "months"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "savings-vs-loan-payoff", "chart": "bar-table", "tests": [{"label": "মাসে $500, ঋণ 18%, সঞ্চয় 4%, 12 মাস", "inputs": {"amount": "500", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "ঋণ শোধ করা $383.77 জেতে"}, {"label": "মাসে $500, ঋণ 5%, সঞ্চয় 4%, 12 মাস", "inputs": {"amount": "500", "loan_rate": "5", "savings_rate": "4", "months": "12"}, "expect": "ঋণ শোধ করা $26.27 জেতে"}, {"label": "মাসে $500, ঋণ 3%, সঞ্চয় 5%, 12 মাস", "inputs": {"amount": "500", "loan_rate": "3", "savings_rate": "5", "months": "12"}, "expect": "সঞ্চয় $56.93 জেতে"}, {"label": "খালি লেখা: মাসিক পরিমাণ খালি রাখা হয়েছে", "inputs": {"amount": "", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect_state": "empty", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় মান: মাসে $999,999,999,999", "inputs": {"amount": "999999999999", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "ঋণ শোধ করা $767,537,124,062.05 জেতে"}], "fields": ["amount", "loan_rate", "savings_rate", "months"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

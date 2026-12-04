@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">56.7–76.3 kg</div>
-        <div class="result-sentence" id="sentence">Zdravé rozmezí 56.7–76.3 kg (124.9–168.1 lb). Devineho ideál: 70.5 kg.</div>
+        <div class="result-sentence" id="sentence">Zdravé rozmezí 56.7–76.3 kg (124.9–168.1 lb). Ideální podle Devina: 70.5 kg.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,23 +129,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující Devineův ideál váhy uvnitř zdravého rozmezí">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující ideální hmotnost podle Devina v rámci zdravého rozmezí">
         <div class="seg-a" style="width:70.45%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Zdravé rozmezí: 56.7–76.3 kg</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Devineho ideál: 70.5 kg</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Ideální podle Devina: 70.5 kg</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Nejníže zdravá váha</td><td class="num">56.7 kg</td></tr>
-            <tr><td>Nejvyšší zdravá váha</td><td class="num">76.3 kg</td></tr>
-            <tr><td>Nejníže zdravá váha</td><td class="num">124.9 lb</td></tr>
-            <tr><td>Nejvyšší zdravá váha</td><td class="num">168.1 lb</td></tr>
-            <tr><td>Devineho ideální váha</td><td class="num">70.5 kg</td></tr>
+            <tr><td>Nejnižší zdravá hmotnost</td><td class="num">56.7 kg</td></tr>
+            <tr><td>Nejvyšší zdravá hmotnost</td><td class="num">76.3 kg</td></tr>
+            <tr><td>Nejnižší zdravá hmotnost</td><td class="num">124.9 lb</td></tr>
+            <tr><td>Nejvyšší zdravá hmotnost</td><td class="num">168.1 lb</td></tr>
+            <tr><td>Ideální hmotnost podle Devina</td><td class="num">70.5 kg</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Zdraví a fitness, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ideal-weight", "chart": "pruh", "tests": [{"label": "Muž, 175 cm vysoký", "inputs": {"sex": "male", "height": "175"}, "expect": "56.7–76.3 kg"}, {"label": "Žena, 160 cm vysoká", "inputs": {"sex": "žena", "height": "160"}, "expect": "47.4–63.7 kg"}, {"label": "výška 100 cm", "inputs": {"sex": "male", "height": "100"}, "expect": "18.5–24.9 kg"}, {"label": "Prázdný vstup: políčko s výškou nevyplněno", "inputs": {"sex": "male", "height": ""}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Výška mimo rozsah: 300 cm", "inputs": {"sex": "male", "height": "300"}, "expect_state": "neplatný", "expect_text": "Výška musí být mezi 100 a 250 cm"}], "fields": ["sex", "výška"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "ideal-weight", "chart": "pruh", "tests": [{"label": "Muž, 175 cm vysoký", "inputs": {"sex": "male", "height": "175"}, "expect": "56.7–76.3 kg"}, {"label": "Žena, 160 cm vysoká", "inputs": {"sex": "female", "height": "160"}, "expect": "47.4–63.7 kg"}, {"label": "výška 100 cm", "inputs": {"sex": "male", "height": "100"}, "expect": "18.5–24.9 kg"}, {"label": "Prázdný vstup: políčko s výškou nevyplněno", "inputs": {"sex": "male", "height": ""}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Výška mimo rozsah: 300 cm", "inputs": {"sex": "male", "height": "300"}, "expect_state": "invalid", "expect_text": "Výška musí být mezi 100 a 250 cm"}], "fields": ["sex", "height"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

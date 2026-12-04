@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">0.99 m³</div>
-        <div class="result-sentence" id="sentence">Döşeme, fire dahil 0.99 m³ beton ister; bu 25 kg'lık 80 torbadır ve 2,376.00 kg ağırlığındadır.</div>
+        <div class="result-sentence" id="sentence">Döşeme ihtiyacı: 0.99 m³ beton (fire dahil), yani 80 25 kg'lik torba ve ağırlığı 2,376.00 kg.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: 5 metreküpten sipariş edilecek hacim">
+      <div class="bar" role="img" id="bar" aria-label="5 metreküp üzerinden sipariş edilecek hacmi gösteren çubuk">
         <div class="seg-a" style="width:19.8%"></div>
         <div class="seg-b"></div>
       </div>
@@ -151,7 +151,7 @@
           <tbody id="break-body">
             <tr><td>Firesiz hacim</td><td class="num">0.90 m³</td></tr>
             <tr><td>Fireli hacim (sonucunuz)</td><td class="num">0.99 m³</td></tr>
-            <tr><td>25 kg'lık torbalar gerekli</td><td class="num">80</td></tr>
+            <tr><td>25 kg torba gerekli</td><td class="num">80</td></tr>
             <tr><td>Betonun ağırlığı</td><td class="num">2,376.00 kg</td></tr>
           </tbody>
         </table>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Ev ve Kendin Yap merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "beton", "chart": "bar-table", "tests": [{"label": "3 m x 2 m, 0.15 m derinlik, %10 fire", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m x 1 m, 0.10 m derinlik, fire yok", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m x 4 m, 0.20 m derinlik, %5 fire", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "Boş girdi: uzunluk boş bırakıldı", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "%100'ün üzerinde fire", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "aralık", "expect_text": "Fire %0 ile %100 arasında olmalıdır."}], "fields": ["uzunluk", "genişlik", "derinlik", "fire"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "concrete", "chart": "bar-table", "tests": [{"label": "3 m x 2 m, 0.15 m derinlik, %10 fire", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m x 1 m, 0.10 m derinlik, fire yok", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m x 4 m, 0.20 m derinlik, %5 fire", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "Boş girdi: uzunluk boş bırakıldı", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "%100'ün üzerinde fire", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "Fire %0 ile %100 arasında olmalıdır."}], "fields": ["length", "width", "depth", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

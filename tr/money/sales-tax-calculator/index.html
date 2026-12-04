@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">108.00</div>
-        <div class="result-sentence" id="sentence">Ödenecek toplam 108.00'dir: 100.00 fiyat artı %8.00 ile 8.00 satış vergisi; kendi para biriminizde.</div>
+        <div class="result-sentence" id="sentence">Ödenecek toplam 108.00: fiyatı 100.00 artı satış vergisi: 8.00 8.00%; kendi para biriminizde.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: 108.00 toplamdan 8.00 satış vergisi">
+      <div class="bar" role="img" id="bar" aria-label="Satış vergisi gösteren çubuk 8.00 toplamdan 108.00">
         <div class="seg-a" style="width:7.41%"></div>
         <div class="seg-b"></div>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Para merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Satış vergisi: 100'de %8", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Satış vergisi: 250'de %20", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Vergi yok: 49.99'da %0", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Boş girdi: fiyat kutusu boş bırakıldı", "inputs": {"price": "", "rate": "8"}, "expect_state": "boş", "expect_text": "Eyalet: boş"}, {"label": "%100'ün üzerinde oran: 100'de %150", "inputs": {"price": "100", "rate": "150"}, "expect_state": "geçersiz", "expect_text": "%100'ün üzerinde oran, sonuç yok"}], "fields": ["fiyat", "oran"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Satış vergisi: 100'de %8", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Satış vergisi: 250'de %20", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Vergi yok: 49.99'da %0", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Boş girdi: fiyat kutusu boş bırakıldı", "inputs": {"price": "", "rate": "8"}, "expect_state": "empty", "expect_text": "Eyalet: boş"}, {"label": "%100'ün üzerinde oran: 100'de %150", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "%100'ün üzerinde oran, sonuç yok"}], "fields": ["price", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

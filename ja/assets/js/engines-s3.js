@@ -9,12 +9,12 @@ var business = businessDaysBetween(s, e);
 return { state: "ok", start: s, end: e, total: total,
 business: business, weekend: total - business };
 },
-format: function (r) { return r.business + (r.business === 1 ? " 営業日" : " 営業日"); },
+format: function (r) { return "営業日" + r.business + "日"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: " から " + fmtDate(r.start) + " へ " + fmtDate(r.end) + " あります " + r.total + " 日の合計、 " + r.weekend + " のうち週末の日があり、残りは " + r.business + " 営業日。"
+sentenceText: "から " + fmtDate(r.start) + " へ " + fmtDate(r.end) + " あります " + r.total + " 日の合計、 " + r.weekend + " のうち週末の日があり、残りは " + r.business + " 営業日。"
 });
 renderBar(ctx.bar, r.total > 0 ? r.business / r.total * 100 : 0);
 ctx.legendA.textContent = "営業日： " + r.business;
@@ -90,7 +90,7 @@ return { state: "ok", target: target, days: days, hours: hours,
 minutes: minutes, seconds: seconds, fromMidnight: fromMidnight };
 },
 format: function (r) {
-return r.days + " 日、 " + r.hours + " 時間、 " + r.minutes + " 分、 " + r.seconds + " 秒";
+return r.days + "日、" + r.hours + "時間、" + r.minutes + "分、" + r.seconds + "秒";
 },
 render: function (ctx, r) {
 setResult({
@@ -127,9 +127,9 @@ fixedPay: fPay, varPay: vPay,
 fixedTotal: fPay * months, varTotal: vPay * months };
 },
 format: function (r) {
-if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "両方のローンの合計は同じです。$" + fmtNum(r.fixedTotal, 2) + " の合計。";
-if (r.fixedTotal < r.varTotal) return "固定の方が安い額は$" + fmtNum(r.varTotal - r.fixedTotal, 2);
-return "変動の方が$ 安いです" + fmtNum(r.fixedTotal - r.varTotal, 2);
+if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "両方のローンの総額は同じです。$" + fmtNum(r.fixedTotal, 2) + "です。";
+if (r.fixedTotal < r.varTotal) return "固定金利のほうが$" + fmtNum(r.varTotal - r.fixedTotal, 2) + "安い";
+return "変動の方が$" + fmtNum(r.fixedTotal - r.varTotal, 2) + "安い";
 },
 render: function (ctx, r) {
 var cheaper = Math.min(r.fixedTotal, r.varTotal);
@@ -164,7 +164,7 @@ var total = v.salary + v.costs;
 return { state: "ok", salary: v.salary, costs: v.costs, hours: v.hours,
 total: total, rate: total / v.hours };
 },
-format: function (r) { return fmtMoney("USD", r.rate) + " 1時間あたり"; },
+format: function (r) { return "時給" + fmtMoney("USD", r.rate); },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -232,9 +232,9 @@ var bt = v.b_salary + v.b_bonus + v.b_benefits;
 return { state: "ok", aTotal: at, bTotal: bt, a: v, b: v };
 },
 format: function (r) {
-if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "両方のオファーは同じです。$" + fmtNum(r.aTotal, 2) + " 各。";
-if (r.aTotal > r.bTotal) return "オファーAの方が$ よいです" + fmtNum(r.aTotal - r.bTotal, 2);
-return "オファーBの方が$ よいです" + fmtNum(r.bTotal - r.aTotal, 2);
+if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "両方のオファーは同じです。各$" + fmtNum(r.aTotal, 2) + "です。";
+if (r.aTotal > r.bTotal) return "オファーAが$" + fmtNum(r.aTotal - r.bTotal, 2) + "だけ良い";
+return "オファーBが$" + fmtNum(r.bTotal - r.aTotal, 2) + "だけ良い";
 },
 render: function (ctx, r) {
 var better = Math.max(r.aTotal, r.bTotal);
@@ -363,12 +363,12 @@ return { state: "ok", area: v.area, coats: v.coats, coverage: v.coverage,
 litres: litres, perCoat: v.area / v.coverage,
 tins: Math.ceil(litres / 5 - 1e-9) };
 },
-format: function (r) { return fmtNum(r.litres, 2) + " リットル"; },
+format: function (r) { return fmtNum(r.litres, 2) + "リットル"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: " に対して " + fmtNum(r.area, 2) + " m²で " + fmtNum(r.coats, 2) + " 塗る回数が必要です " + fmtNum(r.litres, 2) + " リットルのペンキ、つまり " + r.tins + " 5リットル缶。"
+sentenceText: "に対して " + fmtNum(r.area, 2) + " m²で " + fmtNum(r.coats, 2) + " 塗る回数が必要です " + fmtNum(r.litres, 2) + " リットルのペンキ、つまり " + r.tins + " 5リットル缶。"
 });
 renderBar(ctx.bar, Math.min(100, r.litres / 20 * 100));
 ctx.legendA.textContent = "必要なペンキ： " + fmtNum(r.litres, 2) + " リットル";
@@ -427,13 +427,13 @@ if (/[0-9]/.test(pw)) { pool += 10; hasDigit = true; }
 if (/[^a-zA-Z0-9]/.test(pw)) { pool += 33; hasSymbol = true; }
 var entropy = pw.length * Math.log(pool) / Math.log(2);
 var bits = wholeHalfUp(entropy);
-var band = entropy < 28 ? "非常に弱い" : (entropy < 36 ? "Weak" : (entropy < 60 ? "Fair" : (entropy < 80 ? "Strong" : "非常に強い")));
+var band = entropy < 28 ? "非常に弱い" : (entropy < 36 ? "弱い" : (entropy < 60 ? "普通" : (entropy < 80 ? "強い" : "非常に強い")));
 var crackSec = Math.pow(2, entropy - 1) / 10000000000;
 return { state: "ok", length: pw.length, pool: pool, bits: bits, band: band,
 crackSec: crackSec, hasLower: hasLower, hasUpper: hasUpper,
 hasDigit: hasDigit, hasSymbol: hasSymbol };
 },
-format: function (r) { return r.band + " (" + r.bits + " ビット）"; },
+format: function (r) { return r.band + "（" + r.bits + "ビット）"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -441,7 +441,7 @@ valid: true, resultText: this.format(r),
 sentenceText: "このパスワードは " + r.band + " と " + r.bits + " ビットのエントロピーです。自分のブラウザでのみ確認され、どこにも送られませんでした。"
 });
 renderBar(ctx.bar, Math.min(100, r.bits / 128 * 100));
-ctx.legendA.textContent = "強さ： " + r.band + " (" + r.bits + " ビット）";
+ctx.legendA.textContent = "強さ： " + r.band + "（" + r.bits + "ビット）";
 ctx.legendB.textContent = "長さ： " + r.length + " 文字";
 ctx.bar.setAttribute("aria-label", "棒グラフ：128ビットのうちのエントロピー");
 renderTable(ctx.breakBody, [
@@ -506,12 +506,12 @@ var earned = v.allowance * v.worked / v.year_days;
 return { state: "ok", allowance: v.allowance, worked: v.worked,
 yearDays: v.year_days, earned: earned };
 },
-format: function (r) { return fmtNum(r.earned, 2) + " 日"; },
+format: function (r) { return fmtNum(r.earned, 2) + "日"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: " と " + fmtNum(r.worked, 2) + " の " + fmtNum(r.yearDays, 2) + " 営業日を消化し、得た日数は " + fmtNum(r.earned, 2) + " 日分の " + fmtNum(r.allowance, 2) + "日分の許容量。"
+sentenceText: "と " + fmtNum(r.worked, 2) + " の " + fmtNum(r.yearDays, 2) + " 営業日を消化し、得た日数は " + fmtNum(r.earned, 2) + " 日分の " + fmtNum(r.allowance, 2) + "日分の許容量。"
 });
 renderBar(ctx.bar, r.allowance > 0 ? r.earned / r.allowance * 100 : 0);
 ctx.legendA.textContent = "得た日数： " + fmtNum(r.earned, 2);
@@ -577,17 +577,17 @@ var uk = s - ukTax(s) - ukNI(s);
 var us = s - usTax(s) - usFica(s).total;
 var au = s - auTax(s) - auLevy(s);
 var ca = s - caTax(s) - caCpp(s).total - caEi(s);
-var rows = [["UK", "£", uk], ["USA", "$", us], ["Australia", "A$", au], ["Canada", "C$", ca]];
+var rows = [["イギリス", "£", uk], ["アメリカ", "$", us], ["オーストラリア", "A$", au], ["カナダ", "C$", ca]];
 var best = rows[0];
 for (var i = 1; i < rows.length; i++) if (rows[i][2] > best[2]) best = rows[i];
 return { state: "ok", salary: s, uk: uk, us: us, au: au, ca: ca, best: best };
 },
-format: function (r) { return r.best[0] + ": " + r.best[1] + fmtNum(r.best[2], 2); },
+format: function (r) { return r.best[0] + "：" + r.best[1] + fmtNum(r.best[2], 2); },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: " において " + fmtNum(r.salary, 2) + " 各通貨で、イギリスは£ " + fmtNum(r.uk, 2) + "、アメリカは$ " + fmtNum(r.us, 2) + "、オーストラリアはA$ " + fmtNum(r.au, 2) + " とカナダはC$ " + fmtNum(r.ca, 2) + "。これは目安にすぎず、専門的な助言ではありません。"
+sentenceText: "において " + fmtNum(r.salary, 2) + " 各通貨で、イギリスは£ " + fmtNum(r.uk, 2) + "、アメリカは$ " + fmtNum(r.us, 2) + "、オーストラリアはA$ " + fmtNum(r.au, 2) + " とカナダはC$ " + fmtNum(r.ca, 2) + "。これは目安にすぎず、専門的な助言ではありません。"
 });
 renderBar(ctx.bar, r.salary > 0 ? Math.min(100, r.best[2] / r.salary * 100) : 0);
 ctx.legendA.textContent = "最もよい手取り： " + r.best[0] + " " + r.best[1] + fmtNum(r.best[2], 2);
@@ -598,7 +598,7 @@ renderTable(ctx.breakBody, [
 ["アメリカの手取り", "$" + fmtNum(r.us, 2)],
 ["オーストラリアの手取り", "A$" + fmtNum(r.au, 2)],
 ["カナダの手取り", "C$" + fmtNum(r.ca, 2)],
-["最も高い手取り（あなたの結果）", r.best[0] + ": " + r.best[1] + fmtNum(r.best[2], 2)]
+["最も高い手取り（あなたの結果）", r.best[0] + "：" + r.best[1] + fmtNum(r.best[2], 2)]
 ]);
 }
 };
@@ -686,7 +686,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: " における " + fmtMoney("USD", r.price) + " 購入では " + r.name + " 基本の消費税は " + fmtMoney("USD", r.tax) + "、そのため合計は " + fmtMoney("USD", r.price + r.tax) + "。郡と市の税金がさらに加わる場合があります。"
+sentenceText: "における " + fmtMoney("USD", r.price) + " 購入では " + r.name + " 基本の消費税は " + fmtMoney("USD", r.tax) + "、そのため合計は " + fmtMoney("USD", r.price + r.tax) + "。郡と市の税金がさらに加わる場合があります。"
 });
 renderBar(ctx.bar, (r.price + r.tax) > 0 ? r.tax / (r.price + r.tax) * 100 : 0);
 ctx.legendA.textContent = "基本の消費税： " + fmtMoney("USD", r.tax);
@@ -717,8 +717,8 @@ loanSaved: loanSaved, savInt: savInt };
 },
 format: function (r) {
 if (Math.abs(r.loanSaved - r.savInt) < 0.005) return "両方の選択は同じです。$" + fmtNum(r.loanSaved, 2) + " どちらでも増えます。";
-if (r.loanSaved > r.savInt) return "ローンを支払う方が$ お得です" + fmtNum(r.loanSaved - r.savInt, 2);
-return "貯蓄が勝つ額は$" + fmtNum(r.savInt - r.loanSaved, 2);
+if (r.loanSaved > r.savInt) return "ローンを支払う方が$" + fmtNum(r.loanSaved - r.savInt, 2) + "お得";
+return "貯蓄の方が$" + fmtNum(r.savInt - r.loanSaved, 2) + "お得";
 },
 render: function (ctx, r) {
 var winner = Math.max(r.loanSaved, r.savInt);
@@ -726,7 +726,7 @@ var total = r.loanSaved + r.savInt;
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: " を超えて " + r.months + " か月間、ローンを支払うと節約できる額は " + fmtMoney("USD", r.loanSaved) + " の利息で、貯蓄が得る額は " + fmtMoney("USD", r.savInt) + " の利息。"
+sentenceText: "を超えて " + r.months + " か月間、ローンを支払うと節約できる額は " + fmtMoney("USD", r.loanSaved) + " の利息で、貯蓄が得る額は " + fmtMoney("USD", r.savInt) + " の利息。"
 });
 renderBar(ctx.bar, total > 0 ? winner / total * 100 : 0);
 ctx.legendA.textContent = "節約されるローンの利息： " + fmtMoney("USD", r.loanSaved);
@@ -818,7 +818,7 @@ var v = n.values;
 var kcal = wholeHalfUp(v.steps * 0.04 * v.weight / 70);
 return { state: "ok", steps: v.steps, weight: v.weight, kcal: kcal };
 },
-format: function (r) { return r.kcal + " カロリー"; },
+format: function (r) { return r.kcal + "カロリー"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -904,12 +904,12 @@ var tiles = Math.ceil(v.area / tileArea * (1 + v.waste / 100) - 1e-9);
 return { state: "ok", area: v.area, tileArea: tileArea, tiles: tiles,
 boxes: Math.ceil(tiles / 10 - 1e-9) };
 },
-format: function (r) { return r.tiles + " 枚のタイル"; },
+format: function (r) { return "タイル" + r.tiles + "枚"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: " に対して " + fmtNum(r.area, 2) + " m²が必要です " + r.tiles + " 枚のタイル、つまり " + r.boxes + " 1箱10枚。"
+sentenceText: "に対して " + fmtNum(r.area, 2) + " m²が必要です " + r.tiles + " 枚のタイル、つまり " + r.boxes + " 1箱10枚。"
 });
 renderBar(ctx.bar, Math.min(100, r.tiles / 500 * 100));
 ctx.legendA.textContent = "必要なタイル： " + r.tiles;
@@ -934,12 +934,12 @@ var litres = v.weight * 0.035 + v.activity * 0.4;
 return { state: "ok", weight: v.weight, activity: v.activity, litres: litres,
 base: v.weight * 0.035, extra: v.activity * 0.4 };
 },
-format: function (r) { return fmtNum(r.litres, 1) + " リットル"; },
+format: function (r) { return fmtNum(r.litres, 1) + "リットル"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: " で " + fmtNum(r.weight, 2) + " kgで " + fmtNum(r.activity, 2) + " 活動時間、目標は " + fmtNum(r.litres, 1) + " リットルの水を1日に飲んでください。これは一般的な目安にすぎず、医学的な助言ではありません。"
+sentenceText: "で " + fmtNum(r.weight, 2) + " kgで " + fmtNum(r.activity, 2) + " 活動時間、目標は " + fmtNum(r.litres, 1) + " リットルの水を1日に飲んでください。これは一般的な目安にすぎず、医学的な助言ではありません。"
 });
 renderBar(ctx.bar, Math.min(100, r.litres / 4 * 100));
 ctx.legendA.textContent = "1日の摂取量： " + fmtNum(r.litres, 1) + " リットル";
@@ -968,12 +968,12 @@ if (hol > business) return { state: "range", message: "祝日は、範囲内の�
 return { state: "ok", start: s, end: e, total: total, business: business,
 weekend: total - business, holidays: hol, working: business - hol };
 },
-format: function (r) { return r.working + (r.working === 1 ? " 営業日" : " 営業日"); },
+format: function (r) { return "稼働日" + r.working + "日"; },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: " から " + fmtDate(r.start) + " へ " + fmtDate(r.end) + " あります " + r.business + " " + pluralWord(r.business, "営業日", "営業日") + "、さらに " + r.holidays + " " + pluralWord(r.holidays, "祝日", "祝日") + " 差し引くと残りは " + r.working + " " + pluralWord(r.working, "稼働日", "稼働日") + "."
+sentenceText: "から " + fmtDate(r.start) + " へ " + fmtDate(r.end) + " あります " + r.business + " " + pluralWord(r.business, "営業日", "営業日") + "、さらに " + r.holidays + " " + pluralWord(r.holidays, "祝日", "祝日") + " 差し引くと残りは " + r.working + " " + pluralWord(r.working, "稼働日", "稼働日") + "."
 });
 renderBar(ctx.bar, r.business > 0 ? r.working / r.business * 100 : 0);
 ctx.legendA.textContent = "稼働日： " + r.working;
@@ -990,3 +990,90 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "犬の年齢（歳）", min: 0, allowZero: false, max: 30 }
+        ], "犬の年齢を年単位で入力すると、人間の年齢に換算した値がここに表示されます — ボタンを押す必要はありません。");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "対数式によると、" + fmtSci(r.age) + "歳の犬は、人間の年齢でおよそ" + fmtNum(r.log, 0) + "歳に相当します。サイズ表では" + fmtNum(r.table, 0) + "歳で、" + r.size + "の犬に相当します。昔の「7倍」ルールでは" + fmtNum(r.myth, 0) + "歳と言われます — しかしそれは迷信です。犬は最初の2年を速く駆け抜け、その後ははるかにゆっくりと年を取るためです。"
+          : "生後" + fmtSci(r.age) + "年の子犬は、サイズ表では人間の年齢でおよそ" + fmtNum(r.table, 0) + "歳に相当します（犬の生涯の最初の1年は、人間の約15年に相当します）。対数式は1歳以上の場合にのみ適用されます。昔の「7倍」ルールでは" + fmtNum(r.myth, 0) + " — しかしそれは迷信です。犬は幼い時期にはるかに速く成熟するためです。";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + "歳",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "人間の年齢：" + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "犬の年齢：" + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "" + fmtNum(r.value, 0) + "歳（人間換算）を100までの尺度で示すバー");
+        var rows = [
+          ["犬の年齢", fmtSci(r.age) + pluralWord(r.age, "歳", "歳")],
+          ["人間の年齢、対数式（あなたの結果）", r.log !== null ? fmtNum(r.log, 0) : "1歳から適用"],
+          ["人間の年齢、サイズ表 — 小型犬", fmtNum(r.small, 0)],
+          ["人間の年齢、サイズ表 — 中型犬", fmtNum(r.medium, 0)],
+          ["人間の年齢、サイズ表 — 大型犬", fmtNum(r.large, 0)],
+          ["昔の7年ルール（迷信）", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "上の日付を選ぶと、その夜の月の位相がここに表示されます — ボタンを押す必要はありません。" };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "その日付が読み取れませんでした。日付を選び直してください。" };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["新月", "三日月（満ちていく）", "上弦の月", "満月前の月", "満月", "満月過ぎの月", "下弦の月", "三日月（欠けていく）"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "" + fmtDateLong(r.date) + "の月は" + r.name + "で、月齢" + fmtNum(r.age, 1) + "日（29.53日の周期）で、照らされている割合は" + fmtNum(r.illum, 0) + "%です。次の新月は" + fmtDateLong(r.nextNew) + "、次の満月は" + fmtDateLong(r.nextFull) + "です。"
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "太陽に照らされている割合：" + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "月齢：" + fmtNum(r.age, 1) + "日";
+        ctx.bar.setAttribute("aria-label", "" + fmtNum(r.illum, 0) + "パーセント照らされた月を示すバー");
+        renderTable(ctx.breakBody, [
+          ["月の位相（あなたの結果）", r.name],
+          ["照らされている割合", fmtNum(r.illum, 1) + "%"],
+          ["月齢", fmtNum(r.age, 1) + "日"],
+          ["次の新月", fmtDateLong(r.nextNew)],
+          ["次の満月", fmtDateLong(r.nextFull)],
+          ["確認した日付", fmtDateLong(r.date)]
+        ]);
+      }
+    };
+

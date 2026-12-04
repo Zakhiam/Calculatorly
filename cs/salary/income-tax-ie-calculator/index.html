@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">€7,200.00</div>
-        <div class="result-sentence" id="sentence">Vaše daň z příjmu je €7,200.00 ročně z mzdy €50,000.00, spočítaná se standardními daňovými slevami. Univerzální sociální poplatek a PRSI nejsou zahrnuty.</div>
+        <div class="result-sentence" id="sentence">Vaše daň z příjmu je €7,200.00 ročně při platu ve výši €50,000.00, vypočteno se standardními daňovými zápočty. Univerzální sociální odvod a PRSI nejsou zahrnuty.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,20 +130,20 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující daň z příjmu €7,200.00 z platu €50,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující daň z příjmu €7,200.00 z platu €50,000.00">
         <div class="seg-a" style="width:14.4%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Daň z příjmu: €7,200.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Daňové slevy: €4,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Daňové zápočty: €4,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Hrubá mzda</td><td class="num">€50,000.00</td></tr>
-            <tr><td>Daňové slevy</td><td class="num">€4,000.00</td></tr>
+            <tr><td>Hrubý plat</td><td class="num">€50,000.00</td></tr>
+            <tr><td>Daňové zápočty</td><td class="num">€4,000.00</td></tr>
             <tr><td>Daň z příjmu (váš výsledek)</td><td class="num">€7,200.00</td></tr>
             <tr><td>Daň z příjmu měsíčně</td><td class="num">€600.00</td></tr>
             <tr><td>Efektivní daňová sazba</td><td class="num">14.40%</td></tr>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Mzda a daně, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-ie", "chart": "bar-table", "tests": [{"label": "Daň z příjmu: €50,000 v roce 2026", "inputs": {"salary": "50000"}, "expect": "€7,200.00"}, {"label": "Daň z příjmu: €35,000 v roce 2026", "inputs": {"salary": "35000"}, "expect": "€3,000.00"}, {"label": "Daň z příjmu: €120,000 v roce 2026", "inputs": {"salary": "120000"}, "expect": "€35,200.00"}, {"label": "Prázdný vstup: políčko se mzdou nevyplněno", "inputs": {"salary": ""}, "expect_state": "prázdné", "expect_text": "Stát: prázdný"}, {"label": "Velmi velká hodnota: €999,999,999,999 v 2026", "inputs": {"salary": "999999999999"}, "expect": "€399,999,987,199.60"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-ie", "chart": "bar-table", "tests": [{"label": "Daň z příjmu: €50,000 v roce 2026", "inputs": {"salary": "50000"}, "expect": "€7,200.00"}, {"label": "Daň z příjmu: €35,000 v roce 2026", "inputs": {"salary": "35000"}, "expect": "€3,000.00"}, {"label": "Daň z příjmu: €120,000 v roce 2026", "inputs": {"salary": "120000"}, "expect": "€35,200.00"}, {"label": "Prázdný vstup: políčko se mzdou nevyplněno", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Stát: prázdný"}, {"label": "Velmi velká hodnota: €999,999,999,999 v 2026", "inputs": {"salary": "999999999999"}, "expect": "€399,999,987,199.60"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

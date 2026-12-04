@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">8.8963%</div>
-        <div class="result-sentence" id="sentence">キャッシュフロー-1,000.00、300.00、400.00、500.00は、年8.8963%の内部収益率を与えます。</div>
+        <div class="result-sentence" id="sentence">キャッシュフロー -1,000.00, 300.00, 400.00, 500.00 内部収益率は 8.8963% 年間。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -126,21 +126,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：100%のうち収益率">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：収益率（100%のうち）">
         <div class="seg-a" style="width:8.9%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">内部収益率：8.8963%</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">純利益：$200.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">内部収益率： 8.8963%</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">純利益： $200.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
             <tr><td>キャッシュフロー</td><td class="num">-1,000.00, 300.00, 400.00, 500.00</td></tr>
-            <tr><td>入金</td><td class="num">$1,200.00</td></tr>
-            <tr><td>出金</td><td class="num">$1,000.00</td></tr>
+            <tr><td>入ってくるお金</td><td class="num">$1,200.00</td></tr>
+            <tr><td>出ていくお金</td><td class="num">$1,000.00</td></tr>
             <tr><td>純利益</td><td class="num">$200.00</td></tr>
             <tr><td>内部収益率</td><td class="num">8.8963%</td></tr>
           </tbody>
@@ -223,7 +223,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> お金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "irr", "chart": "irr", "tests": [{"label": "$100.00を投資し、1年後に$110.00を受け取る", "inputs": {"flows": "-100, 110"}, "expect": "10.0000%"}, {"label": "$100.00を投資し、$60.00と$60.00を受け取る", "inputs": {"flows": "-100, 60, 60"}, "expect": "13.0662%"}, {"label": "$1,000.00を投資し、$300.00、$400.00、$500.00を受け取る", "inputs": {"flows": "-1000, 300, 400, 500"}, "expect": "8.8963%"}, {"label": "$5,000.00を投資し、$1,500.00、$2,000.00、$2,500.00、$1,000.00を受け取る", "inputs": {"flows": "-5000, 1500, 2000, 2500, 1000"}, "expect": "15.3221%"}, {"label": "符号の変化なし：すべてのフローがプラスなので、IRRは存在しません", "inputs": {"flows": "100, 110"}, "expect_state": "エラー", "expect_text": "分かりやすいメッセージ：内部収益率が存在しません"}], "fields": ["フロー"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "irr", "chart": "irr", "tests": [{"label": "$100.00を投資し、1年後に$110.00を受け取る", "inputs": {"flows": "-100, 110"}, "expect": "10.0000%"}, {"label": "$100.00を投資し、$60.00と$60.00を受け取る", "inputs": {"flows": "-100, 60, 60"}, "expect": "13.0662%"}, {"label": "$1,000.00を投資し、$300.00、$400.00、$500.00を受け取る", "inputs": {"flows": "-1000, 300, 400, 500"}, "expect": "8.8963%"}, {"label": "$5,000.00を投資し、$1,500.00、$2,000.00、$2,500.00、$1,000.00を受け取る", "inputs": {"flows": "-5000, 1500, 2000, 2500, 1000"}, "expect": "15.3221%"}, {"label": "符号の変化なし：すべてのフローがプラスなので、IRRは存在しません", "inputs": {"flows": "100, 110"}, "expect_state": "error", "expect_text": "分かりやすいメッセージ：内部収益率が存在しません"}], "fields": ["flows"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

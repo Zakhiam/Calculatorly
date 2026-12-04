@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">$13,846.15</div>
-        <div class="result-sentence" id="sentence">Weekloon $1,153.85 gedurende 12.00 weken tegen 100.00% geeft $13,846.15 voor het verlof.</div>
+        <div class="result-sentence" id="sentence">Weekloon $1,153.85 voor 12.00 weken tegen 100.00% geeft $13,846.15 voor het verlof.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,12 +133,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk met daarop de verlofuitkering uit het jaarsalaris">
+      <div class="bar" role="img" id="bar" aria-label="Balk met het verlofloon van het jaarsalaris">
         <div class="seg-a" style="width:23.08%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Verlofbetaling: $13,846.15</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Verlofloon: $13,846.15</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Jaarsalaris: $60,000.00</span></span>
       </div>
       <div class="table-scroll">
@@ -148,8 +148,8 @@
             <tr><td>Jaarsalaris</td><td class="num">$60,000.00</td></tr>
             <tr><td>Weekloon</td><td class="num">$1,153.85</td></tr>
             <tr><td>Weken verlof</td><td class="num">12.00</td></tr>
-            <tr><td>Uitbetalingspercentage</td><td class="num">100.00%</td></tr>
-            <tr><td>Totale verlofbetaling (uw resultaat)</td><td class="num">$13,846.15</td></tr>
+            <tr><td>Loonpercentage</td><td class="num">100.00%</td></tr>
+            <tr><td>Totaal verlofloon (uw resultaat)</td><td class="num">$13,846.15</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Salaris en Belastingen, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "bar-tafel", "tests": [{"label": "$60,000 salaris, 12 weken tegen 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "$52,000 salaris, 10 weken tegen 50%", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "$78,000 salaris, 26 weken tegen 80%", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "Lege invoer: weken leeg gelaten", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Uitbetalingspercentage boven 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "bereik", "expect_text": "Het uitbetalingspercentage kan niet meer dan 100% zijn."}], "fields": ["salaris", "weeks", "pay_rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "bar-tafel", "tests": [{"label": "$60,000 salaris, 12 weken tegen 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "$52,000 salaris, 10 weken tegen 50%", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "$78,000 salaris, 26 weken tegen 80%", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "Lege invoer: weken leeg gelaten", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Uitbetalingspercentage boven 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "range", "expect_text": "Het uitbetalingspercentage kan niet meer dan 100% zijn."}], "fields": ["salary", "weeks", "pay_rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

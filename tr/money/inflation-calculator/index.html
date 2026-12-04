@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">$134.39</div>
-        <div class="result-sentence" id="sentence">10 yıl öncesinden yılda %3.00 ile $100.00 bugün $134.39 — $34.39 artış (%34.39).</div>
+        <div class="result-sentence" id="sentence">$100.00 10 yıl önce, 3.00% yılda $134.39 today — a rise of $34.39 (34.39%).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: $134.39 bugünkü tutardan $100.00 geçmiş tutar">
+      <div class="bar" role="img" id="bar" aria-label="Geçmiş tutarı gösteren çubuk $100.00 bugünkü tutardan $134.39">
         <div class="seg-a" style="width:74.41%"></div>
         <div class="seg-b"></div>
       </div>
@@ -147,10 +147,10 @@
           <tbody id="break-body">
             <tr><td>Geçen yıldaki tutar</td><td class="num">$100.00</td></tr>
             <tr><td>Bugünkü parayla tutar (sonucunuz)</td><td class="num">$134.39</td></tr>
-            <tr><td>Dolar cinsinden yükseliş</td><td class="num">$34.39</td></tr>
-            <tr><td>Yüzde olarak yükseliş</td><td class="num">34.39%</td></tr>
-            <tr><td>Yılda %2 ile aynı tutar</td><td class="num">$121.90</td></tr>
-            <tr><td>Yılda %5 ile aynı tutar</td><td class="num">$162.89</td></tr>
+            <tr><td>Dolar olarak artış</td><td class="num">$34.39</td></tr>
+            <tr><td>Yüzde olarak artış</td><td class="num">34.39%</td></tr>
+            <tr><td>Aynı tutar, yılda %2</td><td class="num">$121.90</td></tr>
+            <tr><td>Aynı tutar, yılda %5</td><td class="num">$162.89</td></tr>
           </tbody>
         </table>
       </div>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Para merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "enflasyon", "chart": "çubuk", "tests": [{"label": "10 yıl öncesinden yılda %3 ile $100", "inputs": {"amount": "100", "years": "10", "rate": "3"}, "expect": "$134.39"}, {"label": "20 yıl öncesinden yılda %2 ile $1,000", "inputs": {"amount": "1000", "years": "20", "rate": "2"}, "expect": "$1,485.95"}, {"label": "5 yıl öncesinden yılda %5 ile $50", "inputs": {"amount": "50", "years": "5", "rate": "5"}, "expect": "$63.81"}, {"label": "Boş girdi: tutar kutusu boş bırakıldı", "inputs": {"amount": "", "years": "10", "rate": "3"}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük tutar: 10 yıl öncesinden %3 ile $999,999,999,999", "inputs": {"amount": "999999999999", "years": "10", "rate": "3"}, "expect": "$1,343,916,379,342.78"}], "fields": ["tutar", "yıl", "oran"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "inflation", "chart": "çubuk", "tests": [{"label": "10 yıl öncesinden yılda %3 ile $100", "inputs": {"amount": "100", "years": "10", "rate": "3"}, "expect": "$134.39"}, {"label": "20 yıl öncesinden yılda %2 ile $1,000", "inputs": {"amount": "1000", "years": "20", "rate": "2"}, "expect": "$1,485.95"}, {"label": "5 yıl öncesinden yılda %5 ile $50", "inputs": {"amount": "50", "years": "5", "rate": "5"}, "expect": "$63.81"}, {"label": "Boş girdi: tutar kutusu boş bırakıldı", "inputs": {"amount": "", "years": "10", "rate": "3"}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük tutar: 10 yıl öncesinden %3 ile $999,999,999,999", "inputs": {"amount": "999999999999", "years": "10", "rate": "3"}, "expect": "$1,343,916,379,342.78"}], "fields": ["amount", "years", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

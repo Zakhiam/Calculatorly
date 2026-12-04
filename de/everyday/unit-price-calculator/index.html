@@ -96,7 +96,7 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
-        <div class="result" id="result">Packung B ist das bessere Angebot</div>
+        <div class="result" id="result">Packung B ist der bessere Wert</div>
         <div class="result-sentence" id="sentence">Packung A: $0.0060 pro Einheit. Packung B: $0.0050 pro Einheit. Packung B spart $0.0010 pro Einheit.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt den günstigeren Stückpreis im Vergleich zum teuersten">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt den günstigeren Stückpreis gegenüber dem teuersten">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
@@ -149,10 +149,10 @@
         <table>
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Stückpreis von Packung A</td><td class="num">$0.0060 pro Einheit</td></tr>
-            <tr><td>Stückpreis von Packung B</td><td class="num">$0.0050 pro Einheit</td></tr>
-            <tr><td>Unterschied pro Einheit</td><td class="num">$0.0010</td></tr>
-            <tr><td>Besseres Preis-Leistungs-Verhältnis (Ihr Ergebnis)</td><td class="num">Packung B ist das bessere Angebot</td></tr>
+            <tr><td>Packung A Stückpreis</td><td class="num">$0.0060 pro Einheit</td></tr>
+            <tr><td>Packung B Stückpreis</td><td class="num">$0.0050 pro Einheit</td></tr>
+            <tr><td>Differenz pro Einheit</td><td class="num">$0.0010</td></tr>
+            <tr><td>Besserer Wert (Ihr Ergebnis)</td><td class="num">Packung B ist der bessere Wert</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Alltag“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "Balken", "tests": [{"label": "Packung A $3.00 für 500, Packung B $5.00 für 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Packung B ist das bessere Angebot"}, {"label": "Packung A $1.00 für 100, Packung B $3.00 für 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Packung A ist das bessere Angebot"}, {"label": "Packungsgröße null: Größe von Packung A ist 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "null", "expect_text": "Eine Packungsgröße kann nicht null sein"}, {"label": "Leere Eingabe: Preis von Packung A leer gelassen", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr große Packungen: $999,999,999,999 für 1,000,000 vs. $5 für 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Packung B ist das bessere Angebot"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "Balken", "tests": [{"label": "Packung A $3.00 für 500, Packung B $5.00 für 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Packung B ist der bessere Wert"}, {"label": "Packung A $1.00 für 100, Packung B $3.00 für 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Packung A ist der bessere Wert"}, {"label": "Packungsgröße null: Größe von Packung A ist 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "Eine Packungsgröße kann nicht null sein"}, {"label": "Leere Eingabe: Preis von Packung A leer gelassen", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr große Packungen: $999,999,999,999 für 1,000,000 vs. $5 für 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Packung B ist der bessere Wert"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

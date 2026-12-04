@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">Rörlig är billigare med $25,196.07</div>
-        <div class="result-sentence" id="sentence">Fasta kostnader $500,249.23 totalt och rörliga kostnader $475,053.16 totalt över 300 månader, om den rörliga räntan aldrig rör sig.</div>
+        <div class="result-sentence" id="sentence">Fasta kostnader $500,249.23 totalt och rörliga kostnader $475,053.16 totalt över 300 månader, om den rörliga satsen aldrig rör sig.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -152,7 +152,7 @@
             <tr><td>Fast månadsbetalning</td><td class="num">$1,667.50</td></tr>
             <tr><td>Rörlig månadsbetalning</td><td class="num">$1,583.51</td></tr>
             <tr><td>Fast totalkostnad</td><td class="num">$500,249.23</td></tr>
-            <tr><td>Rörlig total kostnad</td><td class="num">$475,053.16</td></tr>
+            <tr><td>Rörlig totalkostnad</td><td class="num">$475,053.16</td></tr>
             <tr><td>Skillnad (ditt resultat)</td><td class="num">$25,196.07</td></tr>
           </tbody>
         </table>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i pengahubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, fast 4.5 %, rörlig 4 %, 25 år", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Rörlig är billigare med $25,196.07"}, {"label": "$200,000, fast 3 %, rörlig 5 %, 20 år", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "Fast är billigare med $50,571.91"}, {"label": "Samma sats båda vägarna: $100,000 till 4 %, 10 år", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "Båda lånen kostar lika mycket: $121,494.17 totalt."}, {"label": "Tom inmatning: lånet lämnas tomt", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stort värde: lån på $999,999,999,999", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Rörlig är billigare med $83,986,912,992.59"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fixed-vs-variable-mortgage", "chart": "bar-table", "tests": [{"label": "$300,000, fast 4.5 %, rörlig 4 %, 25 år", "inputs": {"loan": "300000", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Rörlig är billigare med $25,196.07"}, {"label": "$200,000, fast 3 %, rörlig 5 %, 20 år", "inputs": {"loan": "200000", "fixed_rate": "3", "variable_rate": "5", "term": "20"}, "expect": "Fast är billigare med $50,571.91"}, {"label": "Samma sats båda vägarna: $100,000 till 4 %, 10 år", "inputs": {"loan": "100000", "fixed_rate": "4", "variable_rate": "4", "term": "10"}, "expect": "Båda lånen kostar lika mycket: $121,494.17 totalt."}, {"label": "Tom inmatning: lånet lämnas tomt", "inputs": {"loan": "", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect_state": "empty", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stort värde: lån på $999,999,999,999", "inputs": {"loan": "999999999999", "fixed_rate": "4.5", "variable_rate": "4", "term": "25"}, "expect": "Rörlig är billigare med $83,986,912,992.59"}], "fields": ["loan", "fixed_rate", "variable_rate", "term"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

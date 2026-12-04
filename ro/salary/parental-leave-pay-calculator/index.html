@@ -148,7 +148,7 @@
             <tr><td>Salariul anual</td><td class="num">$60,000.00</td></tr>
             <tr><td>Plata săptămânală</td><td class="num">$1,153.85</td></tr>
             <tr><td>Săptămâni de concediu</td><td class="num">12.00</td></tr>
-            <tr><td>Rata de plată</td><td class="num">100.00%</td></tr>
+            <tr><td>Tariful de plată</td><td class="num">100.00%</td></tr>
             <tr><td>Plata totală a concediului (rezultatul tău)</td><td class="num">$13,846.15</td></tr>
           </tbody>
         </table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Salariu și impozite, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "bar-table", "tests": [{"label": "Salariu $60,000, 12 săptămâni la 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "Salariu $52,000, 10 săptămâni la 50%", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "Salariu $78,000, 26 de săptămâni la 80%", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "Intrare goală: săptămânile lăsate goale", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "gol", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Rata de plată peste 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "interval", "expect_text": "Rata de plată nu poate fi mai mare de 100%."}], "fields": ["salariu", "weeks", "pay_rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "parental-leave-pay", "chart": "bar-table", "tests": [{"label": "Salariu $60,000, 12 săptămâni la 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "100"}, "expect": "$13,846.15"}, {"label": "Salariu $52,000, 10 săptămâni la 50%", "inputs": {"salary": "52000", "weeks": "10", "pay_rate": "50"}, "expect": "$5,000.00"}, {"label": "Salariu $78,000, 26 de săptămâni la 80%", "inputs": {"salary": "78000", "weeks": "26", "pay_rate": "80"}, "expect": "$31,200.00"}, {"label": "Intrare goală: săptămânile lăsate goale", "inputs": {"salary": "60000", "weeks": "", "pay_rate": "100"}, "expect_state": "empty", "expect_text": "Mesaj prompt, fără rezultat, fără NaN"}, {"label": "Rata de plată peste 100%", "inputs": {"salary": "60000", "weeks": "12", "pay_rate": "150"}, "expect_state": "range", "expect_text": "Rata de plată nu poate fi mai mare de 100%."}], "fields": ["salary", "weeks", "pay_rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

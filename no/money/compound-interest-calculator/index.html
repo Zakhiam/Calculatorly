@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">1,647.01</div>
-        <div class="result-sentence" id="sentence">1,000.00 vokser til 1,647.01 på 10 år til 5.00 % i året, sammensatt 12 ganger i året, i din egen valuta.</div>
+        <div class="result-sentence" id="sentence">1,000.00 vokser til 1,647.01 inn 10 år kl 5.00% i året, med rentes rente 12 ganger i året, i din egen valuta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,12 +137,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser renter opptjent 647.01 ut av den fremtidige verdien 1,647.01">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser opptjent renter 647.01 ut av den fremtidige verdien 1,647.01">
         <div class="seg-a" style="width:39.28%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Renter opptjent: 647.01</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Opptjente renter: 647.01</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Startbeløp: 1,000.00</span></span>
       </div>
       <div class="table-scroll">
@@ -194,6 +194,9 @@
         <li><a href="/no/money/simple-interest-calculator/">Enkel rentekalkulator<span class="d">Regn ut enkel rente på en sum over tid.</span><span class="u mono">calculatorly.online/money/simple-interest-calculator/</span></a></li>
         <li><a href="/no/money/savings-goal-calculator/">Sparemålskalkulator<span class="d">Finn ut hvor mye du skal spare hver måned for å nå et mål.</span><span class="u mono">calculatorly.online/money/savings-goal-calculator/</span></a></li>
         <li><a href="/no/money/retirement-calculator/">Pensjonskalkulator<span class="d">Finn ut hvor mye pensjonssparingen din kan være verdt.</span><span class="u mono">calculatorly.online/money/retirement-calculator/</span></a></li>
+<li><a href="/no/money/iul-compound-interest-calculator/">IUL Rentes Rente-kalkulator<span class="d">Illustrer indekskreditering med et tak, et gulv og en deltakelsesgrad.</span><span class="u mono">calculatorly.online/money/iul-compound-interest-calculator/</span></a></li>
+        <li><a href="/no/money/reverse-compound-interest-calculator/">Omvendt Rentes Rente-kalkulator<span class="d">Løs for startbeløpet, renten eller tiden et mål trenger.</span><span class="u mono">calculatorly.online/money/reverse-compound-interest-calculator/</span></a></li>
+        <li><a href="/no/money/compound-interest-with-withdrawals-calculator/">Rentes Rente-kalkulator med Uttak<span class="d">Vekst mens du tar ut penger hver periode.</span><span class="u mono">calculatorly.online/money/compound-interest-with-withdrawals-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -234,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Money-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "renters rente", "chart": "bar-bord", "tests": [{"label": "1,000 på 5 % i 10 år, sammensatt månedlig", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "5,000 på 4 % i 20 år, sammensatt en gang i året", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Null rente: 2,000 på 0 % for 5 års opphold 2,000", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Tom inntasting: startbeløpsboksen er tom", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "tømme", "expect_text": "Tilstand: tom"}, {"label": "Veldig stor verdi: 999,999,999,999 på 5 % i 10 år, månedlig", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["rektor", "sats", "år", "ganger"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-bord", "tests": [{"label": "1,000 på 5 % i 10 år, sammensatt månedlig", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "5,000 på 4 % i 20 år, sammensatt en gang i året", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Null rente: 2,000 på 0 % for 5 års opphold 2,000", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Tom inntasting: startbeløpsboksen er tom", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "empty", "expect_text": "Tilstand: tom"}, {"label": "Veldig stor verdi: 999,999,999,999 på 5 % i 10 år, månedlig", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["principal", "rate", "years", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

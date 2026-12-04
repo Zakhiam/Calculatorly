@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ellenőrizve ✓</div>
         <div class="result-label">Eredmény</div>
         <div class="result" id="result">147 csempe</div>
-        <div class="result-sentence" id="sentence">12.00 m² esetén 147 csempére van szüksége, ami 15 doboz 10-esével.</div>
+        <div class="result-sentence" id="sentence">Esetén: 12.00 m² szükséges 147 csempe, ami 15 doboz 10-es kiszerelésben.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,23 +137,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Az Ön eredménye, lerajzolva</h2>
       <p>Ez a sáv és táblázat a fent beírt számokból készül. Változtasson meg egy számot, és velük együtt változnak.</p>
-      <div class="bar" role="img" id="bar" aria-label="Sáv: a szükséges csempék az 500 csempéből">
+      <div class="bar" role="img" id="bar" aria-label="Sáv, amely a szükséges csempéket mutatja 500 csempéhez képest">
         <div class="seg-a" style="width:29.4%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Szükséges csempék: 147</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">10-es dobozok: 15</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">10-es doboz: 15</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Az összeg része</th><th scope="col" class="num">Érték</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Padló területe</td><td class="num">12.00 m²</td></tr>
+            <tr><td>Alapterület</td><td class="num">12.00 m²</td></tr>
             <tr><td>Egy csempe területe</td><td class="num">0.0900 m²</td></tr>
             <tr><td>Csempék hulladék nélkül</td><td class="num">134</td></tr>
             <tr><td>Szükséges csempék (az Ön eredménye)</td><td class="num">147</td></tr>
-            <tr><td>10-es dobozok szükségesek</td><td class="num">15</td></tr>
+            <tr><td>10-es doboz szükséges</td><td class="num">15</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Terv ehhez az eszközhöz:</strong> csak egy oldal, az Otthon és Barkácsolás központban, a megosztott sablonból építve, könyvtárak és szerver nélkül. A szervert igénylő biztonsági tételek (bejelentkezés, adatbázis, jelszószabályok) N/A — ez egy statikus oldal bejelentkezés és tárolt adatok nélkül.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tile", "chart": "bar-table", "tests": [{"label": "12 m², 0.3 m × 0.3 m csempék, 10% hulladék", "inputs": {"area": "12", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect": "147 csempe"}, {"label": "10 m², 0.5 m × 0.5 m csempék, hulladék nélkül", "inputs": {"area": "10", "tile_length": "0.5", "tile_width": "0.5", "waste": "0"}, "expect": "40 csempe"}, {"label": "20 m², 0.6 m × 0.3 m csempék, 5% hulladék", "inputs": {"area": "20", "tile_length": "0.6", "tile_width": "0.3", "waste": "5"}, "expect": "117 csempe"}, {"label": "Üres bevitel: terület üresen maradt", "inputs": {"area": "", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nulla csempehossz", "inputs": {"area": "12", "tile_length": "0", "tile_width": "0.3", "waste": "10"}, "expect_state": "nulla", "expect_text": "Nullával nem lehet osztani."}], "fields": ["terület", "tile_length", "tile_width", "waste"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tile", "chart": "bar-table", "tests": [{"label": "12 m², 0.3 m × 0.3 m csempék, 10% hulladék", "inputs": {"area": "12", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect": "147 csempe"}, {"label": "10 m², 0.5 m × 0.5 m csempék, hulladék nélkül", "inputs": {"area": "10", "tile_length": "0.5", "tile_width": "0.5", "waste": "0"}, "expect": "40 csempe"}, {"label": "20 m², 0.6 m × 0.3 m csempék, 5% hulladék", "inputs": {"area": "20", "tile_length": "0.6", "tile_width": "0.3", "waste": "5"}, "expect": "117 csempe"}, {"label": "Üres bevitel: terület üresen maradt", "inputs": {"area": "", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nulla csempehossz", "inputs": {"area": "12", "tile_length": "0", "tile_width": "0.3", "waste": "10"}, "expect_state": "zero", "expect_text": "Nullával nem lehet osztani."}], "fields": ["area", "tile_length", "tile_width", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

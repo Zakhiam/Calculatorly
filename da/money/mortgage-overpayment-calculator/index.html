@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">$25,381.91</div>
-        <div class="result-sentence" id="sentence">At betale $100.00 ekstra om måneden sparer $25,381.91 i renter og afslutter lånet 35 måneder tidligere.</div>
+        <div class="result-sentence" id="sentence">Betaler $100.00 ekstra om måneden sparer $25,381.91 i renter og afslutter lånet 35 måneder tidligere.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -155,7 +155,7 @@
             <tr><td>Måneder med ekstra betalinger</td><td class="num">265</td></tr>
             <tr><td>Renter med ekstra betalinger</td><td class="num">$163,060.62</td></tr>
             <tr><td>Sparede renter (dit resultat)</td><td class="num">$25,381.91</td></tr>
-            <tr><td>Sparede måneder</td><td class="num">35</td></tr>
+            <tr><td>Måneder sparet</td><td class="num">35</td></tr>
           </tbody>
         </table>
       </div>
@@ -237,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Penge-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "mortgage-overpayment", "chart": "bar-table", "tests": [{"label": "$250,000 til 5 %, 25 år, $100 ekstra", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "$250,000 til 5 %, 25 år, $500 ekstra", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000 til 5 %, 25 år, ingen ekstra betaling", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "Tomt input: ekstra betaling efterladt tom", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget stor værdi: $999,999,999,999 lån", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["lån", "sats", "løbetid", "ekstra"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "mortgage-overpayment", "chart": "bar-table", "tests": [{"label": "$250,000 til 5 %, 25 år, $100 ekstra", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "100"}, "expect": "$25,381.91"}, {"label": "$250,000 til 5 %, 25 år, $500 ekstra", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "500"}, "expect": "$81,204.16"}, {"label": "$250,000 til 5 %, 25 år, ingen ekstra betaling", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": "0"}, "expect": "$0.00"}, {"label": "Tomt input: ekstra betaling efterladt tom", "inputs": {"loan": "250000", "rate": "5", "term": "25", "extra": ""}, "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget stor værdi: $999,999,999,999 lån", "inputs": {"loan": "999999999999", "rate": "5", "term": "25", "extra": "100"}, "expect": "$29,550.97"}], "fields": ["loan", "rate", "term", "extra"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

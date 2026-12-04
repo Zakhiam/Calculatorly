@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ellenőrizve ✓</div>
         <div class="result-label">Eredmény</div>
         <div class="result" id="result">8 óra 15 perc</div>
-        <div class="result-sentence" id="sentence">A 09:30 és 17:45 közötti idő 8 óra 15 perc. A 09:30 plusz 2 óra 30 perc az 12:00.</div>
+        <div class="result-sentence" id="sentence">A köztük lévő idő: 09:30 és 17:45 8 óra 15 perc. 09:30 plusz 2 óra 30 perc 12:00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,19 +141,19 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Az Ön eredménye, lerajzolva</h2>
       <p>Ez a sáv és táblázat a fent beírt számokból készül. Változtasson meg egy számot, és velük együtt változnak.</p>
-      <div class="bar" role="img" id="bar" aria-label="Sáv: 8 óra 15 perc egy teljes napból">
+      <div class="bar" role="img" id="bar" aria-label="Sáv, amely mutatja: 8 óra 15 perc egy teljes napból">
         <div class="seg-a" style="width:34.38%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">A két idő közötti idő: 8 óra 15 perc</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">A két időpont közötti idő: 8 óra 15 perc</span></span>
         <span><span class="swatch b"></span><span id="legend-b">09:30 plusz 2 óra 30 perc: 12:00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Az összeg része</th><th scope="col" class="num">Érték</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>A két idő közötti idő (az Ön eredménye)</td><td class="num">8 óra 15 perc</td></tr>
+            <tr><td>A két időpont közötti idő (az Ön eredménye)</td><td class="num">8 óra 15 perc</td></tr>
             <tr><td>09:30 plusz 2 óra 30 perc</td><td class="num">12:00</td></tr>
             <tr><td>09:30 mínusz 2 óra 30 perc</td><td class="num">07:00</td></tr>
           </tbody>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Terv ehhez az eszközhöz:</strong> csak egy oldal, a Dátum és Idő központban, a megosztott sablonból építve, könyvtárak és szerver nélkül. A szervert igénylő biztonsági tételek (bejelentkezés, adatbázis, jelszószabályok) N/A — ez egy statikus oldal bejelentkezés és tárolt adatok nélkül.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "Idő 09:30 és 17:45 között", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "összeadás"}, "expect": "8 óra 15 perc"}, {"label": "Éjszakai műszak: 22:00 és 06:30 közötti idő", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "összeadás"}, "expect": "8 óra 30 perc"}, {"label": "Ugyanaz az idő kétszer: 12:00-tól 12:00-ig", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 óra 0 perc"}, {"label": "Üres bevitel: a kezdő idő mező üresen maradt", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "összeadás"}, "expect_state": "empty", "expect_text": "Állam: üres"}, {"label": "Tartományon kívül: 75 perc hozzáadása", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "összeadás"}, "expect_state": "invalid", "expect_text": "59 fölötti percek, nincs eredmény"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "Idő 09:30 és 17:45 között", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect": "8 óra 15 perc"}, {"label": "Éjszakai műszak: 22:00 és 06:30 közötti idő", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "add"}, "expect": "8 óra 30 perc"}, {"label": "Ugyanaz az idő kétszer: 12:00-tól 12:00-ig", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 óra 0 perc"}, {"label": "Üres bevitel: a kezdő idő mező üresen maradt", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect_state": "empty", "expect_text": "Állam: üres"}, {"label": "Tartományon kívül: 75 perc hozzáadása", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "add"}, "expect_state": "invalid", "expect_text": "59 fölötti percek, nincs eredmény"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

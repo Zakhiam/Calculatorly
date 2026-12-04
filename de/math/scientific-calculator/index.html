@@ -117,7 +117,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">14</div>
-        <div class="result-sentence" id="sentence">2+3*4 = 14. Winkel sind in Grad angegeben, und die Antwort wird kaufmännisch auf 10 Dezimalstellen gerundet.</div>
+        <div class="result-sentence" id="sentence">2+3*4 = 14. Winkel sind in Grad, und die Antwort wird kaufmännisch auf 10 Dezimalstellen gerundet.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -169,7 +169,7 @@
         <table>
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Summe</td><td class="num">2+3*4</td></tr>
+            <tr><td>Sum</td><td class="num">2+3*4</td></tr>
             <tr><td>Antwort (Ihr Ergebnis)</td><td class="num">14</td></tr>
             <tr><td>Antwort auf 2 Dezimalstellen</td><td class="num">14.00</td></tr>
           </tbody>
@@ -253,7 +253,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Mathe“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "scientific", "chart": "bar-table", "tests": [{"label": "2+3*4 (Multiplikation vor Addition)", "inputs": {"expr": "2+3*4"}, "expect": "14"}, {"label": "sqrt(16)+2^3", "inputs": {"expr": "sqrt(16)+2^3"}, "expect": "12"}, {"label": "sin(30) in Grad", "inputs": {"expr": "sin(30)"}, "expect": "0.5"}, {"label": "Leere Eingabe: das Summen-Feld leer gelassen", "inputs": {"expr": ""}, "expect_state": "leer", "expect_text": "Bundesstaat: leer"}, {"label": "Unlesbare Summe: 2++", "inputs": {"expr": "2++"}, "expect_state": "invalid", "expect_text": "Summe kann nicht gelesen werden, kein Ergebnis"}], "fields": ["expr"], "keypad": true}</script>
+    <script type="application/json" id="tool-config">{"tool": "scientific", "chart": "bar-table", "tests": [{"label": "2+3*4 (Multiplikation vor Addition)", "inputs": {"expr": "2+3*4"}, "expect": "14"}, {"label": "sqrt(16)+2^3", "inputs": {"expr": "sqrt(16)+2^3"}, "expect": "12"}, {"label": "sin(30) in Grad", "inputs": {"expr": "sin(30)"}, "expect": "0.5"}, {"label": "Leere Eingabe: das Summen-Feld leer gelassen", "inputs": {"expr": ""}, "expect_state": "empty", "expect_text": "Bundesstaat: leer"}, {"label": "Unlesbare Summe: 2++", "inputs": {"expr": "2++"}, "expect_state": "invalid", "expect_text": "Summe kann nicht gelesen werden, kein Ergebnis"}], "fields": ["expr"], "keypad": true}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

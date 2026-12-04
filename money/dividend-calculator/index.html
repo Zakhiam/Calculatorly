@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Dividend Calculator | Calculatorly</title>
+<meta name="description" content="Work out how dividend shares could grow with dividends reinvested — formula, worked example and breakdown. Free, no sign-up, answers as you type." />
+<link rel="canonical" href="https://calculatorly.online/money/dividend-calculator/" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Dividend Calculator","url":"https://calculatorly.online/money/dividend-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"Calculatorly","url":"https://calculatorly.online/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Money","item":"https://calculatorly.online/money/"},{"@type":"ListItem","position":3,"name":"Dividend Calculator","item":"https://calculatorly.online/money/dividend-calculator/"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is dividend reinvestment?","acceptedAnswer":{"@type":"Answer","text":"It means each dividend is used to buy more shares instead of being taken as cash. Those extra shares then pay dividends of their own, so the income grows faster each year. Brokers often call this a DRIP, a dividend reinvestment plan."}},{"@type":"Question","name":"What does yield on cost mean?","acceptedAnswer":{"@type":"Answer","text":"Yield on cost is the dividend in the final year divided by what you paid at the start. If you paid 5,000 and the final-year dividend is 284.66, the yield on cost is 5.69% — it shows how the income has grown compared with your original money, not with today's price."}},{"@type":"Question","name":"Are the dividends and prices guaranteed?","acceptedAnswer":{"@type":"Answer","text":"No. Companies can cut or stop dividends, and share prices move both ways. The growth rates here are your own assumptions typed into the boxes — the result is a projection, not a promise."}},{"@type":"Question","name":"Is tax taken off the dividends here?","acceptedAnswer":{"@type":"Answer","text":"Only if you type a dividend tax rate. The tax is taken off each year's dividend before it is reinvested or counted, and the table shows dividends after that tax. Leave the rate at 0 to see the figures before tax."}},{"@type":"Question","name":"What if I take the dividends as cash instead?","acceptedAnswer":{"@type":"Answer","text":"Pick \u201CTake as cash\u201D. Your share count then stays the same every year, the end value is just those shares at the final price, and the table still adds up the dividends you collected along the way."}},{"@type":"Question","name":"How are the answers rounded?","acceptedAnswer":{"@type":"Answer","text":"Every result on this page uses one rounding rule: half-up to 2 decimal places. The same rule is used in the answer, the bar and the table, so the figures always agree."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"How to use the Dividend Calculator","step":[{"@type":"HowToStep","position":1,"text":"Type the number of shares, the share price and the yearly dividend per share, then the growth rates and the number of years. There is no Calculate button — the end value appears as you type."},{"@type":"HowToStep","position":2,"text":"Read the end portfolio value in the result line, rounded half-up to 2 decimal places."},{"@type":"HowToStep","position":3,"text":"Check the bar and table under the result (Part 5 below) to see the total dividends, the shares at the end and the yield on cost."}]}
+</script>
+</head>
+<body class="hub-money">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Calculator<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Every calculator, worked out in full.</div>
+  </header>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://calculatorly.online/">Home</a></li>
+        <li><a href="https://calculatorly.online/money/">Money</a></li>
+        <li aria-current="page">Dividend Calculator</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Hub: Money</span>
+    
+    <h1>Dividend Calculator</h1>
+
+    <section class="tool" aria-label="Dividend Calculator tool">
+      <p class="tool-q">What could my dividend shares be worth if I reinvest the dividends?</p>
+      <div class="fields">
+      <div class="field">
+        <label for="in-shares">Number of shares</label>
+        <input id="in-shares" type="number" inputmode="decimal" step="any" value="100" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="in-price">Share price</label>
+        <input id="in-price" type="number" inputmode="decimal" step="any" value="50" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="in-div">Yearly dividend per share</label>
+        <input id="in-div" type="number" inputmode="decimal" step="any" value="2" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="in-divgrowth">Dividend growth a year (%)</label>
+        <input id="in-divgrowth" type="number" inputmode="decimal" step="any" value="0" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="in-pricegrowth">Share price growth a year (%)</label>
+        <input id="in-pricegrowth" type="number" inputmode="decimal" step="any" value="0" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="in-years">Years</label>
+        <input id="in-years" type="number" inputmode="decimal" step="any" value="10" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="in-reinvest">What happens to the dividends</label>
+        <select id="in-reinvest"><option value="reinvest" selected>Reinvest dividends</option><option value="cash">Take as cash</option></select>
+      </div>
+      <div class="field">
+        <label for="in-tax">Dividend tax (%)</label>
+        <input id="in-tax" type="number" inputmode="decimal" step="any" value="0" autocomplete="off" />
+      </div>
+      </div>
+
+      <div class="result-wrap" aria-live="polite">
+        <div class="stamp" id="stamp" aria-hidden="true" hidden>Checked ✓</div>
+        <div class="result-label">Result</div>
+        <div class="result" id="result">7,401.22</div>
+        <div class="result-sentence" id="sentence">100.00 shares bought for 5,000.00 could be worth 7,401.22 in 10 years, paying 2,401.22 in dividends after tax along the way, in your own currency. Dividends and prices are your own assumptions, not a promise.</div>
+        <p class="msg" id="msg" hidden></p>
+      </div>
+      <ol class="howto">
+        <li><strong>Type the number of shares, the share price and the yearly dividend per share, then the growth rates and the number of years. There is no Calculate button — the end value appears as you type.</strong></li>
+        <li><strong>Read the end portfolio value in the result line, rounded half-up to 2 decimal places.</strong></li>
+        <li><strong>Check the bar and table under the result (Part 5 below) to see the total dividends, the shares at the end and the yield on cost.</strong></li>
+      </ol>
+      <p class="limit-note"><strong>Limit:</strong> Numbers up to 1,000,000,000,000 and up to 50 whole years; empty or over-limit input shows a clear message. <strong>Rounding:</strong> every result uses one named default — Half-up to 2 decimal places — in the answer, the bar and the table. The Checked stamp appears on the result box only while a valid result is showing.</p>
+    </section>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">2</span>Quick answer</h2>
+      <p id="quick-answer">When dividends are reinvested, each year's dividend buys more shares, and those shares pay dividends too — so both the share count and the income grow. For example, 100 shares at 50.00 paying 2.00 a share, with no growth at all, become 148.02 shares worth 7,401.22 in 10 years, and the dividends along the way add up to 2,401.22. Type your own shares, price and dividend above and this calculator projects the end value, the total dividends and the yield on cost.</p>
+    </section>
+
+    <section class="part" aria-labelledby="formulaH">
+      <h2 id="formulaH"><span class="no">3</span>The formula</h2>
+      <p>There is no single closed formula, because each year's dividend depends on the shares bought with the year before's dividend. The calculator works year by year, the way a real account grows:</p>
+      <div class="formula-box">
+        <strong>Dividend projection — in words: each year, multiply the shares by the dividend per share, take off the tax, use what is left to buy more shares at that year's price, then grow the dividend and the price for the next year.</strong>
+        <span class="sym">each year: dividend = shares × dividend per share; new shares = dividend after tax ÷ share price</span>
+        <span class="sym">end value = shares at the end × share price at the end</span>
+      </div>
+      <p class="small">Formula source: the standard year-by-year dividend reinvestment method used by DRIP calculators. The dividend, the growth rates and the price are typed by you — this site does not fetch live share prices or dividends. This is an estimate only, not professional advice.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">4</span>Worked example: 100 shares at 50.00, dividend 2.00, 10 years</h2>
+      <ol class="steps">
+        <li>Start with the figures: 100 shares at 50.00 each is 5,000.00, the dividend is 2.00 per share, growth is 0% for both the dividend and the price, 10 years, dividends reinvested, no tax.</li>
+        <li>Year 1: the dividend is 100 × 2.00 = 200.00, which buys 200.00 ÷ 50.00 = 4 more shares, so you hold 104 shares.</li>
+        <li>Each year the share count grows by 4% the same way, so after 10 years you hold 100 × 1.04^10 = 148.02 shares.</li>
+        <li class="ans">Answer: the end value is 148.02 × 50.00 = 7,401.22, and the dividends paid over the 10 years add up to 2,401.22.</li>
+      </ol>
+      <p class="small">Try it in the tool above: type 100, 50 and 2 with 0% growth, 10 years and “Reinvest dividends” picked, and the result line shows 7,401.22.</p>
+    </section>
+
+    <section class="part" aria-labelledby="chartH">
+      <h2 id="chartH"><span class="no">5</span>Your result, drawn</h2>
+      <p>This bar and table are drawn from the numbers you typed above. Change a number and they change with it.</p>
+      <div class="bar" role="img" id="bar" aria-label="Bar showing growth in value 2,401.22 out of the end value 7,401.22">
+        <div class="seg-a" style="width:32.44%"></div>
+        <div class="seg-b"></div>
+      </div>
+      <div class="bar-legend">
+        <span><span class="swatch a"></span><span id="legend-a">Growth in value: 2,401.22</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Starting value: 5,000.00</span></span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Part of your sum</th><th scope="col" class="num">Value</th></tr></thead>
+          <tbody id="break-body">
+            <tr><td>Starting value (100.00 shares at 50.00)</td><td class="num">5,000.00</td></tr>
+            <tr><td>Total dividends received (after tax)</td><td class="num">2,401.22</td></tr>
+            <tr><td>Shares at the end</td><td class="num">148.02</td></tr>
+            <tr><td>Share price at the end</td><td class="num">50.00</td></tr>
+            <tr><td>End portfolio value (your result)</td><td class="num">7,401.22</td></tr>
+            <tr><td>Dividend income in the final year (before tax)</td><td class="num">284.66</td></tr>
+            <tr><td>Yield on cost (final-year dividend ÷ starting value)</td><td class="num">5.69%</td></tr>
+            <tr><td>Year 1 dividend (after tax)</td><td class="num">200.00</td></tr>
+            <tr><td>Year 2 dividend (after tax)</td><td class="num">208.00</td></tr>
+            <tr><td>Year 3 dividend (after tax)</td><td class="num">216.32</td></tr>
+            <tr><td>Year 4 dividend (after tax)</td><td class="num">224.97</td></tr>
+            <tr><td>Year 5 dividend (after tax)</td><td class="num">233.97</td></tr>
+            <tr><td>Year 6 dividend (after tax)</td><td class="num">243.33</td></tr>
+            <tr><td>Year 7 dividend (after tax)</td><td class="num">253.06</td></tr>
+            <tr><td>Year 8 dividend (after tax)</td><td class="num">263.19</td></tr>
+            <tr><td>Year 9 dividend (after tax)</td><td class="num">273.71</td></tr>
+            <tr><td>Year 10 dividend (after tax)</td><td class="num">284.66</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Questions about dividend growth</h2>
+      <details>
+        <summary>What is dividend reinvestment?</summary>
+        <p>It means each dividend is used to buy more shares instead of being taken as cash. Those extra shares then pay dividends of their own, so the income grows faster each year. Brokers often call this a DRIP, a dividend reinvestment plan.</p>
+      </details>
+      <details>
+        <summary>What does yield on cost mean?</summary>
+        <p>Yield on cost is the dividend in the final year divided by what you paid at the start. If you paid 5,000 and the final-year dividend is 284.66, the yield on cost is 5.69% — it shows how the income has grown compared with your original money, not with today's price.</p>
+      </details>
+      <details>
+        <summary>Are the dividends and prices guaranteed?</summary>
+        <p>No. Companies can cut or stop dividends, and share prices move both ways. The growth rates here are your own assumptions typed into the boxes — the result is a projection, not a promise.</p>
+      </details>
+      <details>
+        <summary>Is tax taken off the dividends here?</summary>
+        <p>Only if you type a dividend tax rate. The tax is taken off each year's dividend before it is reinvested or counted, and the table shows dividends after that tax. Leave the rate at 0 to see the figures before tax.</p>
+      </details>
+      <details>
+        <summary>What if I take the dividends as cash instead?</summary>
+        <p>Pick “Take as cash”. Your share count then stays the same every year, the end value is just those shares at the final price, and the table still adds up the dividends you collected along the way.</p>
+      </details>
+      <details>
+        <summary>How are the answers rounded?</summary>
+        <p>Every result on this page uses one rounding rule: half-up to 2 decimal places. The same rule is used in the answer, the bar and the table, so the figures always agree.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="relatedH">
+      <h2 id="relatedH"><span class="no">7</span>Related tools</h2>
+      <p class="small">More tools that go with this one — each with its own page, one job per page:</p>
+      <ul class="related">
+        <li><a href="../../guides/dividend-guide/">Learn how: Dividend Guide: Yield, Reinvestment and Income<span class="d">Learn what dividends are, how yield and reinvestment work, and how dividend income is taxed.</span><span class="u mono">calculatorly.online/guides/dividend-guide/</span></a></li>
+        <li><a href="https://calculatorly.online/money/dividend-yield-calculator/">Dividend Yield Calculator<span class="d">Dividend yield from the yearly dividend per share and the price.</span><span class="u mono">calculatorly.online/money/dividend-yield-calculator/</span></a></li>
+        <li><a href="https://calculatorly.online/money/dividend-tax-calculator/">Dividend Tax Calculator<span class="d">Federal dividend tax for the US and Canada, with the Canadian credit.</span><span class="u mono">calculatorly.online/money/dividend-tax-calculator/</span></a></li>
+        <li><a href="https://calculatorly.online/money/retirement-calculator/">Retirement Calculator<span class="d">Work out how much your retirement savings could be worth.</span><span class="u mono">calculatorly.online/money/retirement-calculator/</span></a></li>
+      </ul>
+    </section>
+
+    <section class="part" aria-labelledby="testsH">
+      <h2 id="testsH">Known-answer test cases — run live on this page</h2>
+      <p>Each test below is worked out by the same code as the calculator above, the moment this page loads, and marked Pass or Fail against its known answer. If a row ever shows Fail, the page is not finished.</p>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">Test</th><th scope="col">Expected answer</th><th scope="col">Calculator gave</th><th scope="col">Result</th></tr></thead>
+          <tbody id="test-body">
+            <tr><td class="num" data-label="#">1</td><td data-label="Test">100 shares at 50.00, dividend 2.00, no growth, 10 years, reinvested</td><td class="num" data-label="Expected answer">7,401.22</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">2</td><td data-label="Test">Same shares, dividends taken as cash for 10 years</td><td class="num" data-label="Expected answer">5,000.00</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">3</td><td data-label="Test">Same shares, reinvested, with 15% dividend tax</td><td class="num" data-label="Expected answer">6,985.14</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">4</td><td data-label="Test">200 shares at 25.00, dividend 1.00 growing 5% a year, price growing 3% a year, 5 years</td><td class="num" data-label="Expected answer">7,106.01</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">5</td><td data-label="Test">Empty input: the shares box left blank</td><td class="num" data-label="Expected answer">State: empty</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px" id="test-summary">Tests are running…</p>
+    </section>
+
+    <section class="part" aria-labelledby="verdictH">
+      <h2 id="verdictH">Build record — verdict for this tool</h2>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">Tool</th><th scope="col">Verdict</th><th scope="col">Input → Output</th><th scope="col">Library / method</th><th scope="col">Limit or note shown on the page</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="num" data-label="#">1</td>
+              <td data-label="Tool">Dividend Calculator</td>
+              <td data-label="Verdict"><strong>Browser-real</strong></td>
+              <td data-label="Input → Output">Shares + a price + a dividend per share + growth rates + years -&gt; the end portfolio value, total dividends and yield on cost</td>
+              <td data-label="Library / method">No library. Plain JavaScript year-by-year loop in the browser</td>
+              <td data-label="Limit or note shown on the page">Numbers up to 1,000,000,000,000 and up to 50 whole years; empty or over-limit input shows a clear message.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px"><strong>Plan for this tool:</strong> one page only, in the Money hub, built from the shared template with no libraries and no server. Security items that need a server (login, database, password rules) are N/A — this is a static page with no login and no stored data.</p>
+    </section>
+    <script type="application/json" id="tool-config">{"tool": "dividend", "chart": "bar-table", "tests": [{"label": "100 shares at 50.00, dividend 2.00, no growth, 10 years, reinvested", "inputs": {"shares": "100", "price": "50", "div": "2", "divgrowth": "0", "pricegrowth": "0", "years": "10", "reinvest": "reinvest", "tax": "0"}, "expect": "7,401.22"}, {"label": "Same shares, dividends taken as cash for 10 years", "inputs": {"shares": "100", "price": "50", "div": "2", "divgrowth": "0", "pricegrowth": "0", "years": "10", "reinvest": "cash", "tax": "0"}, "expect": "5,000.00"}, {"label": "Same shares, reinvested, with 15% dividend tax", "inputs": {"shares": "100", "price": "50", "div": "2", "divgrowth": "0", "pricegrowth": "0", "years": "10", "reinvest": "reinvest", "tax": "15"}, "expect": "6,985.14"}, {"label": "200 shares at 25.00, dividend 1.00 growing 5% a year, price growing 3% a year, 5 years", "inputs": {"shares": "200", "price": "25", "div": "1", "divgrowth": "5", "pricegrowth": "3", "years": "5", "reinvest": "reinvest", "tax": "0"}, "expect": "7,106.01"}, {"label": "Empty input: the shares box left blank", "inputs": {"shares": "", "price": "50", "div": "2", "divgrowth": "0", "pricegrowth": "0", "years": "10", "reinvest": "reinvest", "tax": "0"}, "expect_state": "empty", "expect_text": "State: empty"}], "fields": ["shares", "price", "div", "divgrowth", "pricegrowth", "years", "reinvest", "tax"]}</script>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Footer">
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../terms/">Terms</a>
+      <a href="../../disclaimer/">Disclaimer</a>
+    </nav>
+    <span>Calculatorly — free calculators, no sign-up. The domain calculatorly.online is bought; hosting is separate.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+<script src="../../assets/js/calculatorly.js"></script>
+<script src="../../assets/js/engines-s1.js"></script>
+</body>
+</html>

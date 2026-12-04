@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">Gasolina: $1,000.00 al año, eléctrico: $450.00 al año</div>
-        <div class="result-sentence" id="sentence">La electricidad cuesta $550.00 menos al año. La gasolina es $0.10 por milla; la electricidad es $0.05 por milla.</div>
+        <div class="result-sentence" id="sentence">Costes eléctricos $550.00 menos al año. La gasolina es $0.10 por milla; la electricidad es $0.05 por milla.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -147,14 +147,14 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Gasolina: $1,000.00 al año</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Eléctrico: $450.00 al año</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Electricidad: $450.00 al año</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte de tu suma</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Coste de gasolina al año</td><td class="num">$1,000.00</td></tr>
-            <tr><td>Coste eléctrico al año</td><td class="num">$450.00</td></tr>
+            <tr><td>Coste de gasolina por año</td><td class="num">$1,000.00</td></tr>
+            <tr><td>Coste eléctrico por año</td><td class="num">$450.00</td></tr>
             <tr><td>Diferencia por año</td><td class="num">$550.00</td></tr>
             <tr><td>Coste de gasolina por milla</td><td class="num">$0.10</td></tr>
             <tr><td>Coste eléctrico por milla</td><td class="num">$0.05</td></tr>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de dinero, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fuel-vs-ev", "chart": "barra", "tests": [{"label": "10,000 millas, 35 mpg a $3.50, eléctrico 0.30 kWh/milla a $0.15", "inputs": {"miles": "10000", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "Gasolina: $1,000.00 al año, eléctrico: $450.00 al año"}, {"label": "12,000 millas, 25 mpg a $4.00, eléctrico 0.35 kWh/milla a $0.20", "inputs": {"miles": "12000", "mpg": "25", "fuel_price": "4", "kwh_per_mile": "0.35", "elec_price": "0.2"}, "expect": "Gasolina: $1,920.00 al año, eléctrico: $840.00 al año"}, {"label": "8,000 millas, 50 mpg a $3.00, eléctrico 0.40 kWh/milla a $0.30", "inputs": {"miles": "8000", "mpg": "50", "fuel_price": "3", "kwh_per_mile": "0.4", "elec_price": "0.3"}, "expect": "Gasolina: $480.00 al año, eléctrico: $960.00 al año"}, {"label": "Entrada vacía: la casilla de millas en blanco", "inputs": {"miles": "", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect_state": "vacío", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Millas muy grandes: 1,000,000,000 millas al año", "inputs": {"miles": "1000000000", "mpg": "30", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "Gasolina: $116,666,666.67 al año, eléctrico: $45,000,000.00 al año"}], "fields": ["miles", "mpg", "fuel_price", "kwh_per_mile", "elec_price"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fuel-vs-ev", "chart": "barra", "tests": [{"label": "10,000 millas, 35 mpg a $3.50, eléctrico 0.30 kWh/milla a $0.15", "inputs": {"miles": "10000", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "Gasolina: $1,000.00 al año, eléctrico: $450.00 al año"}, {"label": "12,000 millas, 25 mpg a $4.00, eléctrico 0.35 kWh/milla a $0.20", "inputs": {"miles": "12000", "mpg": "25", "fuel_price": "4", "kwh_per_mile": "0.35", "elec_price": "0.2"}, "expect": "Gasolina: $1,920.00 al año, eléctrico: $840.00 al año"}, {"label": "8,000 millas, 50 mpg a $3.00, eléctrico 0.40 kWh/milla a $0.30", "inputs": {"miles": "8000", "mpg": "50", "fuel_price": "3", "kwh_per_mile": "0.4", "elec_price": "0.3"}, "expect": "Gasolina: $480.00 al año, eléctrico: $960.00 al año"}, {"label": "Entrada vacía: la casilla de millas en blanco", "inputs": {"miles": "", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect_state": "empty", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Millas muy grandes: 1,000,000,000 millas al año", "inputs": {"miles": "1000000000", "mpg": "30", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "Gasolina: $116,666,666.67 al año, eléctrico: $45,000,000.00 al año"}], "fields": ["miles", "mpg", "fuel_price", "kwh_per_mile", "elec_price"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

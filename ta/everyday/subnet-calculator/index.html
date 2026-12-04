@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>சரிபார்க்கப்பட்டது ✓</div>
         <div class="result-label">முடிவு</div>
         <div class="result" id="result">192.168.1.0/24</div>
-        <div class="result-sentence" id="sentence">நெட்வொர்க் 192.168.1.0, ஒளிபரப்பு 192.168.1.255, 254 பயன்படுத்தக்கூடிய ஹோஸ்டுகள்.</div>
+        <div class="result-sentence" id="sentence">வலையமைப்பு 192.168.1.0, ஒளிபரப்பு 192.168.1.255, 254 பயன்படுத்தக்கூடிய ஹோஸ்டுகள்.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,16 +134,16 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">நெட்வொர்க்: 192.168.1.0</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">வலையமைப்பு: 192.168.1.0</span></span>
         <span><span class="swatch b"></span><span id="legend-b">ஒளிபரப்பு: 192.168.1.255</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">உங்கள் கணக்கின் பகுதி</th><th scope="col" class="num">மதிப்பு</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>கொடுக்கப்பட்ட முகவரி</td><td class="num">192.168.1.10</td></tr>
+            <tr><td>முகவரி கொடுக்கப்பட்டது</td><td class="num">192.168.1.10</td></tr>
             <tr><td>சப்நெட் மாஸ்க்</td><td class="num">255.255.255.0</td></tr>
-            <tr><td>நெட்வொர்க் முகவரி (உங்கள் முடிவு)</td><td class="num">192.168.1.0/24</td></tr>
+            <tr><td>வலையமைப்பு முகவரி (உங்கள் முடிவு)</td><td class="num">192.168.1.0/24</td></tr>
             <tr><td>ஒளிபரப்பு முகவரி</td><td class="num">192.168.1.255</td></tr>
             <tr><td>முதல் பயன்படுத்தக்கூடிய ஹோஸ்ட்</td><td class="num">192.168.1.1</td></tr>
             <tr><td>கடைசி பயன்படுத்தக்கூடிய ஹோஸ்ட்</td><td class="num">192.168.1.254</td></tr>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>இந்த கருவிக்கான திட்டம்:</strong> ஒரு பக்கம் மட்டும், அன்றாட மையத்தில், நூலகங்கள் இல்லாமல் மற்றும் சேவையகம் இல்லாமல் பகிரப்பட்ட வார்ப்புருவிலிருந்து கட்டப்பட்டது. சேவையகம் தேவைப்படும் பாதுகாப்பு உருப்படிகள் (உள்நுழைவு, தரவுத்தளம், கடவுச்சொல் விதிகள்) N/A — இது உள்நுழைவு இல்லாத மற்றும் சேமிக்கப்பட்ட தரவு இல்லாத நிலையான பக்கம்.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "subnet", "chart": "bar-table", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "காலி உள்ளீடு: முகவரி காலியாக விடப்பட்டது", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "காலி", "expect_text": "தூண்டுதல் செய்தி, முடிவு இல்லை, NaN இல்லை"}, {"label": "செல்லுபடியாகாத முகவரி: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "தவறானது", "expect_text": "அது செல்லுபடியாகும் IPv4 முகவரி அல்ல."}], "fields": ["ip", "prefix"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "subnet", "chart": "bar-table", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "காலி உள்ளீடு: முகவரி காலியாக விடப்பட்டது", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "empty", "expect_text": "தூண்டுதல் செய்தி, முடிவு இல்லை, NaN இல்லை"}, {"label": "செல்லுபடியாகாத முகவரி: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "invalid", "expect_text": "அது செல்லுபடியாகும் IPv4 முகவரி அல்ல."}], "fields": ["ip", "prefix"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

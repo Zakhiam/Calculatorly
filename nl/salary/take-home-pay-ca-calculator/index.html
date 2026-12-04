@@ -130,23 +130,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk met het nettosalaris C$56,677.45 van het salaris C$70,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Balk met nettoloon C$56,677.45 van het salaris C$70,000.00">
         <div class="seg-a" style="width:80.97%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Nettoloon: C$56,677.45</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Federale belasting, CPP en EI van start gegaan: C$13,322.55</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Federale belasting, CPP en EI eraf: C$13,322.55</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Bruto salaris</td><td class="num">C$70,000.00</td></tr>
+            <tr><td>Brutosalaris</td><td class="num">C$70,000.00</td></tr>
             <tr><td>Federale inkomstenbelasting</td><td class="num">−C$8,242.73</td></tr>
             <tr><td>CPP</td><td class="num">−C$3,956.75</td></tr>
             <tr><td>CPP2 (tweede aanvullende bijdrage)</td><td class="num">−C$0.00</td></tr>
-            <tr><td>Arbeidsverzekering (EI)</td><td class="num">−C$1,123.07</td></tr>
+            <tr><td>Werkloosheidsverzekering (EI)</td><td class="num">−C$1,123.07</td></tr>
             <tr><td>Nettoloon per jaar (uw resultaat)</td><td class="num">C$56,677.45</td></tr>
             <tr><td>Nettoloon per maand</td><td class="num">C$4,723.12</td></tr>
           </tbody>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Salaris en Belastingen, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "take-home-pay-ca", "chart": "bar-tafel", "tests": [{"label": "Nettoloon: C$70,000 in 2026", "inputs": {"salary": "70000"}, "expect": "C$56,677.45"}, {"label": "Nettoloon: C$40,000 in 2026", "inputs": {"salary": "40000"}, "expect": "C$33,879.53"}, {"label": "Nettoloon: C$150,000 in 2026 (CPP en EI op hun maximum)", "inputs": {"salary": "150000"}, "expect": "C$117,775.23"}, {"label": "Lege invoer: het salarisvak is leeg gelaten", "inputs": {"salary": ""}, "expect_state": "leeg", "expect_text": "Staat: leeg"}, {"label": "Zeer grote waarde: C$999,999,999,999 in 2026", "inputs": {"salary": "999999999999"}, "expect": "C$670,000,022,329.82"}], "fields": ["salaris"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-ca", "chart": "bar-tafel", "tests": [{"label": "Nettoloon: C$70,000 in 2026", "inputs": {"salary": "70000"}, "expect": "C$56,677.45"}, {"label": "Nettoloon: C$40,000 in 2026", "inputs": {"salary": "40000"}, "expect": "C$33,879.53"}, {"label": "Nettoloon: C$150,000 in 2026 (CPP en EI op hun maximum)", "inputs": {"salary": "150000"}, "expect": "C$117,775.23"}, {"label": "Lege invoer: het salarisvak is leeg gelaten", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Staat: leeg"}, {"label": "Zeer grote waarde: C$999,999,999,999 in 2026", "inputs": {"salary": "999999999999"}, "expect": "C$670,000,022,329.82"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

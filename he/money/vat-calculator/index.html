@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">120.00</div>
-        <div class="result-sentence" id="sentence">המחיר עם מע״מ הוא 120.00: מע״מ של 20.00 בשיעור 20.00% על 100.00.</div>
+        <div class="result-sentence" id="sentence">המחיר עם מע״מ הוא 120.00: מע״מ של 20.00 ב-20.00% על 100.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,21 +133,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג מע&amp;quot;מ 20.00 מתוך המחיר ברוטו 120.00">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג מע״מ 20.00 מתוך המחיר ברוטו 120.00">
         <div class="seg-a" style="width:16.67%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">מע״מ: 20.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">מחיר נקי: 100.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">מחיר נטו: 100.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>מחיר נטו (ללא מע"מ)</td><td class="num">100.00</td></tr>
+            <tr><td>מחיר נטו (ללא מע״מ)</td><td class="num">100.00</td></tr>
             <tr><td>מע״מ ב-20.00%</td><td class="num">20.00</td></tr>
-            <tr><td>מחיר ברוטו (עם מע"מ)</td><td class="num">120.00</td></tr>
+            <tr><td>מחיר ברוטו (עם מע״מ)</td><td class="num">120.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, ב-Money hub, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "בר-שולחן", "tests": [{"label": "הוסף 20% מע\"מ ל-100", "inputs": {"price": "100", "rate": "20", "mode": "להוסיף"}, "expect": "120.00"}, {"label": "קח 20% מע\"מ מתוך 120", "inputs": {"price": "120", "rate": "20", "mode": "להסיר"}, "expect": "100.00"}, {"label": "הוסף 5% מע\"מ ל-50", "inputs": {"price": "50", "rate": "5", "mode": "להוסיף"}, "expect": "52.50"}, {"label": "קלט ריק: תיבת המחיר נותרה ריקה", "inputs": {"price": "", "rate": "20", "mode": "להוסיף"}, "expect_state": "ריק", "expect_text": "מצב: ריק"}, {"label": "ערך גדול מאוד: הוסיפו 20% מע״מ ל-999,999,999,999", "inputs": {"price": "999999999999", "rate": "20", "mode": "להוסיף"}, "expect": "1,199,999,999,998.80"}], "fields": ["מחיר", "קצב", "מצב"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "בר-שולחן", "tests": [{"label": "הוסף 20% מע\"מ ל-100", "inputs": {"price": "100", "rate": "20", "mode": "add"}, "expect": "120.00"}, {"label": "קח 20% מע\"מ מתוך 120", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "הוסף 5% מע\"מ ל-50", "inputs": {"price": "50", "rate": "5", "mode": "add"}, "expect": "52.50"}, {"label": "קלט ריק: תיבת המחיר נותרה ריקה", "inputs": {"price": "", "rate": "20", "mode": "add"}, "expect_state": "empty", "expect_text": "מצב: ריק"}, {"label": "ערך גדול מאוד: הוסיפו 20% מע״מ ל-999,999,999,999", "inputs": {"price": "999999999999", "rate": "20", "mode": "add"}, "expect": "1,199,999,999,998.80"}], "fields": ["price", "rate", "mode"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

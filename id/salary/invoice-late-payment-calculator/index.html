@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Dicentang ✓</div>
         <div class="result-label">Hasil</div>
         <div class="result" id="result">$32.88</div>
-        <div class="result-sentence" id="sentence">Faktur $5,000.00 dengan bunga 8.00% per tahun, dibayar 30 hari terlambat, berutang bunga $32.88.</div>
+        <div class="result-sentence" id="sentence">A $5,000.00 faktur pada 8.00% setahun, dibayar 30 hari terlambat, berutang $32.88 bunga.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,12 +137,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Hasil Anda, digambarkan</h2>
       <p>Diagram batang dan tabel ini digambar dari angka-angka yang Anda ketik di atas. Ubah suatu bilangan dan keduanya berubah bersamanya.</p>
-      <div class="bar" role="img" id="bar" aria-label="Diagram batang menunjukkan hari keterlambatan dari satu tahun">
+      <div class="bar" role="img" id="bar" aria-label="Diagram batang menunjukkan hari keterlambatan dari setahun">
         <div class="seg-a" style="width:8.22%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Hari terlambat: 30</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Hari keterlambatan: 30</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Bunga: $32.88</span></span>
       </div>
       <div class="table-scroll">
@@ -151,7 +151,7 @@
           <tbody id="break-body">
             <tr><td>Jumlah faktur</td><td class="num">$5,000.00</td></tr>
             <tr><td>Suku bunga tahunan</td><td class="num">8.00%</td></tr>
-            <tr><td>Hari terlambat</td><td class="num">30</td></tr>
+            <tr><td>Hari keterlambatan</td><td class="num">30</td></tr>
             <tr><td>Bunga yang terutang (hasil Anda)</td><td class="num">$32.88</td></tr>
             <tr><td>Total yang harus dibayar (faktur + bunga)</td><td class="num">$5,032.88</td></tr>
           </tbody>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Rencana untuk alat ini:</strong> satu halaman saja, di hub Gaji dan Pajak, dibangun dari templat bersama tanpa pustaka dan tanpa server. Item keamanan yang membutuhkan server (login, basis data, aturan kata sandi) adalah N/A — ini adalah halaman statis tanpa login dan tanpa data yang disimpan.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 dengan bunga 8%, terlambat 30 hari", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 dengan bunga 10%, terlambat 90 hari", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Dibayar pada tanggal jatuh tempo: tanpa bunga", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Masukan kosong: jumlah dibiarkan kosong", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "Pesan perintah, tanpa hasil, tanpa NaN"}, {"label": "Dibayar sebelum tanggal jatuh tempo", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "Tanggal pembayaran sebelum tanggal jatuh tempo, jadi tidak ada bunga keterlambatan yang terutang."}], "fields": ["jumlah", "rate", "due", "paid"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 dengan bunga 8%, terlambat 30 hari", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 dengan bunga 10%, terlambat 90 hari", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Dibayar pada tanggal jatuh tempo: tanpa bunga", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Masukan kosong: jumlah dibiarkan kosong", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "Pesan perintah, tanpa hasil, tanpa NaN"}, {"label": "Dibayar sebelum tanggal jatuh tempo", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "Tanggal pembayaran sebelum tanggal jatuh tempo, jadi tidak ada bunga keterlambatan yang terutang."}], "fields": ["amount", "rate", "due", "paid"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

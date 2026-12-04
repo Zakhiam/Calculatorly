@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Zkontrolováno ✓</div>
         <div class="result-label">Výsledek</div>
         <div class="result" id="result">23:15</div>
-        <div class="result-sentence" id="sentence">Abyste vstali v 07:00 po 5 spánkových cyklech po 90 minutách, jděte spát v 23:15. Pro 6 cyklů jděte spát v 21:45 a pro 4 cykly v 00:45.</div>
+        <div class="result-sentence" id="sentence">K probuzení v 07:00 po 5 spánkových cyklech po 90 minutách jděte spát v 23:15. Pro 6 cyklů jděte spát v 21:45, a pro 4 cykly při 00:45.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,23 +129,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Váš výsledek, nakreslený</h2>
       <p>Tento pruh a tabulka jsou nakresleny z čísel, která jste zadali výše. Změňte číslo a změní se s ním.</p>
-      <div class="bar" role="img" id="bar" aria-label="Pruh zobrazující 7.5 hodiny spánku z 9 hodin">
+      <div class="bar" role="img" id="bar" aria-label="Sloupec zobrazující 7.5 hodin spánku z 9 hodin">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Nejlepší čas ulehnutí (5 cyklů, 7.5 hodiny): 23:15</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">6 cyklů (9 hodin): 21:45 | 4 cykly (6 hodin): 00:45</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Nejlepší čas spánku (5 cyklů, 7.5 hodin): 23:15</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">6 cyklů (9 hodin): 21:45  |  4 cykly (6 hodin): 00:45</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Část vašeho součtu</th><th scope="col" class="num">Hodnota</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Čas probuzení</td><td class="num">07:00</td></tr>
-            <tr><td>Minuty k usnutí</td><td class="num">15</td></tr>
-            <tr><td>Čas ulehnutí pro 6 cyklů (9 hodin)</td><td class="num">21:45</td></tr>
-            <tr><td>Čas ulehnutí pro 5 cyklů (7.5 hodiny, váš výsledek)</td><td class="num">23:15</td></tr>
-            <tr><td>Čas ulehnutí pro 4 cykly (6 hodin)</td><td class="num">00:45</td></tr>
+            <tr><td>Minuty do usnutí</td><td class="num">15</td></tr>
+            <tr><td>Čas spánku pro 6 cyklů (9 hodin)</td><td class="num">21:45</td></tr>
+            <tr><td>Čas spánku pro 5 cyklů (7.5 hodin, váš výsledek)</td><td class="num">23:15</td></tr>
+            <tr><td>Čas spánku pro 4 cykly (6 hodin)</td><td class="num">00:45</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plán pro tento nástroj:</strong> pouze jedna stránka, v centru Zdraví a fitness, postavená ze sdílené šablony bez knihoven a bez serveru. Bezpečnostní položky, které potřebují server (přihlášení, databáze, pravidla hesel), jsou N/A — toto je statická stránka bez přihlášení a bez uložených dat.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "Probuzení 07:00, 15 minut na usnutí", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Probuzení 06:00, 30 minut na usnutí", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Probuzení 08:30, žádný čas na usnutí", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Prázdný vstup: čas buzení nevyplněn", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "prázdné", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velká hodnota: 999 minut na usnutí", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "Minuty k usnutí musí být mezi 0 a 120."}], "fields": ["wake", "fall_asleep"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "Probuzení 07:00, 15 minut na usnutí", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Probuzení 06:00, 30 minut na usnutí", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Probuzení 08:30, žádný čas na usnutí", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Prázdný vstup: čas buzení nevyplněn", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "empty", "expect_text": "Výzva, žádný výsledek, žádný NaN"}, {"label": "Velmi velká hodnota: 999 minut na usnutí", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "Minuty k usnutí musí být mezi 0 a 120."}], "fields": ["wake", "fall_asleep"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

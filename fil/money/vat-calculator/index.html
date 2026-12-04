@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng VAT na 20.00 sa gross price na 120.00">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng VAT 20.00 mula sa gross price 120.00">
         <div class="seg-a" style="width:16.67%"></div>
         <div class="seg-b"></div>
       </div>
@@ -147,7 +147,7 @@
           <tbody id="break-body">
             <tr><td>Net price (walang VAT)</td><td class="num">100.00</td></tr>
             <tr><td>VAT sa 20.00%</td><td class="num">20.00</td></tr>
-            <tr><td>Gross price (na may VAT)</td><td class="num">120.00</td></tr>
+            <tr><td>Gross price (may VAT)</td><td class="num">120.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Money hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-table", "tests": [{"label": "Magdagdag ng 20% VAT sa 100", "inputs": {"price": "100", "rate": "20", "mode": "idagdag"}, "expect": "120.00"}, {"label": "Mag-alis ng 20% VAT sa 120", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "Magdagdag ng 5% VAT sa 50", "inputs": {"price": "50", "rate": "5", "mode": "idagdag"}, "expect": "52.50"}, {"label": "Bakanteng input: blangko ang kahon ng presyo", "inputs": {"price": "", "rate": "20", "mode": "idagdag"}, "expect_state": "bakante", "expect_text": "Estado: blangko"}, {"label": "Napakalaking halaga: magdagdag ng 20% VAT sa 999,999,999,999", "inputs": {"price": "999999999999", "rate": "20", "mode": "idagdag"}, "expect": "1,199,999,999,998.80"}], "fields": ["price", "rate", "mode"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-table", "tests": [{"label": "Magdagdag ng 20% VAT sa 100", "inputs": {"price": "100", "rate": "20", "mode": "add"}, "expect": "120.00"}, {"label": "Mag-alis ng 20% VAT sa 120", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "Magdagdag ng 5% VAT sa 50", "inputs": {"price": "50", "rate": "5", "mode": "add"}, "expect": "52.50"}, {"label": "Bakanteng input: blangko ang kahon ng presyo", "inputs": {"price": "", "rate": "20", "mode": "add"}, "expect_state": "empty", "expect_text": "Estado: blangko"}, {"label": "Napakalaking halaga: magdagdag ng 20% VAT sa 999,999,999,999", "inputs": {"price": "999999999999", "rate": "20", "mode": "add"}, "expect": "1,199,999,999,998.80"}], "fields": ["price", "rate", "mode"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

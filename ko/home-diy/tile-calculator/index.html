@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">타일 147개</div>
-        <div class="result-sentence" id="sentence">12.00m²의 경우 147개의 타일, 즉 10개씩 15개의 상자가 필요합니다.</div>
+        <div class="result-sentence" id="sentence">에 대한 12.00 m² 필요 147 타일, 즉 15 10개들이 상자.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -149,8 +149,8 @@
         <table>
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>바닥면적</td><td class="num">12.00m²</td></tr>
-            <tr><td>한 타일의 면적</td><td class="num">0.0900m²</td></tr>
+            <tr><td>바닥면적</td><td class="num">12.00 m²</td></tr>
+            <tr><td>한 타일의 면적</td><td class="num">0.0900 m²</td></tr>
             <tr><td>낭비 없는 타일</td><td class="num">134</td></tr>
             <tr><td>필요한 타일(결과)</td><td class="num">147</td></tr>
             <tr><td>10개들이 상자 필요</td><td class="num">15</td></tr>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 홈 및 DIY 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "타일", "chart": "바 테이블", "tests": [{"label": "12m², 0.3m x 0.3m 타일, 10% 폐기물", "inputs": {"area": "12", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect": "타일 147개"}, {"label": "10m², 0.5m x 0.5m 타일, 낭비 없음", "inputs": {"area": "10", "tile_length": "0.5", "tile_width": "0.5", "waste": "0"}, "expect": "타일 40개"}, {"label": "20m², 0.6m x 0.3m 타일, 폐기물 5%", "inputs": {"area": "20", "tile_length": "0.6", "tile_width": "0.3", "waste": "5"}, "expect": "타일 117개"}, {"label": "빈 입력: 공백으로 남겨진 영역", "inputs": {"area": "", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "타일 길이 0", "inputs": {"area": "12", "tile_length": "0", "tile_width": "0.3", "waste": "10"}, "expect_state": "제로", "expect_text": "0으로 나눌 수 없습니다."}], "fields": ["지역", "타일_길이", "타일_너비", "낭비"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tile", "chart": "바 테이블", "tests": [{"label": "12m², 0.3m x 0.3m 타일, 10% 폐기물", "inputs": {"area": "12", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect": "타일 147개"}, {"label": "10m², 0.5m x 0.5m 타일, 낭비 없음", "inputs": {"area": "10", "tile_length": "0.5", "tile_width": "0.5", "waste": "0"}, "expect": "타일 40개"}, {"label": "20m², 0.6m x 0.3m 타일, 폐기물 5%", "inputs": {"area": "20", "tile_length": "0.6", "tile_width": "0.3", "waste": "5"}, "expect": "타일 117개"}, {"label": "빈 입력: 공백으로 남겨진 영역", "inputs": {"area": "", "tile_length": "0.3", "tile_width": "0.3", "waste": "10"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "타일 길이 0", "inputs": {"area": "12", "tile_length": "0", "tile_width": "0.3", "waste": "10"}, "expect_state": "zero", "expect_text": "0으로 나눌 수 없습니다."}], "fields": ["area", "tile_length", "tile_width", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

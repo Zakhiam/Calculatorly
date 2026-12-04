@@ -141,10 +141,10 @@
         <table>
           <thead><tr><th scope="col">Parte del tuo calcolo</th><th scope="col" class="num">Valore</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Indirizzo fornito</td><td class="num">192.168.1.10</td></tr>
+            <tr><td>Indirizzo dato</td><td class="num">192.168.1.10</td></tr>
             <tr><td>Maschera di sottorete</td><td class="num">255.255.255.0</td></tr>
             <tr><td>Indirizzo di rete (il tuo risultato)</td><td class="num">192.168.1.0/24</td></tr>
-            <tr><td>Indirizzo di broadcast</td><td class="num">192.168.1.255</td></tr>
+            <tr><td>Indirizzo broadcast</td><td class="num">192.168.1.255</td></tr>
             <tr><td>Primo host utilizzabile</td><td class="num">192.168.1.1</td></tr>
             <tr><td>Ultimo host utilizzabile</td><td class="num">192.168.1.254</td></tr>
             <tr><td>Host utilizzabili</td><td class="num">254</td></tr>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Piano per questo strumento:</strong> una pagina soltanto, nell'hub Quotidiano, costruita dal modello condiviso senza librerie e senza server. Le voci di sicurezza che richiedono un server (accesso, database, regole per le password) sono N/D — questa è una pagina statica senza accesso e senza dati memorizzati.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sottorete", "chart": "bar-table", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "Dato vuoto: indirizzo lasciato vuoto", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "vuoto", "expect_text": "Messaggio di richiesta, nessun risultato, nessun NaN"}, {"label": "Indirizzo non valido: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "non valido", "expect_text": "Questo non è un indirizzo IPv4 valido."}], "fields": ["ip", "prefisso"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "subnet", "chart": "bar-table", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "Dato vuoto: indirizzo lasciato vuoto", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "empty", "expect_text": "Messaggio di richiesta, nessun risultato, nessun NaN"}, {"label": "Indirizzo non valido: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "invalid", "expect_text": "Questo non è un indirizzo IPv4 valido."}], "fields": ["ip", "prefix"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

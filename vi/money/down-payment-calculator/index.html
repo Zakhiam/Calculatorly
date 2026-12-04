@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">$60,000.00</div>
-        <div class="result-sentence" id="sentence">Tiền đặt cọc $60,000.00 cho ngôi nhà $300,000.00 để lại khoản vay $240,000.00.</div>
+        <div class="result-sentence" id="sentence">Tiền đặt cọc $60,000.00 vào $300,000.00 nhà để lại khoản vay $240,000.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,7 +135,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Tiền đặt cọc: $60,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Khoản vay còn lại để vay: $240,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Khoản vay còn lại cần vay: $240,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -144,7 +144,7 @@
             <tr><td>Giá nhà</td><td class="num">$300,000.00</td></tr>
             <tr><td>Phần trăm tiền đặt cọc</td><td class="num">20.00%</td></tr>
             <tr><td>Tiền đặt cọc (kết quả của bạn)</td><td class="num">$60,000.00</td></tr>
-            <tr><td>Khoản vay còn lại để vay</td><td class="num">$240,000.00</td></tr>
+            <tr><td>Khoản vay còn lại cần vay</td><td class="num">$240,000.00</td></tr>
             <tr><td>Tiền đặt cọc ở mức 5%</td><td class="num">$15,000.00</td></tr>
             <tr><td>Tiền đặt cọc ở mức 10%</td><td class="num">$30,000.00</td></tr>
             <tr><td>Tiền đặt cọc ở mức 20%</td><td class="num">$60,000.00</td></tr>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Tiền bạc, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "down-payment", "chart": "thanh", "tests": [{"label": "Trả trước 20% cho căn nhà $300,000", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "Trả trước 10% cho căn nhà $450,000", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "Trả trước 5% cho căn nhà $250,000", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "Nhập trống: ô giá nhà bị bỏ trống", "inputs": {"price": "", "percent": "20"}, "expect_state": "trống", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Giá rất lớn: $999,999,999,999 ở mức 20%", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["giá", "phần trăm"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "down-payment", "chart": "thanh", "tests": [{"label": "Trả trước 20% cho căn nhà $300,000", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "Trả trước 10% cho căn nhà $450,000", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "Trả trước 5% cho căn nhà $250,000", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "Nhập trống: ô giá nhà bị bỏ trống", "inputs": {"price": "", "percent": "20"}, "expect_state": "empty", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Giá rất lớn: $999,999,999,999 ở mức 20%", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["price", "percent"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

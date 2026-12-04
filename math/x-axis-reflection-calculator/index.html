@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>X-Axis Reflection Calculator | Calculatorly</title>
+<meta name="description" content="Reflect a point or shape across the x-axis, y-axis or origin: before-and-after coordinates and a drawn plot. Free, no sign-up, answers as you type." />
+<link rel="canonical" href="https://calculatorly.online/math/x-axis-reflection-calculator/" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"X-Axis Reflection Calculator","url":"https://calculatorly.online/math/x-axis-reflection-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"Calculatorly","url":"https://calculatorly.online/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://calculatorly.online/math/"},{"@type":"ListItem","position":3,"name":"X-Axis Reflection Calculator","item":"https://calculatorly.online/math/x-axis-reflection-calculator/"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the rule for reflecting in the x-axis?","acceptedAnswer":{"@type":"Answer","text":"(x, y) → (x, −y): keep the x-coordinate and flip the sign of the y-coordinate. The point (3, −2) becomes (3, 2). A memory hook: the x-axis is a horizontal mirror, so the point flips vertically — and the vertical measurement is the y-coordinate."}},{"@type":"Question","name":"What is the rule for reflecting in the y-axis?","acceptedAnswer":{"@type":"Answer","text":"(x, y) → (−x, y): flip the sign of the x-coordinate and keep the y-coordinate. The point (3, −2) becomes (−3, −2). The y-axis is a vertical mirror, so the point flips sideways, which is the x direction."}},{"@type":"Question","name":"What does reflecting through the origin do?","acceptedAnswer":{"@type":"Answer","text":"It flips both signs: (x, y) → (−x, −y), so (3, −2) becomes (−3, 2). It is the same as reflecting in the x-axis and then in the y-axis (in either order) — the point ends up diagonally opposite, the same distance from the origin."}},{"@type":"Question","name":"How do I reflect a whole shape?","acceptedAnswer":{"@type":"Answer","text":"Reflect every corner (vertex) of the shape, then join the reflected corners in the same order. Type the corners separated by semicolons — like 1,1; 4,1; 4,3 — and this calculator reflects them all at once and plots them, so you can copy the new coordinates in order."}},{"@type":"Question","name":"Does a reflection change the size of a shape?","acceptedAnswer":{"@type":"Answer","text":"No. Reflection is a rigid transformation: distances and angles are preserved exactly, so the image is congruent to the original. Only its orientation flips — a clockwise labelling of the corners becomes anticlockwise, like a left hand becoming a right hand in a mirror."}},{"@type":"Question","name":"What happens to a point on the mirror line itself?","acceptedAnswer":{"@type":"Answer","text":"It stays where it is. A point on the x-axis has y = 0, and flipping the sign of 0 gives 0 — the point is its own reflection, which makes sense: it is already in the mirror."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"How to use the X-Axis Reflection Calculator","step":[{"@type":"HowToStep","position":1,"text":"Pick the mirror: the x-axis, the y-axis or the origin. Then type one point as x,y — or several points separated by semicolons, like 3,-2; 5,4. There is no Calculate button — the reflection appears as you type."},{"@type":"HowToStep","position":2,"text":"Read the reflected coordinates in the result line."},{"@type":"HowToStep","position":3,"text":"Check the plot and the before/after table in Part 5 below: grey points are the originals, green points are their reflections, joined by dashed lines."}]}
+</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Calculator<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Every calculator, worked out in full.</div>
+  </header>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://calculatorly.online/">Home</a></li>
+        <li><a href="https://calculatorly.online/math/">Math</a></li>
+        <li aria-current="page">X-Axis Reflection Calculator</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Hub: Math</span>
+
+    <h1>X-Axis Reflection Calculator</h1>
+
+    <section class="tool" aria-label="X-Axis Reflection Calculator tool">
+      <p class="tool-q">What are the coordinates after this point is reflected?</p>
+      <div class="fields">
+      <div class="field">
+        <label for="in-mode">Reflect across</label>
+        <select id="in-mode"><option value="x" selected>The x-axis</option><option value="y">The y-axis</option><option value="origin">The origin</option></select>
+      </div>
+      <div class="field">
+        <label for="in-points">Points (x,y — separate several with ;)</label>
+        <input id="in-points" type="text" value="3,-2" autocomplete="off" />
+      </div>
+      </div>
+
+      <div class="result-wrap" aria-live="polite">
+        <div class="stamp" id="stamp" aria-hidden="true" hidden>Checked ✓</div>
+        <div class="result-label">Result</div>
+        <div class="result" id="result">(3, 2)</div>
+        <div class="result-sentence" id="sentence">Reflected in the x-axis: (3, 2). The rule is (x, y) → (x, −y): the x-coordinate stays, the y-coordinate flips sign.</div>
+        <p class="msg" id="msg" hidden></p>
+      </div>
+      <ol class="howto">
+        <li><strong>Pick the mirror: the x-axis, the y-axis or the origin. Then type one point as x,y — or several points separated by semicolons, like 3,-2; 5,4. There is no Calculate button — the reflection appears as you type.</strong></li>
+        <li><strong>Read the reflected coordinates in the result line.</strong></li>
+        <li><strong>Check the plot and the before/after table in Part 5 below: grey points are the originals, green points are their reflections, joined by dashed lines.</strong></li>
+      </ol>
+      <p class="limit-note"><strong>Limit:</strong> Points are typed as x,y number pairs separated by semicolons; coordinates up to 1,000,000; the plot window grows to fit your points. Unreadable points show a clear message. <strong>Rounding:</strong> reflections are exact — a sign flip never changes a value's size — and coordinates are shown trimmed of trailing zeros. The Checked stamp appears on the result box only while a valid result is showing.</p>
+    </section>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">2</span>Quick answer</h2>
+      <p id="quick-answer">Reflecting a point in the x-axis flips the sign of its y-coordinate and leaves x alone: (x, y) → (x, −y). So (3, −2) reflects to (3, 2). The y-axis flips x instead — (3, −2) → (−3, −2) — and the origin flips both — (3, −2) → (−3, 2). Type one point or a whole shape's corners above, pick the mirror, and the new coordinates and a plot appear at once.</p>
+    </section>
+
+    <section class="part" aria-labelledby="formulaH">
+      <h2 id="formulaH"><span class="no">3</span>The rules</h2>
+      <p>A reflection is a mirror image: every point moves to the point exactly as far on the other side of the mirror line. On a coordinate grid the three standard mirrors have simple sign rules, because the axes are the mirrors: crossing the x-axis changes the sign of the distance measured vertically (the y-coordinate), and crossing the y-axis changes the sign of the horizontal distance (the x-coordinate).</p>
+      <div class="formula-box">
+        <strong>Reflection rules — in words: the coordinate measured across the mirror flips sign; the other one stays exactly the same.</strong>
+        <span class="sym">across the x-axis: (x, y) → (x, −y)</span>
+        <span class="sym">across the y-axis: (x, y) → (−x, y)</span>
+        <span class="sym">through the origin: (x, y) → (−x, −y)</span>
+      </div>
+      <p class="small">Method source: the standard coordinate rules for reflections taught in school geometry. A reflection keeps all distances and angles — the reflected shape is congruent to the original, just flipped — which is why only signs ever change, never the sizes of the coordinates.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">4</span>Worked example: reflecting (3, −2) in the x-axis</h2>
+      <ol class="steps">
+        <li>Start with the point (3, −2): it sits 3 units to the right of the y-axis and 2 units below the x-axis.</li>
+        <li>The mirror is the x-axis, so the point must end up the same distance on the other side of it: 2 units above the x-axis instead of below.</li>
+        <li>Its horizontal position does not change — it stays 3 units to the right.</li>
+        <li class="ans">Answer: (3, −2) reflected in the x-axis is (3, 2) — the x-coordinate stays 3 and the y-coordinate flips from −2 to 2.</li>
+      </ol>
+      <p class="small">Try it in the tool above: pick “The x-axis”, type 3,-2, and the result line shows (3, 2). Switch the mirror to the y-axis or the origin and watch the answer change.</p>
+    </section>
+
+    <section class="part" aria-labelledby="chartH">
+      <h2 id="chartH"><span class="no">5</span>Your reflection, drawn</h2>
+      <p>This plot is drawn from the points you typed above: grey for the originals, green for the reflections, dashed lines joining each pair, and the mirror itself in gold. Change a point and it is drawn again.</p>
+      <canvas id="plot" width="520" height="520" style="max-width:100%;height:auto" role="img" aria-label="Plot of the original points and their reflections"></canvas>
+      <div class="bar-legend">
+        <span><span class="swatch a"></span><span id="legend-a">Mirror line: x-axis</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Points: 1</span></span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Point</th><th scope="col" class="num">Reflected point</th></tr></thead>
+          <tbody id="break-body">
+            <tr><td>(3, -2) reflected in the x-axis</td><td class="num">(3, 2)</td></tr>
+            <tr><td>Rule</td><td class="num">(x, y) → (x, −y): the x-coordinate stays, the y-coordinate flips sign.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Questions about reflections</h2>
+      <details>
+        <summary>What is the rule for reflecting in the x-axis?</summary>
+        <p>(x, y) → (x, −y): keep the x-coordinate and flip the sign of the y-coordinate. The point (3, −2) becomes (3, 2). A memory hook: the x-axis is a horizontal mirror, so the point flips vertically — and the vertical measurement is the y-coordinate.</p>
+      </details>
+      <details>
+        <summary>What is the rule for reflecting in the y-axis?</summary>
+        <p>(x, y) → (−x, y): flip the sign of the x-coordinate and keep the y-coordinate. The point (3, −2) becomes (−3, −2). The y-axis is a vertical mirror, so the point flips sideways, which is the x direction.</p>
+      </details>
+      <details>
+        <summary>What does reflecting through the origin do?</summary>
+        <p>It flips both signs: (x, y) → (−x, −y), so (3, −2) becomes (−3, 2). It is the same as reflecting in the x-axis and then in the y-axis (in either order) — the point ends up diagonally opposite, the same distance from the origin.</p>
+      </details>
+      <details>
+        <summary>How do I reflect a whole shape?</summary>
+        <p>Reflect every corner (vertex) of the shape, then join the reflected corners in the same order. Type the corners separated by semicolons — like 1,1; 4,1; 4,3 — and this calculator reflects them all at once and plots them, so you can copy the new coordinates in order.</p>
+      </details>
+      <details>
+        <summary>Does a reflection change the size of a shape?</summary>
+        <p>No. Reflection is a rigid transformation: distances and angles are preserved exactly, so the image is congruent to the original. Only its orientation flips — a clockwise labelling of the corners becomes anticlockwise, like a left hand becoming a right hand in a mirror.</p>
+      </details>
+      <details>
+        <summary>What happens to a point on the mirror line itself?</summary>
+        <p>It stays where it is. A point on the x-axis has y = 0, and flipping the sign of 0 gives 0 — the point is its own reflection, which makes sense: it is already in the mirror.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="relatedH">
+      <h2 id="relatedH"><span class="no">7</span>Related tools</h2>
+      <p class="small">More tools that go with this one — each with its own page, one job per page:</p>
+      <ul class="related">
+        <li><a href="https://calculatorly.online/math/graph-shading-calculator/">Graph Shading Calculator<span class="d">Graph a linear inequality: boundary line, shaded side and test point.</span><span class="u mono">calculatorly.online/math/graph-shading-calculator/</span></a></li>
+        <li><a href="../../guides/graphing-inequalities-guide/">Learn how: Graphing Inequalities Guide<span class="d">Learn how to graph a linear inequality and decide which side to shade.</span><span class="u mono">calculatorly.online/guides/graphing-inequalities-guide/</span></a></li>
+        <li><a href="https://calculatorly.online/math/slope-calculator/">Slope Calculator<span class="d">Slope of a line from two points, with the equation.</span><span class="u mono">calculatorly.online/math/slope-calculator/</span></a></li>
+        <li><a href="https://calculatorly.online/math/simplify-calculator/">Simplify Calculator<span class="d">Simplify fractions, mixed numbers, ratios and simple algebraic terms, with every step shown.</span><span class="u mono">calculatorly.online/math/simplify-calculator/</span></a></li>
+      </ul>
+    </section>
+
+    <section class="part" aria-labelledby="testsH">
+      <h2 id="testsH">Known-answer test cases — run live on this page</h2>
+      <p>Each test below is worked out by the same code as the calculator above, the moment this page loads, and marked Pass or Fail against its known answer. If a row ever shows Fail, the page is not finished.</p>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">Test</th><th scope="col">Expected answer</th><th scope="col">Calculator gave</th><th scope="col">Result</th></tr></thead>
+          <tbody id="test-body">
+            <tr><td class="num" data-label="#">1</td><td data-label="Test">Point (3, −2) across the x-axis</td><td class="num" data-label="Expected answer">(3, 2)</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">2</td><td data-label="Test">Point (3, −2) across the y-axis</td><td class="num" data-label="Expected answer">(-3, -2)</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">3</td><td data-label="Test">Point (3, −2) through the origin</td><td class="num" data-label="Expected answer">(-3, 2)</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">4</td><td data-label="Test">Two points (1, 2) and (−3, 4) across the x-axis</td><td class="num" data-label="Expected answer">(1, -2); (-3, -4)</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">5</td><td data-label="Test">Decimal point (1.5, −2.5) across the x-axis</td><td class="num" data-label="Expected answer">(1.5, 2.5)</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">6</td><td data-label="Test">Points (0, 0) and (−4, −3) across the x-axis</td><td class="num" data-label="Expected answer">(0, 0); (-4, 3)</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">7</td><td data-label="Test">Unreadable point: abc</td><td class="num" data-label="Expected answer">State: invalid</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">8</td><td data-label="Test">Empty input: the points box left blank</td><td class="num" data-label="Expected answer">State: empty</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px" id="test-summary">Tests are running…</p>
+    </section>
+
+    <section class="part" aria-labelledby="verdictH">
+      <h2 id="verdictH">Build record — verdict for this tool</h2>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">Tool</th><th scope="col">Verdict</th><th scope="col">Input → Output</th><th scope="col">Library / method</th><th scope="col">Limit or note shown on the page</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="num" data-label="#">1</td>
+              <td data-label="Tool">X-Axis Reflection Calculator</td>
+              <td data-label="Verdict"><strong>Browser-real</strong></td>
+              <td data-label="Input → Output">One or more points + a choice of mirror -&gt; the reflected coordinates and a drawn before/after plot</td>
+              <td data-label="Library / method">No library. Plain JavaScript sign-flip rules in the browser, plotted on a canvas with the mirror line marked</td>
+              <td data-label="Limit or note shown on the page">Points as x,y pairs separated by semicolons; coordinates up to 1,000,000 — the limits are stated on the page.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px"><strong>Plan for this tool:</strong> one page only, in the Math hub, built from the shared template with no libraries and no server. Security items that need a server (login, database, password rules) are N/A — this is a static page with no login and no stored data.</p>
+    </section>
+    <script type="application/json" id="tool-config">{"tool":"x-axis-reflection","chart":"canvas-table","tests":[{"label":"Point (3, −2) across the x-axis","inputs":{"mode":"x","points":"3,-2"},"expect":"(3, 2)"},{"label":"Point (3, −2) across the y-axis","inputs":{"mode":"y","points":"3,-2"},"expect":"(-3, -2)"},{"label":"Point (3, −2) through the origin","inputs":{"mode":"origin","points":"3,-2"},"expect":"(-3, 2)"},{"label":"Two points (1, 2) and (−3, 4) across the x-axis","inputs":{"mode":"x","points":"1,2; -3,4"},"expect":"(1, -2); (-3, -4)"},{"label":"Decimal point (1.5, −2.5) across the x-axis","inputs":{"mode":"x","points":"1.5,-2.5"},"expect":"(1.5, 2.5)"},{"label":"Points (0, 0) and (−4, −3) across the x-axis","inputs":{"mode":"x","points":"0,0; -4,-3"},"expect":"(0, 0); (-4, 3)"},{"label":"Unreadable point: abc","inputs":{"mode":"x","points":"abc"},"expect_state":"invalid","expect_text":"State: invalid"},{"label":"Empty input: the points box left blank","inputs":{"mode":"x","points":""},"expect_state":"empty","expect_text":"State: empty"}],"fields":["mode","points"]}</script>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Footer">
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../terms/">Terms</a>
+      <a href="../../disclaimer/">Disclaimer</a>
+    </nav>
+    <span>Calculatorly — free calculators, no sign-up. The domain calculatorly.online is bought; hosting is separate.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+<script src="../../assets/js/calculatorly.js"></script>
+<script src="../../assets/js/engines-s4.js"></script>
+</body>
+</html>
+

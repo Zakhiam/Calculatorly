@@ -130,12 +130,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג שכר קבלה הביתה C$56,677.45 ​​מתוך המשכורת C$70,000.00">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג שכר נטו C$56,677.45 מתוך השכר C$70,000.00">
         <div class="seg-a" style="width:80.97%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">תשלום לקחת הביתה: C$56,677.45</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">שכר נטו: C$56,677.45</span></span>
         <span><span class="swatch b"></span><span id="legend-b">מס פדרלי, CPP ו-EI שהורדו: C$13,322.55</span></span>
       </div>
       <div class="table-scroll">
@@ -146,9 +146,9 @@
             <tr><td>מס הכנסה פדרלי</td><td class="num">−C$8,242.73</td></tr>
             <tr><td>CPP</td><td class="num">−C$3,956.75</td></tr>
             <tr><td>CPP2 (תרומה נוספת שנייה)</td><td class="num">−C$0.00</td></tr>
-            <tr><td>ביטוח עבודה (EI)</td><td class="num">−C$1,123.07</td></tr>
-            <tr><td>שכר קבלה לשנה (התוצאה שלך)</td><td class="num">C$56,677.45</td></tr>
-            <tr><td>שכר קבלה לחודש</td><td class="num">C$4,723.12</td></tr>
+            <tr><td>ביטוח תעסוקה (EI)</td><td class="num">−C$1,123.07</td></tr>
+            <tr><td>שכר נטו בשנה (התוצאה שלכם)</td><td class="num">C$56,677.45</td></tr>
+            <tr><td>שכר נטו בחודש</td><td class="num">C$4,723.12</td></tr>
           </tbody>
         </table>
       </div>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז השכר והמס, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "נטו-pay-ca", "chart": "בר-שולחן", "tests": [{"label": "שכר קבלה הביתה: C$70,000 ​​בשנת 2026", "inputs": {"salary": "70000"}, "expect": "C$56,677.45"}, {"label": "שכר קבלה הביתה: C$40,000 ​​בשנת 2026", "inputs": {"salary": "40000"}, "expect": "C$33,879.53"}, {"label": "שכר קבלה הביתה: C$150,000 ​​בשנת 2026 (CPP ו-EI במגבלה שלהם)", "inputs": {"salary": "150000"}, "expect": "C$117,775.23"}, {"label": "קלט ריק: תיבת השכר נותרה ריקה", "inputs": {"salary": ""}, "expect_state": "ריק", "expect_text": "מצב: ריק"}, {"label": "ערך גדול מאוד: C$999,999,999,999 בשנת 2026", "inputs": {"salary": "999999999999"}, "expect": "C$670,000,022,329.82"}], "fields": ["משכורת"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-ca", "chart": "בר-שולחן", "tests": [{"label": "שכר קבלה הביתה: C$70,000 ​​בשנת 2026", "inputs": {"salary": "70000"}, "expect": "C$56,677.45"}, {"label": "שכר קבלה הביתה: C$40,000 ​​בשנת 2026", "inputs": {"salary": "40000"}, "expect": "C$33,879.53"}, {"label": "שכר קבלה הביתה: C$150,000 ​​בשנת 2026 (CPP ו-EI במגבלה שלהם)", "inputs": {"salary": "150000"}, "expect": "C$117,775.23"}, {"label": "קלט ריק: תיבת השכר נותרה ריקה", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "מצב: ריק"}, {"label": "ערך גדול מאוד: C$999,999,999,999 בשנת 2026", "inputs": {"salary": "999999999999"}, "expect": "C$670,000,022,329.82"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

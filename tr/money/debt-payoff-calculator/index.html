@@ -149,7 +149,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: borç artı çığ faizinden $10,000.00 toplam borç">
+      <div class="bar" role="img" id="bar" aria-label="Toplam borcu gösteren çubuk $10,000.00 borçtan artı çığ faizi">
         <div class="seg-a" style="width:94.48%"></div>
         <div class="seg-b"></div>
       </div>
@@ -162,7 +162,7 @@
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Toplam borç</td><td class="num">$10,000.00</td></tr>
-            <tr><td>Aylık taksit</td><td class="num">$1,000.00</td></tr>
+            <tr><td>Aylık ödeme</td><td class="num">$1,000.00</td></tr>
             <tr><td>Kartopu ayları</td><td class="num">11 ay</td></tr>
             <tr><td>Kartopu faizi</td><td class="num">$614.09</td></tr>
             <tr><td>Çığ ayları</td><td class="num">11 ay</td></tr>
@@ -250,7 +250,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Para merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "çubuk", "tests": [{"label": "%20 ile $3,000, %10 ile $5,000, %15 ile $2,000 borçlar, ayda $1,000", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "Kartopu: 11 ay, $614.09 faiz. Çığ: 11 ay, $584.66 faiz."}, {"label": "%5 ile $1,000 ve %25 ile $2,000 borçlar, ayda $500", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "Kartopu: 7 ay, $211.02 faiz. Çığ: 7 ay, $135.04 faiz."}, {"label": "Ödeme çok küçük: %20 ile $5,000 üzerinde ayda $50", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "geçersiz", "expect_text": "Ödeme aylık faizi karşılamıyor; bu yüzden borçlar hiç düşmüyor"}, {"label": "Boş girdi: aylık taksit kutusu boş bırakıldı", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük borçlar: %12 ile $999,999,999,999 ve %8 ile $500,000,000,000", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "Kartopu: 154 ay, $1,477,698,345,013.24 faiz. Çığ: 125 ay, $884,107,241,256.08 faiz."}], "fields": ["taksit", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "çubuk", "tests": [{"label": "%20 ile $3,000, %10 ile $5,000, %15 ile $2,000 borçlar, ayda $1,000", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "Kartopu: 11 ay, $614.09 faiz. Çığ: 11 ay, $584.66 faiz."}, {"label": "%5 ile $1,000 ve %25 ile $2,000 borçlar, ayda $500", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "Kartopu: 7 ay, $211.02 faiz. Çığ: 7 ay, $135.04 faiz."}, {"label": "Ödeme çok küçük: %20 ile $5,000 üzerinde ayda $50", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "invalid", "expect_text": "Ödeme aylık faizi karşılamıyor; bu yüzden borçlar hiç düşmüyor"}, {"label": "Boş girdi: aylık taksit kutusu boş bırakıldı", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük borçlar: %12 ile $999,999,999,999 ve %8 ile $500,000,000,000", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "Kartopu: 154 ay, $1,477,698,345,013.24 faiz. Çığ: 125 ay, $884,107,241,256.08 faiz."}], "fields": ["payment", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

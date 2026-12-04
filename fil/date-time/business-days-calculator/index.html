@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
-        <div class="result" id="result">5 business days</div>
-        <div class="result-sentence" id="sentence">Mula 2 Nobyembre 2026 hanggang 6 Nobyembre 2026 ay may 5 araw sa kabuuan, 0 sa mga ito ang weekend days, kaya natira ang 5 business days.</div>
+        <div class="result" id="result">5 mga araw ng negosyo</div>
+        <div class="result-sentence" id="sentence">Mula sa 2 November 2026 sa 6 November 2026 mayroong 5 araw sa kabuuan, 0 sa mga ito ay mga araw ng weekend, na nag-iiwan ng 5 mga araw ng negosyo.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,23 +129,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng business days sa kabuuang mga araw">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng mga araw ng negosyo mula sa kabuuang araw">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Business days: 5</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Mga araw ng negosyo: 5</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Mga araw ng weekend: 0</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Petsa ng pagsisimula</td><td class="num">2 Nobyembre 2026</td></tr>
-            <tr><td>Petsa ng pagtatapos</td><td class="num">6 Nobyembre 2026</td></tr>
-            <tr><td>Kabuuang mga araw (binibilang ang dalawang dulo)</td><td class="num">5</td></tr>
+            <tr><td>Petsa ng pagsisimula</td><td class="num">2 November 2026</td></tr>
+            <tr><td>Petsa ng pagtatapos</td><td class="num">6 November 2026</td></tr>
+            <tr><td>Kabuuang araw (binilang ang magkabilang dulo)</td><td class="num">5</td></tr>
             <tr><td>Mga araw ng weekend</td><td class="num">0</td></tr>
-            <tr><td>Business days (ang iyong resulta)</td><td class="num">5</td></tr>
+            <tr><td>Mga araw ng negosyo (ang iyong resulta)</td><td class="num">5</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Date and Time hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "business-days", "chart": "bar-table", "tests": [{"label": "Lunes 2 Nobyembre hanggang Biyernes 6 Nobyembre 2026", "inputs": {"start": "2026-11-02", "end": "2026-11-06"}, "expect": "5 business days"}, {"label": "Sabado 7 Nobyembre hanggang Linggo 8 Nobyembre 2026", "inputs": {"start": "2026-11-07", "end": "2026-11-08"}, "expect": "0 business days"}, {"label": "Lunes 9 Nobyembre hanggang Biyernes 13 Nobyembre 2026", "inputs": {"start": "2026-11-09", "end": "2026-11-13"}, "expect": "5 business days"}, {"label": "Bakanteng input: blangko ang end date", "inputs": {"start": "2026-11-02", "end": ""}, "expect_state": "bakante", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Petsa ng pagsisimula pagkatapos ng petsa ng pagtatapos", "inputs": {"start": "2026-11-06", "end": "2026-11-02"}, "expect_state": "range", "expect_text": "Ang petsa ng pagsisimula ay pagkatapos ng petsa ng pagtatapos."}], "fields": ["start", "end"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "business-days", "chart": "bar-table", "tests": [{"label": "Lunes 2 Nobyembre hanggang Biyernes 6 Nobyembre 2026", "inputs": {"start": "2026-11-02", "end": "2026-11-06"}, "expect": "5 mga araw ng negosyo"}, {"label": "Sabado 7 Nobyembre hanggang Linggo 8 Nobyembre 2026", "inputs": {"start": "2026-11-07", "end": "2026-11-08"}, "expect": "0 mga araw ng negosyo"}, {"label": "Lunes 9 Nobyembre hanggang Biyernes 13 Nobyembre 2026", "inputs": {"start": "2026-11-09", "end": "2026-11-13"}, "expect": "5 mga araw ng negosyo"}, {"label": "Bakanteng input: blangko ang end date", "inputs": {"start": "2026-11-02", "end": ""}, "expect_state": "empty", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Petsa ng pagsisimula pagkatapos ng petsa ng pagtatapos", "inputs": {"start": "2026-11-06", "end": "2026-11-02"}, "expect_state": "range", "expect_text": "Ang petsa ng pagsisimula ay pagkatapos ng petsa ng pagtatapos."}], "fields": ["start", "end"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">2.9 litraa</div>
-        <div class="result-sentence" id="sentence">70.00 kg:n painolla ja 1.00 aktiivisella tunnilla tavoittele 2.9 litraa vettä päivässä. Tämä on vain yleinen ohje, ei lääketieteellinen neuvo.</div>
+        <div class="result-sentence" id="sentence"> 70.00 kg 1.00 aktiivista tuntia, pyri 2.9 litraa vettä päivässä. Tämä on vain yleinen ohje, ei lääketieteellinen neuvo.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,14 +135,14 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Päivittäinen saanti: 2.9 litraa</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Opas: enintään noin 4 litraa päivässä</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Ohje: noin 4 litraa päivässä enintään</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Osa laskustasi</th><th scope="col" class="num">Arvo</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Perusmäärä (35 ml painokiloa kohti)</td><td class="num">2.45 litraa</td></tr>
-            <tr><td>Lisä aktiivisuudesta (400 ml tunnissa)</td><td class="num">0.40 litraa</td></tr>
+            <tr><td>Perusmäärä (35 ml per kg)</td><td class="num">2.45 litraa</td></tr>
+            <tr><td>Lisää aktiivisuudesta (400 ml tunnissa)</td><td class="num">0.40 litraa</td></tr>
             <tr><td>Päivittäinen veden saanti (tuloksesi)</td><td class="num">2.9 litraa</td></tr>
             <tr><td>Millilitroina</td><td class="num">2,850 ml</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Terveys ja kunto -keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 aktiivinen tunti", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 litraa"}, {"label": "80 kg, ei liikuntaa", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 litraa"}, {"label": "60 kg, 2 aktiivista tuntia", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 litraa"}, {"label": "Tyhjä syöte: paino jätetty tyhjäksi", "inputs": {"weight": "", "activity": "1"}, "expect_state": "tyhjä", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Paino alueen alapuolella: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "Painon on oltava 20 ja 300 kg:n välillä."}], "fields": ["paino", "aktiivisuus"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "water-intake", "chart": "bar-table", "tests": [{"label": "70 kg, 1 aktiivinen tunti", "inputs": {"weight": "70", "activity": "1"}, "expect": "2.9 litraa"}, {"label": "80 kg, ei liikuntaa", "inputs": {"weight": "80", "activity": "0"}, "expect": "2.8 litraa"}, {"label": "60 kg, 2 aktiivista tuntia", "inputs": {"weight": "60", "activity": "2"}, "expect": "2.9 litraa"}, {"label": "Tyhjä syöte: paino jätetty tyhjäksi", "inputs": {"weight": "", "activity": "1"}, "expect_state": "empty", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Paino alueen alapuolella: 10 kg", "inputs": {"weight": "10", "activity": "1"}, "expect_state": "range", "expect_text": "Painon on oltava 20 ja 300 kg:n välillä."}], "fields": ["weight", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

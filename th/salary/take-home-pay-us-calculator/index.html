@@ -134,12 +134,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>ผลลัพธ์ของคุณ วาดไว้</h2>
       <p>แถบและตารางนี้วาดจากตัวเลขที่คุณกรอกด้านบน เปลี่ยนตัวเลขแล้วมันจะเปลี่ยนตาม</p>
-      <div class="bar" role="img" id="bar" aria-label="แถบแสดงเงินรับสุทธิ $50,390.00 จากเงินเดือน $60,000.00">
+      <div class="bar" role="img" id="bar" aria-label="แถบแสดงเงินที่ได้รับจริง $50,390.00 จากเป้าหมาย $60,000.00">
         <div class="seg-a" style="width:83.98%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">เงินรับสุทธิ: $50,390.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">เงินที่ได้รับจริง: $50,390.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">ภาษีและ FICA ที่หักออก: $9,610.00</span></span>
       </div>
       <div class="table-scroll">
@@ -148,10 +148,10 @@
           <tbody id="break-body">
             <tr><td>เงินเดือนรวม</td><td class="num">$60,000.00</td></tr>
             <tr><td>ภาษีเงินได้ของรัฐบาลกลาง</td><td class="num">−$5,020.00</td></tr>
-            <tr><td>ประกันสังคม (6.2%)</td><td class="num">−$3,720.00</td></tr>
-            <tr><td>Medicare (1.45% บวกเพิ่ม 0.9% ถ้าใช้)</td><td class="num">−$870.00</td></tr>
-            <tr><td>เงินรับสุทธิต่อปี (ผลลัพธ์ของคุณ)</td><td class="num">$50,390.00</td></tr>
-            <tr><td>เงินรับสุทธิต่อเดือน</td><td class="num">$4,199.17</td></tr>
+            <tr><td>Social Security (6.2%)</td><td class="num">−$3,720.00</td></tr>
+            <tr><td>Medicare (1.45% บวกเพิ่มอีก 0.9% หากใช้)</td><td class="num">−$870.00</td></tr>
+            <tr><td>เงินที่ได้รับจริงต่อปี (ผลลัพธ์ของคุณ)</td><td class="num">$50,390.00</td></tr>
+            <tr><td>เงินที่ได้รับจริงต่อเดือน</td><td class="num">$4,199.17</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมเงินเดือนและภาษี สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "take-home-pay-us", "chart": "bar-table", "tests": [{"label": "เงินรับสุทธิ: ผู้ยื่นแบบเดี่ยวที่มีเงินเดือน $60,000 ในปี 2026", "inputs": {"salary": "60000", "status": "โสด"}, "expect": "$50,390.00"}, {"label": "เงินรับสุทธิ: ผู้ยื่นแบบเดี่ยวที่มีเงินเดือน $30,000 ในปี 2026", "inputs": {"salary": "30000", "status": "โสด"}, "expect": "$26,285.00"}, {"label": "เงินรับสุทธิ: คู่สมรสที่ยื่นร่วมกันที่มีเงินเดือน $100,000 ในปี 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$84,710.00"}, {"label": "ข้อมูลว่าง: ช่องเงินเดือนปล่อยว่างไว้", "inputs": {"salary": "", "status": "โสด"}, "expect_state": "ว่างเปล่า", "expect_text": "รัฐ: ว่าง"}, {"label": "ค่าที่ใหญ่มาก: ผู้ยื่นแบบเดี่ยวสำหรับ $999,999,999,999 ในปี 2026", "inputs": {"salary": "999999999999", "status": "โสด"}, "expect": "$606,500,040,360.14"}], "fields": ["เงินเดือน", "status"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "take-home-pay-us", "chart": "bar-table", "tests": [{"label": "เงินรับสุทธิ: ผู้ยื่นแบบเดี่ยวที่มีเงินเดือน $60,000 ในปี 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$50,390.00"}, {"label": "เงินรับสุทธิ: ผู้ยื่นแบบเดี่ยวที่มีเงินเดือน $30,000 ในปี 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$26,285.00"}, {"label": "เงินรับสุทธิ: คู่สมรสที่ยื่นร่วมกันที่มีเงินเดือน $100,000 ในปี 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$84,710.00"}, {"label": "ข้อมูลว่าง: ช่องเงินเดือนปล่อยว่างไว้", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "รัฐ: ว่าง"}, {"label": "ค่าที่ใหญ่มาก: ผู้ยื่นแบบเดี่ยวสำหรับ $999,999,999,999 ในปี 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$606,500,040,360.14"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

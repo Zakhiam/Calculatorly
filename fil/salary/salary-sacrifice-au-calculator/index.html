@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">A$3,200.00</div>
-        <div class="result-sentence" id="sentence">Ang pag-sacrifice ng A$10,000.00 ay nakakatipid ng A$3,200.00 sa tax; ang take-home pay ay bumaba sa A$70,680.00 at ang A$8,500.00 ay pumapasok sa super.</div>
+        <div class="result-sentence" id="sentence">Pagsasakripisyo ng A$10,000.00 ay nakakatipid ng A$3,200.00 sa buwis; ang take-home pay ay bumababa sa A$70,680.00 sa A$8,500.00 ay napupunta sa super.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,21 +134,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng tax na natipid sa halagang sacrificed">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng buwis na natipid mula sa halagang isinakripisyo">
         <div class="seg-a" style="width:32%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Tax na natipid: A$3,200.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Buwis na natipid: A$3,200.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Isinakripisyo: A$10,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Tax sa buong sahod</td><td class="num">A$22,520.00</td></tr>
-            <tr><td>Tax pagkatapos ng sacrifice</td><td class="num">A$19,320.00</td></tr>
-            <tr><td>Tax na natipid (ang iyong resulta)</td><td class="num">A$3,200.00</td></tr>
+            <tr><td>Buwis sa buong sahod</td><td class="num">A$22,520.00</td></tr>
+            <tr><td>Buwis pagkatapos ng sacrifice</td><td class="num">A$19,320.00</td></tr>
+            <tr><td>Buwis na natipid (ang iyong resulta)</td><td class="num">A$3,200.00</td></tr>
             <tr><td>Take-home pay bago</td><td class="num">A$77,480.00</td></tr>
             <tr><td>Take-home pay pagkatapos</td><td class="num">A$70,680.00</td></tr>
             <tr><td>Halagang inilagay sa super (pagkatapos ng 15% fund tax)</td><td class="num">A$8,500.00</td></tr>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Salary and Tax hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-au", "chart": "bar-table", "tests": [{"label": "A$100,000 na sahod, A$10,000 na sacrificed", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "A$60,000 na sahod, A$5,000 na sacrificed", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "A$45,000 na sahod, A$5,000 na sacrificed", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "Bakanteng input: blangko ang sacrifice", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "bakante", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking halaga: A$999,999,999,999 na sahod", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-au", "chart": "bar-table", "tests": [{"label": "A$100,000 na sahod, A$10,000 na sacrificed", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "A$60,000 na sahod, A$5,000 na sacrificed", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "A$45,000 na sahod, A$5,000 na sacrificed", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "Bakanteng input: blangko ang sacrifice", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "empty", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking halaga: A$999,999,999,999 na sahod", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

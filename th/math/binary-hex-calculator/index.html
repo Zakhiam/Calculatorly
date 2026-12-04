@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">255 ในเลขฐานสิบ = 11111111 ในเลขฐานสอง, 377 ในเลขฐานแปด, FF ในเลขฐานสิบหก</div>
-        <div class="result-sentence" id="sentence">255 ในเลขฐานสิบคือ 11111111 ในเลขฐานสอง, 377 ในเลขฐานแปด และ FF ในเลขฐานสิบหก</div>
+        <div class="result-sentence" id="sentence">255 ใน decimal คือ 11111111 ในเลขฐานสอง, 377 ในเลขฐานแปดและ FF ในเลขฐานสิบหก</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,22 +130,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>ผลลัพธ์ของคุณ วาดไว้</h2>
       <p>แถบและตารางนี้วาดจากตัวเลขที่คุณกรอกด้านบน เปลี่ยนตัวเลขแล้วมันจะเปลี่ยนตาม</p>
-      <div class="bar" role="img" id="bar" aria-label="แถบแสดงส่วนแบ่งของบิต 1 ในรูปเลขฐานสอง">
+      <div class="bar" role="img" id="bar" aria-label="แถบแสดงส่วนแบ่งของบิต 1 ในรูปแบบเลขฐานสอง">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">เลข 1 ในรูปแบบเลขฐานสอง: 8 จาก 8 บิต</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">สัดส่วนของบิต 1 ในรูปแบบเลขฐานสอง</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">เลข 1 ในรูปแบบเลขฐานสอง: 8 ของดอกเบี้ยธรรมดาที่ 8 บิต</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">ส่วนแบ่งของบิต 1 ในรูปแบบเลขฐานสอง</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">ส่วนของผลรวมของคุณ</th><th scope="col" class="num">มูลค่า</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>เลขฐานสอง</td><td class="num">11111111</td></tr>
-            <tr><td>เลขฐานแปด</td><td class="num">377</td></tr>
-            <tr><td>ทศนิยม</td><td class="num">255</td></tr>
-            <tr><td>เลขฐานสิบหก</td><td class="num">FF</td></tr>
+            <tr><td>Binary</td><td class="num">11111111</td></tr>
+            <tr><td>Octal</td><td class="num">377</td></tr>
+            <tr><td>Decimal</td><td class="num">255</td></tr>
+            <tr><td>Hexadecimal</td><td class="num">FF</td></tr>
             <tr><td>จำนวนบิต 1</td><td class="num">8</td></tr>
           </tbody>
         </table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมคณิตศาสตร์ สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "255 ในเลขฐานสิบ", "inputs": {"val": "255", "frm": "10"}, "expect": "255 ในเลขฐานสิบ = 11111111 ในเลขฐานสอง, 377 ในเลขฐานแปด, FF ในเลขฐานสิบหก"}, {"label": "1010 ในเลขฐานสอง", "inputs": {"val": "1010", "frm": "2"}, "expect": "10 ในเลขฐานสิบ = 1010 ในเลขฐานสอง, 12 ในเลขฐานแปด, A ในเลขฐานสิบหก"}, {"label": "FF ในเลขฐานสิบหก", "inputs": {"val": "FF", "frm": "16"}, "expect": "255 ในเลขฐานสิบ = 11111111 ในเลขฐานสอง, 377 ในเลขฐานแปด, FF ในเลขฐานสิบหก"}, {"label": "17 ในเลขฐานแปด", "inputs": {"val": "17", "frm": "8"}, "expect": "15 ในเลขฐานสิบ = 1111 ในเลขฐานสอง, 17 ในเลขฐานแปด, F ในเลขฐานสิบหก"}, {"label": "ไม่ใช่เลขฐานสอง: 102 มี 2 ซึ่งเลขฐานสองไม่อนุญาต", "inputs": {"val": "102", "frm": "2"}, "expect_state": "ข้อผิดพลาด", "expect_text": "ข้อความที่ชัดเจน: ตัวเลขฐานสองใช้ 0 และ 1 เท่านั้น"}], "fields": ["val", "frm"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "255 ในเลขฐานสิบ", "inputs": {"val": "255", "frm": "10"}, "expect": "255 ในเลขฐานสิบ = 11111111 ในเลขฐานสอง, 377 ในเลขฐานแปด, FF ในเลขฐานสิบหก"}, {"label": "1010 ในเลขฐานสอง", "inputs": {"val": "1010", "frm": "2"}, "expect": "10 ในเลขฐานสิบ = 1010 ในเลขฐานสอง, 12 ในเลขฐานแปด, A ในเลขฐานสิบหก"}, {"label": "FF ในเลขฐานสิบหก", "inputs": {"val": "FF", "frm": "16"}, "expect": "255 ในเลขฐานสิบ = 11111111 ในเลขฐานสอง, 377 ในเลขฐานแปด, FF ในเลขฐานสิบหก"}, {"label": "17 ในเลขฐานแปด", "inputs": {"val": "17", "frm": "8"}, "expect": "15 ในเลขฐานสิบ = 1111 ในเลขฐานสอง, 17 ในเลขฐานแปด, F ในเลขฐานสิบหก"}, {"label": "ไม่ใช่เลขฐานสอง: 102 มี 2 ซึ่งเลขฐานสองไม่อนุญาต", "inputs": {"val": "102", "frm": "2"}, "expect_state": "error", "expect_text": "ข้อความที่ชัดเจน: ตัวเลขฐานสองใช้ 0 และ 1 เท่านั้น"}], "fields": ["val", "frm"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

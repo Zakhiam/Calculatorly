@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ellenőrizve ✓</div>
         <div class="result-label">Eredmény</div>
-        <div class="result" id="result">255 tízes számrendszerben = 11111111 kettes, 377 nyolcas, FF tizenhatos számrendszerben</div>
-        <div class="result-sentence" id="sentence">255 tízes számrendszerben 11111111 kettes, 377 nyolcas és FF tizenhatos számrendszerben.</div>
+        <div class="result" id="result">255 tizedes = 11111111 binárisan, 377 oktálisan, FF hexadecimálisan</div>
+        <div class="result-sentence" id="sentence">255 -ban decimal 11111111 binárisan, 377 oktálisan, és FF hexadecimálisan.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,22 +130,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Az Ön eredménye, lerajzolva</h2>
       <p>Ez a sáv és táblázat a fent beírt számokból készül. Változtasson meg egy számot, és velük együtt változnak.</p>
-      <div class="bar" role="img" id="bar" aria-label="Sáv: az 1-es bitek aránya a kettes számrendszerbeli formában">
+      <div class="bar" role="img" id="bar" aria-label="Sáv, amely az 1-es bitek arányát mutatja a bináris alakban">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Egyesek a bináris formában: 8 a 8 bitből</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Az 1-es bitek részesedése a bináris formában</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Egyesek a bináris alakban: 8 -ból 8 bit</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Az 1-es bitek aránya a bináris alakban</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Az összeg része</th><th scope="col" class="num">Érték</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Kettes számrendszer</td><td class="num">11111111</td></tr>
-            <tr><td>Oktális</td><td class="num">377</td></tr>
-            <tr><td>Tizedestört</td><td class="num">255</td></tr>
-            <tr><td>Hexadecimális</td><td class="num">FF</td></tr>
+            <tr><td>Binary</td><td class="num">11111111</td></tr>
+            <tr><td>Octal</td><td class="num">377</td></tr>
+            <tr><td>Decimal</td><td class="num">255</td></tr>
+            <tr><td>Hexadecimal</td><td class="num">FF</td></tr>
             <tr><td>Az 1-es bitek száma</td><td class="num">8</td></tr>
           </tbody>
         </table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Terv ehhez az eszközhöz:</strong> csak egy oldal, a Matematika központban, a megosztott sablonból építve, könyvtárak és szerver nélkül. A szervert igénylő biztonsági tételek (bejelentkezés, adatbázis, jelszószabályok) N/A — ez egy statikus oldal bejelentkezés és tárolt adatok nélkül.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "255 tízes számrendszerben", "inputs": {"val": "255", "frm": "10"}, "expect": "255 tízes számrendszerben = 11111111 kettes, 377 nyolcas, FF tizenhatos számrendszerben"}, {"label": "1010 kettes számrendszerben", "inputs": {"val": "1010", "frm": "2"}, "expect": "10 tízes számrendszerben = 1010 kettes, 12 nyolcas, A tizenhatos számrendszerben"}, {"label": "FF tizenhatos számrendszerben", "inputs": {"val": "FF", "frm": "16"}, "expect": "255 tízes számrendszerben = 11111111 kettes, 377 nyolcas, FF tizenhatos számrendszerben"}, {"label": "17 nyolcas számrendszerben", "inputs": {"val": "17", "frm": "8"}, "expect": "15 tízes számrendszerben = 1111 kettes, 17 nyolcas, F tizenhatos számrendszerben"}, {"label": "Nem bináris: a 102-nek van 2-ese, amit a bináris nem enged meg", "inputs": {"val": "102", "frm": "2"}, "expect_state": "error", "expect_text": "Egyértelmű üzenet: a kettes számjegyek csak 0 és 1"}], "fields": ["val", "frm"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "255 tízes számrendszerben", "inputs": {"val": "255", "frm": "10"}, "expect": "255 tizedes = 11111111 binárisan, 377 oktálisan, FF hexadecimálisan"}, {"label": "1010 kettes számrendszerben", "inputs": {"val": "1010", "frm": "2"}, "expect": "10 tizedes = 1010 binárisan, 12 oktálisan, A hexadecimálisan"}, {"label": "FF tizenhatos számrendszerben", "inputs": {"val": "FF", "frm": "16"}, "expect": "255 tizedes = 11111111 binárisan, 377 oktálisan, FF hexadecimálisan"}, {"label": "17 nyolcas számrendszerben", "inputs": {"val": "17", "frm": "8"}, "expect": "15 tizedes = 1111 binárisan, 17 oktálisan, F hexadecimálisan"}, {"label": "Nem bináris: a 102-nek van 2-ese, amit a bináris nem enged meg", "inputs": {"val": "102", "frm": "2"}, "expect_state": "error", "expect_text": "Egyértelmű üzenet: a kettes számjegyek csak 0 és 1"}], "fields": ["val", "frm"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

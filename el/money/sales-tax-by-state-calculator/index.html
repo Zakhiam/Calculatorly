@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ελέγχθηκε ✓</div>
         <div class="result-label">Αποτέλεσμα</div>
         <div class="result" id="result">$7.25</div>
-        <div class="result-sentence" id="sentence">Σε $100.00 purchase σε Καλιφόρνια βάση φόρος πωλήσεων είναι $7.25, ώστε το σύνολο είναι $107.25. Κομητεία και πόλη φόρος μπορεί προσθέστε περισσότερο.</div>
+        <div class="result-sentence" id="sentence">Σε $100.00 purchase σε California βάση φόρος πωλήσεων είναι $7.25, ώστε το σύνολο είναι $107.25. Κομητεία και πόλη φόρος μπορεί προσθέστε περισσότερο.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,7 +142,7 @@
           <thead><tr><th scope="col">Μέρος του σας άθροισμα</th><th scope="col" class="num">Τιμή</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Τιμή πριν από φόρος</td><td class="num">$100.00</td></tr>
-            <tr><td>Βάση επιτόκιο σε Καλιφόρνια</td><td class="num">7.250%</td></tr>
+            <tr><td>Βάση επιτόκιο σε California</td><td class="num">7.250%</td></tr>
             <tr><td>Βάση φόρος πωλήσεων (το αποτέλεσμά σας)</td><td class="num">$7.25</td></tr>
             <tr><td>Σύνολο σε αμοιβή</td><td class="num">$107.25</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο χρήματα κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "$100 Σε Καλιφόρνια (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 Σε Τέξας (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 Σε Όρεγκον (όχι φόρος πωλήσεων)", "inputs": {"price": "100", "state": "Ή"}, "expect": "$0.00"}, {"label": "$100 Σε Οντάριο, Καναδάς (13%)", "inputs": {"price": "100", "state": "Σε"}, "expect": "$13.00"}, {"label": "Κενός είσοδος: τιμή απομένει κενό", "inputs": {"price": "", "state": "ca"}, "expect_state": "Κενός", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}], "fields": ["Τιμή", "Πολιτεία"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "$100 Σε Καλιφόρνια (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 Σε Τέξας (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 Σε Όρεγκον (όχι φόρος πωλήσεων)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "$100 Σε Οντάριο, Καναδάς (13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "Κενός είσοδος: τιμή απομένει κενό", "inputs": {"price": "", "state": "ca"}, "expect_state": "empty", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}], "fields": ["price", "state"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

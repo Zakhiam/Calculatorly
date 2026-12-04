@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">A$3,200.00</div>
-        <div class="result-sentence" id="sentence">A$10,000.00를 희생하면 A$3,200.00의 세금이 절약됩니다. 실손 급여는 A$70,680.00로 감소하고 A$8,500.00는 퇴직연금에 들어갑니다.</div>
+        <div class="result-sentence" id="sentence">희생 A$10,000.00 저장 A$3,200.00 세금으로; 집에 가져가는 급여는 다음과 같습니다. A$70,680.00 그리고 A$8,500.00 슈퍼에 들어갑니다.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 급여 및 세금 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "급여-희생-au", "chart": "바 테이블", "tests": [{"label": "A$100,000 급여, A$10,000 희생", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "급여 A$60,000, 희생 A$5,000", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "급여 A$45,000, 희생 A$5,000", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "빈 입력: 공백으로 남겨두기", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 가치: A$999,999,999,999 급여", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["급여", "희생"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-au", "chart": "바 테이블", "tests": [{"label": "A$100,000 급여, A$10,000 희생", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "급여 A$60,000, 희생 A$5,000", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "급여 A$45,000, 희생 A$5,000", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "빈 입력: 공백으로 남겨두기", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 가치: A$999,999,999,999 급여", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

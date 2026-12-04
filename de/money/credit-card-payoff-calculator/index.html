@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">33 Monate, $1,522.10 Zinsen</div>
-        <div class="result-sentence" id="sentence">Insgesamt $6,522.10 über 33 Monate gezahlt. Zinsen im ersten Monat $83.33.</div>
+        <div class="result-sentence" id="sentence">Gezahlter Gesamtbetrag $6,522.10 über 33 Monate. Zinsen im ersten Monat $83.33.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt den Kartensaldo $5,000.00 vom Gesamtbetrag $6,522.10">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt den Kartensaldo $5,000.00 von der gezahlten Summe $6,522.10">
         <div class="seg-a" style="width:76.66%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,10 +145,10 @@
         <table>
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Monate, um die Karte zu tilgen</td><td class="num">33 Monate</td></tr>
-            <tr><td>Gesamt gezahlt</td><td class="num">$6,522.10</td></tr>
-            <tr><td>Zinsen gesamt (Ihr Ergebnis)</td><td class="num">$1,522.10</td></tr>
-            <tr><td>Zinsen des ersten Monats</td><td class="num">$83.33</td></tr>
+            <tr><td>Monate bis zur Kartenbegleichung</td><td class="num">33 Monate</td></tr>
+            <tr><td>Gezahlter Gesamtbetrag</td><td class="num">$6,522.10</td></tr>
+            <tr><td>Gesamtzinsen (Ihr Ergebnis)</td><td class="num">$1,522.10</td></tr>
+            <tr><td>Zinsen im ersten Monat</td><td class="num">$83.33</td></tr>
             <tr><td>Letzte Zahlung</td><td class="num">$122.10</td></tr>
           </tbody>
         </table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Geld“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "Balken", "tests": [{"label": "$5,000 bei 20%, Zahlung von $200 pro Monat", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 Monate, $1,522.10 Zinsen"}, {"label": "$1,000 bei 15%, Zahlung von $100 pro Monat", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 Monate, $75.03 Zinsen"}, {"label": "Zahlung zu klein: $50 pro Monat auf $5,000 bei 20 %", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "Die Zahlung deckt die Monatszinsen nicht, sodass der Saldo niemals sinkt"}, {"label": "Leere Eingabe: das Saldo-Feld leer gelassen", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr großer Saldo: $999,999,999,999 zu 12%, Zahlung von $20,000,000,000 pro Monat", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 Monate, $393,236,631,603.61 Zinsen"}], "fields": ["Saldo", "rate", "payment"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "Balken", "tests": [{"label": "$5,000 bei 20%, Zahlung von $200 pro Monat", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 Monate, $1,522.10 Zinsen"}, {"label": "$1,000 bei 15%, Zahlung von $100 pro Monat", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 Monate, $75.03 Zinsen"}, {"label": "Zahlung zu klein: $50 pro Monat auf $5,000 bei 20 %", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "Die Zahlung deckt die Monatszinsen nicht, sodass der Saldo niemals sinkt"}, {"label": "Leere Eingabe: das Saldo-Feld leer gelassen", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr großer Saldo: $999,999,999,999 zu 12%, Zahlung von $20,000,000,000 pro Monat", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 Monate, $393,236,631,603.61 Zinsen"}], "fields": ["balance", "rate", "payment"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

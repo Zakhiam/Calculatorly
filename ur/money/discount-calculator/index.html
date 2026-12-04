@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">60.00</div>
-        <div class="result-sentence" id="sentence">فروخت کی قیمت 20.00 کو بچانے کے بعد 60.00 ہے (80.00 کی قیمت میں 25.00% چھوٹ)۔</div>
+        <div class="result-sentence" id="sentence">فروخت کی قیمت ہے۔ 60.00 بچانے کے بعد 20.00 (25.00کی قیمت سے چھوٹ 80.00).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,13 +129,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>آپ کا نتیجہ، خاکے میں</h2>
       <p>یہ بار اور ٹیبل آپ کے اوپر ٹائپ کردہ نمبروں سے تیار کیے گئے ہیں۔ ایک نمبر تبدیل کریں اور وہ اس کے ساتھ بدل جاتے ہیں۔</p>
-      <div class="bar" role="img" id="bar" aria-label="بار پوری قیمت 80.00 میں سے فروخت کی قیمت 60.00 دکھا رہا ہے۔">
+      <div class="bar" role="img" id="bar" aria-label="بار فروخت کی قیمت دکھا رہا ہے۔ 60.00 پوری قیمت سے باہر 80.00">
         <div class="seg-a" style="width:75%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">فروخت کی قیمت: 60.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">آپ بچاتے ہیں: 20.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">آپ محفوظ کریں: 20.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -143,7 +143,7 @@
           <tbody id="break-body">
             <tr><td>پوری قیمت</td><td class="num">80.00</td></tr>
             <tr><td>رعایت (25.00%)</td><td class="num">−20.00</td></tr>
-            <tr><td>آپ بچاتے ہیں</td><td class="num">20.00</td></tr>
+            <tr><td>آپ بچائیں۔</td><td class="num">20.00</td></tr>
             <tr><td>فروخت کی قیمت (آپ کا نتیجہ)</td><td class="num">60.00</td></tr>
           </tbody>
         </table>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، منی ہب میں، بغیر کسی لائبریری اور سرور کے مشترکہ ٹیمپلیٹ سے بنایا گیا ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "رعایت", "chart": "بار ٹیبل", "tests": [{"label": "25% کی چھوٹ کے ساتھ 80 کی فروخت کی قیمت کیا ہے؟", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "10% کی چھوٹ کے ساتھ 120 کی فروخت کی قیمت کیا ہے؟", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "راؤنڈنگ چیک: 49.99 کی 50% چھوٹ (49.99 کا نصف 24.995 ہے)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "خالی ان پٹ: قیمت کا خانہ خالی چھوڑ دیا گیا۔", "inputs": {"price": "", "pct": "25"}, "expect_state": "خالی", "expect_text": "ریاست: خالی"}, {"label": "بہت بڑی قدر: 999,999,999,999 پر 50% چھوٹ", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["قیمت", "pct"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "discount", "chart": "بار ٹیبل", "tests": [{"label": "25% کی چھوٹ کے ساتھ 80 کی فروخت کی قیمت کیا ہے؟", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "10% کی چھوٹ کے ساتھ 120 کی فروخت کی قیمت کیا ہے؟", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "راؤنڈنگ چیک: 49.99 کی 50% چھوٹ (49.99 کا نصف 24.995 ہے)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "خالی ان پٹ: قیمت کا خانہ خالی چھوڑ دیا گیا۔", "inputs": {"price": "", "pct": "25"}, "expect_state": "empty", "expect_text": "ریاست: خالی"}, {"label": "بہت بڑی قدر: 999,999,999,999 پر 50% چھوٹ", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

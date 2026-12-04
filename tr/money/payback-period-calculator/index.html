@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">2 yıl, 6 ay</div>
-        <div class="result-sentence" id="sentence">Her yıl $4,000.00 geri gelen $10,000.00 tutarındaki bir yatırım 2 yıl, 6 ayda kendini öder.</div>
+        <div class="result-sentence" id="sentence">Yatırım: $10,000.00 $4,000.00 her yıl geri gelmek kendini öder: 2 yıl, 6 ay.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,23 +129,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: 10 yıla karşı geri ödeme süresi">
+      <div class="bar" role="img" id="bar" aria-label="10 yıla karşı geri ödeme süresini gösteren çubuk">
         <div class="seg-a" style="width:25%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Geri ödeme süresi: 2 yıl, 6 ay</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">10 yıla karşı gösterilir</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">10 yıla karşı gösterildi</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Yatırım</td><td class="num">$10,000.00</td></tr>
+            <tr><td>Investment</td><td class="num">$10,000.00</td></tr>
             <tr><td>Yıllık nakit akışı</td><td class="num">$4,000.00</td></tr>
-            <tr><td>Yıl olarak geri ödeme</td><td class="num">2.50</td></tr>
-            <tr><td>Yıllar</td><td class="num">2</td></tr>
-            <tr><td>Aylar</td><td class="num">6</td></tr>
+            <tr><td>Yıllık geri ödeme</td><td class="num">2.50</td></tr>
+            <tr><td>Years</td><td class="num">2</td></tr>
+            <tr><td>Months</td><td class="num">6</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Para merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "payback-period", "chart": "geri ödeme", "tests": [{"label": "$10,000.00 yatırın, yılda $4,000.00 geri alın", "inputs": {"i": "10000", "c": "4000"}, "expect": "2 yıl, 6 ay"}, {"label": "$5,000.00 yatırın, yılda $5,000.00 geri alın", "inputs": {"i": "5000", "c": "5000"}, "expect": "1 yıl, 0 ay"}, {"label": "$12,000.00 yatırın, yılda $1,000.00 geri alın", "inputs": {"i": "12000", "c": "1000"}, "expect": "12 yıl, 0 ay"}, {"label": "$7,500.00 yatırın, yılda $2,500.00 geri alın", "inputs": {"i": "7500", "c": "2500"}, "expect": "3 yıl, 0 ay"}, {"label": "Sıfır kontrolü: yıllık nakit sıfır; bu yüzden asla geri ödemez", "inputs": {"i": "10000", "c": "0"}, "expect_state": "hata", "expect_text": "Açık mesaj: yatırım asla kendini ödemez"}], "fields": ["i", "c"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "payback-period", "chart": "geri ödeme", "tests": [{"label": "$10,000.00 yatırın, yılda $4,000.00 geri alın", "inputs": {"i": "10000", "c": "4000"}, "expect": "2 yıl, 6 ay"}, {"label": "$5,000.00 yatırın, yılda $5,000.00 geri alın", "inputs": {"i": "5000", "c": "5000"}, "expect": "1 yıl, 0 ay"}, {"label": "$12,000.00 yatırın, yılda $1,000.00 geri alın", "inputs": {"i": "12000", "c": "1000"}, "expect": "12 yıl, 0 ay"}, {"label": "$7,500.00 yatırın, yılda $2,500.00 geri alın", "inputs": {"i": "7500", "c": "2500"}, "expect": "3 yıl, 0 ay"}, {"label": "Sıfır kontrolü: yıllık nakit sıfır; bu yüzden asla geri ödemez", "inputs": {"i": "10000", "c": "0"}, "expect_state": "error", "expect_text": "Açık mesaj: yatırım asla kendini ödemez"}], "fields": ["i", "c"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

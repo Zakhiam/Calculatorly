@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">33 חודשים, ריבית של $1,522.10</div>
-        <div class="result-sentence" id="sentence">סכום ששולם $6,522.10 על פני 33 חודשים. ריבית החודש הראשון $83.33.</div>
+        <div class="result-sentence" id="sentence">סכום ששולם $6,522.10 על פני 33 חודשים. הריבית של החודש הראשון $83.33.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את יתרת הכרטיס של $5,000.00 מתוך סך $6,522.10 ששולם">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את יתרת הכרטיס $5,000.00 מתוך הסכום ששולם $6,522.10">
         <div class="seg-a" style="width:76.66%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,10 +145,10 @@
         <table>
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>חודשים לסלק את הכרטיס</td><td class="num">33 חודשים</td></tr>
+            <tr><td>חודשים לניקוי הכרטיס</td><td class="num">33 חודשים</td></tr>
             <tr><td>סכום ששולם</td><td class="num">$6,522.10</td></tr>
             <tr><td>ריבית כוללת (התוצאה שלכם)</td><td class="num">$1,522.10</td></tr>
-            <tr><td>ריבית חודש ראשון</td><td class="num">$83.33</td></tr>
+            <tr><td>הריבית של החודש הראשון</td><td class="num">$83.33</td></tr>
             <tr><td>תשלום אחרון</td><td class="num">$122.10</td></tr>
           </tbody>
         </table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, ב-Money hub, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "תשלום כרטיס אשראי", "chart": "בר", "tests": [{"label": "$5,000 ב-20%, משלמים $200 לחודש", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 חודשים, ריבית של $1,522.10"}, {"label": "$1,000 ב-15%, משלמים $100 לחודש", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 חודשים, ריבית של $75.03"}, {"label": "תשלום קטן מדי: $50 לחודש על $5,000 ב-20%", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "לא בתוקף", "expect_text": "התשלום אינו מכסה את הריבית החודשית, כך שהיתרה לעולם אינה נופלת"}, {"label": "קלט ריק: תיבת האיזון נותרה ריקה", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "ריק", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "יתרה גדולה מאוד: $999,999,999,999 ב-12%, משלמים $20,000,000,000 בחודש", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 חודשים, ריבית $393,236,631,603.61"}], "fields": ["לאזן", "קצב", "תשלום"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "בר", "tests": [{"label": "$5,000 ב-20%, משלמים $200 לחודש", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 חודשים, ריבית של $1,522.10"}, {"label": "$1,000 ב-15%, משלמים $100 לחודש", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 חודשים, ריבית של $75.03"}, {"label": "תשלום קטן מדי: $50 לחודש על $5,000 ב-20%", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "התשלום אינו מכסה את הריבית החודשית, כך שהיתרה לעולם אינה נופלת"}, {"label": "קלט ריק: תיבת האיזון נותרה ריקה", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "empty", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "יתרה גדולה מאוד: $999,999,999,999 ב-12%, משלמים $20,000,000,000 בחודש", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 חודשים, ריבית של $393,236,631,603.61"}], "fields": ["balance", "rate", "payment"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">23:15</div>
-        <div class="result-sentence" id="sentence">90 منٹ کے 5 نیند کے چکر کے بعد 07:00 پر جاگنے کے لیے، 23:15 پر سو جائیں۔ 6 سائیکلوں کے لیے 21:45 پر اور 4 سائیکلوں کے لیے 00:45 پر سو جائیں۔</div>
+        <div class="result-sentence" id="sentence">پر جاگنا 07:00 90 منٹ کے 5 نیند کے چکروں کے بعد، پر سو جائیں۔ 23:15. 6 چکروں کے لیے سو جائیں۔ 21:45، اور 4 سائیکلوں کے لیے 00:45.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,8 +134,8 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">بہترین سونے کا وقت (5 چکر، 7.5 گھنٹے): 23:15</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">6 سائیکل (9 گھنٹے): 21:45 | 4 سائیکل (6 گھنٹے): 00:45</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">سونے کا بہترین وقت (5 سائیکل، 7.5 گھنٹے): 23:15</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">6 سائیکل (9 گھنٹے): 21:45  |  4 سائیکل (6 گھنٹے): 00:45</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -143,9 +143,9 @@
           <tbody id="break-body">
             <tr><td>جاگنے کا وقت</td><td class="num">07:00</td></tr>
             <tr><td>سو جانے میں منٹ</td><td class="num">15</td></tr>
-            <tr><td>6 چکروں کے لیے سونے کا وقت (9 گھنٹے)</td><td class="num">21:45</td></tr>
-            <tr><td>5 چکروں کے لیے سونے کا وقت (7.5 گھنٹے، آپ کا نتیجہ)</td><td class="num">23:15</td></tr>
-            <tr><td>4 چکروں کے لیے سونے کا وقت (6 گھنٹے)</td><td class="num">00:45</td></tr>
+            <tr><td>سونے کا وقت 6 سائیکل (9 گھنٹے)</td><td class="num">21:45</td></tr>
+            <tr><td>سونے کا وقت 5 سائیکلوں کے لیے (7.5 گھنٹے، آپ کا نتیجہ)</td><td class="num">23:15</td></tr>
+            <tr><td>سونے کا وقت 4 سائیکل (6 گھنٹے)</td><td class="num">00:45</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، ہیلتھ اینڈ فٹنس ہب میں، مشترکہ ٹیمپلیٹ سے بنایا گیا ہے جس میں کوئی لائبریری اور سرور نہیں ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "سونا", "chart": "بار ٹیبل", "tests": [{"label": "سو جانے کے لیے 07:00، 15 منٹ پر جاگیں۔", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "سو جانے کے لیے 06:00، 30 منٹ پر جاگیں۔", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "08:30 اٹھو، سونے کا وقت نہیں ہے۔", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "خالی ان پٹ: جاگنے کا وقت خالی چھوڑ دیا گیا۔", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "خالی", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑی قیمت: سونے کے لیے 999 منٹ", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "رینج", "expect_text": "سونے کے منٹ 0 اور 120 کے درمیان ہونے چاہئیں۔"}], "fields": ["جاگنا", "سو جانا"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "بار ٹیبل", "tests": [{"label": "سو جانے کے لیے 07:00، 15 منٹ پر جاگیں۔", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "سو جانے کے لیے 06:00، 30 منٹ پر جاگیں۔", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "08:30 اٹھو، سونے کا وقت نہیں ہے۔", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "خالی ان پٹ: جاگنے کا وقت خالی چھوڑ دیا گیا۔", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "empty", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑی قیمت: سونے کے لیے 999 منٹ", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "سونے کے منٹ 0 اور 120 کے درمیان ہونے چاہئیں۔"}], "fields": ["wake", "fall_asleep"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

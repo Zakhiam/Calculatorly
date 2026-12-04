@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">C$8,242.73</div>
-        <div class="result-sentence" id="sentence">Liittovaltion tuloverosi on C$8,242.73 vuodessa C$70,000.00 palkasta, perusmäärän hyvityksen C$2,303.28 jälkeen. Provinssivero ei sisälly.</div>
+        <div class="result-sentence" id="sentence">Liittovaltion tuloverosi on C$8,242.73 vuodessa palkasta C$70,000.00, perusmäärän hyvityksen jälkeen C$2,303.28. Provinssivero ei sisälly.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -136,7 +136,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Liittovaltion tulovero: C$8,242.73</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Perushenkilökohtainen määrä: C$16,452.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Perusmäärä: C$16,452.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -144,11 +144,11 @@
           <tbody id="break-body">
             <tr><td>Bruttopalkka</td><td class="num">C$70,000.00</td></tr>
             <tr><td>Vero portaista, ennen hyvityksiä</td><td class="num">C$10,546.01</td></tr>
-            <tr><td>Perushenkilökohtainen määrä</td><td class="num">C$16,452.00</td></tr>
-            <tr><td>Hyvitys 14%:lla (perusmäärä × 14%)</td><td class="num">−C$2,303.28</td></tr>
+            <tr><td>Perusmäärä</td><td class="num">C$16,452.00</td></tr>
+            <tr><td>Credit at 14% (basic personal amount × 14%)</td><td class="num">−C$2,303.28</td></tr>
             <tr><td>Liittovaltion tulovero (tuloksesi)</td><td class="num">C$8,242.73</td></tr>
             <tr><td>Liittovaltion vero kuukaudessa</td><td class="num">C$686.89</td></tr>
-            <tr><td>Tehokas verokanta</td><td class="num">11.78%</td></tr>
+            <tr><td>Efektiivinen verokorko</td><td class="num">11.78%</td></tr>
           </tbody>
         </table>
       </div>
@@ -230,7 +230,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Palkka ja vero -keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-ca", "chart": "bar-table", "tests": [{"label": "Liittovaltion vero: C$70,000 vuonna 2026", "inputs": {"salary": "70000"}, "expect": "C$8,242.73"}, {"label": "Liittovaltion vero: C$40,000 vuonna 2026", "inputs": {"salary": "40000"}, "expect": "C$3,296.72"}, {"label": "Liittovaltion vero: C$150,000 vuonna 2026", "inputs": {"salary": "150000"}, "expect": "C$26,455.25"}, {"label": "Tyhjä syöte: palkkalaatikko jätetty tyhjäksi", "inputs": {"salary": ""}, "expect_state": "tyhjä", "expect_text": "Osavaltio: tyhjä"}, {"label": "Erittäin suuri arvo: C$999,999,999,999 vuonna 2026", "inputs": {"salary": "999999999999"}, "expect": "C$329,999,971,899.66"}], "fields": ["palkka"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-ca", "chart": "bar-table", "tests": [{"label": "Liittovaltion vero: C$70,000 vuonna 2026", "inputs": {"salary": "70000"}, "expect": "C$8,242.73"}, {"label": "Liittovaltion vero: C$40,000 vuonna 2026", "inputs": {"salary": "40000"}, "expect": "C$3,296.72"}, {"label": "Liittovaltion vero: C$150,000 vuonna 2026", "inputs": {"salary": "150000"}, "expect": "C$26,455.25"}, {"label": "Tyhjä syöte: palkkalaatikko jätetty tyhjäksi", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Osavaltio: tyhjä"}, {"label": "Erittäin suuri arvo: C$999,999,999,999 vuonna 2026", "inputs": {"salary": "999999999999"}, "expect": "C$329,999,971,899.66"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>تم التحقق ✓</div>
         <div class="result-label">النتيجة</div>
         <div class="result" id="result">$32.88</div>
-        <div class="result-sentence" id="sentence">فاتورة بقيمة $5,000.00 بفائدة 8.00% سنويًا، دُفعت متأخرة 30 يومًا، تستحق فائدة قدرها $32.88.</div>
+        <div class="result-sentence" id="sentence">A $5,000.00 فاتورة بمعدل 8.00% سنويًا، مدفوعة 30 أيام متأخرة، يدين بـ $32.88 كفائدة.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -153,7 +153,7 @@
             <tr><td>معدل الفائدة السنوي</td><td class="num">8.00%</td></tr>
             <tr><td>الأيام المتأخرة</td><td class="num">30</td></tr>
             <tr><td>الفائدة المستحقة (نتيجتك)</td><td class="num">$32.88</td></tr>
-            <tr><td>الإجمالي المدفوع (الفاتورة + الفائدة)</td><td class="num">$5,032.88</td></tr>
+            <tr><td>الإجمالي الواجب دفعه (فاتورة + فائدة)</td><td class="num">$5,032.88</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>خطة هذه الأداة:</strong> صفحة واحدة فقط، في مركز الراتب والضرائب، مبنية من القالب المشترك دون مكتبات ودون خادم. وعناصر الأمان التي تحتاج إلى خادم (تسجيل الدخول وقاعدة البيانات وقواعد كلمات المرور) غير قابلة للتطبيق — فهذه صفحة ثابتة بلا تسجيل دخول وبلا بيانات مخزنة.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 بفائدة 8%، متأخر 30 يومًا", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 بفائدة 10%، متأخر 90 يومًا", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "دُفع في تاريخ الاستحقاق: لا فائدة", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "مدخلات فارغة: المبلغ تُرك فارغًا", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "رسالة موجه، لا نتيجة، لا NaN"}, {"label": "دُفع قبل تاريخ الاستحقاق", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "تاريخ الدفع قبل تاريخ الاستحقاق، فلا فائدة متأخرة مستحقة."}], "fields": ["المبلغ", "rate", "due", "paid"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 بفائدة 8%، متأخر 30 يومًا", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 بفائدة 10%، متأخر 90 يومًا", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "دُفع في تاريخ الاستحقاق: لا فائدة", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "مدخلات فارغة: المبلغ تُرك فارغًا", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "رسالة موجه، لا نتيجة، لا NaN"}, {"label": "دُفع قبل تاريخ الاستحقاق", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "تاريخ الدفع قبل تاريخ الاستحقاق، فلا فائدة متأخرة مستحقة."}], "fields": ["amount", "rate", "due", "paid"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

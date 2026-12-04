@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>जाँचा गया ✓</div>
         <div class="result-label">परिणाम</div>
         <div class="result" id="result">पैक B बेहतर मूल्य है</div>
-        <div class="result-sentence" id="sentence">पैक A: प्रति इकाई $0.0060। पैक B: प्रति इकाई $0.0050। पैक B प्रति इकाई $0.0010 बचाता है।</div>
+        <div class="result-sentence" id="sentence">Pack A: $0.0060 प्रति इकाई। Pack B: $0.0050 प्रति इकाई। Pack B $ बचाता है0.0010 प्रति इकाई।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,21 +137,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>आपका परिणाम, चित्र में</h2>
       <p>यह बार और तालिका ऊपर डाली गई संख्याओं से बनाई गई हैं। कोई संख्या बदलें और वे उसके साथ बदल जाएँगी।</p>
-      <div class="bar" role="img" id="bar" aria-label="बार सबसे महंगी के मुकाबले सस्ती प्रति यूनिट कीमत दिखाता है">
+      <div class="bar" role="img" id="bar" aria-label="सबसे महँगे के मुकाबले सस्ती इकाई कीमत दिखाता बार">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">सस्ता पैक: $0.0050 प्रति यूनिट</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">सबसे महंगा पैक: $0.0060 प्रति यूनिट</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">सस्ता पैक: $0.0050 प्रति इकाई</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">सबसे महँगा पैक: $0.0060 प्रति इकाई</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">आपके हिसाब का हिस्सा</th><th scope="col" class="num">मान</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>पैक A इकाई कीमत</td><td class="num">$0.0060 प्रति यूनिट</td></tr>
-            <tr><td>पैक B इकाई कीमत</td><td class="num">$0.0050 प्रति यूनिट</td></tr>
-            <tr><td>प्रति यूनिट अंतर</td><td class="num">$0.0010</td></tr>
+            <tr><td>Pack A इकाई मूल्य</td><td class="num">$0.0060 प्रति इकाई</td></tr>
+            <tr><td>Pack B इकाई मूल्य</td><td class="num">$0.0050 प्रति इकाई</td></tr>
+            <tr><td>प्रति इकाई अंतर</td><td class="num">$0.0010</td></tr>
             <tr><td>बेहतर मूल्य (आपका परिणाम)</td><td class="num">पैक B बेहतर मूल्य है</td></tr>
           </tbody>
         </table>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>इस टूल की योजना:</strong> सिर्फ़ एक पेज, रोज़ाना हब में, साझा टेम्पलेट से बनाया गया, बिना लाइब्रेरी और बिना सर्वर। सुरक्षा चीज़ें जिनके लिए सर्वर चाहिए (लॉगिन, डेटाबेस, पासवर्ड नियम) N/A हैं — यह बिना लॉगिन और बिना सहेजे डेटा वाला स्थिर पेज है।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "बार", "tests": [{"label": "पैक A $3.00 500 के लिए, पैक B $5.00 1,000 के लिए", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "पैक B बेहतर मूल्य है"}, {"label": "पैक A $1.00 100 के लिए, पैक B $3.00 200 के लिए", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "पैक A बेहतर मूल्य है"}, {"label": "पैक आकार शून्य: पैक A आकार 0 है", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "शून्य", "expect_text": "पैक का आकार शून्य नहीं हो सकता"}, {"label": "खाली इनपुट: पैक A कीमत खाली छोड़ी गई", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "प्रॉम्प्ट संदेश, कोई परिणाम नहीं, कोई NaN नहीं"}, {"label": "बहुत बड़े पैक: 1,000,000 के लिए $999,999,999,999 बनाम 1,000 के लिए $5", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "पैक B बेहतर मूल्य है"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "बार", "tests": [{"label": "पैक A $3.00 500 के लिए, पैक B $5.00 1,000 के लिए", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "पैक B बेहतर मूल्य है"}, {"label": "पैक A $1.00 100 के लिए, पैक B $3.00 200 के लिए", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "पैक A बेहतर मूल्य है"}, {"label": "पैक आकार शून्य: पैक A आकार 0 है", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "पैक का आकार शून्य नहीं हो सकता"}, {"label": "खाली इनपुट: पैक A कीमत खाली छोड़ी गई", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "प्रॉम्प्ट संदेश, कोई परिणाम नहीं, कोई NaN नहीं"}, {"label": "बहुत बड़े पैक: 1,000,000 के लिए $999,999,999,999 बनाम 1,000 के लिए $5", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "पैक B बेहतर मूल्य है"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

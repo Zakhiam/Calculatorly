@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>తనిఖీ చేయబడింది ✓</div>
         <div class="result-label">ఫలితం</div>
         <div class="result" id="result">108.00</div>
-        <div class="result-sentence" id="sentence">చెల్లించాల్సిన మొత్తం 108.00: 8.00% వద్ద 8.00 అమ్మకపు పన్నుతో 100.00 ధర, మీ సొంత కరెన్సీలో.</div>
+        <div class="result-sentence" id="sentence">చెల్లించాల్సిన మొత్తం 108.00: ధర 100.00 ప్లస్ sales tax 8.00 వద్ద 8.00%, మీ సొంత కరెన్సీలో.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>మీ ఫలితం, గీయబడింది</h2>
       <p>ఈ బార్, పట్టిక మీరు పైన టైప్ చేసిన సంఖ్యల నుంచి గీయబడ్డాయి. సంఖ్యను మార్చండి, అవి దానితో మారుతాయి.</p>
-      <div class="bar" role="img" id="bar" aria-label="మొత్తం 108.00లో అమ్మకపు పన్ను 8.00ను చూపే బార్">
+      <div class="bar" role="img" id="bar" aria-label="అమ్మకపు పన్నును చూపే బార్ 8.00 మొత్తంలో 108.00">
         <div class="seg-a" style="width:7.41%"></div>
         <div class="seg-b"></div>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>ఈ టూల్ కోసం ప్రణాళిక:</strong> ఒక పేజీ మాత్రమే, Money hubలో, లైబ్రరీలు లేకుండా, సర్వర్ లేకుండా భాగస్వామ్య టెంప్లేట్ నుంచి నిర్మించబడింది. సర్వర్ అవసరమైన భద్రతా అంశాలు (login, database, password నియమాలు) N/A — ఇది లాగిన్ లేకుండా, నిల్వ చేసిన డేటా లేకుండా static పేజీ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "అమ్మకపు పన్ను: 100పై 8%", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "అమ్మకపు పన్ను: 250పై 20%", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "పన్ను లేదు: 49.99పై 0%", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "ఖాళీ ఇన్‌పుట్: ధర పెట్టె ఖాళీగా వదిలేయబడింది", "inputs": {"price": "", "rate": "8"}, "expect_state": "empty", "expect_text": "రాష్ట్రం: ఖాళీ"}, {"label": "రేటు 100% పైన: 100పై 150%", "inputs": {"price": "100", "rate": "150"}, "expect_state": "చెల్లనిది", "expect_text": "రేటు 100% పైన, ఫలితం లేదు"}], "fields": ["price", "rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "అమ్మకపు పన్ను: 100పై 8%", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "అమ్మకపు పన్ను: 250పై 20%", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "పన్ను లేదు: 49.99పై 0%", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "ఖాళీ ఇన్‌పుట్: ధర పెట్టె ఖాళీగా వదిలేయబడింది", "inputs": {"price": "", "rate": "8"}, "expect_state": "empty", "expect_text": "రాష్ట్రం: ఖాళీ"}, {"label": "రేటు 100% పైన: 100పై 150%", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "రేటు 100% పైన, ఫలితం లేదు"}], "fields": ["price", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

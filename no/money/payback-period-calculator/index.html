@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">2 år, 6 måneder</div>
-        <div class="result-sentence" id="sentence">En investering på $10,000.00 med $4,000.00 som kommer tilbake hvert år betaler seg tilbake på 2 år, 6 måneder.</div>
+        <div class="result-sentence" id="sentence">En investering på $10,000.00 med $4,000.00 kommer tilbake hvert år betaler seg inn 2 år, 6 måneder.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser tilbakebetalingstiden mot 10 år">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser tilbakebetalingstiden mot 10 år">
         <div class="seg-a" style="width:25%"></div>
         <div class="seg-b"></div>
       </div>
@@ -141,11 +141,11 @@
         <table>
           <thead><tr><th scope="col">En del av summen din</th><th scope="col" class="num">Verdi</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Investering</td><td class="num">$10,000.00</td></tr>
+            <tr><td>Investment</td><td class="num">$10,000.00</td></tr>
             <tr><td>Årlig kontantstrøm</td><td class="num">$4,000.00</td></tr>
             <tr><td>Tilbakebetaling på år</td><td class="num">2.50</td></tr>
-            <tr><td>år</td><td class="num">2</td></tr>
-            <tr><td>Måneder</td><td class="num">6</td></tr>
+            <tr><td>Years</td><td class="num">2</td></tr>
+            <tr><td>Months</td><td class="num">6</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Money-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tilbakebetalingstid", "chart": "tilbakebetaling", "tests": [{"label": "Invester $10,000.00, $4,000.00 et år tilbake", "inputs": {"i": "10000", "c": "4000"}, "expect": "2 år, 6 måneder"}, {"label": "Invester $5,000.00, $5,000.00 et år tilbake", "inputs": {"i": "5000", "c": "5000"}, "expect": "1 år, 0 måneder"}, {"label": "Invester $12,000.00, $1,000.00 et år tilbake", "inputs": {"i": "12000", "c": "1000"}, "expect": "12 år, 0 måneder"}, {"label": "Invester $7,500.00, $2,500.00 et år tilbake", "inputs": {"i": "7500", "c": "2500"}, "expect": "3 år, 0 måneder"}, {"label": "Nullsjekk: årlige kontanter er null, så de betaler seg aldri tilbake", "inputs": {"i": "10000", "c": "0"}, "expect_state": "feil", "expect_text": "Klart budskap: investeringen betaler seg aldri tilbake"}], "fields": ["jeg", "c"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "payback-period", "chart": "tilbakebetaling", "tests": [{"label": "Invester $10,000.00, $4,000.00 et år tilbake", "inputs": {"i": "10000", "c": "4000"}, "expect": "2 år, 6 måneder"}, {"label": "Invester $5,000.00, $5,000.00 et år tilbake", "inputs": {"i": "5000", "c": "5000"}, "expect": "1 år, 0 måneder"}, {"label": "Invester $12,000.00, $1,000.00 et år tilbake", "inputs": {"i": "12000", "c": "1000"}, "expect": "12 år, 0 måneder"}, {"label": "Invester $7,500.00, $2,500.00 et år tilbake", "inputs": {"i": "7500", "c": "2500"}, "expect": "3 år, 0 måneder"}, {"label": "Nullsjekk: årlige kontanter er null, så de betaler seg aldri tilbake", "inputs": {"i": "10000", "c": "0"}, "expect_state": "error", "expect_text": "Klart budskap: investeringen betaler seg aldri tilbake"}], "fields": ["i", "c"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

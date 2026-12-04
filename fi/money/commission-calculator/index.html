@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">$500.00</div>
-        <div class="result-sentence" id="sentence">$5,000.00 myynti 10.00%:n provisiokorolla ansaitsee $500.00 provisiota.</div>
+        <div class="result-sentence" id="sentence">Myynti $5,000.00 provisiokorolla 10.00% ansaitsee $500.00 provisiota.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,9 +142,9 @@
           <thead><tr><th scope="col">Osa laskustasi</th><th scope="col" class="num">Arvo</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Myynti yhteensä</td><td class="num">$5,000.00</td></tr>
-            <tr><td>Provisioprosentti</td><td class="num">10.00%</td></tr>
+            <tr><td>Provisiokorko</td><td class="num">10.00%</td></tr>
             <tr><td>Ansaittu provisio</td><td class="num">$500.00</td></tr>
-            <tr><td>Provisio per $1,000 myyntiä</td><td class="num">$100.00</td></tr>
+            <tr><td>Provisio $1,000 myyntiä kohden</td><td class="num">$100.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -225,7 +225,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Raha-keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "provisio", "chart": "provisio", "tests": [{"label": "Myynti $5,000.00 10%:lla", "inputs": {"s": "5000", "r": "10"}, "expect": "$500.00"}, {"label": "Myynti $12,500.00 8%:lla", "inputs": {"s": "12500", "r": "8"}, "expect": "$1,000.00"}, {"label": "Nollamyyntitarkistus: $0.00 15%:lla", "inputs": {"s": "0", "r": "15"}, "expect": "$0.00"}, {"label": "Pyöristystarkistus: myynti $9,999.99 7.5%:lla", "inputs": {"s": "9999.99", "r": "7.5"}, "expect": "$750.00"}, {"label": "Tyhjä syöte: myyntilaatikko jätetty tyhjäksi", "inputs": {"s": "", "r": "10"}, "expect_state": "tyhjä", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}], "fields": ["s", "r"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "commission", "chart": "provisio", "tests": [{"label": "Myynti $5,000.00 10%:lla", "inputs": {"s": "5000", "r": "10"}, "expect": "$500.00"}, {"label": "Myynti $12,500.00 8%:lla", "inputs": {"s": "12500", "r": "8"}, "expect": "$1,000.00"}, {"label": "Nollamyyntitarkistus: $0.00 15%:lla", "inputs": {"s": "0", "r": "15"}, "expect": "$0.00"}, {"label": "Pyöristystarkistus: myynti $9,999.99 7.5%:lla", "inputs": {"s": "9999.99", "r": "7.5"}, "expect": "$750.00"}, {"label": "Tyhjä syöte: myyntilaatikko jätetty tyhjäksi", "inputs": {"s": "", "r": "10"}, "expect_state": "empty", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}], "fields": ["s", "r"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

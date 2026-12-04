@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">$64,000.00</div>
-        <div class="result-sentence" id="sentence">Studiengebühren von $10,000.00 pro Jahr und Lebenshaltungskosten von $8,000.00 pro Jahr über 4 Jahre, abzüglich $2,000.00 Unterstützung pro Jahr, ergeben insgesamt $64,000.00.</div>
+        <div class="result-sentence" id="sentence">Studiengebühren von $10,000.00 pro Jahr und Lebenshaltungskosten von $8,000.00 pro Jahr für 4 Jahre, abzüglich $2,000.00 pro Jahr an Unterstützung, ergeben $64,000.00 insgesamt.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die Studiengebühren als Anteil der Studiengebühren plus Lebenshaltungskosten">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt Studiengebühren als Anteil von Studiengebühren plus Lebenshaltungskosten">
         <div class="seg-a" style="width:55.56%"></div>
         <div class="seg-b"></div>
       </div>
@@ -151,7 +151,7 @@
           <tbody id="break-body">
             <tr><td>Studiengebühren gesamt</td><td class="num">$40,000.00</td></tr>
             <tr><td>Lebenshaltungskosten gesamt</td><td class="num">$32,000.00</td></tr>
-            <tr><td>Gesamtunterstützung</td><td class="num">$8,000.00</td></tr>
+            <tr><td>Unterstützung gesamt</td><td class="num">$8,000.00</td></tr>
             <tr><td>Gesamtkosten</td><td class="num">$64,000.00</td></tr>
           </tbody>
         </table>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Geld“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "college-cost", "chart": "college", "tests": [{"label": "Studiengebühren $10,000.00, Lebenshaltung $8,000.00, 4 Jahre, Unterstützung $2,000.00", "inputs": {"t": "10000", "l": "8000", "y": "4", "a": "2000"}, "expect": "$64,000.00"}, {"label": "Studiengebühren $20,000.00, Lebenshaltung $12,000.00, 4 Jahre, keine Unterstützung", "inputs": {"t": "20000", "l": "12000", "y": "4", "a": "0"}, "expect": "$128,000.00"}, {"label": "Studiengebühren $15,000.00, Lebenshaltung $9,000.00, 3 Jahre, Unterstützung $5,000.00", "inputs": {"t": "15000", "l": "9000", "y": "3", "a": "5000"}, "expect": "$57,000.00"}, {"label": "Null-Kosten-Prüfung: alle Zahlen null", "inputs": {"t": "0", "l": "0", "y": "4", "a": "0"}, "expect": "$0.00"}, {"label": "Leere Eingabe: das Studiengebühren-Feld leer gelassen", "inputs": {"t": "", "l": "8000", "y": "4", "a": "2000"}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}], "fields": ["t", "l", "y", "a"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "college-cost", "chart": "college", "tests": [{"label": "Studiengebühren $10,000.00, Lebenshaltung $8,000.00, 4 Jahre, Unterstützung $2,000.00", "inputs": {"t": "10000", "l": "8000", "y": "4", "a": "2000"}, "expect": "$64,000.00"}, {"label": "Studiengebühren $20,000.00, Lebenshaltung $12,000.00, 4 Jahre, keine Unterstützung", "inputs": {"t": "20000", "l": "12000", "y": "4", "a": "0"}, "expect": "$128,000.00"}, {"label": "Studiengebühren $15,000.00, Lebenshaltung $9,000.00, 3 Jahre, Unterstützung $5,000.00", "inputs": {"t": "15000", "l": "9000", "y": "3", "a": "5000"}, "expect": "$57,000.00"}, {"label": "Null-Kosten-Prüfung: alle Zahlen null", "inputs": {"t": "0", "l": "0", "y": "4", "a": "0"}, "expect": "$0.00"}, {"label": "Leere Eingabe: das Studiengebühren-Feld leer gelassen", "inputs": {"t": "", "l": "8000", "y": "4", "a": "2000"}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}], "fields": ["t", "l", "y", "a"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -21,10 +21,10 @@ var totalDays = Math.round((asof - dob) / 86400000);
 return { state: "ok", value: y, years: y, months: m, days: d, totalDays: totalDays, totalMonths: y * 12 + m, totalWeeks: Math.floor(totalDays / 7) };
 },
 format: function (r) {
-return r.years + (r.years === 1 ? " 년, " : " 년, ") + r.months + (r.months === 1 ? " 달, " : " 개월, ") + r.days + (r.days === 1 ? " 일" : " 일");
+return r.years + (r.years === 1 ? "년 " : "년 ") + r.months + (r.months === 1 ? "개월 " : "개월 ") + r.days + (r.days === 1 ? "일" : "일");
 },
 render: function (ctx, r) {
-var text = r.years + (r.years === 1 ? " 년, " : " 년, ") + r.months + (r.months === 1 ? " 달, " : " 개월, ") + r.days + (r.days === 1 ? " 일" : " 일");
+var text = r.years + (r.years === 1 ? "년 " : "년 ") + r.months + (r.months === 1 ? "개월 " : "개월 ") + r.days + (r.days === 1 ? "일" : "일");
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: text,
@@ -235,9 +235,9 @@ var shifted = new Date(start.getTime() + (dir === "before" ? -days : days) * 864
 var other = new Date(start.getTime() + (dir === "before" ? days : -days) * 86400000);
 return { state: "ok", value: between, start: start, second: second, days: days, dir: dir, shifted: shifted, other: other };
 },
-format: function (r) { return r.value + (r.value === 1 ? " 일" : " 일"); },
+format: function (r) { return r.value + "일"; },
 render: function (ctx, r) {
-var betweenText = r.value + (r.value === 1 ? " 일" : " 일");
+var betweenText = r.value + "일";
 var shiftLabel = (r.dir === "before" ? fmtNum(r.days, 0) + " 일 전 " : fmtNum(r.days, 0) + " 일 후 ");
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -575,7 +575,7 @@ if (s.a === 0) return { state: "zero" };
 return { state: "ok", value: ((s.b - s.a) / s.a) * 100, a: s.a, b: s.b };
 },
 format: function (r) {
-var w = r.value > 0 ? " 증가하다" : (r.value < 0 ? " 감소하다" : " 변화 없음");
+var w = r.value > 0 ? " 증가" : (r.value < 0 ? " 감소" : " 변화 없음");
 return (r.value >= 0 ? "+" : "") + fmtPct(r.value) + w;
 },
 render: function (ctx, r) {
@@ -1125,3 +1125,669 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+ENGINES["dividend"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "shares", label: "주식 수", min: 0, allowZero: false }, { id: "price", label: "주가", min: 0, allowZero: false }, { id: "div", label: "주당 연간 배당금", min: 0 }, { id: "divgrowth", label: "연간 배당 성장률", min: -90, max: 100 }, { id: "pricegrowth", label: "연간 주가 성장률", min: -90, max: 100 }, { id: "years", label: "연수", min: 0, allowZero: false, max: 50 }, { id: "tax", label: "배당세율", min: 0, max: 100 }],
+          "주식 수, 가격, 배당금, 연수를 입력하면 전망이 여기에 나타납니다 \u2014 버튼을 누를 필요가 없습니다.");
+        if (!g.ok) return g;
+        var shares = g.values.shares, price = g.values.price, div = g.values.div;
+        var dg = g.values.divgrowth, pg = g.values.pricegrowth, years = g.values.years, tax = g.values.tax;
+        if (years !== Math.floor(years)) {
+          return { state: "invalid", message: "\u201C연수\u201D는 온전한 연수여야 합니다. 여기의 배당금은 연 1회 지급되기 때문입니다. 정수를 입력하세요." };
+        }
+        var reinvest = (v.reinvest || "reinvest") !== "cash";
+        var startShares = shares, startPrice = price, startValue = shares * price;
+        var totalDiv = 0, finalYearDiv = 0, rows = [];
+        for (var y = 1; y <= years; y++) {
+          var gross = shares * div;
+          var net = gross * (1 - tax / 100);
+          totalDiv += net;
+          finalYearDiv = gross;
+          if (reinvest) shares += net / price;
+          rows.push({ year: y, gross: gross, net: net, sharesEnd: shares });
+          div *= (1 + dg / 100);
+          price *= (1 + pg / 100);
+        }
+        var endValue = shares * price;
+        var yoc = startValue > 0 ? finalYearDiv / startValue * 100 : 0;
+        return { state: "ok", value: endValue, startShares: startShares, startPrice: startPrice, startValue: startValue,
+                 endShares: shares, endPrice: price, totalDiv: totalDiv, finalYearDiv: finalYearDiv, yoc: yoc,
+                 years: years, reinvest: reinvest, tax: tax, rows: rows };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: fmtNum(r.startShares, 2) + " 주를 " + fmtNum(r.startValue, 2) + " 에 사면 가치는 " + fmtNum(r.value, 2) +
+            " (기간 " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "년", "년") + " 년), 그 과정에서 " + fmtNum(r.totalDiv, 2) +
+            " 의 세후 배당금을 본인의 통화로 지급합니다. 배당금과 가격은 본인의 가정이므로 약속이 아닙니다."
+        });
+        var growth = r.value - r.startValue;
+        renderBar(ctx.bar, r.value > 0 ? Math.max(0, growth) / r.value * 100 : 0);
+        ctx.legendA.textContent = "가치 증가: " + fmtNum(growth, 2);
+        ctx.legendB.textContent = "시작 가치: " + fmtNum(r.startValue, 2);
+        ctx.bar.setAttribute("aria-label", "가치 증가 " + fmtNum(growth, 2) + " 를 최종 가치 " + fmtNum(r.value, 2));
+        var rows = [
+          ["시작 가치 (" + fmtNum(r.startShares, 2) + " 주, " + fmtNum(r.startPrice, 2) + ")", fmtNum(r.startValue, 2)],
+          ["받은 배당금 합계 (세후)", fmtNum(r.totalDiv, 2)],
+          ["종료 시 주식 수", fmtNum(r.endShares, 2)],
+          ["종료 시 주가", fmtNum(r.endPrice, 2)],
+          ["최종 포트폴리오 가치 (내 결과)", fmtNum(r.value, 2)],
+          ["마지막 해의 배당 수입 (세전)", fmtNum(r.finalYearDiv, 2)],
+          ["취득원가 수익률 (마지막 해 배당금 \u00F7 시작 가치)", fmtPct(r.yoc)]
+        ];
+        r.rows.forEach(function (row) {
+          rows.push(["" + row.year + "년차 배당금 (세후)", fmtNum(row.net, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-yield"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "div", label: "주당 연간 배당금", min: 0 }, { id: "price", label: "주가", min: 0, allowZero: false }],
+          "주당 연간 배당금과 주가를 입력하면 수익률이 여기에 나타납니다 \u2014 버튼을 누를 필요가 없습니다.");
+        if (!g.ok) return g;
+        var div = g.values.div, price = g.values.price;
+        var y = div / price * 100;
+        return { state: "ok", value: y, div: div, price: price, yearly100: div * 100, monthly100: div * 100 / 12 };
+      },
+      format: function (r) { return fmtPct(r.value); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtPct(r.value),
+          sentenceText: "배당금 " + fmtNum(r.div, 2) + ", 주가 " + fmtNum(r.price, 2) +
+            " 인 주식의 배당수익률은 " + fmtPct(r.value) + " 입니다. 100주는 연간 " + fmtNum(r.yearly100, 2) +
+            ", 월 약 " + fmtNum(r.monthly100, 2) + " 을 본인의 통화로 지급합니다."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 10 * 100)));
+        ctx.legendA.textContent = "배당수익률: " + fmtPct(r.value);
+        ctx.legendB.textContent = "주가: " + fmtNum(r.price, 2);
+        ctx.bar.setAttribute("aria-label", "배당수익률 " + fmtPct(r.value) + " 를 10%까지의 척도로 보여주는 막대");
+        var rows = [
+          ["주당 연간 배당금", fmtNum(r.div, 2)],
+          ["주가", fmtNum(r.price, 2)],
+          ["배당수익률 (내 결과)", fmtPct(r.value)],
+          ["100주로부터의 연간 배당금", fmtNum(r.yearly100, 2)],
+          ["100주로부터의 평균 월 수입", fmtNum(r.monthly100, 2)]
+        ];
+        [2, 4, 6, 8, 10].forEach(function (target) {
+          rows.push(["수익률 " + target + "%에 필요한 주당 배당금 (이 가격)", fmtNum(r.price * target / 100, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-tax"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "amount", label: "배당 금액", min: 0, allowZero: false }],
+          "배당 금액을 입력하고 국가와 세율을 선택하면 세금이 여기에 나타납니다 \u2014 버튼을 누를 필요가 없습니다.");
+        if (!g.ok) return g;
+        var amount = g.values.amount;
+        var country = (v.country || "us") === "ca" ? "ca" : "us";
+        if (country === "us") {
+          var rate = Number(v.usrate) || 0;
+          var qualified = (v.ustype || "qualified") !== "nonqualified";
+          var base = amount * rate / 100;
+          var niit = (v.niit || "no") === "yes" ? amount * 0.038 : 0;
+          var tax = base + niit;
+          return { state: "ok", value: tax, country: country, amount: amount, tax: tax, after: amount - tax,
+                   rate: rate, qualified: qualified, niit: niit };
+        }
+        var eligible = String(v.catype || "eligible") !== "noneligible";
+        var crate = Number(v.carate) || 0;
+        var factor = eligible ? 1.38 : 1.15;
+        var taxable = amount * factor;
+        var fed = taxable * crate / 100;
+        var credit = taxable * (eligible ? 0.150198 : 0.090301);
+        var net = Math.max(0, fed - credit);
+        return { state: "ok", value: net, country: country, amount: amount, tax: net, after: amount - net,
+                 eligible: eligible, crate: crate, taxable: taxable, fed: fed, credit: credit };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var rows;
+        if (r.country === "us") {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "미국 연방세: 배당금 " + fmtNum(r.amount, 2) + " " + (r.qualified ? "적격" : "비적격") +
+              ", 세율 " + fmtNum(r.rate, 2) + "%" + (r.niit > 0 ? ", 여기에 3.8% 순투자소득세" : "") +
+              " 에서 세금은 " + fmtNum(r.tax, 2) + ", 세후 남는 금액은 " + fmtNum(r.after, 2) + ", 미국 달러입니다. 주세는 포함되지 않습니다."
+          });
+          rows = [
+            ["배당 금액", fmtNum(r.amount, 2)],
+            ["배당 유형", r.qualified ? "적격" : "비적격"],
+            ["선택한 연방 세율", fmtPct(r.rate)],
+            ["그 세율에서의 연방세", fmtNum(r.amount * r.rate / 100, 2)],
+            ["순투자소득세 (3.8%)", fmtNum(r.niit, 2)],
+            ["연방세 합계 (내 결과)", fmtNum(r.tax, 2)],
+            ["세후 남은 배당금", fmtNum(r.after, 2)]
+          ];
+        } else {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "캐나다 연방세: 배당금 " + fmtNum(r.amount, 2) + " " + (r.eligible ? "적격" : "비적격") +
+              ", 연방 한계세율 " + fmtNum(r.crate, 2) + "%에서 세금은 " + fmtNum(r.tax, 2) +
+              " (연방 배당세액공제 후), 세후 남는 금액은 " + fmtNum(r.after, 2) + ", 캐나다 달러입니다. 주세와 주 공제는 포함되지 않습니다."
+          });
+          rows = [
+            ["배당 금액", fmtNum(r.amount, 2)],
+            ["배당 유형", r.eligible ? "적격" : "비적격"],
+            ["그로스업 금액 (과세 대상)", fmtNum(r.taxable, 2)],
+            ["공제 전 연방세", fmtNum(r.fed, 2)],
+            ["연방 배당세액공제", "\u2212" + fmtNum(r.credit, 2)],
+            ["순연방세 (내 결과)", fmtNum(r.tax, 2)],
+            ["연방세 후 남은 배당금", fmtNum(r.after, 2)]
+          ];
+        }
+        renderBar(ctx.bar, r.amount > 0 ? r.tax / r.amount * 100 : 0);
+        ctx.legendA.textContent = "세금: " + fmtNum(r.tax, 2);
+        ctx.legendB.textContent = "남는 금액: " + fmtNum(r.after, 2);
+        ctx.bar.setAttribute("aria-label", "세금 " + fmtNum(r.tax, 2) + " 를 배당금 " + fmtNum(r.amount, 2));
+        renderTable(ctx.breakBody, rows);
+      },
+      init: function (ctx) {
+        var countryEl = ctx.inputs.country;
+        if (!countryEl) return;
+        var groups = { us: ["ustype", "usrate", "niit"], ca: ["catype", "carate"] };
+        var sync = function () {
+          var c = countryEl.value === "ca" ? "ca" : "us";
+          ["us", "ca"].forEach(function (k) {
+            groups[k].forEach(function (id) {
+              var el = ctx.inputs[id];
+              if (!el) return;
+              var wrap = el.closest ? el.closest(".field") : null;
+              if (wrap) wrap.style.display = (k === c) ? "" : "none";
+            });
+          });
+        };
+        countryEl.addEventListener("change", function () { sync(); if (ctx.rerender) ctx.rerender(); });
+        sync();
+      }
+    };
+    ENGINES["boat-loan"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "보트 가격", min: 0, allowZero: false },
+          { id: "down", label: "계약금", min: 0 },
+          { id: "years", label: "대출 기간(년)", min: 0, allowZero: false, max: 30 },
+          { id: "apr", label: "이자율(APR)", min: 0, max: 40 }
+        ], "보트 가격, 계약금, 기간, 금리를 입력하면 월 상환액이 여기에 표시됩니다 — 버튼을 누를 필요가 없습니다.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, years = g.values.years, apr = g.values.apr;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "“대출 기간(년)”은 5나 10 같은 정수 년수여야 합니다. 정수를 입력해 주세요." };
+        if (down >= price) return { state: "invalid", message: "계약금은 보트 가격보다 적어야 합니다. 그렇지 않으면 빌릴 금액이 남지 않습니다. 더 적은 계약금을 입력해 주세요." };
+        if (price > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var s = amortSchedule(loan, apr, years);
+        var totalPayments = s.payment * years * 12;
+        return { state: "ok", value: s.payment, price: price, down: down, loan: loan, years: years, apr: apr,
+                 totalInterest: s.totalInterest, totalPayments: totalPayments, totalCost: down + totalPayments, yearly: s.yearly };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "" + fmtNum(r.loan, 2) + "을 " + r.years + pluralWord(r.years, "년 동안 ", "년 동안 ") + "" + fmtNum(r.apr, 2) + "% 금리로 빌리면 월 상환액은 " + fmtNum(r.value, 2) + "입니다. 이자만 해도 " + fmtNum(r.totalInterest, 2) + "가 되어, 계약금을 포함한 총 비용은 " + fmtNum(r.totalCost, 2) + "입니다."
+        });
+        var ipct = r.totalPayments > 0 ? r.totalInterest / r.totalPayments * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "이자: " + fmtNum(r.totalInterest, 2);
+        ctx.legendB.textContent = "상환 완료: " + fmtNum(r.loan, 2);
+        ctx.bar.setAttribute("aria-label", "이자가 대출 기관에 지불하는 전체 금액의 " + fmtNum(ipct, 1) + "퍼센트를 차지함을 보여주는 막대");
+        var rows = [
+          ["보트 가격", fmtNum(r.price, 2)],
+          ["계약금", fmtNum(r.down, 2)],
+          ["대출 금액", fmtNum(r.loan, 2)],
+          ["월 상환액(결과)", fmtNum(r.value, 2)],
+          ["대출 기간 동안의 총 이자", fmtNum(r.totalInterest, 2)],
+          ["총 상환액", fmtNum(r.totalPayments, 2)],
+          ["계약금을 포함한 총 비용", fmtNum(r.totalCost, 2)]
+        ];
+        r.yearly.forEach(function (y) { rows.push(["연도별 잔액 " + y.year, fmtNum(y.balance, 2)]); });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["savings-bond"] = {
+      compute: function (v) {
+        var series = (v.series || "i") === "ee" ? "ee" : "i";
+        var g = readNums(v, [
+          { id: "amount", label: "구매 금액", min: 0, allowZero: false },
+          { id: "rate", label: "이자율", min: 0, max: 20 },
+          { id: "years", label: "보유 기간(년)", min: 0, allowZero: false, max: 30 }
+        ], "시리즈를 선택하고 금액, 금리, 보유 기간을 입력하면 가치가 여기에 표시됩니다 — 버튼을 누를 필요가 없습니다.");
+        if (!g.ok) return g;
+        var amount = g.values.amount, rate = g.values.rate, years = g.values.years;
+        var per = years * 2;
+        if (Math.abs(per - Math.round(per)) > 1e-9) return { state: "invalid", message: "“보유 기간(년)”은 0.5년 단위(0.5, 1, 1.5, 2 …)여야 합니다. 저축 채권의 이자는 6개월마다 추가되기 때문입니다. 조정해 주세요." };
+        if (amount > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var value = amount * Math.pow(1 + rate / 200, per);
+        var guaranteed = false;
+        if (series === "ee" && years >= 20 && value < amount * 2) { value = amount * 2; guaranteed = true; }
+        var redeem = value, penalty = 0;
+        if (years < 5) {
+          redeem = amount * Math.pow(1 + rate / 200, Math.max(0, per - 0.5));
+          if (series === "ee" && years >= 20) redeem = value;
+          penalty = value - redeem;
+        }
+        return { state: "ok", value: value, amount: amount, rate: rate, years: years, series: series,
+                 interest: value - amount, redeem: redeem, penalty: penalty, guaranteed: guaranteed };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var name = r.series === "ee" ? " Series EE" : " Series I";
+        var sentence = "" + fmtNum(r.amount, 2) + " " + name + " 채권이 " + fmtNum(r.rate, 2) + "% 금리로 " + fmtNum(r.value, 2) + "(" + fmtSci(r.years) + pluralWord(r.years, "년 후)", "년 후)") + "가 되며, 그중 " + fmtNum(r.interest, 2) + "가 이자입니다.";
+        if (r.guaranteed) sentence += " 이 수치는 금리만으로는 도달할 수 없기 때문에, 시리즈 EE 채권이 20년 시점에 구매 가격의 최소 두 배 가치가 된다는 재무부의 보장이 적용되었습니다.";
+        if (r.penalty > 0) sentence += " 5년 미만에 현금화하면 마지막 3개월분의 이자를 잃어, " + fmtNum(r.redeem, 2) + "가 됩니다.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2), sentenceText: sentence
+        });
+        var ipct = r.value > 0 ? r.interest / r.value * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "얻은 이자: " + fmtNum(r.interest, 2);
+        ctx.legendB.textContent = "투자한 금액: " + fmtNum(r.amount, 2);
+        ctx.bar.setAttribute("aria-label", "이자가 채권 가치의 " + fmtNum(ipct, 1) + "퍼센트를 차지함을 보여주는 막대");
+        var rows = [
+          ["채권 시리즈", name],
+          ["구매 금액", fmtNum(r.amount, 2)],
+          ["사용된 금리", fmtNum(r.rate, 2) + "%"],
+          ["보유 기간(년)", fmtSci(r.years)],
+          ["얻은 이자", fmtNum(r.interest, 2)],
+          ["현재 가치(결과)", fmtNum(r.value, 2)]
+        ];
+        if (r.guaranteed) rows.push(["20년 두 배 보장 적용됨", "예 — 가치가 다음으로 상향되었습니다: " + fmtNum(r.amount * 2, 2)]);
+        if (r.penalty > 0) rows.push(["오늘 현금화할 경우의 가치(3개월분 이자 몰수)", fmtNum(r.redeem, 2)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["self-employed-mortgage"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "주택 가격", min: 0, allowZero: false },
+          { id: "down", label: "계약금", min: 0 },
+          { id: "income", label: "자영업 소득(2년 평균)", min: 0, allowZero: false },
+          { id: "debts", label: "월 부채", min: 0 },
+          { id: "rate", label: "이자율", min: 0, max: 30 },
+          { id: "years", label: "대출 기간(년)", min: 0, allowZero: false, max: 40 }
+        ], "주택 가격, 계약금, 평균 자영업 소득, 부채, 금리, 기간을 입력하면 상환액과 비율이 여기에 표시됩니다 — 버튼을 누를 필요가 없습니다.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, income = g.values.income, debts = g.values.debts, rate = g.values.rate, years = g.values.years;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "“대출 기간(년)”은 15나 30 같은 정수 년수여야 합니다. 정수를 입력해 주세요." };
+        if (down >= price) return { state: "invalid", message: "계약금은 주택 가격보다 적어야 합니다. 그렇지 않으면 빌릴 금액이 남지 않습니다. 더 적은 계약금을 입력해 주세요." };
+        if (price > LIMIT || income > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var pmt = monthlyPayment(loan, rate, years);
+        var mi = income / 12;
+        var front = pmt / mi * 100, back = (pmt + debts) / mi * 100;
+        var maxPmt = Math.min(0.28 * mi, 0.43 * mi - debts);
+        if (maxPmt < 0) maxPmt = 0;
+        var maxLoan = 0;
+        if (maxPmt > 0) {
+          if (rate === 0) maxLoan = maxPmt * years * 12;
+          else { var mr = rate / 100 / 12, n = years * 12; maxLoan = maxPmt * (1 - Math.pow(1 + mr, -n)) / mr; }
+        }
+        return { state: "ok", value: pmt, price: price, down: down, loan: loan, income: income, debts: debts,
+                 rate: rate, years: years, mi: mi, front: front, back: back, maxPmt: maxPmt,
+                 maxLoan: maxLoan, maxPrice: maxLoan + down, within: pmt <= maxPmt + 1e-9 };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var verdict = r.within
+          ? "이 상환액은 대출 기관이 일반적으로 사용하는 28/43 가이던스 범위 안에 있습니다."
+          : "이 상환액은 대출 기관이 일반적으로 사용하는 28/43 가이던스를 초과합니다 — 이 수치에서 가이던스 내 최대 상환액은 " + fmtNum(r.maxPmt, 2) + "이며, 계약금과 합하면 약 " + fmtNum(r.maxPrice, 2) + "의 주택까지 가능합니다.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "" + fmtNum(r.loan, 2) + "에 대한 상환액은 " + fmtNum(r.rate, 2) + "% 금리, " + r.years + "년 기간으로 월 " + fmtNum(r.value, 2) + "입니다. 평균 월 소득 " + fmtNum(r.mi, 2) + "에 대해 선행 비율은 " + fmtNum(r.front, 2) + "%이고 후행 비율은 " + fmtNum(r.back, 2) + "%입니다. " + verdict
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.back / 43 * 100)));
+        ctx.legendA.textContent = "후행 비율: " + fmtNum(r.back, 2) + "%";
+        ctx.legendB.textContent = "일반적인 가이던스 한도: 43%";
+        ctx.bar.setAttribute("aria-label", "후행 비율 " + fmtNum(r.back, 2) + "퍼센트(가이던스 한도 43퍼센트와 비교)를 보여주는 막대");
+        renderTable(ctx.breakBody, [
+          ["주택 가격", fmtNum(r.price, 2)],
+          ["계약금", fmtNum(r.down, 2)],
+          ["대출 금액", fmtNum(r.loan, 2)],
+          ["월 상환액(결과)", fmtNum(r.value, 2)],
+          ["평균 월 소득(2년 평균 ÷ 12)", fmtNum(r.mi, 2)],
+          ["선행 비율(상환액만)", fmtNum(r.front, 2) + "%"],
+          ["후행 비율(상환액 + 부채)", fmtNum(r.back, 2) + "%"],
+          ["28/43 가이던스 내 최대 상환액", fmtNum(r.maxPmt, 2)],
+          ["가이던스 내에서 가장 비싼 주택(계약금 포함)", fmtNum(r.maxPrice, 2)],
+          ["28/43 가이던스 범위 안인가요?", r.within ? "예" : "아니요"]
+        ]);
+      }
+    };
+
+    ENGINES["simplify"] = {
+      compute: function (v) {
+        var mode = v.mode || "fraction";
+        var raw = (v.expr == null ? "" : String(v.expr)).trim();
+        if (raw === "") return { state: "empty", message: "위에 식을 입력하세요 — 예: 36/48, 7/4, 12:18, 2x+3x — 그러면 간소화된 형태가 여기에 표시됩니다. 먼저 식의 종류를 선택하세요." };
+        function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+        var result = null, steps = [], barPct = 100, kindLabel = "";
+        var i, m;
+        if (mode === "fraction" || mode === "mixed") {
+          m = raw.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+          var single = raw.match(/^(-?\d+)$/);
+          if (!m && !single) return { state: "invalid", message: "\u201C" + raw + "”는 이 도구가 읽을 수 있는 분수가 아닙니다. 36/48처럼 정수를 사용한 분자/분모 형태를 사용하세요." };
+          var num = single ? parseInt(single[1], 10) : parseInt(m[1], 10);
+          var den = single ? 1 : parseInt(m[2], 10);
+          if (den === 0) return { state: "invalid", message: "분수의 분모는 0이 될 수 없습니다 — 0으로 나누는 것은 답이 없습니다. 분모의 숫자를 변경해 주세요." };
+          var d = gcd(num, den);
+          var rn = num / d, rd = den / d;
+          steps.push("" + Math.abs(num) + "와 " + den + "의 최대공약수는 " + d + "입니다.");
+          if (d > 1) steps.push("분자와 분모를 " + d + "로 나눕니다: " + num + " \u00F7 " + d + " = " + rn + ", " + den + " \u00F7 " + d + " = " + rd + ".");
+          else steps.push("분자와 분모는 1보다 큰 공약수를 공유하지 않으므로, 이 분수는 이미 가장 간단한 형태입니다.");
+          if (mode === "fraction") {
+            result = rd === 1 ? String(rn) : rn + "/" + rd;
+            barPct = rd !== 0 ? Math.max(0, Math.min(100, rn / rd * 100)) : 100;
+            kindLabel = "분수";
+          } else {
+            kindLabel = "대분수";
+            if (rd === 1) { result = String(rn); steps.push("분모가 분자를 정확히 나누므로, 답은 정수 " + rn + "입니다."); }
+            else if (Math.abs(rn) < rd) { result = rn + "/" + rd; steps.push("분자가 분모보다 작으므로, 그대로 진분수가 됩니다: " + result + "입니다."); }
+            else {
+              var whole = Math.trunc(rn / rd), rem = Math.abs(rn) % rd;
+              result = whole + " " + rem + "/" + rd;
+              steps.push("" + rn + "를 " + rd + "로 나누면: 몫은 " + whole + "이고 나머지는 " + rem + "가 되어, 대분수는 " + result + "입니다.");
+              barPct = Math.max(0, Math.min(100, (rn / rd - Math.floor(rn / rd)) * 100));
+            }
+            if (mode === "mixed" && rd !== 1 && Math.abs(rn) >= rd) { /* bar set above */ }
+            else if (mode === "mixed") barPct = Math.max(0, Math.min(100, rn / rd * 100));
+          }
+        } else if (mode === "ratio") {
+          var parts = raw.split(":");
+          if (parts.length !== 2) return { state: "invalid", message: "\u201C" + raw + "”는 이 도구가 읽을 수 있는 비율이 아닙니다. 12:18처럼 a:b 형태를 사용하세요." };
+          var a = parseFloat(parts[0]), b = parseFloat(parts[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(parts[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(parts[1]).trim()) || !isFinite(a) || !isFinite(b)) return { state: "invalid", message: "\u201C" + raw + "”는 이 도구가 읽을 수 있는 비율이 아닙니다. a:b의 양쪽 모두 12:18처럼 숫자여야 합니다." };
+          if (b === 0) return { state: "invalid", message: "비율의 두 번째 숫자는 0이 될 수 없습니다. 변경해 주세요." };
+          if (a < 0 || b < 0) return { state: "invalid", message: "이 비율 도구는 양수로 작동합니다. 마이너스 기호를 제거해 주세요." };
+          var scale = 1;
+          while ((Math.abs(a * scale - Math.round(a * scale)) > 1e-9 || Math.abs(b * scale - Math.round(b * scale)) > 1e-9) && scale < 1e6) scale *= 10;
+          var ai = Math.round(a * scale), bi = Math.round(b * scale);
+          var g2 = gcd(ai, bi);
+          if (scale > 1) steps.push("소수점을 없애기 위해 양쪽에 " + scale + "를 곱합니다: " + ai + ":" + bi + ".");
+          steps.push("" + ai + "와 " + bi + "의 최대공약수는 " + g2 + "입니다.");
+          if (g2 > 1) steps.push("양쪽을 " + g2 + "로 나눕니다: " + ai + " \u00F7 " + g2 + " = " + (ai / g2) + ", " + bi + " \u00F7 " + g2 + " = " + (bi / g2) + ".");
+          result = (ai / g2) + ":" + (bi / g2);
+          barPct = (ai + bi) > 0 ? ai / (ai + bi) * 100 : 100;
+          kindLabel = "비율";
+        } else {
+          kindLabel = "대수";
+          var slash = raw.match(/^([+-]?[^\/]+)\/(\d+)$/);
+          if (slash) {
+            var tm = slash[1].trim().match(/^(\d+(?:\.\d+)?)?([a-zA-Z]+)$/);
+            if (!tm) return { state: "invalid", message: "\u201C" + raw + "”는 이 도구가 읽을 수 있는 대수 분수가 아닙니다. 6x/9처럼 정수 위에 항이 있는 형태를 사용하세요." };
+            var coef = tm[1] === undefined || tm[1] === "" ? 1 : parseFloat(tm[1]);
+            var vars = tm[2], dn = parseInt(slash[2], 10);
+            if (dn === 0) return { state: "invalid", message: "분수의 분모는 0이 될 수 없습니다. 변경해 주세요." };
+            if (Math.abs(coef - Math.round(coef)) > 1e-9) return { state: "invalid", message: "이 도구는 정수 계수를 간소화합니다. 변수 앞에 정수를 사용해 주세요." };
+            var ci = Math.round(coef), gg = gcd(ci, dn);
+            steps.push("" + ci + "와 " + dn + "의 최대공약수는 " + gg + "입니다.");
+            if (gg > 1) steps.push("계수와 분모를 " + gg + "로 나눕니다: " + ci + " \u00F7 " + gg + " = " + (ci / gg) + ", " + dn + " \u00F7 " + gg + " = " + (dn / gg) + ".");
+            result = (dn / gg) === 1 ? (ci / gg) + vars : (ci / gg) + vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) !== 1) result = vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) === 1) result = vars;
+          } else {
+            var tokens = raw.replace(/\s+/g, "").match(/[+-]?[^+-]+/g);
+            if (!tokens) return { state: "invalid", message: "\u201C" + raw + "”는 이 도구가 읽을 수 있는 식이 아닙니다. 2x+3x나 10x-4x 같은 항을 사용하세요." };
+            var groups = {}, order = [], bad = null;
+            for (i = 0; i < tokens.length; i++) {
+              var tk = tokens[i], sign = 1;
+              if (tk.charAt(0) === "+") tk = tk.slice(1);
+              else if (tk.charAt(0) === "-") { sign = -1; tk = tk.slice(1); }
+              var mm = tk.match(/^(\d+(?:\.\d+)?)?([a-zA-Z]*)$/);
+              if (!mm || (mm[1] === undefined && mm[2] === "")) { bad = tokens[i]; break; }
+              var cf = mm[1] === undefined || mm[1] === "" ? 1 : parseFloat(mm[1]);
+              var key = mm[2] || "";
+              if (!(key in groups)) { groups[key] = 0; order.push(key); }
+              groups[key] += sign * cf;
+            }
+            if (bad !== null) return { state: "invalid", message: "\u201C" + raw + "”는 이 도구가 읽을 수 있는 식이 아닙니다. 2x+3x, 10x-4x, 3x+2y 같은 간단한 항을 사용하세요 — 항당 변수 하나, 괄호나 거듭제곱은 없습니다." };
+            var keys = order.filter(function (k) { return Math.abs(groups[k]) > 1e-12; });
+            keys.sort(function (x, y) { if (x === "") return 1; if (y === "") return -1; return x < y ? -1 : 1; });
+            if (!keys.length) result = "0";
+            else {
+              result = keys.map(function (k, ix) {
+                var c = groups[k], ac = Math.abs(c);
+                var term = k === "" ? fmtSci(ac) : (ac === 1 ? k : fmtSci(ac) + k);
+                if (ix === 0) return (c < 0 ? "-" : "") + term;
+                return (c < 0 ? " - " : " + ") + term;
+              }).join("");
+            }
+            var combined = order.filter(function (k) { return true; }).length;
+            steps.push("동류항을 묶습니다 — 변수 부분이 정확히 같은 항들입니다.");
+            steps.push("각 그룹 내의 계수를 더하고 변수 부분은 그대로 유지합니다.");
+            if (keys.length < combined) steps.push("합이 0이 되는 그룹은 완전히 사라집니다.");
+          }
+          barPct = 100;
+        }
+        return { state: "ok", value: result, result: result, steps: steps, barPct: barPct, kindLabel: kindLabel, typed: raw };
+      },
+      format: function (r) { return r.result; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.result,
+          sentenceText: r.typed + "를 간소화하면 " + r.result + "가 됩니다. 아래 단계는 정확히 어떻게 거기에 도달하는지 보여줍니다 — 반올림하거나 숨긴 부분은 없습니다."
+        });
+        renderBar(ctx.bar, r.barPct);
+        ctx.legendA.textContent = "간소화 결과: " + r.result;
+        ctx.legendB.textContent = "입력한 식: " + r.typed;
+        ctx.bar.setAttribute("aria-label", "가장 간단한 결과 " + r.result);
+        var rows = r.steps.map(function (s, ix) { return ["단계 " + (ix + 1), s]; });
+        rows.push([r.kindLabel + " (가장 간단한 형태, 결과)", r.result]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+
+
+ENGINES["iul-compound-interest"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "시작 금액", min: 0 }, { id: "contribution", label: "연간 납입액", min: 0 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }, { id: "index", label: "가정한 연간 지수 수익률", min: -100, max: 100 }, { id: "cap", label: "Cap", min: 0, max: 100 }, { id: "floor", label: "Floor", min: 0, max: 100 }, { id: "participation", label: "참여율", min: 0, max: 1000 }],
+          "Type the starting amount, yearly contribution, 년 and the crediting rules and the illustrated value appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var p = g.values.principal, contrib = g.values.contribution, years = g.values.years;
+        var idx = g.values.index, cap = g.values.cap, floor = g.values.floor, part = g.values.participation;
+        if (floor > cap) return { state: "invalid", message: "플로어는 캡보다 높을 수 없습니다. 플로어를 낮추거나 캡을 높이면 예시가 여기에 나타납니다." };
+        var credited = Math.min(cap, Math.max(floor, idx * part / 100));
+        var fullYears = Math.floor(years), frac = years - fullYears;
+        var bal = p, paidIn = p, y;
+        for (y = 0; y < fullYears; y++) { bal = bal * (1 + credited / 100) + contrib; paidIn += contrib; }
+        if (frac > 0) { bal = bal * (1 + credited / 100 * frac) + contrib * frac; paidIn += contrib * frac; }
+        return { state: "ok", value: bal, principal: p, contrib: contrib, years: years, credited: credited, paidIn: paidIn, growth: bal - paidIn };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "적립 이율 " + fmtPct(r.credited) + " 연간, " + fmtNum(r.principal, 2) + " 더하기 " + fmtNum(r.contrib, 2) +
+            " 연간이 성장하여 " + fmtNum(r.value, 2) + " 안으로 " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            ". 이것은 지수 적립이 어떻게 작동하는지에 대한 예시입니다 — 보험 견적도 보험 조언도 아닙니다."
+        });
+        renderBar(ctx.bar, r.value > 0 ? r.growth / r.value * 100 : 0);
+        ctx.legendA.textContent = "적립된 성장분: " + fmtNum(r.growth, 2);
+        ctx.legendB.textContent = "넣은 돈: " + fmtNum(r.paidIn, 2);
+        ctx.bar.setAttribute("aria-label", "적립된 성장분을 표시하는 막대 " + fmtNum(r.growth, 2) + " 최종 가치에서 " + fmtNum(r.value, 2));
+        renderTable(ctx.breakBody, [
+          ["시작 금액", fmtNum(r.principal, 2)],
+          ["추가된 납입액", fmtNum(r.paidIn - r.principal, 2)],
+          ["넣은 총액", fmtNum(r.paidIn, 2)],
+          ["적립된 성장분", fmtNum(r.growth, 2)],
+          ["매년 적립 이율", fmtPct(r.credited)],
+          ["최종 가치(결과)", fmtNum(r.value, 2)]
+        ]);
+      }
+    };
+ENGINES["reverse-compound-interest"] = {
+      compute: function (v) {
+        var mode = v.solve || "principal";
+        var emptyMsg = "Type the target amount and the figures you know, pick what to solve for, and the missing figure appears here \u2014 no button to press.";
+        var gF = readNums(v, [{ id: "futureValue", label: "목표 미래 가치", min: 0, allowZero: false }], emptyMsg);
+        if (!gF.ok) return gF;
+        var fv = gF.values.futureValue;
+        var n = Number(v.times) || 12;
+        var p, rate, years, g;
+        if (mode === "principal") {
+          g = readNums(v, [{ id: "rate", label: "연이자율", min: 0, max: 100 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          rate = g.values.rate; years = g.values.years;
+          p = fv / Math.pow(1 + rate / 100 / n, n * years);
+          return { state: "ok", mode: mode, value: p, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        if (mode === "rate") {
+          g = readNums(v, [{ id: "principal", label: "시작 금액", min: 0, allowZero: false }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          p = g.values.principal; years = g.values.years;
+          rate = n * (Math.pow(fv / p, 1 / (n * years)) - 1) * 100;
+          return { state: "ok", mode: mode, value: rate, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        g = readNums(v, [{ id: "principal", label: "시작 금액", min: 0, allowZero: false }, { id: "rate", label: "연이자율", min: 0, max: 100 }], emptyMsg);
+        if (!g.ok) return g;
+        p = g.values.principal; rate = g.values.rate;
+        if (rate <= 0) return { state: "invalid", message: "이율이 0이면 돈이 절대 늘어나지 않으므로 시간을 계산할 수 없습니다. 0보다 큰 이율을 입력하세요." };
+        if (fv <= p) return { state: "invalid", message: "목표가 시작 금액보다 높지 않으므로 계산할 성장 시간이 없습니다. 시작 금액보다 높은 목표를 입력하세요." };
+        years = Math.log(fv / p) / (n * Math.log(1 + rate / 100 / n));
+        return { state: "ok", mode: mode, value: years, principal: p, rate: rate, years: years, fv: fv, n: n };
+      },
+      format: function (r) { return r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var nText = r.n === 1 ? "일년에 한 번" : r.n + " 일년에 몇번";
+        var sentence;
+        if (r.mode === "principal") {
+          sentence = "도달하려면 " + fmtNum(r.fv, 2) + " 안으로 " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " ~에 " + fmtPct(r.rate) +
+            " 연간, 복리는 " + nText + ", 시작해야 하는 금액은 " + fmtNum(r.principal, 2) + ".";
+        } else if (r.mode === "rate") {
+          sentence = fmtNum(r.principal, 2) + " 성장하다 " + fmtNum(r.fv, 2) + " 안으로 " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            " 연간 이율이 다음인 경우에만 " + fmtPct(r.rate) + ", 복리는 " + nText + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " 필요합니다 " + fmtNum(r.years, 2) + " 년이 성장하여 " + fmtNum(r.fv, 2) + " ~에 " + fmtPct(r.rate) +
+            " 연간, 복리는 " + nText + ".";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        if (r.mode === "principal") {
+          renderBar(ctx.bar, r.fv > 0 ? r.principal / r.fv * 100 : 0);
+          ctx.legendA.textContent = "시작 금액(결과): " + fmtNum(r.principal, 2);
+          ctx.legendB.textContent = "목표 미래 가치: " + fmtNum(r.fv, 2);
+          ctx.bar.setAttribute("aria-label", "시작 금액을 표시하는 막대 " + fmtNum(r.principal, 2) + " 목표 미래 가치에서 " + fmtNum(r.fv, 2));
+        } else {
+          renderBar(ctx.bar, r.fv > 0 ? (r.fv - r.principal) / r.fv * 100 : 0);
+          ctx.legendA.textContent = "필요한 성장: " + fmtNum(r.fv - r.principal, 2);
+          ctx.legendB.textContent = "시작 금액: " + fmtNum(r.principal, 2);
+          ctx.bar.setAttribute("aria-label", "필요한 성장을 표시하는 막대 " + fmtNum(r.fv - r.principal, 2) + " 목표 미래 가치에서 " + fmtNum(r.fv, 2));
+        }
+        renderTable(ctx.breakBody, [
+          ["목표 미래 가치", fmtNum(r.fv, 2)],
+          ["시작 금액" + (r.mode === "principal" ? " (your result)" : ""), fmtNum(r.principal, 2)],
+          ["연간 이율" + (r.mode === "rate" ? " (your result)" : ""), fmtPct(r.rate)],
+          ["Years" + (r.mode === "years" ? " (your result)" : ""), fmtNum(r.years, 2)],
+          ["복리", r.n === 1 ? "1년에 한 번" : r.n + " 일년에 몇번"]
+        ]);
+      }
+    };
+ENGINES["compound-withdrawals"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "시작 금액", min: 0 }, { id: "rate", label: "연이자율", min: 0, max: 100 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }, { id: "withdrawal", label: "기간마다 인출하는 금액", min: 0 }],
+          "Type the starting amount, yearly rate, 년 and the amount you take out and the balance left appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var p = g.values.principal, rate = g.values.rate, years = g.values.years, w = g.values.withdrawal;
+        var n = Number(v.times) || 12;
+        var i = rate / 100 / n, periods = Math.round(n * years);
+        var bal = p, totW = 0, totI = 0, depPeriod = 0, k, interest, taken;
+        for (k = 1; k <= periods; k++) {
+          interest = bal * i; bal += interest; totI += interest;
+          taken = Math.min(w, bal); bal -= taken; totW += taken;
+          if (bal <= 0) { bal = 0; depPeriod = k; break; }
+        }
+        return { state: "ok", value: bal, principal: p, rate: rate, years: years, n: n, withdrawal: w, totW: totW, totI: totI, depPeriod: depPeriod, periods: periods };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var freq = r.n === 1 ? "매년" : r.n === 2 ? "반기마다" : r.n === 4 ? "분기마다" : r.n === 12 ? "매달" : "기간마다";
+        var sentence;
+        if (r.depPeriod > 0) {
+          sentence = fmtNum(r.principal, 2) + " ~에 " + fmtPct(r.rate) + " 연간, 인출은 " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", 소진되는 해는 " + Math.ceil(r.depPeriod / r.n) + " \u2014 그 이후에는 인출할 것이 남지 않습니다. 총 인출액은 " + fmtNum(r.totW, 2) + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " ~에 " + fmtPct(r.rate) + " 연간, 인출은 " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", 남습니다 " + fmtNum(r.value, 2) + " 후 " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            ". 인출한 금액은 " + fmtNum(r.totW, 2) + " 그동안.";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, (r.totI + r.principal) > 0 ? r.totI / (r.totI + r.principal) * 100 : 0);
+        ctx.legendA.textContent = "벌어들인 이자: " + fmtNum(r.totI, 2);
+        ctx.legendB.textContent = "시작 금액: " + fmtNum(r.principal, 2);
+        ctx.bar.setAttribute("aria-label", "받은 이자를 표시하는 막대 " + fmtNum(r.totI, 2) + " 시작 금액에 대해 " + fmtNum(r.principal, 2));
+        var rows = [
+          ["시작 금액", fmtNum(r.principal, 2)],
+          ["이자수익", fmtNum(r.totI, 2)],
+          ["인출한 총액", fmtNum(r.totW, 2)],
+          ["최종 잔액(결과)", fmtNum(r.value, 2)]
+        ];
+        if (r.depPeriod > 0) rows.push(["돈이 소진됨", "년차 " + Math.ceil(r.depPeriod / r.n)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["metabolic-age"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "age", label: "나이(년)", min: 10, max: 100 }, { id: "weight", label: "몸무게(킬로그램)", min: 30, max: 300 }, { id: "height", label: "키(센티미터)", min: 100, max: 250 }],
+          "Type your age, weight and height and your metabolic age appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var age = g.values.age, w = g.values.weight, h = g.values.height;
+        var sex = v.sex || "male";
+        var bfRaw = (v.bodyfat === undefined || v.bodyfat === null) ? "" : String(v.bodyfat).trim();
+        var bf = null;
+        if (bfRaw !== "") {
+          bf = Number(bfRaw);
+          if (!isFinite(bf) || bf < 1 || bf > 70) return { state: "invalid", message: "\u201C체지방\u201D은 1에서 70 사이의 백분율이거나 칸을 비워 두어야 합니다. 수치를 확인하고 다시 시도하세요." };
+        }
+        var c = 10 * w + 6.25 * h + (sex === "female" ? -161 : 5);
+        var bmr, method;
+        if (bf !== null) { bmr = 370 + 21.6 * (w * (1 - bf / 100)); method = "katch"; }
+        else { bmr = c - 5 * age; method = "msj"; }
+        var rawAge = (c - bmr) / 5;
+        var met = roundHalfUp(Math.max(10, Math.min(90, rawAge)), 0);
+        return { state: "ok", value: met, bmr: bmr, age: age, sex: sex, bf: bf, method: method, weight: w, height: h };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var diff = r.value - r.age;
+        var diffText = diff === 0 ? "실제 나이와 같음" :
+          Math.abs(diff) + (Math.abs(diff) === 1 ? " 년 " : " 년 ") + (diff > 0 ? "실제 나이보다 많음" : "실제 나이보다 어림");
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0),
+          sentenceText: "귀하의 휴식 시 소모량(BMR)은 약 " + fmtNum(r.bmr, 0) + " 칼로리/일입니다. Mifflin-St Jeor 나이 곡선에서 그것은 다음 나이의 소모량입니다 " +
+            fmtNum(r.value, 0) + "세, 귀하의 체형으로, 따라서 대사 나이는 약 " + fmtNum(r.value, 0) + " \u2014 " + diffText +
+            ". 이것은 추정치일 뿐이며 의학적 측정이 아닙니다."
+        });
+        renderBar(ctx.bar, r.value / 90 * 100);
+        ctx.legendA.textContent = "대사 나이: " + fmtNum(r.value, 0) + " 년";
+        ctx.legendB.textContent = "귀하의 실제 나이: " + fmtNum(r.age, 0) + " 년";
+        ctx.bar.setAttribute("aria-label", "대사 나이를 표시하는 막대 " + fmtNum(r.value, 0) + " 90년까지의 척도에서");
+        renderTable(ctx.breakBody, [
+          ["귀하의 실제 나이", fmtNum(r.age, 0) + " 년"],
+          ["휴식 시 소모량(BMR)", fmtNum(r.bmr, 0) + " 칼로리/일"],
+          ["BMR 방법", r.method === "katch" ? "Katch-McArdle(체지방 사용)" : "Mifflin-St Jeor 방정식"],
+          ["대사 나이(결과)", fmtNum(r.value, 0) + " 년"],
+          ["실제 나이와 비교", diff === 0 ? "같음" : Math.abs(diff) + (Math.abs(diff) === 1 ? " 년 " : " 년 ") + (diff > 0 ? "많음" : "어림")]
+        ]);
+      }
+    };

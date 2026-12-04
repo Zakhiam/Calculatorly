@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">36 ปี 4 เดือน 27 วัน</div>
-        <div class="result-sentence" id="sentence">อายุของคุณคือ 36 ปี 4 เดือน 27 วัน — นั่นคือ 13,298 วันรวมกัน</div>
+        <div class="result-sentence" id="sentence">อายุของคุณคือ 36 ปี 4 เดือน 27 วัน — that is 13,298 วันรวมกัน</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,22 +129,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>ผลลัพธ์ของคุณ วาดไว้</h2>
       <p>แถบและตารางนี้วาดจากตัวเลขที่คุณกรอกด้านบน เปลี่ยนตัวเลขแล้วมันจะเปลี่ยนตาม</p>
-      <div class="bar" role="img" id="bar" aria-label="แถบแสดงอายุ 36 ปีบนสเกลถึง 100">
+      <div class="bar" role="img" id="bar" aria-label="แถบแสดงอายุเป็นปี 36 ในเกณฑ์ถึง 3,000">
         <div class="seg-a" style="width:36%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">อายุ: 36 ปี 4 เดือน 27 วัน</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">จำนวนวันที่ใช้ชีวิตทั้งหมด: 13,298</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">วันที่ใช้ชีวิตทั้งหมด: 13,298</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">ส่วนของผลรวมของคุณ</th><th scope="col" class="num">มูลค่า</th></tr></thead>
           <tbody id="break-body">
             <tr><td>อายุ (ผลลัพธ์ของคุณ)</td><td class="num">36 ปี 4 เดือน 27 วัน</td></tr>
-            <tr><td>จำนวนเดือนรวม</td><td class="num">436</td></tr>
-            <tr><td>จำนวนสัปดาห์รวม</td><td class="num">1,899</td></tr>
-            <tr><td>จำนวนวันรวม</td><td class="num">13,298</td></tr>
+            <tr><td>เดือนทั้งหมด</td><td class="num">436</td></tr>
+            <tr><td>สัปดาห์ทั้งหมด</td><td class="num">1,899</td></tr>
+            <tr><td>วันทั้งหมด</td><td class="num">13,298</td></tr>
           </tbody>
         </table>
       </div>
@@ -225,7 +225,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมวันที่และเวลา สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "อายุ", "chart": "bar-table", "tests": [{"label": "อายุ: เกิดวันที่ 15 มิถุนายน 1990 วัดวันที่ 11 พฤศจิกายน 2026", "inputs": {"dob": "1990-06-15", "asof": "2026-11-11"}, "expect": "36 ปี 4 เดือน 27 วัน"}, {"label": "อายุ: เกิดวันที่ 1 มกราคม 2000 วัดวันที่ 11 พฤศจิกายน 2026", "inputs": {"dob": "2000-01-01", "asof": "2026-11-11"}, "expect": "26 ปี 10 เดือน 10 วัน"}, {"label": "อายุ: เกิดวันที่ 15 มิถุนายน 1990 วัดวันที่ 15 มิถุนายน 2026 (วันเกิดพอดี)", "inputs": {"dob": "1990-06-15", "asof": "2026-06-15"}, "expect": "36 ปี 0 เดือน 0 วัน"}, {"label": "ข้อมูลว่าง: ช่องวันเกิดปล่อยว่างไว้", "inputs": {"dob": "", "asof": "2026-11-11"}, "expect_state": "ว่างเปล่า", "expect_text": "รัฐ: ว่าง"}, {"label": "วันเกิดหลังวันที่วัด: เกิดปี 2027 วัดในปี 2026", "inputs": {"dob": "2027-01-01", "asof": "2026-11-11"}, "expect_state": "invalid", "expect_text": "วันเกิดหลังวันที่วัด ไม่มีผลลัพธ์"}], "fields": ["dob", "asof"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "age", "chart": "bar-table", "tests": [{"label": "อายุ: เกิดวันที่ 15 มิถุนายน 1990 วัดวันที่ 11 พฤศจิกายน 2026", "inputs": {"dob": "1990-06-15", "asof": "2026-11-11"}, "expect": "36 ปี 4 เดือน 27 วัน"}, {"label": "อายุ: เกิดวันที่ 1 มกราคม 2000 วัดวันที่ 11 พฤศจิกายน 2026", "inputs": {"dob": "2000-01-01", "asof": "2026-11-11"}, "expect": "26 ปี 10 เดือน 10 วัน"}, {"label": "อายุ: เกิดวันที่ 15 มิถุนายน 1990 วัดวันที่ 15 มิถุนายน 2026 (วันเกิดพอดี)", "inputs": {"dob": "1990-06-15", "asof": "2026-06-15"}, "expect": "36 ปี 0 เดือน 0 วัน"}, {"label": "ข้อมูลว่าง: ช่องวันเกิดปล่อยว่างไว้", "inputs": {"dob": "", "asof": "2026-11-11"}, "expect_state": "empty", "expect_text": "รัฐ: ว่าง"}, {"label": "วันเกิดหลังวันที่วัด: เกิดปี 2027 วัดในปี 2026", "inputs": {"dob": "2027-01-01", "asof": "2026-11-11"}, "expect_state": "invalid", "expect_text": "วันเกิดหลังวันที่วัด ไม่มีผลลัพธ์"}], "fields": ["dob", "asof"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

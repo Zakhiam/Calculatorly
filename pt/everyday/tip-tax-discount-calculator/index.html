@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">$111.78</div>
-        <div class="result-sentence" id="sentence">Após um desconto de $10.00, $7.20 de imposto e uma gorjeta de $14.58, o total é $111.78.</div>
+        <div class="result-sentence" id="sentence">Após um $10.00 desconto, $7.20 imposto e um $14.58 gorjeta, o total é $111.78.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,7 +137,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>O seu resultado, desenhado</h2>
       <p>Esta barra e tabela são desenhadas a partir dos números que introduziu acima. Mude um número e elas mudam com ele.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra a mostrar o total final $111.78 contra o preço inicial $100.00">
+      <div class="bar" role="img" id="bar" aria-label="Barra a mostrar o total final $111.78 em relação ao preço inicial $100.00">
         <div class="seg-a" style="width:100%"></div>
         <div class="seg-b"></div>
       </div>
@@ -152,8 +152,8 @@
             <tr><td>Preço antes do desconto</td><td class="num">$100.00</td></tr>
             <tr><td>Desconto (10.00%)</td><td class="num">−$10.00</td></tr>
             <tr><td>Preço após desconto</td><td class="num">$90.00</td></tr>
-            <tr><td>Imposto</td><td class="num">$7.20</td></tr>
-            <tr><td>Gorjeta</td><td class="num">$14.58</td></tr>
+            <tr><td>Tax</td><td class="num">$7.20</td></tr>
+            <tr><td>Tip</td><td class="num">$14.58</td></tr>
             <tr><td>Total final (o seu resultado)</td><td class="num">$111.78</td></tr>
           </tbody>
         </table>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro Quotidiano, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "barra", "tests": [{"label": "$100 com 10% de desconto, 8% de imposto, 15% de gorjeta", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "$50 sem desconto, 20% de imposto, 10% de gorjeta", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "$80 com 25% de desconto, sem imposto, sem gorjeta", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "Entrada vazia: a caixa do preço deixada em branco", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "vazio", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Preço muito grande: $999,999,999,999 com 10%, 8%, 15%", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["price", "desconto", "tax", "tip"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-tax-discount", "chart": "barra", "tests": [{"label": "$100 com 10% de desconto, 8% de imposto, 15% de gorjeta", "inputs": {"price": "100", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$111.78"}, {"label": "$50 sem desconto, 20% de imposto, 10% de gorjeta", "inputs": {"price": "50", "discount": "0", "tax": "20", "tip": "10"}, "expect": "$66.00"}, {"label": "$80 com 25% de desconto, sem imposto, sem gorjeta", "inputs": {"price": "80", "discount": "25", "tax": "0", "tip": "0"}, "expect": "$60.00"}, {"label": "Entrada vazia: a caixa do preço deixada em branco", "inputs": {"price": "", "discount": "10", "tax": "8", "tip": "15"}, "expect_state": "empty", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Preço muito grande: $999,999,999,999 com 10%, 8%, 15%", "inputs": {"price": "999999999999", "discount": "10", "tax": "8", "tip": "15"}, "expect": "$1,117,799,999,998.88"}], "fields": ["price", "discount", "tax", "tip"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

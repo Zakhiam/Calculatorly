@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">$5,020.00</div>
-        <div class="result-sentence" id="sentence">Liittovaltion tuloverosi on $5,020.00 vuodessa $60,000.00 palkasta, $16,100.00 vakiovähennyksen jälkeen. Osavaltion vero ja FICA eivät sisälly.</div>
+        <div class="result-sentence" id="sentence">Liittovaltion tuloverosi on $5,020.00 vuodessa palkasta $60,000.00, jälkeen $16,100.00 vakiovähennys. Osavaltion vero ja FICA eivät sisälly.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -140,7 +140,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Liittovaltion tulovero: $5,020.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Veronalainen tulo: $43,900.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Verotettava tulo: $43,900.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -148,10 +148,10 @@
           <tbody id="break-body">
             <tr><td>Bruttopalkka</td><td class="num">$60,000.00</td></tr>
             <tr><td>Vakiovähennys</td><td class="num">−$16,100.00</td></tr>
-            <tr><td>Veronalainen tulo</td><td class="num">$43,900.00</td></tr>
+            <tr><td>Verotettava tulo</td><td class="num">$43,900.00</td></tr>
             <tr><td>Liittovaltion tulovero (tuloksesi)</td><td class="num">$5,020.00</td></tr>
             <tr><td>Liittovaltion vero kuukaudessa</td><td class="num">$418.33</td></tr>
-            <tr><td>Tehokas verokanta</td><td class="num">8.37%</td></tr>
+            <tr><td>Efektiivinen verokorko</td><td class="num">8.37%</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Palkka ja vero -keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "Liittovaltion vero: yksinäinen veroilmoittaja $60,000:lla vuonna 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "Liittovaltion vero: yksinäinen veroilmoittaja $30,000:lla vuonna 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "Liittovaltion vero: yhdessä veroilmoituksen tekevät puolisot $100,000:lla vuonna 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "Tyhjä syöte: palkkalaatikko jätetty tyhjäksi", "inputs": {"salary": "", "status": "single"}, "expect_state": "tyhjä", "expect_text": "Osavaltio: tyhjä"}, {"label": "Erittäin suuri arvo: yksinäinen veroilmoittaja $999,999,999,999:lla vuonna 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["palkka", "status"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "Liittovaltion vero: yksinäinen veroilmoittaja $60,000:lla vuonna 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "Liittovaltion vero: yksinäinen veroilmoittaja $30,000:lla vuonna 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "Liittovaltion vero: yhdessä veroilmoituksen tekevät puolisot $100,000:lla vuonna 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "Tyhjä syöte: palkkalaatikko jätetty tyhjäksi", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "Osavaltio: tyhjä"}, {"label": "Erittäin suuri arvo: yksinäinen veroilmoittaja $999,999,999,999:lla vuonna 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -14,13 +14,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("NZD", r.value),
-sentenceText: "La tua retribuzione netta è " + fmtMoney("NZD", r.value) + "  all'anno (" + fmtMoney("NZD", r.monthly) +
-"  al mese) da uno stipendio di " + fmtMoney("NZD", r.salary) + "  dopo l'imposta sul reddito e il prelievo ACC per i lavoratori."
+sentenceText: "La tua retribuzione netta è " + fmtMoney("NZD", r.value) + " all'anno (" + fmtMoney("NZD", r.monthly) +
+" al mese) da uno stipendio di " + fmtMoney("NZD", r.salary) + " dopo l'imposta sul reddito e il prelievo ACC per i lavoratori."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Retribuzione netta: " + fmtMoney("NZD", r.value);
 ctx.legendB.textContent = "Imposta sul reddito e prelievo ACC tolti: " + fmtMoney("NZD", r.salary - r.value);
-ctx.bar.setAttribute("aria-label", "Barra che mostra la retribuzione netta " + fmtMoney("NZD", r.value) + "  sullo stipendio " + fmtMoney("NZD", r.salary));
+ctx.bar.setAttribute("aria-label", "Barra che mostra la retribuzione netta " + fmtMoney("NZD", r.value) + " sullo stipendio " + fmtMoney("NZD", r.salary));
 renderTable(ctx.breakBody, [
 ["Stipendio lordo", fmtMoney("NZD", r.salary)],
 ["Imposta sul reddito", "\u2212" + fmtMoney("NZD", r.tax)],
@@ -45,13 +45,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("NZD", r.value),
-sentenceText: "La tua imposta sul reddito è " + fmtMoney("NZD", r.value) + "  all'anno su uno stipendio di " + fmtMoney("NZD", r.salary) +
-"  , calcolato senza deduzioni richieste. Il prelievo ACC per i lavoratori non è incluso."
+sentenceText: "La tua imposta sul reddito è " + fmtMoney("NZD", r.value) + " all'anno su uno stipendio di " + fmtMoney("NZD", r.salary) +
+", calcolato senza deduzioni richieste. Il prelievo ACC per i lavoratori non è incluso."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Imposta sul reddito: " + fmtMoney("NZD", r.value);
 ctx.legendB.textContent = "Aliquota più bassa: 10.5% fino a NZ$15,600";
-ctx.bar.setAttribute("aria-label", "Barra che mostra l'imposta sul reddito " + fmtMoney("NZD", r.value) + "  sullo stipendio " + fmtMoney("NZD", r.salary));
+ctx.bar.setAttribute("aria-label", "Barra che mostra l'imposta sul reddito " + fmtMoney("NZD", r.value) + " sullo stipendio " + fmtMoney("NZD", r.salary));
 renderTable(ctx.breakBody, [
 ["Stipendio lordo", fmtMoney("NZD", r.salary)],
 ["Aliquota fiscale più bassa", "10.5% fino a NZ$15,600"],
@@ -79,13 +79,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("EUR", r.value),
-sentenceText: "La tua retribuzione netta è " + fmtMoney("EUR", r.value) + "  all'anno (" + fmtMoney("EUR", r.monthly) +
-"  al mese) da uno stipendio di " + fmtMoney("EUR", r.salary) + "  dopo l'imposta sul reddito, la Universal Social Charge e il PRSI."
+sentenceText: "La tua retribuzione netta è " + fmtMoney("EUR", r.value) + " all'anno (" + fmtMoney("EUR", r.monthly) +
+" al mese) da uno stipendio di " + fmtMoney("EUR", r.salary) + " dopo l'imposta sul reddito, la Universal Social Charge e il PRSI."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Retribuzione netta: " + fmtMoney("EUR", r.value);
 ctx.legendB.textContent = "Imposta sul reddito, USC e PRSI tolti: " + fmtMoney("EUR", r.salary - r.value);
-ctx.bar.setAttribute("aria-label", "Barra che mostra la retribuzione netta " + fmtMoney("EUR", r.value) + "  sullo stipendio " + fmtMoney("EUR", r.salary));
+ctx.bar.setAttribute("aria-label", "Barra che mostra la retribuzione netta " + fmtMoney("EUR", r.value) + " sullo stipendio " + fmtMoney("EUR", r.salary));
 renderTable(ctx.breakBody, [
 ["Stipendio lordo", fmtMoney("EUR", r.salary)],
 ["Imposta sul reddito", "\u2212" + fmtMoney("EUR", r.tax)],
@@ -111,13 +111,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("EUR", r.value),
-sentenceText: "La tua imposta sul reddito è " + fmtMoney("EUR", r.value) + "  all'anno su uno stipendio di " + fmtMoney("EUR", r.salary) +
-"  , calcolato con i crediti d'imposta standard. La Universal Social Charge e il PRSI non sono inclusi."
+sentenceText: "La tua imposta sul reddito è " + fmtMoney("EUR", r.value) + " all'anno su uno stipendio di " + fmtMoney("EUR", r.salary) +
+", calcolato con i crediti d'imposta standard. La Universal Social Charge e il PRSI non sono inclusi."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Imposta sul reddito: " + fmtMoney("EUR", r.value);
 ctx.legendB.textContent = "Crediti d'imposta: €4,000.00";
-ctx.bar.setAttribute("aria-label", "Barra che mostra l'imposta sul reddito " + fmtMoney("EUR", r.value) + "  sullo stipendio " + fmtMoney("EUR", r.salary));
+ctx.bar.setAttribute("aria-label", "Barra che mostra l'imposta sul reddito " + fmtMoney("EUR", r.value) + " sullo stipendio " + fmtMoney("EUR", r.salary));
 renderTable(ctx.breakBody, [
 ["Stipendio lordo", fmtMoney("EUR", r.salary)],
 ["Crediti d'imposta", "€4,000.00"],
@@ -145,13 +145,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("EUR", r.value),
-sentenceText: "La tua retribuzione netta è " + fmtMoney("EUR", r.value) + "  all'anno (" + fmtMoney("EUR", r.monthly) +
-"  al mese) da uno stipendio di " + fmtMoney("EUR", r.salary) + "  dopo l'imposta sul reddito, la tassa di solidarietà e l'assicurazione sociale, in classe fiscale I."
+sentenceText: "La tua retribuzione netta è " + fmtMoney("EUR", r.value) + " all'anno (" + fmtMoney("EUR", r.monthly) +
+" al mese) da uno stipendio di " + fmtMoney("EUR", r.salary) + " dopo l'imposta sul reddito, la tassa di solidarietà e l'assicurazione sociale, in classe fiscale I."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Retribuzione netta: " + fmtMoney("EUR", r.value);
 ctx.legendB.textContent = "Imposta sul reddito, tassa e assicurazione sociale tolti: " + fmtMoney("EUR", r.salary - r.value);
-ctx.bar.setAttribute("aria-label", "Barra che mostra la retribuzione netta " + fmtMoney("EUR", r.value) + "  sullo stipendio " + fmtMoney("EUR", r.salary));
+ctx.bar.setAttribute("aria-label", "Barra che mostra la retribuzione netta " + fmtMoney("EUR", r.value) + " sullo stipendio " + fmtMoney("EUR", r.salary));
 renderTable(ctx.breakBody, [
 ["Stipendio lordo", fmtMoney("EUR", r.salary)],
 ["Imposta sul reddito", "\u2212" + fmtMoney("EUR", r.tax)],
@@ -177,13 +177,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("EUR", r.value),
-sentenceText: "La tua imposta sul reddito è " + fmtMoney("EUR", r.value) + "  all'anno su uno stipendio di " + fmtMoney("EUR", r.salary) +
-"  , calcolato dopo l'indennità di base e l'indennità per spese di lavoro. L'assicurazione sociale e la tassa di solidarietà non sono incluse."
+sentenceText: "La tua imposta sul reddito è " + fmtMoney("EUR", r.value) + " all'anno su uno stipendio di " + fmtMoney("EUR", r.salary) +
+", calcolato dopo l'indennità di base e l'indennità per spese di lavoro. L'assicurazione sociale e la tassa di solidarietà non sono incluse."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Imposta sul reddito: " + fmtMoney("EUR", r.value);
 ctx.legendB.textContent = "Indennità esente da imposte: €12,348";
-ctx.bar.setAttribute("aria-label", "Barra che mostra l'imposta sul reddito " + fmtMoney("EUR", r.value) + "  sullo stipendio " + fmtMoney("EUR", r.salary));
+ctx.bar.setAttribute("aria-label", "Barra che mostra l'imposta sul reddito " + fmtMoney("EUR", r.value) + " sullo stipendio " + fmtMoney("EUR", r.salary));
 renderTable(ctx.breakBody, [
 ["Stipendio lordo", fmtMoney("EUR", r.salary)],
 ["Indennità di base (Grundfreibetrag)", "€12,348"],
@@ -210,13 +210,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("SGD", r.value),
-sentenceText: "La tua retribuzione netta è " + fmtMoney("SGD", r.value) + "  all'anno (" + fmtMoney("SGD", r.monthly) +
-"  al mese) da uno stipendio di " + fmtMoney("SGD", r.salary) + "  dopo il tuo contributo CPF e l'imposta sul reddito."
+sentenceText: "La tua retribuzione netta è " + fmtMoney("SGD", r.value) + " all'anno (" + fmtMoney("SGD", r.monthly) +
+" al mese) da uno stipendio di " + fmtMoney("SGD", r.salary) + " dopo il tuo contributo CPF e l'imposta sul reddito."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Retribuzione netta: " + fmtMoney("SGD", r.value);
 ctx.legendB.textContent = "CPF e imposta sul reddito tolti: " + fmtMoney("SGD", r.salary - r.value);
-ctx.bar.setAttribute("aria-label", "Barra che mostra la retribuzione netta " + fmtMoney("SGD", r.value) + "  sullo stipendio " + fmtMoney("SGD", r.salary));
+ctx.bar.setAttribute("aria-label", "Barra che mostra la retribuzione netta " + fmtMoney("SGD", r.value) + " sullo stipendio " + fmtMoney("SGD", r.salary));
 renderTable(ctx.breakBody, [
 ["Stipendio lordo", fmtMoney("SGD", r.salary)],
 ["Contributo CPF", "\u2212" + fmtMoney("SGD", r.cpf)],
@@ -241,13 +241,13 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("SGD", r.value),
-sentenceText: "La tua imposta sul reddito è " + fmtMoney("SGD", r.value) + "  all'anno su uno stipendio di " + fmtMoney("SGD", r.salary) +
-"  , calcolato sul tuo reddito imponibile (stipendio meno CPF). Non vengono richieste altre agevolazioni."
+sentenceText: "La tua imposta sul reddito è " + fmtMoney("SGD", r.value) + " all'anno su uno stipendio di " + fmtMoney("SGD", r.salary) +
+", calcolato sul tuo reddito imponibile (stipendio meno CPF). Non vengono richieste altre agevolazioni."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Imposta sul reddito: " + fmtMoney("SGD", r.value);
 ctx.legendB.textContent = "Fascia esente da imposte: 0% fino a S$20,000";
-ctx.bar.setAttribute("aria-label", "Barra che mostra l'imposta sul reddito " + fmtMoney("SGD", r.value) + "  sullo stipendio " + fmtMoney("SGD", r.salary));
+ctx.bar.setAttribute("aria-label", "Barra che mostra l'imposta sul reddito " + fmtMoney("SGD", r.value) + " sullo stipendio " + fmtMoney("SGD", r.salary));
 renderTable(ctx.breakBody, [
 ["Stipendio lordo", fmtMoney("SGD", r.salary)],
 ["Prima fascia (0%)", "S$20,000"],

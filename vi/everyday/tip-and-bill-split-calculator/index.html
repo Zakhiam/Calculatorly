@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">23.00</div>
-        <div class="result-sentence" id="sentence">Mỗi người trong 3 người trả 23.00: hóa đơn 60.00 cộng tiền boa 9.00 (15.00%) là tổng cộng 69.00, theo đơn vị tiền tệ của bạn.</div>
+        <div class="result-sentence" id="sentence">Mỗi 3 người trả 23.00: hóa đơn 60.00 cộng tiền boa 9.00 (15.00%) là 69.00 tổng cộng, theo tiền tệ của bạn.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Kết quả của bạn, được vẽ</h2>
       <p>Thanh và bảng này được vẽ từ các số bạn nhập ở trên. Thay đổi một số và chúng thay đổi theo nó.</p>
-      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị tiền boa 9.00 trên tổng số 69.00">
+      <div class="bar" role="img" id="bar" aria-label="Thanh hiển thị tiền boa 9.00 trên tổng 69.00">
         <div class="seg-a" style="width:13.04%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,7 +145,7 @@
         <table>
           <thead><tr><th scope="col">Phần của phép tính của bạn</th><th scope="col" class="num">Giá trị</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Hóa đơn</td><td class="num">60.00</td></tr>
+            <tr><td>Bill</td><td class="num">60.00</td></tr>
             <tr><td>Tiền boa (15.00%)</td><td class="num">9.00</td></tr>
             <tr><td>Tổng cần trả</td><td class="num">69.00</td></tr>
             <tr><td>Số người</td><td class="num">3</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Hàng ngày, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Hóa đơn 60, tiền boa 15%, 3 người", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Hóa đơn 100, tiền boa 20%, 4 người", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Hóa đơn 45, không tiền boa, 1 người", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Nhập trống: ô hóa đơn bị bỏ trống", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "trống", "expect_text": "Tiểu bang: trống"}, {"label": "0 người: hóa đơn 60, tiền boa 15%, 0 người", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "không hợp lệ", "expect_text": "Số người không thể bằng 0, không có kết quả"}], "fields": ["hóa đơn", "tiền boa", "người"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Hóa đơn 60, tiền boa 15%, 3 người", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Hóa đơn 100, tiền boa 20%, 4 người", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Hóa đơn 45, không tiền boa, 1 người", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Nhập trống: ô hóa đơn bị bỏ trống", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "empty", "expect_text": "Tiểu bang: trống"}, {"label": "0 người: hóa đơn 60, tiền boa 15%, 0 người", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "Số người không thể bằng 0, không có kết quả"}], "fields": ["bill", "tip", "people"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

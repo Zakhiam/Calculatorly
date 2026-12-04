@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">108.00</div>
-        <div class="result-sentence" id="sentence">O total a pagar é 108.00: o preço de 100.00 mais o imposto sobre vendas de 8.00 a 8.00%, na sua própria moeda.</div>
+        <div class="result-sentence" id="sentence">O total a pagar é 108.00: o preço de 100.00 mais imposto sobre vendas de 8.00 às 8.00%, na sua própria moeda.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,14 +135,14 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Imposto sobre vendas: 8.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Preço antes do imposto: 100.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Preço antes de impostos: 100.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte da sua conta</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Preço antes do imposto</td><td class="num">100.00</td></tr>
-            <tr><td>Taxa de imposto sobre vendas</td><td class="num">8.00%</td></tr>
+            <tr><td>Preço antes de impostos</td><td class="num">100.00</td></tr>
+            <tr><td>Taxa do imposto sobre vendas</td><td class="num">8.00%</td></tr>
             <tr><td>Imposto sobre vendas</td><td class="num">8.00</td></tr>
             <tr><td>Total a pagar (o seu resultado)</td><td class="num">108.00</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Dinheiro, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Imposto sobre vendas: 8% sobre 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Imposto sobre vendas: 20% sobre 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Sem imposto: 0% sobre 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Entrada vazia: a caixa do preço deixada em branco", "inputs": {"price": "", "rate": "8"}, "expect_state": "vazio", "expect_text": "Estado: vazio"}, {"label": "Taxa acima de 100%: 150% sobre 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "inválido", "expect_text": "Taxa acima de 100%, sem resultado"}], "fields": ["price", "rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Imposto sobre vendas: 8% sobre 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Imposto sobre vendas: 20% sobre 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Sem imposto: 0% sobre 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Entrada vazia: a caixa do preço deixada em branco", "inputs": {"price": "", "rate": "8"}, "expect_state": "empty", "expect_text": "Estado: vazio"}, {"label": "Taxa acima de 100%: 150% sobre 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "Taxa acima de 100%, sem resultado"}], "fields": ["price", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

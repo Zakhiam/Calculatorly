@@ -109,7 +109,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">Снежный ком: 11 месяцев, $614.09 процентов. Лавина: 11 месяцев, $584.66 процентов.</div>
-        <div class="result-sentence" id="sentence">Общий долг $10,000.00. Порядок снежного кома: Долг 3, Долг 1, Долг 2. Порядок лавины: Долг 1, Долг 3, Долг 2.</div>
+        <div class="result-sentence" id="sentence">Весь долг $10,000.00. Порядок снежного кома: Долг 3, Долг 1, Долг 2 . Порядок лавины: Долг 1, Долг 3, Долг 2.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -149,26 +149,26 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ваш результат, нарисованный</h2>
       <p>Эта полоса и таблица нарисованы из введённых вами чисел выше. Измените число, и они изменятся вместе с ним.</p>
-      <div class="bar" role="img" id="bar" aria-label="Полоса показывает общий долг $10,000.00 из долга плюс проценты по методу лавины">
+      <div class="bar" role="img" id="bar" aria-label="Полоса показывает весь долг $10,000.00 из долга плюс проценты по лавине">
         <div class="seg-a" style="width:94.48%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Общий долг: $10,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Проценты по методу лавины: $584.66</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Весь долг: $10,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Проценты по лавине: $584.66</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Общий долг</td><td class="num">$10,000.00</td></tr>
+            <tr><td>Весь долг</td><td class="num">$10,000.00</td></tr>
             <tr><td>Ежемесячный платёж</td><td class="num">$1,000.00</td></tr>
-            <tr><td>Месяцы снежного кома</td><td class="num">11 месяцев</td></tr>
-            <tr><td>Проценты снежного кома</td><td class="num">$614.09</td></tr>
-            <tr><td>Месяцы по методу лавины</td><td class="num">11 месяцев</td></tr>
-            <tr><td>Проценты по методу лавины</td><td class="num">$584.66</td></tr>
-            <tr><td>Порядок снежного кома</td><td class="num">Долг 3, долг 1, долг 2</td></tr>
-            <tr><td>Порядок по методу лавины</td><td class="num">Долг 1, долг 3, долг 2</td></tr>
+            <tr><td>Месяцы по снежному кому</td><td class="num">11 месяцев</td></tr>
+            <tr><td>Проценты по снежному кому</td><td class="num">$614.09</td></tr>
+            <tr><td>Месяцы по лавине</td><td class="num">11 месяцев</td></tr>
+            <tr><td>Проценты по лавине</td><td class="num">$584.66</td></tr>
+            <tr><td>Порядок снежного кома</td><td class="num">Долг 3, Долг 1, Долг 2</td></tr>
+            <tr><td>Порядок лавины</td><td class="num">Долг 1, Долг 3, Долг 2</td></tr>
           </tbody>
         </table>
       </div>
@@ -250,7 +250,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Деньги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "полоса", "tests": [{"label": "Долги $3,000 под 20%, $5,000 под 10%, $2,000 под 15%, $1,000 в месяц", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "Снежный ком: 11 месяцев, $614.09 процентов. Лавина: 11 месяцев, $584.66 процентов."}, {"label": "Долги $1,000 под 5% и $2,000 под 25%, $500 в месяц", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "Снежный ком: 7 месяцев, $211.02 процентов. Лавина: 7 месяцев, $135.04 процентов."}, {"label": "Слишком маленький платёж: $50 в месяц при $5,000 под 20%", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "invalid", "expect_text": "Платёж не покрывает ежемесячные проценты, поэтому долги никогда не падают"}, {"label": "Пустой ввод: поле ежемесячного платежа не заполнено", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большие долги: $999,999,999,999 под 12% и $500,000,000,000 под 8%", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "Снежный ком: 154 месяца, $1,477,698,345,013.24 процентов. Лавина: 125 месяцев, $884,107,241,256.08 процентов."}], "fields": ["payment", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "полоса", "tests": [{"label": "Долги $3,000 под 20%, $5,000 под 10%, $2,000 под 15%, $1,000 в месяц", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "Снежный ком: 11 месяцев, $614.09 процентов. Лавина: 11 месяцев, $584.66 процентов."}, {"label": "Долги $1,000 под 5% и $2,000 под 25%, $500 в месяц", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "Снежный ком: 7 месяцев, $211.02 процентов. Лавина: 7 месяцев, $135.04 процентов."}, {"label": "Слишком маленький платёж: $50 в месяц при $5,000 под 20%", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "invalid", "expect_text": "Платёж не покрывает ежемесячные проценты, поэтому долги никогда не падают"}, {"label": "Пустой ввод: поле ежемесячного платежа не заполнено", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большие долги: $999,999,999,999 под 12% и $500,000,000,000 под 8%", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "Снежный ком: 154 месяца, $1,477,698,345,013.24 процентов. Лавина: 125 месяцев, $884,107,241,256.08 процентов."}], "fields": ["payment", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

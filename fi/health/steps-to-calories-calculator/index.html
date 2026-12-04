@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">400 kaloria</div>
-        <div class="result-sentence" id="sentence">10,000 askelta 70.00 kg:n painolla polttaa noin 400 kaloria. Tämä on vain yleinen ohje, ei lääketieteellinen neuvo.</div>
+        <div class="result-sentence" id="sentence">10,000 askelta 70.00 kg polttaa noin 400 kaloria. Tämä on vain yleinen ohje, ei lääketieteellinen neuvo.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
         <table>
           <thead><tr><th scope="col">Osa laskustasi</th><th scope="col" class="num">Arvo</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Askeleet</td><td class="num">10,000</td></tr>
+            <tr><td>Steps</td><td class="num">10,000</td></tr>
             <tr><td>Kehon paino</td><td class="num">70.00 kg</td></tr>
             <tr><td>Kalorit 5,000 askeleelle</td><td class="num">200</td></tr>
             <tr><td>Kalorit 10,000 askeleelle</td><td class="num">400</td></tr>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Terveys ja kunto -keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "steps-to-calories", "chart": "bar-table", "tests": [{"label": "10,000 askelta 70 kg:n painolla", "inputs": {"steps": "10000", "weight": "70"}, "expect": "400 kaloria"}, {"label": "5,000 askelta 70 kg:n painolla", "inputs": {"steps": "5000", "weight": "70"}, "expect": "200 kaloria"}, {"label": "10,000 askelta 84 kg:n painolla", "inputs": {"steps": "10000", "weight": "84"}, "expect": "480 kaloria"}, {"label": "Tyhjä syöte: askeleet jätetty tyhjäksi", "inputs": {"steps": "", "weight": "70"}, "expect_state": "tyhjä", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Askeleet rajan yli: 150,000 askelta", "inputs": {"steps": "150000", "weight": "70"}, "expect_state": "range", "expect_text": "Askelten on oltava 0 ja 100,000 välillä päivässä."}], "fields": ["steps", "paino"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "steps-to-calories", "chart": "bar-table", "tests": [{"label": "10,000 askelta 70 kg:n painolla", "inputs": {"steps": "10000", "weight": "70"}, "expect": "400 kaloria"}, {"label": "5,000 askelta 70 kg:n painolla", "inputs": {"steps": "5000", "weight": "70"}, "expect": "200 kaloria"}, {"label": "10,000 askelta 84 kg:n painolla", "inputs": {"steps": "10000", "weight": "84"}, "expect": "480 kaloria"}, {"label": "Tyhjä syöte: askeleet jätetty tyhjäksi", "inputs": {"steps": "", "weight": "70"}, "expect_state": "empty", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Askeleet rajan yli: 150,000 askelta", "inputs": {"steps": "150000", "weight": "70"}, "expect_state": "range", "expect_text": "Askelten on oltava 0 ja 100,000 välillä päivässä."}], "fields": ["steps", "weight"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

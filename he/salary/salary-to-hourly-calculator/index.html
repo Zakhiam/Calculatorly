@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">25.00</div>
-        <div class="result-sentence" id="sentence">השיעור השעתי שלכם הוא 25.00 עבור שכר שנתי של 52,000.00 ב-40 שעות בשבוע במשך 52 שבועות בשנה, במטבע שלכם.</div>
+        <div class="result-sentence" id="sentence">השיעור השעתי שלכם הוא 25.00 עבור שכר שנתי של 52,000.00 ב-40 שעות בשבוע עבור 52 שבועות בשנה, במטבע שלכם.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,12 +133,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את התעריף השעתי 25.00">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את השיעור השעתי 25.00">
         <div class="seg-a" style="width:25%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">תעריף לשעה: 25.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">שיעור שעתי: 25.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">שעות בשנה: 2,080</span></span>
       </div>
       <div class="table-scroll">
@@ -149,7 +149,7 @@
             <tr><td>שעות בשבוע</td><td class="num">40</td></tr>
             <tr><td>שבועות בשנה</td><td class="num">52</td></tr>
             <tr><td>שעות בשנה</td><td class="num">2,080</td></tr>
-            <tr><td>תעריף לשעה (התוצאה שלך)</td><td class="num">25.00</td></tr>
+            <tr><td>שיעור שעתי (התוצאה שלכם)</td><td class="num">25.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז השכר והמס, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "משכורת לשעה", "chart": "בר-שולחן", "tests": [{"label": "תעריף לשעה: 52,000 בשנה, 40 שעות שבועיות, 52 שבועות", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "תעריף לשעה: 60,000 בשנה, 37.5 שעות שבועיות, 52 שבועות", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "תעריף לשעה: 30,000 בשנה, 20 שעות שבועיות, 48 שבועות", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "קלט ריק: תיבת השכר נותרה ריקה", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "ריק", "expect_text": "מצב: ריק"}, {"label": "אפס שעות: 52,000 בשנה ב-0 שעות בשבוע", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "לא בתוקף", "expect_text": "שעות לא יכולות להיות אפס, אין תוצאה"}], "fields": ["משכורת", "שעות", "weeks"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "בר-שולחן", "tests": [{"label": "תעריף לשעה: 52,000 בשנה, 40 שעות שבועיות, 52 שבועות", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "תעריף לשעה: 60,000 בשנה, 37.5 שעות שבועיות, 52 שבועות", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "תעריף לשעה: 30,000 בשנה, 20 שעות שבועיות, 48 שבועות", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "קלט ריק: תיבת השכר נותרה ריקה", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "empty", "expect_text": "מצב: ריק"}, {"label": "אפס שעות: 52,000 בשנה ב-0 שעות בשבוע", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "invalid", "expect_text": "שעות לא יכולות להיות אפס, אין תוצאה"}], "fields": ["salary", "hours", "weeks"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

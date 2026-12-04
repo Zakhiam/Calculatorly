@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">Alquilar es más barato por $34,604.63</div>
-        <div class="result-sentence" id="sentence">Comprar cuesta $214,604.63 en 10 años; alquilar cuesta $180,000.00. Los dos totales se igualan después de unos 23.63 años.</div>
+        <div class="result-sentence" id="sentence">Costes de compra $214,604.63 durante 10 años; alquilar cuesta $180,000.00. Los dos totales se encuentran después de unos 23.63 años.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tu resultado, dibujado</h2>
       <p>Esta barra y esta tabla se dibujan a partir de los números que escribiste arriba. Cambia un número y cambian con él.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra que muestra el total más barato $180,000.00 frente al más caro $214,604.63">
+      <div class="bar" role="img" id="bar" aria-label="Barra que muestra el total más barato $180,000.00 frente al total más alto $214,604.63">
         <div class="seg-a" style="width:83.88%"></div>
         <div class="seg-b"></div>
       </div>
@@ -153,10 +153,10 @@
         <table>
           <thead><tr><th scope="col">Parte de tu suma</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Cuota mensual de hipoteca (plazo de 30 años)</td><td class="num">$1,288.37</td></tr>
-            <tr><td>Coste total de comprar en 10 años</td><td class="num">$214,604.63</td></tr>
-            <tr><td>Coste total de alquilar en 10 años</td><td class="num">$180,000.00</td></tr>
-            <tr><td>Diferencia</td><td class="num">$34,604.63</td></tr>
+            <tr><td>Pago mensual de la hipoteca (plazo de 30 años)</td><td class="num">$1,288.37</td></tr>
+            <tr><td>Coste total de comprar durante 10 años</td><td class="num">$214,604.63</td></tr>
+            <tr><td>Coste total de alquilar durante 10 años</td><td class="num">$180,000.00</td></tr>
+            <tr><td>Difference</td><td class="num">$34,604.63</td></tr>
             <tr><td>Año de equilibrio</td><td class="num">Unos 23.63 años</td></tr>
           </tbody>
         </table>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de dinero, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "barra", "tests": [{"label": "Alquiler $1,500, vivienda $300,000, entrada $60,000, 5%, 10 años", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "Alquilar es más barato por $34,604.63"}, {"label": "Alquiler $2,500, vivienda $200,000, entrada $40,000, 4%, 20 años", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "Comprar es más barato por $376,672.53"}, {"label": "Alquiler $1,200, vivienda $150,000, entrada $30,000, 6%, 5 años", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "Alquilar es más barato por $1,167.64"}, {"label": "Entrada vacía: la casilla de alquiler en blanco", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "vacío", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Valores muy grandes: alquiler $50,000, vivienda $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "Alquilar es más barato por $71,528,875,809.17"}], "fields": ["rent", "price", "entrada", "rate", "years"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "barra", "tests": [{"label": "Alquiler $1,500, vivienda $300,000, entrada $60,000, 5%, 10 años", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "Alquilar es más barato por $34,604.63"}, {"label": "Alquiler $2,500, vivienda $200,000, entrada $40,000, 4%, 20 años", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "Comprar es más barato por $376,672.53"}, {"label": "Alquiler $1,200, vivienda $150,000, entrada $30,000, 6%, 5 años", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "Alquilar es más barato por $1,167.64"}, {"label": "Entrada vacía: la casilla de alquiler en blanco", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "empty", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Valores muy grandes: alquiler $50,000, vivienda $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "Alquilar es más barato por $71,528,875,809.17"}], "fields": ["rent", "price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

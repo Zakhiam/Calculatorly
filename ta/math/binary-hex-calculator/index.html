@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>சரிபார்க்கப்பட்டது ✓</div>
         <div class="result-label">முடிவு</div>
-        <div class="result" id="result">பதின்மத்தில் 255 = இருமத்தில் 11111111, எண்மத்தில் 377, பதினாறுமத்தில் FF</div>
-        <div class="result-sentence" id="sentence">பதின்மத்தில் 255 என்பது இருமத்தில் 11111111, எண்மத்தில் 377, பதினாறுமத்தில் FF ஆகும்.</div>
+        <div class="result" id="result">255 பதின்மத்தில் = 11111111 இருமத்தில், 377 எண்மத்தில், FF பதினாறுமத்தில்</div>
+        <div class="result-sentence" id="sentence">255 இல் decimal 11111111 இருமத்தில், 377 எண்மத்தில் மற்றும் FF பதினாறுமத்தில்.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,17 +135,17 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">இரும வடிவத்தில் ஒன்றுகள்: 8 பிட்களில் 8</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">இரும வடிவத்தில் ஒன்றுகள்: 8 இன் 8 பிட்கள்</span></span>
         <span><span class="swatch b"></span><span id="legend-b">இரும வடிவத்தில் 1 பிட்களின் பங்கு</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">உங்கள் கணக்கின் பகுதி</th><th scope="col" class="num">மதிப்பு</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>இருமம்</td><td class="num">11111111</td></tr>
-            <tr><td>எண்மம்</td><td class="num">377</td></tr>
-            <tr><td>பதின்மம்</td><td class="num">255</td></tr>
-            <tr><td>பதினாறுமம்</td><td class="num">FF</td></tr>
+            <tr><td>Binary</td><td class="num">11111111</td></tr>
+            <tr><td>Octal</td><td class="num">377</td></tr>
+            <tr><td>Decimal</td><td class="num">255</td></tr>
+            <tr><td>Hexadecimal</td><td class="num">FF</td></tr>
             <tr><td>1 பிட்களின் எண்ணிக்கை</td><td class="num">8</td></tr>
           </tbody>
         </table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>இந்த கருவிக்கான திட்டம்:</strong> ஒரு பக்கம் மட்டும், கணித மையத்தில், நூலகங்கள் இல்லாமல் மற்றும் சேவையகம் இல்லாமல் பகிரப்பட்ட வார்ப்புருவிலிருந்து கட்டப்பட்டது. சேவையகம் தேவைப்படும் பாதுகாப்பு உருப்படிகள் (உள்நுழைவு, தரவுத்தளம், கடவுச்சொல் விதிகள்) N/A — இது உள்நுழைவு இல்லாத மற்றும் சேமிக்கப்பட்ட தரவு இல்லாத நிலையான பக்கம்.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "பதின்மத்தில் 255", "inputs": {"val": "255", "frm": "10"}, "expect": "பதின்மத்தில் 255 = இருமத்தில் 11111111, எண்மத்தில் 377, பதினாறுமத்தில் FF"}, {"label": "இருமத்தில் 1010", "inputs": {"val": "1010", "frm": "2"}, "expect": "பதின்மத்தில் 10 = இருமத்தில் 1010, எண்மத்தில் 12, பதினாறுமத்தில் A"}, {"label": "பதினாறுமத்தில் FF", "inputs": {"val": "FF", "frm": "16"}, "expect": "பதின்மத்தில் 255 = இருமத்தில் 11111111, எண்மத்தில் 377, பதினாறுமத்தில் FF"}, {"label": "எண்மத்தில் 17", "inputs": {"val": "17", "frm": "8"}, "expect": "பதின்மத்தில் 15 = இருமத்தில் 1111, எண்மத்தில் 17, பதினாறுமத்தில் F"}, {"label": "இருமம் அல்ல: 102-இல் 2 உள்ளது, இதை இருமம் அனுமதிப்பதில்லை", "inputs": {"val": "102", "frm": "2"}, "expect_state": "பிழை", "expect_text": "தெளிவான செய்தி: இரும இலக்கங்கள் 0, 1 மட்டுமே"}], "fields": ["val", "frm"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "binary-hex", "tests": [{"label": "பதின்மத்தில் 255", "inputs": {"val": "255", "frm": "10"}, "expect": "255 பதின்மத்தில் = 11111111 இருமத்தில், 377 எண்மத்தில், FF பதினாறுமத்தில்"}, {"label": "இருமத்தில் 1010", "inputs": {"val": "1010", "frm": "2"}, "expect": "10 பதின்மத்தில் = 1010 இருமத்தில், 12 எண்மத்தில், A பதினாறுமத்தில்"}, {"label": "பதினாறுமத்தில் FF", "inputs": {"val": "FF", "frm": "16"}, "expect": "255 பதின்மத்தில் = 11111111 இருமத்தில், 377 எண்மத்தில், FF பதினாறுமத்தில்"}, {"label": "எண்மத்தில் 17", "inputs": {"val": "17", "frm": "8"}, "expect": "15 பதின்மத்தில் = 1111 இருமத்தில், 17 எண்மத்தில், F பதினாறுமத்தில்"}, {"label": "இருமம் அல்ல: 102-இல் 2 உள்ளது, இதை இருமம் அனுமதிப்பதில்லை", "inputs": {"val": "102", "frm": "2"}, "expect_state": "error", "expect_text": "தெளிவான செய்தி: இரும இலக்கங்கள் 0, 1 மட்டுமே"}], "fields": ["val", "frm"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

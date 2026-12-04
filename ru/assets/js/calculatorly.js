@@ -286,7 +286,7 @@ function fmtDuration(mins) {
 var neg = mins < 0;
 var a = Math.abs(mins);
 var h = Math.floor(a / 60), mi = a % 60;
-var s = h + (h === 1 ? "  час " : "  часов ") + mi + (mi === 1 ? "  минута" : "  минут");
+var s = h + (h === 1 ? " час " : " часов ") + mi + (mi === 1 ? " минута" : " минут");
 return (neg ? "минус " : "") + s;
 }
 
@@ -598,6 +598,7 @@ return { state: "ok", vals: vals };
 }
 
 function pluralWord(n, one, many) { return n === 1 ? one : many; }
+function ruPlural(n, one, few, many) { if (n % 1 !== 0) return few; var a = Math.abs(n) % 100, b = Math.abs(n) % 10; if (b === 1 && a !== 11) return one; if (b >= 2 && b <= 4 && (a < 12 || a > 14)) return few; return many; }
 
 function tzParts(tz, ms) {
 var dtf = new Intl.DateTimeFormat("en-US", {

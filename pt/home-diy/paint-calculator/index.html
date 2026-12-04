@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">7.33 litros</div>
-        <div class="result-sentence" id="sentence">Para 40.00 m² com 2.00 demãos precisa de 7.33 litros de tinta, que são 2 latas de 5 litros.</div>
+        <div class="result-sentence" id="sentence">Para 40.00 m² com 2.00 demãos de que precisa 7.33 litros de tinta, o que é 2 latas de 5 litros.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -150,7 +150,7 @@
           <thead><tr><th scope="col">Parte da sua conta</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Área da parede</td><td class="num">40.00 m²</td></tr>
-            <tr><td>Demãos</td><td class="num">2.00</td></tr>
+            <tr><td>Coats</td><td class="num">2.00</td></tr>
             <tr><td>Tinta para uma demão</td><td class="num">3.33 litros</td></tr>
             <tr><td>Tinta necessária (o seu resultado)</td><td class="num">7.33 litros</td></tr>
             <tr><td>Latas de 5 litros necessárias</td><td class="num">2</td></tr>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Casa e Bricolage, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "paint", "chart": "bar-table", "tests": [{"label": "40 m², 2 demãos, 12 m² por litro, 10% de desperdício", "inputs": {"area": "40", "coats": "2", "coverage": "12", "waste": "10"}, "expect": "7.33 litros"}, {"label": "24 m², 1 demão, 12 m² por litro, sem desperdício", "inputs": {"area": "24", "coats": "1", "coverage": "12", "waste": "0"}, "expect": "2.00 litros"}, {"label": "100 m², 2 demãos, 10 m² por litro, 10% de desperdício", "inputs": {"area": "100", "coats": "2", "coverage": "10", "waste": "10"}, "expect": "22.00 litros"}, {"label": "Entrada vazia: área deixada em branco", "inputs": {"area": "", "coats": "2", "coverage": "12", "waste": "10"}, "expect_state": "vazio", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Zero cobertura por litro", "inputs": {"area": "40", "coats": "2", "coverage": "0", "waste": "10"}, "expect_state": "zero", "expect_text": "Não é possível dividir por zero."}], "fields": ["área", "demãos", "cobertura", "waste"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "paint", "chart": "bar-table", "tests": [{"label": "40 m², 2 demãos, 12 m² por litro, 10% de desperdício", "inputs": {"area": "40", "coats": "2", "coverage": "12", "waste": "10"}, "expect": "7.33 litros"}, {"label": "24 m², 1 demão, 12 m² por litro, sem desperdício", "inputs": {"area": "24", "coats": "1", "coverage": "12", "waste": "0"}, "expect": "2.00 litros"}, {"label": "100 m², 2 demãos, 10 m² por litro, 10% de desperdício", "inputs": {"area": "100", "coats": "2", "coverage": "10", "waste": "10"}, "expect": "22.00 litros"}, {"label": "Entrada vazia: área deixada em branco", "inputs": {"area": "", "coats": "2", "coverage": "12", "waste": "10"}, "expect_state": "empty", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Zero cobertura por litro", "inputs": {"area": "40", "coats": "2", "coverage": "0", "waste": "10"}, "expect_state": "zero", "expect_text": "Não é possível dividir por zero."}], "fields": ["area", "coats", "coverage", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -137,13 +137,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk met de goedkopere eenheidsprijs ten opzichte van de duurste">
+      <div class="bar" role="img" id="bar" aria-label="Balk met de goedkopere eenheidsprijs tegen de duurste">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Goedkoper pakket: $0.0050 per eenheid</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Liefste pakket: $0.0060 per eenheid</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Goedkopere verpakking: $0.0050 per eenheid</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Duurste verpakking: $0.0060 per eenheid</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -152,7 +152,7 @@
             <tr><td>Eenheidsprijs verpakking A</td><td class="num">$0.0060 per eenheid</td></tr>
             <tr><td>Eenheidsprijs verpakking B</td><td class="num">$0.0050 per eenheid</td></tr>
             <tr><td>Verschil per eenheid</td><td class="num">$0.0010</td></tr>
-            <tr><td>Betere waarde (uw resultaat)</td><td class="num">Verpakking B is voordeliger</td></tr>
+            <tr><td>Beste waarde (uw resultaat)</td><td class="num">Verpakking B is voordeliger</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Elke dag, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "balk", "tests": [{"label": "Verpakking A $3.00 voor 500, verpakking B $5.00 voor 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Verpakking B is voordeliger"}, {"label": "Verpakking A $1.00 voor 100, verpakking B $3.00 voor 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Verpakking A is voordeliger"}, {"label": "Grootte verpakking nul: grootte verpakking A is 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "Een verpakkingsgrootte kan niet nul zijn"}, {"label": "Lege invoer: Pack A-prijs blanco gelaten", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer grote verpakkingen: $999,999,999,999 voor 1,000,000 versus $5 voor 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Verpakking B is voordeliger"}], "fields": ["prijs_a", "maat_a", "prijs_b", "maat_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "balk", "tests": [{"label": "Verpakking A $3.00 voor 500, verpakking B $5.00 voor 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Verpakking B is voordeliger"}, {"label": "Verpakking A $1.00 voor 100, verpakking B $3.00 voor 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Verpakking A is voordeliger"}, {"label": "Grootte verpakking nul: grootte verpakking A is 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "Een verpakkingsgrootte kan niet nul zijn"}, {"label": "Lege invoer: Pack A-prijs blanco gelaten", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer grote verpakkingen: $999,999,999,999 voor 1,000,000 versus $5 voor 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Verpakking B is voordeliger"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

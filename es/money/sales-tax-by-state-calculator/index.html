@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">$7.25</div>
-        <div class="result-sentence" id="sentence">En una compra de $100.00 en California el impuesto base sobre las ventas es $7.25, así que el total es $107.25. El impuesto de condado y ciudad puede añadir más.</div>
+        <div class="result-sentence" id="sentence">En un $100.00 compra en California el impuesto base sobre las ventas es $7.25, así que el total es $107.25. Los impuestos del condado y de la ciudad pueden añadir más.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tu resultado, dibujado</h2>
       <p>Esta barra y esta tabla se dibujan a partir de los números que escribiste arriba. Cambia un número y cambian con él.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra que muestra el impuesto base sobre las ventas del total a pagar">
+      <div class="bar" role="img" id="bar" aria-label="Barra que muestra el impuesto base sobre las ventas sobre el total a pagar">
         <div class="seg-a" style="width:6.76%"></div>
         <div class="seg-b"></div>
       </div>
@@ -142,7 +142,7 @@
           <thead><tr><th scope="col">Parte de tu suma</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Precio antes de impuestos</td><td class="num">$100.00</td></tr>
-            <tr><td>Tipo base en California</td><td class="num">7.250%</td></tr>
+            <tr><td>Tasa base en California</td><td class="num">7.250%</td></tr>
             <tr><td>Impuesto base sobre las ventas (tu resultado)</td><td class="num">$7.25</td></tr>
             <tr><td>Total a pagar</td><td class="num">$107.25</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de dinero, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "$100 en California (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 en Texas (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 en Oregón (sin impuesto sobre las ventas)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "$100 en Ontario, Canadá (13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "Entrada vacía: precio en blanco", "inputs": {"price": "", "state": "ca"}, "expect_state": "vacío", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}], "fields": ["price", "state"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "$100 en California (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 en Texas (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 en Oregón (sin impuesto sobre las ventas)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "$100 en Ontario, Canadá (13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "Entrada vacía: precio en blanco", "inputs": {"price": "", "state": "ca"}, "expect_state": "empty", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}], "fields": ["price", "state"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

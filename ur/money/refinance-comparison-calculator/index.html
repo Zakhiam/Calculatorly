@@ -100,8 +100,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
-        <div class="result" id="result">$256.96 ایک ماہ کی بچت کریں۔</div>
-        <div class="result-sentence" id="sentence">پرانی ادائیگی $1,330.60، نئی ادائیگی $1,073.64۔ $4,000.00 فیسیں 16 ماہ میں خود ادا کرتی ہیں۔</div>
+        <div class="result" id="result">$256.96 ماہانہ بچت۔</div>
+        <div class="result-sentence" id="sentence">پرانی ادائیگی $1,330.60، نئی ادائیگی $1,073.64. دی $4,000.00 فیس خود ادا کرتے ہیں۔ 16 مہینے</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>آپ کا نتیجہ، خاکے میں</h2>
       <p>یہ بار اور ٹیبل آپ کے اوپر ٹائپ کردہ نمبروں سے تیار کیے گئے ہیں۔ ایک نمبر تبدیل کریں اور وہ اس کے ساتھ بدل جاتے ہیں۔</p>
-      <div class="bar" role="img" id="bar" aria-label="بار جو پرانی ادائیگی $1,330.60 کے مقابلے میں ماہانہ بچت $256.96 دکھا رہا ہے۔">
+      <div class="bar" role="img" id="bar" aria-label="بار ماہانہ بچت دکھا رہا ہے۔ $256.96 پرانی ادائیگی کے خلاف $1,330.60">
         <div class="seg-a" style="width:19.31%"></div>
         <div class="seg-b"></div>
       </div>
@@ -157,7 +157,7 @@
             <tr><td>نئی ماہانہ ادائیگی</td><td class="num">$1,073.64</td></tr>
             <tr><td>ماہانہ بچت (آپ کا نتیجہ)</td><td class="num">$256.96</td></tr>
             <tr><td>ری فنانسنگ فیس</td><td class="num">$4,000.00</td></tr>
-            <tr><td>وقفے کا مہینہ</td><td class="num">16 ماہ</td></tr>
+            <tr><td>وقفے کا مہینہ</td><td class="num">16 مہینے</td></tr>
             <tr><td>پوری مدت میں بچت (فیس کے بعد)</td><td class="num">$88,506.23</td></tr>
           </tbody>
         </table>
@@ -240,7 +240,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، منی ہب میں، بغیر کسی لائبریری اور سرور کے مشترکہ ٹیمپلیٹ سے بنایا گیا ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ری فنانس - موازنہ", "chart": "بار", "tests": [{"label": "$200,000 7% سے 5% تک، 30 سال، $4,000 فیس", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "$256.96 ایک ماہ کی بچت کریں۔"}, {"label": "$150,000 6.5% سے 5%، 20 سال، $3,000 فیس", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "$128.43 ایک ماہ کی بچت کریں۔"}, {"label": "نئی شرح زیادہ: $200,000 5% سے 6%، 30 سال", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "ایک ماہ میں $125.46 زیادہ لاگت آتی ہے۔"}, {"label": "خالی ان پٹ: بیلنس باکس کو خالی چھوڑ دیا گیا۔", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "خالی", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑا بیلنس: $999,999,999,999 7% سے 5% تک", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "$1,284,808,721.67 ایک ماہ کی بچت کریں۔"}], "fields": ["توازن", "موجودہ_ریٹ", "نیا_ریٹ", "سال", "اخراجات"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "refinance-comparison", "chart": "بار", "tests": [{"label": "$200,000 7% سے 5% تک، 30 سال، $4,000 فیس", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "$256.96 ماہانہ بچت۔"}, {"label": "$150,000 6.5% سے 5%، 20 سال، $3,000 فیس", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "$128.43 ماہانہ بچت۔"}, {"label": "نئی شرح زیادہ: $200,000 5% سے 6%، 30 سال", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "ماہانہ $125.46 زیادہ لاگت۔"}, {"label": "خالی ان پٹ: بیلنس باکس کو خالی چھوڑ دیا گیا۔", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "empty", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑا بیلنس: $999,999,999,999 7% سے 5% تک", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "$1,284,808,721.67 ماہانہ بچت۔"}], "fields": ["balance", "current_rate", "new_rate", "years", "costs"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

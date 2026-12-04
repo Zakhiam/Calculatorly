@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">S$1,110.00</div>
-        <div class="result-sentence" id="sentence">Tuloverosi on S$1,110.00 vuodessa S$60,000.00 palkasta, laskettuna verotettavasta tulostasi (palkka miinus CPF). Muita huojennuksia ei ole vaadittu.</div>
+        <div class="result-sentence" id="sentence">Tuloverosi on S$1,110.00 vuodessa palkasta S$60,000.00, laskettuna verotettavasta tulostasi (palkka miinus CPF). Muita huojennuksia ei ole vaadittu.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -143,10 +143,10 @@
           <thead><tr><th scope="col">Osa laskustasi</th><th scope="col" class="num">Arvo</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Bruttopalkka</td><td class="num">S$60,000.00</td></tr>
-            <tr><td>Ensimmäinen luokka (0%)</td><td class="num">S$20,000</td></tr>
+            <tr><td>Ensimmäinen porras (0%)</td><td class="num">S$20,000</td></tr>
             <tr><td>Tulovero (tuloksesi)</td><td class="num">S$1,110.00</td></tr>
             <tr><td>Tulovero kuukaudessa</td><td class="num">S$92.50</td></tr>
-            <tr><td>Tehokas verokanta</td><td class="num">1.85%</td></tr>
+            <tr><td>Efektiivinen verokorko</td><td class="num">1.85%</td></tr>
           </tbody>
         </table>
       </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Palkka ja vero -keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-sg", "chart": "bar-table", "tests": [{"label": "Tulovero: S$60,000 vuonna 2026", "inputs": {"salary": "60000"}, "expect": "S$1,110.00"}, {"label": "Tulovero: S$120,000 vuonna 2026", "inputs": {"salary": "120000"}, "expect": "S$5,742.00"}, {"label": "Tulovero: S$30,000 vuonna 2026", "inputs": {"salary": "30000"}, "expect": "S$80.00"}, {"label": "Tyhjä syöte: palkkalaatikko jätetty tyhjäksi", "inputs": {"salary": ""}, "expect_state": "tyhjä", "expect_text": "Osavaltio: tyhjä"}, {"label": "Erittäin suuri arvo: S$999,999,999,999 vuonna 2026", "inputs": {"salary": "999999999999"}, "expect": "S$239,999,954,541.76"}], "fields": ["palkka"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-sg", "chart": "bar-table", "tests": [{"label": "Tulovero: S$60,000 vuonna 2026", "inputs": {"salary": "60000"}, "expect": "S$1,110.00"}, {"label": "Tulovero: S$120,000 vuonna 2026", "inputs": {"salary": "120000"}, "expect": "S$5,742.00"}, {"label": "Tulovero: S$30,000 vuonna 2026", "inputs": {"salary": "30000"}, "expect": "S$80.00"}, {"label": "Tyhjä syöte: palkkalaatikko jätetty tyhjäksi", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Osavaltio: tyhjä"}, {"label": "Erittäin suuri arvo: S$999,999,999,999 vuonna 2026", "inputs": {"salary": "999999999999"}, "expect": "S$239,999,954,541.76"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

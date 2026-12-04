@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ellenőrizve ✓</div>
         <div class="result-label">Eredmény</div>
-        <div class="result" id="result">A hitel kifizetése $383.77-tel nyer</div>
-        <div class="result-sentence" id="sentence">12 hónap alatt a hitel kifizetése $495.00 kamatot takarít meg, a megtakarítás pedig $111.23 kamatot keres.</div>
+        <div class="result" id="result">A hitel törlesztése nyer ennyivel: $383.77</div>
+        <div class="result-sentence" id="sentence">Több mint 12 hónap, a hitel törlesztése megtakarít $495.00 kamatban, és a megtakarítás hoz $111.23 kamatban.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,13 +137,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Az Ön eredménye, lerajzolva</h2>
       <p>Ez a sáv és táblázat a fent beírt számokból készül. Változtasson meg egy számot, és velük együtt változnak.</p>
-      <div class="bar" role="img" id="bar" aria-label="Sáv: a nyertes választás a két nyereségből">
+      <div class="bar" role="img" id="bar" aria-label="Sáv, amely a nyertes választást mutatja a két nyereség közül">
         <div class="seg-a" style="width:81.65%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Megtakarított hitelkamat: $495.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Megszerzett megtakarítási kamat: $111.23</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Megspórolt hitelkamat: $495.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Megkeresett megtakarítási kamat: $111.23</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -151,9 +151,9 @@
           <tbody id="break-body">
             <tr><td>Havi összeg</td><td class="num">$500.00</td></tr>
             <tr><td>Összehasonlított hónapok</td><td class="num">12</td></tr>
-            <tr><td>Megtakarított hitelkamat</td><td class="num">$495.00</td></tr>
-            <tr><td>Megszerzett megtakarítási kamat</td><td class="num">$111.23</td></tr>
-            <tr><td>Nyertes (az Ön eredménye)</td><td class="num">A hitel kifizetése $383.77-tel nyer</td></tr>
+            <tr><td>Megspórolt hitelkamat</td><td class="num">$495.00</td></tr>
+            <tr><td>Megkeresett megtakarítási kamat</td><td class="num">$111.23</td></tr>
+            <tr><td>Nyertes (az Ön eredménye)</td><td class="num">A hitel törlesztése nyer ennyivel: $383.77</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Terv ehhez az eszközhöz:</strong> csak egy oldal, a Pénz központban, a megosztott sablonból építve, könyvtárak és szerver nélkül. A szervert igénylő biztonsági tételek (bejelentkezés, adatbázis, jelszószabályok) N/A — ez egy statikus oldal bejelentkezés és tárolt adatok nélkül.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "savings-vs-loan-payoff", "chart": "bar-table", "tests": [{"label": "Havi $500, hitel 18%, megtakarítás 4%, 12 hónap", "inputs": {"amount": "500", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "A hitel kifizetése $383.77-tel nyer"}, {"label": "Havi $500, hitel 5%, megtakarítás 4%, 12 hónap", "inputs": {"amount": "500", "loan_rate": "5", "savings_rate": "4", "months": "12"}, "expect": "A hitel kifizetése $26.27-tel nyer"}, {"label": "Havi $500, hitel 3%, megtakarítás 5%, 12 hónap", "inputs": {"amount": "500", "loan_rate": "3", "savings_rate": "5", "months": "12"}, "expect": "A megtakarítás $56.93-mal nyer"}, {"label": "Üres bevitel: havi összeg üresen maradt", "inputs": {"amount": "", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nagyon nagy érték: havi $999,999,999,999", "inputs": {"amount": "999999999999", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "A hitel kifizetése $767,537,124,062.05-tel nyer"}], "fields": ["összeg", "loan_rate", "savings_rate", "months"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "savings-vs-loan-payoff", "chart": "bar-table", "tests": [{"label": "Havi $500, hitel 18%, megtakarítás 4%, 12 hónap", "inputs": {"amount": "500", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "A hitel törlesztése nyer ennyivel: $383.77"}, {"label": "Havi $500, hitel 5%, megtakarítás 4%, 12 hónap", "inputs": {"amount": "500", "loan_rate": "5", "savings_rate": "4", "months": "12"}, "expect": "A hitel törlesztése nyer ennyivel: $26.27"}, {"label": "Havi $500, hitel 3%, megtakarítás 5%, 12 hónap", "inputs": {"amount": "500", "loan_rate": "3", "savings_rate": "5", "months": "12"}, "expect": "A megtakarítás nyer ennyivel: $56.93"}, {"label": "Üres bevitel: havi összeg üresen maradt", "inputs": {"amount": "", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nagyon nagy érték: havi $999,999,999,999", "inputs": {"amount": "999999999999", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "A hitel törlesztése nyer ennyivel: $767,537,124,062.05"}], "fields": ["amount", "loan_rate", "savings_rate", "months"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

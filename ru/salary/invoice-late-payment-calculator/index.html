@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">$32.88</div>
-        <div class="result-sentence" id="sentence">По счёту на $5,000.00 под 8.00% годовых, оплаченному с опозданием на 30 дней, проценты составляют $32.88.</div>
+        <div class="result-sentence" id="sentence">A $5,000.00 счёт при 8.00 % в год, выплачиваемых 30 дней просрочки, должен $32.88 процентов.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,7 +142,7 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Дней просрочки: 30</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Дни просрочки: 30</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Проценты: $32.88</span></span>
       </div>
       <div class="table-scroll">
@@ -151,9 +151,9 @@
           <tbody id="break-body">
             <tr><td>Сумма счёта</td><td class="num">$5,000.00</td></tr>
             <tr><td>Годовая процентная ставка</td><td class="num">8.00%</td></tr>
-            <tr><td>Дней просрочки</td><td class="num">30</td></tr>
-            <tr><td>Задолженность по процентам (ваш результат)</td><td class="num">$32.88</td></tr>
-            <tr><td>Всего к оплате (счёт + проценты)</td><td class="num">$5,032.88</td></tr>
+            <tr><td>Дни просрочки</td><td class="num">30</td></tr>
+            <tr><td>Проценты к уплате (ваш результат)</td><td class="num">$32.88</td></tr>
+            <tr><td>Итог к оплате (счёт + проценты)</td><td class="num">$5,032.88</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Зарплата и налоги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 под 8%, просрочка 30 дней", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 под 10%, просрочка 90 дней", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Оплачено в срок: без процентов", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Пустой ввод: сумма не заполнена", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Оплачено до срока", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "Дата платежа раньше срока оплаты, поэтому проценты за просрочку не причитаются."}], "fields": ["сумма", "rate", "due", "paid"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "$5,000 под 8%, просрочка 30 дней", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "$12,000 под 10%, просрочка 90 дней", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "Оплачено в срок: без процентов", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "Пустой ввод: сумма не заполнена", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Оплачено до срока", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "Дата платежа раньше срока оплаты, поэтому проценты за просрочку не причитаются."}], "fields": ["amount", "rate", "due", "paid"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

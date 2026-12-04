@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">€9,321.04</div>
-        <div class="result-sentence" id="sentence">귀하의 소득세는 연봉 €60,000.00에 연간 €9,321.04이며, 기본 수당과 근로 비용 수당을 공제한 후 계산됩니다. 사회보험 및 연대할증료는 포함되지 않습니다.</div>
+        <div class="result-sentence" id="sentence">귀하의 소득세는 €9,321.04 1년 월급으로 €60,000.00, 기본수당과 근로경비수당을 차감한 후 계산함. 사회보험 및 연대할증료는 포함되지 않습니다.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,7 +130,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="급여 €60,000.00 중 소득세 €9,321.04를 보여주는 막대">
+      <div class="bar" role="img" id="bar" aria-label="소득세를 표시하는 막대 €9,321.04 월급에서 €60,000.00">
         <div class="seg-a" style="width:15.54%"></div>
         <div class="seg-b"></div>
       </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 급여 및 세금 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "소득세 드", "chart": "바 테이블", "tests": [{"label": "소득세: 2026년 €60,000", "inputs": {"salary": "60000"}, "expect": "€9,321.04"}, {"label": "소득세: 2026년 €40,000", "inputs": {"salary": "40000"}, "expect": "€3,233.71"}, {"label": "소득세: 2026년 €120,000", "inputs": {"salary": "120000"}, "expect": "€33,570.24"}, {"label": "빈 입력: 급여 상자가 비어 있습니다.", "inputs": {"salary": ""}, "expect_state": "비어 있음", "expect_text": "상태: 비어 있음"}, {"label": "매우 큰 가치: 2026년 €999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "€884,999,847,666.96"}], "fields": ["급여"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-de", "chart": "바 테이블", "tests": [{"label": "소득세: 2026년 €60,000", "inputs": {"salary": "60000"}, "expect": "€9,321.04"}, {"label": "소득세: 2026년 €40,000", "inputs": {"salary": "40000"}, "expect": "€3,233.71"}, {"label": "소득세: 2026년 €120,000", "inputs": {"salary": "120000"}, "expect": "€33,570.24"}, {"label": "빈 입력: 급여 상자가 비어 있습니다.", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "상태: 비어 있음"}, {"label": "매우 큰 가치: 2026년 €999,999,999,999", "inputs": {"salary": "999999999999"}, "expect": "€884,999,847,666.96"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

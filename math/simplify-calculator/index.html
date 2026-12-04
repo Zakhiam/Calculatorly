@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Simplify Calculator | Calculatorly</title>
+<meta name="description" content="Simplify fractions, mixed numbers, ratios and simple algebraic terms, with every step shown. Free, no sign-up, answers as you type." />
+<link rel="canonical" href="https://calculatorly.online/math/simplify-calculator/" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/css/khata.css" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Simplify Calculator","url":"https://calculatorly.online/math/simplify-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"Calculatorly","url":"https://calculatorly.online/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calculatorly.online/"},{"@type":"ListItem","position":2,"name":"Math","item":"https://calculatorly.online/math/"},{"@type":"ListItem","position":3,"name":"Simplify Calculator","item":"https://calculatorly.online/math/simplify-calculator/"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does it mean to simplify a fraction?","acceptedAnswer":{"@type":"Answer","text":"It means writing the fraction with the smallest possible whole numbers on the top and bottom — its lowest terms. The value does not change: 36/48, 18/24, 9/12 and 3/4 are all the same number, but 3/4 is the simplest way to write it because 3 and 4 share no common factor bigger than 1."}},{"@type":"Question","name":"What is the greatest common divisor (GCD)?","acceptedAnswer":{"@type":"Answer","text":"The GCD of two numbers is the biggest whole number that divides both of them exactly. The GCD of 36 and 48 is 12. Dividing both parts of a fraction by the GCD reduces it to lowest terms in one step; dividing by smaller common factors works too, but takes several steps."}},{"@type":"Question","name":"How do I turn an improper fraction into a mixed number?","acceptedAnswer":{"@type":"Answer","text":"Divide the top by the bottom. The whole part of the answer is the whole number; the remainder goes on top of the same bottom. So 7/4 = 1 remainder 1, giving 1 3/4. Pick “Mixed number” above and the tool does exactly this, showing the step."}},{"@type":"Question","name":"How are ratios simplified?","acceptedAnswer":{"@type":"Answer","text":"Exactly like fractions — a ratio a:b is the fraction a/b in another dress. Divide both sides by their GCD: 12:18 becomes 2:3. Decimal ratios are first scaled into whole numbers: 0.5:1.5 is multiplied by 10 to make 5:15, then reduced to 1:3."}},{"@type":"Question","name":"Which algebraic terms can be combined?","acceptedAnswer":{"@type":"Answer","text":"Only like terms — terms with exactly the same variable part. 2x and 3x combine into 5x; 3x and 2y do not combine, because x and y are different unknowns. Coefficients of like terms are simply added or subtracted, and the variable part never changes. This tool handles simple terms and terms over a whole number, like 6x/9 = 2x/3."}},{"@type":"Question","name":"Why show the steps instead of just the answer?","acceptedAnswer":{"@type":"Answer","text":"Because the steps are the point: homework, checking your own working, and learning the method all need the route, not just the destination. Every reduction on this page shows its GCD step, so you can follow it and check it by hand."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"How to use the Simplify Calculator","step":[{"@type":"HowToStep","position":1,"text":"Pick what kind of expression you have — a fraction, a mixed number, a ratio or simple algebraic terms — then type the expression. There is no Calculate button — the simplest form appears as you type."},{"@type":"HowToStep","position":2,"text":"Read the simplified form in the result line."},{"@type":"HowToStep","position":3,"text":"Check the steps under the result (Part 5 below): each step of the working is shown, so you can follow exactly how the answer was reached."}]}
+</script>
+</head>
+<body class="hub-math">
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand"><a href="../../">Calculator<span class="ly">ly</span></a></div>
+    <div class="domain mono">calculatorly.online</div>
+    <div class="mast-note">Every calculator, worked out in full.</div>
+  </header>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://calculatorly.online/">Home</a></li>
+        <li><a href="https://calculatorly.online/math/">Math</a></li>
+        <li aria-current="page">Simplify Calculator</li>
+      </ol>
+    </nav>
+    <span class="hub-tag">Hub: Math</span>
+
+    <h1>Simplify Calculator</h1>
+
+    <section class="tool" aria-label="Simplify Calculator tool">
+      <p class="tool-q">What is this fraction, ratio or expression in its simplest form?</p>
+      <div class="fields">
+      <div class="field">
+        <label for="in-mode">What kind of expression</label>
+        <select id="in-mode"><option value="fraction" selected>Fraction</option><option value="mixed">Mixed number</option><option value="ratio">Ratio</option><option value="algebra">Algebraic terms</option></select>
+      </div>
+      <div class="field">
+        <label for="in-expr">Expression</label>
+        <input id="in-expr" type="text" value="36/48" autocomplete="off" />
+      </div>
+      </div>
+
+      <div class="result-wrap" aria-live="polite">
+        <div class="stamp" id="stamp" aria-hidden="true" hidden>Checked ✓</div>
+        <div class="result-label">Result</div>
+        <div class="result" id="result">3/4</div>
+        <div class="result-sentence" id="sentence">36/48 simplifies to 3/4. The steps below show exactly how it gets there — nothing is rounded or hidden.</div>
+        <p class="msg" id="msg" hidden></p>
+      </div>
+      <ol class="howto">
+        <li><strong>Pick what kind of expression you have — a fraction, a mixed number, a ratio or simple algebraic terms — then type the expression. There is no Calculate button — the simplest form appears as you type.</strong></li>
+        <li><strong>Read the simplified form in the result line.</strong></li>
+        <li><strong>Check the steps under the result (Part 5 below): each step of the working is shown, so you can follow exactly how the answer was reached.</strong></li>
+      </ol>
+      <p class="limit-note"><strong>Limit:</strong> Fractions use whole numbers; ratios take two numbers joined by a colon; algebra covers simple terms like 2x+3x, 10x−4x or 6x/9 — one variable per term, no brackets, powers or equations. Empty or unreadable input shows a clear message. <strong>Rounding:</strong> nothing is rounded — simplifying is exact, and every step is shown. The Checked stamp appears on the result box only while a valid result is showing.</p>
+    </section>
+
+    <section class="quick" aria-labelledby="quickH">
+      <h2 id="quickH"><span class="no">2</span>Quick answer</h2>
+      <p id="quick-answer">Simplifying means writing the same value in its lowest terms: divide the top and bottom of a fraction by their greatest common divisor (GCD). For example, the GCD of 36 and 48 is 12, so 36/48 simplifies to 3/4. The same idea turns 7/4 into the mixed number 1 3/4, the ratio 12:18 into 2:3, and the terms 2x+3x into 5x. Pick the kind of expression above, type it, and every step of the working is shown.</p>
+    </section>
+
+    <section class="part" aria-labelledby="formulaH">
+      <h2 id="formulaH"><span class="no">3</span>The method</h2>
+      <p>Every simplification on this page is the same move: find the greatest common divisor — the biggest number that divides both parts exactly — and divide by it. What is left cannot be reduced any further, because the two parts no longer share any factor bigger than 1. For algebra, the matching move is to group like terms (terms with the same variable part) and add their coefficients.</p>
+      <div class="formula-box">
+        <strong>Simplifying a fraction — in words: divide the top and the bottom by the greatest common divisor of the two numbers.</strong>
+        <span class="sym">a/b in lowest terms = (a ÷ GCD) / (b ÷ GCD)</span>
+        <span class="sym">mixed number: whole part = top ÷ bottom, remainder goes over the same bottom</span>
+        <span class="sym">algebra: like terms add — 2x + 3x = (2 + 3)x = 5x</span>
+      </div>
+      <p class="small">Method source: the standard greatest-common-divisor method taught in school arithmetic (Euclid's algorithm finds the GCD). Simplifying never changes the value — 36/48 and 3/4 are the same number written two ways — which is why the steps can be checked by dividing back.</p>
+    </section>
+
+    <section class="part" aria-labelledby="exampleH">
+      <h2 id="exampleH"><span class="no">4</span>Worked example: simplifying 36/48</h2>
+      <ol class="steps">
+        <li>Start with the fraction 36/48. List the factors: 36 divides by 1, 2, 3, 4, 6, 9, 12, 18, 36; 48 divides by 1, 2, 3, 4, 6, 8, 12, 16, 24, 48.</li>
+        <li>The greatest common divisor is the biggest number in both lists: 12.</li>
+        <li>Divide the top and the bottom by 12: 36 ÷ 12 = 3 and 48 ÷ 12 = 4.</li>
+        <li class="ans">Answer: 36/48 simplifies to 3/4. Check: 3 and 4 share no factor bigger than 1, so it cannot go any lower — and 3 ÷ 4 = 0.75 = 36 ÷ 48, the same value.</li>
+      </ol>
+      <p class="small">Try it in the tool above: pick “Fraction”, type 36/48, and the result line shows 3/4.</p>
+    </section>
+
+    <section class="part" aria-labelledby="chartH">
+      <h2 id="chartH"><span class="no">5</span>Your result, step by step</h2>
+      <p>This table shows the working for the expression you typed above, one step at a time. Change the expression and the steps change with it.</p>
+      <div class="bar" role="img" id="bar" aria-label="Bar for the simplified result 3/4">
+        <div class="seg-a" style="width:75%"></div>
+        <div class="seg-b"></div>
+      </div>
+      <div class="bar-legend">
+        <span><span class="swatch a"></span><span id="legend-a">Simplified: 3/4</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">You typed: 36/48</span></span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Step</th><th scope="col" class="num">Working</th></tr></thead>
+          <tbody id="break-body">
+            <tr><td>Step 1</td><td class="num">The greatest common divisor of 36 and 48 is 12.</td></tr>
+            <tr><td>Step 2</td><td class="num">Divide top and bottom by 12: 36 ÷ 12 = 3 and 48 ÷ 12 = 4.</td></tr>
+            <tr><td>Fraction in lowest terms (your result)</td><td class="num">3/4</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="faqH">
+      <h2 id="faqH"><span class="no">6</span>Questions about simplifying</h2>
+      <details>
+        <summary>What does it mean to simplify a fraction?</summary>
+        <p>It means writing the fraction with the smallest possible whole numbers on the top and bottom — its lowest terms. The value does not change: 36/48, 18/24, 9/12 and 3/4 are all the same number, but 3/4 is the simplest way to write it because 3 and 4 share no common factor bigger than 1.</p>
+      </details>
+      <details>
+        <summary>What is the greatest common divisor (GCD)?</summary>
+        <p>The GCD of two numbers is the biggest whole number that divides both of them exactly. The GCD of 36 and 48 is 12. Dividing both parts of a fraction by the GCD reduces it to lowest terms in one step; dividing by smaller common factors works too, but takes several steps.</p>
+      </details>
+      <details>
+        <summary>How do I turn an improper fraction into a mixed number?</summary>
+        <p>Divide the top by the bottom. The whole part of the answer is the whole number; the remainder goes on top of the same bottom. So 7/4 = 1 remainder 1, giving 1 3/4. Pick “Mixed number” above and the tool does exactly this, showing the step.</p>
+      </details>
+      <details>
+        <summary>How are ratios simplified?</summary>
+        <p>Exactly like fractions — a ratio a:b is the fraction a/b in another dress. Divide both sides by their GCD: 12:18 becomes 2:3. Decimal ratios are first scaled into whole numbers: 0.5:1.5 is multiplied by 10 to make 5:15, then reduced to 1:3.</p>
+      </details>
+      <details>
+        <summary>Which algebraic terms can be combined?</summary>
+        <p>Only like terms — terms with exactly the same variable part. 2x and 3x combine into 5x; 3x and 2y do not combine, because x and y are different unknowns. Coefficients of like terms are simply added or subtracted, and the variable part never changes. This tool handles simple terms and terms over a whole number, like 6x/9 = 2x/3.</p>
+      </details>
+      <details>
+        <summary>Why show the steps instead of just the answer?</summary>
+        <p>Because the steps are the point: homework, checking your own working, and learning the method all need the route, not just the destination. Every reduction on this page shows its GCD step, so you can follow it and check it by hand.</p>
+      </details>
+    </section>
+
+    <section class="part" aria-labelledby="relatedH">
+      <h2 id="relatedH"><span class="no">7</span>Related tools</h2>
+      <p class="small">More tools that go with this one — each with its own page, one job per page:</p>
+      <ul class="related">
+        <li><a href="https://calculatorly.online/math/fraction-calculator/">Fraction Calculator<span class="d">Add, subtract, multiply and divide fractions with steps.</span><span class="u mono">calculatorly.online/math/fraction-calculator/</span></a></li>
+        <li><a href="https://calculatorly.online/math/percentage-of-a-number-calculator/">Percentage of a Number Calculator<span class="d">What a percent of any number comes to, worked out in full.</span><span class="u mono">calculatorly.online/math/percentage-of-a-number-calculator/</span></a></li>
+        <li><a href="https://calculatorly.online/math/slope-calculator/">Slope Calculator<span class="d">Slope of a line from two points, with the equation.</span><span class="u mono">calculatorly.online/math/slope-calculator/</span></a></li>
+        <li><a href="../../guides/graphing-inequalities-guide/">Learn how: Graphing Inequalities Guide<span class="d">Learn how to graph a linear inequality and decide which side to shade.</span><span class="u mono">calculatorly.online/guides/graphing-inequalities-guide/</span></a></li>
+      </ul>
+    </section>
+
+    <section class="part" aria-labelledby="testsH">
+      <h2 id="testsH">Known-answer test cases — run live on this page</h2>
+      <p>Each test below is worked out by the same code as the calculator above, the moment this page loads, and marked Pass or Fail against its known answer. If a row ever shows Fail, the page is not finished.</p>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">Test</th><th scope="col">Expected answer</th><th scope="col">Calculator gave</th><th scope="col">Result</th></tr></thead>
+          <tbody id="test-body">
+            <tr><td class="num" data-label="#">1</td><td data-label="Test">Fraction 36/48</td><td class="num" data-label="Expected answer">3/4</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">2</td><td data-label="Test">Mixed number 7/4</td><td class="num" data-label="Expected answer">1 3/4</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">3</td><td data-label="Test">Mixed number 36/48 (proper after reducing)</td><td class="num" data-label="Expected answer">3/4</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">4</td><td data-label="Test">Ratio 12:18</td><td class="num" data-label="Expected answer">2:3</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">5</td><td data-label="Test">Ratio with decimals 0.5:1.5</td><td class="num" data-label="Expected answer">1:3</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">6</td><td data-label="Test">Algebra 2x+3x</td><td class="num" data-label="Expected answer">5x</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">7</td><td data-label="Test">Algebra fraction 6x/9</td><td class="num" data-label="Expected answer">2x/3</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">8</td><td data-label="Test">Algebra unlike terms 3x+2y stay separate</td><td class="num" data-label="Expected answer">3x + 2y</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">9</td><td data-label="Test">Fraction divided by zero: 1/0</td><td class="num" data-label="Expected answer">State: invalid</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+            <tr><td class="num" data-label="#">10</td><td data-label="Test">Empty input: the expression box left blank</td><td class="num" data-label="Expected answer">State: empty</td><td class="num" data-got data-label="Calculator gave">—</td><td data-label="Result"><span class="chip run" data-chip>RUNNING</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px" id="test-summary">Tests are running…</p>
+    </section>
+
+    <section class="part" aria-labelledby="verdictH">
+      <h2 id="verdictH">Build record — verdict for this tool</h2>
+      <div class="table-scroll stack-wrap">
+        <table class="stackable">
+          <thead><tr><th scope="col">#</th><th scope="col">Tool</th><th scope="col">Verdict</th><th scope="col">Input → Output</th><th scope="col">Library / method</th><th scope="col">Limit or note shown on the page</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="num" data-label="#">1</td>
+              <td data-label="Tool">Simplify Calculator</td>
+              <td data-label="Verdict"><strong>Browser-real</strong></td>
+              <td data-label="Input → Output">A fraction, mixed number, ratio or simple algebraic expression -&gt; the simplest form, with the working shown step by step</td>
+              <td data-label="Library / method">No library. Plain JavaScript greatest-common-divisor (Euclid) reduction and like-term grouping in the browser</td>
+              <td data-label="Limit or note shown on the page">Whole-number fractions; two-number ratios; simple algebra with one variable per term — the limits are stated on the page.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="record-note" style="margin-top:12px"><strong>Plan for this tool:</strong> one page only, in the Math hub, built from the shared template with no libraries and no server. Security items that need a server (login, database, password rules) are N/A — this is a static page with no login and no stored data.</p>
+    </section>
+    <script type="application/json" id="tool-config">{"tool":"simplify","chart":"bar-table","tests":[{"label":"Fraction 36/48","inputs":{"mode":"fraction","expr":"36/48"},"expect":"3/4"},{"label":"Mixed number 7/4","inputs":{"mode":"mixed","expr":"7/4"},"expect":"1 3/4"},{"label":"Mixed number 36/48 (proper after reducing)","inputs":{"mode":"mixed","expr":"36/48"},"expect":"3/4"},{"label":"Ratio 12:18","inputs":{"mode":"ratio","expr":"12:18"},"expect":"2:3"},{"label":"Ratio with decimals 0.5:1.5","inputs":{"mode":"ratio","expr":"0.5:1.5"},"expect":"1:3"},{"label":"Algebra 2x+3x","inputs":{"mode":"algebra","expr":"2x+3x"},"expect":"5x"},{"label":"Algebra fraction 6x/9","inputs":{"mode":"algebra","expr":"6x/9"},"expect":"2x/3"},{"label":"Algebra unlike terms 3x+2y stay separate","inputs":{"mode":"algebra","expr":"3x+2y"},"expect":"3x + 2y"},{"label":"Fraction divided by zero: 1/0","inputs":{"mode":"fraction","expr":"1/0"},"expect_state":"invalid","expect_text":"State: invalid"},{"label":"Empty input: the expression box left blank","inputs":{"mode":"fraction","expr":""},"expect_state":"empty","expect_text":"State: empty"}],"fields":["mode","expr"]}</script>
+  </main>
+<footer class="site">
+    <span class="fbrand">Calculatorly</span>
+    <nav aria-label="Footer">
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../terms/">Terms</a>
+      <a href="../../disclaimer/">Disclaimer</a>
+    </nav>
+    <span>Calculatorly — free calculators, no sign-up. The domain calculatorly.online is bought; hosting is separate.</span>
+    <div class="ad-slot" hidden aria-hidden="true"></div>
+  </footer>
+</div>
+<script src="../../assets/js/calculatorly.js"></script>
+<script src="../../assets/js/engines-s1.js"></script>
+</body>
+</html>
+

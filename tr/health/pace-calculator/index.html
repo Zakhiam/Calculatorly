@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
-        <div class="result" id="result">5:00 min/km, 8:03 min/mile</div>
-        <div class="result-sentence" id="sentence">Hız 50.00 dakikada 10.00 km üzerinde 12.00 km/sa (7.46 mph).</div>
+        <div class="result" id="result">5:00 dk/km, 8:03 dk/mil</div>
+        <div class="result-sentence" id="sentence">Hız 12.00 km/sa (7.46 mph) 10.00 km, 50.00 dakika.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: 20 km/sa&amp;#x27;den 12.00 km/sa hız">
+      <div class="bar" role="img" id="bar" aria-label="Hız gösteren çubuk 12.00 km/sa, 20 km/sa üzerinden">
         <div class="seg-a" style="width:60%"></div>
         <div class="seg-b"></div>
       </div>
@@ -141,12 +141,12 @@
         <table>
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Kilometre başına tempo</td><td class="num">5:00 min/km</td></tr>
-            <tr><td>Mil başına tempo</td><td class="num">8:03 min/mile</td></tr>
-            <tr><td>Hız</td><td class="num">12.00 km/h</td></tr>
-            <tr><td>Hız</td><td class="num">7.46 mph</td></tr>
-            <tr><td>Mesafe</td><td class="num">10.00 km</td></tr>
-            <tr><td>Saat</td><td class="num">50.00 dakika</td></tr>
+            <tr><td>Kilometre başına tempo</td><td class="num">5:00 dk/km</td></tr>
+            <tr><td>Mil başına tempo</td><td class="num">8:03 dk/mil</td></tr>
+            <tr><td>Speed</td><td class="num">12.00 km/sa</td></tr>
+            <tr><td>Speed</td><td class="num">7.46 mph</td></tr>
+            <tr><td>Distance</td><td class="num">10.00 km</td></tr>
+            <tr><td>Time</td><td class="num">50.00 dakika</td></tr>
           </tbody>
         </table>
       </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Sağlık ve Fitness merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tempo", "chart": "çubuk", "tests": [{"label": "50 dakikada 10 km", "inputs": {"distance": "10", "time": "50"}, "expect": "5:00 min/km, 8:03 min/mile"}, {"label": "Maraton: 240 dakikada 42.195 km", "inputs": {"distance": "42.195", "time": "240"}, "expect": "5:41 min/km, 9:09 min/mile"}, {"label": "18 dakikada 3 km", "inputs": {"distance": "3", "time": "18"}, "expect": "6:00 min/km, 9:39 min/mile"}, {"label": "Boş girdi: mesafe kutusu boş bırakıldı", "inputs": {"distance": "", "time": "50"}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük mesafe: 500,000 dakikada 100,000 km", "inputs": {"distance": "100000", "time": "500000"}, "expect": "5:00 min/km, 8:03 min/mile"}], "fields": ["mesafe", "süre"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pace", "chart": "çubuk", "tests": [{"label": "50 dakikada 10 km", "inputs": {"distance": "10", "time": "50"}, "expect": "5:00 dk/km, 8:03 dk/mil"}, {"label": "Maraton: 240 dakikada 42.195 km", "inputs": {"distance": "42.195", "time": "240"}, "expect": "5:41 dk/km, 9:09 dk/mil"}, {"label": "18 dakikada 3 km", "inputs": {"distance": "3", "time": "18"}, "expect": "6:00 dk/km, 9:39 dk/mil"}, {"label": "Boş girdi: mesafe kutusu boş bırakıldı", "inputs": {"distance": "", "time": "50"}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Çok büyük mesafe: 500,000 dakikada 100,000 km", "inputs": {"distance": "100000", "time": "500000"}, "expect": "5:00 dk/km, 8:03 dk/mil"}], "fields": ["distance", "time"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

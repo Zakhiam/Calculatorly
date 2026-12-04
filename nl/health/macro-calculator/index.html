@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">Eiwit 150 g, koolhydraten 200 g, vet 67 g</div>
-        <div class="result-sentence" id="sentence">Eiwit levert 600 calorieën, koolhydraten 800 en vet 603, uit de afgeronde grammen.</div>
+        <div class="result-sentence" id="sentence">Eiwit geeft 600 calorieën, koolhydraten 800 en vet 603, uit de afgeronde grammen.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,22 +137,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk die de eiwitcalorieën van het totaal weergeeft">
+      <div class="bar" role="img" id="bar" aria-label="Balk met eiwitcalorieën van het totaal">
         <div class="seg-a" style="width:29.96%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Eiwitcalorieën: 600</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Koolhydraten en vetcalorieën: 1403</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Koolhydraat- en vetcalorieën: 1403</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Eiwit</td><td class="num">150 g (600 calorieën)</td></tr>
-            <tr><td>Koolhydraten</td><td class="num">200 g (800 calorieën)</td></tr>
-            <tr><td>Vet</td><td class="num">67 g (603 calorieën)</td></tr>
-            <tr><td>Totaal uit de afgeronde grammen</td><td class="num">2003 calorieën</td></tr>
+            <tr><td>Protein</td><td class="num">150 g (600 calorieën)</td></tr>
+            <tr><td>Carbs</td><td class="num">200 g (800 calorieën)</td></tr>
+            <tr><td>Fat</td><td class="num">67 g (603 calorieën)</td></tr>
+            <tr><td>Totaal van de afgeronde grammen</td><td class="num">2003 calorieën</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Gezondheid en fitness, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "balk", "tests": [{"label": "2,000 calorieën, 30% eiwit, 40% koolhydraten, 30% vet", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Eiwit 150 g, koolhydraten 200 g, vet 67 g"}, {"label": "2,500 calorieën, 25% eiwit, 50% koolhydraten, 25% vet", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Eiwit 156 g, koolhydraten 313 g, vet 69 g"}, {"label": "Splitsing telt op bij 90, en niet bij 100", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "ongeldig", "expect_text": "Eiwit, koolhydraten en vet moeten samen 100% zijn"}, {"label": "Lege invoer: het calorieënvak blijft leeg", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer veel calorieën: 100,000 per dag, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Eiwit 7500 g, koolhydraten 10000 g, vet 3333 g"}], "fields": ["calorieën", "eiwit", "koolhydraten", "vet"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "balk", "tests": [{"label": "2,000 calorieën, 30% eiwit, 40% koolhydraten, 30% vet", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Eiwit 150 g, koolhydraten 200 g, vet 67 g"}, {"label": "2,500 calorieën, 25% eiwit, 50% koolhydraten, 25% vet", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Eiwit 156 g, koolhydraten 313 g, vet 69 g"}, {"label": "Splitsing telt op bij 90, en niet bij 100", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "invalid", "expect_text": "Eiwit, koolhydraten en vet moeten samen 100% zijn"}, {"label": "Lege invoer: het calorieënvak blijft leeg", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer veel calorieën: 100,000 per dag, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Eiwit 7500 g, koolhydraten 10000 g, vet 3333 g"}], "fields": ["calories", "protein", "carbs", "fat"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

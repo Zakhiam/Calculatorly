@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">7.33 litre</div>
-        <div class="result-sentence" id="sentence">2.00 kat ile 40.00 m² için 7.33 litre boya gerekir; bu 5 litrelik 2 kutudur.</div>
+        <div class="result-sentence" id="sentence">İçin 40.00 m², 2.00 ihtiyacınız olan kat 7.33 litre boya, yani 2 5 litrelik kutular.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,12 +137,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: 20 litreden gereken litreler">
+      <div class="bar" role="img" id="bar" aria-label="20 litre üzerinden gereken litreyi gösteren çubuk">
         <div class="seg-a" style="width:36.67%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Gereken boya: 7.33 litre</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Gerekli boya: 7.33 litre</span></span>
         <span><span class="swatch b"></span><span id="legend-b">5 litrelik kutular: 2</span></span>
       </div>
       <div class="table-scroll">
@@ -150,10 +150,10 @@
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Duvar alanı</td><td class="num">40.00 m²</td></tr>
-            <tr><td>Katlar</td><td class="num">2.00</td></tr>
+            <tr><td>Coats</td><td class="num">2.00</td></tr>
             <tr><td>Bir kat için boya</td><td class="num">3.33 litre</td></tr>
-            <tr><td>Gereken boya (sonucunuz)</td><td class="num">7.33 litre</td></tr>
-            <tr><td>5 litrelik kutular gerekli</td><td class="num">2</td></tr>
+            <tr><td>Gerekli boya (sonucunuz)</td><td class="num">7.33 litre</td></tr>
+            <tr><td>5 litrelik kutu gerekli</td><td class="num">2</td></tr>
           </tbody>
         </table>
       </div>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Ev ve Kendin Yap merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "boya", "chart": "bar-table", "tests": [{"label": "40 m², 2 kat, litre başına 12 m², %10 fire", "inputs": {"area": "40", "coats": "2", "coverage": "12", "waste": "10"}, "expect": "7.33 litre"}, {"label": "24 m², 1 kat, litre başına 12 m², fire yok", "inputs": {"area": "24", "coats": "1", "coverage": "12", "waste": "0"}, "expect": "2.00 litre"}, {"label": "100 m², 2 kat, litre başına 10 m², %10 fire", "inputs": {"area": "100", "coats": "2", "coverage": "10", "waste": "10"}, "expect": "22.00 litre"}, {"label": "Boş girdi: alan boş bırakıldı", "inputs": {"area": "", "coats": "2", "coverage": "12", "waste": "10"}, "expect_state": "boş", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Litre başına sıfır kapsam", "inputs": {"area": "40", "coats": "2", "coverage": "0", "waste": "10"}, "expect_state": "sıfır", "expect_text": "Sıfıra bölünemez."}], "fields": ["alan", "katlar", "kapsam", "fire"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "paint", "chart": "bar-table", "tests": [{"label": "40 m², 2 kat, litre başına 12 m², %10 fire", "inputs": {"area": "40", "coats": "2", "coverage": "12", "waste": "10"}, "expect": "7.33 litre"}, {"label": "24 m², 1 kat, litre başına 12 m², fire yok", "inputs": {"area": "24", "coats": "1", "coverage": "12", "waste": "0"}, "expect": "2.00 litre"}, {"label": "100 m², 2 kat, litre başına 10 m², %10 fire", "inputs": {"area": "100", "coats": "2", "coverage": "10", "waste": "10"}, "expect": "22.00 litre"}, {"label": "Boş girdi: alan boş bırakıldı", "inputs": {"area": "", "coats": "2", "coverage": "12", "waste": "10"}, "expect_state": "empty", "expect_text": "İstem mesajı, sonuç yok, NaN yok"}, {"label": "Litre başına sıfır kapsam", "inputs": {"area": "40", "coats": "2", "coverage": "0", "waste": "10"}, "expect_state": "zero", "expect_text": "Sıfıra bölünemez."}], "fields": ["area", "coats", "coverage", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -129,7 +129,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrol edildi ✓</div>
         <div class="result-label">Sonuç</div>
         <div class="result" id="result">37.50 saat</div>
-        <div class="result-sentence" id="sentence">Bu hafta: toplam 37.50 saat; 0.00 saat fazla mesai dahil, saatte $25.00 — ücret $937.50.</div>
+        <div class="result-sentence" id="sentence">Bu hafta: 37.50 toplam saat, dahil: 0.00 saat fazla mesai, $25.00 an hour — pay $937.50.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -170,26 +170,26 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Sonucunuz, çizilmiş</h2>
       <p>Bu çubuk ve tablo yukarıda yazdığınız sayılardan çizilir. Bir sayıyı değiştirin; onlarla birlikte değişirler.</p>
-      <div class="bar" role="img" id="bar" aria-label="Çubuk: 40 saatlik haftaya karşı toplam saatler">
+      <div class="bar" role="img" id="bar" aria-label="40 saatlik haftaya karşı toplam saati gösteren çubuk">
         <div class="seg-a" style="width:93.75%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Toplam saat: 37.50</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Toplam saatler: 37.50</span></span>
         <span><span class="swatch b"></span><span id="legend-b">40 saatlik haftaya karşı saatler</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Toplamınızın parçası</th><th scope="col" class="num">Değer</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Pazartesi</td><td class="num">7.50</td></tr>
-            <tr><td>Salı</td><td class="num">7.50</td></tr>
-            <tr><td>Çarşamba</td><td class="num">7.50</td></tr>
-            <tr><td>Perşembe</td><td class="num">7.50</td></tr>
-            <tr><td>Cuma</td><td class="num">7.50</td></tr>
-            <tr><td>Toplam saat</td><td class="num">37.50</td></tr>
+            <tr><td>Monday</td><td class="num">7.50</td></tr>
+            <tr><td>Tuesday</td><td class="num">7.50</td></tr>
+            <tr><td>Wednesday</td><td class="num">7.50</td></tr>
+            <tr><td>Thursday</td><td class="num">7.50</td></tr>
+            <tr><td>Friday</td><td class="num">7.50</td></tr>
+            <tr><td>Toplam saatler</td><td class="num">37.50</td></tr>
             <tr><td>Fazla mesai saatleri</td><td class="num">0.00</td></tr>
-            <tr><td>Saatlik oran</td><td class="num">$25.00</td></tr>
+            <tr><td>Saatlik ücret</td><td class="num">$25.00</td></tr>
             <tr><td>Toplam ücret</td><td class="num">$937.50</td></tr>
           </tbody>
         </table>
@@ -270,7 +270,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Bu araç için plan:</strong> yalnızca bir sayfa, Tarih ve Saat merkezinde, paylaşılan şablondan, kütüphane ve sunucu olmadan oluşturuldu. Sunucu gerektiren güvenlik öğeleri (giriş, veritabanı, şifre kuralları) Geçerli Değil — bu, girişi ve saklanan verisi olmayan statik bir sayfadır.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time-card", "chart": "time-card", "tests": [{"label": "09:00-17:00, 30 dakikalık mola, saatte $25.00", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect": "37.50 saat"}, {"label": "08:00-18:00, 60 dakikalık mola, saatte $20.00 (fazla mesai haftası)", "inputs": {"mon_in": "08:00", "mon_out": "18:00", "tue_in": "08:00", "tue_out": "18:00", "wed_in": "08:00", "wed_out": "18:00", "thu_in": "08:00", "thu_out": "18:00", "fri_in": "08:00", "fri_out": "18:00", "brk": "60", "rate": "20"}, "expect": "45.00 saat"}, {"label": "Kısa günler: 09:00-13:00, ara yok, saatte $15.00", "inputs": {"mon_in": "09:00", "mon_out": "13:00", "tue_in": "09:00", "tue_out": "13:00", "wed_in": "09:00", "wed_out": "13:00", "thu_in": "09:00", "thu_out": "13:00", "fri_in": "09:00", "fri_out": "13:00", "brk": "0", "rate": "15"}, "expect": "20.00 saat"}, {"label": "Sıfır ücret oranı: 09:00-17:00, 30 dakikalık ara, saatte $0.00", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "0"}, "expect": "37.50 saat"}, {"label": "Pazartesi girişte önce çıkış", "inputs": {"mon_in": "17:00", "mon_out": "09:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect_state": "hata", "expect_text": "Açık mesaj: Pazartesi çıkış, girişten sonra olmalıdır"}], "fields": ["mon_in", "mon_out", "tue_in", "tue_out", "wed_in", "wed_out", "thu_in", "thu_out", "fri_in", "fri_out", "brk", "oran"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time-card", "chart": "time-card", "tests": [{"label": "09:00-17:00, 30 dakikalık mola, saatte $25.00", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect": "37.50 saat"}, {"label": "08:00-18:00, 60 dakikalık mola, saatte $20.00 (fazla mesai haftası)", "inputs": {"mon_in": "08:00", "mon_out": "18:00", "tue_in": "08:00", "tue_out": "18:00", "wed_in": "08:00", "wed_out": "18:00", "thu_in": "08:00", "thu_out": "18:00", "fri_in": "08:00", "fri_out": "18:00", "brk": "60", "rate": "20"}, "expect": "45.00 saat"}, {"label": "Kısa günler: 09:00-13:00, ara yok, saatte $15.00", "inputs": {"mon_in": "09:00", "mon_out": "13:00", "tue_in": "09:00", "tue_out": "13:00", "wed_in": "09:00", "wed_out": "13:00", "thu_in": "09:00", "thu_out": "13:00", "fri_in": "09:00", "fri_out": "13:00", "brk": "0", "rate": "15"}, "expect": "20.00 saat"}, {"label": "Sıfır ücret oranı: 09:00-17:00, 30 dakikalık ara, saatte $0.00", "inputs": {"mon_in": "09:00", "mon_out": "17:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "0"}, "expect": "37.50 saat"}, {"label": "Pazartesi girişte önce çıkış", "inputs": {"mon_in": "17:00", "mon_out": "09:00", "tue_in": "09:00", "tue_out": "17:00", "wed_in": "09:00", "wed_out": "17:00", "thu_in": "09:00", "thu_out": "17:00", "fri_in": "09:00", "fri_out": "17:00", "brk": "30", "rate": "25"}, "expect_state": "error", "expect_text": "Açık mesaj: Pazartesi çıkış, girişten sonra olmalıdır"}], "fields": ["mon_in", "mon_out", "tue_in", "tue_out", "wed_in", "wed_out", "thu_in", "thu_out", "fri_in", "fri_out", "brk", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

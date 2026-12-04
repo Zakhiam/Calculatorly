@@ -109,7 +109,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">Bola de neve: 11 meses, $614.09 de juros. Avalanche: 11 meses, $584.66 de juros.</div>
-        <div class="result-sentence" id="sentence">Dívida total $10,000.00. Ordem da bola de neve: Dívida 3, Dívida 1, Dívida 2. Ordem da avalanche: Dívida 1, Dívida 3, Dívida 2.</div>
+        <div class="result-sentence" id="sentence">Dívida total $10,000.00. Ordem Snowball: Dívida 3, Dívida 1, Dívida 2. Ordem Avalanche: Dívida 1, Dívida 3, Dívida 2.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -149,13 +149,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>O seu resultado, desenhado</h2>
       <p>Esta barra e tabela são desenhadas a partir dos números que introduziu acima. Mude um número e elas mudam com ele.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra a mostrar a dívida total $10,000.00 da dívida mais os juros da avalanche">
+      <div class="bar" role="img" id="bar" aria-label="Barra a mostrar a dívida total $10,000.00 da dívida mais juros avalanche">
         <div class="seg-a" style="width:94.48%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Dívida total: $10,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Juros da avalanche: $584.66</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Juros Avalanche: $584.66</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -163,12 +163,12 @@
           <tbody id="break-body">
             <tr><td>Dívida total</td><td class="num">$10,000.00</td></tr>
             <tr><td>Prestação mensal</td><td class="num">$1,000.00</td></tr>
-            <tr><td>Meses da bola de neve</td><td class="num">11 meses</td></tr>
-            <tr><td>Juros da bola de neve</td><td class="num">$614.09</td></tr>
-            <tr><td>Meses da avalanche</td><td class="num">11 meses</td></tr>
-            <tr><td>Juros da avalanche</td><td class="num">$584.66</td></tr>
-            <tr><td>Ordem da bola de neve</td><td class="num">Dívida 3, Dívida 1, Dívida 2</td></tr>
-            <tr><td>Ordem da avalanche</td><td class="num">Dívida 1, Dívida 3, Dívida 2</td></tr>
+            <tr><td>Meses Snowball</td><td class="num">11 meses</td></tr>
+            <tr><td>Juros Snowball</td><td class="num">$614.09</td></tr>
+            <tr><td>Meses Avalanche</td><td class="num">11 meses</td></tr>
+            <tr><td>Juros Avalanche</td><td class="num">$584.66</td></tr>
+            <tr><td>Ordem Snowball</td><td class="num">Dívida 3, Dívida 1, Dívida 2</td></tr>
+            <tr><td>Ordem Avalanche</td><td class="num">Dívida 1, Dívida 3, Dívida 2</td></tr>
           </tbody>
         </table>
       </div>
@@ -250,7 +250,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Dinheiro, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "barra", "tests": [{"label": "Dívidas de $3,000 a 20%, $5,000 a 10%, $2,000 a 15%, $1,000 por mês", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "Bola de neve: 11 meses, $614.09 de juros. Avalanche: 11 meses, $584.66 de juros."}, {"label": "Dívidas de $1,000 a 5% e $2,000 a 25%, $500 por mês", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "Bola de neve: 7 meses, $211.02 de juros. Avalanche: 7 meses, $135.04 de juros."}, {"label": "Pagamento demasiado pequeno: $50 por mês sobre $5,000 a 20%", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "inválido", "expect_text": "O pagamento não cobre os juros mensais, por isso as dívidas nunca diminuem"}, {"label": "Entrada vazia: a caixa da prestação mensal deixada em branco", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "vazio", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Dívidas muito grandes: $999,999,999,999 a 12% e $500,000,000,000 a 8%", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "Bola de neve: 154 meses, $1,477,698,345,013.24 de juros. Avalanche: 125 meses, $884,107,241,256.08 de juros."}], "fields": ["payment", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "barra", "tests": [{"label": "Dívidas de $3,000 a 20%, $5,000 a 10%, $2,000 a 15%, $1,000 por mês", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "Bola de neve: 11 meses, $614.09 de juros. Avalanche: 11 meses, $584.66 de juros."}, {"label": "Dívidas de $1,000 a 5% e $2,000 a 25%, $500 por mês", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "Bola de neve: 7 meses, $211.02 de juros. Avalanche: 7 meses, $135.04 de juros."}, {"label": "Pagamento demasiado pequeno: $50 por mês sobre $5,000 a 20%", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "invalid", "expect_text": "O pagamento não cobre os juros mensais, por isso as dívidas nunca diminuem"}, {"label": "Entrada vazia: a caixa da prestação mensal deixada em branco", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "empty", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Dívidas muito grandes: $999,999,999,999 a 12% e $500,000,000,000 a 8%", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "Bola de neve: 154 meses, $1,477,698,345,013.24 de juros. Avalanche: 125 meses, $884,107,241,256.08 de juros."}], "fields": ["payment", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

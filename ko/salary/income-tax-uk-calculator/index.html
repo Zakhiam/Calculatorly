@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">£4,486.00</div>
-        <div class="result-sentence" id="sentence">귀하의 소득세는 세금 코드 1,257L에 대한 개인 수당 £12,570.00를 제외하고 급여 £35,000.00에 연간 £4,486.00입니다. 국민보험은 포함되지 않습니다.</div>
+        <div class="result-sentence" id="sentence">귀하의 소득세는 £4,486.00 1년 월급으로 £35,000.00, 개인 용돈 후 £12,570.00 세금 코드에 1,257L. 국민보험은 포함되지 않습니다.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,7 +134,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="급여 £35,000.00 중 소득세 £4,486.00를 보여주는 막대">
+      <div class="bar" role="img" id="bar" aria-label="소득세를 표시하는 막대 £4,486.00 월급에서 £35,000.00">
         <div class="seg-a" style="width:12.82%"></div>
         <div class="seg-b"></div>
       </div>
@@ -147,7 +147,7 @@
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
             <tr><td>총 급여</td><td class="num">£35,000.00</td></tr>
-            <tr><td>개인수당</td><td class="num">−£12,570.00</td></tr>
+            <tr><td>개인 수당</td><td class="num">−£12,570.00</td></tr>
             <tr><td>과세소득</td><td class="num">£22,430.00</td></tr>
             <tr><td>소득세(결과)</td><td class="num">£4,486.00</td></tr>
             <tr><td>한 달에 소득세</td><td class="num">£373.83</td></tr>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 급여 및 세금 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "소득세 영국", "chart": "바 테이블", "tests": [{"label": "소득세: 2026/27년 £35,000, 코드 1257L", "inputs": {"salary": "35000", "code": "1257"}, "expect": "£4,486.00"}, {"label": "소득세: 2026/27년 £60,000, 코드 1257L", "inputs": {"salary": "60000", "code": "1257"}, "expect": "£11,432.00"}, {"label": "소득세: 2026/27년 £20,000, 코드 1257L", "inputs": {"salary": "20000", "code": "1257"}, "expect": "£1,486.00"}, {"label": "빈 입력: 급여 상자가 비어 있습니다.", "inputs": {"salary": "", "code": "1257"}, "expect_state": "비어 있음", "expect_text": "상태: 비어 있음"}, {"label": "소득세: 2026/27년 £120,000, 코드 1257L(수당 감소)", "inputs": {"salary": "120000", "code": "1257"}, "expect": "£39,432.00"}], "fields": ["급여", "코드"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-uk", "chart": "바 테이블", "tests": [{"label": "소득세: 2026/27년 £35,000, 코드 1257L", "inputs": {"salary": "35000", "code": "1257"}, "expect": "£4,486.00"}, {"label": "소득세: 2026/27년 £60,000, 코드 1257L", "inputs": {"salary": "60000", "code": "1257"}, "expect": "£11,432.00"}, {"label": "소득세: 2026/27년 £20,000, 코드 1257L", "inputs": {"salary": "20000", "code": "1257"}, "expect": "£1,486.00"}, {"label": "빈 입력: 급여 상자가 비어 있습니다.", "inputs": {"salary": "", "code": "1257"}, "expect_state": "empty", "expect_text": "상태: 비어 있음"}, {"label": "소득세: 2026/27년 £120,000, 코드 1257L(수당 감소)", "inputs": {"salary": "120000", "code": "1257"}, "expect": "£39,432.00"}], "fields": ["salary", "code"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

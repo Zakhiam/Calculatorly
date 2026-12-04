@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Geprüft ✓</div>
         <div class="result-label">Ergebnis</div>
         <div class="result" id="result">A$3,200.00</div>
-        <div class="result-sentence" id="sentence">A$10,000.00 umzuwandeln spart A$3,200.00 Steuern; das Nettogehalt fällt auf A$70,680.00 und A$8,500.00 gehen in Super.</div>
+        <div class="result-sentence" id="sentence">Verzichten A$10,000.00 spart A$3,200.00 an Steuern; das Nettogehalt sinkt auf A$70,680.00 und A$8,500.00 fließen in die Superannuation.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,24 +134,24 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die gesparten Steuern vom umgewandelten Betrag">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die gesparte Steuer vom verzichteten Betrag">
         <div class="seg-a" style="width:32%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Gesparte Steuer: A$3,200.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Umgewandelt: A$10,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Verzichtet: A$10,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Teil Ihrer Summe</th><th scope="col" class="num">Wert</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Steuer auf das volle Gehalt</td><td class="num">A$22,520.00</td></tr>
-            <tr><td>Steuer nach dem Gehaltsverzicht</td><td class="num">A$19,320.00</td></tr>
+            <tr><td>Steuer nach dem Verzicht</td><td class="num">A$19,320.00</td></tr>
             <tr><td>Gesparte Steuer (Ihr Ergebnis)</td><td class="num">A$3,200.00</td></tr>
-            <tr><td>Nettogehalt davor</td><td class="num">A$77,480.00</td></tr>
-            <tr><td>Nettogehalt danach</td><td class="num">A$70,680.00</td></tr>
-            <tr><td>Betrag in den Super-Fonds (nach 15% Fondssteuer)</td><td class="num">A$8,500.00</td></tr>
+            <tr><td>Nettogehalt vor</td><td class="num">A$77,480.00</td></tr>
+            <tr><td>Nettogehalt nach</td><td class="num">A$70,680.00</td></tr>
+            <tr><td>Betrag in die Superannuation (nach 15% Fondssteuer)</td><td class="num">A$8,500.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Gehalt und Steuern“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-au", "chart": "bar-table", "tests": [{"label": "A$100,000 Gehalt, A$10,000 umgewandelt", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "A$60,000 Gehalt, A$5,000 umgewandelt", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "A$45,000 Gehalt, A$5,000 umgewandelt", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "Leere Eingabe: umgewandelter Betrag leer gelassen", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "leer", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr großer Wert: Gehalt von A$999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-au", "chart": "bar-table", "tests": [{"label": "A$100,000 Gehalt, A$10,000 umgewandelt", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "A$60,000 Gehalt, A$5,000 umgewandelt", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "A$45,000 Gehalt, A$5,000 umgewandelt", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "Leere Eingabe: umgewandelter Betrag leer gelassen", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "empty", "expect_text": "Eingabeaufforderungsmeldung, kein Ergebnis, kein NaN"}, {"label": "Sehr großer Wert: Gehalt von A$999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

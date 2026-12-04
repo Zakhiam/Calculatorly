@@ -151,7 +151,7 @@
           <tbody id="break-body">
             <tr><td>Tilavuus ilman hukkaa</td><td class="num">0.90 m³</td></tr>
             <tr><td>Tilavuus hukalla (tuloksesi)</td><td class="num">0.99 m³</td></tr>
-            <tr><td>25 kg:n säkkejä tarvitaan</td><td class="num">80</td></tr>
+            <tr><td>25 kg säkkejä tarvitaan</td><td class="num">80</td></tr>
             <tr><td>Betonin paino</td><td class="num">2,376.00 kg</td></tr>
           </tbody>
         </table>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Koti ja DIY -keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "betoni", "chart": "bar-table", "tests": [{"label": "3 m × 2 m, 0.15 m syvä, 10% hukkaa", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m × 1 m, 0.10 m syvä, ei hukkaa", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m × 4 m, 0.20 m syvä, 5% hukkaa", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "Tyhjä syöte: pituus jätetty tyhjäksi", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "tyhjä", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Hukka yli 100%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "Hukan on oltava 0%:n ja 100%:n välillä."}], "fields": ["pituus", "leveys", "syvyys", "hukka"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "concrete", "chart": "bar-table", "tests": [{"label": "3 m × 2 m, 0.15 m syvä, 10% hukkaa", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m × 1 m, 0.10 m syvä, ei hukkaa", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m × 4 m, 0.20 m syvä, 5% hukkaa", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "Tyhjä syöte: pituus jätetty tyhjäksi", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "empty", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Hukka yli 100%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "Hukan on oltava 0%:n ja 100%:n välillä."}], "fields": ["length", "width", "depth", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

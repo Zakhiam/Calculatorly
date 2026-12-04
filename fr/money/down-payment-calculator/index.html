@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">$60,000.00</div>
-        <div class="result-sentence" id="sentence">Un apport de $60,000.00 sur une maison de $300,000.00 laisse un prêt de $240,000.00.</div>
+        <div class="result-sentence" id="sentence">Apport $60,000.00 sur un $300,000.00 logement laisse un prêt de $240,000.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Votre résultat, en graphique</h2>
       <p>Cette barre et ce tableau sont établis à partir des chiffres que vous avez saisis ci-dessus. Changez un chiffre et ils changent avec lui.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barre montrant l&amp;#x27;apport $60,000.00 sur le prix du logement $300,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Barre montrant l'apport $60,000.00 sur le prix du logement $300,000.00">
         <div class="seg-a" style="width:20%"></div>
         <div class="seg-b"></div>
       </div>
@@ -141,7 +141,7 @@
         <table>
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Prix de la maison</td><td class="num">$300,000.00</td></tr>
+            <tr><td>Prix du logement</td><td class="num">$300,000.00</td></tr>
             <tr><td>Pourcentage d'apport</td><td class="num">20.00%</td></tr>
             <tr><td>Apport (votre résultat)</td><td class="num">$60,000.00</td></tr>
             <tr><td>Prêt restant à emprunter</td><td class="num">$240,000.00</td></tr>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Argent, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "down-payment", "chart": "barre", "tests": [{"label": "apport de 20 % sur un logement à $300,000", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "apport de 10 % sur un logement à $450,000", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "apport de 5 % sur un logement à $250,000", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "Saisie vide : la case du prix de la maison laissée vide", "inputs": {"price": "", "percent": "20"}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Prix très élevé : $999,999,999,999 à 20 %", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["prix", "pourcentage"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "down-payment", "chart": "barre", "tests": [{"label": "apport de 20 % sur un logement à $300,000", "inputs": {"price": "300000", "percent": "20"}, "expect": "$60,000.00"}, {"label": "apport de 10 % sur un logement à $450,000", "inputs": {"price": "450000", "percent": "10"}, "expect": "$45,000.00"}, {"label": "apport de 5 % sur un logement à $250,000", "inputs": {"price": "250000", "percent": "5"}, "expect": "$12,500.00"}, {"label": "Saisie vide : la case du prix de la maison laissée vide", "inputs": {"price": "", "percent": "20"}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Prix très élevé : $999,999,999,999 à 20 %", "inputs": {"price": "999999999999", "percent": "20"}, "expect": "$199,999,999,999.80"}], "fields": ["price", "percent"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

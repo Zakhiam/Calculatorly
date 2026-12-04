@@ -135,7 +135,7 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Paras nukkumaanmenoaika (5 sykliä, 7.5 tuntia): 23:15</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">6 sykliä (9 tuntia): 21:45 | 4 sykliä (6 tuntia): 00:45</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">6 sykliä (9 tuntia): 21:45  |  4 sykliä (6 tuntia): 00:45</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Terveys ja kunto -keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "Herää 07:00, 15 minuuttia nukahtamiseen", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Herää 06:00, 30 minuuttia nukahtamiseen", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Herää 08:30, ei aikaa nukahtamiseen", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Tyhjä syöte: herätysaika jätetty tyhjäksi", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "tyhjä", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Erittäin suuri arvo: 999 minuuttia nukahtamiseen", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "Nukahtamiseen kuluvien minuuttien on oltava välillä 0–120."}], "fields": ["herätä", "fall_asleep"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sleep", "chart": "bar-table", "tests": [{"label": "Herää 07:00, 15 minuuttia nukahtamiseen", "inputs": {"wake": "07:00", "fall_asleep": "15"}, "expect": "23:15"}, {"label": "Herää 06:00, 30 minuuttia nukahtamiseen", "inputs": {"wake": "06:00", "fall_asleep": "30"}, "expect": "22:00"}, {"label": "Herää 08:30, ei aikaa nukahtamiseen", "inputs": {"wake": "08:30", "fall_asleep": "0"}, "expect": "01:00"}, {"label": "Tyhjä syöte: herätysaika jätetty tyhjäksi", "inputs": {"wake": "", "fall_asleep": "15"}, "expect_state": "empty", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Erittäin suuri arvo: 999 minuuttia nukahtamiseen", "inputs": {"wake": "07:00", "fall_asleep": "999"}, "expect_state": "range", "expect_text": "Nukahtamiseen kuluvien minuuttien on oltava välillä 0–120."}], "fields": ["wake", "fall_asleep"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

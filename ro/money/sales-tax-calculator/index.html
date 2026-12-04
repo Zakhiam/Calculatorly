@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificat ✓</div>
         <div class="result-label">Rezultat</div>
         <div class="result" id="result">108.00</div>
-        <div class="result-sentence" id="sentence">Totalul de plătit este 108.00: prețul de 100.00 plus taxa pe vânzări de 8.00 la 8.00%, în propria ta monedă.</div>
+        <div class="result-sentence" id="sentence">Totalul de plată este 108.00: prețul lui 100.00 plus taxa pe vânzări de 8.00 la 8.00%, în propria ta monedă.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,22 +129,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Rezultatul tău, desenat</h2>
       <p>Această bară și acest tabel sunt desenate din numerele pe care le-ai tastat de mai sus. Schimbă un număr și se schimbă odată cu el.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bară care arată taxa pe vânzări 8.00 din totalul 108.00">
+      <div class="bar" role="img" id="bar" aria-label="Bară care arată taxa pe vânzări 8.00 din total 108.00">
         <div class="seg-a" style="width:7.41%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Taxa pe vânzări: 8.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Prețul înainte de taxă: 100.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Prețul înainte de impozit: 100.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partea din suma ta</th><th scope="col" class="num">Valoare</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Prețul înainte de taxă</td><td class="num">100.00</td></tr>
-            <tr><td>Cota taxei pe vânzări</td><td class="num">8.00%</td></tr>
+            <tr><td>Prețul înainte de impozit</td><td class="num">100.00</td></tr>
+            <tr><td>Rata taxei pe vânzări</td><td class="num">8.00%</td></tr>
             <tr><td>Taxa pe vânzări</td><td class="num">8.00</td></tr>
-            <tr><td>Total de plătit (rezultatul tău)</td><td class="num">108.00</td></tr>
+            <tr><td>Totalul de plată (rezultatul tău)</td><td class="num">108.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Bani, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Taxa pe vânzări: 8% pe 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Taxa pe vânzări: 20% pe 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Fără taxă: 0% pe 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Intrare goală: caseta prețului lăsată goală", "inputs": {"price": "", "rate": "8"}, "expect_state": "gol", "expect_text": "Statul: gol"}, {"label": "Rată peste 100%: 150% pe 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "nevalid", "expect_text": "Rată peste 100%, niciun rezultat"}], "fields": ["price", "rată"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "Taxa pe vânzări: 8% pe 100", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "Taxa pe vânzări: 20% pe 250", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "Fără taxă: 0% pe 49.99", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "Intrare goală: caseta prețului lăsată goală", "inputs": {"price": "", "rate": "8"}, "expect_state": "empty", "expect_text": "Statul: gol"}, {"label": "Rată peste 100%: 150% pe 100", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "Rată peste 100%, niciun rezultat"}], "fields": ["price", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

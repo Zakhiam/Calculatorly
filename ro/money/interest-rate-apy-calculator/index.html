@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificat ✓</div>
         <div class="result-label">Rezultat</div>
         <div class="result" id="result">5.12%</div>
-        <div class="result-sentence" id="sentence">Randamentul anual (APY) este 5.12% pentru o rată nominală de 5.00% pe an capitalizată de 12 ori pe an.</div>
+        <div class="result-sentence" id="sentence">Randamentul anual (APY) este 5.12% pentru o rată nominală de 5.00% pe an capitalizată 12 ori pe an.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,9 +142,9 @@
           <thead><tr><th scope="col">Partea din suma ta</th><th scope="col" class="num">Valoare</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Rata nominală anuală</td><td class="num">5.00%</td></tr>
-            <tr><td>Ori capitalizate pe an</td><td class="num">12</td></tr>
+            <tr><td>Capitalizări pe an</td><td class="num">12</td></tr>
             <tr><td>Randamentul anual, APY (rezultatul tău)</td><td class="num">5.12%</td></tr>
-            <tr><td>La ce crește 100 într-un an</td><td class="num">105.12</td></tr>
+            <tr><td>Cât crește 100 într-un an</td><td class="num">105.12</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Planul pentru acest instrument:</strong> o singură pagină, în centrul Bani, construită din șablonul comun, fără biblioteci și fără server. Elementele de securitate care au nevoie de un server (autentificare, bază de date, reguli de parolă) sunt N/A — aceasta este o pagină statică fără autentificare și fără date stocate.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "interest-rate-apy", "chart": "bar-table", "tests": [{"label": "APY al unei rate nominale de 5% cu capitalizare lunară", "inputs": {"rate": "5", "times": "12"}, "expect": "5.12%"}, {"label": "APY al unei rate nominale de 6% cu capitalizare de patru ori pe an", "inputs": {"rate": "6", "times": "4"}, "expect": "6.14%"}, {"label": "APY al unei rate nominale de 10% cu capitalizare o dată pe an este 10%", "inputs": {"rate": "10", "times": "1"}, "expect": "10.00%"}, {"label": "Intrare goală: caseta ratei lăsată goală", "inputs": {"rate": "", "times": "12"}, "expect_state": "gol", "expect_text": "Statul: gol"}, {"label": "Valoare foarte mare: APY al unei rate nominale de 100% capitalizată lunar", "inputs": {"rate": "100", "times": "12"}, "expect": "161.30%"}], "fields": ["rată", "times"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "interest-rate-apy", "chart": "bar-table", "tests": [{"label": "APY al unei rate nominale de 5% cu capitalizare lunară", "inputs": {"rate": "5", "times": "12"}, "expect": "5.12%"}, {"label": "APY al unei rate nominale de 6% cu capitalizare de patru ori pe an", "inputs": {"rate": "6", "times": "4"}, "expect": "6.14%"}, {"label": "APY al unei rate nominale de 10% cu capitalizare o dată pe an este 10%", "inputs": {"rate": "10", "times": "1"}, "expect": "10.00%"}, {"label": "Intrare goală: caseta ratei lăsată goală", "inputs": {"rate": "", "times": "12"}, "expect_state": "empty", "expect_text": "Statul: gol"}, {"label": "Valoare foarte mare: APY al unei rate nominale de 100% capitalizată lunar", "inputs": {"rate": "100", "times": "12"}, "expect": "161.30%"}], "fields": ["rate", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

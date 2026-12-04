@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">$5,020.00</div>
-        <div class="result-sentence" id="sentence">ภาษีเงินได้ของรัฐบาลกลางของคุณคือ $5,020.00 ต่อปีจากเงินเดือน $60,000.00 หลังการหักมาตรฐาน $16,100.00 ไม่รวมภาษีของรัฐและ FICA</div>
+        <div class="result-sentence" id="sentence">ภาษีเงินได้ของรัฐบาลกลางของคุณคือ $5,020.00 ต่อปีจากเงินเดือน $60,000.00, หลัง $16,100.00 ก้าวที่ </div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,7 +134,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>ผลลัพธ์ของคุณ วาดไว้</h2>
       <p>แถบและตารางนี้วาดจากตัวเลขที่คุณกรอกด้านบน เปลี่ยนตัวเลขแล้วมันจะเปลี่ยนตาม</p>
-      <div class="bar" role="img" id="bar" aria-label="แถบแสดงภาษีเงินได้ของรัฐบาลกลาง $5,020.00 จากเงินเดือน $60,000.00">
+      <div class="bar" role="img" id="bar" aria-label="แถบแสดงภาษีเงินได้ของรัฐบาลกลาง $5,020.00 จากเป้าหมาย $60,000.00">
         <div class="seg-a" style="width:8.37%"></div>
         <div class="seg-b"></div>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมเงินเดือนและภาษี สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "ภาษีของรัฐบาลกลาง: ผู้ยื่นแบบโสดกับ $60,000 ในปี 2026", "inputs": {"salary": "60000", "status": "โสด"}, "expect": "$5,020.00"}, {"label": "ภาษีของรัฐบาลกลาง: ผู้ยื่นแบบโสดกับ $30,000 ในปี 2026", "inputs": {"salary": "30000", "status": "โสด"}, "expect": "$1,420.00"}, {"label": "ภาษีของรัฐบาลกลาง: ยื่นร่วมกันแบบสมรสกับ $100,000 ในปี 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "ข้อมูลว่าง: ช่องเงินเดือนปล่อยว่างไว้", "inputs": {"salary": "", "status": "โสด"}, "expect_state": "ว่างเปล่า", "expect_text": "รัฐ: ว่าง"}, {"label": "ค่าที่ใหญ่มาก: ผู้ยื่นแบบเดี่ยวสำหรับ $999,999,999,999 ในปี 2026", "inputs": {"salary": "999999999999", "status": "โสด"}, "expect": "$369,999,949,999.88"}], "fields": ["เงินเดือน", "status"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-us", "chart": "bar-table", "tests": [{"label": "ภาษีของรัฐบาลกลาง: ผู้ยื่นแบบโสดกับ $60,000 ในปี 2026", "inputs": {"salary": "60000", "status": "single"}, "expect": "$5,020.00"}, {"label": "ภาษีของรัฐบาลกลาง: ผู้ยื่นแบบโสดกับ $30,000 ในปี 2026", "inputs": {"salary": "30000", "status": "single"}, "expect": "$1,420.00"}, {"label": "ภาษีของรัฐบาลกลาง: ยื่นร่วมกันแบบสมรสกับ $100,000 ในปี 2026", "inputs": {"salary": "100000", "status": "mfj"}, "expect": "$7,640.00"}, {"label": "ข้อมูลว่าง: ช่องเงินเดือนปล่อยว่างไว้", "inputs": {"salary": "", "status": "single"}, "expect_state": "empty", "expect_text": "รัฐ: ว่าง"}, {"label": "ค่าที่ใหญ่มาก: ผู้ยื่นแบบเดี่ยวสำหรับ $999,999,999,999 ในปี 2026", "inputs": {"salary": "999999999999", "status": "single"}, "expect": "$369,999,949,999.88"}], "fields": ["salary", "status"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -109,7 +109,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">Snøball: 11 måneder, $614.09 i renter. Avalanche: 11 måneder, $584.66 i renter.</div>
-        <div class="result-sentence" id="sentence">Total gjeld $10,000.00. Snøballordre: Gjeld 3, Gjeld 1, Gjeld 2. Avalanche-rekkefølge: Gjeld 1, Gjeld 3, Gjeld 2.</div>
+        <div class="result-sentence" id="sentence">Total gjeld $10,000.00. Snøballrekkefølge: Gjeld 3, Gjeld 1, Gjeld 2. Avalanche-rekkefølge: Gjeld 1, Gjeld 3, Gjeld 2.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -149,7 +149,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser den totale gjelden $10,000.00 ute av gjeld pluss snøskredrenter">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser total gjeld $10,000.00 ute av gjeld pluss skredrenter">
         <div class="seg-a" style="width:94.48%"></div>
         <div class="seg-b"></div>
       </div>
@@ -250,7 +250,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Money-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "nedbetaling av gjeld", "chart": "bar", "tests": [{"label": "Gjeld $3,000 på 20%, $5,000 på 10%, $2,000 på 15%, $1,000 i måneden", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "Snøball: 11 måneder, $614.09 i renter. Avalanche: 11 måneder, $584.66 i renter."}, {"label": "Gjeld $1,000 på 5 % og $2,000 på 25 %, $500 i måneden", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "Snøball: 7 måneder, $211.02 i renter. Avalanche: 7 måneder, $135.04 i renter."}, {"label": "Betalingen er for liten: $50 i måneden på $5,000 på 20 %", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "ugyldig", "expect_text": "Betalingen dekker ikke den månedlige renten, så gjelden faller aldri"}, {"label": "Tom inntasting: boksen for månedlig betaling er tom", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Svært stor gjeld: $999,999,999,999 på 12 % og $500,000,000,000 på 8 %", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "Snøball: 154 måneder, $1,477,698,345,013.24 i renter. Avalanche: 125 måneder, $884,107,241,256.08 i renter."}], "fields": ["betaling", "balanse1", "rate1", "balanse2", "rate2", "balanse3", "rate3"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "debt-payoff", "chart": "bar", "tests": [{"label": "Gjeld $3,000 på 20%, $5,000 på 10%, $2,000 på 15%, $1,000 i måneden", "inputs": {"payment": "1000", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect": "Snøball: 11 måneder, $614.09 i renter. Avalanche: 11 måneder, $584.66 i renter."}, {"label": "Gjeld $1,000 på 5 % og $2,000 på 25 %, $500 i måneden", "inputs": {"payment": "500", "balance1": "1000", "rate1": "5", "balance2": "2000", "rate2": "25", "balance3": "0", "rate3": "0"}, "expect": "Snøball: 7 måneder, $211.02 i renter. Avalanche: 7 måneder, $135.04 i renter."}, {"label": "Betalingen er for liten: $50 i måneden på $5,000 på 20 %", "inputs": {"payment": "50", "balance1": "5000", "rate1": "20", "balance2": "0", "rate2": "0", "balance3": "0", "rate3": "0"}, "expect_state": "invalid", "expect_text": "Betalingen dekker ikke den månedlige renten, så gjelden faller aldri"}, {"label": "Tom inntasting: boksen for månedlig betaling er tom", "inputs": {"payment": "", "balance1": "3000", "rate1": "20", "balance2": "5000", "rate2": "10", "balance3": "2000", "rate3": "15"}, "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Svært stor gjeld: $999,999,999,999 på 12 % og $500,000,000,000 på 8 %", "inputs": {"payment": "20000000000", "balance1": "999999999999", "rate1": "12", "balance2": "500000000000", "rate2": "8", "balance3": "100000000000", "rate3": "5"}, "expect": "Snøball: 154 måneder, $1,477,698,345,013.24 i renter. Avalanche: 125 måneder, $884,107,241,256.08 i renter."}], "fields": ["payment", "balance1", "rate1", "balance2", "rate2", "balance3", "rate3"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

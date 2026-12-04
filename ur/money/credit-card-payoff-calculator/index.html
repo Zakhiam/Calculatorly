@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">33 ماہ، $1,522.10 سود</div>
-        <div class="result-sentence" id="sentence">33 ماہ کے دوران کل ادا کردہ $6,522.10۔ پہلے مہینے کا سود $83.33۔</div>
+        <div class="result-sentence" id="sentence">کل ادائیگی $6,522.10 ختم 33 مہینے پہلے مہینے کی سود $83.33.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>آپ کا نتیجہ، خاکے میں</h2>
       <p>یہ بار اور ٹیبل آپ کے اوپر ٹائپ کردہ نمبروں سے تیار کیے گئے ہیں۔ ایک نمبر تبدیل کریں اور وہ اس کے ساتھ بدل جاتے ہیں۔</p>
-      <div class="bar" role="img" id="bar" aria-label="بار جو کل ادا شدہ $6,522.10 میں سے کارڈ بیلنس $5,000.00 دکھا رہا ہے۔">
+      <div class="bar" role="img" id="bar" aria-label="بار کارڈ بیلنس دکھا رہا ہے۔ $5,000.00 کل ادائیگی میں سے $6,522.10">
         <div class="seg-a" style="width:76.66%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,7 +145,7 @@
         <table>
           <thead><tr><th scope="col">آپ کی رقم کا حصہ</th><th scope="col" class="num">قدر</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>کارڈ صاف کرنے میں مہینوں</td><td class="num">33 ماہ</td></tr>
+            <tr><td>کارڈ صاف کرنے میں مہینوں</td><td class="num">33 مہینے</td></tr>
             <tr><td>کل ادائیگی</td><td class="num">$6,522.10</td></tr>
             <tr><td>کل سود (آپ کا نتیجہ)</td><td class="num">$1,522.10</td></tr>
             <tr><td>پہلے مہینے کی سود</td><td class="num">$83.33</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، منی ہب میں، بغیر کسی لائبریری اور سرور کے مشترکہ ٹیمپلیٹ سے بنایا گیا ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "کریڈٹ کارڈ کی ادائیگی", "chart": "بار", "tests": [{"label": "$5,000 20% پر، ہر ماہ $200 کی ادائیگی", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 ماہ، $1,522.10 سود"}, {"label": "$1,000 15% پر، ہر ماہ $100 کی ادائیگی", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 ماہ، $75.03 سود"}, {"label": "ادائیگی بہت کم ہے: $50 ہر ماہ $5,000 پر 20%", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "غلط", "expect_text": "ادائیگی ماہانہ سود کا احاطہ نہیں کرتی ہے، لہذا بیلنس کبھی نہیں گرتا ہے۔"}, {"label": "خالی ان پٹ: بیلنس باکس کو خالی چھوڑ دیا گیا۔", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "خالی", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑا بیلنس: $999,999,999,999 12% پر، $20,000,000,000 ایک ماہ کی ادائیگی", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 ماہ، $393,236,631,603.61 سود"}], "fields": ["توازن", "شرح", "ادائیگی"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "credit-card-payoff", "chart": "بار", "tests": [{"label": "$5,000 20% پر، ہر ماہ $200 کی ادائیگی", "inputs": {"balance": "5000", "rate": "20", "payment": "200"}, "expect": "33 ماہ، $1,522.10 سود"}, {"label": "$1,000 15% پر، ہر ماہ $100 کی ادائیگی", "inputs": {"balance": "1000", "rate": "15", "payment": "100"}, "expect": "11 ماہ، $75.03 سود"}, {"label": "ادائیگی بہت کم ہے: $50 ہر ماہ $5,000 پر 20%", "inputs": {"balance": "5000", "rate": "20", "payment": "50"}, "expect_state": "invalid", "expect_text": "ادائیگی ماہانہ سود کا احاطہ نہیں کرتی ہے، لہذا بیلنس کبھی نہیں گرتا ہے۔"}, {"label": "خالی ان پٹ: بیلنس باکس کو خالی چھوڑ دیا گیا۔", "inputs": {"balance": "", "rate": "20", "payment": "200"}, "expect_state": "empty", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "بہت بڑا بیلنس: $999,999,999,999 12% پر، $20,000,000,000 ایک ماہ کی ادائیگی", "inputs": {"balance": "999999999999", "rate": "12", "payment": "20000000000"}, "expect": "70 ماہ، $393,236,631,603.61 سود"}], "fields": ["balance", "rate", "payment"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

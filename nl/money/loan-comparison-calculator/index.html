@@ -145,24 +145,24 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk die de goedkopere totale rente $2,645.48 toont tegenover de duurste $3,199.36">
+      <div class="bar" role="img" id="bar" aria-label="Balk met de goedkopere totale rente $2,645.48 tegen de duurste $3,199.36">
         <div class="seg-a" style="width:82.69%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Goedkopere leningrente: $2,645.48</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Hoogste leningrente: $3,199.36</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Duurste leningrente: $3,199.36</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Lening Een maandelijkse betaling</td><td class="num">$386.66</td></tr>
-            <tr><td>Lening Een totale rente</td><td class="num">$3,199.36</td></tr>
-            <tr><td>Lening Een totaal betaald</td><td class="num">$23,199.36</td></tr>
-            <tr><td>Lening B maandelijkse afbetaling</td><td class="num">$377.42</td></tr>
-            <tr><td>Lening B totale rente</td><td class="num">$2,645.48</td></tr>
-            <tr><td>Lening B totaal betaald</td><td class="num">$22,645.48</td></tr>
+            <tr><td>Maandelijkse betaling lening A</td><td class="num">$386.66</td></tr>
+            <tr><td>Totale rente lening A</td><td class="num">$3,199.36</td></tr>
+            <tr><td>Totaal betaald lening A</td><td class="num">$23,199.36</td></tr>
+            <tr><td>Maandelijkse betaling lening B</td><td class="num">$377.42</td></tr>
+            <tr><td>Totale rente lening B</td><td class="num">$2,645.48</td></tr>
+            <tr><td>Totaal betaald lening B</td><td class="num">$22,645.48</td></tr>
             <tr><td>Verschil in totale rente</td><td class="num">$553.88</td></tr>
           </tbody>
         </table>
@@ -245,7 +245,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Geld, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "lening-vergelijking", "chart": "balk", "tests": [{"label": "$20,000 op 6% versus $20,000 op 5%, beide 5-jaren", "inputs": {"amount_a": "20000", "rate_a": "6", "years_a": "5", "amount_b": "20000", "rate_b": "5", "years_b": "5"}, "expect": "Lening A kost $553.88 meer aan totale rente"}, {"label": "$10,000 op 8% versus $10,000 op 7%, beide 3-jaren", "inputs": {"amount_a": "10000", "rate_a": "8", "years_a": "3", "amount_b": "10000", "rate_b": "7", "years_b": "3"}, "expect": "Lening A kost $165.34 meer aan totale rente"}, {"label": "$15,000 op 4% versus $15,000 op 6%, beide 4-jaren", "inputs": {"amount_a": "15000", "rate_a": "4", "years_a": "4", "amount_b": "15000", "rate_b": "6", "years_b": "4"}, "expect": "Lening A kost $652.30 minder aan totale rente"}, {"label": "Lege invoer: Lening Een bedrag dat blanco blijft", "inputs": {"amount_a": "", "rate_a": "6", "years_a": "5", "amount_b": "20000", "rate_b": "5", "years_b": "5"}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer grote leningen: $999,999,999,999 tegen 6% versus 5%, 5 jaar", "inputs": {"amount_a": "999999999999", "rate_a": "6", "years_a": "5", "amount_b": "999999999999", "rate_b": "5", "years_b": "5"}, "expect": "Lening A kost $27,694,073,125.01 meer aan totale rente"}], "fields": ["bedrag_a", "rate_a", "years_a", "bedrag_b", "rate_b", "years_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "loan-comparison", "chart": "balk", "tests": [{"label": "$20,000 op 6% versus $20,000 op 5%, beide 5-jaren", "inputs": {"amount_a": "20000", "rate_a": "6", "years_a": "5", "amount_b": "20000", "rate_b": "5", "years_b": "5"}, "expect": "Lening A kost $553.88 meer aan totale rente"}, {"label": "$10,000 op 8% versus $10,000 op 7%, beide 3-jaren", "inputs": {"amount_a": "10000", "rate_a": "8", "years_a": "3", "amount_b": "10000", "rate_b": "7", "years_b": "3"}, "expect": "Lening A kost $165.34 meer aan totale rente"}, {"label": "$15,000 op 4% versus $15,000 op 6%, beide 4-jaren", "inputs": {"amount_a": "15000", "rate_a": "4", "years_a": "4", "amount_b": "15000", "rate_b": "6", "years_b": "4"}, "expect": "Lening A kost $652.30 minder aan totale rente"}, {"label": "Lege invoer: Lening Een bedrag dat blanco blijft", "inputs": {"amount_a": "", "rate_a": "6", "years_a": "5", "amount_b": "20000", "rate_b": "5", "years_b": "5"}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer grote leningen: $999,999,999,999 tegen 6% versus 5%, 5 jaar", "inputs": {"amount_a": "999999999999", "rate_a": "6", "years_a": "5", "amount_b": "999999999999", "rate_b": "5", "years_b": "5"}, "expect": "Lening A kost $27,694,073,125.01 meer aan totale rente"}], "fields": ["amount_a", "rate_a", "years_a", "amount_b", "rate_b", "years_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

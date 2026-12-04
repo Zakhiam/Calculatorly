@@ -88,8 +88,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
-        <div class="result" id="result">10진수 255 = 2진수 11111111, 8진수 377, 16진수 FF</div>
-        <div class="result-sentence" id="sentence">10진수 255는 2진수 11111111, 8진수 377, 16진수 FF입니다.</div>
+        <div class="result" id="result">255 십진수로 = 11111111 바이너리로, 377 8진수로, FF 16진수로</div>
+        <div class="result-sentence" id="sentence">255 안으로 decimal 이다 11111111 바이너리로, 377 8진수로 FF 16진수로.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -135,17 +135,17 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">이진 형식의 것: 8비트 중 8개</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">바이너리 형식의 1비트 공유</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">바이너리 형식의 것: 8 의 8 비트</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">이진법에서 1비트의 비중</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>바이너리</td><td class="num">11111111</td></tr>
-            <tr><td>8진수</td><td class="num">377</td></tr>
-            <tr><td>소수</td><td class="num">255</td></tr>
-            <tr><td>16진수</td><td class="num">FF</td></tr>
+            <tr><td>Binary</td><td class="num">11111111</td></tr>
+            <tr><td>Octal</td><td class="num">377</td></tr>
+            <tr><td>Decimal</td><td class="num">255</td></tr>
+            <tr><td>Hexadecimal</td><td class="num">FF</td></tr>
             <tr><td>1비트 수</td><td class="num">8</td></tr>
           </tbody>
         </table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 수학 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "이진수-16진수", "chart": "이진수-16진수", "tests": [{"label": "십진수로 255", "inputs": {"val": "255", "frm": "10"}, "expect": "10진수 255 = 2진수 11111111, 8진수 377, 16진수 FF"}, {"label": "바이너리로 1010", "inputs": {"val": "1010", "frm": "2"}, "expect": "10진수 10 = 2진수 1010, 8진수 12, 16진수 A"}, {"label": "16진수 FF", "inputs": {"val": "FF", "frm": "16"}, "expect": "10진수 255 = 2진수 11111111, 8진수 377, 16진수 FF"}, {"label": "8진수 17", "inputs": {"val": "17", "frm": "8"}, "expect": "10진수 15 = 2진수 1111, 8진수 17, 16진수 F"}, {"label": "이진이 아님: 102에는 2가 있으며 이진은 허용하지 않습니다.", "inputs": {"val": "102", "frm": "2"}, "expect_state": "오류", "expect_text": "명확한 메시지: 이진수는 0과 1만 가능합니다."}], "fields": ["발", "프롬"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "binary-hex", "chart": "이진수-16진수", "tests": [{"label": "십진수로 255", "inputs": {"val": "255", "frm": "10"}, "expect": "10진수 255 = 2진수 11111111, 8진수 377, 16진수 FF"}, {"label": "바이너리로 1010", "inputs": {"val": "1010", "frm": "2"}, "expect": "10진수 10 = 2진수 1010, 8진수 12, 16진수 A"}, {"label": "16진수 FF", "inputs": {"val": "FF", "frm": "16"}, "expect": "10진수 255 = 2진수 11111111, 8진수 377, 16진수 FF"}, {"label": "8진수 17", "inputs": {"val": "17", "frm": "8"}, "expect": "10진수 15 = 2진수 1111, 8진수 17, 16진수 F"}, {"label": "이진이 아님: 102에는 2가 있으며 이진은 허용하지 않습니다.", "inputs": {"val": "102", "frm": "2"}, "expect_state": "error", "expect_text": "명확한 메시지: 이진수는 0과 1만 가능합니다."}], "fields": ["val", "frm"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

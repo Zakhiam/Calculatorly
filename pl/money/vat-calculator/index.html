@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sprawdzone ✓</div>
         <div class="result-label">Wynik</div>
         <div class="result" id="result">120.00</div>
-        <div class="result-sentence" id="sentence">Cena z VAT to 120.00: VAT 20.00 przy 20.00% od 100.00.</div>
+        <div class="result-sentence" id="sentence">Cena z VAT to 120.00: VAT w wysokości 20.00 przy 20.00% od 100.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan tego narzędzia:</strong> tylko jedna strona, w dziale Pieniądze, zbudowana ze wspólnego szablonu bez bibliotek i bez serwera. Elementy bezpieczeństwa wymagające serwera (logowanie, baza danych, zasady haseł) nie dotyczą — to statyczna strona bez logowania i bez przechowywanych danych.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-table", "tests": [{"label": "Dodaj 20% VAT do 100", "inputs": {"price": "100", "rate": "20", "mode": "dodaj"}, "expect": "120.00"}, {"label": "Odejmij 20% VAT od 120", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "Dodaj 5% VAT do 50", "inputs": {"price": "50", "rate": "5", "mode": "dodaj"}, "expect": "52.50"}, {"label": "Puste dane: pole ceny pozostawione puste", "inputs": {"price": "", "rate": "20", "mode": "dodaj"}, "expect_state": "empty", "expect_text": "Stan: pusty"}, {"label": "Bardzo duża wartość: dodaj 20% VAT do 999,999,999,999", "inputs": {"price": "999999999999", "rate": "20", "mode": "dodaj"}, "expect": "1,199,999,999,998.80"}], "fields": ["price", "rate", "mode"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "bar-table", "tests": [{"label": "Dodaj 20% VAT do 100", "inputs": {"price": "100", "rate": "20", "mode": "add"}, "expect": "120.00"}, {"label": "Odejmij 20% VAT od 120", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "Dodaj 5% VAT do 50", "inputs": {"price": "50", "rate": "5", "mode": "add"}, "expect": "52.50"}, {"label": "Puste dane: pole ceny pozostawione puste", "inputs": {"price": "", "rate": "20", "mode": "add"}, "expect_state": "empty", "expect_text": "Stan: pusty"}, {"label": "Bardzo duża wartość: dodaj 20% VAT do 999,999,999,999", "inputs": {"price": "999999999999", "rate": "20", "mode": "add"}, "expect": "1,199,999,999,998.80"}], "fields": ["price", "rate", "mode"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

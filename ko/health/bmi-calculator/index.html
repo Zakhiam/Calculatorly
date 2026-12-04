@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">22.9</div>
-        <div class="result-sentence" id="sentence">귀하의 BMI는 22.9(건강 체중)입니다. BMI는 단지 가이드일 뿐이며 체지방, 근육 또는 건강을 자체적으로 측정하지 않습니다.</div>
+        <div class="result-sentence" id="sentence">당신의 BMI는 22.9 (건강한 체중). BMI is a guide only — it does not measure body fat, muscle or health on its own.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="BMI 22.9를 40까지 표시하는 막대">
+      <div class="bar" role="img" id="bar" aria-label="BMI를 보여주는 막대 22.9 40까지 규모로">
         <div class="seg-a" style="width:57.14%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">BMI: 22.9</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">귀하의 키에 맞는 건강한 체중: 56.7~76.3kg</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">귀하의 BMI: 22.9</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">당신의 키에 맞는 건강한 체중: 56.7 에 76.3 kg</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>무게</td><td class="num">70.0kg</td></tr>
-            <tr><td>신장</td><td class="num">175.0cm</td></tr>
+            <tr><td>Weight</td><td class="num">70.0 kg</td></tr>
+            <tr><td>Height</td><td class="num">175.0 센티미터</td></tr>
             <tr><td>BMI(결과)</td><td class="num">22.9</td></tr>
-            <tr><td>카테고리</td><td class="num">건강한 체중</td></tr>
-            <tr><td>당신의 키에 맞는 건강한 체중 범위</td><td class="num">56.7~76.3kg</td></tr>
+            <tr><td>Category</td><td class="num">건강한 체중</td></tr>
+            <tr><td>당신의 키에 맞는 건강한 체중 범위</td><td class="num">56.7 에 76.3 kg</td></tr>
           </tbody>
         </table>
       </div>
@@ -190,6 +190,7 @@
         <li><a href="../../guides/bmi-guide/">방법 알아보기: BMI 가이드: 체질량 지수의 의미<span class="d">BMI의 의미, 공식의 작동 방식, 키 대비 체중에 대한 결과를 알아보세요.</span><span class="u mono">calculatorly.online/guides/bmi-guide/</span></a></li>
         <li><a href="/ko/health/bmr-calculator/">BMR 계산기<span class="d">기초 대사율, 즉 휴식 시 소모되는 칼로리를 계산해 보세요.</span><span class="u mono">calculatorly.online/health/bmr-calculator/</span></a></li>
         <li><a href="/ko/health/calorie-tdee-calculator/">칼로리 TDEE 계산기<span class="d">활동 수준에서 일일 칼로리 요구량(TDEE)을 계산하세요.</span><span class="u mono">calculatorly.online/health/calculator-tdee-calculator/</span></a></li>
+        <li><a href="/ko/health/child-bmi-calculator/">아이 BMI 계산기<span class="d">CDC 성장 차트에 따른 아이의 BMI 백분위수, 2세부터 20세까지.</span><span class="u mono">calculatorly.online/health/child-bmi-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -230,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 건강 및 피트니스 허브의 한 페이지만 라이브러리나 서버 없이 공유 템플릿으로 구축되었습니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "bmi", "chart": "바 테이블", "tests": [{"label": "BMI: 175cm에 70kg", "inputs": {"weight": "70", "height": "175", "units": "미터법"}, "expect": "22.9"}, {"label": "BMI: 69인치에서 154파운드", "inputs": {"weight": "154", "height": "69", "units": "제국의"}, "expect": "22.7"}, {"label": "BMI: 160cm에 50kg", "inputs": {"weight": "50", "height": "160", "units": "미터법"}, "expect": "19.5"}, {"label": "빈 입력: 무게 상자가 비어 있습니다.", "inputs": {"weight": "", "height": "175", "units": "미터법"}, "expect_state": "비어 있음", "expect_text": "상태: 비어 있음"}, {"label": "범위 밖: 높이 300cm", "inputs": {"weight": "70", "height": "300", "units": "미터법"}, "expect_state": "유효하지 않은", "expect_text": "높이가 범위를 벗어났으며 결과가 없습니다."}], "fields": ["무게", "신장", "단위"]}</script>
+    <script type="application/json" id="tool-config">{"tool":"bmi","chart":"바 테이블","tests":[{"label":"BMI: 175cm에 70kg","inputs":{"weight":"70","height":"175","units":"metric"},"expect":"22.9"},{"label":"BMI: 69인치에서 154파운드","inputs":{"weight":"154","height":"69","units":"imperial"},"expect":"22.7"},{"label":"BMI: 160cm에 50kg","inputs":{"weight":"50","height":"160","units":"metric"},"expect":"19.5"},{"label":"빈 입력: 무게 상자가 비어 있습니다.","inputs":{"weight":"","height":"175","units":"metric"},"expect_state":"empty","expect_text":"상태: 비어 있음"},{"label":"범위 밖: 높이 300cm","inputs":{"weight":"70","height":"300","units":"metric"},"expect_state":"invalid","expect_text":"높이가 범위를 벗어났으며 결과가 없습니다."}],"fields":["weight","height","units"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

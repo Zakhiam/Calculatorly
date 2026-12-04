@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">$187.50</div>
-        <div class="result-sentence" id="sentence">In de VS betalen 5.00 overuren van $37.50 per uur (1.5 × $25.00) $187.50.</div>
+        <div class="result-sentence" id="sentence">In de VS, 5.00 overuren tegen $37.50 an hour (1.5 × $25.00) betaalt $187.50.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk met overuren buiten de gewerkte uren">
+      <div class="bar" role="img" id="bar" aria-label="Balk met overuren van de gewerkte uren">
         <div class="seg-a" style="width:11.11%"></div>
         <div class="seg-b"></div>
       </div>
@@ -146,11 +146,11 @@
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Uurtarief</td><td class="num">$25.00</td></tr>
-            <tr><td>Overurentarief</td><td class="num">$37.50 per uur (1.5 × $25.00)</td></tr>
-            <tr><td>Totale gewerkte uren</td><td class="num">45.00</td></tr>
+            <tr><td>Overurentarief</td><td class="num">$37.50 an hour (1.5 × $25.00)</td></tr>
+            <tr><td>Totaal aantal gewerkte uren</td><td class="num">45.00</td></tr>
             <tr><td>Gewone uren</td><td class="num">40.00</td></tr>
             <tr><td>Overuren</td><td class="num">5.00</td></tr>
-            <tr><td>Overurenbetaling (uw resultaat)</td><td class="num">$187.50</td></tr>
+            <tr><td>Overurenloon (uw resultaat)</td><td class="num">$187.50</td></tr>
           </tbody>
         </table>
       </div>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Salaris en Belastingen, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "overuren", "chart": "bar-tafel", "tests": [{"label": "VS: $25 per uur, 45 uur", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Australië: $25 per uur, 45 uur", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "VS: $20 per uur, 40 uur (geen overuren)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Lege invoer: uurtarief blanco gelaten", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer grote waarde: $999,999,999,999 per uur", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["land", "tarief", "uur"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "bar-tafel", "tests": [{"label": "VS: $25 per uur, 45 uur", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Australië: $25 per uur, 45 uur", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "VS: $20 per uur, 40 uur (geen overuren)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Lege invoer: uurtarief blanco gelaten", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Zeer grote waarde: $999,999,999,999 per uur", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["country", "rate", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

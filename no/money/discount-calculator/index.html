@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">60.00</div>
-        <div class="result-sentence" id="sentence">Salgsprisen er 60.00 etter lagring av 20.00 (25.00 % av prisen på 80.00).</div>
+        <div class="result-sentence" id="sentence">Salgsprisen er 60.00 etter lagring 20.00 (25.00% rabatt på prisen på 80.00).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,12 +129,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser salgsprisen 60.00 ut av full pris 80.00">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser salgsprisen 60.00 ut av full pris 80.00">
         <div class="seg-a" style="width:75%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Utsalgspris: 60.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Salgspris: 60.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Du sparer: 20.00</span></span>
       </div>
       <div class="table-scroll">
@@ -142,7 +142,7 @@
           <thead><tr><th scope="col">En del av summen din</th><th scope="col" class="num">Verdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Full pris</td><td class="num">80.00</td></tr>
-            <tr><td>Rabatt (25.00%)</td><td class="num">−20.00</td></tr>
+            <tr><td>rabatt (25.00%)</td><td class="num">−20.00</td></tr>
             <tr><td>Du sparer</td><td class="num">20.00</td></tr>
             <tr><td>Salgspris (ditt resultat)</td><td class="num">60.00</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Money-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "rabatt", "chart": "bar-bord", "tests": [{"label": "Hva er salgsprisen på 80 med 25 % rabatt?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "Hva er salgsprisen på 120 med 10 % rabatt?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Avrundingssjekk: 50 % rabatt på 49.99 (halvparten av 49.99 er 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Tom inntasting: prisboksen er tom", "inputs": {"price": "", "pct": "25"}, "expect_state": "tømme", "expect_text": "Tilstand: tom"}, {"label": "Veldig stor verdi: 50 % rabatt på 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["pris", "pct"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "discount", "chart": "bar-bord", "tests": [{"label": "Hva er salgsprisen på 80 med 25 % rabatt?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "Hva er salgsprisen på 120 med 10 % rabatt?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "Avrundingssjekk: 50 % rabatt på 49.99 (halvparten av 49.99 er 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "Tom inntasting: prisboksen er tom", "inputs": {"price": "", "pct": "25"}, "expect_state": "empty", "expect_text": "Tilstand: tom"}, {"label": "Veldig stor verdi: 50 % rabatt på 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -427,7 +427,7 @@ if (/[0-9]/.test(pw)) { pool += 10; hasDigit = true; }
 if (/[^a-zA-Z0-9]/.test(pw)) { pool += 33; hasSymbol = true; }
 var entropy = pw.length * Math.log(pool) / Math.log(2);
 var bits = wholeHalfUp(entropy);
-var band = entropy < 28 ? "Sangat lemah" : (entropy < 36 ? "Weak" : (entropy < 60 ? "Fair" : (entropy < 80 ? "Strong" : "Sangat kuat")));
+var band = entropy < 28 ? "Sangat lemah" : (entropy < 36 ? "Lemah" : (entropy < 60 ? "Cukup" : (entropy < 80 ? "Kuat" : "Sangat kuat")));
 var crackSec = Math.pow(2, entropy - 1) / 10000000000;
 return { state: "ok", length: pw.length, pool: pool, bits: bits, band: band,
 crackSec: crackSec, hasLower: hasLower, hasUpper: hasUpper,
@@ -577,7 +577,7 @@ var uk = s - ukTax(s) - ukNI(s);
 var us = s - usTax(s) - usFica(s).total;
 var au = s - auTax(s) - auLevy(s);
 var ca = s - caTax(s) - caCpp(s).total - caEi(s);
-var rows = [["UK", "£", uk], ["USA", "$", us], ["Australia", "A$", au], ["Canada", "C$", ca]];
+var rows = [["UK", "£", uk], ["AS", "$", us], ["Australia", "A$", au], ["Kanada", "C$", ca]];
 var best = rows[0];
 for (var i = 1; i < rows.length; i++) if (rows[i][2] > best[2]) best = rows[i];
 return { state: "ok", salary: s, uk: uk, us: us, au: au, ca: ca, best: best };
@@ -990,3 +990,103 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+
+
+/* Localised date names for the v3 engines in this file: the shared
+   fmtDate()/fmtDateLong() use English month names, while this language writes
+   dates with its own month names (same convention as the v2 conception block).
+   The engines below keep their logic unchanged and resolve fmtDate/fmtDateLong
+   to these localised versions inside this block only. */
+(function () {
+  var MONTH_NAMES_L = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+  function fmtDate(d) { return d.getUTCDate() + " " + MONTH_NAMES_L[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
+  function fmtDateLong(d) { return d.getUTCDate() + " " + MONTH_NAMES_L[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
+
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "Usia anjing (tahun)", min: 0, allowZero: false, max: 30 }
+        ], "Ketik usia anjing Anda dalam tahun dan setara tahun manusia muncul di sini — tidak ada tombol yang ditekan.");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "Dengan rumus logaritmik, seekor " + fmtSci(r.age) + " tahun anjing berusia sekitar " + fmtNum(r.log, 0) + " dalam tahun manusia. Tabel ukuran memberikan " + fmtNum(r.table, 0) + " untuk " + r.size + " anjing. Aturan lama “kali 7” akan mengatakan " + fmtNum(r.myth, 0) + " — itu mitos, karena anjing melaju melalui dua tahun pertama mereka lalu menua jauh lebih lambat."
+          : "Anak anjing berusia " + fmtSci(r.age) + " tahun adalah sekitar " + fmtNum(r.table, 0) + " dalam tahun manusia pada tabel ukuran (tahun pertama kehidupan anjing kira-kira 15 tahun manusia). Rumus logaritmik hanya berlaku dari usia 1 ke atas. Aturan lama “kali 7” akan mengatakan " + fmtNum(r.myth, 0) + " — itu mitos, karena anjing matang jauh lebih cepat dari itu di awal.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + " tahun manusia",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "Tahun manusia: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "Tahun anjing: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "Bilah menunjukkan " + fmtNum(r.value, 0) + " tahun manusia pada skala hingga 100");
+        var rows = [
+          ["Usia anjing", fmtSci(r.age) + pluralWord(r.age, " tahun", " tahun")],
+          ["Tahun manusia, rumus logaritmik (hasil Anda)", r.log !== null ? fmtNum(r.log, 0) : "Berlaku dari usia 1 ke atas"],
+          ["Tahun manusia, tabel ukuran — anjing kecil", fmtNum(r.small, 0)],
+          ["Tahun manusia, tabel ukuran — anjing sedang", fmtNum(r.medium, 0)],
+          ["Tahun manusia, tabel ukuran — anjing besar", fmtNum(r.large, 0)],
+          ["Aturan 7 tahun lama (mitos)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "Pilih tanggal di atas dan fase bulan untuk malam itu muncul di sini — tidak ada tombol yang ditekan." };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "Tanggal itu tidak dapat dibaca. Silakan pilih tanggal lagi." };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["Bulan Baru", "Bulan Sabit Awal", "Kuartal Pertama", "Bulan Cembung Awal", "Bulan Purnama", "Bulan Cembung Akhir", "Kuartal Terakhir", "Bulan Sabit Akhir"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "Pada " + fmtDateLong(r.date) + " bulan adalah " + r.name + ", " + fmtNum(r.age, 1) + " hari ke dalam siklus 29,53 harinya dan " + fmtNum(r.illum, 0) + "% terang. Bulan baru berikutnya adalah " + fmtDateLong(r.nextNew) + " dan bulan purnama berikutnya adalah " + fmtDateLong(r.nextFull) + "."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "Diterangi matahari: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "Usia bulan: " + fmtNum(r.age, 1) + " hari";
+        ctx.bar.setAttribute("aria-label", "Bilah menunjukkan " + fmtNum(r.illum, 0) + " persen bulan yang terang");
+        renderTable(ctx.breakBody, [
+          ["Fase bulan (hasil Anda)", r.name],
+          ["Iluminasi", fmtNum(r.illum, 1) + "%"],
+          ["Usia bulan", fmtNum(r.age, 1) + " hari"],
+          ["Bulan baru berikutnya", fmtDateLong(r.nextNew)],
+          ["Bulan purnama berikutnya", fmtDateLong(r.nextFull)],
+          ["Tanggal yang diperiksa", fmtDateLong(r.date)]
+        ]);
+      }
+    };
+
+})();

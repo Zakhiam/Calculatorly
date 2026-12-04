@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>जाँचा गया ✓</div>
         <div class="result-label">परिणाम</div>
-        <div class="result" id="result">प्रोटीन 150 g, कार्ब्स 200 g, फैट 67 g</div>
-        <div class="result-sentence" id="sentence">पूर्णांकित ग्राम से प्रोटीन 600 कैलोरी, कार्ब्स 800 और फैट 603 देते हैं।</div>
+        <div class="result" id="result">प्रोटीन 150 g, कार्ब्स 200 g, वसा 67 g</div>
+        <div class="result-sentence" id="sentence">प्रोटीन देता है 600 कैलोरी, कार्ब्स 800 और वसा 603, पूर्णांकित ग्रामों से।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,21 +137,21 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>आपका परिणाम, चित्र में</h2>
       <p>यह बार और तालिका ऊपर डाली गई संख्याओं से बनाई गई हैं। कोई संख्या बदलें और वे उसके साथ बदल जाएँगी।</p>
-      <div class="bar" role="img" id="bar" aria-label="बार कुल में से प्रोटीन कैलोरी दिखाता है">
+      <div class="bar" role="img" id="bar" aria-label="कुल में से प्रोटीन कैलोरी दिखाता बार">
         <div class="seg-a" style="width:29.96%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">प्रोटीन कैलोरी: 600</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">कार्ब्स और फैट कैलोरी: 1403</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">कार्ब्स और वसा कैलोरी: 1403</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">आपके हिसाब का हिस्सा</th><th scope="col" class="num">मान</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>प्रोटीन</td><td class="num">150 g (600 कैलोरी)</td></tr>
-            <tr><td>कार्ब्स</td><td class="num">200 g (800 कैलोरी)</td></tr>
-            <tr><td>फैट</td><td class="num">67 g (603 कैलोरी)</td></tr>
+            <tr><td>Protein</td><td class="num">150 g (600 कैलोरी)</td></tr>
+            <tr><td>Carbs</td><td class="num">200 g (800 कैलोरी)</td></tr>
+            <tr><td>Fat</td><td class="num">67 g (603 कैलोरी)</td></tr>
             <tr><td>पूर्णांकित ग्रामों से कुल</td><td class="num">2003 कैलोरी</td></tr>
           </tbody>
         </table>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>इस टूल की योजना:</strong> सिर्फ़ एक पेज, स्वास्थ्य और फिटनेस हब में, साझा टेम्पलेट से बनाया गया, बिना लाइब्रेरी और बिना सर्वर। सुरक्षा चीज़ें जिनके लिए सर्वर चाहिए (लॉगिन, डेटाबेस, पासवर्ड नियम) N/A हैं — यह बिना लॉगिन और बिना सहेजे डेटा वाला स्थिर पेज है।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "बार", "tests": [{"label": "2,000 कैलोरी, 30% प्रोटीन, 40% कार्ब्स, 30% फैट", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "प्रोटीन 150 g, कार्ब्स 200 g, फैट 67 g"}, {"label": "2,500 कैलोरी, 25% प्रोटीन, 50% कार्ब्स, 25% फैट", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "प्रोटीन 156 g, कार्ब्स 313 g, फैट 69 g"}, {"label": "बँटवारा 100 नहीं, 90 तक जुड़ता है", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "invalid", "expect_text": "प्रोटीन, कार्ब्स और फैट जुड़कर 100% होने चाहिए"}, {"label": "खाली इनपुट: कैलोरी बॉक्स खाली छोड़ा गया", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "empty", "expect_text": "प्रॉम्प्ट संदेश, कोई परिणाम नहीं, कोई NaN नहीं"}, {"label": "बहुत ज़्यादा कैलोरी: प्रतिदिन 100,000, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "प्रोटीन 7500 g, कार्ब्स 10000 g, फैट 3333 g"}], "fields": ["कैलोरी", "protein", "carbs", "fat"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "बार", "tests": [{"label": "2,000 कैलोरी, 30% प्रोटीन, 40% कार्ब्स, 30% फैट", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "प्रोटीन 150 g, कार्ब्स 200 g, वसा 67 g"}, {"label": "2,500 कैलोरी, 25% प्रोटीन, 50% कार्ब्स, 25% फैट", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "प्रोटीन 156 g, कार्ब्स 313 g, वसा 69 g"}, {"label": "बँटवारा 100 नहीं, 90 तक जुड़ता है", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "invalid", "expect_text": "प्रोटीन, कार्ब्स और फैट जुड़कर 100% होने चाहिए"}, {"label": "खाली इनपुट: कैलोरी बॉक्स खाली छोड़ा गया", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "empty", "expect_text": "प्रॉम्प्ट संदेश, कोई परिणाम नहीं, कोई NaN नहीं"}, {"label": "बहुत ज़्यादा कैलोरी: प्रतिदिन 100,000, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "प्रोटीन 7500 g, कार्ब्स 10000 g, वसा 3333 g"}], "fields": ["calories", "protein", "carbs", "fat"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

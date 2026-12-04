@@ -90,7 +90,7 @@ return { state: "ok", target: target, days: days, hours: hours,
 minutes: minutes, seconds: seconds, fromMidnight: fromMidnight };
 },
 format: function (r) {
-return r.days + " دن " + r.hours + " گھنٹے، " + r.minutes + " منٹ، " + r.seconds + " سیکنڈ";
+return r.days + " دن، " + r.hours + " گھنٹے، " + r.minutes + " منٹ، " + r.seconds + " سیکنڈ";
 },
 render: function (ctx, r) {
 setResult({
@@ -127,9 +127,9 @@ fixedPay: fPay, varPay: vPay,
 fixedTotal: fPay * months, varTotal: vPay * months };
 },
 format: function (r) {
-if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "دونوں قرضوں کی قیمت ایک جیسی ہے: $" + fmtNum(r.fixedTotal, 2) + " مجموعی طور پر";
-if (r.fixedTotal < r.varTotal) return "فکسڈ ڈالر سے سستا ہے۔" + fmtNum(r.varTotal - r.fixedTotal, 2);
-return "متغیر ڈالر سے سستا ہے۔" + fmtNum(r.fixedTotal - r.varTotal, 2);
+if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "دونوں قرضوں کی لاگت یکساں ہے: مجموعی طور پر $" + fmtNum(r.fixedTotal, 2) + "۔";
+if (r.fixedTotal < r.varTotal) return "فکسڈ $" + fmtNum(r.varTotal - r.fixedTotal, 2) + " سے سستا ہے۔";
+return "متغیر $" + fmtNum(r.fixedTotal - r.varTotal, 2) + " سے سستا ہے۔";
 },
 render: function (ctx, r) {
 var cheaper = Math.min(r.fixedTotal, r.varTotal);
@@ -232,9 +232,9 @@ var bt = v.b_salary + v.b_bonus + v.b_benefits;
 return { state: "ok", aTotal: at, bTotal: bt, a: v, b: v };
 },
 format: function (r) {
-if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "دونوں پیشکشیں برابر ہیں: $" + fmtNum(r.aTotal, 2) + " ہر ایک";
-if (r.aTotal > r.bTotal) return "پیشکش A $ سے بہتر ہے۔" + fmtNum(r.aTotal - r.bTotal, 2);
-return "پیشکش B $ سے بہتر ہے۔" + fmtNum(r.bTotal - r.aTotal, 2);
+if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "دونوں پیشکشیں برابر ہیں: $" + fmtNum(r.aTotal, 2) + " ہر ایک۔";
+if (r.aTotal > r.bTotal) return "پیشکش A $" + fmtNum(r.aTotal - r.bTotal, 2) + " سے بہتر ہے۔";
+return "پیشکش B $" + fmtNum(r.bTotal - r.aTotal, 2) + " سے بہتر ہے۔";
 },
 render: function (ctx, r) {
 var better = Math.max(r.aTotal, r.bTotal);
@@ -427,7 +427,7 @@ if (/[0-9]/.test(pw)) { pool += 10; hasDigit = true; }
 if (/[^a-zA-Z0-9]/.test(pw)) { pool += 33; hasSymbol = true; }
 var entropy = pw.length * Math.log(pool) / Math.log(2);
 var bits = wholeHalfUp(entropy);
-var band = entropy < 28 ? "بہت کمزور" : (entropy < 36 ? "Weak" : (entropy < 60 ? "Fair" : (entropy < 80 ? "Strong" : "بہت مضبوط")));
+var band = entropy < 28 ? "بہت کمزور" : (entropy < 36 ? "کمزور" : (entropy < 60 ? "فیئر" : (entropy < 80 ? "مضبوط" : "بہت مضبوط")));
 var crackSec = Math.pow(2, entropy - 1) / 10000000000;
 return { state: "ok", length: pw.length, pool: pool, bits: bits, band: band,
 crackSec: crackSec, hasLower: hasLower, hasUpper: hasUpper,
@@ -577,7 +577,7 @@ var uk = s - ukTax(s) - ukNI(s);
 var us = s - usTax(s) - usFica(s).total;
 var au = s - auTax(s) - auLevy(s);
 var ca = s - caTax(s) - caCpp(s).total - caEi(s);
-var rows = [["UK", "£", uk], ["USA", "$", us], ["Australia", "A$", au], ["Canada", "C$", ca]];
+var rows = [["UK", "£", uk], ["USA", "$", us], ["آسٹریلیا", "A$", au], ["کینیڈا", "C$", ca]];
 var best = rows[0];
 for (var i = 1; i < rows.length; i++) if (rows[i][2] > best[2]) best = rows[i];
 return { state: "ok", salary: s, uk: uk, us: us, au: au, ca: ca, best: best };
@@ -717,8 +717,8 @@ loanSaved: loanSaved, savInt: savInt };
 },
 format: function (r) {
 if (Math.abs(r.loanSaved - r.savInt) < 0.005) return "دونوں انتخاب برابر ہیں: $" + fmtNum(r.loanSaved, 2) + " کسی بھی طرح سے حاصل کیا.";
-if (r.loanSaved > r.savInt) return "قرض کی ادائیگی $ سے جیت جاتی ہے۔" + fmtNum(r.loanSaved - r.savInt, 2);
-return "$ کی طرف سے جیت کی بچت" + fmtNum(r.savInt - r.loanSaved, 2);
+if (r.loanSaved > r.savInt) return "قرض کی ادائیگی $" + fmtNum(r.loanSaved - r.savInt, 2) + " سے جیت جاتی ہے۔";
+return "بچت $" + fmtNum(r.savInt - r.loanSaved, 2) + " سے جیت جاتی ہے۔";
 },
 render: function (ctx, r) {
 var winner = Math.max(r.loanSaved, r.savInt);
@@ -990,3 +990,91 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "کتے کی عمر (سال)", min: 0, allowZero: false, max: 30 }
+        ], "اپنے کتے کی عمر سالوں میں لکھیں اور انسانی سال مساوی یہاں ظاہر ہوتا ہے — کوئی بٹن دبانا نہیں۔");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "لوگارتھمک فارمولے سے ایک " + fmtSci(r.age) + "سال کا کتا تقریباً ہے " + fmtNum(r.log, 0) + " انسانی سالوں میں۔ سائز جدول دیتا ہے " + fmtNum(r.table, 0) + " کے لیے " + r.size + " کتا۔ پرانا «7 سے ضرب دیں» اصول کہے گا " + fmtNum(r.myth, 0) + " — یہ ایک مفروضہ کہانی ہے، کیونکہ کتے اپنے پہلے دو سال تیزی سے گزارتے ہیں اور پھر بہت آہستہ بوڑھے ہوتے ہیں۔"
+          : "ایک کتے کا بچہ جس کی عمر " + fmtSci(r.age) + " سال تقریباً ہے " + fmtNum(r.table, 0) + " سائز جدول پر انسانی سالوں میں (کتے کی زندگی کا پہلا سال تقریباً 15 انسانی سال ہے)۔ لوگارتھمک فارمولا صرف عمر 1 سے لاگو ہوتا ہے۔ پرانا «7 سے ضرب دیں» اصول کہے گا " + fmtNum(r.myth, 0) + " — یہ ایک مفروضہ کہانی ہے، کیونکہ کتے اس سے کہیں تیزی سے بالغ ہوتے ہیں شروع میں۔";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + " انسانی سال",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "انسانی سال: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "کتے کے سال: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "دکھانے والا بار " + fmtNum(r.value, 0) + " انسانی سال 100 تک کے پیمانے پر");
+        var rows = [
+          ["کتے کی عمر", fmtSci(r.age) + pluralWord(r.age, " سال", " years")],
+          ["انسانی سال، لوگارتھمک فارمولا (آپ کا نتیجہ)", r.log !== null ? fmtNum(r.log, 0) : "عمر 1 سے لاگو ہوتا ہے"],
+          ["انسانی سال، سائز جدول — چھوٹا کتا", fmtNum(r.small, 0)],
+          ["انسانی سال، سائز جدول — درمیانہ کتا", fmtNum(r.medium, 0)],
+          ["انسانی سال، سائز جدول — بڑا کتا", fmtNum(r.large, 0)],
+          ["پرانا 7 سالہ اصول (ایک مفروضہ کہانی)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "اوپر تاریخ منتخب کریں اور اس رات کا چاند کا مرحلہ یہاں ظاہر ہوتا ہے — کوئی بٹن دبانا نہیں۔" };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "وہ تاریخ پڑھی نہیں جا سکی۔ براہ کرم تاریخ دوبارہ منتخب کریں۔" };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["نیا چاند", "بڑھتا ہلال", "پہلا ربع", "بڑھتا گبس", "پورا چاند", "گھٹتا گبس", "آخری ربع", "گھٹتا ہلال"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "کو " + fmtDateLong(r.date) + " چاند ہے " + r.name + ", " + fmtNum(r.age, 1) + " اس کے 29.53 دن کے چکر میں دن اور " + fmtNum(r.illum, 0) + "% روشن۔ اگلا نیا چاند ہے " + fmtDateLong(r.nextNew) + " اور اگلا پورا چاند ہے " + fmtDateLong(r.nextFull) + "."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "سورج سے روشن: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "چاند کی عمر: " + fmtNum(r.age, 1) + " دن";
+        ctx.bar.setAttribute("aria-label", "دکھانے والا بار " + fmtNum(r.illum, 0) + " چاند کا فیصد روشن");
+        renderTable(ctx.breakBody, [
+          ["چاند کا مرحلہ (آپ کا نتیجہ)", r.name],
+          ["روشنی", fmtNum(r.illum, 1) + "%"],
+          ["چاند کی عمر", fmtNum(r.age, 1) + " دن"],
+          ["اگلا نیا چاند", fmtDateLong(r.nextNew)],
+          ["اگلا پورا چاند", fmtDateLong(r.nextFull)],
+          ["جانچی گئی تاریخ", fmtDateLong(r.date)]
+        ]);
+      }
+    };
+
+

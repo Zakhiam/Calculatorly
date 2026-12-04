@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ellenőrizve ✓</div>
         <div class="result-label">Eredmény</div>
         <div class="result" id="result">$341,841.20</div>
-        <div class="result-sentence" id="sentence">A legnagyobb havi $1,566.67 törlesztés $291,841.20 hitelt támogat; az Ön $50,000.00 önerőjével a legmagasabb ár $341,841.20.</div>
+        <div class="result-sentence" id="sentence">Legnagyobb havi fizetés $1,566.67 ekkora hitelt tesz lehetővé: $291,841.20; az Ön $50,000.00 befizetés mellett a legmagasabb ár $341,841.20.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,13 +141,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Az Ön eredménye, lerajzolva</h2>
       <p>Ez a sáv és táblázat a fent beírt számokból készül. Változtasson meg egy számot, és velük együtt változnak.</p>
-      <div class="bar" role="img" id="bar" aria-label="Sáv: a legnagyobb hitel $291,841.20 a $341,841.20 legmagasabb árból">
+      <div class="bar" role="img" id="bar" aria-label="Sáv, amely a legnagyobb hitelt mutatja: $291,841.20 a legmagasabb árból $341,841.20">
         <div class="seg-a" style="width:85.37%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Legnagyobb hitel: $291,841.20</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Önerő: $50,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Befizetés: $50,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -155,9 +155,9 @@
           <tbody id="break-body">
             <tr><td>Havi jövedelem</td><td class="num">$6,666.67</td></tr>
             <tr><td>A havi jövedelem 28%-a</td><td class="num">$1,866.67</td></tr>
-            <tr><td>Legnagyobb havi törlesztés (adósságok után)</td><td class="num">$1,566.67</td></tr>
+            <tr><td>Legnagyobb havi fizetés (adósságok után)</td><td class="num">$1,566.67</td></tr>
             <tr><td>Legnagyobb hitel</td><td class="num">$291,841.20</td></tr>
-            <tr><td>Önerő</td><td class="num">$50,000.00</td></tr>
+            <tr><td>Deposit</td><td class="num">$50,000.00</td></tr>
             <tr><td>Legmagasabb lakásár</td><td class="num">$341,841.20</td></tr>
           </tbody>
         </table>
@@ -240,7 +240,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Terv ehhez az eszközhöz:</strong> csak egy oldal, a Pénz központban, a megosztott sablonból építve, könyvtárak és szerver nélkül. A szervert igénylő biztonsági tételek (bejelentkezés, adatbázis, jelszószabályok) N/A — ez egy statikus oldal bejelentkezés és tárolt adatok nélkül.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "house-affordability", "chart": "sáv", "tests": [{"label": "Jövedelem $80,000, önerő $50,000, adósság $300, 5%, 30 év", "inputs": {"income": "80000", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect": "$341,841.20"}, {"label": "Jövedelem $120,000, önerő $20,000, nincs adósság, 6%, 30 év", "inputs": {"income": "120000", "deposit": "20000", "debts": "0", "rate": "6", "years": "30"}, "expect": "$487,016.52"}, {"label": "Jövedelem $60,000, önerő $10,000, adósság $1,200, 5%, 30 év", "inputs": {"income": "60000", "deposit": "10000", "debts": "1200", "rate": "5", "years": "30"}, "expect": "$47,256.32"}, {"label": "Üres bevitel: a jövedelem mező üresen maradt", "inputs": {"income": "", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nagyon nagy bevétel: évi $1,000,000,000", "inputs": {"income": "1000000000", "deposit": "50000000", "debts": "0", "rate": "5", "years": "30"}, "expect": "$4,396,571,064.41"}], "fields": ["income", "deposit", "debts", "rate", "év"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "house-affordability", "chart": "sáv", "tests": [{"label": "Jövedelem $80,000, önerő $50,000, adósság $300, 5%, 30 év", "inputs": {"income": "80000", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect": "$341,841.20"}, {"label": "Jövedelem $120,000, önerő $20,000, nincs adósság, 6%, 30 év", "inputs": {"income": "120000", "deposit": "20000", "debts": "0", "rate": "6", "years": "30"}, "expect": "$487,016.52"}, {"label": "Jövedelem $60,000, önerő $10,000, adósság $1,200, 5%, 30 év", "inputs": {"income": "60000", "deposit": "10000", "debts": "1200", "rate": "5", "years": "30"}, "expect": "$47,256.32"}, {"label": "Üres bevitel: a jövedelem mező üresen maradt", "inputs": {"income": "", "deposit": "50000", "debts": "300", "rate": "5", "years": "30"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nagyon nagy bevétel: évi $1,000,000,000", "inputs": {"income": "1000000000", "deposit": "50000000", "debts": "0", "rate": "5", "years": "30"}, "expect": "$4,396,571,064.41"}], "fields": ["income", "deposit", "debts", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

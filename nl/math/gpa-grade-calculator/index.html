@@ -113,7 +113,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">3.70</div>
-        <div class="result-sentence" id="sentence">Totale studiepunten 37.00 over 10 credits.</div>
+        <div class="result-sentence" id="sentence">Totaal aantal punten 37.00 over 10 credits.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -153,7 +153,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk met GPA 3.70 uit 4.00">
+      <div class="bar" role="img" id="bar" aria-label="Balk met GPA 3.70 van 4.00">
         <div class="seg-a" style="width:92.5%"></div>
         <div class="seg-b"></div>
       </div>
@@ -166,11 +166,11 @@
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Totale kredieten</td><td class="num">10</td></tr>
-            <tr><td>Totale studiepunten</td><td class="num">37.00</td></tr>
+            <tr><td>Totaal aantal punten</td><td class="num">37.00</td></tr>
             <tr><td>GPA (uw resultaat)</td><td class="num">3.70</td></tr>
-            <tr><td>Cursus 1 (A, 3 studiepunten)</td><td class="num">12.00-punten</td></tr>
-            <tr><td>Cursus 2 (B, 3 studiepunten)</td><td class="num">9.00-punten</td></tr>
-            <tr><td>Cursus 3 (A, 4 studiepunten)</td><td class="num">16.00-punten</td></tr>
+            <tr><td>Vak 1 (A, 3 credits)</td><td class="num">12.00 punten</td></tr>
+            <tr><td>Vak 2 (B, 3 credits)</td><td class="num">9.00 punten</td></tr>
+            <tr><td>Vak 3 (A, 4 credits)</td><td class="num">16.00 punten</td></tr>
           </tbody>
         </table>
       </div>
@@ -252,7 +252,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Wiskunde, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "gpa-graad", "chart": "balk", "tests": [{"label": "A in 3-credits, B in 3-credits, A in 4-credits", "inputs": {"grade1": "EEN", "credits1": "3", "grade2": "B", "credits2": "3", "grade3": "EEN", "credits3": "4", "grade4": "", "credits4": "0"}, "expect": "3.70"}, {"label": "B in 3-credits, C in 3-credits, D in 2-credits, F in 3-credits", "inputs": {"grade1": "B", "credits1": "3", "grade2": "C", "credits2": "3", "grade3": "D", "credits3": "2", "grade4": "F", "credits4": "3"}, "expect": "1.55"}, {"label": "Eén cursus: A in 4-credits", "inputs": {"grade1": "EEN", "credits1": "4", "grade2": "", "credits2": "0", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect": "4.00"}, {"label": "Helemaal geen cursussen", "inputs": {"grade1": "", "credits1": "0", "grade2": "", "credits2": "0", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect_state": "ongeldig", "expect_text": "Voeg minimaal één cursus toe met een cijfer en studiepunten"}, {"label": "A in 10-credits en B in 10-credits", "inputs": {"grade1": "EEN", "credits1": "10", "grade2": "B", "credits2": "10", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect": "3.50"}], "fields": ["kwaliteit1", "credits1", "kwaliteit2", "credits2", "kwaliteit3", "credits3", "kwaliteit4", "credits4"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "gpa-grade", "chart": "balk", "tests": [{"label": "A in 3-credits, B in 3-credits, A in 4-credits", "inputs": {"grade1": "A", "credits1": "3", "grade2": "B", "credits2": "3", "grade3": "A", "credits3": "4", "grade4": "", "credits4": "0"}, "expect": "3.70"}, {"label": "B in 3-credits, C in 3-credits, D in 2-credits, F in 3-credits", "inputs": {"grade1": "B", "credits1": "3", "grade2": "C", "credits2": "3", "grade3": "D", "credits3": "2", "grade4": "F", "credits4": "3"}, "expect": "1.55"}, {"label": "Eén cursus: A in 4-credits", "inputs": {"grade1": "A", "credits1": "4", "grade2": "", "credits2": "0", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect": "4.00"}, {"label": "Helemaal geen cursussen", "inputs": {"grade1": "", "credits1": "0", "grade2": "", "credits2": "0", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect_state": "invalid", "expect_text": "Voeg minimaal één cursus toe met een cijfer en studiepunten"}, {"label": "A in 10-credits en B in 10-credits", "inputs": {"grade1": "A", "credits1": "10", "grade2": "B", "credits2": "10", "grade3": "", "credits3": "0", "grade4": "", "credits4": "0"}, "expect": "3.50"}], "fields": ["grade1", "credits1", "grade2", "credits2", "grade3", "credits3", "grade4", "credits4"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

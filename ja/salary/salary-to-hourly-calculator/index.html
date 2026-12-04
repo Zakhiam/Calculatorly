@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">25.00</div>
-        <div class="result-sentence" id="sentence">時給は、週40時間、年52週間で年収52,000.00の場合、25.00です。自分の通貨で計算します。</div>
+        <div class="result-sentence" id="sentence">時給は 25.00 年収の場合 52,000.00 で 40 週あたりの時間 52 週あたりの年間、自分の通貨で計算します。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,22 +133,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：時給25.00">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：時給 25.00">
         <div class="seg-a" style="width:25%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">時給：25.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">年間の時間：2,080</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">時給： 25.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">1年間の時間： 2,080</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
             <tr><td>年収</td><td class="num">52,000.00</td></tr>
-            <tr><td>週の労働時間</td><td class="num">40</td></tr>
+            <tr><td>週あたりの時間</td><td class="num">40</td></tr>
             <tr><td>年間の週数</td><td class="num">52</td></tr>
-            <tr><td>年間の時間</td><td class="num">2,080</td></tr>
+            <tr><td>1年間の時間</td><td class="num">2,080</td></tr>
             <tr><td>時給（あなたの結果）</td><td class="num">25.00</td></tr>
           </tbody>
         </table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 給与と税金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "bar-table", "tests": [{"label": "時給：年52,000、週40時間、52週間", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "時給：年60,000、週37.5時間、52週間", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "時給：年30,000、週20時間、48週間", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "空の入力：給与の欄が空欄です", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "空", "expect_text": "州：空欄"}, {"label": "時間が0：週0時間で年52,000", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "invalid", "expect_text": "時間はゼロにはなりません。結果はありません"}], "fields": ["salary", "時間", "weeks"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-to-hourly", "chart": "bar-table", "tests": [{"label": "時給：年52,000、週40時間、52週間", "inputs": {"salary": "52000", "hours": "40", "weeks": "52"}, "expect": "25.00"}, {"label": "時給：年60,000、週37.5時間、52週間", "inputs": {"salary": "60000", "hours": "37.5", "weeks": "52"}, "expect": "30.77"}, {"label": "時給：年30,000、週20時間、48週間", "inputs": {"salary": "30000", "hours": "20", "weeks": "48"}, "expect": "31.25"}, {"label": "空の入力：給与の欄が空欄です", "inputs": {"salary": "", "hours": "40", "weeks": "52"}, "expect_state": "empty", "expect_text": "州：空欄"}, {"label": "時間が0：週0時間で年52,000", "inputs": {"salary": "52000", "hours": "0", "weeks": "52"}, "expect_state": "invalid", "expect_text": "時間はゼロにはなりません。結果はありません"}], "fields": ["salary", "hours", "weeks"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

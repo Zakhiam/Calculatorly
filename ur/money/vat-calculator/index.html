@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">120.00</div>
-        <div class="result-sentence" id="sentence">VAT کے ساتھ قیمت 120.00 ہے: 100.00 پر 20.00% پر 20.00 کی VAT۔</div>
+        <div class="result-sentence" id="sentence">VAT کے ساتھ قیمت ہے۔ 120.00: VAT کا 20.00 پر 20.00% پر 100.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>آپ کا نتیجہ، خاکے میں</h2>
       <p>یہ بار اور ٹیبل آپ کے اوپر ٹائپ کردہ نمبروں سے تیار کیے گئے ہیں۔ ایک نمبر تبدیل کریں اور وہ اس کے ساتھ بدل جاتے ہیں۔</p>
-      <div class="bar" role="img" id="bar" aria-label="بار جو مجموعی قیمت 120.00 میں سے VAT 20.00 دکھا رہا ہے۔">
+      <div class="bar" role="img" id="bar" aria-label="بار VAT دکھا رہا ہے۔ 20.00 مجموعی قیمت سے باہر 120.00">
         <div class="seg-a" style="width:16.67%"></div>
         <div class="seg-b"></div>
       </div>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، منی ہب میں، بغیر کسی لائبریری اور سرور کے مشترکہ ٹیمپلیٹ سے بنایا گیا ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "بار ٹیبل", "tests": [{"label": "100 میں 20% VAT شامل کریں۔", "inputs": {"price": "100", "rate": "20", "mode": "شامل کریں"}, "expect": "120.00"}, {"label": "120 میں سے 20% VAT لیں۔", "inputs": {"price": "120", "rate": "20", "mode": "ہٹا دیں"}, "expect": "100.00"}, {"label": "50 میں 5% VAT شامل کریں۔", "inputs": {"price": "50", "rate": "5", "mode": "شامل کریں"}, "expect": "52.50"}, {"label": "خالی ان پٹ: قیمت کا خانہ خالی چھوڑ دیا گیا۔", "inputs": {"price": "", "rate": "20", "mode": "شامل کریں"}, "expect_state": "خالی", "expect_text": "ریاست: خالی"}, {"label": "بہت بڑی قدر: 999,999,999,999 میں 20% VAT شامل کریں۔", "inputs": {"price": "999999999999", "rate": "20", "mode": "شامل کریں"}, "expect": "1,199,999,999,998.80"}], "fields": ["قیمت", "شرح", "موڈ"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "vat", "chart": "بار ٹیبل", "tests": [{"label": "100 میں 20% VAT شامل کریں۔", "inputs": {"price": "100", "rate": "20", "mode": "add"}, "expect": "120.00"}, {"label": "120 میں سے 20% VAT لیں۔", "inputs": {"price": "120", "rate": "20", "mode": "remove"}, "expect": "100.00"}, {"label": "50 میں 5% VAT شامل کریں۔", "inputs": {"price": "50", "rate": "5", "mode": "add"}, "expect": "52.50"}, {"label": "خالی ان پٹ: قیمت کا خانہ خالی چھوڑ دیا گیا۔", "inputs": {"price": "", "rate": "20", "mode": "add"}, "expect_state": "empty", "expect_text": "ریاست: خالی"}, {"label": "بہت بڑی قدر: 999,999,999,999 میں 20% VAT شامل کریں۔", "inputs": {"price": "999999999999", "rate": "20", "mode": "add"}, "expect": "1,199,999,999,998.80"}], "fields": ["price", "rate", "mode"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

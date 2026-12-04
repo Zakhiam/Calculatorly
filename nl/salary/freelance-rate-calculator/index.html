@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">$60.00 per uur</div>
-        <div class="result-sentence" id="sentence">Om $72,000.00 te dekken over 1,200.00 factureerbare uren, vraagt u $60.00 per uur.</div>
+        <div class="result-sentence" id="sentence">Om te dekken $72,000.00 over 1,200.00 factureerbare uren, vraag $60.00 per uur.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,13 +133,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk die het doelinkomen weergeeft van het jaarlijkse totaal dat moet worden gedekt">
+      <div class="bar" role="img" id="bar" aria-label="Balk met het doelinkomen van het jaarlijkse totaal te dekken">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Doelinkomen: $60,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Zakelijke kosten: $12,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Bedrijfskosten: $12,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -147,7 +147,7 @@
           <tbody id="break-body">
             <tr><td>Doeljaarinkomen</td><td class="num">$60,000.00</td></tr>
             <tr><td>Jaarlijkse bedrijfskosten</td><td class="num">$12,000.00</td></tr>
-            <tr><td>Jaarlijks totaal te dekken</td><td class="num">$72,000.00</td></tr>
+            <tr><td>Jaarlijkse totaal te dekken</td><td class="num">$72,000.00</td></tr>
             <tr><td>Factureerbare uren</td><td class="num">1,200.00</td></tr>
             <tr><td>Uurtarief (uw resultaat)</td><td class="num">$60.00 per uur</td></tr>
           </tbody>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Salaris en Belastingen, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "freelance-tarief", "chart": "bar-tafel", "tests": [{"label": "$60,000 inkomen, $12,000 kosten, 1,200 uren", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 per uur"}, {"label": "$80,000 inkomen, $10,000 kosten, 1,500 uren", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 per uur"}, {"label": "$50,000 inkomen, $5,000 kosten, 1,000 uren", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 per uur"}, {"label": "Lege invoer: factureerbare uren blanco gelaten", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "leeg", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Nul factureerbare uren", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "zero", "expect_text": "Kan niet delen door nul."}], "fields": ["salaris", "kosten", "uur"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "freelance-rate", "chart": "bar-tafel", "tests": [{"label": "$60,000 inkomen, $12,000 kosten, 1,200 uren", "inputs": {"salary": "60000", "costs": "12000", "hours": "1200"}, "expect": "$60.00 per uur"}, {"label": "$80,000 inkomen, $10,000 kosten, 1,500 uren", "inputs": {"salary": "80000", "costs": "10000", "hours": "1500"}, "expect": "$60.00 per uur"}, {"label": "$50,000 inkomen, $5,000 kosten, 1,000 uren", "inputs": {"salary": "50000", "costs": "5000", "hours": "1000"}, "expect": "$55.00 per uur"}, {"label": "Lege invoer: factureerbare uren blanco gelaten", "inputs": {"salary": "60000", "costs": "12000", "hours": ""}, "expect_state": "empty", "expect_text": "Prompt bericht, geen resultaat, geen NaN"}, {"label": "Nul factureerbare uren", "inputs": {"salary": "60000", "costs": "12000", "hours": "0"}, "expect_state": "zero", "expect_text": "Kan niet delen door nul."}], "fields": ["salary", "costs", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">A$3,200.00</div>
-        <div class="result-sentence" id="sentence">Å ofre A$10,000.00 sparer A$3,200.00 i skatt; lønn etter skatt faller til A$70,680.00 og A$8,500.00 går i super.</div>
+        <div class="result-sentence" id="sentence">Ofrer A$10,000.00 sparer A$3,200.00 i skatt; lønn etter skatt faller til A$70,680.00 og A$8,500.00 går i super.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i lønns- og skattehuben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "lønnsoffer-au", "chart": "bar-bord", "tests": [{"label": "A$100,000 lønn, A$10,000 ofret", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "A$60,000 lønn, A$5,000 ofret", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "A$45,000 lønn, A$5,000 ofret", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "Tomme inndata: offer stå tomt", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Meget stor verdi: A$999,999,999,999 lønn", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["lønn", "offer"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-au", "chart": "bar-bord", "tests": [{"label": "A$100,000 lønn, A$10,000 ofret", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "A$60,000 lønn, A$5,000 ofret", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "A$45,000 lønn, A$5,000 ofret", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "Tomme inndata: offer stå tomt", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Meget stor verdi: A$999,999,999,999 lønn", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

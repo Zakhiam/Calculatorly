@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
-        <div class="result" id="result">0.99 מ"ר</div>
-        <div class="result-sentence" id="sentence">הלוח צריך 0.99 מ״ק בטון כולל בזבוז, שהם 80 שקים של 25 ק״ג ושוקלים 2,376.00 ק״ג.</div>
+        <div class="result" id="result">0.99 מ״ק</div>
+        <div class="result-sentence" id="sentence">הלוח צריך 0.99 מ״ק של בטון כולל פסולת, שהם 80 שקיות של 25 ק״ג ושוקל 2,376.00 ק״ג.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,22 +137,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="פס המראה את הנפח להזמנה מתוך 5 מ&amp;quot;ק">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את הנפח להזמנה מתוך 5 מטרים מעוקבים">
         <div class="seg-a" style="width:19.8%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">נפח להזמנה: 0.99 מ״ק</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">נפח ללא בזבוז: 0.90 מ״ק</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">נפח ללא פסולת: 0.90 מ״ק</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>נפח ללא בזבוז</td><td class="num">0.90 מ"ר</td></tr>
-            <tr><td>נפח עם בזבוז (התוצאה שלכם)</td><td class="num">0.99 מ"ר</td></tr>
-            <tr><td>צריך שקיות של 25 ק"ג</td><td class="num">80</td></tr>
-            <tr><td>משקל הבטון</td><td class="num">2,376.00 ק"ג</td></tr>
+            <tr><td>נפח ללא פסולת</td><td class="num">0.90 מ״ק</td></tr>
+            <tr><td>נפח עם פסולת (התוצאה שלכם)</td><td class="num">0.99 מ״ק</td></tr>
+            <tr><td>שקיות של 25 ק״ג נדרשות</td><td class="num">80</td></tr>
+            <tr><td>משקל הבטון</td><td class="num">2,376.00 ק״ג</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז הבית והעשה זאת בעצמך, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "בטון", "chart": "בר-שולחן", "tests": [{"label": "3 מ' על 2 מ', עומק 0.15 מ', 10% פסולת", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 מ\"ר"}, {"label": "1 מ' על 1 מ', עומק 0.10 מ', ללא פסולת", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 מ\"ר"}, {"label": "5 מ' על 4 מ', עומק 0.20 מ', 5% פסולת", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 מ\"ר"}, {"label": "קלט ריק: אורך נותר ריק", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "ריק", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "בזבוז מעל 100%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "לנוע", "expect_text": "הבזבוז חייב להיות בין 0% ל-100%."}], "fields": ["משך", "width", "עומק", "waste"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "concrete", "chart": "בר-שולחן", "tests": [{"label": "3 מ' על 2 מ', עומק 0.15 מ', 10% פסולת", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 מ״ק"}, {"label": "1 מ' על 1 מ', עומק 0.10 מ', ללא פסולת", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 מ״ק"}, {"label": "5 מ' על 4 מ', עומק 0.20 מ', 5% פסולת", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 מ״ק"}, {"label": "קלט ריק: אורך נותר ריק", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "empty", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "בזבוז מעל 100%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "הבזבוז חייב להיות בין 0% ל-100%."}], "fields": ["length", "width", "depth", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

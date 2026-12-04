@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Tarkistettu ✓</div>
         <div class="result-label">Tulos</div>
         <div class="result" id="result">8.8963%</div>
-        <div class="result-sentence" id="sentence">Kassavirrat -1,000.00, 300.00, 400.00, 500.00 antavat sisäiseksi korkokannaksi 8.8963% vuodessa.</div>
+        <div class="result-sentence" id="sentence">Kassavirrat -1,000.00, 300.00, 400.00, 500.00 antaa sisäisen korkokannan 8.8963% vuodessa.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -126,7 +126,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tuloksesi, piirrettynä</h2>
       <p>Tämä palkki ja taulukko piirretään yllä kirjoittamistasi luvuista. Muuta lukua, niin ne muuttuvat sen mukana.</p>
-      <div class="bar" role="img" id="bar" aria-label="Palkki näyttää tuottoprosentin, 100%:sta">
+      <div class="bar" role="img" id="bar" aria-label="Palkki näyttää tuottokoron, 100%:sta">
         <div class="seg-a" style="width:8.9%"></div>
         <div class="seg-b"></div>
       </div>
@@ -139,8 +139,8 @@
           <thead><tr><th scope="col">Osa laskustasi</th><th scope="col" class="num">Arvo</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Kassavirrat</td><td class="num">-1,000.00, 300.00, 400.00, 500.00</td></tr>
-            <tr><td>Raha sisään</td><td class="num">$1,200.00</td></tr>
-            <tr><td>Raha ulos</td><td class="num">$1,000.00</td></tr>
+            <tr><td>Rahaa sisään</td><td class="num">$1,200.00</td></tr>
+            <tr><td>Rahaa ulos</td><td class="num">$1,000.00</td></tr>
             <tr><td>Nettovoitto</td><td class="num">$200.00</td></tr>
             <tr><td>Sisäinen korkokanta</td><td class="num">8.8963%</td></tr>
           </tbody>
@@ -223,7 +223,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Raha-keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "irr", "chart": "irr", "tests": [{"label": "Sijoita $100.00, saa $110.00 vuoden kuluttua", "inputs": {"flows": "-100, 110"}, "expect": "10.0000%"}, {"label": "Sijoita $100.00, saa $60.00 ja $60.00", "inputs": {"flows": "-100, 60, 60"}, "expect": "13.0662%"}, {"label": "Sijoita $1,000.00, saa $300.00, $400.00, $500.00", "inputs": {"flows": "-1000, 300, 400, 500"}, "expect": "8.8963%"}, {"label": "Sijoita $5,000.00, saa $1,500.00, $2,000.00, $2,500.00, $1,000.00", "inputs": {"flows": "-5000, 1500, 2000, 2500, 1000"}, "expect": "15.3221%"}, {"label": "Ei merkin vaihtoa: kaikki virrat positiivisia, joten IRR:ää ei ole olemassa", "inputs": {"flows": "100, 110"}, "expect_state": "virhe", "expect_text": "Selkeä viesti: sisäistä korkokantaa ei ole olemassa"}], "fields": ["virrat"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "irr", "chart": "irr", "tests": [{"label": "Sijoita $100.00, saa $110.00 vuoden kuluttua", "inputs": {"flows": "-100, 110"}, "expect": "10.0000%"}, {"label": "Sijoita $100.00, saa $60.00 ja $60.00", "inputs": {"flows": "-100, 60, 60"}, "expect": "13.0662%"}, {"label": "Sijoita $1,000.00, saa $300.00, $400.00, $500.00", "inputs": {"flows": "-1000, 300, 400, 500"}, "expect": "8.8963%"}, {"label": "Sijoita $5,000.00, saa $1,500.00, $2,000.00, $2,500.00, $1,000.00", "inputs": {"flows": "-5000, 1500, 2000, 2500, 1000"}, "expect": "15.3221%"}, {"label": "Ei merkin vaihtoa: kaikki virrat positiivisia, joten IRR:ää ei ole olemassa", "inputs": {"flows": "100, 110"}, "expect_state": "error", "expect_text": "Selkeä viesti: sisäistä korkokantaa ei ole olemassa"}], "fields": ["flows"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

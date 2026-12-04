@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">Att betala lånet vinner med $383.77</div>
-        <div class="result-sentence" id="sentence">Över 12 månader sparar det att betala lånet $495.00 i ränta och att spara tjänar $111.23 i ränta.</div>
+        <div class="result-sentence" id="sentence">Över 12 månader, att betala lånet sparar $495.00 i ränta och sparande ger $111.23 i ränta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,17 +142,17 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Sparad låneränta: $495.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Sparränta som tjänats: $111.23</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Låneränta sparad: $495.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Sparränta tjänad: $111.23</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Del av din summa</th><th scope="col" class="num">Värde</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Månadsbelopp</td><td class="num">$500.00</td></tr>
-            <tr><td>Månader som jämförs</td><td class="num">12</td></tr>
-            <tr><td>Sparad låneränta</td><td class="num">$495.00</td></tr>
-            <tr><td>Sparränta som tjänats</td><td class="num">$111.23</td></tr>
+            <tr><td>Månader jämförda</td><td class="num">12</td></tr>
+            <tr><td>Låneränta sparad</td><td class="num">$495.00</td></tr>
+            <tr><td>Sparränta tjänad</td><td class="num">$111.23</td></tr>
             <tr><td>Vinnare (ditt resultat)</td><td class="num">Att betala lånet vinner med $383.77</td></tr>
           </tbody>
         </table>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i pengahubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "savings-vs-loan-payoff", "chart": "bar-table", "tests": [{"label": "$500 i månaden, lån 18 %, sparande 4 %, 12 månader", "inputs": {"amount": "500", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "Att betala lånet vinner med $383.77"}, {"label": "$500 i månaden, lån 5 %, sparande 4 %, 12 månader", "inputs": {"amount": "500", "loan_rate": "5", "savings_rate": "4", "months": "12"}, "expect": "Att betala lånet vinner med $26.27"}, {"label": "$500 i månaden, lån 3 %, sparande 5 %, 12 månader", "inputs": {"amount": "500", "loan_rate": "3", "savings_rate": "5", "months": "12"}, "expect": "Sparande vinner med $56.93"}, {"label": "Tom inmatning: månadsbeloppet lämnas tomt", "inputs": {"amount": "", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stort värde: $999,999,999,999 i månaden", "inputs": {"amount": "999999999999", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "Att betala lånet vinner med $767,537,124,062.05"}], "fields": ["belopp", "loan_rate", "savings_rate", "months"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "savings-vs-loan-payoff", "chart": "bar-table", "tests": [{"label": "$500 i månaden, lån 18 %, sparande 4 %, 12 månader", "inputs": {"amount": "500", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "Att betala lånet vinner med $383.77"}, {"label": "$500 i månaden, lån 5 %, sparande 4 %, 12 månader", "inputs": {"amount": "500", "loan_rate": "5", "savings_rate": "4", "months": "12"}, "expect": "Att betala lånet vinner med $26.27"}, {"label": "$500 i månaden, lån 3 %, sparande 5 %, 12 månader", "inputs": {"amount": "500", "loan_rate": "3", "savings_rate": "5", "months": "12"}, "expect": "Att spara vinner med $56.93"}, {"label": "Tom inmatning: månadsbeloppet lämnas tomt", "inputs": {"amount": "", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect_state": "empty", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stort värde: $999,999,999,999 i månaden", "inputs": {"amount": "999999999999", "loan_rate": "18", "savings_rate": "4", "months": "12"}, "expect": "Att betala lånet vinner med $767,537,124,062.05"}], "fields": ["amount", "loan_rate", "savings_rate", "months"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

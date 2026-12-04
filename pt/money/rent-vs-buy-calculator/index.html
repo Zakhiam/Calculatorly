@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">Arrendar é mais barato por $34,604.63</div>
-        <div class="result-sentence" id="sentence">Comprar custa $214,604.63 em 10 anos; arrendar custa $180,000.00. Os dois totais encontram-se após cerca de 23.63 anos.</div>
+        <div class="result-sentence" id="sentence">Custos de compra $214,604.63 ao longo de 10 anos; alugar custa $180,000.00. Os dois totais encontram-se após cerca de 23.63 anos.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>O seu resultado, desenhado</h2>
       <p>Esta barra e tabela são desenhadas a partir dos números que introduziu acima. Mude um número e elas mudam com ele.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra a mostrar o total mais barato $180,000.00 contra o total mais caro $214,604.63">
+      <div class="bar" role="img" id="bar" aria-label="Barra a mostrar o total mais barato $180,000.00 em relação ao total mais caro $214,604.63">
         <div class="seg-a" style="width:83.88%"></div>
         <div class="seg-b"></div>
       </div>
@@ -153,10 +153,10 @@
         <table>
           <thead><tr><th scope="col">Parte da sua conta</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Prestação mensal de crédito habitação (prazo de 30 anos)</td><td class="num">$1,288.37</td></tr>
+            <tr><td>Prestação mensal do crédito habitação (prazo de 30 anos)</td><td class="num">$1,288.37</td></tr>
             <tr><td>Custo total de comprar ao longo de 10 anos</td><td class="num">$214,604.63</td></tr>
-            <tr><td>Custo total de arrendar ao longo de 10 anos</td><td class="num">$180,000.00</td></tr>
-            <tr><td>Diferença</td><td class="num">$34,604.63</td></tr>
+            <tr><td>Custo total de alugar ao longo de 10 anos</td><td class="num">$180,000.00</td></tr>
+            <tr><td>Difference</td><td class="num">$34,604.63</td></tr>
             <tr><td>Ano de equilíbrio</td><td class="num">Cerca de 23.63 anos</td></tr>
           </tbody>
         </table>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Dinheiro, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "barra", "tests": [{"label": "Renda $1,500, casa $300,000, entrada $60,000, 5%, 10 anos", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "Arrendar é mais barato por $34,604.63"}, {"label": "Renda $2,500, casa $200,000, entrada $40,000, 4%, 20 anos", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "Comprar é mais barato em $376,672.53"}, {"label": "Renda $1,200, casa $150,000, entrada $30,000, 6%, 5 anos", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "Arrendar é mais barato por $1,167.64"}, {"label": "Entrada vazia: a caixa da renda deixada em branco", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "vazio", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Valores muito grandes: arrendamento $50,000, casa $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "Arrendar é mais barato por $71,528,875,809.17"}], "fields": ["rent", "price", "entrada", "rate", "years"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "rent-vs-buy", "chart": "barra", "tests": [{"label": "Renda $1,500, casa $300,000, entrada $60,000, 5%, 10 anos", "inputs": {"rent": "1500", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect": "Arrendar é mais barato por $34,604.63"}, {"label": "Renda $2,500, casa $200,000, entrada $40,000, 4%, 20 anos", "inputs": {"rent": "2500", "price": "200000", "deposit": "40000", "rate": "4", "years": "20"}, "expect": "Comprar é mais barato por $376,672.53"}, {"label": "Renda $1,200, casa $150,000, entrada $30,000, 6%, 5 anos", "inputs": {"rent": "1200", "price": "150000", "deposit": "30000", "rate": "6", "years": "5"}, "expect": "Arrendar é mais barato por $1,167.64"}, {"label": "Entrada vazia: a caixa da renda deixada em branco", "inputs": {"rent": "", "price": "300000", "deposit": "60000", "rate": "5", "years": "10"}, "expect_state": "empty", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Valores muito grandes: arrendamento $50,000, casa $100,000,000,000", "inputs": {"rent": "50000", "price": "100000000000", "deposit": "20000000000", "rate": "5", "years": "10"}, "expect": "Arrendar é mais barato por $71,528,875,809.17"}], "fields": ["rent", "price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

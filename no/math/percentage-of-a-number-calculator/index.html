@@ -129,12 +129,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser 20.00 ut av 100.00">
+      <div class="bar" role="img" id="bar" aria-label="Søyle viser 20.00 ut av 100.00">
         <div class="seg-a" style="width:20%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Ditt resultat: 20.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Resultatet ditt: 20.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Resten: 80.00</span></span>
       </div>
       <div class="table-scroll">
@@ -143,7 +143,7 @@
           <tbody id="break-body">
             <tr><td>1 % av 100.00</td><td class="num">1.00</td></tr>
             <tr><td>10 % av 100.00</td><td class="num">10.00</td></tr>
-            <tr><td>20.00 % av 100.00 (resultatet ditt)</td><td class="num">20.00</td></tr>
+            <tr><td>20.00% av 100.00 (resultatet ditt)</td><td class="num">20.00</td></tr>
             <tr><td>Hva er igjen (100.00 − 20.00)</td><td class="num">80.00</td></tr>
             <tr><td>Helt tall</td><td class="num">100.00</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Math-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "prosentandel av et tall", "chart": "prosent-av", "tests": [{"label": "Hva er 20 % av 100?", "a": "20", "b": "100", "expect": "20.00"}, {"label": "Hva er 12.5% av 240?", "a": "12.5", "b": "240", "expect": "30.00"}, {"label": "Avrundingssjekk: hva er 10 % av 33.33? (10 % = 3.333, runder av til 3.33)", "a": "10", "b": "33.33", "expect": "3.33"}, {"label": "Tom inntasting: prosentboksen er tom", "a": "", "b": "100", "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Veldig stor verdi: hva er 50 % av 999,999,999,999?", "a": "50", "b": "999999999999", "expect": "499,999,999,999.50"}], "fields": ["a", "b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "percentage-of-a-number", "chart": "prosent-av", "tests": [{"label": "Hva er 20 % av 100?", "a": "20", "b": "100", "expect": "20.00"}, {"label": "Hva er 12.5% av 240?", "a": "12.5", "b": "240", "expect": "30.00"}, {"label": "Avrundingssjekk: hva er 10 % av 33.33? (10 % = 3.333, runder av til 3.33)", "a": "10", "b": "33.33", "expect": "3.33"}, {"label": "Tom inntasting: prosentboksen er tom", "a": "", "b": "100", "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Veldig stor verdi: hva er 50 % av 999,999,999,999?", "a": "50", "b": "999999999999", "expect": "499,999,999,999.50"}], "fields": ["a", "b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

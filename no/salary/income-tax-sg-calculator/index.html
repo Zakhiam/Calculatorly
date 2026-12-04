@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">S$1,110.00</div>
-        <div class="result-sentence" id="sentence">Inntektsskatten din er S$1,110.00 i året på en lønn på S$60,000.00, beregnet på din belastbare inntekt (lønn minus CPF). Det kreves ingen andre lettelser.</div>
+        <div class="result-sentence" id="sentence">Din inntektsskatt er S$1,110.00 et år på en lønn på S$60,000.00, beregnet på din belastbare inntekt (lønn minus CPF). Ingen andre lettelser kreves.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,7 +130,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Resultatet ditt, tegnet</h2>
       <p>Denne linjen og tabellen er trukket fra tallene du skrev over. Endre et tall og de endres med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Linje som viser inntektsskatt S$1,110.00 ut av lønnen S$60,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Søyle som viser inntektsskatt S$1,110.00 ut av lønnen S$60,000.00">
         <div class="seg-a" style="width:1.85%"></div>
         <div class="seg-b"></div>
       </div>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i lønns- og skattehuben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "inntektsskatt-sg", "chart": "bar-bord", "tests": [{"label": "Inntektsskatt: S$60,000 i 2026", "inputs": {"salary": "60000"}, "expect": "S$1,110.00"}, {"label": "Inntektsskatt: S$120,000 i 2026", "inputs": {"salary": "120000"}, "expect": "S$5,742.00"}, {"label": "Inntektsskatt: S$30,000 i 2026", "inputs": {"salary": "30000"}, "expect": "S$80.00"}, {"label": "Tom input: lønnsboksen stå tom", "inputs": {"salary": ""}, "expect_state": "tømme", "expect_text": "Tilstand: tom"}, {"label": "Veldig stor verdi: S$999,999,999,999 i 2026", "inputs": {"salary": "999999999999"}, "expect": "S$239,999,954,541.76"}], "fields": ["lønn"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-sg", "chart": "bar-bord", "tests": [{"label": "Inntektsskatt: S$60,000 i 2026", "inputs": {"salary": "60000"}, "expect": "S$1,110.00"}, {"label": "Inntektsskatt: S$120,000 i 2026", "inputs": {"salary": "120000"}, "expect": "S$5,742.00"}, {"label": "Inntektsskatt: S$30,000 i 2026", "inputs": {"salary": "30000"}, "expect": "S$80.00"}, {"label": "Tom input: lønnsboksen stå tom", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Tilstand: tom"}, {"label": "Veldig stor verdi: S$999,999,999,999 i 2026", "inputs": {"salary": "999999999999"}, "expect": "S$239,999,954,541.76"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

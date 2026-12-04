@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">5/6</div>
-        <div class="result-sentence" id="sentence">1/2 + 1/3 = 5/6 (около 0.83 в десятичной записи).</div>
+        <div class="result-sentence" id="sentence">1/2 + 1/3 = 5/6 (около 0.83 в виде десятичной дроби).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,13 +141,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ваш результат, нарисованный</h2>
       <p>Эта полоса и таблица нарисованы из введённых вами чисел выше. Измените число, и они изменятся вместе с ним.</p>
-      <div class="bar" role="img" id="bar" aria-label="Полоса показывает ответ 5/6 как долю от 1">
+      <div class="bar" role="img" id="bar" aria-label="Полоса показывает ответ 5/6 как доля от 1">
         <div class="seg-a" style="width:83.33%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Ответ: 5/6</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">В десятичной записи: 0.83</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">В виде десятичной дроби: 0.83</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -156,7 +156,7 @@
             <tr><td>Первая дробь</td><td class="num">1/2</td></tr>
             <tr><td>Вторая дробь</td><td class="num">1/3</td></tr>
             <tr><td>Ответ в виде дроби (ваш результат)</td><td class="num">5/6</td></tr>
-            <tr><td>Ответ в десятичной записи</td><td class="num">0.83</td></tr>
+            <tr><td>Ответ в виде десятичной дроби</td><td class="num">0.83</td></tr>
           </tbody>
         </table>
       </div>
@@ -198,7 +198,8 @@
         <li><a href="/ru/math/scientific-calculator/">Научный калькулятор<span class="d">Посчитайте степени, корни, логарифмы и тригонометрию в одном калькуляторе.</span><span class="u mono">calculatorly.online/math/scientific-calculator/</span></a></li>
         <li><a href="/ru/math/standard-deviation-calculator/">Калькулятор стандартного отклонения<span class="d">Посчитайте стандартное отклонение набора чисел.</span><span class="u mono">calculatorly.online/math/standard-deviation-calculator/</span></a></li>
         <li><a href="/ru/math/percentage-increase-decrease-calculator/">Калькулятор процентного увеличения/уменьшения<span class="d">Посчитайте процентное увеличение или уменьшение между двумя значениями.</span><span class="u mono">calculatorly.online/math/percentage-increase-decrease-calculator/</span></a></li>
-      </ul>
+              <li><a href="https://calculatorly.online/ru/math/simplify-calculator/">Калькулятор упрощения<span class="d">Упрощение дробей, отношений и простых алгебраических выражений.</span><span class="u mono">calculatorly.online/math/simplify-calculator/</span></a></li>
+</ul>
     </section>
 
     <section class="part" aria-labelledby="testsH">
@@ -238,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Математика», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fraction", "chart": "bar-table", "tests": [{"label": "1/2 + 1/3", "inputs": {"n1": "1", "d1": "2", "op": "Добавить", "n2": "1", "d2": "3"}, "expect": "5/6"}, {"label": "3/4 - 1/4", "inputs": {"n1": "3", "d1": "4", "op": "subtract", "n2": "1", "d2": "4"}, "expect": "1/2"}, {"label": "2/3 × 3/4", "inputs": {"n1": "2", "d1": "3", "op": "multiply", "n2": "3", "d2": "4"}, "expect": "1/2"}, {"label": "1/2 разделить на 1/4", "inputs": {"n1": "1", "d1": "2", "op": "divide", "n2": "1", "d2": "4"}, "expect": "2"}, {"label": "Пустой ввод: поле первого верхнего числа не заполнено", "inputs": {"n1": "", "d1": "2", "op": "Добавить", "n2": "1", "d2": "3"}, "expect_state": "пусто", "expect_text": "Штат: пусто"}], "fields": ["n1", "d1", "op", "n2", "d2"]}</script>
+    <script type="application/json" id="tool-config">{"tool":"fraction","chart":"bar-table","tests":[{"label":"1/2 + 1/3","inputs":{"n1":"1","d1":"2","op":"add","n2":"1","d2":"3"},"expect":"5/6"},{"label":"3/4 - 1/4","inputs":{"n1":"3","d1":"4","op":"subtract","n2":"1","d2":"4"},"expect":"1/2"},{"label":"2/3 × 3/4","inputs":{"n1":"2","d1":"3","op":"multiply","n2":"3","d2":"4"},"expect":"1/2"},{"label":"1/2 разделить на 1/4","inputs":{"n1":"1","d1":"2","op":"divide","n2":"1","d2":"4"},"expect":"2"},{"label":"Пустой ввод: поле первого верхнего числа не заполнено","inputs":{"n1":"","d1":"2","op":"add","n2":"1","d2":"3"},"expect_state":"empty","expect_text":"Штат: пусто"}],"fields":["n1","d1","op","n2","d2"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

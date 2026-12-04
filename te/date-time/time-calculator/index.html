@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>తనిఖీ చేయబడింది ✓</div>
         <div class="result-label">ఫలితం</div>
         <div class="result" id="result">8 గంటలు 15 నిమిషాలు</div>
-        <div class="result-sentence" id="sentence">09:30, 17:45 మధ్య సమయం 8 గంటలు 15 నిమిషాలు. 09:30 ప్లస్ 2 గంటలు 30 నిమిషాలు అంటే 12:00.</div>
+        <div class="result-sentence" id="sentence"> మధ్య సమయం09:30 మరియు 17:45 అంటే 8 గంటలు 15 నిమిషాలు. 09:30 ప్లస్ 2 గంటలు 30 నిమిషాలు అంటే 12:00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>మీ ఫలితం, గీయబడింది</h2>
       <p>ఈ బార్, పట్టిక మీరు పైన టైప్ చేసిన సంఖ్యల నుంచి గీయబడ్డాయి. సంఖ్యను మార్చండి, అవి దానితో మారుతాయి.</p>
-      <div class="bar" role="img" id="bar" aria-label="పూర్తి రోజులో 8 గంటలు 15 నిమిషాలను చూపే బార్">
+      <div class="bar" role="img" id="bar" aria-label="బార్ చూపుతోంది 8 గంటలు 15 నిమిషాలు పూర్తి రోజులో ">
         <div class="seg-a" style="width:34.38%"></div>
         <div class="seg-b"></div>
       </div>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>ఈ టూల్ కోసం ప్రణాళిక:</strong> ఒక పేజీ మాత్రమే, Date and Time hubలో, లైబ్రరీలు లేకుండా, సర్వర్ లేకుండా భాగస్వామ్య టెంప్లేట్ నుంచి నిర్మించబడింది. సర్వర్ అవసరమైన భద్రతా అంశాలు (login, database, password నియమాలు) N/A — ఇది లాగిన్ లేకుండా, నిల్వ చేసిన డేటా లేకుండా static పేజీ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "09:30, 17:45 మధ్య సమయం", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "జోడించండి"}, "expect": "8 గంటలు 15 నిమిషాలు"}, {"label": "రాత్రి షిఫ్ట్: 22:00 నుంచి 06:30 మధ్య సమయం", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "జోడించండి"}, "expect": "8 గంటలు 30 నిమిషాలు"}, {"label": "ఒకే సమయం రెండుసార్లు: 12:00 నుంచి 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 గంటలు 0 నిమిషాలు"}, {"label": "ఖాళీ ఇన్‌పుట్: ప్రారంభ సమయం పెట్టె ఖాళీగా వదిలేయబడింది", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "జోడించండి"}, "expect_state": "empty", "expect_text": "రాష్ట్రం: ఖాళీ"}, {"label": "పరిధికి బయట: జోడించడానికి 75 నిమిషాలు", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "జోడించండి"}, "expect_state": "చెల్లనిది", "expect_text": "59 కంటే ఎక్కువ నిమిషాలు, ఫలితం లేదు"}], "fields": ["start", "end", "hours", "నిమిషాలు", "direction"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "09:30, 17:45 మధ్య సమయం", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect": "8 గంటలు 15 నిమిషాలు"}, {"label": "రాత్రి షిఫ్ట్: 22:00 నుంచి 06:30 మధ్య సమయం", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "add"}, "expect": "8 గంటలు 30 నిమిషాలు"}, {"label": "ఒకే సమయం రెండుసార్లు: 12:00 నుంచి 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 గంటలు 0 నిమిషాలు"}, {"label": "ఖాళీ ఇన్‌పుట్: ప్రారంభ సమయం పెట్టె ఖాళీగా వదిలేయబడింది", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect_state": "empty", "expect_text": "రాష్ట్రం: ఖాళీ"}, {"label": "పరిధికి బయట: జోడించడానికి 75 నిమిషాలు", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "add"}, "expect_state": "invalid", "expect_text": "59 కంటే ఎక్కువ నిమిషాలు, ఫలితం లేదు"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

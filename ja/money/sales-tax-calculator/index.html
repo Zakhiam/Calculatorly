@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">108.00</div>
-        <div class="result-sentence" id="sentence">支払う合計は108.00です。100.00の価格に、8.00%の消費税8.00を加えたもので、自分の通貨で計算します。</div>
+        <div class="result-sentence" id="sentence">支払う合計は 108.00：価格は 100.00 プラス、消費税 8.00 で 8.00%、自分の通貨で計算します。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,19 +129,19 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：合計108.00のうち消費税8.00">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：消費税 8.00 合計から 108.00">
         <div class="seg-a" style="width:7.41%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">消費税：8.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">税引き前の価格：100.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">消費税： 8.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">税金前の価格： 100.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>税引き前の価格</td><td class="num">100.00</td></tr>
+            <tr><td>税金前の価格</td><td class="num">100.00</td></tr>
             <tr><td>消費税率</td><td class="num">8.00%</td></tr>
             <tr><td>消費税</td><td class="num">8.00</td></tr>
             <tr><td>支払う合計（あなたの結果）</td><td class="num">108.00</td></tr>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> お金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "消費税：100に8%", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "消費税：250に20%", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "税金なし：49.99に0%", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "空の入力：価格の欄が空欄です", "inputs": {"price": "", "rate": "8"}, "expect_state": "空", "expect_text": "州：空欄"}, {"label": "金利が100%を超えています：100に150%", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "金利が100%を超え、結果はありません"}], "fields": ["price", "rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax", "chart": "bar-table", "tests": [{"label": "消費税：100に8%", "inputs": {"price": "100", "rate": "8"}, "expect": "108.00"}, {"label": "消費税：250に20%", "inputs": {"price": "250", "rate": "20"}, "expect": "300.00"}, {"label": "税金なし：49.99に0%", "inputs": {"price": "49.99", "rate": "0"}, "expect": "49.99"}, {"label": "空の入力：価格の欄が空欄です", "inputs": {"price": "", "rate": "8"}, "expect_state": "empty", "expect_text": "州：空欄"}, {"label": "金利が100%を超えています：100に150%", "inputs": {"price": "100", "rate": "150"}, "expect_state": "invalid", "expect_text": "金利が100%を超え、結果はありません"}], "fields": ["price", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -151,7 +151,7 @@
             <tr><td>Thuế tiết kiệm được (kết quả của bạn)</td><td class="num">A$3,200.00</td></tr>
             <tr><td>Lương thực nhận trước</td><td class="num">A$77,480.00</td></tr>
             <tr><td>Lương thực nhận sau</td><td class="num">A$70,680.00</td></tr>
-            <tr><td>Số tiền đóng vào quỹ super (sau thuế quỹ 15%)</td><td class="num">A$8,500.00</td></tr>
+            <tr><td>Số tiền vào super (sau thuế quỹ 15%)</td><td class="num">A$8,500.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Lương và thuế, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-au", "chart": "bar-table", "tests": [{"label": "Lương A$100,000, hy sinh A$10,000", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "Lương A$60,000, hy sinh A$5,000", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "Lương A$45,000, hy sinh A$5,000", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "Nhập trống: khoản hy sinh bị bỏ trống", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "trống", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Giá trị rất lớn: lương A$999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["lương", "hy sinh"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-au", "chart": "bar-table", "tests": [{"label": "Lương A$100,000, hy sinh A$10,000", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "Lương A$60,000, hy sinh A$5,000", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "Lương A$45,000, hy sinh A$5,000", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "Nhập trống: khoản hy sinh bị bỏ trống", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "empty", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Giá trị rất lớn: lương A$999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

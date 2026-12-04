@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">Нужды $2,000.00, желания $1,200.00, сбережения $800.00</div>
-        <div class="result-sentence" id="sentence">50% на нужды, 30% на желания и 20% на сбережения — от $4,000.00 в месяц после налогов.</div>
+        <div class="result-sentence" id="sentence">50% на нужды, 30% на желания и 20% на сбережения, от $4,000.00 в месяц после налога.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -125,7 +125,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ваш результат, нарисованный</h2>
       <p>Эта полоса и таблица нарисованы из введённых вами чисел выше. Измените число, и они изменятся вместе с ним.</p>
-      <div class="bar" role="img" id="bar" aria-label="Полоса показывает нужды как 50% дохода">
+      <div class="bar" role="img" id="bar" aria-label="Полоса показывает нужды — 50% от дохода">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
@@ -137,7 +137,7 @@
         <table>
           <thead><tr><th scope="col">Часть вашей суммы</th><th scope="col" class="num">Значение</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Месячный доход после налогов</td><td class="num">$4,000.00</td></tr>
+            <tr><td>Месячный доход после налога</td><td class="num">$4,000.00</td></tr>
             <tr><td>Нужды (50%)</td><td class="num">$2,000.00</td></tr>
             <tr><td>Желания (30%)</td><td class="num">$1,200.00</td></tr>
             <tr><td>Сбережения (20%)</td><td class="num">$800.00</td></tr>
@@ -222,7 +222,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Деньги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "полоса", "tests": [{"label": "Месячный доход $4,000 после налогов", "inputs": {"income": "4000"}, "expect": "Нужды $2,000.00, желания $1,200.00, сбережения $800.00"}, {"label": "Месячный доход $3,000 после налогов", "inputs": {"income": "3000"}, "expect": "Нужды $1,500.00, желания $900.00, сбережения $600.00"}, {"label": "Нулевой доход: $0 в месяц", "inputs": {"income": "0"}, "expect": "Нужды $0.00, желания $0.00, сбережения $0.00"}, {"label": "Пустой ввод: поле дохода не заполнено", "inputs": {"income": ""}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большой доход: $999,999,999,999 в месяц", "inputs": {"income": "999999999999"}, "expect": "Нужды $499,999,999,999.50, желания $299,999,999,999.70, сбережения $199,999,999,999.80"}], "fields": ["income"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "полоса", "tests": [{"label": "Месячный доход $4,000 после налогов", "inputs": {"income": "4000"}, "expect": "Нужды $2,000.00, желания $1,200.00, сбережения $800.00"}, {"label": "Месячный доход $3,000 после налогов", "inputs": {"income": "3000"}, "expect": "Нужды $1,500.00, желания $900.00, сбережения $600.00"}, {"label": "Нулевой доход: $0 в месяц", "inputs": {"income": "0"}, "expect": "Нужды $0.00, желания $0.00, сбережения $0.00"}, {"label": "Пустой ввод: поле дохода не заполнено", "inputs": {"income": ""}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}, {"label": "Очень большой доход: $999,999,999,999 в месяц", "inputs": {"income": "999999999999"}, "expect": "Нужды $499,999,999,999.50, желания $299,999,999,999.70, сбережения $199,999,999,999.80"}], "fields": ["income"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

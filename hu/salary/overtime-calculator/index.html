@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Ellenőrizve ✓</div>
         <div class="result-label">Eredmény</div>
         <div class="result" id="result">$187.50</div>
-        <div class="result-sentence" id="sentence">Az USA-ban 5.00 túlóra $37.50-os óradíjnál (1.5 × $25.00) $187.50-t fizet.</div>
+        <div class="result-sentence" id="sentence">Az USA-ban, 5.00 túlóra, $37.50 an hour (1.5 × $25.00) fizet $187.50.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Az Ön eredménye, lerajzolva</h2>
       <p>Ez a sáv és táblázat a fent beírt számokból készül. Változtasson meg egy számot, és velük együtt változnak.</p>
-      <div class="bar" role="img" id="bar" aria-label="Sáv: túlórák a ledolgozott órákból">
+      <div class="bar" role="img" id="bar" aria-label="Sáv, amely a túlórákat mutatja a ledolgozott órákhoz képest">
         <div class="seg-a" style="width:11.11%"></div>
         <div class="seg-b"></div>
       </div>
@@ -145,12 +145,12 @@
         <table>
           <thead><tr><th scope="col">Az összeg része</th><th scope="col" class="num">Érték</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Óradíj</td><td class="num">$25.00</td></tr>
-            <tr><td>Túlóra kamatlába</td><td class="num">$37.50 óránként (1.5 × $25.00)</td></tr>
-            <tr><td>Összesen ledolgozott órák</td><td class="num">45.00</td></tr>
+            <tr><td>Órabér</td><td class="num">$25.00</td></tr>
+            <tr><td>Túlóradíj</td><td class="num">$37.50 an hour (1.5 × $25.00)</td></tr>
+            <tr><td>Összes ledolgozott óra</td><td class="num">45.00</td></tr>
             <tr><td>Rendes órák</td><td class="num">40.00</td></tr>
             <tr><td>Túlórák</td><td class="num">5.00</td></tr>
-            <tr><td>Túlórafizetés (az Ön eredménye)</td><td class="num">$187.50</td></tr>
+            <tr><td>Túlórapénz (az Ön eredménye)</td><td class="num">$187.50</td></tr>
           </tbody>
         </table>
       </div>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Terv ehhez az eszközhöz:</strong> csak egy oldal, a Fizetés és Adó központban, a megosztott sablonból építve, könyvtárak és szerver nélkül. A szervert igénylő biztonsági tételek (bejelentkezés, adatbázis, jelszószabályok) N/A — ez egy statikus oldal bejelentkezés és tárolt adatok nélkül.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "bar-table", "tests": [{"label": "USA: óránként $25, 45 óra", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Ausztrália: $25 óránként, 45 óra", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "USA: óránként $20, 40 óra (túlóra nélkül)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Üres bevitel: óradíj üresen maradt", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nagyon nagy érték: óránként $999,999,999,999", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["ország", "rate", "hours"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "bar-table", "tests": [{"label": "USA: óránként $25, 45 óra", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Ausztrália: $25 óránként, 45 óra", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "USA: óránként $20, 40 óra (túlóra nélkül)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Üres bevitel: óradíj üresen maradt", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "empty", "expect_text": "Kérdező üzenet, nincs eredmény, nincs NaN"}, {"label": "Nagyon nagy érték: óránként $999,999,999,999", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["country", "rate", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

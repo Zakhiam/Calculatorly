@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">0.99 m³</div>
-        <div class="result-sentence" id="sentence">Platen trenger 0.99 m³ betong med avfall inkludert, som er 80 sekker à 25 kg og veier 2,376.00 kg.</div>
+        <div class="result-sentence" id="sentence">Platen trenger 0.99 m³ betong med avfall inkludert, som er 80 poser på 25 kg og veier 2,376.00 kg.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,7 +142,7 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Bestillingsvolum: 0.99 m³</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Volum å bestille: 0.99 m³</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Volum uten avfall: 0.90 m³</span></span>
       </div>
       <div class="table-scroll">
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Home and DIY-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "betong", "chart": "bar-bord", "tests": [{"label": "3 m ganger 2 m, 0.15 m dyp, 10 % avfall", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m ganger 1 m, 0.10 m dyp, ingen avfall", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m ganger 4 m, 0.20 m dyp, 5 % avfall", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "Tom inntasting: lengden er tom", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Avfall over 100 %", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "periode", "expect_text": "Avfall må være mellom 0 % og 100 %."}], "fields": ["lengde", "bredde", "dybde", "avfall"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "concrete", "chart": "bar-bord", "tests": [{"label": "3 m ganger 2 m, 0.15 m dyp, 10 % avfall", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m ganger 1 m, 0.10 m dyp, ingen avfall", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m ganger 4 m, 0.20 m dyp, 5 % avfall", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "Tom inntasting: lengden er tom", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}, {"label": "Avfall over 100 %", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "Avfall må være mellom 0 % og 100 %."}], "fields": ["length", "width", "depth", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

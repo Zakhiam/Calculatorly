@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">£7,200.00</div>
-        <div class="result-sentence" id="sentence">12.00 שבועות של שכר בסך £600.00 לשבוע מעניק פיצויי פיטורים סטטוטוריים של £7,200.00.</div>
+        <div class="result-sentence" id="sentence">12.00 שבועות שכר ב-£600.00 בשבוע נותנים תשלום פיטורים חוקי של £7,200.00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,13 +133,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="סרגל המציג את שבועות התשלום מתוך 30 השבועות המקסימלית">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את שבועות השכר מתוך המקסימום של 30 שבועות">
         <div class="seg-a" style="width:40%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">שבועות של שכר: 12.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">כמעט כל אחד יכול לקבל: 30 שבועות</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">שבועות שכר: 12.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">הכי הרבה שמישהו יכול לקבל: 30 שבועות</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -148,9 +148,9 @@
             <tr><td>שנים מתחת לגיל 22 (0.5 שבוע כל אחת)</td><td class="num">0</td></tr>
             <tr><td>שנים בגילאי 22 עד 40 (שבוע 1 כל אחת)</td><td class="num">6</td></tr>
             <tr><td>שנים בגיל 41 ומעלה (1.5 שבועות כל אחת)</td><td class="num">4</td></tr>
-            <tr><td>סך שבועות של שכר</td><td class="num">12.00</td></tr>
+            <tr><td>סך שבועות שכר</td><td class="num">12.00</td></tr>
             <tr><td>שכר שבועי בשימוש (מוגבל ל-£751.00)</td><td class="num">£600.00</td></tr>
-            <tr><td>פיצויי פיטורים סטטוטוריים (התוצאה שלך)</td><td class="num">£7,200.00</td></tr>
+            <tr><td>תשלום פיטורים חוקי (התוצאה שלכם)</td><td class="num">£7,200.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז השכר והמס, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "פיצויי פיטורים", "chart": "בר-שולחן", "tests": [{"label": "גיל 45, 10 שנים, £600 לשבוע", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "גיל 30, 8 שנים, £800 לשבוע (מוגבל ל-£751)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "גיל 20, 2 שנים, £400 לשבוע", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "קלט ריק: שנים נותרו ריקות", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "ריק", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "פחות מ-2 שנים של שירות", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "לנוע", "expect_text": "פיצויי פיטורים על פי חוק מצריכים לפחות 2 שנות שירות מלאות."}], "fields": ["גיל", "שנים", "weekly_pay"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "redundancy-pay", "chart": "בר-שולחן", "tests": [{"label": "גיל 45, 10 שנים, £600 לשבוע", "inputs": {"age": "45", "years": "10", "weekly_pay": "600"}, "expect": "£7,200.00"}, {"label": "גיל 30, 8 שנים, £800 לשבוע (מוגבל ל-£751)", "inputs": {"age": "30", "years": "8", "weekly_pay": "800"}, "expect": "£6,008.00"}, {"label": "גיל 20, 2 שנים, £400 לשבוע", "inputs": {"age": "20", "years": "2", "weekly_pay": "400"}, "expect": "£400.00"}, {"label": "קלט ריק: שנים נותרו ריקות", "inputs": {"age": "45", "years": "", "weekly_pay": "600"}, "expect_state": "empty", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "פחות מ-2 שנים של שירות", "inputs": {"age": "45", "years": "1", "weekly_pay": "600"}, "expect_state": "range", "expect_text": "פיצויי פיטורים על פי חוק מצריכים לפחות 2 שנות שירות מלאות."}], "fields": ["age", "years", "weekly_pay"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -84,8 +84,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
-        <div class="result" id="result">Behov $2,000.00, Önskemål $1,200.00, Sparande $800.00</div>
-        <div class="result-sentence" id="sentence">50 % till nödvändigheter, 30 % till önskemål och 20 % till sparande, av $4,000.00 i månaden efter skatt.</div>
+        <div class="result" id="result">Behov $2,000.00, Önskemål $1,200.00, Besparingar $800.00</div>
+        <div class="result-sentence" id="sentence">50 % för behov, 30 % för önskemål och 20 % för sparande, från $4,000.00 i månaden efter skatt.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -125,13 +125,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ditt resultat, ritat</h2>
       <p>Den här stapeln och tabellen ritas från talen du skrev in ovan. Ändra ett tal så ändras de med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Stapel som visar nödvändigheter vid 50 % av inkomsten">
+      <div class="bar" role="img" id="bar" aria-label="Stapel som visar behov vid 50 % av inkomsten">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Behov (50 %): $2,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Önskemål (30 %) och sparande (20 %): $2,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Önskemål (30 %) och besparingar (20 %): $2,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -140,7 +140,7 @@
             <tr><td>Månadsinkomst efter skatt</td><td class="num">$4,000.00</td></tr>
             <tr><td>Behov (50 %)</td><td class="num">$2,000.00</td></tr>
             <tr><td>Önskemål (30 %)</td><td class="num">$1,200.00</td></tr>
-            <tr><td>Sparande (20 %)</td><td class="num">$800.00</td></tr>
+            <tr><td>Besparingar (20 %)</td><td class="num">$800.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -222,7 +222,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i pengahubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "stapel", "tests": [{"label": "Månadsinkomst $4,000 efter skatt", "inputs": {"income": "4000"}, "expect": "Behov $2,000.00, Önskemål $1,200.00, Sparande $800.00"}, {"label": "Månadsinkomst $3,000 efter skatt", "inputs": {"income": "3000"}, "expect": "Behov $1,500.00, Önskemål $900.00, Sparande $600.00"}, {"label": "Noll inkomst: $0 i månaden", "inputs": {"income": "0"}, "expect": "Behov $0.00, Önskemål $0.00, Sparande $0.00"}, {"label": "Tom inmatning: inkomstrutan lämnas tom", "inputs": {"income": ""}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stor inkomst: $999,999,999,999 i månaden", "inputs": {"income": "999999999999"}, "expect": "Behov $499,999,999,999.50, Önskemål $299,999,999,999.70, Sparande $199,999,999,999.80"}], "fields": ["inkomst"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "stapel", "tests": [{"label": "Månadsinkomst $4,000 efter skatt", "inputs": {"income": "4000"}, "expect": "Behov $2,000.00, Önskemål $1,200.00, Besparingar $800.00"}, {"label": "Månadsinkomst $3,000 efter skatt", "inputs": {"income": "3000"}, "expect": "Behov $1,500.00, Önskemål $900.00, Besparingar $600.00"}, {"label": "Noll inkomst: $0 i månaden", "inputs": {"income": "0"}, "expect": "Behov $0.00, Önskemål $0.00, Besparingar $0.00"}, {"label": "Tom inmatning: inkomstrutan lämnas tom", "inputs": {"income": ""}, "expect_state": "empty", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Mycket stor inkomst: $999,999,999,999 i månaden", "inputs": {"income": "999999999999"}, "expect": "Behov $499,999,999,999.50, Önskemål $299,999,999,999.70, Besparingar $199,999,999,999.80"}], "fields": ["income"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

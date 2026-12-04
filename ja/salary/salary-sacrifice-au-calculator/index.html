@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">A$3,200.00</div>
-        <div class="result-sentence" id="sentence">A$10,000.00を犠牲にすると、A$3,200.00の税金が節約できます。手取りはA$70,680.00に下がり、A$8,500.00がスーパーに入ります。</div>
+        <div class="result-sentence" id="sentence">犠牲にする A$10,000.00 節約できます A$3,200.00 の税金。手取りは A$70,680.00 と A$8,500.00 スーパーに入ります。</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,24 +134,24 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：犠牲にした金額のうち節約できた税金">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：犠牲にした金額に対する節約される税金">
         <div class="seg-a" style="width:32%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">節約した税金：A$3,200.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">犠牲にした金額：A$10,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">節約される税金： A$3,200.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">犠牲にした額： A$10,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>給与全体に対する税金</td><td class="num">A$22,520.00</td></tr>
+            <tr><td>給与全体の税金</td><td class="num">A$22,520.00</td></tr>
             <tr><td>犠牲後の税金</td><td class="num">A$19,320.00</td></tr>
-            <tr><td>節約した税金（あなたの結果）</td><td class="num">A$3,200.00</td></tr>
-            <tr><td>手取りの前</td><td class="num">A$77,480.00</td></tr>
-            <tr><td>手取りの後</td><td class="num">A$70,680.00</td></tr>
-            <tr><td>スーパーへの拠出額（15%の基金税引き後）</td><td class="num">A$8,500.00</td></tr>
+            <tr><td>節約される税金（あなたの結果）</td><td class="num">A$3,200.00</td></tr>
+            <tr><td>前の手取り</td><td class="num">A$77,480.00</td></tr>
+            <tr><td>後の手取り</td><td class="num">A$70,680.00</td></tr>
+            <tr><td>スーパーに入れる金額（15%の基金税の後）</td><td class="num">A$8,500.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> 給与と税金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-au", "chart": "bar-table", "tests": [{"label": "A$100,000の給与、A$10,000を犠牲に", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "A$60,000の給与、A$5,000を犠牲に", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "A$45,000の給与、A$5,000を犠牲に", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "空の入力：犠牲にした金額が空欄です", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "空", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きな値：A$999,999,999,999の給与", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-au", "chart": "bar-table", "tests": [{"label": "A$100,000の給与、A$10,000を犠牲に", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "A$60,000の給与、A$5,000を犠牲に", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "A$45,000の給与、A$5,000を犠牲に", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "空の入力：犠牲にした金額が空欄です", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "empty", "expect_text": "プロンプトメッセージ、結果なし、NaNなし"}, {"label": "非常に大きな値：A$999,999,999,999の給与", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

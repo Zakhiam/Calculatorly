@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Đã kiểm tra ✓</div>
         <div class="result-label">Kết quả</div>
         <div class="result" id="result">0.99 m³</div>
-        <div class="result-sentence" id="sentence">Tấm cần 0.99 m³ bê tông bao gồm hao phí, tức là 80 bao 25 kg và nặng 2,376.00 kg.</div>
+        <div class="result-sentence" id="sentence">Tấm sàn cần 0.99 m³ bê tông bao gồm hao phí, tức là 80 bao 25 kg và nặng 2,376.00 kg.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -143,16 +143,16 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Thể tích cần đặt: 0.99 m³</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Thể tích không hao phí: 0.90 m³</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Thể tích không tính hao phí: 0.90 m³</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Phần của phép tính của bạn</th><th scope="col" class="num">Giá trị</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Thể tích không hao phí</td><td class="num">0.90 m³</td></tr>
+            <tr><td>Thể tích không tính hao phí</td><td class="num">0.90 m³</td></tr>
             <tr><td>Thể tích có hao phí (kết quả của bạn)</td><td class="num">0.99 m³</td></tr>
-            <tr><td>Cần dùng bao 25 kg</td><td class="num">80</td></tr>
-            <tr><td>Cân nặng của bê tông</td><td class="num">2,376.00 kg</td></tr>
+            <tr><td>Bao 25 kg cần</td><td class="num">80</td></tr>
+            <tr><td>Khối lượng bê tông</td><td class="num">2,376.00 kg</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Kế hoạch cho công cụ này:</strong> chỉ một trang, trong trung tâm Nhà ở và DIY, xây dựng từ mẫu dùng chung không có thư viện và không có máy chủ. Các mục bảo mật cần máy chủ (đăng nhập, cơ sở dữ liệu, quy tắc mật khẩu) là N/A — đây là trang tĩnh không có đăng nhập và không có dữ liệu lưu trữ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "bê tông", "chart": "bar-table", "tests": [{"label": "3 m x 2 m, sâu 0.15 m, hao hụt 10%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m x 1 m, sâu 0.10 m, không hao hụt", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m x 4 m, sâu 0.20 m, hao hụt 5%", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "Nhập trống: chiều dài bị bỏ trống", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "trống", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Hao phí trên 100%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "khoảng", "expect_text": "Hao phí phải nằm giữa 0% và 100%."}], "fields": ["chiều dài", "chiều rộng", "chiều sâu", "hao phí"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "concrete", "chart": "bar-table", "tests": [{"label": "3 m x 2 m, sâu 0.15 m, hao hụt 10%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "10"}, "expect": "0.99 m³"}, {"label": "1 m x 1 m, sâu 0.10 m, không hao hụt", "inputs": {"length": "1", "width": "1", "depth": "0.1", "waste": "0"}, "expect": "0.10 m³"}, {"label": "5 m x 4 m, sâu 0.20 m, hao hụt 5%", "inputs": {"length": "5", "width": "4", "depth": "0.2", "waste": "5"}, "expect": "4.20 m³"}, {"label": "Nhập trống: chiều dài bị bỏ trống", "inputs": {"length": "", "width": "2", "depth": "0.15", "waste": "10"}, "expect_state": "empty", "expect_text": "Thông báo nhắc, không có kết quả, không có NaN"}, {"label": "Hao phí trên 100%", "inputs": {"length": "3", "width": "2", "depth": "0.15", "waste": "150"}, "expect_state": "range", "expect_text": "Hao phí phải nằm giữa 0% và 100%."}], "fields": ["length", "width", "depth", "waste"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

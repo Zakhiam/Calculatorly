@@ -128,8 +128,8 @@ fixedTotal: fPay * months, varTotal: vPay * months };
 },
 format: function (r) {
 if (Math.abs(r.fixedTotal - r.varTotal) < 0.005) return "రెండు లోన్‌లకు ఒకే ఖర్చు: $" + fmtNum(r.fixedTotal, 2) + " మొత్తం.";
-if (r.fixedTotal < r.varTotal) return "Fixed $ చౌక" + fmtNum(r.varTotal - r.fixedTotal, 2);
-return "Variable $ చౌక" + fmtNum(r.fixedTotal - r.varTotal, 2);
+if (r.fixedTotal < r.varTotal) return "స్థిరమైనది $" + fmtNum(r.varTotal - r.fixedTotal, 2) + " చౌకైనది";
+return "Variable $" + fmtNum(r.fixedTotal - r.varTotal, 2) + " చౌక";
 },
 render: function (ctx, r) {
 var cheaper = Math.min(r.fixedTotal, r.varTotal);
@@ -233,8 +233,8 @@ return { state: "ok", aTotal: at, bTotal: bt, a: v, b: v };
 },
 format: function (r) {
 if (Math.abs(r.aTotal - r.bTotal) < 0.005) return "రెండు ఆఫర్‌లు సమానం: $" + fmtNum(r.aTotal, 2) + " ప్రతిదానికి.";
-if (r.aTotal > r.bTotal) return "ఆఫర్ A $ మంచిది" + fmtNum(r.aTotal - r.bTotal, 2);
-return "ఆఫర్ B $ మంచిది" + fmtNum(r.bTotal - r.aTotal, 2);
+if (r.aTotal > r.bTotal) return "ఆఫర్ A $" + fmtNum(r.aTotal - r.bTotal, 2) + " మంచిది";
+return "ఆఫర్ B $" + fmtNum(r.bTotal - r.aTotal, 2) + " మంచిది";
 },
 render: function (ctx, r) {
 var better = Math.max(r.aTotal, r.bTotal);
@@ -577,7 +577,7 @@ var uk = s - ukTax(s) - ukNI(s);
 var us = s - usTax(s) - usFica(s).total;
 var au = s - auTax(s) - auLevy(s);
 var ca = s - caTax(s) - caCpp(s).total - caEi(s);
-var rows = [["UK", "£", uk], ["USA", "$", us], ["Australia", "A$", au], ["Canada", "C$", ca]];
+var rows = [["UK", "£", uk], ["USA", "$", us], ["Australia", "A$", au], ["కెనడా", "C$", ca]];
 var best = rows[0];
 for (var i = 1; i < rows.length; i++) if (rows[i][2] > best[2]) best = rows[i];
 return { state: "ok", salary: s, uk: uk, us: us, au: au, ca: ca, best: best };
@@ -717,8 +717,8 @@ loanSaved: loanSaved, savInt: savInt };
 },
 format: function (r) {
 if (Math.abs(r.loanSaved - r.savInt) < 0.005) return "రెండు ఎంపికలు సమానం: $" + fmtNum(r.loanSaved, 2) + " ఏ విధంగానైనా పొందారు.";
-if (r.loanSaved > r.savInt) return "రుణం చెల్లించడం $తో గెలుస్తుంది" + fmtNum(r.loanSaved - r.savInt, 2);
-return "పొదుపు $తో గెలుస్తుంది" + fmtNum(r.savInt - r.loanSaved, 2);
+if (r.loanSaved > r.savInt) return "రుణం చెల్లించడం $" + fmtNum(r.loanSaved - r.savInt, 2) + "తో గెలుస్తుంది";
+return "పొదుపు $" + fmtNum(r.savInt - r.loanSaved, 2) + "తో గెలుస్తుంది";
 },
 render: function (ctx, r) {
 var winner = Math.max(r.loanSaved, r.savInt);
@@ -794,7 +794,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: this.format(r),
-sentenceText: " మేల్కోవడానికి" + r.wake + " 90 నిమిషాల 5 నిద్ర చక్రాల తర్వాత, నిద్రపోండి " + r.bed[5] + ". 6 చక్రాలకు నిద్రపోండి " + r.bed[6] + ", 4 చక్రాలకు వద్ద " + r.bed[4] + "."
+sentenceText: "మేల్కోవడానికి" + r.wake + " 90 నిమిషాల 5 నిద్ర చక్రాల తర్వాత, నిద్రపోండి " + r.bed[5] + ". 6 చక్రాలకు నిద్రపోండి " + r.bed[6] + ", 4 చక్రాలకు వద్ద " + r.bed[4] + "."
 });
 renderBar(ctx.bar, 7.5 / 9 * 100);
 ctx.legendA.textContent = "ఉత్తమ నిద్రవేళ (5 చక్రాలు, 7.5 గంటలు): " + r.bed[5];
@@ -990,3 +990,103 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+
+
+/* Localised date names for the v3 engines in this file: the shared
+   fmtDate()/fmtDateLong() use English month names, while this language writes
+   dates with its own month names (same convention as the v2 conception block).
+   The engines below keep their logic unchanged and resolve fmtDate/fmtDateLong
+   to these localised versions inside this block only. */
+(function () {
+  var MONTH_NAMES_L = ["జనవరి", "ఫిబ్రవరి", "మార్చి", "ఏప్రిల్", "మే", "జూన్", "జూలై", "ఆగస్టు", "సెప్టెంబర్", "అక్టోబర్", "నవంబర్", "డిసెంబర్"];
+  function fmtDate(d) { return d.getUTCDate() + " " + MONTH_NAMES_L[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
+  function fmtDateLong(d) { return d.getUTCDate() + " " + MONTH_NAMES_L[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
+
+    ENGINES["dog-age"] = {
+      compute: function (v) {
+        var size = v.size || "medium";
+        if (size !== "small" && size !== "large") size = "medium";
+        var g = readNums(v, [
+          { id: "age", label: "కుక్క వయస్సు (సంవత్సరాలు)", min: 0, allowZero: false, max: 30 }
+        ], "మీ కుక్క వయస్సును సంవత్సరాలలో టైప్ చేయండి, మానవ-సంవత్సరాల సమానం ఇక్కడ కనిపిస్తుంది — బటన్ నొక్కాల్సిన అవసరం లేదు.");
+        if (!g.ok) return g;
+        var age = g.values.age;
+        function tableFor(sz) {
+          if (age <= 1) return 15 * age;
+          if (age <= 2) return 15 + 9 * (age - 1);
+          var rate = sz === "small" ? 4 : sz === "large" ? 6 : 5;
+          return 24 + rate * (age - 2);
+        }
+        var log = age >= 1 ? 16 * Math.log(age) + 31 : null;
+        var table = tableFor(size);
+        return { state: "ok", value: age >= 1 ? log : table, age: age, size: size, log: log, table: table,
+                 small: tableFor("small"), medium: tableFor("medium"), large: tableFor("large"), myth: age * 7 };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var sentence = r.log !== null
+          ? "లాగరిథమిక్ ఫార్ములా ద్వారా ఒక " + fmtSci(r.age) + "-సంవత్సరాల కుక్క సుమారు " + fmtNum(r.log, 0) + " మానవ సంవత్సరాలలో. పరిమాణ పట్టిక ఇస్తుంది " + fmtNum(r.table, 0) + " కోసం " + r.size + " కుక్క. పాత “7తో గుణించు” నియమం చెబుతుంది " + fmtNum(r.myth, 0) + " — ఇది అపోహ, ఎందుకంటే కుక్కలు వాటి మొదటి రెండు సంవత్సరాలను వేగంగా దాటి ఆపై చాలా నెమ్మదిగా వయస్సు పెరుగుతాయి."
+          : "కుక్కపిల్ల " + fmtSci(r.age) + " సంవత్సరాలు సుమారు " + fmtNum(r.table, 0) + " పరిమాణ పట్టికపై మానవ సంవత్సరాలలో (కుక్క జీవితంలో మొదటి సంవత్సరం సుమారు 15 మానవ సంవత్సరాలు). లాగరిథమిక్ ఫార్ములా 1 సంవత్సరం నుండి మాత్రమే వర్తిస్తుంది. పాత “7తో గుణించు” నియమం చెబుతుంది " + fmtNum(r.myth, 0) + " — ఇది అపోహ, ఎందుకంటే కుక్కలు ప్రారంభంలో దానికంటే చాలా వేగంగా పరిపక్వం చెందుతాయి.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0) + " మానవ సంవత్సరాలు",
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value)));
+        ctx.legendA.textContent = "మానవ సంవత్సరాలు: " + fmtNum(r.value, 0);
+        ctx.legendB.textContent = "కుక్క సంవత్సరాలు: " + fmtSci(r.age);
+        ctx.bar.setAttribute("aria-label", "బార్ చూపుతుంది " + fmtNum(r.value, 0) + " 100 స్కేల్‌పై మానవ సంవత్సరాలు");
+        var rows = [
+          ["కుక్క వయస్సు", fmtSci(r.age) + pluralWord(r.age, " సంవత్సరం", " సంవత్సరాలు")],
+          ["మానవ సంవత్సరాలు, లాగరిథమిక్ ఫార్ములా (మీ ఫలితం)", r.log !== null ? fmtNum(r.log, 0) : "1 సంవత్సరం నుండి వర్తిస్తుంది"],
+          ["మానవ సంవత్సరాలు, పరిమాణ పట్టిక — చిన్న కుక్క", fmtNum(r.small, 0)],
+          ["మానవ సంవత్సరాలు, పరిమాణ పట్టిక — మధ్యస్థ కుక్క", fmtNum(r.medium, 0)],
+          ["మానవ సంవత్సరాలు, పరిమాణ పట్టిక — పెద్ద కుక్క", fmtNum(r.large, 0)],
+          ["పాత 7-సంవత్సరాల నియమం (అపోహ)", fmtNum(r.myth, 0)]
+        ];
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["moon-phase"] = {
+      compute: function (v) {
+        var raw = v.date == null ? "" : String(v.date).trim();
+        if (raw === "") return { state: "empty", message: "పైన తేదీని ఎంచుకోండి, ఆ రాత్రికి చంద్ర దశ ఇక్కడ కనిపిస్తుంది — బటన్ నొక్కాల్సిన అవసరం లేదు." };
+        var date = parseDate(raw);
+        if (!date) return { state: "invalid", message: "ఆ తేదీని చదవలేకపోయారు. దయచేసి తేదీని మళ్లీ ఎంచుకోండి." };
+        var SYN = 29.530588853;
+        var epoch = Date.UTC(2000, 0, 6, 18, 14);
+        var days = (date.getTime() - epoch) / 86400000;
+        var age = ((days % SYN) + SYN) % SYN;
+        var illum = (1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100;
+        var names = ["అమావాస్య", "పెరుగుతున్న చంద్రవంక", "మొదటి పావు", "పెరుగుతున్న గిబ్బస్", "పౌర్ణమి", "తగ్గుతున్న గిబ్బస్", "చివరి పావు", "తగ్గుతున్న చంద్రవంక"];
+        var idx = Math.floor(((age + SYN / 16) % SYN) / (SYN / 8));
+        var toNew = SYN - age;
+        var toFull = ((SYN / 2 - age) % SYN + SYN) % SYN;
+        return { state: "ok", value: names[idx], name: names[idx], age: age, illum: illum, date: date,
+                 nextNew: addDays(date, Math.round(toNew)), nextFull: addDays(date, Math.round(toFull)),
+                 toNew: toNew, toFull: toFull };
+      },
+      format: function (r) { return r.name; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.name,
+          sentenceText: "" + fmtDateLong(r.date) + " చంద్రుడు ఒక " + r.name + ", " + fmtNum(r.age, 1) + " రోజులు దాని 29.53-రోజుల చక్రంలో మరియు " + fmtNum(r.illum, 0) + "% వెలిగింది. తదుపరి అమావాస్య " + fmtDateLong(r.nextNew) + " మరియు తదుపరి పౌర్ణమి " + fmtDateLong(r.nextFull) + "."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.illum)));
+        ctx.legendA.textContent = "సూర్యుడిచే వెలిగించబడింది: " + fmtNum(r.illum, 0) + "%";
+        ctx.legendB.textContent = "చంద్రుడి వయస్సు: " + fmtNum(r.age, 1) + " రోజులు";
+        ctx.bar.setAttribute("aria-label", "బార్ చూపుతుంది " + fmtNum(r.illum, 0) + " శాతం చంద్రుడు వెలిగించబడింది");
+        renderTable(ctx.breakBody, [
+          ["చంద్ర దశ (మీ ఫలితం)", r.name],
+          ["ప్రకాశం", fmtNum(r.illum, 1) + "%"],
+          ["చంద్రుడి వయస్సు", fmtNum(r.age, 1) + " రోజులు"],
+          ["తదుపరి అమావాస్య", fmtDateLong(r.nextNew)],
+          ["తదుపరి పౌర్ణమి", fmtDateLong(r.nextFull)],
+          ["తనిఖీ చేసిన తేదీ", fmtDateLong(r.date)]
+        ]);
+      }
+    };
+
+})();

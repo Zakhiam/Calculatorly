@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">261,128.76</div>
-        <div class="result-sentence" id="sentence">Ваши сбережения могут стоить 261,128.76 через 30 лет, если они растут на 6.00% в год, а вы откладываете 200.00 в месяц, в вашей валюте. Ставка роста — это ваше собственное предположение, а не обещание.</div>
+        <div class="result-sentence" id="sentence">Ваши сбережения могут стоить 261,128.76 в 30 years если они растут на 6.00 % в год, и вы экономите 200.00 в месяц, в вашей собственной валюте. Ставка роста — это ваше собственное предположение, а не обещание.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,13 +137,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ваш результат, нарисованный</h2>
       <p>Эта полоса и таблица нарисованы из введённых вами чисел выше. Измените число, и они изменятся вместе с ним.</p>
-      <div class="bar" role="img" id="bar" aria-label="Полоса показывает рост 179,128.76 из прогнозируемого капитала 261,128.76">
+      <div class="bar" role="img" id="bar" aria-label="Полоса показывает рост 179,128.76 из прогнозируемой суммы 261,128.76">
         <div class="seg-a" style="width:68.6%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Рост: 179,128.76</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Что вы вносите: 82,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Сколько вы платите: 82,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -152,8 +152,8 @@
             <tr><td>Текущие сбережения</td><td class="num">10,000.00</td></tr>
             <tr><td>Ежемесячное сбережение</td><td class="num">200.00</td></tr>
             <tr><td>Всего, что вы вносите</td><td class="num">82,000.00</td></tr>
-            <tr><td>Рост при 6.00% в год</td><td class="num">179,128.76</td></tr>
-            <tr><td>Прогнозируемое накопление (ваш результат)</td><td class="num">261,128.76</td></tr>
+            <tr><td>Рост на 6.00 % в год</td><td class="num">179,128.76</td></tr>
+            <tr><td>Прогнозируемая сумма (ваш результат)</td><td class="num">261,128.76</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Деньги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "retirement", "chart": "bar-table", "tests": [{"label": "10,000 сейчас плюс 200 в месяц под 6% на 30 лет", "inputs": {"current": "10000", "monthly": "200", "rate": "6", "years": "30"}, "expect": "261,128.76"}, {"label": "Без текущих сбережений: 100 в месяц под 5% на 20 лет", "inputs": {"current": "0", "monthly": "100", "rate": "5", "years": "20"}, "expect": "41,103.37"}, {"label": "Без ежемесячного сбережения: 50,000 под 4% на 10 лет", "inputs": {"current": "50000", "monthly": "0", "rate": "4", "years": "10"}, "expect": "74,541.63"}, {"label": "Пустой ввод: поле текущих сбережений не заполнено", "inputs": {"current": "", "monthly": "200", "rate": "6", "years": "30"}, "expect_state": "пусто", "expect_text": "Штат: пусто"}, {"label": "Очень большая сумма: 999,999,999,999 сейчас под 6% на 30 лет", "inputs": {"current": "999999999999", "monthly": "0", "rate": "6", "years": "30"}, "expect": "6,022,575,212,256.96"}], "fields": ["current", "monthly", "rate", "years"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "retirement", "chart": "bar-table", "tests": [{"label": "10,000 сейчас плюс 200 в месяц под 6% на 30 лет", "inputs": {"current": "10000", "monthly": "200", "rate": "6", "years": "30"}, "expect": "261,128.76"}, {"label": "Без текущих сбережений: 100 в месяц под 5% на 20 лет", "inputs": {"current": "0", "monthly": "100", "rate": "5", "years": "20"}, "expect": "41,103.37"}, {"label": "Без ежемесячного сбережения: 50,000 под 4% на 10 лет", "inputs": {"current": "50000", "monthly": "0", "rate": "4", "years": "10"}, "expect": "74,541.63"}, {"label": "Пустой ввод: поле текущих сбережений не заполнено", "inputs": {"current": "", "monthly": "200", "rate": "6", "years": "30"}, "expect_state": "empty", "expect_text": "Штат: пусто"}, {"label": "Очень большая сумма: 999,999,999,999 сейчас под 6% на 30 лет", "inputs": {"current": "999999999999", "monthly": "0", "rate": "6", "years": "30"}, "expect": "6,022,575,212,256.96"}], "fields": ["current", "monthly", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">1,647.01</div>
-        <div class="result-sentence" id="sentence">1,000.00 vokser til 1,647.01 på 10 år til 5.00 % om året, med rentetilskrivning 12 gange om året, i din egen valuta.</div>
+        <div class="result-sentence" id="sentence">1,000.00 vokser til 1,647.01 i 10 år til 5.00% om året, med rentetilskrivning 12 gange om året, i din egen valuta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -152,7 +152,7 @@
             <tr><td>Startbeløb</td><td class="num">1,000.00</td></tr>
             <tr><td>Optjente renter</td><td class="num">647.01</td></tr>
             <tr><td>Fremtidsværdi (dit resultat)</td><td class="num">1,647.01</td></tr>
-            <tr><td>Effektiv årlig rente</td><td class="num">5.12%</td></tr>
+            <tr><td>Effektiv årlig sats</td><td class="num">5.12%</td></tr>
           </tbody>
         </table>
       </div>
@@ -194,6 +194,9 @@
         <li><a href="/da/money/simple-interest-calculator/">Simpel-rente-beregner<span class="d">Regn simpel rente ud på en sum over tid.</span><span class="u mono">calculatorly.online/money/simple-interest-calculator/</span></a></li>
         <li><a href="/da/money/savings-goal-calculator/">Opsparingsmålsberegner<span class="d">Regn ud, hvor meget du skal spare hver måned for at nå et mål.</span><span class="u mono">calculatorly.online/money/savings-goal-calculator/</span></a></li>
         <li><a href="/da/money/retirement-calculator/">Pensionsberegner<span class="d">Regn ud, hvor meget dine pensionsopsparinger kan være værd.</span><span class="u mono">calculatorly.online/money/retirement-calculator/</span></a></li>
+<li><a href="/da/money/iul-compound-interest-calculator/">IUL Renters Rente-beregner<span class="d">Illustrer indekskreditering med et loft, et gulv og en deltagelsesgrad.</span><span class="u mono">calculatorly.online/money/iul-compound-interest-calculator/</span></a></li>
+        <li><a href="/da/money/reverse-compound-interest-calculator/">Omvendt Renters Rente-beregner<span class="d">Løs for startbeløbet, satsen eller tiden, et mål har brug for.</span><span class="u mono">calculatorly.online/money/reverse-compound-interest-calculator/</span></a></li>
+        <li><a href="/da/money/compound-interest-with-withdrawals-calculator/">Renters Rente-beregner med Udtag<span class="d">Vækst, mens du tager penge ud hver periode.</span><span class="u mono">calculatorly.online/money/compound-interest-with-withdrawals-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -234,7 +237,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Penge-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-table", "tests": [{"label": "1,000 til 5 % i 10 år, månedlig rentetilskrivning", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "5,000 til 4 % i 20 år, rentetilskrivning én gang om året", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Nul rente: 2,000 til 0% i 5 år forbliver 2,000", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Tomt input: feltet for startbeløb efterladt tomt", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "tom", "expect_text": "Stat: tom"}, {"label": "Meget stor værdi: 999,999,999,999 ved 5% i 10 år, månedligt", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["hovedstol", "sats", "år", "gange"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "compound-interest", "chart": "bar-table", "tests": [{"label": "1,000 til 5 % i 10 år, månedlig rentetilskrivning", "inputs": {"principal": "1000", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647.01"}, {"label": "5,000 til 4 % i 20 år, rentetilskrivning én gang om året", "inputs": {"principal": "5000", "rate": "4", "years": "20", "times": "1"}, "expect": "10,955.62"}, {"label": "Nul rente: 2,000 til 0% i 5 år forbliver 2,000", "inputs": {"principal": "2000", "rate": "0", "years": "5", "times": "12"}, "expect": "2,000.00"}, {"label": "Tomt input: feltet for startbeløb efterladt tomt", "inputs": {"principal": "", "rate": "5", "years": "10", "times": "12"}, "expect_state": "empty", "expect_text": "Stat: tom"}, {"label": "Meget stor værdi: 999,999,999,999 ved 5% i 10 år, månedligt", "inputs": {"principal": "999999999999", "rate": "5", "years": "10", "times": "12"}, "expect": "1,647,009,497,688.63"}], "fields": ["principal", "rate", "years", "times"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

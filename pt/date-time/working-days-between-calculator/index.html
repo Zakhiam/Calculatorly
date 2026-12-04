@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Verificado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">4 dias úteis</div>
-        <div class="result-sentence" id="sentence">De 2 de novembro de 2026 a 6 de novembro de 2026 há 5 dias úteis, e com 1 feriado retirado há 4 dias de trabalho.</div>
+        <div class="result-sentence" id="sentence">De 2 November 2026 para 6 November 2026 há 5 dias úteis, e com 1 feriado retirados, restam 4 dias úteis.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,25 +133,25 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>O seu resultado, desenhado</h2>
       <p>Esta barra e tabela são desenhadas a partir dos números que introduziu acima. Mude um número e elas mudam com ele.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra a mostrar os dias de trabalho dos dias úteis">
+      <div class="bar" role="img" id="bar" aria-label="Barra a mostrar os dias úteis dos dias de trabalho">
         <div class="seg-a" style="width:80%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Dias de trabalho: 4</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Dias úteis: 4</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Dias úteis antes dos feriados: 5</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte da sua conta</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Data de início</td><td class="num">2 de novembro de 2026</td></tr>
-            <tr><td>Data de fim</td><td class="num">6 de novembro de 2026</td></tr>
+            <tr><td>Data de início</td><td class="num">2 November 2026</td></tr>
+            <tr><td>Data de fim</td><td class="num">6 November 2026</td></tr>
             <tr><td>Dias totais (ambas as extremidades contadas)</td><td class="num">5</td></tr>
             <tr><td>Dias de fim de semana</td><td class="num">0</td></tr>
             <tr><td>Dias úteis</td><td class="num">5</td></tr>
-            <tr><td>Feriados públicos</td><td class="num">1</td></tr>
-            <tr><td>Dias de trabalho (o seu resultado)</td><td class="num">4</td></tr>
+            <tr><td>Feriados</td><td class="num">1</td></tr>
+            <tr><td>Dias úteis (o seu resultado)</td><td class="num">4</td></tr>
           </tbody>
         </table>
       </div>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para esta ferramenta:</strong> apenas uma página, no centro de Data e Hora, construída a partir do modelo partilhado sem bibliotecas e sem servidor. Os itens de segurança que precisam de um servidor (início de sessão, base de dados, regras de palavras-passe) são N/A — esta é uma página estática sem início de sessão e sem dados guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "working-days-between", "chart": "bar-table", "tests": [{"label": "2 a 6 de novembro de 2026, 1 feriado", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "1"}, "expect": "4 dias úteis"}, {"label": "2 a 6 de novembro de 2026, sem feriados", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "0"}, "expect": "5 dias úteis"}, {"label": "Sábado 7 a domingo 8 de novembro de 2026, sem feriados", "inputs": {"start": "2026-11-07", "end": "2026-11-08", "holidays": "0"}, "expect": "0 dias úteis"}, {"label": "Entrada vazia: data de fim deixada em branco", "inputs": {"start": "2026-11-02", "end": "", "holidays": "1"}, "expect_state": "vazio", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Mais feriados do que dias úteis", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "9"}, "expect_state": "range", "expect_text": "Os feriados não podem ser mais do que os dias úteis no intervalo."}], "fields": ["start", "fim", "feriados"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "working-days-between", "chart": "bar-table", "tests": [{"label": "2 a 6 de novembro de 2026, 1 feriado", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "1"}, "expect": "4 dias úteis"}, {"label": "2 a 6 de novembro de 2026, sem feriados", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "0"}, "expect": "5 dias úteis"}, {"label": "Sábado 7 a domingo 8 de novembro de 2026, sem feriados", "inputs": {"start": "2026-11-07", "end": "2026-11-08", "holidays": "0"}, "expect": "0 dias úteis"}, {"label": "Entrada vazia: data de fim deixada em branco", "inputs": {"start": "2026-11-02", "end": "", "holidays": "1"}, "expect_state": "empty", "expect_text": "Mensagem de aviso, sem resultado, sem NaN"}, {"label": "Mais feriados do que dias úteis", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "9"}, "expect_state": "range", "expect_text": "Os feriados não podem ser mais do que os dias úteis no intervalo."}], "fields": ["start", "end", "holidays"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

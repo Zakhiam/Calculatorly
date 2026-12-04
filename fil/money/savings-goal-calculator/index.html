@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">150.83</div>
-        <div class="result-sentence" id="sentence">Mag-ipon ng 150.83 bawat buwan sa loob ng 60 buwan para maabot ang 10,000.00 sa loob ng 5 taon sa 4.00% kada taon, sa sarili mong currency.</div>
+        <div class="result-sentence" id="sentence">Mag-ipon ng 150.83 sa isang buwan para sa 60 buwan para maabot ang 10,000.00 sa 5 years sa 4.00% sa isang taon, sa sarili mong currency.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,22 +133,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng iyong inihulog na 9,049.91 sa target na 10,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng iyong binabayaran sa 9,049.91 mula sa target 10,000.00">
         <div class="seg-a" style="width:90.5%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Nagbayad ka ng: 9,049.91</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Interes na nadagdag: 950.09</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Ibinabayad mo: 9,049.91</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Ang interes ay nagdaragdag ng: 950.09</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Target na halaga</td><td class="num">10,000.00</td></tr>
+            <tr><td>Target amount</td><td class="num">10,000.00</td></tr>
             <tr><td>Buwanang ipon (ang iyong resulta)</td><td class="num">150.83</td></tr>
             <tr><td>Mga buwan ng pag-iipon</td><td class="num">60</td></tr>
-            <tr><td>Kabuuang inilagay mo</td><td class="num">9,049.91</td></tr>
+            <tr><td>Kabuuang ibinabayad mo</td><td class="num">9,049.91</td></tr>
             <tr><td>Interes na kinita sa daan</td><td class="num">950.09</td></tr>
           </tbody>
         </table>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Money hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "savings-goal", "chart": "bar-table", "tests": [{"label": "Mag-ipon para sa 10,000 sa loob ng 5 taon sa 4%", "inputs": {"target": "10000", "years": "5", "rate": "4"}, "expect": "150.83"}, {"label": "Zero interest: mag-ipon para sa 5,000 sa loob ng 3 taon ay 5,000 / 36 buwan", "inputs": {"target": "5000", "years": "3", "rate": "0"}, "expect": "138.89"}, {"label": "Mag-ipon para sa 20,000 sa loob ng 10 taon sa 6%", "inputs": {"target": "20000", "years": "10", "rate": "6"}, "expect": "122.04"}, {"label": "Bakanteng input: blangko ang kahon ng target", "inputs": {"target": "", "years": "5", "rate": "4"}, "expect_state": "bakante", "expect_text": "Estado: blangko"}, {"label": "Napakalaking halaga: mag-ipon para sa 999,999,999,999 sa loob ng 5 taon sa 4%", "inputs": {"target": "999999999999", "years": "5", "rate": "4"}, "expect": "15,083,188,721.92"}], "fields": ["target", "years", "rate"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "savings-goal", "chart": "bar-table", "tests": [{"label": "Mag-ipon para sa 10,000 sa loob ng 5 taon sa 4%", "inputs": {"target": "10000", "years": "5", "rate": "4"}, "expect": "150.83"}, {"label": "Zero interest: mag-ipon para sa 5,000 sa loob ng 3 taon ay 5,000 / 36 buwan", "inputs": {"target": "5000", "years": "3", "rate": "0"}, "expect": "138.89"}, {"label": "Mag-ipon para sa 20,000 sa loob ng 10 taon sa 6%", "inputs": {"target": "20000", "years": "10", "rate": "6"}, "expect": "122.04"}, {"label": "Bakanteng input: blangko ang kahon ng target", "inputs": {"target": "", "years": "5", "rate": "4"}, "expect_state": "empty", "expect_text": "Estado: blangko"}, {"label": "Napakalaking halaga: mag-ipon para sa 999,999,999,999 sa loob ng 5 taon sa 4%", "inputs": {"target": "999999999999", "years": "5", "rate": "4"}, "expect": "15,083,188,721.92"}], "fields": ["target", "years", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

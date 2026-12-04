@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Comprobado ✓</div>
         <div class="result-label">Resultado</div>
         <div class="result" id="result">12.50 días</div>
-        <div class="result-sentence" id="sentence">Con 130.00 de 260.00 días laborables hechos, has ganado 12.50 días de tu asignación de 25.00 días.</div>
+        <div class="result-sentence" id="sentence">Con 130.00 de 260.00 días laborables completados, has ganado 12.50 días de tu 25.00-día de asignación.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Tu resultado, dibujado</h2>
       <p>Esta barra y esta tabla se dibujan a partir de los números que escribiste arriba. Cambia un número y cambian con él.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra que muestra los días ganados de la prestación anual">
+      <div class="bar" role="img" id="bar" aria-label="Barra que muestra los días ganados sobre la asignación anual">
         <div class="seg-a" style="width:50%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Días ganados: 12.50</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Días que quedan por ganar: 12.50</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Días que aún faltan por ganar: 12.50</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte de tu suma</th><th scope="col" class="num">Valor</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Asignación anual</td><td class="num">25.00 días</td></tr>
-            <tr><td>Días laborables hechos</td><td class="num">130.00</td></tr>
-            <tr><td>Días laborables en el año</td><td class="num">260.00</td></tr>
+            <tr><td>Días laborables completados</td><td class="num">130.00</td></tr>
+            <tr><td>Días laborables del año</td><td class="num">260.00</td></tr>
             <tr><td>Días ganados (tu resultado)</td><td class="num">12.50 días</td></tr>
-            <tr><td>Días que quedan por ganar</td><td class="num">12.50 días</td></tr>
+            <tr><td>Días que aún faltan por ganar</td><td class="num">12.50 días</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan para esta herramienta:</strong> una página solo, en el centro de salario e impuestos, construida a partir de la plantilla compartida sin bibliotecas ni servidor. Los elementos de seguridad que necesitan un servidor (inicio de sesión, base de datos, normas de contraseña) son N/A — esta es una página estática sin inicio de sesión ni datos guardados.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 días, 130 de 260 días hechos", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 días"}, {"label": "20 días, 65 de 260 días hechos", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 días"}, {"label": "28 días, año completo hecho", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 días"}, {"label": "Entrada vacía: prestación en blanco", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "vacío", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Más días trabajados que en el año", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "Los días trabajados no pueden ser más que los días laborables del año."}], "fields": ["prestación", "trabajado", "year_days"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "pto", "chart": "bar-table", "tests": [{"label": "25 días, 130 de 260 días hechos", "inputs": {"allowance": "25", "worked": "130", "year_days": "260"}, "expect": "12.50 días"}, {"label": "20 días, 65 de 260 días hechos", "inputs": {"allowance": "20", "worked": "65", "year_days": "260"}, "expect": "5.00 días"}, {"label": "28 días, año completo hecho", "inputs": {"allowance": "28", "worked": "260", "year_days": "260"}, "expect": "28.00 días"}, {"label": "Entrada vacía: prestación en blanco", "inputs": {"allowance": "", "worked": "130", "year_days": "260"}, "expect_state": "empty", "expect_text": "Mensaje de aviso, sin resultado, sin NaN"}, {"label": "Más días trabajados que en el año", "inputs": {"allowance": "25", "worked": "300", "year_days": "260"}, "expect_state": "range", "expect_text": "Los días trabajados no pueden ser más que los días laborables del año."}], "fields": ["allowance", "worked", "year_days"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

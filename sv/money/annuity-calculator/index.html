@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">$659.96</div>
-        <div class="result-sentence" id="sentence">Ett engångsbelopp på $100,000.00 till 5.00 % per år som betalas ut över 20 år ger $659.96 i månaden.</div>
+        <div class="result-sentence" id="sentence">En klumpsumma på $100,000.00 vid 5.00 % om året betalt över 20 år ger $659.96 i månaden.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,12 +134,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ditt resultat, ritat</h2>
       <p>Den här stapeln och tabellen ritas från talen du skrev in ovan. Ändra ett tal så ändras de med det.</p>
-      <div class="bar" role="img" id="bar" aria-label="Stapel som visar engångsbeloppet som andel av den totala inkomsten">
+      <div class="bar" role="img" id="bar" aria-label="Stapel som visar klumpsumman som en andel av totalinkomsten">
         <div class="seg-a" style="width:63.14%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Engångsbelopp: $100,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Klumpsumma: $100,000.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Räntedel: $58,389.38</span></span>
       </div>
       <div class="table-scroll">
@@ -147,8 +147,8 @@
           <thead><tr><th scope="col">Del av din summa</th><th scope="col" class="num">Värde</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Månadsinkomst</td><td class="num">$659.96</td></tr>
-            <tr><td>Månader</td><td class="num">240</td></tr>
-            <tr><td>Engångsbelopp</td><td class="num">$100,000.00</td></tr>
+            <tr><td>Months</td><td class="num">240</td></tr>
+            <tr><td>Klumpsumma</td><td class="num">$100,000.00</td></tr>
             <tr><td>Total inkomst</td><td class="num">$158,389.38</td></tr>
             <tr><td>Räntedel</td><td class="num">$58,389.38</td></tr>
           </tbody>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i pengahubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "annuitet", "chart": "annuitet", "tests": [{"label": "Engångsbelopp $100,000.00 till 5 % över 20 år", "inputs": {"p": "100000", "r": "5", "y": "20"}, "expect": "$659.96"}, {"label": "Kontroll utan ränta: $120,000.00 till 0 % över 10 år", "inputs": {"p": "120000", "r": "0", "y": "10"}, "expect": "$1,000.00"}, {"label": "Engångsbelopp $50,000.00 till 4 % över 10 år", "inputs": {"p": "50000", "r": "4", "y": "10"}, "expect": "$506.23"}, {"label": "Engångsbelopp $250,000.00 till 6 % över 25 år", "inputs": {"p": "250000", "r": "6", "y": "25"}, "expect": "$1,610.75"}, {"label": "Tom inmatning: rutan för engångsbelopp lämnas tom", "inputs": {"p": "", "r": "5", "y": "20"}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}], "fields": ["p", "r", "y"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "annuity", "chart": "annuitet", "tests": [{"label": "Engångsbelopp $100,000.00 till 5 % över 20 år", "inputs": {"p": "100000", "r": "5", "y": "20"}, "expect": "$659.96"}, {"label": "Kontroll utan ränta: $120,000.00 till 0 % över 10 år", "inputs": {"p": "120000", "r": "0", "y": "10"}, "expect": "$1,000.00"}, {"label": "Engångsbelopp $50,000.00 till 4 % över 10 år", "inputs": {"p": "50000", "r": "4", "y": "10"}, "expect": "$506.23"}, {"label": "Engångsbelopp $250,000.00 till 6 % över 25 år", "inputs": {"p": "250000", "r": "6", "y": "25"}, "expect": "$1,610.75"}, {"label": "Tom inmatning: rutan för engångsbelopp lämnas tom", "inputs": {"p": "", "r": "5", "y": "20"}, "expect_state": "empty", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}], "fields": ["p", "r", "y"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

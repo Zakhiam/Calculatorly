@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">8 ชั่วโมง 15 นาที</div>
-        <div class="result-sentence" id="sentence">เวลาระหว่าง 09:30 ถึง 17:45 คือ 8 ชั่วโมง 15 นาที 09:30 บวก 2 ชั่วโมง 30 นาที คือ 12:00</div>
+        <div class="result-sentence" id="sentence">เวลาระหว่าง 09:30 และ 17:45 คือ 8 ชั่วโมง 15 นาที. 09:30 บวก 2 ชั่วโมง 30 นาที คือ 12:00.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,7 +141,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>ผลลัพธ์ของคุณ วาดไว้</h2>
       <p>แถบและตารางนี้วาดจากตัวเลขที่คุณกรอกด้านบน เปลี่ยนตัวเลขแล้วมันจะเปลี่ยนตาม</p>
-      <div class="bar" role="img" id="bar" aria-label="แถบแสดง 8 ชั่วโมง 15 นาทีจากหนึ่งวันเต็ม">
+      <div class="bar" role="img" id="bar" aria-label="แถบแสดง 8 ชั่วโมง 15 นาที จากประชากร ">
         <div class="seg-a" style="width:34.38%"></div>
         <div class="seg-b"></div>
       </div>
@@ -154,7 +154,7 @@
           <thead><tr><th scope="col">ส่วนของผลรวมของคุณ</th><th scope="col" class="num">มูลค่า</th></tr></thead>
           <tbody id="break-body">
             <tr><td>เวลาระหว่างสองเวลา (ผลลัพธ์ของคุณ)</td><td class="num">8 ชั่วโมง 15 นาที</td></tr>
-            <tr><td>09:30 บวก 2 ชั่วโมง 30 นาที</td><td class="num">12:00</td></tr>
+            <tr><td>09:30 บวกทิป 2 ชั่วโมง 30 นาที</td><td class="num">12:00</td></tr>
             <tr><td>09:30 ลบ 2 ชั่วโมง 30 นาที</td><td class="num">07:00</td></tr>
           </tbody>
         </table>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมวันที่และเวลา สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "เวลาระหว่าง 09:30 ถึง 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "บวก"}, "expect": "8 ชั่วโมง 15 นาที"}, {"label": "กะงานกลางคืน: เวลาระหว่าง 22:00 ถึง 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "บวก"}, "expect": "8 ชั่วโมง 30 นาที"}, {"label": "เวลาเดียวกันสองครั้ง: 12:00 ถึง 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "ลบ"}, "expect": "0 ชั่วโมง 0 นาที"}, {"label": "ข้อมูลว่าง: ช่องเวลาเริ่มต้นปล่อยว่างไว้", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "บวก"}, "expect_state": "ว่างเปล่า", "expect_text": "รัฐ: ว่าง"}, {"label": "อยู่นอกช่วง: 75 นาทีที่จะบวก", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "บวก"}, "expect_state": "invalid", "expect_text": "นาทีเกิน 59 ไม่มีผลลัพธ์"}], "fields": ["start", "สิ้นสุด", "ชั่วโมง", "นาที", "ทิศทาง"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "time", "chart": "bar-table", "tests": [{"label": "เวลาระหว่าง 09:30 ถึง 17:45", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect": "8 ชั่วโมง 15 นาที"}, {"label": "กะงานกลางคืน: เวลาระหว่าง 22:00 ถึง 06:30", "inputs": {"start": "22:00", "end": "06:30", "hours": "1", "minutes": "0", "direction": "add"}, "expect": "8 ชั่วโมง 30 นาที"}, {"label": "เวลาเดียวกันสองครั้ง: 12:00 ถึง 12:00", "inputs": {"start": "12:00", "end": "12:00", "hours": "0", "minutes": "45", "direction": "subtract"}, "expect": "0 ชั่วโมง 0 นาที"}, {"label": "ข้อมูลว่าง: ช่องเวลาเริ่มต้นปล่อยว่างไว้", "inputs": {"start": "", "end": "17:45", "hours": "2", "minutes": "30", "direction": "add"}, "expect_state": "empty", "expect_text": "รัฐ: ว่าง"}, {"label": "อยู่นอกช่วง: 75 นาทีที่จะบวก", "inputs": {"start": "09:30", "end": "17:45", "hours": "2", "minutes": "75", "direction": "add"}, "expect_state": "invalid", "expect_text": "นาทีเกิน 59 ไม่มีผลลัพธ์"}], "fields": ["start", "end", "hours", "minutes", "direction"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

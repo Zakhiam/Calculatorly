@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Проверено ✓</div>
         <div class="result-label">Результат</div>
         <div class="result" id="result">$500.00</div>
-        <div class="result-sentence" id="sentence">Продажи $5,000.00 при ставке комиссии 10.00% приносят $500.00 комиссии.</div>
+        <div class="result-sentence" id="sentence">Продажи $5,000.00 при ставке комиссии 10.00 % зарабатывают $500.00 комиссии.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ваш результат, нарисованный</h2>
       <p>Эта полоса и таблица нарисованы из введённых вами чисел выше. Измените число, и они изменятся вместе с ним.</p>
-      <div class="bar" role="img" id="bar" aria-label="Полоса показывает комиссию как долю продаж">
+      <div class="bar" role="img" id="bar" aria-label="Полоса показывает комиссию как долю от продаж">
         <div class="seg-a" style="width:10%"></div>
         <div class="seg-b"></div>
       </div>
@@ -144,7 +144,7 @@
             <tr><td>Всего продаж</td><td class="num">$5,000.00</td></tr>
             <tr><td>Ставка комиссии</td><td class="num">10.00%</td></tr>
             <tr><td>Заработанная комиссия</td><td class="num">$500.00</td></tr>
-            <tr><td>Комиссия на $1,000 продаж</td><td class="num">$100.00</td></tr>
+            <tr><td>Комиссия за $1,000 продаж</td><td class="num">$100.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -225,7 +225,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>План для этого инструмента:</strong> только одна страница, в разделе «Деньги», построенная по общему шаблону без библиотек и без сервера. Элементы безопасности, которым нужен сервер (вход, база данных, правила паролей), — N/A: это статическая страница без входа и без сохранённых данных.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "commission", "chart": "commission", "tests": [{"label": "Продажи $5,000.00 при 10%", "inputs": {"s": "5000", "r": "10"}, "expect": "$500.00"}, {"label": "Продажи $12,500.00 при 8%", "inputs": {"s": "12500", "r": "8"}, "expect": "$1,000.00"}, {"label": "Проверка нулевых продаж: $0.00 при 15%", "inputs": {"s": "0", "r": "15"}, "expect": "$0.00"}, {"label": "Проверка округления: продажи $9,999.99 при 7.5%", "inputs": {"s": "9999.99", "r": "7.5"}, "expect": "$750.00"}, {"label": "Пустой ввод: поле продаж не заполнено", "inputs": {"s": "", "r": "10"}, "expect_state": "пусто", "expect_text": "Сообщение-подсказка, без результата, без NaN"}], "fields": ["s", "r"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "commission", "chart": "commission", "tests": [{"label": "Продажи $5,000.00 при 10%", "inputs": {"s": "5000", "r": "10"}, "expect": "$500.00"}, {"label": "Продажи $12,500.00 при 8%", "inputs": {"s": "12500", "r": "8"}, "expect": "$1,000.00"}, {"label": "Проверка нулевых продаж: $0.00 при 15%", "inputs": {"s": "0", "r": "15"}, "expect": "$0.00"}, {"label": "Проверка округления: продажи $9,999.99 при 7.5%", "inputs": {"s": "9999.99", "r": "7.5"}, "expect": "$750.00"}, {"label": "Пустой ввод: поле продаж не заполнено", "inputs": {"s": "", "r": "10"}, "expect_state": "empty", "expect_text": "Сообщение-подсказка, без результата, без NaN"}], "fields": ["s", "r"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

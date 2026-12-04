@@ -141,7 +141,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ihr Ergebnis, gezeichnet</h2>
       <p>Dieser Balken und diese Tabelle werden aus den Zahlen gezeichnet, die Sie oben eingegeben haben. Ändern Sie eine Zahl, und sie ändern sich mit.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balken zeigt die täglichen Kalorien 2,556 auf einer Skala bis 4,000">
+      <div class="bar" role="img" id="bar" aria-label="Balken zeigt tägliche Kalorien 2,556 auf einer Skala bis 4,000">
         <div class="seg-a" style="width:63.9%"></div>
         <div class="seg-b"></div>
       </div>
@@ -198,6 +198,7 @@
         <li><a href="../../guides/bmr-tdee-guide/">Erfahren Sie, wie: Grundumsatz- und TDEE-Anleitung: Ruheverbrauch und Tageskalorien<span class="d">Erfahren Sie, wie der Ruheverbrauch und der tägliche Kalorienbedarf berechnet werden und wie Aktivität die Antwort verändert.</span><span class="u mono">calculatorly.online/guides/bmr-tdee-guide/</span></a></li>
         <li><a href="/de/health/bmr-calculator/">Grundumsatz-Rechner<span class="d">Berechnen Sie Ihren Grundumsatz, die Kalorien, die Sie in Ruhe verbrennen.</span><span class="u mono">calculatorly.online/health/bmr-calculator/</span></a></li>
         <li><a href="/de/health/bmi-calculator/">BMI-Rechner<span class="d">Berechnen Sie Ihren Body-Mass-Index aus Größe und Gewicht.</span><span class="u mono">calculatorly.online/health/bmi-calculator/</span></a></li>
+        <li><a href="/de/health/metabolic-age-calculator/">Rechner für das metabolische Alter<span class="d">Das Alter, dem Ihr Ruheumsatz entspricht, mit oder ohne Körperfett.</span><span class="u mono">calculatorly.online/health/metabolic-age-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -238,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan für dieses Tool:</strong> Nur eine Seite, im Hub „Gesundheit und Fitness“, erstellt aus der gemeinsamen Vorlage ohne Bibliotheken und ohne Server. Sicherheitselemente, die einen Server benötigen (Anmeldung, Datenbank, Passwortregeln), sind n. z. — dies ist eine statische Seite ohne Anmeldung und ohne gespeicherte Daten.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "calorie-tdee", "chart": "bar-table", "tests": [{"label": "TDEE: Mann, 30 Jahre, 70 kg, 175 cm, mäßig aktiv", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect": "2,556"}, {"label": "TDEE: Frau, 25 Jahre, 60 kg, 165 cm, leicht aktiv", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "female", "activity": "1.375"}, "expect": "1,850"}, {"label": "TDEE: Mann, 45 Jahre, 90 kg, 180 cm, sitzend", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "male", "activity": "1.2"}, "expect": "2,166"}, {"label": "Leere Eingabe: das Gewichts-Feld leer gelassen", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect_state": "leer", "expect_text": "Bundesstaat: leer"}, {"label": "Außerhalb des Bereichs: Alter von 5 Jahren", "inputs": {"weight": "70", "height": "175", "age": "5", "sex": "male", "activity": "1.55"}, "expect_state": "invalid", "expect_text": "Alter außerhalb des Bereichs, kein Ergebnis"}], "fields": ["Gewicht", "height", "Alter", "sex", "Aktivität"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "calorie-tdee", "chart": "bar-table", "tests": [{"label": "TDEE: Mann, 30 Jahre, 70 kg, 175 cm, mäßig aktiv", "inputs": {"weight": "70", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect": "2,556"}, {"label": "TDEE: Frau, 25 Jahre, 60 kg, 165 cm, leicht aktiv", "inputs": {"weight": "60", "height": "165", "age": "25", "sex": "female", "activity": "1.375"}, "expect": "1,850"}, {"label": "TDEE: Mann, 45 Jahre, 90 kg, 180 cm, sitzend", "inputs": {"weight": "90", "height": "180", "age": "45", "sex": "male", "activity": "1.2"}, "expect": "2,166"}, {"label": "Leere Eingabe: das Gewichts-Feld leer gelassen", "inputs": {"weight": "", "height": "175", "age": "30", "sex": "male", "activity": "1.55"}, "expect_state": "empty", "expect_text": "Bundesstaat: leer"}, {"label": "Außerhalb des Bereichs: Alter von 5 Jahren", "inputs": {"weight": "70", "height": "175", "age": "5", "sex": "male", "activity": "1.55"}, "expect_state": "invalid", "expect_text": "Alter außerhalb des Bereichs, kein Ergebnis"}], "fields": ["weight", "height", "age", "sex", "activity"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

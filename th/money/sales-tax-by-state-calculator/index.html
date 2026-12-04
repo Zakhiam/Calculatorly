@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>ตรวจสอบแล้ว ✓</div>
         <div class="result-label">ผลลัพธ์</div>
         <div class="result" id="result">$7.25</div>
-        <div class="result-sentence" id="sentence">ในการซื้อ $100.00 ในแคลิฟอร์เนีย ภาษีขายพื้นฐานคือ $7.25 ดังนั้นยอดรวมคือ $107.25 ภาษีเขตและเมืองอาจเพิ่มอีก</div>
+        <div class="result-sentence" id="sentence">ใน $100.00 ยกกำลัง California มี $7.25, ดังนั้นยอดรวมคือ $107.25 ภาษีมณฑลและเมืองอาจเพิ่มอีก</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,12 +129,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>ผลลัพธ์ของคุณ วาดไว้</h2>
       <p>แถบและตารางนี้วาดจากตัวเลขที่คุณกรอกด้านบน เปลี่ยนตัวเลขแล้วมันจะเปลี่ยนตาม</p>
-      <div class="bar" role="img" id="bar" aria-label="แถบแสดงภาษีขายพื้นฐานจากยอดที่ต้องจ่ายทั้งหมด">
+      <div class="bar" role="img" id="bar" aria-label="แถบแสดงภาษีการขายฐานจากยอดรวมที่ต้องจ่าย">
         <div class="seg-a" style="width:6.76%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">ภาษีขายพื้นฐาน: $7.25</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">ภาษีการขายฐาน: $7.25</span></span>
         <span><span class="swatch b"></span><span id="legend-b">ราคาก่อนภาษี: $100.00</span></span>
       </div>
       <div class="table-scroll">
@@ -142,8 +142,8 @@
           <thead><tr><th scope="col">ส่วนของผลรวมของคุณ</th><th scope="col" class="num">มูลค่า</th></tr></thead>
           <tbody id="break-body">
             <tr><td>ราคาก่อนภาษี</td><td class="num">$100.00</td></tr>
-            <tr><td>อัตราพื้นฐานในแคลิฟอร์เนีย</td><td class="num">7.250%</td></tr>
-            <tr><td>ภาษีขายพื้นฐาน (ผลลัพธ์ของคุณ)</td><td class="num">$7.25</td></tr>
+            <tr><td>อัตราฐานใน California</td><td class="num">7.250%</td></tr>
+            <tr><td>ภาษีการขายฐาน (ผลลัพธ์ของคุณ)</td><td class="num">$7.25</td></tr>
             <tr><td>ยอดรวมที่ต้องจ่าย</td><td class="num">$107.25</td></tr>
           </tbody>
         </table>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>แผนสำหรับเครื่องมือนี้:</strong> หน้าเดียวเท่านั้น ในศูนย์รวมการเงิน สร้างจากเทมเพลตที่ใช้ร่วมกันโดยไม่มีไลบรารีและไม่มีเซิร์ฟเวอร์ รายการความปลอดภัยที่ต้องการเซิร์ฟเวอร์ (การเข้าสู่ระบบ ฐานข้อมูล กฎรหัสผ่าน) คือ N/A — นี่คือหน้าสแตติกที่ไม่มีการเข้าสู่ระบบและไม่มีข้อมูลที่เก็บไว้</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "$100 ในแคลิฟอร์เนีย (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 ในเท็กซัส (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 ในออริกอน (ไม่มีภาษีขาย)", "inputs": {"price": "100", "state": "หรือ"}, "expect": "$0.00"}, {"label": "$100 ในออนแทรีโอ แคนาดา (13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "ข้อมูลว่าง: ราคาปล่อยว่างไว้", "inputs": {"price": "", "state": "ca"}, "expect_state": "ว่างเปล่า", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}], "fields": ["ราคา", "state"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "sales-tax-by-state", "chart": "bar-table", "tests": [{"label": "$100 ในแคลิฟอร์เนีย (7.25%)", "inputs": {"price": "100", "state": "ca"}, "expect": "$7.25"}, {"label": "$200 ในเท็กซัส (6.25%)", "inputs": {"price": "200", "state": "tx"}, "expect": "$12.50"}, {"label": "$100 ในออริกอน (ไม่มีภาษีขาย)", "inputs": {"price": "100", "state": "or"}, "expect": "$0.00"}, {"label": "$100 ในออนแทรีโอ แคนาดา (13%)", "inputs": {"price": "100", "state": "on"}, "expect": "$13.00"}, {"label": "ข้อมูลว่าง: ราคาปล่อยว่างไว้", "inputs": {"price": "", "state": "ca"}, "expect_state": "empty", "expect_text": "ข้อความแจ้งเตือน ไม่มีผลลัพธ์ ไม่มี NaN"}], "fields": ["price", "state"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">60.00</div>
-        <div class="result-sentence" id="sentence">판매 가격은 20.00을 절약한 후 60.00입니다(80.00 가격에서 25.00% 할인).</div>
+        <div class="result-sentence" id="sentence">판매 가격은 60.00 저장 후 20.00 (25.00% 할인된 가격 80.00).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,20 +129,20 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="정가 80.00 중 할인 가격 60.00을 보여주는 막대">
+      <div class="bar" role="img" id="bar" aria-label="판매 가격을 표시하는 바 60.00 정가에서 80.00">
         <div class="seg-a" style="width:75%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">판매 가격: 60.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">저장: 20.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">당신은 다음을 저장합니다: 20.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
             <tr><td>정가</td><td class="num">80.00</td></tr>
-            <tr><td>할인 (25.00%)</td><td class="num">−20.00</td></tr>
+            <tr><td>할인(25.00%)</td><td class="num">−20.00</td></tr>
             <tr><td>당신은 저장</td><td class="num">20.00</td></tr>
             <tr><td>판매 가격(결과)</td><td class="num">60.00</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Money 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "할인", "chart": "바 테이블", "tests": [{"label": "25% 할인된 가격 80에 세일 가격은 얼마인가요?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "10% 세일하면 120에 세일가격은 얼마인가요?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "반올림 수표: 50% 할인 49.99(49.99의 절반은 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "빈 입력: 가격 상자가 비어 있습니다.", "inputs": {"price": "", "pct": "25"}, "expect_state": "비어 있음", "expect_text": "상태: 비어 있음"}, {"label": "매우 큰 가치: 50% 할인 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["가격", "퍼센트"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "discount", "chart": "바 테이블", "tests": [{"label": "25% 할인된 가격 80에 세일 가격은 얼마인가요?", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "10% 세일하면 120에 세일가격은 얼마인가요?", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "반올림 수표: 50% 할인 49.99(49.99의 절반은 24.995)", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "빈 입력: 가격 상자가 비어 있습니다.", "inputs": {"price": "", "pct": "25"}, "expect_state": "empty", "expect_text": "상태: 비어 있음"}, {"label": "매우 큰 가치: 50% 할인 999,999,999,999", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

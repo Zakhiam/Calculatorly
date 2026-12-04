@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">192.168.1.0/24</div>
-        <div class="result-sentence" id="sentence">نیٹ ورک 192.168.1.0، براڈکاسٹ 192.168.1.255، 254 قابل استعمال میزبان۔</div>
+        <div class="result-sentence" id="sentence">نیٹ ورک 192.168.1.0، نشر کرنا 192.168.1.255, 254 قابل استعمال میزبان۔</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,13 +129,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>آپ کا نتیجہ، خاکے میں</h2>
       <p>یہ بار اور ٹیبل آپ کے اوپر ٹائپ کردہ نمبروں سے تیار کیے گئے ہیں۔ ایک نمبر تبدیل کریں اور وہ اس کے ساتھ بدل جاتے ہیں۔</p>
-      <div class="bar" role="img" id="bar" aria-label="بار 32 بٹس میں سے سابقہ لمبائی دکھا رہی ہے۔">
+      <div class="bar" role="img" id="bar" aria-label="بار 32 بٹس میں سے سابقہ ​​لمبائی دکھا رہی ہے۔">
         <div class="seg-a" style="width:75%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">نیٹ ورک: 192.168.1.0</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">براڈکاسٹ: 192.168.1.255</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">نشر: 192.168.1.255</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، روزمرہ کے مرکز میں، بغیر کسی لائبریری اور سرور کے مشترکہ ٹیمپلیٹ سے بنایا گیا ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "ذیلی نیٹ", "chart": "بار ٹیبل", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "خالی ان پٹ: پتہ خالی چھوڑ دیا گیا۔", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "خالی", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "درست پتہ نہیں ہے: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "غلط", "expect_text": "یہ ایک درست IPv4 پتہ نہیں ہے۔"}], "fields": ["آئی پی", "سابقہ"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "subnet", "chart": "بار ٹیبل", "tests": [{"label": "192.168.1.10/24", "inputs": {"ip": "192.168.1.10", "prefix": "24"}, "expect": "192.168.1.0/24"}, {"label": "10.0.0.5/8", "inputs": {"ip": "10.0.0.5", "prefix": "8"}, "expect": "10.0.0.0/8"}, {"label": "192.168.1.5/30", "inputs": {"ip": "192.168.1.5", "prefix": "30"}, "expect": "192.168.1.4/30"}, {"label": "خالی ان پٹ: پتہ خالی چھوڑ دیا گیا۔", "inputs": {"ip": "", "prefix": "24"}, "expect_state": "empty", "expect_text": "فوری پیغام، کوئی نتیجہ نہیں، کوئی NaN نہیں۔"}, {"label": "درست پتہ نہیں ہے: 999.1.1.1", "inputs": {"ip": "999.1.1.1", "prefix": "24"}, "expect_state": "invalid", "expect_text": "یہ ایک درست IPv4 پتہ نہیں ہے۔"}], "fields": ["ip", "prefix"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

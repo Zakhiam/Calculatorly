@@ -1125,3 +1125,670 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+ENGINES["dividend"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "shares", label: "Bilang ng shares", min: 0, allowZero: false }, { id: "price", label: "Presyo ng share", min: 0, allowZero: false }, { id: "div", label: "Taunang dibidendo bawat share", min: 0 }, { id: "divgrowth", label: "Paglago ng dibidendo bawat taon", min: -90, max: 100 }, { id: "pricegrowth", label: "Paglago ng presyo ng share bawat taon", min: -90, max: 100 }, { id: "years", label: "Mga taon", min: 0, allowZero: false, max: 50 }, { id: "tax", label: "Rate ng buwis sa dibidendo", min: 0, max: 100 }],
+          "Ilagay ang shares, presyo, dibidendo at mga taon at lilitaw dito ang projection \u2014 walang button na pipindutin.");
+        if (!g.ok) return g;
+        var shares = g.values.shares, price = g.values.price, div = g.values.div;
+        var dg = g.values.divgrowth, pg = g.values.pricegrowth, years = g.values.years, tax = g.values.tax;
+        if (years !== Math.floor(years)) {
+          return { state: "invalid", message: "Ang \u201CMga taon\u201D ay dapat buong bilang ng taon, dahil ang mga dibidendo dito ay binabayaran isang beses bawat taon. Maglagay ng buong bilang." };
+        }
+        var reinvest = (v.reinvest || "reinvest") !== "cash";
+        var startShares = shares, startPrice = price, startValue = shares * price;
+        var totalDiv = 0, finalYearDiv = 0, rows = [];
+        for (var y = 1; y <= years; y++) {
+          var gross = shares * div;
+          var net = gross * (1 - tax / 100);
+          totalDiv += net;
+          finalYearDiv = gross;
+          if (reinvest) shares += net / price;
+          rows.push({ year: y, gross: gross, net: net, sharesEnd: shares });
+          div *= (1 + dg / 100);
+          price *= (1 + pg / 100);
+        }
+        var endValue = shares * price;
+        var yoc = startValue > 0 ? finalYearDiv / startValue * 100 : 0;
+        return { state: "ok", value: endValue, startShares: startShares, startPrice: startPrice, startValue: startValue,
+                 endShares: shares, endPrice: price, totalDiv: totalDiv, finalYearDiv: finalYearDiv, yoc: yoc,
+                 years: years, reinvest: reinvest, tax: tax, rows: rows };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: fmtNum(r.startShares, 2) + " shares na binili sa halagang " + fmtNum(r.startValue, 2) + " ay maaaring nagkakahalaga ng " + fmtNum(r.value, 2) +
+            " pagkalipas ng " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "taon", "taon") + " taon, na nagbabayad ng " + fmtNum(r.totalDiv, 2) +
+            " na dibidendo pagkatapos ng buwis sa daan, sa iyong sariling pera. Ang mga dibidendo at presyo ay iyong sariling mga palagay, hindi isang pangako."
+        });
+        var growth = r.value - r.startValue;
+        renderBar(ctx.bar, r.value > 0 ? Math.max(0, growth) / r.value * 100 : 0);
+        ctx.legendA.textContent = "Paglago sa halaga: " + fmtNum(growth, 2);
+        ctx.legendB.textContent = "Simulang halaga: " + fmtNum(r.startValue, 2);
+        ctx.bar.setAttribute("aria-label", "Bar na nagpapakita ng paglago sa halaga " + fmtNum(growth, 2) + " mula sa huling halaga " + fmtNum(r.value, 2));
+        var rows = [
+          ["Simulang halaga (" + fmtNum(r.startShares, 2) + " shares sa " + fmtNum(r.startPrice, 2) + ")", fmtNum(r.startValue, 2)],
+          ["Kabuuang mga dibidendong natanggap (pagkatapos ng buwis)", fmtNum(r.totalDiv, 2)],
+          ["Shares sa dulo", fmtNum(r.endShares, 2)],
+          ["Presyo ng share sa dulo", fmtNum(r.endPrice, 2)],
+          ["Huling halaga ng portfolio (iyong resulta)", fmtNum(r.value, 2)],
+          ["Kita sa dibidendo sa huling taon (bago ang buwis)", fmtNum(r.finalYearDiv, 2)],
+          ["Yield on cost (dibidendo ng huling taon \u00F7 simulang halaga)", fmtPct(r.yoc)]
+        ];
+        r.rows.forEach(function (row) {
+          rows.push(["Taon " + row.year + " dibidendo (pagkatapos ng buwis)", fmtNum(row.net, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-yield"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "div", label: "Taunang dibidendo bawat share", min: 0 }, { id: "price", label: "Presyo ng share", min: 0, allowZero: false }],
+          "Ilagay ang taunang dibidendo bawat share at ang presyo ng share at lilitaw dito ang yield \u2014 walang button na pipindutin.");
+        if (!g.ok) return g;
+        var div = g.values.div, price = g.values.price;
+        var y = div / price * 100;
+        return { state: "ok", value: y, div: div, price: price, yearly100: div * 100, monthly100: div * 100 / 12 };
+      },
+      format: function (r) { return fmtPct(r.value); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtPct(r.value),
+          sentenceText: "Ang dibidendo na " + fmtNum(r.div, 2) + " bawat taon sa isang share na may presyong " + fmtNum(r.price, 2) +
+            " ay may dividend yield na " + fmtPct(r.value) + ". Ang isang daang shares ay magbabayad ng " + fmtNum(r.yearly100, 2) +
+            " bawat taon, mga " + fmtNum(r.monthly100, 2) + " bawat buwan, sa iyong sariling pera."
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.value / 10 * 100)));
+        ctx.legendA.textContent = "Dividend yield: " + fmtPct(r.value);
+        ctx.legendB.textContent = "Presyo ng share: " + fmtNum(r.price, 2);
+        ctx.bar.setAttribute("aria-label", "Bar na nagpapakita ng dividend yield na " + fmtPct(r.value) + " sa iskala hanggang 10%");
+        var rows = [
+          ["Taunang dibidendo bawat share", fmtNum(r.div, 2)],
+          ["Presyo ng share", fmtNum(r.price, 2)],
+          ["Dividend yield (iyong resulta)", fmtPct(r.value)],
+          ["Taunang dibidendo mula sa 100 shares", fmtNum(r.yearly100, 2)],
+          ["Karaniwang buwanang kita mula sa 100 shares", fmtNum(r.monthly100, 2)]
+        ];
+        [2, 4, 6, 8, 10].forEach(function (target) {
+          rows.push(["Dibidendo bawat share na kailangan para sa " + target + "% yield sa presyong ito", fmtNum(r.price * target / 100, 2)]);
+        });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["dividend-tax"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "amount", label: "Halaga ng dibidendo", min: 0, allowZero: false }],
+          "Ilagay ang halaga ng dibidendo at piliin ang bansa at mga rate, at lilitaw dito ang buwis \u2014 walang button na pipindutin.");
+        if (!g.ok) return g;
+        var amount = g.values.amount;
+        var country = (v.country || "us") === "ca" ? "ca" : "us";
+        if (country === "us") {
+          var rate = Number(v.usrate) || 0;
+          var qualified = (v.ustype || "qualified") !== "nonqualified";
+          var base = amount * rate / 100;
+          var niit = (v.niit || "no") === "yes" ? amount * 0.038 : 0;
+          var tax = base + niit;
+          return { state: "ok", value: tax, country: country, amount: amount, tax: tax, after: amount - tax,
+                   rate: rate, qualified: qualified, niit: niit };
+        }
+        var eligible = String(v.catype || "eligible") !== "noneligible";
+        var crate = Number(v.carate) || 0;
+        var factor = eligible ? 1.38 : 1.15;
+        var taxable = amount * factor;
+        var fed = taxable * crate / 100;
+        var credit = taxable * (eligible ? 0.150198 : 0.090301);
+        var net = Math.max(0, fed - credit);
+        return { state: "ok", value: net, country: country, amount: amount, tax: net, after: amount - net,
+                 eligible: eligible, crate: crate, taxable: taxable, fed: fed, credit: credit };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var rows;
+        if (r.country === "us") {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "Ang pederal na buwis ng US sa isang " + fmtNum(r.amount, 2) + " " + (r.qualified ? "Qualified" : "Non-qualified") +
+              " dibidendo sa " + fmtNum(r.rate, 2) + "%" + (r.niit > 0 ? ", kasama ang 3.8% net investment income tax," : "") +
+              " ay " + fmtNum(r.tax, 2) + ", na nag-iiwan ng " + fmtNum(r.after, 2) + " pagkatapos ng buwis, sa US dollars. Hindi kasama ang buwis ng estado."
+          });
+          rows = [
+            ["Halaga ng dibidendo", fmtNum(r.amount, 2)],
+            ["Uri ng dibidendo", r.qualified ? "Qualified" : "Non-qualified"],
+            ["Pederal na rate na pinili mo", fmtPct(r.rate)],
+            ["Pederal na buwis sa rate na iyon", fmtNum(r.amount * r.rate / 100, 2)],
+            ["Net investment income tax (3.8%)", fmtNum(r.niit, 2)],
+            ["Kabuuang pederal na buwis (iyong resulta)", fmtNum(r.tax, 2)],
+            ["Dibidendong natira pagkatapos ng buwis", fmtNum(r.after, 2)]
+          ];
+        } else {
+          setResult({
+            resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+            valid: true, resultText: fmtNum(r.tax, 2),
+            sentenceText: "Ang pederal na buwis ng Canada sa isang " + fmtNum(r.amount, 2) + " " + (r.eligible ? "Eligible" : "Non-eligible") +
+              " dibidendo sa " + fmtNum(r.crate, 2) + "% pederal na marginal rate ay " + fmtNum(r.tax, 2) +
+              " pagkatapos ng pederal na dividend tax credit, na nag-iiwan ng " + fmtNum(r.after, 2) + " pagkatapos ng pederal na buwis, sa Canadian dollars. Hindi kasama ang buwis ng lalawigan at ang kredito ng lalawigan."
+          });
+          rows = [
+            ["Halaga ng dibidendo", fmtNum(r.amount, 2)],
+            ["Uri ng dibidendo", r.eligible ? "Eligible" : "Non-eligible"],
+            ["Grossed-up (nabubuwisang) halaga", fmtNum(r.taxable, 2)],
+            ["Pederal na buwis bago ang kredito", fmtNum(r.fed, 2)],
+            ["Pederal na dividend tax credit", "\u2212" + fmtNum(r.credit, 2)],
+            ["Netong pederal na buwis (iyong resulta)", fmtNum(r.tax, 2)],
+            ["Dibidendong natira pagkatapos ng pederal na buwis", fmtNum(r.after, 2)]
+          ];
+        }
+        renderBar(ctx.bar, r.amount > 0 ? r.tax / r.amount * 100 : 0);
+        ctx.legendA.textContent = "Buwis: " + fmtNum(r.tax, 2);
+        ctx.legendB.textContent = "Nananatili sa iyo: " + fmtNum(r.after, 2);
+        ctx.bar.setAttribute("aria-label", "Bar na nagpapakita ng buwis na " + fmtNum(r.tax, 2) + " mula sa dibidendo na " + fmtNum(r.amount, 2));
+        renderTable(ctx.breakBody, rows);
+      },
+      init: function (ctx) {
+        var countryEl = ctx.inputs.country;
+        if (!countryEl) return;
+        var groups = { us: ["ustype", "usrate", "niit"], ca: ["catype", "carate"] };
+        var sync = function () {
+          var c = countryEl.value === "ca" ? "ca" : "us";
+          ["us", "ca"].forEach(function (k) {
+            groups[k].forEach(function (id) {
+              var el = ctx.inputs[id];
+              if (!el) return;
+              var wrap = el.closest ? el.closest(".field") : null;
+              if (wrap) wrap.style.display = (k === c) ? "" : "none";
+            });
+          });
+        };
+        countryEl.addEventListener("change", function () { sync(); if (ctx.rerender) ctx.rerender(); });
+        sync();
+      }
+    };
+
+    ENGINES["boat-loan"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "Presyo ng bangka", min: 0, allowZero: false },
+          { id: "down", label: "Down payment", min: 0 },
+          { id: "years", label: "Termino ng loan (taon)", min: 0, allowZero: false, max: 30 },
+          { id: "apr", label: "Interest rate (APR)", min: 0, max: 40 }
+        ], "Ilagay ang presyo ng bangka, down payment, termino at rate at lilitaw dito ang buwanang bayad — walang button na pipindutin.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, years = g.values.years, apr = g.values.apr;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "Ang “Termino ng loan (taon)” ay dapat buong bilang ng taon, tulad ng 5 o 10. Pakilagay ng buong bilang." };
+        if (down >= price) return { state: "invalid", message: "Ang down payment ay dapat mas maliit kaysa presyo ng bangka, o wala nang uutangin. Pakilagay ng mas maliit na down payment." };
+        if (price > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var s = amortSchedule(loan, apr, years);
+        var totalPayments = s.payment * years * 12;
+        return { state: "ok", value: s.payment, price: price, down: down, loan: loan, years: years, apr: apr,
+                 totalInterest: s.totalInterest, totalPayments: totalPayments, totalCost: down + totalPayments, yearly: s.yearly };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Ang pag-utang ng " + fmtNum(r.loan, 2) + " sa loob ng " + r.years + pluralWord(r.years, " taon", " taon") + " sa " + fmtNum(r.apr, 2) + "% ay nagkakahalaga ng " + fmtNum(r.value, 2) + " bawat buwan. Ang interes lamang ay umaabot sa " + fmtNum(r.totalInterest, 2) + ", kaya ang bangka ay nagkakahalaga ng " + fmtNum(r.totalCost, 2) + " lahat-lahat kasama ang iyong down payment."
+        });
+        var ipct = r.totalPayments > 0 ? r.totalInterest / r.totalPayments * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "Interes: " + fmtNum(r.totalInterest, 2);
+        ctx.legendB.textContent = "Loan na nabayaran: " + fmtNum(r.loan, 2);
+        ctx.bar.setAttribute("aria-label", "Bar na nagpapakita na ang interes ay " + fmtNum(ipct, 1) + " porsyento ng lahat ng binabayaran mo sa lender");
+        var rows = [
+          ["Presyo ng bangka", fmtNum(r.price, 2)],
+          ["Down payment", fmtNum(r.down, 2)],
+          ["Halagang inutang", fmtNum(r.loan, 2)],
+          ["Buwanang bayad (iyong resulta)", fmtNum(r.value, 2)],
+          ["Kabuuang interes sa loan", fmtNum(r.totalInterest, 2)],
+          ["Kabuuan ng lahat ng bayad", fmtNum(r.totalPayments, 2)],
+          ["Kabuuang gastos kasama ang down payment", fmtNum(r.totalCost, 2)]
+        ];
+        r.yearly.forEach(function (y) { rows.push(["Balanseng natitira pagkatapos ng taon " + y.year, fmtNum(y.balance, 2)]); });
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["savings-bond"] = {
+      compute: function (v) {
+        var series = (v.series || "i") === "ee" ? "ee" : "i";
+        var g = readNums(v, [
+          { id: "amount", label: "Halagang binili", min: 0, allowZero: false },
+          { id: "rate", label: "Interest rate", min: 0, max: 20 },
+          { id: "years", label: "Taong hinawakan", min: 0, allowZero: false, max: 30 }
+        ], "Pumili ng series, ilagay ang halaga, ang rate at kung gaano katagal hahawakan ang bond at lilitaw dito ang halaga — walang button na pipindutin.");
+        if (!g.ok) return g;
+        var amount = g.values.amount, rate = g.values.rate, years = g.values.years;
+        var per = years * 2;
+        if (Math.abs(per - Math.round(per)) > 1e-9) return { state: "invalid", message: "Ang “Taong hinawakan” ay dapat buong half years (0.5, 1, 1.5, 2 …) dahil ang interes ng savings bond ay idinaragdag bawat anim na buwan. Pakiaayos ito." };
+        if (amount > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var value = amount * Math.pow(1 + rate / 200, per);
+        var guaranteed = false;
+        if (series === "ee" && years >= 20 && value < amount * 2) { value = amount * 2; guaranteed = true; }
+        var redeem = value, penalty = 0;
+        if (years < 5) {
+          redeem = amount * Math.pow(1 + rate / 200, Math.max(0, per - 0.5));
+          if (series === "ee" && years >= 20) redeem = value;
+          penalty = value - redeem;
+        }
+        return { state: "ok", value: value, amount: amount, rate: rate, years: years, series: series,
+                 interest: value - amount, redeem: redeem, penalty: penalty, guaranteed: guaranteed };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var name = r.series === "ee" ? "Series EE" : "Series I";
+        var sentence = "Ang isang " + fmtNum(r.amount, 2) + " " + name + " bond na kumikita ng " + fmtNum(r.rate, 2) + "% ay magkakahalaga ng " + fmtNum(r.value, 2) + " pagkatapos ng " + fmtSci(r.years) + pluralWord(r.years, " taon", " taon") + " — " + fmtNum(r.interest, 2) + " niyon ay interes.";
+        if (r.guaranteed) sentence += " Ginagamit ng figure ang garantiya ng Treasury na ang isang Series EE bond ay nagkakahalaga ng hindi bababa sa doble ng presyo ng pagbili nito sa 20 taon, dahil hindi ito mararating ng rate lamang.";
+        if (r.penalty > 0) sentence += " Ang pag-cash in bago ang 5 taon ay magpapabawas ng huling 3 buwan ng interes, na magbibigay ng " + fmtNum(r.redeem, 2) + " sa halip.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2), sentenceText: sentence
+        });
+        var ipct = r.value > 0 ? r.interest / r.value * 100 : 0;
+        renderBar(ctx.bar, ipct);
+        ctx.legendA.textContent = "Interes na kinita: " + fmtNum(r.interest, 2);
+        ctx.legendB.textContent = "Inilagay mo: " + fmtNum(r.amount, 2);
+        ctx.bar.setAttribute("aria-label", "Bar na nagpapakita na ang interes ay " + fmtNum(ipct, 1) + " porsyento ng halaga ng bond");
+        var rows = [
+          ["Series ng bond", name],
+          ["Halagang binili", fmtNum(r.amount, 2)],
+          ["Interest rate na ginamit", fmtNum(r.rate, 2) + "%"],
+          ["Taong hinawakan", fmtSci(r.years)],
+          ["Interes na kinita", fmtNum(r.interest, 2)],
+          ["Kasalukuyang halaga (iyong resulta)", fmtNum(r.value, 2)]
+        ];
+        if (r.guaranteed) rows.push(["20-taong doubling guarantee na inilapat", "Oo — itinaas ang halaga sa " + fmtNum(r.amount * 2, 2)]);
+        if (r.penalty > 0) rows.push(["Halaga kung i-cash in ngayon (3 buwan ng interes ang mawawala)", fmtNum(r.redeem, 2)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+    ENGINES["self-employed-mortgage"] = {
+      compute: function (v) {
+        var g = readNums(v, [
+          { id: "price", label: "Presyo ng bahay", min: 0, allowZero: false },
+          { id: "down", label: "Down payment", min: 0 },
+          { id: "income", label: "Kita sa self-employment (2-taong average)", min: 0, allowZero: false },
+          { id: "debts", label: "Buwanang utang", min: 0 },
+          { id: "rate", label: "Interest rate", min: 0, max: 30 },
+          { id: "years", label: "Termino ng loan (taon)", min: 0, allowZero: false, max: 40 }
+        ], "Ilagay ang presyo ng bahay, down payment, ang iyong average na kita sa self-employment, mga utang, rate at termino at lilitaw dito ang bayad at mga ratio — walang button na pipindutin.");
+        if (!g.ok) return g;
+        var price = g.values.price, down = g.values.down, income = g.values.income, debts = g.values.debts, rate = g.values.rate, years = g.values.years;
+        if (years !== Math.floor(years)) return { state: "invalid", message: "Ang “Termino ng loan (taon)” ay dapat buong bilang ng taon, tulad ng 15 o 30. Pakilagay ng buong bilang." };
+        if (down >= price) return { state: "invalid", message: "Ang down payment ay dapat mas maliit kaysa presyo ng bahay, o wala nang uutangin. Pakilagay ng mas maliit na down payment." };
+        if (price > LIMIT || income > LIMIT) return { state: "limit", message: LIMIT_MSG };
+        var loan = price - down;
+        var pmt = monthlyPayment(loan, rate, years);
+        var mi = income / 12;
+        var front = pmt / mi * 100, back = (pmt + debts) / mi * 100;
+        var maxPmt = Math.min(0.28 * mi, 0.43 * mi - debts);
+        if (maxPmt < 0) maxPmt = 0;
+        var maxLoan = 0;
+        if (maxPmt > 0) {
+          if (rate === 0) maxLoan = maxPmt * years * 12;
+          else { var mr = rate / 100 / 12, n = years * 12; maxLoan = maxPmt * (1 - Math.pow(1 + mr, -n)) / mr; }
+        }
+        return { state: "ok", value: pmt, price: price, down: down, loan: loan, income: income, debts: debts,
+                 rate: rate, years: years, mi: mi, front: front, back: back, maxPmt: maxPmt,
+                 maxLoan: maxLoan, maxPrice: maxLoan + down, within: pmt <= maxPmt + 1e-9 };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var verdict = r.within
+          ? "Ang bayad na iyon ay nasa loob ng 28/43 guidance na karaniwang ginagamit ng mga lender."
+          : "Ang bayad na iyon ay higit sa 28/43 guidance na karaniwang ginagamit ng mga lender — sa mga numerong ito ang pinakamalaking bayad sa loob ng guidance ay " + fmtNum(r.maxPmt, 2) + ", na sumusuporta sa isang bahay na humigit-kumulang " + fmtNum(r.maxPrice, 2) + " kasama ang iyong down payment.";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Ang bayad sa " + fmtNum(r.loan, 2) + " sa " + fmtNum(r.rate, 2) + "% sa loob ng " + r.years + " taon ay " + fmtNum(r.value, 2) + " bawat buwan. Laban sa average na buwanang kita na " + fmtNum(r.mi, 2) + " iyon ay front-end ratio na " + fmtNum(r.front, 2) + "% at back-end ratio na " + fmtNum(r.back, 2) + "%. " + verdict
+        });
+        renderBar(ctx.bar, Math.max(0, Math.min(100, r.back / 43 * 100)));
+        ctx.legendA.textContent = "Back-end ratio: " + fmtNum(r.back, 2) + "%";
+        ctx.legendB.textContent = "Karaniwang guidance limit: 43%";
+        ctx.bar.setAttribute("aria-label", "Bar na nagpapakita ng back-end ratio na " + fmtNum(r.back, 2) + " porsyento laban sa 43 porsyentong guidance limit");
+        renderTable(ctx.breakBody, [
+          ["Presyo ng bahay", fmtNum(r.price, 2)],
+          ["Down payment", fmtNum(r.down, 2)],
+          ["Halagang inutang", fmtNum(r.loan, 2)],
+          ["Buwanang bayad (iyong resulta)", fmtNum(r.value, 2)],
+          ["Average na buwanang kita (2-taong average ÷ 12)", fmtNum(r.mi, 2)],
+          ["Front-end ratio (bayad lamang)", fmtNum(r.front, 2) + "%"],
+          ["Back-end ratio (bayad + utang)", fmtNum(r.back, 2) + "%"],
+          ["Pinakamalaking bayad sa loob ng 28/43 guidance", fmtNum(r.maxPmt, 2)],
+          ["Pinakamahal na bahay sa loob ng guidance (kasama ang iyong down payment)", fmtNum(r.maxPrice, 2)],
+          ["Nasa loob ng 28/43 guidance?", r.within ? "Oo" : "Hindi"]
+        ]);
+      }
+    };
+
+    ENGINES["simplify"] = {
+      compute: function (v) {
+        var mode = v.mode || "fraction";
+        var raw = (v.expr == null ? "" : String(v.expr)).trim();
+        if (raw === "") return { state: "empty", message: "Maglagay ng expression sa itaas — halimbawa 36/48, 7/4, 12:18 o 2x+3x — at lilitaw dito ang pinasimpleng anyo. Piliin muna kung anong uri ng expression ito." };
+        function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+        var result = null, steps = [], barPct = 100, kindLabel = "";
+        var i, m;
+        if (mode === "fraction" || mode === "mixed") {
+          m = raw.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+          var single = raw.match(/^(-?\d+)$/);
+          if (!m && !single) return { state: "invalid", message: "\u201C" + raw + "” ay hindi fraction na mababasa ng tool na ito. Gamitin ang anyong top/bottom na may buong bilang, tulad ng 36/48." };
+          var num = single ? parseInt(single[1], 10) : parseInt(m[1], 10);
+          var den = single ? 1 : parseInt(m[2], 10);
+          if (den === 0) return { state: "invalid", message: "Ang ibaba ng isang fraction ay hindi maaaring 0 — ang paghahati sa zero ay walang sagot. Pakipalitan ang bilang sa ibaba." };
+          var d = gcd(num, den);
+          var rn = num / d, rd = den / d;
+          steps.push("Ang greatest common divisor ng " + Math.abs(num) + " at " + den + " ay " + d + ".");
+          if (d > 1) steps.push("Hatiin ang itaas at ibaba sa " + d + ": " + num + " \u00F7 " + d + " = " + rn + " at " + den + " \u00F7 " + d + " = " + rd + ".");
+          else steps.push("Walang common factor na higit sa 1 ang itaas at ibaba, kaya ang fraction ay nasa lowest terms na.");
+          if (mode === "fraction") {
+            result = rd === 1 ? String(rn) : rn + "/" + rd;
+            barPct = rd !== 0 ? Math.max(0, Math.min(100, rn / rd * 100)) : 100;
+            kindLabel = "Fraction";
+          } else {
+            kindLabel = "Mixed number";
+            if (rd === 1) { result = String(rn); steps.push("Ang ibaba ay eksaktong humahati sa itaas, kaya ang sagot ay ang buong bilang na " + rn + "."); }
+            else if (Math.abs(rn) < rd) { result = rn + "/" + rd; steps.push("Ang itaas ay mas maliit kaysa ibaba, kaya mananatili itong proper fraction: " + result + "."); }
+            else {
+              var whole = Math.trunc(rn / rd), rem = Math.abs(rn) % rd;
+              result = whole + " " + rem + "/" + rd;
+              steps.push("Hatiin ang " + rn + " sa " + rd + ": iyon ay " + whole + " buo na may " + rem + " natitira, na nagbibigay ng mixed number na " + result + ".");
+              barPct = Math.max(0, Math.min(100, (rn / rd - Math.floor(rn / rd)) * 100));
+            }
+            if (mode === "mixed" && rd !== 1 && Math.abs(rn) >= rd) { /* bar set above */ }
+            else if (mode === "mixed") barPct = Math.max(0, Math.min(100, rn / rd * 100));
+          }
+        } else if (mode === "ratio") {
+          var parts = raw.split(":");
+          if (parts.length !== 2) return { state: "invalid", message: "\u201C" + raw + "” ay hindi ratio na mababasa ng tool na ito. Gamitin ang anyong a:b, tulad ng 12:18." };
+          var a = parseFloat(parts[0]), b = parseFloat(parts[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(parts[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(parts[1]).trim()) || !isFinite(a) || !isFinite(b)) return { state: "invalid", message: "\u201C" + raw + "” ay hindi ratio na mababasa ng tool na ito. Ang magkabilang panig ng a:b ay dapat mga bilang, tulad ng 12:18." };
+          if (b === 0) return { state: "invalid", message: "Ang ikalawang bilang ng isang ratio ay hindi maaaring 0. Pakipalitan ito." };
+          if (a < 0 || b < 0) return { state: "invalid", message: "Ang ratio tool na ito ay gumagana sa positibong mga bilang. Pakialis ang minus sign." };
+          var scale = 1;
+          while ((Math.abs(a * scale - Math.round(a * scale)) > 1e-9 || Math.abs(b * scale - Math.round(b * scale)) > 1e-9) && scale < 1e6) scale *= 10;
+          var ai = Math.round(a * scale), bi = Math.round(b * scale);
+          var g2 = gcd(ai, bi);
+          if (scale > 1) steps.push("I-multiply ang magkabilang panig sa " + scale + " upang maalis ang mga decimal: " + ai + ":" + bi + ".");
+          steps.push("Ang greatest common divisor ng " + ai + " at " + bi + " ay " + g2 + ".");
+          if (g2 > 1) steps.push("Hatiin ang magkabilang panig sa " + g2 + ": " + ai + " \u00F7 " + g2 + " = " + (ai / g2) + " at " + bi + " \u00F7 " + g2 + " = " + (bi / g2) + ".");
+          result = (ai / g2) + ":" + (bi / g2);
+          barPct = (ai + bi) > 0 ? ai / (ai + bi) * 100 : 100;
+          kindLabel = "Ratio";
+        } else {
+          kindLabel = "Algebra";
+          var slash = raw.match(/^([+-]?[^\/]+)\/(\d+)$/);
+          if (slash) {
+            var tm = slash[1].trim().match(/^(\d+(?:\.\d+)?)?([a-zA-Z]+)$/);
+            if (!tm) return { state: "invalid", message: "\u201C" + raw + "” ay hindi algebraic fraction na mababasa ng tool na ito. Gamitin ang anyong 6x/9 — isang term sa ibabaw ng buong bilang." };
+            var coef = tm[1] === undefined || tm[1] === "" ? 1 : parseFloat(tm[1]);
+            var vars = tm[2], dn = parseInt(slash[2], 10);
+            if (dn === 0) return { state: "invalid", message: "Ang ibaba ng isang fraction ay hindi maaaring 0. Pakipalitan ito." };
+            if (Math.abs(coef - Math.round(coef)) > 1e-9) return { state: "invalid", message: "Ang tool na ito ay nagpapasimple ng whole-number coefficients. Pakigamit ng buong bilang sa harap ng variable." };
+            var ci = Math.round(coef), gg = gcd(ci, dn);
+            steps.push("Ang greatest common divisor ng " + ci + " at " + dn + " ay " + gg + ".");
+            if (gg > 1) steps.push("Hatiin ang coefficient at ang ibaba sa " + gg + ": " + ci + " \u00F7 " + gg + " = " + (ci / gg) + " at " + dn + " \u00F7 " + gg + " = " + (dn / gg) + ".");
+            result = (dn / gg) === 1 ? (ci / gg) + vars : (ci / gg) + vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) !== 1) result = vars + "/" + (dn / gg);
+            if ((ci / gg) === 1 && (dn / gg) === 1) result = vars;
+          } else {
+            var tokens = raw.replace(/\s+/g, "").match(/[+-]?[^+-]+/g);
+            if (!tokens) return { state: "invalid", message: "\u201C" + raw + "” ay hindi expression na mababasa ng tool na ito. Gumamit ng mga term tulad ng 2x+3x o 10x-4x." };
+            var groups = {}, order = [], bad = null;
+            for (i = 0; i < tokens.length; i++) {
+              var tk = tokens[i], sign = 1;
+              if (tk.charAt(0) === "+") tk = tk.slice(1);
+              else if (tk.charAt(0) === "-") { sign = -1; tk = tk.slice(1); }
+              var mm = tk.match(/^(\d+(?:\.\d+)?)?([a-zA-Z]*)$/);
+              if (!mm || (mm[1] === undefined && mm[2] === "")) { bad = tokens[i]; break; }
+              var cf = mm[1] === undefined || mm[1] === "" ? 1 : parseFloat(mm[1]);
+              var key = mm[2] || "";
+              if (!(key in groups)) { groups[key] = 0; order.push(key); }
+              groups[key] += sign * cf;
+            }
+            if (bad !== null) return { state: "invalid", message: "\u201C" + raw + "” ay hindi expression na mababasa ng tool na ito. Gumamit ng simpleng mga term tulad ng 2x+3x, 10x-4x o 3x+2y — isang variable bawat term, walang brackets o powers." };
+            var keys = order.filter(function (k) { return Math.abs(groups[k]) > 1e-12; });
+            keys.sort(function (x, y) { if (x === "") return 1; if (y === "") return -1; return x < y ? -1 : 1; });
+            if (!keys.length) result = "0";
+            else {
+              result = keys.map(function (k, ix) {
+                var c = groups[k], ac = Math.abs(c);
+                var term = k === "" ? fmtSci(ac) : (ac === 1 ? k : fmtSci(ac) + k);
+                if (ix === 0) return (c < 0 ? "-" : "") + term;
+                return (c < 0 ? " - " : " + ") + term;
+              }).join("");
+            }
+            var combined = order.filter(function (k) { return true; }).length;
+            steps.push("Pagsama-samahin ang like terms — mga term na may eksaktong parehong variable part.");
+            steps.push("Idagdag ang mga coefficient sa loob ng bawat grupo at panatilihing hindi nagbabago ang variable part.");
+            if (keys.length < combined) steps.push("Ang mga grupong nagiging zero ay ganap na nawawala.");
+          }
+          barPct = 100;
+        }
+        return { state: "ok", value: result, result: result, steps: steps, barPct: barPct, kindLabel: kindLabel, typed: raw };
+      },
+      format: function (r) { return r.result; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.result,
+          sentenceText: r.typed + " ay napapasimple sa " + r.result + ". Ipinapakita ng mga hakbang sa ibaba kung paano eksaktong nararating iyon — walang ni-round o itinago."
+        });
+        renderBar(ctx.bar, r.barPct);
+        ctx.legendA.textContent = "Pinasimple: " + r.result;
+        ctx.legendB.textContent = "Inilagay mo: " + r.typed;
+        ctx.bar.setAttribute("aria-label", "Bar para sa pinasimpleng resulta na " + r.result);
+        var rows = r.steps.map(function (s, ix) { return ["Hakbang " + (ix + 1), s]; });
+        rows.push([r.kindLabel + " sa lowest terms (iyong resulta)", r.result]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+
+
+
+ENGINES["iul-compound-interest"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "Panimulang halaga", min: 0 }, { id: "contribution", label: "Taunang kontribusyon", min: 0 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }, { id: "index", label: "Ipinapalagay na taunang index return", min: -100, max: 100 }, { id: "cap", label: "Cap", min: 0, max: 100 }, { id: "floor", label: "Floor", min: 0, max: 100 }, { id: "participation", label: "Participation rate", min: 0, max: 1000 }],
+          "Type the starting amount, yearly contribution, taon and the crediting rules and the illustrated value appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var p = g.values.principal, contrib = g.values.contribution, years = g.values.years;
+        var idx = g.values.index, cap = g.values.cap, floor = g.values.floor, part = g.values.participation;
+        if (floor > cap) return { state: "invalid", message: "Ang floor ay hindi maaaring mas mataas sa cap. Babaan ang floor o itaas ang cap sa lilitaw dito ang ilustrasyon." };
+        var credited = Math.min(cap, Math.max(floor, idx * part / 100));
+        var fullYears = Math.floor(years), frac = years - fullYears;
+        var bal = p, paidIn = p, y;
+        for (y = 0; y < fullYears; y++) { bal = bal * (1 + credited / 100) + contrib; paidIn += contrib; }
+        if (frac > 0) { bal = bal * (1 + credited / 100 * frac) + contrib * frac; paidIn += contrib * frac; }
+        return { state: "ok", value: bal, principal: p, contrib: contrib, years: years, credited: credited, paidIn: paidIn, growth: bal - paidIn };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: "Sa credited rate na " + fmtPct(r.credited) + " sa isang taon, " + fmtNum(r.principal, 2) + " plus " + fmtNum(r.contrib, 2) +
+            " sa isang taon ay lumalaki sa " + fmtNum(r.value, 2) + " sa " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            ". Ito ay isang ilustrasyon kung paano gumagana ang index crediting \u2014 hindi isang policy quote sa hindi payo sa insurance."
+        });
+        renderBar(ctx.bar, r.value > 0 ? r.growth / r.value * 100 : 0);
+        ctx.legendA.textContent = "Credited growth: " + fmtNum(r.growth, 2);
+        ctx.legendB.textContent = "Perang inilagay mo: " + fmtNum(r.paidIn, 2);
+        ctx.bar.setAttribute("aria-label", "Bar na nagpapakita ng credited growth " + fmtNum(r.growth, 2) + " mula sa huling halaga " + fmtNum(r.value, 2));
+        renderTable(ctx.breakBody, [
+          ["Panimulang halaga", fmtNum(r.principal, 2)],
+          ["Mga kontribusyong idinagdag", fmtNum(r.paidIn - r.principal, 2)],
+          ["Kabuuang inilagay mo", fmtNum(r.paidIn, 2)],
+          ["Credited growth", fmtNum(r.growth, 2)],
+          ["Credited rate bawat taon", fmtPct(r.credited)],
+          ["Huling halaga (ang iyong resulta)", fmtNum(r.value, 2)]
+        ]);
+      }
+    };
+ENGINES["reverse-compound-interest"] = {
+      compute: function (v) {
+        var mode = v.solve || "principal";
+        var emptyMsg = "Type the target amount and the figures you know, pick what to solve for, and the missing figure appears here \u2014 no button to press.";
+        var gF = readNums(v, [{ id: "futureValue", label: "Target na future value", min: 0, allowZero: false }], emptyMsg);
+        if (!gF.ok) return gF;
+        var fv = gF.values.futureValue;
+        var n = Number(v.times) || 12;
+        var p, rate, years, g;
+        if (mode === "principal") {
+          g = readNums(v, [{ id: "rate", label: "Taunang interest rate", min: 0, max: 100 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          rate = g.values.rate; years = g.values.years;
+          p = fv / Math.pow(1 + rate / 100 / n, n * years);
+          return { state: "ok", mode: mode, value: p, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        if (mode === "rate") {
+          g = readNums(v, [{ id: "principal", label: "Panimulang halaga", min: 0, allowZero: false }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }], emptyMsg);
+          if (!g.ok) return g;
+          p = g.values.principal; years = g.values.years;
+          rate = n * (Math.pow(fv / p, 1 / (n * years)) - 1) * 100;
+          return { state: "ok", mode: mode, value: rate, principal: p, rate: rate, years: years, fv: fv, n: n };
+        }
+        g = readNums(v, [{ id: "principal", label: "Panimulang halaga", min: 0, allowZero: false }, { id: "rate", label: "Taunang interest rate", min: 0, max: 100 }], emptyMsg);
+        if (!g.ok) return g;
+        p = g.values.principal; rate = g.values.rate;
+        if (rate <= 0) return { state: "invalid", message: "Sa rate na zero, hindi kailanman lumalaki ang pera, kaya hindi makuwenta ang panahon. Maglagay ng rate na mas mataas sa zero." };
+        if (fv <= p) return { state: "invalid", message: "Ang target ay hindi mas mataas sa panimulang halaga, kaya walang panahong paglaki na kukuwentahin. Maglagay ng target na mas mataas sa panimulang halaga." };
+        years = Math.log(fv / p) / (n * Math.log(1 + rate / 100 / n));
+        return { state: "ok", mode: mode, value: years, principal: p, rate: rate, years: years, fv: fv, n: n };
+      },
+      format: function (r) { return r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var nText = r.n === 1 ? "isang beses sa isang taon" : r.n + " beses sa isang taon";
+        var sentence;
+        if (r.mode === "principal") {
+          sentence = "Upang maabot ang " + fmtNum(r.fv, 2) + " sa " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") + " sa " + fmtPct(r.rate) +
+            " sa isang taon, na-compound " + nText + ", kailangan mong magsimula sa " + fmtNum(r.principal, 2) + ".";
+        } else if (r.mode === "rate") {
+          sentence = fmtNum(r.principal, 2) + " ay lumalaki sa " + fmtNum(r.fv, 2) + " sa " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            " lamang kung ang taunang rate ay " + fmtPct(r.rate) + ", na-compound " + nText + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " ay nangangailangan ng " + fmtNum(r.years, 2) + " taon upang lumaki sa " + fmtNum(r.fv, 2) + " sa " + fmtPct(r.rate) +
+            " sa isang taon, na-compound " + nText + ".";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.mode === "rate" ? fmtPct(r.value) : fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        if (r.mode === "principal") {
+          renderBar(ctx.bar, r.fv > 0 ? r.principal / r.fv * 100 : 0);
+          ctx.legendA.textContent = "Panimulang halaga (ang iyong resulta): " + fmtNum(r.principal, 2);
+          ctx.legendB.textContent = "Target na future value: " + fmtNum(r.fv, 2);
+          ctx.bar.setAttribute("aria-label", "Bar na nagpapakita ng panimulang halaga " + fmtNum(r.principal, 2) + " mula sa target na future value " + fmtNum(r.fv, 2));
+        } else {
+          renderBar(ctx.bar, r.fv > 0 ? (r.fv - r.principal) / r.fv * 100 : 0);
+          ctx.legendA.textContent = "Paglaking kailangan: " + fmtNum(r.fv - r.principal, 2);
+          ctx.legendB.textContent = "Panimulang halaga: " + fmtNum(r.principal, 2);
+          ctx.bar.setAttribute("aria-label", "Bar na nagpapakita ng paglaking kailangan " + fmtNum(r.fv - r.principal, 2) + " mula sa target na future value " + fmtNum(r.fv, 2));
+        }
+        renderTable(ctx.breakBody, [
+          ["Target na future value", fmtNum(r.fv, 2)],
+          ["Panimulang halaga" + (r.mode === "principal" ? " (your result)" : ""), fmtNum(r.principal, 2)],
+          ["Taunang rate" + (r.mode === "rate" ? " (your result)" : ""), fmtPct(r.rate)],
+          ["Years" + (r.mode === "years" ? " (your result)" : ""), fmtNum(r.years, 2)],
+          ["Pag-compound", r.n === 1 ? "Isang beses sa isang taon" : r.n + " beses sa isang taon"]
+        ]);
+      }
+    };
+ENGINES["compound-withdrawals"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "principal", label: "Panimulang halaga", min: 0 }, { id: "rate", label: "Taunang interest rate", min: 0, max: 100 }, { id: "years", label: "Years", min: 0, allowZero: false, max: 100 }, { id: "withdrawal", label: "Halagang kinukuha bawat period", min: 0 }],
+          "Type the starting amount, yearly rate, taon and the amount you take out and the balance left appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var p = g.values.principal, rate = g.values.rate, years = g.values.years, w = g.values.withdrawal;
+        var n = Number(v.times) || 12;
+        var i = rate / 100 / n, periods = Math.round(n * years);
+        var bal = p, totW = 0, totI = 0, depPeriod = 0, k, interest, taken;
+        for (k = 1; k <= periods; k++) {
+          interest = bal * i; bal += interest; totI += interest;
+          taken = Math.min(w, bal); bal -= taken; totW += taken;
+          if (bal <= 0) { bal = 0; depPeriod = k; break; }
+        }
+        return { state: "ok", value: bal, principal: p, rate: rate, years: years, n: n, withdrawal: w, totW: totW, totI: totI, depPeriod: depPeriod, periods: periods };
+      },
+      format: function (r) { return fmtNum(r.value, 2); },
+      render: function (ctx, r) {
+        var freq = r.n === 1 ? "bawat taon" : r.n === 2 ? "bawat kalahating taon" : r.n === 4 ? "bawat quarter" : r.n === 12 ? "bawat buwan" : "bawat period";
+        var sentence;
+        if (r.depPeriod > 0) {
+          sentence = fmtNum(r.principal, 2) + " sa " + fmtPct(r.rate) + " sa isang taon, kumukuha ng " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", mauubos sa taon " + Math.ceil(r.depPeriod / r.n) + " \u2014 pagkatapos noon ay wala nang matitira pang kukunin. Sa kabuuan, kumuha ka ng " + fmtNum(r.totW, 2) + ".";
+        } else {
+          sentence = fmtNum(r.principal, 2) + " sa " + fmtPct(r.rate) + " sa isang taon, kumukuha ng " + fmtNum(r.withdrawal, 2) + " " + freq +
+            ", ay nag-iiwan ng " + fmtNum(r.value, 2) + " pagkatapos ng " + fmtNum(r.years, 0) + " " + pluralWord(r.years, "year", "years") +
+            ". Kumuha ka ng " + fmtNum(r.totW, 2) + " sa daan.";
+        }
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 2),
+          sentenceText: sentence
+        });
+        renderBar(ctx.bar, (r.totI + r.principal) > 0 ? r.totI / (r.totI + r.principal) * 100 : 0);
+        ctx.legendA.textContent = "Interes na kinita: " + fmtNum(r.totI, 2);
+        ctx.legendB.textContent = "Panimulang halaga: " + fmtNum(r.principal, 2);
+        ctx.bar.setAttribute("aria-label", "Bar na nagpapakita ng kinita na interes " + fmtNum(r.totI, 2) + " laban sa panimulang halaga na " + fmtNum(r.principal, 2));
+        var rows = [
+          ["Panimulang halaga", fmtNum(r.principal, 2)],
+          ["Interes na kinita", fmtNum(r.totI, 2)],
+          ["Kabuuang kinuha", fmtNum(r.totW, 2)],
+          ["Huling balanse (ang iyong resulta)", fmtNum(r.value, 2)]
+        ];
+        if (r.depPeriod > 0) rows.push(["Mauubos ang pera", "Taon " + Math.ceil(r.depPeriod / r.n)]);
+        renderTable(ctx.breakBody, rows);
+      }
+    };
+ENGINES["metabolic-age"] = {
+      compute: function (v) {
+        var g = readNums(v, [{ id: "age", label: "Edad sa taon", min: 10, max: 100 }, { id: "weight", label: "Timbang sa kilo", min: 30, max: 300 }, { id: "height", label: "Taas sa sentimetro", min: 100, max: 250 }],
+          "Type your age, weight and height and your metabolic age appears here \u2014 no button to press.");
+        if (!g.ok) return g;
+        var age = g.values.age, w = g.values.weight, h = g.values.height;
+        var sex = v.sex || "male";
+        var bfRaw = (v.bodyfat === undefined || v.bodyfat === null) ? "" : String(v.bodyfat).trim();
+        var bf = null;
+        if (bfRaw !== "") {
+          bf = Number(bfRaw);
+          if (!isFinite(bf) || bf < 1 || bf > 70) return { state: "invalid", message: "\u201CBody fat\u201D ay dapat isang porsyento sa pagitan ng 1 sa 70, o iniwang blangko ang kahon. Suriin ang numero sa subukan muli." };
+        }
+        var c = 10 * w + 6.25 * h + (sex === "female" ? -161 : 5);
+        var bmr, method;
+        if (bf !== null) { bmr = 370 + 21.6 * (w * (1 - bf / 100)); method = "katch"; }
+        else { bmr = c - 5 * age; method = "msj"; }
+        var rawAge = (c - bmr) / 5;
+        var met = roundHalfUp(Math.max(10, Math.min(90, rawAge)), 0);
+        return { state: "ok", value: met, bmr: bmr, age: age, sex: sex, bf: bf, method: method, weight: w, height: h };
+      },
+      format: function (r) { return fmtNum(r.value, 0); },
+      render: function (ctx, r) {
+        var diff = r.value - r.age;
+        var diffText = diff === 0 ? "kapareho ng iyong tunay na edad" :
+          Math.abs(diff) + (Math.abs(diff) === 1 ? " taon " : " taon ") + (diff > 0 ? "mas matanda kaysa iyong tunay na edad" : "mas bata kaysa iyong tunay na edad");
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: fmtNum(r.value, 0),
+          sentenceText: "Ang iyong resting burn (BMR) ay humigit-kumulang " + fmtNum(r.bmr, 0) + " calories sa isang araw. Sa Mifflin-St Jeor age curve, iyon ang burn ng isang " +
+            fmtNum(r.value, 0) + "-taong-gulang na may iyong pangangatawan, kaya ang iyong metabolic age ay humigit-kumulang " + fmtNum(r.value, 0) + " \u2014 " + diffText +
+            ". Ito ay isang pagtatantya lamang, hindi isang medikal na pagsukat."
+        });
+        renderBar(ctx.bar, r.value / 90 * 100);
+        ctx.legendA.textContent = "Metabolic age: " + fmtNum(r.value, 0) + " taon";
+        ctx.legendB.textContent = "Ang iyong tunay na edad: " + fmtNum(r.age, 0) + " taon";
+        ctx.bar.setAttribute("aria-label", "Bar na nagpapakita ng metabolic age " + fmtNum(r.value, 0) + " sa scale hanggang 90 taon");
+        renderTable(ctx.breakBody, [
+          ["Ang iyong tunay na edad", fmtNum(r.age, 0) + " taon"],
+          ["Resting burn (BMR)", fmtNum(r.bmr, 0) + " calories sa isang araw"],
+          ["Paraan ng BMR", r.method === "katch" ? "Katch-McArdle (ginagamit ang iyong body fat)" : "Mifflin-St Jeor equation"],
+          ["Metabolic age (ang iyong resulta)", fmtNum(r.value, 0) + " taon"],
+          ["Kumpara sa iyong tunay na edad", diff === 0 ? "Pareho" : Math.abs(diff) + (Math.abs(diff) === 1 ? " taon " : " taon ") + (diff > 0 ? "mas matanda" : "mas bata")]
+        ]);
+      }
+    };

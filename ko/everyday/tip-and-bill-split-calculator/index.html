@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">23.00</div>
-        <div class="result-sentence" id="sentence">3명이 각각 23.00을 지불합니다. 청구서 60.00에 팁 9.00(15.00%)을 더한 금액은 자국 통화로 총 69.00입니다.</div>
+        <div class="result-sentence" id="sentence">각각의 3 사람들은 돈을 지불한다 23.00: 청구서 60.00 게다가 팁 9.00 (15.00%)는 69.00 전체적으로 귀하의 통화로 표시됩니다.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,20 +133,20 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="총 69.00달러 중 팁 9.00달러를 표시하는 바">
+      <div class="bar" role="img" id="bar" aria-label="팁을 보여주는 바 9.00 전체 중에서 69.00">
         <div class="seg-a" style="width:13.04%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">각 사람이 지불하는 금액: 23.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">각 사람이 지불하는 비용: 23.00</span></span>
         <span><span class="swatch b"></span><span id="legend-b">팁: 9.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">귀하의 합계의 일부</th><th scope="col" class="num">가치</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>빌</td><td class="num">60.00</td></tr>
-            <tr><td>팁 (15.00%)</td><td class="num">9.00</td></tr>
+            <tr><td>Bill</td><td class="num">60.00</td></tr>
+            <tr><td>팁(15.00%)</td><td class="num">9.00</td></tr>
             <tr><td>지불할 총액</td><td class="num">69.00</td></tr>
             <tr><td>인원수</td><td class="num">3</td></tr>
             <tr><td>각 사람이 지불합니다(결과)</td><td class="num">23.00</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Everyday 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "팁과 청구서 분할", "chart": "바 테이블", "tests": [{"label": "60달러, 팁 15%, 3명", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "100달러, 20% 팁, 4명", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "45달러 지폐, 팁 없음, 1인", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "빈 입력: 청구서 상자가 비어 있습니다.", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "비어 있음", "expect_text": "상태: 비어 있음"}, {"label": "인원 0명: 청구서 60, 팁 15%, 0명", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "유효하지 않은", "expect_text": "사람은 0이 될 수 없고 결과도 없습니다"}], "fields": ["계산서", "팁", "사람들"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "바 테이블", "tests": [{"label": "60달러, 팁 15%, 3명", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "100달러, 20% 팁, 4명", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "45달러 지폐, 팁 없음, 1인", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "빈 입력: 청구서 상자가 비어 있습니다.", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "empty", "expect_text": "상태: 비어 있음"}, {"label": "인원 0명: 청구서 60, 팁 15%, 0명", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "사람은 0이 될 수 없고 결과도 없습니다"}], "fields": ["bill", "tip", "people"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

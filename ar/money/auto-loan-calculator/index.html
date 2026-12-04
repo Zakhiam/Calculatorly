@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>تم التحقق ✓</div>
         <div class="result-label">النتيجة</div>
         <div class="result" id="result">469.70</div>
-        <div class="result-sentence" id="sentence">دفعتك الشهرية هي 469.70 لاقتراض 20,000.00 (سيارة سعرها 25,000.00 ناقص وديعة 5,000.00) على مدى 4 سنوات بمعدل 6.00% سنويًا، بعملتك الخاصة.</div>
+        <div class="result-sentence" id="sentence">دفعتك الشهرية هي 469.70 لاقتراض 20,000.00 (سيارة سعرها 25,000.00 ناقص وديعة قدرها 5,000.00) على مدى 4 years في 6.00% سنويًا، بعملتك الخاصة.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,12 +137,12 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>نتيجتك، مرسومة</h2>
       <p>هذا الشريط والجدول مرسومان من الأرقام التي كتبتها أعلاه. وغيّر رقمًا وسيتغيران معه.</p>
-      <div class="bar" role="img" id="bar" aria-label="شريط يعرض الفائدة الإجمالية 2,545.63 من إجمالي المدفوع 22,545.63">
+      <div class="bar" role="img" id="bar" aria-label="شريط يعرض الفائدة الإجمالية 2,545.63 من الإجمالي المدفوع 22,545.63">
         <div class="seg-a" style="width:11.29%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">إجمالي الفائدة: 2,545.63</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">الفائدة الإجمالية: 2,545.63</span></span>
         <span><span class="swatch b"></span><span id="legend-b">المبلغ المقترض: 20,000.00</span></span>
       </div>
       <div class="table-scroll">
@@ -150,11 +150,11 @@
           <thead><tr><th scope="col">جزء من مجموعك</th><th scope="col" class="num">القيمة</th></tr></thead>
           <tbody id="break-body">
             <tr><td>سعر السيارة</td><td class="num">25,000.00</td></tr>
-            <tr><td>الدفعة الأولى</td><td class="num">−5,000.00</td></tr>
+            <tr><td>Deposit</td><td class="num">−5,000.00</td></tr>
             <tr><td>المبلغ المقترض</td><td class="num">20,000.00</td></tr>
             <tr><td>الدفعة الشهرية (نتيجتك)</td><td class="num">469.70</td></tr>
-            <tr><td>إجمالي الفائدة</td><td class="num">2,545.63</td></tr>
-            <tr><td>إجمالي المدفوع على مدى 4 سنوات</td><td class="num">22,545.63</td></tr>
+            <tr><td>الفائدة الإجمالية</td><td class="num">2,545.63</td></tr>
+            <tr><td>الإجمالي المدفوع على مدى 4 سنوات</td><td class="num">22,545.63</td></tr>
           </tbody>
         </table>
       </div>
@@ -236,7 +236,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>خطة هذه الأداة:</strong> صفحة واحدة فقط، في مركز المال، مبنية من القالب المشترك دون مكتبات ودون خادم. وعناصر الأمان التي تحتاج إلى خادم (تسجيل الدخول وقاعدة البيانات وقواعد كلمات المرور) غير قابلة للتطبيق — فهذه صفحة ثابتة بلا تسجيل دخول وبلا بيانات مخزنة.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "الدفعة الشهرية: سيارة 25,000، دفعة أولى 5,000، 6% على مدى 4 سنوات", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "الدفعة الشهرية: سيارة 20,000، دون دفعة أولى، 5% على مدى 5 سنوات", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "الدفعة الأولى تغطي السعر كاملًا: سيارة 30,000، دفعة أولى 30,000", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "مدخلات فارغة: خانة سعر السيارة تُركت فارغة", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "empty", "expect_text": "الولاية: فارغة"}, {"label": "دفعة أولى أكثر من السعر: سيارة 20,000، دفعة أولى 25,000", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "invalid", "expect_text": "دفعة أولى أكثر من السعر، بلا نتيجة"}], "fields": ["price", "deposit", "rate", "سنوات"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "auto-loan", "chart": "bar-table", "tests": [{"label": "الدفعة الشهرية: سيارة 25,000، دفعة أولى 5,000، 6% على مدى 4 سنوات", "inputs": {"price": "25000", "deposit": "5000", "rate": "6", "years": "4"}, "expect": "469.70"}, {"label": "الدفعة الشهرية: سيارة 20,000، دون دفعة أولى، 5% على مدى 5 سنوات", "inputs": {"price": "20000", "deposit": "0", "rate": "5", "years": "5"}, "expect": "377.42"}, {"label": "الدفعة الأولى تغطي السعر كاملًا: سيارة 30,000، دفعة أولى 30,000", "inputs": {"price": "30000", "deposit": "30000", "rate": "5", "years": "3"}, "expect": "0.00"}, {"label": "مدخلات فارغة: خانة سعر السيارة تُركت فارغة", "inputs": {"price": "", "deposit": "5000", "rate": "6", "years": "4"}, "expect_state": "empty", "expect_text": "الولاية: فارغة"}, {"label": "دفعة أولى أكثر من السعر: سيارة 20,000، دفعة أولى 25,000", "inputs": {"price": "20000", "deposit": "25000", "rate": "6", "years": "4"}, "expect_state": "invalid", "expect_text": "دفعة أولى أكثر من السعر، بلا نتيجة"}], "fields": ["price", "deposit", "rate", "years"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

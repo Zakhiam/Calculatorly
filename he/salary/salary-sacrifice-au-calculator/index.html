@@ -94,7 +94,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>מסומן ✓</div>
         <div class="result-label">תוצאה</div>
         <div class="result" id="result">A$3,200.00</div>
-        <div class="result-sentence" id="sentence">הקרבת A$10,000.00 חוסכת A$3,200.00 במס; שכר נטו יורד ל-A$70,680.00 ו-A$8,500.00 נכנס לסופר.</div>
+        <div class="result-sentence" id="sentence">הקרבה של A$10,000.00 חוסך A$3,200.00 במס; שכר הנטו יורד ל-A$70,680.00 ו-A$8,500.00 הולך לסופר.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -134,24 +134,24 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>התוצאה שלכם, מצוירת</h2>
       <p>פס זה וטבלה זו נמשכים מהמספרים שהקלדתם למעלה. שנו מספר והם משתנים איתו.</p>
-      <div class="bar" role="img" id="bar" aria-label="פס המראה את המס שנחסך מתוך הסכום שהוקרב">
+      <div class="bar" role="img" id="bar" aria-label="תרשים המציג את המס שנחסך מתוך הסכום שהוקרב">
         <div class="seg-a" style="width:32%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">חסך מס: A$3,200.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">הקרבן: A$10,000.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">מס שנחסך: A$3,200.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">הוקרב: A$10,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">חלק מהסכום שלך</th><th scope="col" class="num">ערך</th></tr></thead>
           <tbody id="break-body">
             <tr><td>מס על השכר המלא</td><td class="num">A$22,520.00</td></tr>
-            <tr><td>מס לאחר ההקרבה</td><td class="num">A$19,320.00</td></tr>
-            <tr><td>מס נשמר (התוצאה שלך)</td><td class="num">A$3,200.00</td></tr>
-            <tr><td>שכר קח הביתה לפני</td><td class="num">A$77,480.00</td></tr>
-            <tr><td>תשלום קח הביתה לאחר</td><td class="num">A$70,680.00</td></tr>
-            <tr><td>סכום לסופר (אחרי 15% מס קרן)</td><td class="num">A$8,500.00</td></tr>
+            <tr><td>מס אחרי ההקרבה</td><td class="num">A$19,320.00</td></tr>
+            <tr><td>מס שנחסך (התוצאה שלכם)</td><td class="num">A$3,200.00</td></tr>
+            <tr><td>שכר נטו לפני</td><td class="num">A$77,480.00</td></tr>
+            <tr><td>שכר נטו אחרי</td><td class="num">A$70,680.00</td></tr>
+            <tr><td>סכום לסופר (אחרי מס קרן של 15%)</td><td class="num">A$8,500.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>תכנן עבור הכלי הזה:</strong> עמוד אחד בלבד, במרכז השכר והמס, בנוי מהתבנית המשותפת ללא ספריות וללא שרת. פריטי אבטחה הזקוקים לשרת (כניסה, מסד נתונים, כללי סיסמה) אינם רלוונטיים - זהו עמוד סטטי ללא התחברות וללא נתונים מאוחסנים.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "משכורת-הקרבה-או", "chart": "בר-שולחן", "tests": [{"label": "משכורת של A$100,000 A$10,000 מוקרב", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "משכורת של A$60,000 A$5,000 מוקרב", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "משכורת של A$45,000 A$5,000 מוקרב", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "קלט ריק: הקרבה נותר ריק", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "ריק", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "ערך גדול מאוד: משכורת של A$999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["משכורת", "להקריב"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "salary-sacrifice-au", "chart": "בר-שולחן", "tests": [{"label": "משכורת של A$100,000 A$10,000 מוקרב", "inputs": {"salary": "100000", "sacrifice": "10000"}, "expect": "A$3,200.00"}, {"label": "משכורת של A$60,000 A$5,000 מוקרב", "inputs": {"salary": "60000", "sacrifice": "5000"}, "expect": "A$1,600.00"}, {"label": "משכורת של A$45,000 A$5,000 מוקרב", "inputs": {"salary": "45000", "sacrifice": "5000"}, "expect": "A$850.00"}, {"label": "קלט ריק: הקרבה נותר ריק", "inputs": {"salary": "100000", "sacrifice": ""}, "expect_state": "empty", "expect_text": "הודעת בקשה, ללא תוצאה, ללא NaN"}, {"label": "ערך גדול מאוד: משכורת של A$999,999,999,999", "inputs": {"salary": "999999999999", "sacrifice": "10000"}, "expect": "A$4,700.00"}], "fields": ["salary", "sacrifice"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

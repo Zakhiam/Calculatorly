@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
         <div class="result" id="result">Besoins $2,000.00, Envies $1,200.00, Épargne $800.00</div>
-        <div class="result-sentence" id="sentence">50 % pour les besoins, 30 % pour les envies et 20 % pour l'épargne, sur $4,000.00 par mois après impôts.</div>
+        <div class="result-sentence" id="sentence">50 % pour les besoins, 30 % pour les envies et 20 % pour l'épargne, à partir de $4,000.00 par mois après impôt.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -222,7 +222,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Argent, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "barre", "tests": [{"label": "Revenu mensuel $4,000 après impôt", "inputs": {"income": "4000"}, "expect": "Besoins $2,000.00, Envies $1,200.00, Épargne $800.00"}, {"label": "Revenu mensuel $3,000 après impôt", "inputs": {"income": "3000"}, "expect": "Besoins $1,500.00, Envies $900.00, Épargne $600.00"}, {"label": "Revenu nul : $0 par mois", "inputs": {"income": "0"}, "expect": "Besoins $0.00, Envies $0.00, Épargne $0.00"}, {"label": "Saisie vide : la case du revenu laissée vide", "inputs": {"income": ""}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Revenu très élevé : $999,999,999,999 par mois", "inputs": {"income": "999999999999"}, "expect": "Besoins $499,999,999,999.50, Envies $299,999,999,999.70, Épargne $199,999,999,999.80"}], "fields": ["revenu"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "barre", "tests": [{"label": "Revenu mensuel $4,000 après impôt", "inputs": {"income": "4000"}, "expect": "Besoins $2,000.00, Envies $1,200.00, Épargne $800.00"}, {"label": "Revenu mensuel $3,000 après impôt", "inputs": {"income": "3000"}, "expect": "Besoins $1,500.00, Envies $900.00, Épargne $600.00"}, {"label": "Revenu nul : $0 par mois", "inputs": {"income": "0"}, "expect": "Besoins $0.00, Envies $0.00, Épargne $0.00"}, {"label": "Saisie vide : la case du revenu laissée vide", "inputs": {"income": ""}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Revenu très élevé : $999,999,999,999 par mois", "inputs": {"income": "999999999999"}, "expect": "Besoins $499,999,999,999.50, Envies $299,999,999,999.70, Épargne $199,999,999,999.80"}], "fields": ["income"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

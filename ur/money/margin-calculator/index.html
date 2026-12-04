@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
         <div class="result" id="result">33.33% مارجن</div>
-        <div class="result-sentence" id="sentence">لاگت $60.00 اور قیمت $90.00 $30.00 کا منافع دیتے ہیں: 33.33% کا مارجن اور 50.00% کا مارک اپ۔</div>
+        <div class="result-sentence" id="sentence">لاگت $60.00 اور قیمت $90.00 کا منافع دیں $30.00: کا ایک مارجن 33.33% اور کا ایک مارک اپ 50.00%.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,11 +142,11 @@
         <table>
           <thead><tr><th scope="col">آپ کی رقم کا حصہ</th><th scope="col" class="num">قدر</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>لاگت</td><td class="num">$60.00</td></tr>
+            <tr><td>Cost</td><td class="num">$60.00</td></tr>
             <tr><td>فروخت کی قیمت</td><td class="num">$90.00</td></tr>
-            <tr><td>منافع</td><td class="num">$30.00</td></tr>
-            <tr><td>مارجن</td><td class="num">33.33%</td></tr>
-            <tr><td>مارک اپ</td><td class="num">50.00%</td></tr>
+            <tr><td>Profit</td><td class="num">$30.00</td></tr>
+            <tr><td>Margin</td><td class="num">33.33%</td></tr>
+            <tr><td>Markup</td><td class="num">50.00%</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,7 +227,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، منی ہب میں، بغیر کسی لائبریری اور سرور کے مشترکہ ٹیمپلیٹ سے بنایا گیا ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "مارجن", "chart": "مارجن", "tests": [{"label": "قیمت $60.00، قیمت $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "33.33% مارجن"}, {"label": "قیمت $40.00، قیمت $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "60.00% مارجن"}, {"label": "صفر لاگت چیک: لاگت $0.00، قیمت $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "100.00% مارجن"}, {"label": "غیر منافع بخش چیک: قیمت $80.00، قیمت $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "0.00% مارجن"}, {"label": "صفر چیک: فروخت کی قیمت صفر ہے", "inputs": {"c": "50", "p": "0"}, "expect_state": "صفر", "expect_text": "واضح پیغام: صفر سے تقسیم نہیں کیا جا سکتا"}], "fields": ["c", "ص"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "margin", "chart": "مارجن", "tests": [{"label": "قیمت $60.00، قیمت $90.00", "inputs": {"c": "60", "p": "90"}, "expect": "33.33% مارجن"}, {"label": "قیمت $40.00، قیمت $100.00", "inputs": {"c": "40", "p": "100"}, "expect": "60.00% مارجن"}, {"label": "صفر لاگت چیک: لاگت $0.00، قیمت $50.00", "inputs": {"c": "0", "p": "50"}, "expect": "100.00% مارجن"}, {"label": "غیر منافع بخش چیک: قیمت $80.00، قیمت $80.00", "inputs": {"c": "80", "p": "80"}, "expect": "0.00% مارجن"}, {"label": "صفر چیک: فروخت کی قیمت صفر ہے", "inputs": {"c": "50", "p": "0"}, "expect_state": "zero", "expect_text": "واضح پیغام: صفر سے تقسیم نہیں کیا جا سکتا"}], "fields": ["c", "p"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

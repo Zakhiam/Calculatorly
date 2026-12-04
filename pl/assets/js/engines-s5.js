@@ -14,8 +14,8 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("NZD", r.value),
-sentenceText: "Twoja płaca na rękę to " + fmtMoney("NZD", r.value) + "  rocznie (" + fmtMoney("NZD", r.monthly) +
-"  miesięcznie) z pensji " + fmtMoney("NZD", r.salary) + "  po podatku dochodowym i składce ACC dla zarabiających."
+sentenceText: "Twoja płaca na rękę to " + fmtMoney("NZD", r.value) + " rocznie (" + fmtMoney("NZD", r.monthly) +
+" miesięcznie) z pensji " + fmtMoney("NZD", r.salary) + " po podatku dochodowym i składce ACC dla zarabiających."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Płaca na rękę: " + fmtMoney("NZD", r.value);
@@ -45,7 +45,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("NZD", r.value),
-sentenceText: "Twój podatek dochodowy to " + fmtMoney("NZD", r.value) + "  rocznie od pensji " + fmtMoney("NZD", r.salary) +
+sentenceText: "Twój podatek dochodowy to " + fmtMoney("NZD", r.value) + " rocznie od pensji " + fmtMoney("NZD", r.salary) +
 ", obliczone bez żadnych odliczeń. Składka ACC nie jest wliczona."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
@@ -79,8 +79,8 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("EUR", r.value),
-sentenceText: "Twoja płaca na rękę to " + fmtMoney("EUR", r.value) + "  rocznie (" + fmtMoney("EUR", r.monthly) +
-"  miesięcznie) z pensji " + fmtMoney("EUR", r.salary) + "  po podatku dochodowym, Powszechnej składce społecznej i PRSI."
+sentenceText: "Twoja płaca na rękę to " + fmtMoney("EUR", r.value) + " rocznie (" + fmtMoney("EUR", r.monthly) +
+" miesięcznie) z pensji " + fmtMoney("EUR", r.salary) + " po podatku dochodowym, Powszechnej składce społecznej i PRSI."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Płaca na rękę: " + fmtMoney("EUR", r.value);
@@ -111,7 +111,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("EUR", r.value),
-sentenceText: "Twój podatek dochodowy to " + fmtMoney("EUR", r.value) + "  rocznie od pensji " + fmtMoney("EUR", r.salary) +
+sentenceText: "Twój podatek dochodowy to " + fmtMoney("EUR", r.value) + " rocznie od pensji " + fmtMoney("EUR", r.salary) +
 ", obliczone ze standardowymi ulgami podatkowymi. Powszechna składka społeczna i PRSI nie są wliczone."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
@@ -145,8 +145,8 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("EUR", r.value),
-sentenceText: "Twoja płaca na rękę to " + fmtMoney("EUR", r.value) + "  rocznie (" + fmtMoney("EUR", r.monthly) +
-"  miesięcznie) z pensji " + fmtMoney("EUR", r.salary) + "  po podatku dochodowym, dopłacie solidarnościowej i ubezpieczeniu społecznym, w klasie podatkowej I."
+sentenceText: "Twoja płaca na rękę to " + fmtMoney("EUR", r.value) + " rocznie (" + fmtMoney("EUR", r.monthly) +
+" miesięcznie) z pensji " + fmtMoney("EUR", r.salary) + " po podatku dochodowym, dopłacie solidarnościowej i ubezpieczeniu społecznym, w klasie podatkowej I."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Płaca na rękę: " + fmtMoney("EUR", r.value);
@@ -177,7 +177,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("EUR", r.value),
-sentenceText: "Twój podatek dochodowy to " + fmtMoney("EUR", r.value) + "  rocznie od pensji " + fmtMoney("EUR", r.salary) +
+sentenceText: "Twój podatek dochodowy to " + fmtMoney("EUR", r.value) + " rocznie od pensji " + fmtMoney("EUR", r.salary) +
 ", obliczone po kwocie podstawowej i uldze na wydatki służbowe. Ubezpieczenie społeczne i dopłata solidarnościowa nie są wliczone."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
@@ -210,8 +210,8 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("SGD", r.value),
-sentenceText: "Twoja płaca na rękę to " + fmtMoney("SGD", r.value) + "  rocznie (" + fmtMoney("SGD", r.monthly) +
-"  miesięcznie) z pensji " + fmtMoney("SGD", r.salary) + "  po składce CPF i podatku dochodowym."
+sentenceText: "Twoja płaca na rękę to " + fmtMoney("SGD", r.value) + " rocznie (" + fmtMoney("SGD", r.monthly) +
+" miesięcznie) z pensji " + fmtMoney("SGD", r.salary) + " po składce CPF i podatku dochodowym."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);
 ctx.legendA.textContent = "Płaca na rękę: " + fmtMoney("SGD", r.value);
@@ -241,7 +241,7 @@ render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
 valid: true, resultText: fmtMoney("SGD", r.value),
-sentenceText: "Twój podatek dochodowy to " + fmtMoney("SGD", r.value) + "  rocznie od pensji " + fmtMoney("SGD", r.salary) +
+sentenceText: "Twój podatek dochodowy to " + fmtMoney("SGD", r.value) + " rocznie od pensji " + fmtMoney("SGD", r.salary) +
 ", obliczone od Twojego dochodu podlegającego opłacie (pensja minus CPF). Nie są stosowane żadne inne ulgi."
 });
 renderBar(ctx.bar, r.salary > 0 ? r.value / r.salary * 100 : 0);

@@ -149,8 +149,8 @@
         <table>
           <thead><tr><th scope="col">Μέρος του σας άθροισμα</th><th scope="col" class="num">Τιμή</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Πακέτο τιμή μονάδας</td><td class="num">$0.0060 Ανά μονάδα</td></tr>
-            <tr><td>Πακέτο B τιμή μονάδας</td><td class="num">$0.0050 Ανά μονάδα</td></tr>
+            <tr><td>Πακέτο τιμή μονάδας</td><td class="num">$0.0060 ανά μονάδα</td></tr>
+            <tr><td>Πακέτο B τιμή μονάδας</td><td class="num">$0.0050 ανά μονάδα</td></tr>
             <tr><td>Διαφορά ανά μονάδα</td><td class="num">$0.0010</td></tr>
             <tr><td>Καλύτερα τιμή (το αποτέλεσμά σας)</td><td class="num">Πακέτο B είναι καλύτερα τιμή</td></tr>
           </tbody>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Πλάνο για αυτό το εργαλείο:</strong> Ένα σελίδα μόνο, στο καθημερινός κέντρο, χτισμένο από το κοινόχρηστο template με όχι libraries και όχι διακομιστής. Ασφάλεια αντικείμενα που χρειάζεται διακομιστής (σύνδεση, database, κωδικός κανόνες) είναι N/A — αυτό είναι static σελίδα με όχι σύνδεση και όχι αποθηκευμένο δεδομένα.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "Μπάρα", "tests": [{"label": "Πακέτο $3.00 για 500, πακέτο B $5.00 για 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Πακέτο B είναι καλύτερα τιμή"}, {"label": "Πακέτο $1.00 για 100, πακέτο B $3.00 για 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Πακέτο είναι καλύτερα τιμή"}, {"label": "Πακέτο μέγεθος μηδέν: πακέτο μέγεθος είναι 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "Μηδέν", "expect_text": "Πακέτο μέγεθος δεν μπορεί να είναι μηδέν"}, {"label": "Κενός είσοδος: πακέτο τιμή απομένει κενό", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "Κενός", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Πολύ μεγάλο πακέτα: $999,999,999,999 για 1,000,000 έναντι $5 για 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Πακέτο B είναι καλύτερα τιμή"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "Μπάρα", "tests": [{"label": "Πακέτο $3.00 για 500, πακέτο B $5.00 για 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Πακέτο B είναι καλύτερα τιμή"}, {"label": "Πακέτο $1.00 για 100, πακέτο B $3.00 για 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Πακέτο είναι καλύτερα τιμή"}, {"label": "Πακέτο μέγεθος μηδέν: πακέτο μέγεθος είναι 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "Πακέτο μέγεθος δεν μπορεί να είναι μηδέν"}, {"label": "Κενός είσοδος: πακέτο τιμή απομένει κενό", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "Prompt μήνυμα, όχι αποτέλεσμα, όχι NaN"}, {"label": "Πολύ μεγάλο πακέτα: $999,999,999,999 για 1,000,000 έναντι $5 για 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Πακέτο B είναι καλύτερα τιμή"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

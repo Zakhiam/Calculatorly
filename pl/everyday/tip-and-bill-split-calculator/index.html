@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sprawdzone ✓</div>
         <div class="result-label">Wynik</div>
         <div class="result" id="result">23.00</div>
-        <div class="result-sentence" id="sentence">Każda z 3 osób płaci 23.00: rachunek 60.00 plus napiwek 9.00 (15.00%) to łącznie 69.00, w Twojej własnej walucie.</div>
+        <div class="result-sentence" id="sentence">Każdy z 3 osób płaci 23.00: rachunek 60.00 plus napiwek 9.00 (15.00%) to 69.00 łącznie, w Twojej własnej walucie.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -145,7 +145,7 @@
         <table>
           <thead><tr><th scope="col">Część Twojej sumy</th><th scope="col" class="num">Wartość</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Rachunek</td><td class="num">60.00</td></tr>
+            <tr><td>Bill</td><td class="num">60.00</td></tr>
             <tr><td>Napiwek (15.00%)</td><td class="num">9.00</td></tr>
             <tr><td>Suma do zapłaty</td><td class="num">69.00</td></tr>
             <tr><td>Liczba osób</td><td class="num">3</td></tr>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan tego narzędzia:</strong> tylko jedna strona, w dziale Codzienne, zbudowana ze wspólnego szablonu bez bibliotek i bez serwera. Elementy bezpieczeństwa wymagające serwera (logowanie, baza danych, zasady haseł) nie dotyczą — to statyczna strona bez logowania i bez przechowywanych danych.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Rachunek 60, napiwek 15%, 3 osoby", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Rachunek 100, napiwek 20%, 4 osoby", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Rachunek 45, bez napiwku, 1 osoba", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Puste dane: pole rachunku pozostawione puste", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "empty", "expect_text": "Stan: pusty"}, {"label": "Zero osób: rachunek 60, napiwek 15%, 0 osób", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "Liczba osób nie może być zerowa, brak wyniku"}], "fields": ["rachunek", "tip", "people"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-table", "tests": [{"label": "Rachunek 60, napiwek 15%, 3 osoby", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Rachunek 100, napiwek 20%, 4 osoby", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Rachunek 45, bez napiwku, 1 osoba", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Puste dane: pole rachunku pozostawione puste", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "empty", "expect_text": "Stan: pusty"}, {"label": "Zero osób: rachunek 60, napiwek 15%, 0 osób", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "Liczba osób nie może być zerowa, brak wyniku"}], "fields": ["bill", "tip", "people"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
-        <div class="result" id="result">Protein 150 g, Kulhydrat 200 g, Fedt 67 g</div>
-        <div class="result-sentence" id="sentence">Protein giver 600 kalorier, kulhydrat 800 og fedt 603, fra de afrundede gram.</div>
+        <div class="result" id="result">Protein 150 g, Kulhydrater 200 g, Fedt 67 g</div>
+        <div class="result-sentence" id="sentence">Protein giver 600 kalorier, kulhydrater 800 og fedt 603, fra de afrundede gram.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -150,8 +150,8 @@
           <thead><tr><th scope="col">Del af din sum</th><th scope="col" class="num">Værdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Protein</td><td class="num">150 g (600 kalorier)</td></tr>
-            <tr><td>Kulhydrat</td><td class="num">200 g (800 kalorier)</td></tr>
-            <tr><td>Fedt</td><td class="num">67 g (603 kalorier)</td></tr>
+            <tr><td>Carbs</td><td class="num">200 g (800 kalorier)</td></tr>
+            <tr><td>Fat</td><td class="num">67 g (603 kalorier)</td></tr>
             <tr><td>Total fra de afrundede gram</td><td class="num">2003 kalorier</td></tr>
           </tbody>
         </table>
@@ -234,7 +234,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Sundhed og fitness-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "søjle", "tests": [{"label": "2,000 kalorier, 30 % protein, 40 % kulhydrat, 30 % fedt", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Protein 150 g, Kulhydrat 200 g, Fedt 67 g"}, {"label": "2,500 kalorier, 25 % protein, 50 % kulhydrat, 25 % fedt", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Protein 156 g, Kulhydrat 313 g, Fedt 69 g"}, {"label": "Fordelingen giver 90, ikke 100", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "ugyldig", "expect_text": "Protein, kulhydrat og fedt skal give 100% tilsammen"}, {"label": "Tomt input: kaloriefeltet efterladt tomt", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget store kalorier: 100,000 om dagen, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Protein 7500 g, Kulhydrat 10000 g, Fedt 3333 g"}], "fields": ["kalorier", "protein", "kulhydrat", "fedt"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "macro", "chart": "søjle", "tests": [{"label": "2,000 kalorier, 30 % protein, 40 % kulhydrat, 30 % fedt", "inputs": {"calories": "2000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Protein 150 g, Kulhydrater 200 g, Fedt 67 g"}, {"label": "2,500 kalorier, 25 % protein, 50 % kulhydrat, 25 % fedt", "inputs": {"calories": "2500", "protein": "25", "carbs": "50", "fat": "25"}, "expect": "Protein 156 g, Kulhydrater 313 g, Fedt 69 g"}, {"label": "Fordelingen giver 90, ikke 100", "inputs": {"calories": "2000", "protein": "30", "carbs": "30", "fat": "30"}, "expect_state": "invalid", "expect_text": "Protein, kulhydrat og fedt skal give 100% tilsammen"}, {"label": "Tomt input: kaloriefeltet efterladt tomt", "inputs": {"calories": "", "protein": "30", "carbs": "40", "fat": "30"}, "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget store kalorier: 100,000 om dagen, 30/40/30", "inputs": {"calories": "100000", "protein": "30", "carbs": "40", "fat": "30"}, "expect": "Protein 7500 g, Kulhydrater 10000 g, Fedt 3333 g"}], "fields": ["calories", "protein", "carbs", "fat"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

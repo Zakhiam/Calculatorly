@@ -47,7 +47,7 @@ if (value > LIMIT) return { state: "limit" };
 return { state: "ok", value: value, frm: frm };
 },
 format: function (r) {
-return r.value.toString(10) + " بالعشري = " + r.value.toString(2) + " بالثنائي، " + r.value.toString(8) + " بالثماني، " + r.value.toString(16).toUpperCase() + " بالسداسي عشري";
+return r.value.toString(10) + " بالنظام العشري = " + r.value.toString(2) + " بالنظام الثنائي، و" + r.value.toString(8) + " بالنظام الثماني، و" + r.value.toString(16).toUpperCase() + " بالنظام الست عشري";
 },
 render: function (ctx, r) {
 var b = r.value.toString(2), o = r.value.toString(8),
@@ -370,7 +370,7 @@ var profit = v.p - v.c;
 return { state: "ok", value: profit / v.p * 100, c: v.c, p: v.p, profit: profit,
 markup: (v.c !== 0) ? profit / v.c * 100 : null };
 },
-format: function (r) { return fmtNum(r.value, 2) + "% هامش"; },
+format: function (r) { return "هامش " + fmtNum(r.value, 2) + "%"; },
 render: function (ctx, r) {
 var sent = "التكلفة " + fmtMoney("USD", r.c) + " وسعر " + fmtMoney("USD", r.p) + " تعطي ربحًا قدره " + fmtMoney("USD", r.profit) + ": هامش قدره " + fmtNum(r.value, 2) + "%";
 sent += (r.markup !== null) ? " وهامش مضاف " + fmtNum(r.markup, 2) + "%."
@@ -404,7 +404,8 @@ var yrs = v.i / v.c;
 var whole = Math.floor(yrs);
 var months = Math.round((yrs - whole) * 12);
 if (months === 12) { whole += 1; months = 0; }
-var text = whole + " " + pluralWord(whole, "year", "years") + ", " + months + " " + pluralWord(months, "month", "months");
+var yearText = whole === 1 ? "سنة واحدة" : (whole === 2 ? "سنتان" : whole + " " + arQtyWord(whole, "سنة", "سنوات", "سنة"));
+var text = yearText + "، " + months + " " + arQtyWord(months, "شهر", "أشهر", "شهرًا");
 return { state: "ok", value: yrs, i: v.i, c: v.c, whole: whole, months: months, text: text };
 },
 format: function (r) { return r.text; },
@@ -518,7 +519,7 @@ r1: (-v.b + sq) / (2 * v.a), r2: (-v.b - sq) / (2 * v.a) };
 },
 format: function (r) {
 if (r.repeated) return "x = " + fmtNum(r.r1, 4) + " (جذر مكرر)";
-return "x = " + fmtNum(r.r1, 4) + "، x = " + fmtNum(r.r2, 4);
+return "x = " + fmtNum(r.r1, 4) + ", x = " + fmtNum(r.r2, 4);
 },
 render: function (ctx, r) {
 var sent, resultText;
@@ -771,7 +772,7 @@ var overtime = Math.max(0, totalH - 40);
 return { state: "ok", value: totalH, rows: rows, totalH: totalH,
 overtime: overtime, rate: rate, pay: totalH * rate };
 },
-format: function (r) { return fmtNum(r.totalH, 2) + " ساعات"; },
+format: function (r) { return fmtNum(r.totalH, 2) + " " + arQtyWord(r.totalH, "ساعة", "ساعات", "ساعة"); },
 render: function (ctx, r) {
 setResult({
 resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
@@ -875,3 +876,201 @@ renderTable(ctx.breakBody, [
 ]);
 }
 };
+    ENGINES["graph-shading"] = {
+      compute: function (v) {
+        var op = v.op || "gt";
+        if (op !== "gt" && op !== "ge" && op !== "lt" && op !== "le") op = "gt";
+        var g = readNums(v, [
+          { id: "m", label: "الميل (m)", min: -50, max: 50 },
+          { id: "b", label: "اعتراض Y (b)", min: -50, max: 50 }
+        ], "اكتب الميل والاعتراض، واختر إشارة المتباينة، وسيظهر الرسم هنا — بدون زر للضغط عليه.");
+        if (!g.ok) return g;
+        var m = g.values.m, b = g.values.b;
+        var strict = op === "gt" || op === "lt";
+        var above = op === "gt" || op === "ge";
+        var symbol = op === "gt" ? ">" : op === "ge" ? "\u2265" : op === "lt" ? "<" : "\u2264";
+        var slopePart = "";
+        if (m === 1) slopePart = "x";
+        else if (m === -1) slopePart = "-x";
+        else if (m !== 0) slopePart = fmtSci(m) + "x";
+        var rhs;
+        if (m === 0) rhs = fmtSci(b);
+        else if (b === 0) rhs = slopePart;
+        else rhs = slopePart + (b > 0 ? " + " + fmtSci(b) : " - " + fmtSci(-b));
+        var ineq = "y " + symbol + " " + rhs;
+        function side(x, y) { return (y - (m * x + b)) * (above ? 1 : -1); }
+        /* Boundary segment clipped to the [-10, 10] box. */
+        var cand = [];
+        function addCand(x, y) {
+          if (x < -10.000001 || x > 10.000001 || y < -10.000001 || y > 10.000001) return;
+          x = Math.max(-10, Math.min(10, x)); y = Math.max(-10, Math.min(10, y));
+          for (var i = 0; i < cand.length; i++) if (Math.abs(cand[i][0] - x) < 1e-9 && Math.abs(cand[i][1] - y) < 1e-9) return;
+          cand.push([x, y]);
+        }
+        addCand(-10, m * -10 + b); addCand(10, m * 10 + b);
+        if (m !== 0) { addCand((-10 - b) / m, -10); addCand((10 - b) / m, 10); }
+        var seg = cand.length >= 2 ? [cand[0], cand[1]] : null;
+        /* Shade polygon: Sutherland\u2013Hodgman clip of the box against the half-plane. */
+        var box = [[-10, -10], [10, -10], [10, 10], [-10, 10]];
+        var poly = [];
+        for (var i2 = 0; i2 < box.length; i2++) {
+          var cur = box[i2], nxt = box[(i2 + 1) % box.length];
+          var sc = side(cur[0], cur[1]), sn = side(nxt[0], nxt[1]);
+          if (sc >= 0) poly.push(cur);
+          if ((sc >= 0 && sn < 0) || (sc < 0 && sn >= 0)) {
+            var t = sc / (sc - sn);
+            poly.push([cur[0] + (nxt[0] - cur[0]) * t, cur[1] + (nxt[1] - cur[1]) * t]);
+          }
+        }
+        /* Test point: first candidate that is not on the line. */
+        var cands = [[0, 0], [0, 1], [1, 0], [0, -1], [-1, 0], [1, 1]];
+        var tp = null;
+        for (var i3 = 0; i3 < cands.length; i3++) {
+          var cx = cands[i3][0], cy = cands[i3][1];
+          if (Math.abs(cy - (m * cx + b)) > 1e-9) {
+            var lhs = cy, rv = m * cx + b;
+            var sat = op === "gt" ? lhs > rv : op === "ge" ? lhs >= rv : op === "lt" ? lhs < rv : lhs <= rv;
+            tp = { x: cx, y: cy, rhs: rv, sat: sat };
+            break;
+          }
+        }
+        return { state: "ok", value: ineq, ineq: ineq, m: m, b: b, op: op, symbol: symbol, strict: strict,
+                 above: above, seg: seg, poly: poly, tp: tp };
+      },
+      format: function (r) { return r.ineq; },
+      render: function (ctx, r) {
+        var sideWord = r.above ? "فوق" : "أسفل";
+        var tpText = r.tp
+          ? "اختبر النقطة (" + r.tp.x + ", " + r.tp.y + "): تعطي " + r.tp.y + " " + r.symbol + " " + fmtSci(r.tp.rhs) + "، وهو ما يعني " + (r.tp.sat ? "صحيحة — لذا الجانب الذي يحتوي على (" + r.tp.x + ", " + r.tp.y + ") مظللة." : "غير صحيحة — لذا الجانب الذي لا يحتوي على (" + r.tp.x + ", " + r.tp.y + ") مظللة.")
+          : "";
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.ineq,
+          sentenceText: "ظلّل " + sideWord + " الـ " + (r.strict ? "متقطع" : "متصل") + " خط الحد y = " + r.ineq.slice(4) + ". " + tpText
+        });
+        if (ctx.legendA) ctx.legendA.textContent = "الجانب المظلل: " + sideWord + " الخط";
+        if (ctx.legendB) ctx.legendB.textContent = "الحد: " + (r.strict ? "متقطع (نقاط الخط لا تُحتسب)" : "متصل (نقاط الخط تُحتسب)");
+        renderTable(ctx.breakBody, [
+          ["المتباينة (نتيجتك)", r.ineq],
+          ["خط الحد", "y = " + r.ineq.slice(4) + " \u2014 " + (r.strict ? "متقطع، لأن الإشارة صارمة" : "متصل، لأن الإشارة تتضمن المساواة")],
+          ["الجانب المظلل", sideWord.charAt(0).toUpperCase() + sideWord.slice(1) + " الخط"],
+          ["نقطة الاختبار", r.tp ? "(" + r.tp.x + ", " + r.tp.y + ") \u2192 " + (r.tp.sat ? "صحيحة، لذا يُظلَّل جانبه" : "غير صحيحة، لذا يُظلَّل الجانب الآخر") : "\u2014"],
+          ["الميل (m)", fmtSci(r.m)],
+          ["اعتراض Y (b)", fmtSci(r.b)]
+        ]);
+        var cv = document.getElementById("plot");
+        if (cv && cv.getContext) {
+          var g2 = cv.getContext("2d");
+          var W = cv.width, H = cv.height;
+          function px(x) { return (x + 10) / 20 * W; }
+          function py(y) { return (1 - (y + 10) / 20) * H; }
+          g2.clearRect(0, 0, W, H);
+          g2.strokeStyle = "#e3ddcb"; g2.lineWidth = 1;
+          for (var gx = -10; gx <= 10; gx += 2) { g2.beginPath(); g2.moveTo(px(gx), 0); g2.lineTo(px(gx), H); g2.stroke(); }
+          for (var gy = -10; gy <= 10; gy += 2) { g2.beginPath(); g2.moveTo(0, py(gy)); g2.lineTo(W, py(gy)); g2.stroke(); }
+          if (r.poly.length) {
+            g2.beginPath();
+            r.poly.forEach(function (p, ix) { if (ix === 0) g2.moveTo(px(p[0]), py(p[1])); else g2.lineTo(px(p[0]), py(p[1])); });
+            g2.closePath();
+            g2.fillStyle = "rgba(26, 110, 84, 0.28)";
+            g2.fill();
+          }
+          g2.strokeStyle = "#8a8266"; g2.lineWidth = 1.5;
+          g2.beginPath(); g2.moveTo(px(0), 0); g2.lineTo(px(0), H); g2.stroke();
+          g2.beginPath(); g2.moveTo(0, py(0)); g2.lineTo(W, py(0)); g2.stroke();
+          if (r.seg) {
+            g2.strokeStyle = "#0D352A"; g2.lineWidth = 2.5;
+            g2.setLineDash(r.strict ? [7, 5] : []);
+            g2.beginPath(); g2.moveTo(px(r.seg[0][0]), py(r.seg[0][1])); g2.lineTo(px(r.seg[1][0]), py(r.seg[1][1])); g2.stroke();
+            g2.setLineDash([]);
+          }
+          if (r.tp) {
+            g2.fillStyle = "#B8860B";
+            g2.beginPath(); g2.arc(px(r.tp.x), py(r.tp.y), 5, 0, 2 * Math.PI); g2.fill();
+          }
+          g2.fillStyle = "#0D352A";
+          g2.font = "12px sans-serif";
+          g2.fillText("x", W - 14, py(0) - 6);
+          g2.fillText("y", px(0) + 6, 14);
+        }
+      }
+    };
+
+    ENGINES["x-axis-reflection"] = {
+      compute: function (v) {
+        var mode = v.mode || "x";
+        if (mode !== "x" && mode !== "y" && mode !== "origin") mode = "x";
+        var raw = v.points == null ? "" : String(v.points).trim();
+        if (raw === "") return { state: "empty", message: "اكتب نقطة واحدة أو أكثر أعلاه — مثل 3,-2 أو عدة نقاط تفصلها فواصل منقوطة، مثل 3,-2; 5,4 — وسيظهر الانعكاس هنا. بدون زر للضغط عليه." };
+        var parts = raw.split(/[;\n]+/).map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+        var orig = [], bad = null;
+        for (var i = 0; i < parts.length; i++) {
+          var xy = parts[i].split(",");
+          if (xy.length !== 2) { bad = parts[i]; break; }
+          var x = parseFloat(xy[0]), y = parseFloat(xy[1]);
+          if (!/^-?\d+(\.\d+)?$/.test(String(xy[0]).trim()) || !/^-?\d+(\.\d+)?$/.test(String(xy[1]).trim()) || !isFinite(x) || !isFinite(y)) { bad = parts[i]; break; }
+          if (Math.abs(x) > 1e6 || Math.abs(y) > 1e6) { bad = parts[i]; break; }
+          orig.push([x, y]);
+        }
+        if (bad !== null) return { state: "invalid", message: "\u201C" + bad + "” ليست نقطة تستطيع هذه الأداة قراءتها. اكتب كل نقطة على صورة x,y بأعداد، وافصل بين عدة نقاط بفواصل منقوطة." };
+        if (!orig.length) return { state: "empty", message: "اكتب نقطة واحدة أو أكثر أعلاه — مثل 3,-2 — وسيظهر الانعكاس هنا." };
+        function refl(p) {
+          if (mode === "x") return [p[0], -p[1]];
+          if (mode === "y") return [-p[0], p[1]];
+          return [-p[0], -p[1]];
+        }
+        var reflPts = orig.map(refl);
+        var modeLabel = mode === "x" ? "المحور x" : mode === "y" ? "المحور y" : "origin";
+        var rule = mode === "x" ? "(x, y) → (x, −y): يبقى إحداثي x، وتنقلب إشارة إحداثي y."
+          : mode === "y" ? "(x, y) → (−x, y): يبقى إحداثي y، وتنقلب إشارة إحداثي x."
+          : "(x, y) → (−x, −y): ينقلب إشارة كلا الإحداثيين.";
+        var extent = 5;
+        orig.concat(reflPts).forEach(function (p) { extent = Math.max(extent, Math.ceil(Math.max(Math.abs(p[0]), Math.abs(p[1]))) + 1); });
+        return { state: "ok", value: reflPts.map(function (p) { return "(" + fmtSci(p[0]) + ", " + fmtSci(p[1]) + ")"; }).join("; "),
+                 orig: orig, refl: reflPts, mode: mode, modeLabel: modeLabel, rule: rule, extent: extent };
+      },
+      format: function (r) { return r.value; },
+      render: function (ctx, r) {
+        setResult({
+          resultEl: ctx.result, sentenceEl: ctx.sentence, msgEl: ctx.msg, stampEl: ctx.stamp,
+          valid: true, resultText: r.value,
+          sentenceText: "منعكسة في " + r.modeLabel + ": " + r.value + ". القاعدة هي " + r.rule
+        });
+        if (ctx.legendA) ctx.legendA.textContent = "خط المرآة: " + r.modeLabel;
+        if (ctx.legendB) ctx.legendB.textContent = "النقاط: " + r.orig.length;
+        var rows = r.orig.map(function (p, ix) {
+          return ["(" + fmtSci(p[0]) + ", " + fmtSci(p[1]) + ") منعكسة في " + r.modeLabel,
+                  "(" + fmtSci(r.refl[ix][0]) + ", " + fmtSci(r.refl[ix][1]) + ")"];
+        });
+        rows.push(["القاعدة", r.rule]);
+        renderTable(ctx.breakBody, rows);
+        var cv = document.getElementById("plot");
+        if (cv && cv.getContext) {
+          var g2 = cv.getContext("2d");
+          var W = cv.width, H = cv.height, E = r.extent;
+          function px(x) { return (x + E) / (2 * E) * W; }
+          function py(y) { return (1 - (y + E) / (2 * E)) * H; }
+          g2.clearRect(0, 0, W, H);
+          g2.strokeStyle = "#e3ddcb"; g2.lineWidth = 1;
+          for (var gx = -E; gx <= E; gx++) { g2.beginPath(); g2.moveTo(px(gx), 0); g2.lineTo(px(gx), H); g2.stroke(); }
+          for (var gy = -E; gy <= E; gy++) { g2.beginPath(); g2.moveTo(0, py(gy)); g2.lineTo(W, py(gy)); g2.stroke(); }
+          g2.strokeStyle = "#8a8266"; g2.lineWidth = 1.5;
+          g2.beginPath(); g2.moveTo(px(0), 0); g2.lineTo(px(0), H); g2.stroke();
+          g2.beginPath(); g2.moveTo(0, py(0)); g2.lineTo(W, py(0)); g2.stroke();
+          g2.strokeStyle = "#B8860B"; g2.lineWidth = 2;
+          if (r.mode === "x") { g2.beginPath(); g2.moveTo(0, py(0)); g2.lineTo(W, py(0)); g2.stroke(); }
+          if (r.mode === "y") { g2.beginPath(); g2.moveTo(px(0), 0); g2.lineTo(px(0), H); g2.stroke(); }
+          g2.setLineDash([4, 4]); g2.strokeStyle = "#8a8266"; g2.lineWidth = 1;
+          r.orig.forEach(function (p, ix) {
+            g2.beginPath(); g2.moveTo(px(p[0]), py(p[1])); g2.lineTo(px(r.refl[ix][0]), py(r.refl[ix][1])); g2.stroke();
+          });
+          g2.setLineDash([]);
+          r.orig.forEach(function (p) { g2.fillStyle = "#8a8266"; g2.beginPath(); g2.arc(px(p[0]), py(p[1]), 5, 0, 2 * Math.PI); g2.fill(); });
+          r.refl.forEach(function (p) { g2.fillStyle = "#1A6E54"; g2.beginPath(); g2.arc(px(p[0]), py(p[1]), 5, 0, 2 * Math.PI); g2.fill(); });
+          g2.fillStyle = "#0D352A"; g2.font = "12px sans-serif";
+          g2.fillText("رمادي = أصلي، أخضر = منعكس", 8, 16);
+        }
+      }
+    };
+
+

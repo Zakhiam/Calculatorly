@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">£1,169.18</div>
-        <div class="result-sentence" id="sentence">연이율 5.00%로 25년간 £200,000.00 대출에 대한 월 지불금은 £1,169.18입니다.</div>
+        <div class="result-sentence" id="sentence">귀하의 월별 지불액은 다음과 같습니다. £1,169.18 대출을 위해 £200,000.00 이상 25 years ~에 5.00연간 %.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -137,13 +137,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="총 지급액 £350,754.02 중 총 이자 £150,754.02를 보여주는 막대">
+      <div class="bar" role="img" id="bar" aria-label="총 이자를 표시하는 막대 £150,754.02 지불한 총액 중에서 £350,754.02">
         <div class="seg-a" style="width:42.98%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">총 이자: £150,754.02</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">영국 — 파운드(£)로 결제합니다. 대출 수수료와 보험은 포함되어 있지 않습니다.</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">United Kingdom — payment in pounds (£). Lender fees and insurance are not included.</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -152,7 +152,7 @@
             <tr><td>대출금액</td><td class="num">£200,000.00</td></tr>
             <tr><td>월별 결제(결과)</td><td class="num">£1,169.18</td></tr>
             <tr><td>총이자</td><td class="num">£150,754.02</td></tr>
-            <tr><td>25년 동안 지불한 총액</td><td class="num">£350,754.02</td></tr>
+            <tr><td>지불한 총액 25 년</td><td class="num">£350,754.02</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Money 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "주택담보대출", "chart": "바 테이블", "tests": [{"label": "25년 동안 5%로 200,000에 대한 월 지불(영국)", "inputs": {"loan": "200000", "rate": "5", "years": "25", "country": "영국"}, "expect": "£1,169.18"}, {"label": "20년 동안 4%로 월 150,000불 지불(미국)", "inputs": {"loan": "150000", "rate": "4", "years": "20", "country": "우리"}, "expect": "$908.97"}, {"label": "무이자: 10년 동안 100,000은 100,000 / 120개월입니다.", "inputs": {"loan": "100000", "rate": "0", "years": "10", "country": "영국"}, "expect": "£833.33"}, {"label": "빈 입력: 대출 금액 상자가 비어 있습니다.", "inputs": {"loan": "", "rate": "5", "years": "25", "country": "영국"}, "expect_state": "비어 있음", "expect_text": "상태: 비어 있음"}, {"label": "매우 큰 값: 25년 동안 5%로 999,999,999,999", "inputs": {"loan": "999999999999", "rate": "5", "years": "25", "country": "영국"}, "expect": "£5,845,900,415.07"}], "fields": ["대출", "비율", "년", "국가"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "mortgage", "chart": "바 테이블", "tests": [{"label": "25년 동안 5%로 200,000에 대한 월 지불(영국)", "inputs": {"loan": "200000", "rate": "5", "years": "25", "country": "uk"}, "expect": "£1,169.18"}, {"label": "20년 동안 4%로 월 150,000불 지불(미국)", "inputs": {"loan": "150000", "rate": "4", "years": "20", "country": "us"}, "expect": "$908.97"}, {"label": "무이자: 10년 동안 100,000은 100,000 / 120개월입니다.", "inputs": {"loan": "100000", "rate": "0", "years": "10", "country": "uk"}, "expect": "£833.33"}, {"label": "빈 입력: 대출 금액 상자가 비어 있습니다.", "inputs": {"loan": "", "rate": "5", "years": "25", "country": "uk"}, "expect_state": "empty", "expect_text": "상태: 비어 있음"}, {"label": "매우 큰 값: 25년 동안 5%로 999,999,999,999", "inputs": {"loan": "999999999999", "rate": "5", "years": "25", "country": "uk"}, "expect": "£5,845,900,415.07"}], "fields": ["loan", "rate", "years", "country"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

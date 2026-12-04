@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>తనిఖీ చేయబడింది ✓</div>
         <div class="result-label">ఫలితం</div>
         <div class="result" id="result">$32.88</div>
-        <div class="result-sentence" id="sentence">సంవత్సరానికి 8.00% వద్ద $5,000.00 ఇన్‌వాయిస్ 30 రోజులు ఆలస్యంగా చెల్లిస్తే $32.88 వడ్డీ చెల్లించాలి.</div>
+        <div class="result-sentence" id="sentence">A $5,000.00 invoice వద్ద 8.00% సంవత్సరానికి, చెల్లించబడింది 30 రోజులు ఆలస్యం, అప్పు $32.88 వడ్డీలో.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -153,7 +153,7 @@
             <tr><td>వార్షిక వడ్డీ రేటు</td><td class="num">8.00%</td></tr>
             <tr><td>ఆలస్యమైన రోజులు</td><td class="num">30</td></tr>
             <tr><td>చెల్లించాల్సిన వడ్డీ (మీ ఫలితం)</td><td class="num">$32.88</td></tr>
-            <tr><td>చెల్లించాల్సిన మొత్తం (ఇన్‌వాయిస్ + వడ్డీ)</td><td class="num">$5,032.88</td></tr>
+            <tr><td>చెల్లించాల్సిన మొత్తం (invoice + వడ్డీ)</td><td class="num">$5,032.88</td></tr>
           </tbody>
         </table>
       </div>
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>ఈ టూల్ కోసం ప్రణాళిక:</strong> ఒక పేజీ మాత్రమే, Salary and Tax hubలో, లైబ్రరీలు లేకుండా, సర్వర్ లేకుండా భాగస్వామ్య టెంప్లేట్ నుంచి నిర్మించబడింది. సర్వర్ అవసరమైన భద్రతా అంశాలు (login, database, password నియమాలు) N/A — ఇది లాగిన్ లేకుండా, నిల్వ చేసిన డేటా లేకుండా static పేజీ.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "8% వద్ద $5,000, 30 రోజులు ఆలస్యం", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "10% వద్ద $12,000, 90 రోజులు ఆలస్యం", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "గడువు తేదీన చెల్లించబడింది: వడ్డీ లేదు", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "ఖాళీ ఇన్‌పుట్: మొత్తం ఖాళీగా వదిలేయబడింది", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "Prompt సందేశం, ఫలితం లేదు, NaN లేదు"}, {"label": "గడువు తేదీకి ముందు చెల్లించబడింది", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "చెల్లింపు తేదీ గడువు తేదీకి ముందు, కాబట్టి ఆలస్య వడ్డీ చెల్లించాల్సిన అవసరం లేదు."}], "fields": ["మొత్తం", "rate", "due", "చెల్లించబడింది"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "invoice-late-payment", "chart": "bar-table", "tests": [{"label": "8% వద్ద $5,000, 30 రోజులు ఆలస్యం", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect": "$32.88"}, {"label": "10% వద్ద $12,000, 90 రోజులు ఆలస్యం", "inputs": {"amount": "12000", "rate": "10", "due": "2026-01-01", "paid": "2026-04-01"}, "expect": "$295.89"}, {"label": "గడువు తేదీన చెల్లించబడింది: వడ్డీ లేదు", "inputs": {"amount": "5000", "rate": "8", "due": "2026-09-01", "paid": "2026-09-01"}, "expect": "$0.00"}, {"label": "ఖాళీ ఇన్‌పుట్: మొత్తం ఖాళీగా వదిలేయబడింది", "inputs": {"amount": "", "rate": "8", "due": "2026-09-01", "paid": "2026-10-01"}, "expect_state": "empty", "expect_text": "Prompt సందేశం, ఫలితం లేదు, NaN లేదు"}, {"label": "గడువు తేదీకి ముందు చెల్లించబడింది", "inputs": {"amount": "5000", "rate": "8", "due": "2026-10-01", "paid": "2026-09-01"}, "expect_state": "range", "expect_text": "చెల్లింపు తేదీ గడువు తేదీకి ముందు, కాబట్టి ఆలస్య వడ్డీ చెల్లించాల్సిన అవసరం లేదు."}], "fields": ["amount", "rate", "due", "paid"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

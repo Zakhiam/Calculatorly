@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">36 jaar, 4 maanden, 27 dagen</div>
-        <div class="result-sentence" id="sentence">Uw leeftijd is 36 jaar, 4 maanden, 27 dagen — dat is in totaal 13,298 dagen.</div>
+        <div class="result-sentence" id="sentence">Uw leeftijd is 36 jaar, 4 maanden, 27 dagen — that is 13,298 dagen in totaal.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,7 +129,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Staaf die de leeftijd in jaren 36 weergeeft op een schaal tot 100">
+      <div class="bar" role="img" id="bar" aria-label="Balk met leeftijd in jaren 36 op een schaal tot 100">
         <div class="seg-a" style="width:36%"></div>
         <div class="seg-b"></div>
       </div>
@@ -142,8 +142,8 @@
           <thead><tr><th scope="col">Deel van uw som</th><th scope="col" class="num">Waarde</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Leeftijd (uw resultaat)</td><td class="num">36 jaar, 4 maanden, 27 dagen</td></tr>
-            <tr><td>Totale maanden</td><td class="num">436</td></tr>
-            <tr><td>Totale weken</td><td class="num">1,899</td></tr>
+            <tr><td>Totaal aantal maanden</td><td class="num">436</td></tr>
+            <tr><td>Totaal aantal weken</td><td class="num">1,899</td></tr>
             <tr><td>Totaal aantal dagen</td><td class="num">13,298</td></tr>
           </tbody>
         </table>
@@ -225,7 +225,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Datum en tijd, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "leeftijd", "chart": "bar-tafel", "tests": [{"label": "Leeftijd: geboren 15 juni 1990, gemeten op 11 november 2026", "inputs": {"dob": "1990-06-15", "asof": "2026-11-11"}, "expect": "36 jaar, 4 maanden, 27 dagen"}, {"label": "Leeftijd: geboren 1 januari 2000, gemeten op 11 november 2026", "inputs": {"dob": "2000-01-01", "asof": "2026-11-11"}, "expect": "26 jaar, 10 maanden, 10 dagen"}, {"label": "Leeftijd: geboren 15 juni 1990, gemeten op 15 juni 2026 (exacte verjaardag)", "inputs": {"dob": "1990-06-15", "asof": "2026-06-15"}, "expect": "36 jaar, 0 maanden, 0 dagen"}, {"label": "Lege invoer: het geboortedatumvak is leeg gelaten", "inputs": {"dob": "", "asof": "2026-11-11"}, "expect_state": "leeg", "expect_text": "Staat: leeg"}, {"label": "Geboortedatum na de meetdatum: geboren 2027, gemeten in 2026", "inputs": {"dob": "2027-01-01", "asof": "2026-11-11"}, "expect_state": "ongeldig", "expect_text": "Geboortedatum na meetdatum, geen resultaat"}], "fields": ["dob", "vanaf"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "age", "chart": "bar-tafel", "tests": [{"label": "Leeftijd: geboren 15 juni 1990, gemeten op 11 november 2026", "inputs": {"dob": "1990-06-15", "asof": "2026-11-11"}, "expect": "36 jaar, 4 maanden, 27 dagen"}, {"label": "Leeftijd: geboren 1 januari 2000, gemeten op 11 november 2026", "inputs": {"dob": "2000-01-01", "asof": "2026-11-11"}, "expect": "26 jaar, 10 maanden, 10 dagen"}, {"label": "Leeftijd: geboren 15 juni 1990, gemeten op 15 juni 2026 (exacte verjaardag)", "inputs": {"dob": "1990-06-15", "asof": "2026-06-15"}, "expect": "36 jaar, 0 maanden, 0 dagen"}, {"label": "Lege invoer: het geboortedatumvak is leeg gelaten", "inputs": {"dob": "", "asof": "2026-11-11"}, "expect_state": "empty", "expect_text": "Staat: leeg"}, {"label": "Geboortedatum na de meetdatum: geboren 2027, gemeten in 2026", "inputs": {"dob": "2027-01-01", "asof": "2026-11-11"}, "expect_state": "invalid", "expect_text": "Geboortedatum na meetdatum, geen resultaat"}], "fields": ["dob", "asof"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Vérifié ✓</div>
         <div class="result-label">Résultat</div>
-        <div class="result" id="result">Le pack B est le meilleur rapport qualité-prix</div>
-        <div class="result-sentence" id="sentence">Pack A : $0.0060 par unité. Pack B : $0.0050 par unité. Le pack B économise $0.0010 par unité.</div>
+        <div class="result" id="result">Le paquet B est le meilleur rapport qualité-prix</div>
+        <div class="result-sentence" id="sentence">Paquet A : $0.0060 par unité. Paquet B : $0.0050 par unité. Le paquet B économise $0.0010 par unité.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,17 +142,17 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Pack le moins cher : $0.0050 par unité</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Pack le plus cher : $0.0060 par unité</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Paquet le moins cher : $0.0050 par unité</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Paquet le plus cher : $0.0060 par unité</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Partie de votre calcul</th><th scope="col" class="num">Valeur</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Prix unitaire du pack A</td><td class="num">$0.0060 par unité</td></tr>
-            <tr><td>Prix unitaire du pack B</td><td class="num">$0.0050 par unité</td></tr>
+            <tr><td>Prix unitaire du paquet A</td><td class="num">$0.0060 par unité</td></tr>
+            <tr><td>Prix unitaire du paquet B</td><td class="num">$0.0050 par unité</td></tr>
             <tr><td>Différence par unité</td><td class="num">$0.0010</td></tr>
-            <tr><td>Meilleur rapport qualité-prix (votre résultat)</td><td class="num">Le pack B est le meilleur rapport qualité-prix</td></tr>
+            <tr><td>Meilleur rapport qualité-prix (votre résultat)</td><td class="num">Le paquet B est le meilleur rapport qualité-prix</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan pour cet outil :</strong> une seule page, dans la rubrique Quotidien, construite à partir du modèle partagé sans bibliothèques ni serveur. Les éléments de sécurité qui ont besoin d'un serveur (connexion, base de données, règles de mot de passe) sont N/A — c'est une page statique sans connexion ni données stockées.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "barre", "tests": [{"label": "Pack A $3.00 pour 500, Pack B $5.00 pour 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Le pack B est le meilleur rapport qualité-prix"}, {"label": "Pack A $1.00 pour 100, Pack B $3.00 pour 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Le pack A est le meilleur rapport qualité-prix"}, {"label": "Taille de pack nulle : la taille du pack A est 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zéro", "expect_text": "La taille d'un paquet ne peut pas être zéro"}, {"label": "Saisie vide : prix du pack A laissé vide", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "vide", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Paquets très élevés : $999,999,999,999 pour 1,000,000 contre $5 pour 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Le pack B est le meilleur rapport qualité-prix"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "barre", "tests": [{"label": "Pack A $3.00 pour 500, Pack B $5.00 pour 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Le paquet B est le meilleur rapport qualité-prix"}, {"label": "Pack A $1.00 pour 100, Pack B $3.00 pour 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Le paquet A est le meilleur rapport qualité-prix"}, {"label": "Taille de pack nulle : la taille du pack A est 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "La taille d'un paquet ne peut pas être zéro"}, {"label": "Saisie vide : prix du pack A laissé vide", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "Message d'invite, pas de résultat, pas de NaN"}, {"label": "Paquets très élevés : $999,999,999,999 pour 1,000,000 contre $5 pour 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Le paquet B est le meilleur rapport qualité-prix"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

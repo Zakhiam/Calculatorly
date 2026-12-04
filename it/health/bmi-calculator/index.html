@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Controllato ✓</div>
         <div class="result-label">Risultato</div>
         <div class="result" id="result">22.9</div>
-        <div class="result-sentence" id="sentence">Il tuo BMI è 22.9 (un peso sano). Il BMI è solo una guida — non misura da solo il grasso corporeo, i muscoli o la salute.</div>
+        <div class="result-sentence" id="sentence">Il tuo BMI è 22.9 (un peso sano). BMI is a guide only — it does not measure body fat, muscle or health on its own.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Il tuo risultato, disegnato</h2>
       <p>Questa barra e tabella sono disegnate dai numeri che hai digitato qui sopra. Cambia un numero e cambiano con esso.</p>
-      <div class="bar" role="img" id="bar" aria-label="Barra che mostra il tuo BMI 22.9 su una scala fino a 40">
+      <div class="bar" role="img" id="bar" aria-label="Barra che mostra il tuo BMI 22.9 su una scala a 40">
         <div class="seg-a" style="width:57.14%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Il tuo BMI: 22.9</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Peso sano per la tua altezza: da 56.7 a 76.3 kg</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Peso sano per la tua altezza: 56.7 a 76.3 kg</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Parte del tuo calcolo</th><th scope="col" class="num">Valore</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Peso</td><td class="num">70.0 kg</td></tr>
-            <tr><td>Altezza</td><td class="num">175.0 cm</td></tr>
+            <tr><td>Weight</td><td class="num">70.0 kg</td></tr>
+            <tr><td>Height</td><td class="num">175.0 cm</td></tr>
             <tr><td>BMI (il tuo risultato)</td><td class="num">22.9</td></tr>
-            <tr><td>Categoria</td><td class="num">un peso sano</td></tr>
-            <tr><td>Intervallo di peso sano per la tua altezza</td><td class="num">da 56.7 a 76.3 kg</td></tr>
+            <tr><td>Category</td><td class="num">un peso sano</td></tr>
+            <tr><td>Intervallo di peso sano per la tua altezza</td><td class="num">56.7 a 76.3 kg</td></tr>
           </tbody>
         </table>
       </div>
@@ -190,6 +190,7 @@
         <li><a href="../../guides/bmi-guide/">Scopri come: Guida al BMI: cosa significa il tuo indice di massa corporea<span class="d">Scopri cosa significa il BMI, come funziona la formula, e cosa dice il tuo risultato sul peso per l'altezza.</span><span class="u mono">calculatorly.online/guides/bmi-guide/</span></a></li>
         <li><a href="/it/health/bmr-calculator/">Calcolatore BMR<span class="d">Calcola il tuo tasso metabolico basale, le calorie che bruci a riposo.</span><span class="u mono">calculatorly.online/health/bmr-calculator/</span></a></li>
         <li><a href="/it/health/calorie-tdee-calculator/">Calcolatore di calorie TDEE<span class="d">Calcola il tuo fabbisogno calorico giornaliero (TDEE) dal livello di attività.</span><span class="u mono">calculatorly.online/health/calorie-tdee-calculator/</span></a></li>
+        <li><a href="/it/health/child-bmi-calculator/">Calcolatore di IMC per Bambini<span class="d">Il percentile di IMC di un bambino sulle tabelle di crescita del CDC, età da 2 a 20.</span><span class="u mono">calculatorly.online/health/child-bmi-calculator/</span></a></li>
       </ul>
     </section>
 
@@ -230,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Piano per questo strumento:</strong> una pagina soltanto, nell'hub Salute e fitness, costruita dal modello condiviso senza librerie e senza server. Le voci di sicurezza che richiedono un server (accesso, database, regole per le password) sono N/D — questa è una pagina statica senza accesso e senza dati memorizzati.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "bmi", "chart": "bar-table", "tests": [{"label": "BMI: 70 kg a 175 cm", "inputs": {"weight": "70", "height": "175", "units": "metrico"}, "expect": "22.9"}, {"label": "BMI: 154 lb a 69 pollici", "inputs": {"weight": "154", "height": "69", "units": "imperiale"}, "expect": "22.7"}, {"label": "BMI: 50 kg a 160 cm", "inputs": {"weight": "50", "height": "160", "units": "metrico"}, "expect": "19.5"}, {"label": "Dato vuoto: la casella del peso lasciata vuota", "inputs": {"weight": "", "height": "175", "units": "metrico"}, "expect_state": "vuoto", "expect_text": "Stato: vuoto"}, {"label": "Fuori intervallo: altezza di 300 cm", "inputs": {"weight": "70", "height": "300", "units": "metrico"}, "expect_state": "non valido", "expect_text": "Altezza fuori intervallo, nessun risultato"}], "fields": ["peso", "altezza", "unità"]}</script>
+    <script type="application/json" id="tool-config">{"tool":"bmi","chart":"bar-table","tests":[{"label":"BMI: 70 kg a 175 cm","inputs":{"weight":"70","height":"175","units":"metric"},"expect":"22.9"},{"label":"BMI: 154 lb a 69 pollici","inputs":{"weight":"154","height":"69","units":"imperial"},"expect":"22.7"},{"label":"BMI: 50 kg a 160 cm","inputs":{"weight":"50","height":"160","units":"metric"},"expect":"19.5"},{"label":"Dato vuoto: la casella del peso lasciata vuota","inputs":{"weight":"","height":"175","units":"metric"},"expect_state":"empty","expect_text":"Stato: vuoto"},{"label":"Fuori intervallo: altezza di 300 cm","inputs":{"weight":"70","height":"300","units":"metric"},"expect_state":"invalid","expect_text":"Altezza fuori intervallo, nessun risultato"}],"fields":["weight","height","units"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

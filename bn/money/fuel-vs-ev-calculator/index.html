@@ -100,8 +100,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>যাচাই করা হয়েছে ✓</div>
         <div class="result-label">ফলাফল</div>
-        <div class="result" id="result">পেট্রল: বছরে $1,000.00, বৈদ্যুতিক: বছরে $450.00</div>
-        <div class="result-sentence" id="sentence">বৈদ্যুতিক চালানো বছরে $550.00 সস্তা। পেট্রল প্রতি মাইলে $0.10; বৈদ্যুতিক প্রতি মাইলে $0.05।</div>
+        <div class="result" id="result">পেট্রোল: $1,000.00 প্রতি বছর, বিদ্যুৎ: $450.00 প্রতি বছর</div>
+        <div class="result-sentence" id="sentence">বৈদ্যুতিক খরচ $550.00 এক বছর কম। পেট্রোল $0.10 প্রতি মাইল; বৈদ্যুতিক $0.05 প্রতি মাইল।</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -141,23 +141,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>আপনার ফলাফল, আঁকা</h2>
       <p>এই বার আর টেবিল ওপরে আপনি লেখা সংখ্যা থেকে আঁকা হয়। একটি সংখ্যা বদলান আর সেগুলো তার সাথে বদলায়।</p>
-      <div class="bar" role="img" id="bar" aria-label="বার: সবচেয়ে দামি বার্ষিক খরচের সাথে সস্তা বার্ষিক খরচ">
+      <div class="bar" role="img" id="bar" aria-label="সবচেয়ে দামি বার্ষিক খরচের বিপরীতে সস্তা বার্ষিক খরচের বার">
         <div class="seg-a" style="width:45%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">পেট্রল: বছরে $1,000.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">বৈদ্যুতিক: বছরে $450.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">পেট্রোল: $1,000.00 প্রতি বছর</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">বৈদ্যুতিক: $450.00 প্রতি বছর</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">আপনার হিসাবের অংশ</th><th scope="col" class="num">মান</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>বছরে পেট্রলের খরচ</td><td class="num">$1,000.00</td></tr>
-            <tr><td>বছরে বৈদ্যুতিক খরচ</td><td class="num">$450.00</td></tr>
-            <tr><td>প্রতি বছরে পার্থক্য</td><td class="num">$550.00</td></tr>
-            <tr><td>প্রতি মাইলে পেট্রলের খরচ</td><td class="num">$0.10</td></tr>
-            <tr><td>প্রতি মাইলে বৈদ্যুতিক খরচ</td><td class="num">$0.05</td></tr>
+            <tr><td>প্রতি বছর পেট্রোল খরচ</td><td class="num">$1,000.00</td></tr>
+            <tr><td>প্রতি বছর বৈদ্যুতিক খরচ</td><td class="num">$450.00</td></tr>
+            <tr><td>প্রতি বছর পার্থক্য</td><td class="num">$550.00</td></tr>
+            <tr><td>প্রতি মাইল পেট্রোল খরচ</td><td class="num">$0.10</td></tr>
+            <tr><td>প্রতি মাইল বৈদ্যুতিক খরচ</td><td class="num">$0.05</td></tr>
           </tbody>
         </table>
       </div>
@@ -239,7 +239,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>এই টুলের পরিকল্পনা:</strong> শুধু একটি পাতা, টাকা হাবে, কোনো লাইব্রেরি আর কোনো সার্ভার ছাড়া ভাগ করা টেমপ্লেট থেকে বানানো। সার্ভার দরকার এমন নিরাপত্তা আইটেম (লগইন, ডেটাবেস, পাসওয়ার্ড নিয়ম) প্রযোজ্য নয় — এটি কোনো লগইন আর কোনো সংরক্ষিত তথ্য ছাড়া একটি স্থির পাতা।</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "fuel-vs-ev", "chart": "বার", "tests": [{"label": "10,000 মাইল, $3.50 দরে 35 mpg, EV $0.15 দরে 0.30 kWh/mile", "inputs": {"miles": "10000", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "পেট্রল: বছরে $1,000.00, বৈদ্যুতিক: বছরে $450.00"}, {"label": "12,000 মাইল, $4.00 দরে 25 mpg, EV $0.20 দরে 0.35 kWh/mile", "inputs": {"miles": "12000", "mpg": "25", "fuel_price": "4", "kwh_per_mile": "0.35", "elec_price": "0.2"}, "expect": "পেট্রল: বছরে $1,920.00, বৈদ্যুতিক: বছরে $840.00"}, {"label": "8,000 মাইল, $3.00 দরে 50 mpg, EV $0.30 দরে 0.40 kWh/mile", "inputs": {"miles": "8000", "mpg": "50", "fuel_price": "3", "kwh_per_mile": "0.4", "elec_price": "0.3"}, "expect": "পেট্রল: বছরে $480.00, বৈদ্যুতিক: বছরে $960.00"}, {"label": "খালি লেখা: মাইলের ঘর খালি রাখা হয়েছে", "inputs": {"miles": "", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect_state": "খালি", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় মাইল: বছরে 1,000,000,000 মাইল", "inputs": {"miles": "1000000000", "mpg": "30", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "পেট্রল: বছরে $116,666,666.67, বৈদ্যুতিক: বছরে $45,000,000.00"}], "fields": ["মাইল", "mpg", "fuel_price", "kwh_per_mile", "elec_price"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "fuel-vs-ev", "chart": "বার", "tests": [{"label": "10,000 মাইল, $3.50 দরে 35 mpg, EV $0.15 দরে 0.30 kWh/mile", "inputs": {"miles": "10000", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "পেট্রোল: $1,000.00 প্রতি বছর, বিদ্যুৎ: $450.00 প্রতি বছর"}, {"label": "12,000 মাইল, $4.00 দরে 25 mpg, EV $0.20 দরে 0.35 kWh/mile", "inputs": {"miles": "12000", "mpg": "25", "fuel_price": "4", "kwh_per_mile": "0.35", "elec_price": "0.2"}, "expect": "পেট্রোল: $1,920.00 প্রতি বছর, বিদ্যুৎ: $840.00 প্রতি বছর"}, {"label": "8,000 মাইল, $3.00 দরে 50 mpg, EV $0.30 দরে 0.40 kWh/mile", "inputs": {"miles": "8000", "mpg": "50", "fuel_price": "3", "kwh_per_mile": "0.4", "elec_price": "0.3"}, "expect": "পেট্রোল: $480.00 প্রতি বছর, বিদ্যুৎ: $960.00 প্রতি বছর"}, {"label": "খালি লেখা: মাইলের ঘর খালি রাখা হয়েছে", "inputs": {"miles": "", "mpg": "35", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect_state": "empty", "expect_text": "প্রম্পট বার্তা, কোনো ফলাফল নেই, কোনো NaN নেই"}, {"label": "খুব বড় মাইল: বছরে 1,000,000,000 মাইল", "inputs": {"miles": "1000000000", "mpg": "30", "fuel_price": "3.5", "kwh_per_mile": "0.3", "elec_price": "0.15"}, "expect": "পেট্রোল: $116,666,666.67 প্রতি বছর, বিদ্যুৎ: $45,000,000.00 প্রতি বছর"}], "fields": ["miles", "mpg", "fuel_price", "kwh_per_mile", "elec_price"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Controllato ✓</div>
         <div class="result-label">Risultato</div>
         <div class="result" id="result">Necessità $2,000.00, Desideri $1,200.00, Risparmi $800.00</div>
-        <div class="result-sentence" id="sentence">50% per le necessità, 30% per i desideri e 20% per i risparmi, da $4,000.00 al mese al netto delle imposte.</div>
+        <div class="result-sentence" id="sentence">50% per le necessità, 30% per i desideri e 20% per i risparmi, da $4,000.00 al mese dopo le imposte.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -222,7 +222,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Piano per questo strumento:</strong> una pagina soltanto, nell'hub Denaro, costruita dal modello condiviso senza librerie e senza server. Le voci di sicurezza che richiedono un server (accesso, database, regole per le password) sono N/D — questa è una pagina statica senza accesso e senza dati memorizzati.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "barra", "tests": [{"label": "Reddito mensile $4,000 dopo le imposte", "inputs": {"income": "4000"}, "expect": "Necessità $2,000.00, Desideri $1,200.00, Risparmi $800.00"}, {"label": "Reddito mensile $3,000 dopo le imposte", "inputs": {"income": "3000"}, "expect": "Necessità $1,500.00, Desideri $900.00, Risparmi $600.00"}, {"label": "Reddito zero: $0 al mese", "inputs": {"income": "0"}, "expect": "Necessità $0.00, Desideri $0.00, Risparmi $0.00"}, {"label": "Dato vuoto: la casella del reddito lasciata vuota", "inputs": {"income": ""}, "expect_state": "vuoto", "expect_text": "Messaggio di richiesta, nessun risultato, nessun NaN"}, {"label": "Reddito molto grande: $999,999,999,999 al mese", "inputs": {"income": "999999999999"}, "expect": "Necessità $499,999,999,999.50, Desideri $299,999,999,999.70, Risparmi $199,999,999,999.80"}], "fields": ["reddito"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "budget-50-30-20", "chart": "barra", "tests": [{"label": "Reddito mensile $4,000 dopo le imposte", "inputs": {"income": "4000"}, "expect": "Necessità $2,000.00, Desideri $1,200.00, Risparmi $800.00"}, {"label": "Reddito mensile $3,000 dopo le imposte", "inputs": {"income": "3000"}, "expect": "Necessità $1,500.00, Desideri $900.00, Risparmi $600.00"}, {"label": "Reddito zero: $0 al mese", "inputs": {"income": "0"}, "expect": "Necessità $0.00, Desideri $0.00, Risparmi $0.00"}, {"label": "Dato vuoto: la casella del reddito lasciata vuota", "inputs": {"income": ""}, "expect_state": "empty", "expect_text": "Messaggio di richiesta, nessun risultato, nessun NaN"}, {"label": "Reddito molto grande: $999,999,999,999 al mese", "inputs": {"income": "999999999999"}, "expect": "Necessità $499,999,999,999.50, Desideri $299,999,999,999.70, Risparmi $199,999,999,999.80"}], "fields": ["income"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

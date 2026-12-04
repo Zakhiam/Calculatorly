@@ -90,7 +90,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">€7,200.00</div>
-        <div class="result-sentence" id="sentence">Ang iyong income tax ay €7,200.00 kada taon sa sahod na €50,000.00, na kinwenta gamit ang standard tax credits. Hindi kasama ang Universal Social Charge at PRSI.</div>
+        <div class="result-sentence" id="sentence">Ang iyong income tax ay €7,200.00 sa isang taon sa sahod na €50,000.00, na kinalkula gamit ang standard tax credits. Hindi kasama ang Universal Social Charge at PRSI.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -130,22 +130,22 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng income tax na €7,200.00 sa sahod na €50,000.00">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng income tax €7,200.00 mula sa sahod €50,000.00">
         <div class="seg-a" style="width:14.4%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Income tax: €7,200.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Mga tax credit: €4,000.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Tax credits: €4,000.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Gross salary</td><td class="num">€50,000.00</td></tr>
-            <tr><td>Mga tax credit</td><td class="num">€4,000.00</td></tr>
+            <tr><td>Tax credits</td><td class="num">€4,000.00</td></tr>
             <tr><td>Income tax (ang iyong resulta)</td><td class="num">€7,200.00</td></tr>
-            <tr><td>Income tax bawat buwan</td><td class="num">€600.00</td></tr>
+            <tr><td>Income tax sa isang buwan</td><td class="num">€600.00</td></tr>
             <tr><td>Effective tax rate</td><td class="num">14.40%</td></tr>
           </tbody>
         </table>
@@ -228,7 +228,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Salary and Tax hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "income-tax-ie", "chart": "bar-table", "tests": [{"label": "Income tax: €50,000 sa 2026", "inputs": {"salary": "50000"}, "expect": "€7,200.00"}, {"label": "Income tax: €35,000 sa 2026", "inputs": {"salary": "35000"}, "expect": "€3,000.00"}, {"label": "Income tax: €120,000 sa 2026", "inputs": {"salary": "120000"}, "expect": "€35,200.00"}, {"label": "Bakanteng input: blangko ang kahon ng sahod", "inputs": {"salary": ""}, "expect_state": "bakante", "expect_text": "Estado: blangko"}, {"label": "Napakalaking halaga: €999,999,999,999 sa 2026", "inputs": {"salary": "999999999999"}, "expect": "€399,999,987,199.60"}], "fields": ["salary"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "income-tax-ie", "chart": "bar-table", "tests": [{"label": "Income tax: €50,000 sa 2026", "inputs": {"salary": "50000"}, "expect": "€7,200.00"}, {"label": "Income tax: €35,000 sa 2026", "inputs": {"salary": "35000"}, "expect": "€3,000.00"}, {"label": "Income tax: €120,000 sa 2026", "inputs": {"salary": "120000"}, "expect": "€35,200.00"}, {"label": "Bakanteng input: blangko ang kahon ng sahod", "inputs": {"salary": ""}, "expect_state": "empty", "expect_text": "Estado: blangko"}, {"label": "Napakalaking halaga: €999,999,999,999 sa 2026", "inputs": {"salary": "999999999999"}, "expect": "€399,999,987,199.60"}], "fields": ["salary"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

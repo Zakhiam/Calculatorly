@@ -157,12 +157,12 @@
         <table>
           <thead><tr><th scope="col">Osa laskustasi</th><th scope="col" class="num">Arvo</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Laina A:n kuukausimaksu</td><td class="num">$386.66</td></tr>
-            <tr><td>Laina A:n kokonaiskorko</td><td class="num">$3,199.36</td></tr>
-            <tr><td>Laina A:n kokonaismaksu</td><td class="num">$23,199.36</td></tr>
-            <tr><td>Laina B:n kuukausimaksu</td><td class="num">$377.42</td></tr>
-            <tr><td>Laina B:n kokonaiskorko</td><td class="num">$2,645.48</td></tr>
-            <tr><td>Laina B:n kokonaismaksu</td><td class="num">$22,645.48</td></tr>
+            <tr><td>Laina A kuukausimaksu</td><td class="num">$386.66</td></tr>
+            <tr><td>Laina A kokonaiskorko</td><td class="num">$3,199.36</td></tr>
+            <tr><td>Laina A maksettu yhteensä</td><td class="num">$23,199.36</td></tr>
+            <tr><td>Laina B kuukausimaksu</td><td class="num">$377.42</td></tr>
+            <tr><td>Laina B kokonaiskorko</td><td class="num">$2,645.48</td></tr>
+            <tr><td>Laina B maksettu yhteensä</td><td class="num">$22,645.48</td></tr>
             <tr><td>Ero kokonaiskorossa</td><td class="num">$553.88</td></tr>
           </tbody>
         </table>
@@ -245,7 +245,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Suunnitelma tälle työkalulle:</strong> vain yksi sivu, Raha-keskuksessa, rakennettu jaetusta mallista ilman kirjastoja ja ilman palvelinta. Turvallisuusasiat, jotka tarvitsevat palvelimen (kirjautuminen, tietokanta, salasanasäännöt), ovat N/A — tämä on staattinen sivu ilman kirjautumista ja ilman tallennettuja tietoja.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "loan-comparison", "chart": "palkki", "tests": [{"label": "$20,000 6%:lla vs. $20,000 5%:lla, molemmat 5 vuotta", "inputs": {"amount_a": "20000", "rate_a": "6", "years_a": "5", "amount_b": "20000", "rate_b": "5", "years_b": "5"}, "expect": "Laina A maksaa $553.88 enemmän kokonaiskorkoa"}, {"label": "$10,000 8%:lla vs. $10,000 7%:lla, molemmat 3 vuotta", "inputs": {"amount_a": "10000", "rate_a": "8", "years_a": "3", "amount_b": "10000", "rate_b": "7", "years_b": "3"}, "expect": "Laina A maksaa $165.34 enemmän kokonaiskorkoa"}, {"label": "$15,000 4%:lla vs. $15,000 6%:lla, molemmat 4 vuotta", "inputs": {"amount_a": "15000", "rate_a": "4", "years_a": "4", "amount_b": "15000", "rate_b": "6", "years_b": "4"}, "expect": "Laina A maksaa $652.30 vähemmän kokonaiskorkoa"}, {"label": "Tyhjä syöte: Lainan A määrä jätetty tyhjäksi", "inputs": {"amount_a": "", "rate_a": "6", "years_a": "5", "amount_b": "20000", "rate_b": "5", "years_b": "5"}, "expect_state": "tyhjä", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Erittäin suuret lainat: $999,999,999,999 6% vs. 5%, 5 vuotta", "inputs": {"amount_a": "999999999999", "rate_a": "6", "years_a": "5", "amount_b": "999999999999", "rate_b": "5", "years_b": "5"}, "expect": "Laina A maksaa $27,694,073,125.01 enemmän kokonaiskorkoa"}], "fields": ["amount_a", "rate_a", "years_a", "amount_b", "rate_b", "years_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "loan-comparison", "chart": "palkki", "tests": [{"label": "$20,000 6%:lla vs. $20,000 5%:lla, molemmat 5 vuotta", "inputs": {"amount_a": "20000", "rate_a": "6", "years_a": "5", "amount_b": "20000", "rate_b": "5", "years_b": "5"}, "expect": "Laina A maksaa $553.88 enemmän kokonaiskorkoa"}, {"label": "$10,000 8%:lla vs. $10,000 7%:lla, molemmat 3 vuotta", "inputs": {"amount_a": "10000", "rate_a": "8", "years_a": "3", "amount_b": "10000", "rate_b": "7", "years_b": "3"}, "expect": "Laina A maksaa $165.34 enemmän kokonaiskorkoa"}, {"label": "$15,000 4%:lla vs. $15,000 6%:lla, molemmat 4 vuotta", "inputs": {"amount_a": "15000", "rate_a": "4", "years_a": "4", "amount_b": "15000", "rate_b": "6", "years_b": "4"}, "expect": "Laina A maksaa $652.30 vähemmän kokonaiskorkoa"}, {"label": "Tyhjä syöte: Lainan A määrä jätetty tyhjäksi", "inputs": {"amount_a": "", "rate_a": "6", "years_a": "5", "amount_b": "20000", "rate_b": "5", "years_b": "5"}, "expect_state": "empty", "expect_text": "Kehoteviesti, ei tulosta, ei NaN:ia"}, {"label": "Erittäin suuret lainat: $999,999,999,999 6% vs. 5%, 5 vuotta", "inputs": {"amount_a": "999999999999", "rate_a": "6", "years_a": "5", "amount_b": "999999999999", "rate_b": "5", "years_b": "5"}, "expect": "Laina A maksaa $27,694,073,125.01 enemmän kokonaiskorkoa"}], "fields": ["amount_a", "rate_a", "years_a", "amount_b", "rate_b", "years_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

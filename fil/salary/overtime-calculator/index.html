@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">$187.50</div>
-        <div class="result-sentence" id="sentence">Sa USA, ang 5.00 overtime hours sa $37.50 kada oras (1.5 × $25.00) ay nagbabayad ng $187.50.</div>
+        <div class="result-sentence" id="sentence">Sa USA, 5.00 overtime hours sa $37.50 an hour (1.5 × $25.00) magbayad ng $187.50.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,23 +133,23 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Ang iyong resulta, iginuhit</h2>
       <p>Ang bar at table na ito ay iginuhit mula sa mga numerong ilalagay mo sa itaas. Baguhin ang isang numero at magbabago rin ang mga ito.</p>
-      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng overtime hours sa mga oras na nagtrabaho">
+      <div class="bar" role="img" id="bar" aria-label="Bar na nagpapakita ng overtime hours mula sa mga oras na nagtrabaho">
         <div class="seg-a" style="width:11.11%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Mga oras ng overtime: 5.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Mga ordinaryong oras: 40.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Overtime hours: 5.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Ordinary hours: 40.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Hourly rate</td><td class="num">$25.00</td></tr>
-            <tr><td>Overtime rate</td><td class="num">$37.50 kada oras (1.5 × $25.00)</td></tr>
-            <tr><td>Kabuuang mga oras na tinrabaho</td><td class="num">45.00</td></tr>
-            <tr><td>Mga ordinaryong oras</td><td class="num">40.00</td></tr>
-            <tr><td>Mga oras ng overtime</td><td class="num">5.00</td></tr>
+            <tr><td>Overtime rate</td><td class="num">$37.50 an hour (1.5 × $25.00)</td></tr>
+            <tr><td>Kabuuang oras na nagtrabaho</td><td class="num">45.00</td></tr>
+            <tr><td>Ordinary hours</td><td class="num">40.00</td></tr>
+            <tr><td>Overtime hours</td><td class="num">5.00</td></tr>
             <tr><td>Overtime pay (ang iyong resulta)</td><td class="num">$187.50</td></tr>
           </tbody>
         </table>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Salary and Tax hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "bar-table", "tests": [{"label": "USA: $25 kada oras, 45 oras", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Australia: $25 kada oras, 45 oras", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "USA: $20 kada oras, 40 oras (walang overtime)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Bakanteng input: blangko ang hourly rate", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "bakante", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking halaga: $999,999,999,999 kada oras", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["country", "rate", "mga oras"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "overtime", "chart": "bar-table", "tests": [{"label": "USA: $25 kada oras, 45 oras", "inputs": {"country": "us", "rate": "25", "hours": "45"}, "expect": "$187.50"}, {"label": "Australia: $25 kada oras, 45 oras", "inputs": {"country": "au", "rate": "25", "hours": "45"}, "expect": "$325.00"}, {"label": "USA: $20 kada oras, 40 oras (walang overtime)", "inputs": {"country": "us", "rate": "20", "hours": "40"}, "expect": "$0.00"}, {"label": "Bakanteng input: blangko ang hourly rate", "inputs": {"country": "us", "rate": "", "hours": "45"}, "expect_state": "empty", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking halaga: $999,999,999,999 kada oras", "inputs": {"country": "us", "rate": "999999999999", "hours": "45"}, "expect": "$7,499,999,999,992.50"}], "fields": ["country", "rate", "hours"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">$134.39</div>
-        <div class="result-sentence" id="sentence">10년 전 연 3.00%로 $100.00가 현재 $134.39로 $34.39(34.39%) 오른 것입니다.</div>
+        <div class="result-sentence" id="sentence">$100.00 ~에서 10 몇 년 전 3.00연간 %는 $134.39 today — a rise of $34.39 (34.39%).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,13 +133,13 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>결과가 그려졌습니다.</h2>
       <p>이 바와 테이블은 위에 입력한 숫자로 그려집니다. 숫자를 변경하면 숫자도 함께 변경됩니다.</p>
-      <div class="bar" role="img" id="bar" aria-label="과거 금액을 표시하는 막대 오늘 금액 중 $100.00 $134.39">
+      <div class="bar" role="img" id="bar" aria-label="과거 금액을 표시하는 막대 $100.00 오늘 금액 중 $134.39">
         <div class="seg-a" style="width:74.41%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">과거 금액: $100.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">오늘 금액: $134.39</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">오늘의 금액: $134.39</span></span>
       </div>
       <div class="table-scroll">
         <table>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Money 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "인플레이션", "chart": "바", "tests": [{"label": "10년 전 연 3%로 $100", "inputs": {"amount": "100", "years": "10", "rate": "3"}, "expect": "$134.39"}, {"label": "20년 전 연 2%로 $1,000", "inputs": {"amount": "1000", "years": "20", "rate": "2"}, "expect": "$1,485.95"}, {"label": "5년 전부터 연 5%로 $50", "inputs": {"amount": "50", "years": "5", "rate": "5"}, "expect": "$63.81"}, {"label": "빈 입력: 금액 상자가 비어 있습니다.", "inputs": {"amount": "", "years": "10", "rate": "3"}, "expect_state": "비어 있음", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 금액: 3%로 10년 전 $999,999,999,999", "inputs": {"amount": "999999999999", "years": "10", "rate": "3"}, "expect": "$1,343,916,379,342.78"}], "fields": ["금액", "년", "비율"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "inflation", "chart": "바", "tests": [{"label": "10년 전 연 3%로 $100", "inputs": {"amount": "100", "years": "10", "rate": "3"}, "expect": "$134.39"}, {"label": "20년 전 연 2%로 $1,000", "inputs": {"amount": "1000", "years": "20", "rate": "2"}, "expect": "$1,485.95"}, {"label": "5년 전부터 연 5%로 $50", "inputs": {"amount": "50", "years": "5", "rate": "5"}, "expect": "$63.81"}, {"label": "빈 입력: 금액 상자가 비어 있습니다.", "inputs": {"amount": "", "years": "10", "rate": "3"}, "expect_state": "empty", "expect_text": "프롬프트 메시지, 결과 없음, NaN 없음"}, {"label": "매우 큰 금액: 3%로 10년 전 $999,999,999,999", "inputs": {"amount": "999999999999", "years": "10", "rate": "3"}, "expect": "$1,343,916,379,342.78"}], "fields": ["amount", "years", "rate"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

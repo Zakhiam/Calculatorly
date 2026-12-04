@@ -96,8 +96,8 @@
       <div class="result-wrap" aria-live="polite">
         <div class="stamp" id="stamp" aria-hidden="true" hidden>چیک کیا گیا ✓</div>
         <div class="result-label">نتیجہ</div>
-        <div class="result" id="result">48.0400 سے 51.9600</div>
-        <div class="result-sentence" id="sentence">95% اعتماد کے ساتھ، حقیقی مطلب 48.0400 اور 51.9600 کے درمیان ہے۔</div>
+        <div class="result" id="result">48.0400 کو 51.9600</div>
+        <div class="result-sentence" id="sentence">کے ساتھ 95% اعتماد، حقیقی مطلب درمیان میں ہے۔ 48.0400 اور 51.9600.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -143,7 +143,7 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">غلطی کا حاشیہ: 1.9600</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">غلطی کا مارجن: 1.9600</span></span>
         <span><span class="swatch b"></span><span id="legend-b">اوسط کے ایک حصہ کے طور پر مارجن</span></span>
       </div>
       <div class="table-scroll">
@@ -235,7 +235,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>اس آلے کے لیے منصوبہ:</strong> صرف ایک صفحہ، ریاضی کے مرکز میں، مشترکہ ٹیمپلیٹ سے بنایا گیا جس میں کوئی لائبریری اور کوئی سرور نہیں ہے۔ سیکیورٹی آئٹمز جن کو سرور کی ضرورت ہے (لاگ ان، ڈیٹا بیس، پاس ورڈ کے اصول) N/A ہیں — یہ ایک مستحکم صفحہ ہے جس میں کوئی لاگ ان نہیں ہے اور نہ ہی کوئی ذخیرہ شدہ ڈیٹا ہے۔</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "اعتماد کا وقفہ", "chart": "اعتماد کا وقفہ", "tests": [{"label": "اوسط 50، معیاری انحراف 5، نمونہ 25، 95%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "95"}, "expect": "48.0400 سے 51.9600"}, {"label": "اوسط 100، معیاری انحراف 10، نمونہ 100، 95%", "inputs": {"m": "100", "s": "10", "n": "100", "conf": "95"}, "expect": "98.0400 سے 101.9600"}, {"label": "اوسط 50، معیاری انحراف 5، نمونہ 25، 99%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "99"}, "expect": "47.4240 سے 52.5760"}, {"label": "اوسط 20، معیاری انحراف 2، نمونہ 16، 90%", "inputs": {"m": "20", "s": "2", "n": "16", "conf": "90"}, "expect": "19.1775 سے 20.8225"}, {"label": "بہت چھوٹا: نمونہ کا سائز 1 ہے۔", "inputs": {"m": "50", "s": "5", "n": "1", "conf": "95"}, "expect_state": "غلطی", "expect_text": "واضح پیغام: نمونے کا سائز کم از کم 2 ہونا چاہیے۔"}], "fields": ["m", "s", "n", "conf"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "confidence-interval", "chart": "اعتماد کا وقفہ", "tests": [{"label": "اوسط 50، معیاری انحراف 5، نمونہ 25، 95%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "95"}, "expect": "48.0400 سے 51.9600"}, {"label": "اوسط 100، معیاری انحراف 10، نمونہ 100، 95%", "inputs": {"m": "100", "s": "10", "n": "100", "conf": "95"}, "expect": "98.0400 سے 101.9600"}, {"label": "اوسط 50، معیاری انحراف 5، نمونہ 25، 99%", "inputs": {"m": "50", "s": "5", "n": "25", "conf": "99"}, "expect": "47.4240 سے 52.5760"}, {"label": "اوسط 20، معیاری انحراف 2، نمونہ 16، 90%", "inputs": {"m": "20", "s": "2", "n": "16", "conf": "90"}, "expect": "19.1775 سے 20.8225"}, {"label": "بہت چھوٹا: نمونہ کا سائز 1 ہے۔", "inputs": {"m": "50", "s": "5", "n": "1", "conf": "95"}, "expect_state": "error", "expect_text": "واضح پیغام: نمونے کا سائز کم از کم 2 ہونا چاہیے۔"}], "fields": ["m", "s", "n", "conf"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

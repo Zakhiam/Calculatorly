@@ -89,7 +89,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>確認済み ✓</div>
         <div class="result-label">結果</div>
         <div class="result" id="result">60.00</div>
-        <div class="result-sentence" id="sentence">セール価格は60.00で、80.00の価格から20.00（25.00%引き）を節約しました。</div>
+        <div class="result-sentence" id="sentence">セール価格は 60.00 貯蓄した後 20.00 (25.00% 引き（価格 80.00).</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -129,20 +129,20 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>結果を図で示す</h2>
       <p>この棒グラフと表は、上で入力した数字から描かれます。数字を変えると、それに合わせて変わります。</p>
-      <div class="bar" role="img" id="bar" aria-label="棒グラフ：定価80.00のうちセール価格60.00">
+      <div class="bar" role="img" id="bar" aria-label="棒グラフ：セール価格 60.00 定価から 80.00">
         <div class="seg-a" style="width:75%"></div>
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">セール価格：60.00</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">節約額：20.00</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">セール価格： 60.00</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">節約額： 20.00</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">計算の一部</th><th scope="col" class="num">値</th></tr></thead>
           <tbody id="break-body">
             <tr><td>定価</td><td class="num">80.00</td></tr>
-            <tr><td>割引（25.00%）</td><td class="num">−20.00</td></tr>
+            <tr><td>割引（25.00%)</td><td class="num">−20.00</td></tr>
             <tr><td>節約額</td><td class="num">20.00</td></tr>
             <tr><td>セール価格（あなたの結果）</td><td class="num">60.00</td></tr>
           </tbody>
@@ -226,7 +226,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>このツールの計画：</strong> お金のハブの1ページのみで、ライブラリやサーバーなしの共有テンプレートから作られています。サーバーが必要なセキュリティ項目（ログイン、データベース、パスワードのルール）は該当なしです。これはログインや保存データのない静的なページです。</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "割引", "chart": "bar-table", "tests": [{"label": "25%引きの80のセール価格はいくらですか。", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "10%引きの120のセール価格はいくらですか。", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "丸めの確認：49.99の50%引き（49.99の半分は24.995）", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "空の入力：価格の欄が空欄です", "inputs": {"price": "", "pct": "25"}, "expect_state": "空", "expect_text": "州：空欄"}, {"label": "非常に大きな値：999,999,999,999の50%引き", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "discount", "chart": "bar-table", "tests": [{"label": "25%引きの80のセール価格はいくらですか。", "inputs": {"price": "80", "pct": "25"}, "expect": "60.00"}, {"label": "10%引きの120のセール価格はいくらですか。", "inputs": {"price": "120", "pct": "10"}, "expect": "108.00"}, {"label": "丸めの確認：49.99の50%引き（49.99の半分は24.995）", "inputs": {"price": "49.99", "pct": "50"}, "expect": "25.00"}, {"label": "空の入力：価格の欄が空欄です", "inputs": {"price": "", "pct": "25"}, "expect_state": "empty", "expect_text": "州：空欄"}, {"label": "非常に大きな値：999,999,999,999の50%引き", "inputs": {"price": "999999999999", "pct": "50"}, "expect": "499,999,999,999.50"}], "fields": ["price", "pct"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

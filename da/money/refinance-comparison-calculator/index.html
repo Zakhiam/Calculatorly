@@ -101,7 +101,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrolleret ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">Spar $256.96 om måneden</div>
-        <div class="result-sentence" id="sentence">Gammel ydelse $1,330.60, ny ydelse $1,073.64. Gebyrerne på $4,000.00 tjener sig selv hjem på 16 måneder.</div>
+        <div class="result-sentence" id="sentence">Gammel ydelse $1,330.60, ny ydelse $1,073.64. Den $4,000.00 gebyrer betaler sig selv på 16 måneder.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -146,7 +146,7 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Månedlig opsparing: $256.96</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Månedlig besparelse: $256.96</span></span>
         <span><span class="swatch b"></span><span id="legend-b">Gammel månedlig ydelse: $1,330.60</span></span>
       </div>
       <div class="table-scroll">
@@ -155,7 +155,7 @@
           <tbody id="break-body">
             <tr><td>Gammel månedlig ydelse</td><td class="num">$1,330.60</td></tr>
             <tr><td>Ny månedlig ydelse</td><td class="num">$1,073.64</td></tr>
-            <tr><td>Månedlig opsparing (dit resultat)</td><td class="num">$256.96</td></tr>
+            <tr><td>Månedlig besparelse (dit resultat)</td><td class="num">$256.96</td></tr>
             <tr><td>Refinansieringsgebyrer</td><td class="num">$4,000.00</td></tr>
             <tr><td>Break-even-måned</td><td class="num">16 måneder</td></tr>
             <tr><td>Besparelse over hele løbetiden (efter gebyrer)</td><td class="num">$88,506.23</td></tr>
@@ -240,7 +240,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette værktøj:</strong> kun én side, i Penge-hubben, bygget fra den delte skabelon uden biblioteker og uden server. Sikkerhedspunkter, der kræver en server (login, database, adgangskoderegler), er N/A — dette er en statisk side uden login og uden gemte data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "refinance-comparison", "chart": "søjle", "tests": [{"label": "$200,000 fra 7 % til 5 %, 30 år, $4,000 i gebyrer", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Spar $256.96 om måneden"}, {"label": "$150,000 fra 6.5 % til 5 %, 20 år, $3,000 i gebyrer", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "Spar $128.43 om måneden"}, {"label": "Ny sats højere: $200,000 fra 5% til 6%, 30 år", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "Koster $125.46 mere om måneden"}, {"label": "Tomt input: saldo-feltet efterladt tomt", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "tom", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget stor saldo: $999,999,999,999 fra 7% til 5%", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Spar $1,284,808,721.67 om måneden"}], "fields": ["saldo", "current_rate", "new_rate", "år", "omkostninger"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "refinance-comparison", "chart": "søjle", "tests": [{"label": "$200,000 fra 7 % til 5 %, 30 år, $4,000 i gebyrer", "inputs": {"balance": "200000", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Spar $256.96 om måneden"}, {"label": "$150,000 fra 6.5 % til 5 %, 20 år, $3,000 i gebyrer", "inputs": {"balance": "150000", "current_rate": "6.5", "new_rate": "5", "years": "20", "costs": "3000"}, "expect": "Spar $128.43 om måneden"}, {"label": "Ny sats højere: $200,000 fra 5% til 6%, 30 år", "inputs": {"balance": "200000", "current_rate": "5", "new_rate": "6", "years": "30", "costs": "4000"}, "expect": "Koster $125.46 mere om måneden"}, {"label": "Tomt input: saldo-feltet efterladt tomt", "inputs": {"balance": "", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect_state": "empty", "expect_text": "Prompt-besked, intet resultat, ingen NaN"}, {"label": "Meget stor saldo: $999,999,999,999 fra 7% til 5%", "inputs": {"balance": "999999999999", "current_rate": "7", "new_rate": "5", "years": "30", "costs": "4000"}, "expect": "Spar $1,284,808,721.67 om måneden"}], "fields": ["balance", "current_rate", "new_rate", "years", "costs"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

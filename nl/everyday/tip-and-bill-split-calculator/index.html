@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Gecontroleerd ✓</div>
         <div class="result-label">Resultaat</div>
         <div class="result" id="result">23.00</div>
-        <div class="result-sentence" id="sentence">Elk van de 3-mensen betaalt 23.00: de rekening van 60.00 plus een fooi van 9.00 (15.00%) is in totaal 69.00, in uw eigen valuta.</div>
+        <div class="result-sentence" id="sentence">Elk van de 3 personen betaalt 23.00: de rekening van 60.00 plus een fooi van 9.00 (15.00%) is 69.00 in totaal, in uw eigen valuta.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -133,7 +133,7 @@
     <section class="part" aria-labelledby="chartH">
       <h2 id="chartH"><span class="no">5</span>Uw resultaat, getekend</h2>
       <p>Deze balk en tabel zijn getekend uit de getallen die u hierboven hebt getypt. Verander een getal en ze veranderen mee.</p>
-      <div class="bar" role="img" id="bar" aria-label="Balk met de tip 9.00 van de totale 69.00">
+      <div class="bar" role="img" id="bar" aria-label="Balk met de fooi 9.00 van het totaal 69.00">
         <div class="seg-a" style="width:13.04%"></div>
         <div class="seg-b"></div>
       </div>
@@ -148,7 +148,7 @@
             <tr><td>Bill</td><td class="num">60.00</td></tr>
             <tr><td>Fooi (15.00%)</td><td class="num">9.00</td></tr>
             <tr><td>Totaal te betalen</td><td class="num">69.00</td></tr>
-            <tr><td>Aantal mensen</td><td class="num">3</td></tr>
+            <tr><td>Aantal personen</td><td class="num">3</td></tr>
             <tr><td>Elke persoon betaalt (uw resultaat)</td><td class="num">23.00</td></tr>
             <tr><td>Fooi per persoon</td><td class="num">3.00</td></tr>
           </tbody>
@@ -231,7 +231,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan voor deze tool:</strong> slechts één pagina, in de hub Elke dag, gebouwd op basis van het gedeelde sjabloon zonder bibliotheken en zonder server. Beveiligingsitems waarvoor een server nodig is (inloggen, database, wachtwoordregels) zijn n.v.t. — dit is een statische pagina zonder inloggen en zonder opgeslagen gegevens.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-tafel", "tests": [{"label": "Factuur van 60, 15% fooi, 3 mensen", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Factuur van 100, 20% fooi, 4 mensen", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Rekening van 45, geen fooi, 1 persoon", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Lege invoer: het factuurvak is leeg gelaten", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "leeg", "expect_text": "Staat: leeg"}, {"label": "Nul personen: rekening van 60, 15% fooi, 0 personen", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "ongeldig", "expect_text": "Mensen kunnen niet nul zijn, geen resultaat"}], "fields": ["factuur", "tip", "mensen"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "tip-and-bill-split", "chart": "bar-tafel", "tests": [{"label": "Factuur van 60, 15% fooi, 3 mensen", "inputs": {"bill": "60", "tip": "15", "people": "3"}, "expect": "23.00"}, {"label": "Factuur van 100, 20% fooi, 4 mensen", "inputs": {"bill": "100", "tip": "20", "people": "4"}, "expect": "30.00"}, {"label": "Rekening van 45, geen fooi, 1 persoon", "inputs": {"bill": "45", "tip": "0", "people": "1"}, "expect": "45.00"}, {"label": "Lege invoer: het factuurvak is leeg gelaten", "inputs": {"bill": "", "tip": "15", "people": "3"}, "expect_state": "empty", "expect_text": "Staat: leeg"}, {"label": "Nul personen: rekening van 60, 15% fooi, 0 personen", "inputs": {"bill": "60", "tip": "15", "people": "0"}, "expect_state": "invalid", "expect_text": "Mensen kunnen niet nul zijn, geen resultaat"}], "fields": ["bill", "tip", "people"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

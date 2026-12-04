@@ -97,7 +97,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Na-check ✓</div>
         <div class="result-label">Resulta</div>
         <div class="result" id="result">Mas sulit ang Pack B</div>
-        <div class="result-sentence" id="sentence">Pack A: $0.0060 bawat unit. Pack B: $0.0050 bawat unit. Ang Pack B ay nakakatipid ng $0.0010 bawat unit.</div>
+        <div class="result-sentence" id="sentence">Pack A: $0.0060 kada unit. Pack B: $0.0050 kada unit. Nakakatipid ang Pack B ng $0.0010 kada unit.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -142,17 +142,17 @@
         <div class="seg-b"></div>
       </div>
       <div class="bar-legend">
-        <span><span class="swatch a"></span><span id="legend-a">Mas murang pack: $0.0050 bawat unit</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Pinakamahal na pack: $0.0060 bawat unit</span></span>
+        <span><span class="swatch a"></span><span id="legend-a">Mas murang pack: $0.0050 kada unit</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Pinakamahal na pack: $0.0060 kada unit</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Bahagi ng iyong sum</th><th scope="col" class="num">Halaga</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Unit price ng Pack A</td><td class="num">$0.0060 bawat unit</td></tr>
-            <tr><td>Unit price ng Pack B</td><td class="num">$0.0050 bawat unit</td></tr>
-            <tr><td>Pagkakaiba bawat unit</td><td class="num">$0.0010</td></tr>
-            <tr><td>Mas sulit (ang iyong resulta)</td><td class="num">Mas sulit ang Pack B</td></tr>
+            <tr><td>Unit price ng Pack A</td><td class="num">$0.0060 kada unit</td></tr>
+            <tr><td>Unit price ng Pack B</td><td class="num">$0.0050 kada unit</td></tr>
+            <tr><td>Pagkakaiba kada unit</td><td class="num">$0.0010</td></tr>
+            <tr><td>Mas mahusay na halaga (ang iyong resulta)</td><td class="num">Mas sulit ang Pack B</td></tr>
           </tbody>
         </table>
       </div>
@@ -233,7 +233,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plano para sa tool na ito:</strong> isang pahina lang, sa Everyday hub, na ginawa mula sa shared template na walang libraries at walang server. Ang mga security item na nangangailangan ng server (login, database, password rules) ay N/A — ito ay static page na walang login at walang nakaimbak na data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "bar", "tests": [{"label": "Pack A $3.00 para sa 500, Pack B $5.00 para sa 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Mas sulit ang Pack B"}, {"label": "Pack A $1.00 para sa 100, Pack B $3.00 para sa 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Mas sulit ang Pack A"}, {"label": "Zero ang sukat ng pack: ang sukat ng Pack A ay 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "Hindi maaaring zero ang pack size"}, {"label": "Bakanteng input: blangko ang presyo ng Pack A", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "bakante", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking mga pack: $999,999,999,999 para sa 1,000,000 vs $5 para sa 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Mas sulit ang Pack B"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "unit-price", "chart": "bar", "tests": [{"label": "Pack A $3.00 para sa 500, Pack B $5.00 para sa 1,000", "inputs": {"price_a": "3", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect": "Mas sulit ang Pack B"}, {"label": "Pack A $1.00 para sa 100, Pack B $3.00 para sa 200", "inputs": {"price_a": "1", "size_a": "100", "price_b": "3", "size_b": "200"}, "expect": "Mas sulit ang Pack A"}, {"label": "Zero ang sukat ng pack: ang sukat ng Pack A ay 0", "inputs": {"price_a": "3", "size_a": "0", "price_b": "5", "size_b": "1000"}, "expect_state": "zero", "expect_text": "Hindi maaaring zero ang pack size"}, {"label": "Bakanteng input: blangko ang presyo ng Pack A", "inputs": {"price_a": "", "size_a": "500", "price_b": "5", "size_b": "1000"}, "expect_state": "empty", "expect_text": "Prompt message, walang resulta, walang NaN"}, {"label": "Napakalaking mga pack: $999,999,999,999 para sa 1,000,000 vs $5 para sa 1,000", "inputs": {"price_a": "999999999999", "size_a": "1000000", "price_b": "5", "size_b": "1000"}, "expect": "Mas sulit ang Pack B"}], "fields": ["price_a", "size_a", "price_b", "size_b"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

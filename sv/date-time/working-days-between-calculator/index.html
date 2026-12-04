@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Kontrollerad ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">4 arbetsdagar</div>
-        <div class="result-sentence" id="sentence">Från 2 november 2026 till 6 november 2026 finns det 5 arbetsdagar, och med 1 allmän helgdag borttagen finns det 4 arbetsdagar.</div>
+        <div class="result-sentence" id="sentence">Från 2 November 2026 till 6 November 2026 det finns 5 affärsdagar, och med 1 allmän helgdag borttagna finns det 4 arbetsdagar.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -139,17 +139,17 @@
       </div>
       <div class="bar-legend">
         <span><span class="swatch a"></span><span id="legend-a">Arbetsdagar: 4</span></span>
-        <span><span class="swatch b"></span><span id="legend-b">Arbetsdagar före helgdagar: 5</span></span>
+        <span><span class="swatch b"></span><span id="legend-b">Affärsdagar före helgdagar: 5</span></span>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">Del av din summa</th><th scope="col" class="num">Värde</th></tr></thead>
           <tbody id="break-body">
-            <tr><td>Startdatum</td><td class="num">2 november 2026</td></tr>
-            <tr><td>Slutdatum</td><td class="num">6 november 2026</td></tr>
-            <tr><td>Totala dagar (båda ändar räknade)</td><td class="num">5</td></tr>
+            <tr><td>Startdatum</td><td class="num">2 November 2026</td></tr>
+            <tr><td>Slutdatum</td><td class="num">6 November 2026</td></tr>
+            <tr><td>Totala dagar (båda slutdatumen räknade)</td><td class="num">5</td></tr>
             <tr><td>Helgdagar</td><td class="num">0</td></tr>
-            <tr><td>Arbetsdagar</td><td class="num">5</td></tr>
+            <tr><td>Affärsdagar</td><td class="num">5</td></tr>
             <tr><td>Allmänna helgdagar</td><td class="num">1</td></tr>
             <tr><td>Arbetsdagar (ditt resultat)</td><td class="num">4</td></tr>
           </tbody>
@@ -232,7 +232,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan för det här verktyget:</strong> en sida bara, i datum- och tidshubben, byggd från den delade mallen utan bibliotek och utan server. Säkerhetssaker som behöver en server (inloggning, databas, lösenordsregler) är ej tillämpliga – detta är en statisk sida utan inloggning och utan lagrad data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "working-days-between", "chart": "bar-table", "tests": [{"label": "2 till 6 november 2026, 1 helgdag", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "1"}, "expect": "4 arbetsdagar"}, {"label": "2 till 6 november 2026, inga helgdagar", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "0"}, "expect": "5 arbetsdagar"}, {"label": "Lördag 7 till söndag 8 november 2026, inga helgdagar", "inputs": {"start": "2026-11-07", "end": "2026-11-08", "holidays": "0"}, "expect": "0 arbetsdagar"}, {"label": "Tom inmatning: slutdatumet lämnas tomt", "inputs": {"start": "2026-11-02", "end": "", "holidays": "1"}, "expect_state": "tom", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Fler helgdagar än arbetsdagar", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "9"}, "expect_state": "range", "expect_text": "Helgdagar kan inte vara fler än arbetsdagarna i intervallet."}], "fields": ["start", "slut", "helgdagar"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "working-days-between", "chart": "bar-table", "tests": [{"label": "2 till 6 november 2026, 1 helgdag", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "1"}, "expect": "4 arbetsdagar"}, {"label": "2 till 6 november 2026, inga helgdagar", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "0"}, "expect": "5 arbetsdagar"}, {"label": "Lördag 7 till söndag 8 november 2026, inga helgdagar", "inputs": {"start": "2026-11-07", "end": "2026-11-08", "holidays": "0"}, "expect": "0 arbetsdagar"}, {"label": "Tom inmatning: slutdatumet lämnas tomt", "inputs": {"start": "2026-11-02", "end": "", "holidays": "1"}, "expect_state": "empty", "expect_text": "Promptmeddelande, inget resultat, inget NaN"}, {"label": "Fler helgdagar än arbetsdagar", "inputs": {"start": "2026-11-02", "end": "2026-11-06", "holidays": "9"}, "expect_state": "range", "expect_text": "Helgdagar kan inte vara fler än arbetsdagarna i intervallet."}], "fields": ["start", "end", "holidays"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

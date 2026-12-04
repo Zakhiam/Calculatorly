@@ -85,7 +85,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>확인함 ✓</div>
         <div class="result-label">결과</div>
         <div class="result" id="result">8.8963%</div>
-        <div class="result-sentence" id="sentence">현금 흐름 -1,000.00, 300.00, 400.00, 500.00은 연간 내부 수익률 8.8963%를 제공합니다.</div>
+        <div class="result-sentence" id="sentence">현금 흐름 -1,000.00, 300.00, 400.00, 500.00 내부 수익률을 제공 8.8963연간 %.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -223,7 +223,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>이 도구에 대한 계획:</strong> 라이브러리나 서버 없이 공유 템플릿으로 구축된 Money 허브의 한 페이지만 가능합니다. 서버가 필요한 보안 항목(로그인, 데이터베이스, 비밀번호 규칙)은 N/A입니다. 로그인이 없고 저장된 데이터가 없는 정적 페이지입니다.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "이야", "chart": "이야", "tests": [{"label": "$100.00를 투자하고 1년 후에 $110.00를 받습니다.", "inputs": {"flows": "-100, 110"}, "expect": "10.0000%"}, {"label": "$100.00를 투자하고 $60.00와 $60.00를 받습니다.", "inputs": {"flows": "-100, 60, 60"}, "expect": "13.0662%"}, {"label": "$1,000.00를 투자하고 $300.00, $400.00, $500.00를 받습니다.", "inputs": {"flows": "-1000, 300, 400, 500"}, "expect": "8.8963%"}, {"label": "$5,000.00 투자, $1,500.00, $2,000.00, $2,500.00, $1,000.00 받기", "inputs": {"flows": "-5000, 1500, 2000, 2500, 1000"}, "expect": "15.3221%"}, {"label": "부호 변경 없음: 모든 흐름이 양수이므로 IRR이 존재하지 않습니다.", "inputs": {"flows": "100, 110"}, "expect_state": "오류", "expect_text": "명확한 메시지: 내부 수익률이 존재하지 않습니다."}], "fields": ["흐름"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "irr", "chart": "이야", "tests": [{"label": "$100.00를 투자하고 1년 후에 $110.00를 받습니다.", "inputs": {"flows": "-100, 110"}, "expect": "10.0000%"}, {"label": "$100.00를 투자하고 $60.00와 $60.00를 받습니다.", "inputs": {"flows": "-100, 60, 60"}, "expect": "13.0662%"}, {"label": "$1,000.00를 투자하고 $300.00, $400.00, $500.00를 받습니다.", "inputs": {"flows": "-1000, 300, 400, 500"}, "expect": "8.8963%"}, {"label": "$5,000.00 투자, $1,500.00, $2,000.00, $2,500.00, $1,000.00 받기", "inputs": {"flows": "-5000, 1500, 2000, 2500, 1000"}, "expect": "15.3221%"}, {"label": "부호 변경 없음: 모든 흐름이 양수이므로 IRR이 존재하지 않습니다.", "inputs": {"flows": "100, 110"}, "expect_state": "error", "expect_text": "명확한 메시지: 내부 수익률이 존재하지 않습니다."}], "fields": ["flows"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>

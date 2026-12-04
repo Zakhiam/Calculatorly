@@ -93,7 +93,7 @@
         <div class="stamp" id="stamp" aria-hidden="true" hidden>Sjekket ✓</div>
         <div class="result-label">Resultat</div>
         <div class="result" id="result">$613.91</div>
-        <div class="result-sentence" id="sentence">$1,000.00 om 10 år med en diskonteringsrente på 5.00% i året er verdt $613.91 i dag.</div>
+        <div class="result-sentence" id="sentence">$1,000.00 inn 10 år til en diskonteringsrente på 5.00% et år er verdt $613.91 i dag.</div>
         <p class="msg" id="msg" hidden></p>
       </div>
       <ol class="howto">
@@ -146,9 +146,9 @@
           <thead><tr><th scope="col">En del av summen din</th><th scope="col" class="num">Verdi</th></tr></thead>
           <tbody id="break-body">
             <tr><td>Fremtidig beløp</td><td class="num">$1,000.00</td></tr>
-            <tr><td>Rabatt</td><td class="num">$386.09</td></tr>
+            <tr><td>Discount</td><td class="num">$386.09</td></tr>
             <tr><td>Nåverdi</td><td class="num">$613.91</td></tr>
-            <tr><td>år</td><td class="num">10</td></tr>
+            <tr><td>Years</td><td class="num">10</td></tr>
           </tbody>
         </table>
       </div>
@@ -229,7 +229,7 @@
       </div>
       <p class="record-note" style="margin-top:12px"><strong>Plan for dette verktøyet:</strong> bare én side, i Money-huben, bygget fra den delte malen uten biblioteker og ingen server. Sikkerhetselementer som trenger en server (pålogging, database, passordregler) er N/A – dette er en statisk side uten pålogging og ingen lagrede data.</p>
     </section>
-    <script type="application/json" id="tool-config">{"tool": "nåverdi", "chart": "nåverdi", "tests": [{"label": "$1,000.00 om 10 år på 5 %", "inputs": {"f": "1000", "r": "5", "y": "10"}, "expect": "$613.91"}, {"label": "$10,000.00 om 5 år på 8 %", "inputs": {"f": "10000", "r": "8", "y": "5"}, "expect": "$6,805.83"}, {"label": "Sjekk uten rabatt: $5,000.00 om 3 år på 0 %", "inputs": {"f": "5000", "r": "0", "y": "3"}, "expect": "$5,000.00"}, {"label": "Nullårssjekk: $2,000.00 nå på 10 %", "inputs": {"f": "2000", "r": "10", "y": "0"}, "expect": "$2,000.00"}, {"label": "Tom input: boksen for fremtidig beløp er tom", "inputs": {"f": "", "r": "5", "y": "10"}, "expect_state": "tømme", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}], "fields": ["f", "r", "y"]}</script>
+    <script type="application/json" id="tool-config">{"tool": "present-value", "chart": "nåverdi", "tests": [{"label": "$1,000.00 om 10 år på 5 %", "inputs": {"f": "1000", "r": "5", "y": "10"}, "expect": "$613.91"}, {"label": "$10,000.00 om 5 år på 8 %", "inputs": {"f": "10000", "r": "8", "y": "5"}, "expect": "$6,805.83"}, {"label": "Sjekk uten rabatt: $5,000.00 om 3 år på 0 %", "inputs": {"f": "5000", "r": "0", "y": "3"}, "expect": "$5,000.00"}, {"label": "Nullårssjekk: $2,000.00 nå på 10 %", "inputs": {"f": "2000", "r": "10", "y": "0"}, "expect": "$2,000.00"}, {"label": "Tom input: boksen for fremtidig beløp er tom", "inputs": {"f": "", "r": "5", "y": "10"}, "expect_state": "empty", "expect_text": "Spørremelding, ingen resultat, ingen NaN"}], "fields": ["f", "r", "y"]}</script>
   </main>
 <footer class="site">
     <span class="fbrand">Calculatorly</span>
